@@ -3,7 +3,7 @@ package geom
 import (
 	"fmt"
 
-	"github.com/peterstace/simplefeatures/internal/jtsport/jts"
+	"github.com/peterstace/simplefeatures/internal/jts"
 	"github.com/peterstace/simplefeatures/rtree"
 )
 
@@ -220,21 +220,9 @@ func gcAwareDifference(a, b Geometry) (Geometry, error) {
 }
 
 // jtsOverlayOp invokes the JTS port's overlay operation with the given opCode.
-func jtsOverlayOp(a, b Geometry, opCode int) (Geometry, error) {
+func jtsOverlayOp(a, b Geometry, opCode int32) (Geometry, error) {
 	return catch(func() (Geometry, error) {
-		wkbReader := jts.Io_NewWKBReader()
-		jtsA, err := wkbReader.ReadBytes(a.AsBinary())
-		if err != nil {
-			return Geometry{}, wrap(err, "converting geometry A to JTS")
-		}
-		jtsB, err := wkbReader.ReadBytes(b.AsBinary())
-		if err != nil {
-			return Geometry{}, wrap(err, "converting geometry B to JTS")
-		}
-		jtsResult := jts.OperationOverlayng_OverlayNGRobust_Overlay(jtsA, jtsB, opCode)
-		wkbWriter := jts.Io_NewWKBWriter()
-		result, err := UnmarshalWKB(wkbWriter.Write(jtsResult), NoValidate{})
-		return result, wrap(err, "converting JTS overlay result to simplefeatures")
+		return geomFromJTS(jts.OperationOverlayng_OverlayNGRobust_overlay(jtsFromGeom(a), jtsFromGeom(b), opCode))
 	})
 }
 
@@ -287,14 +275,6 @@ func UnionMany(gs []Geometry) (Geometry, error) {
 // jtsUnaryUnion invokes the JTS port's unary union operation.
 func jtsUnaryUnion(g Geometry) (Geometry, error) {
 	return catch(func() (Geometry, error) {
-		wkbReader := jts.Io_NewWKBReader()
-		jtsG, err := wkbReader.ReadBytes(g.AsBinary())
-		if err != nil {
-			return Geometry{}, wrap(err, "converting geometry to JTS")
-		}
-		jtsResult := jts.OperationOverlayng_OverlayNGRobust_Union(jtsG)
-		wkbWriter := jts.Io_NewWKBWriter()
-		result, err := UnmarshalWKB(wkbWriter.Write(jtsResult), NoValidate{})
-		return result, wrap(err, "converting JTS union result to simplefeatures")
+		return geomFromJTS(jts.OperationOverlayng_OverlayNGRobust_union_Geometry(jtsFromGeom(g)))
 	})
 }

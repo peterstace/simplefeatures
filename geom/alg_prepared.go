@@ -1,6 +1,6 @@
 package geom
 
-import "github.com/peterstace/simplefeatures/internal/jtsport/jts"
+import "github.com/peterstace/simplefeatures/internal/jts"
 
 // PreparedGeometry is a geometry that has been preprocessed to efficiently
 // enable evaluation of spatial predicates against many other geometries.
@@ -16,77 +16,61 @@ type PreparedGeometry struct {
 // Prepare preprocesses a geometry for efficient repeated predicate evaluation.
 func Prepare(g Geometry) (PreparedGeometry, error) {
 	return catch(func() (PreparedGeometry, error) {
-		jtsG, err := toJTS(g)
-		if err != nil {
-			return PreparedGeometry{}, err
-		}
 		return PreparedGeometry{
-			prep: jts.GeomPrep_PreparedGeometryFactory_Prepare(jtsG),
+			prep: jts.GeomPrep_PreparedGeometryFactory_prepare(jtsFromGeom(g)),
 		}, nil
 	})
 }
 
-func toJTS(g Geometry) (*jts.Geom_Geometry, error) {
-	jtsG, err := jts.Io_NewWKBReader().ReadBytes(g.AsBinary())
-	if err != nil {
-		return nil, wrap(err, "converting geometry to JTS")
-	}
-	return jtsG, nil
-}
-
 func (p PreparedGeometry) eval(g Geometry, pred func(*jts.Geom_Geometry) bool) (bool, error) {
 	return catch(func() (bool, error) {
-		jtsG, err := toJTS(g)
-		if err != nil {
-			return false, err
-		}
-		return pred(jtsG), nil
+		return pred(jtsFromGeom(g)), nil
 	})
 }
 
 // Intersects reports whether the prepared geometry intersects g.
 func (p PreparedGeometry) Intersects(g Geometry) (bool, error) {
-	return p.eval(g, p.prep.Intersects)
+	return p.eval(g, p.prep.Intersects_Geometry)
 }
 
 // Contains reports whether the prepared geometry contains g.
 func (p PreparedGeometry) Contains(g Geometry) (bool, error) {
-	return p.eval(g, p.prep.Contains)
+	return p.eval(g, p.prep.Contains_Geometry)
 }
 
 // ContainsProperly reports whether the prepared geometry properly contains g.
 // A geometry properly contains another if it contains it and the other
 // geometry has no points on the boundary of the prepared geometry.
 func (p PreparedGeometry) ContainsProperly(g Geometry) (bool, error) {
-	return p.eval(g, p.prep.ContainsProperly)
+	return p.eval(g, p.prep.ContainsProperly_Geometry)
 }
 
 // CoveredBy reports whether the prepared geometry is covered by g.
 func (p PreparedGeometry) CoveredBy(g Geometry) (bool, error) {
-	return p.eval(g, p.prep.CoveredBy)
+	return p.eval(g, p.prep.CoveredBy_Geometry)
 }
 
 // Covers reports whether the prepared geometry covers g.
 func (p PreparedGeometry) Covers(g Geometry) (bool, error) {
-	return p.eval(g, p.prep.Covers)
+	return p.eval(g, p.prep.Covers_Geometry)
 }
 
 // Disjoint reports whether the prepared geometry is disjoint from g.
 func (p PreparedGeometry) Disjoint(g Geometry) (bool, error) {
-	return p.eval(g, p.prep.Disjoint)
+	return p.eval(g, p.prep.Disjoint_Geometry)
 }
 
 // Overlaps reports whether the prepared geometry overlaps g.
 func (p PreparedGeometry) Overlaps(g Geometry) (bool, error) {
-	return p.eval(g, p.prep.Overlaps)
+	return p.eval(g, p.prep.Overlaps_Geometry)
 }
 
 // Touches reports whether the prepared geometry touches g.
 func (p PreparedGeometry) Touches(g Geometry) (bool, error) {
-	return p.eval(g, p.prep.Touches)
+	return p.eval(g, p.prep.Touches_Geometry)
 }
 
 // Within reports whether the prepared geometry is within g.
 func (p PreparedGeometry) Within(g Geometry) (bool, error) {
-	return p.eval(g, p.prep.Within)
+	return p.eval(g, p.prep.Within_Geometry)
 }

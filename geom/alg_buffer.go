@@ -1,7 +1,7 @@
 package geom
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jtsport/jts"
+	"github.com/peterstace/simplefeatures/internal/jts"
 )
 
 // Buffer returns a geometry that contains all points within the given distance
@@ -22,21 +22,12 @@ import (
 //
 // An error may be returned in pathological cases of numerical degeneracy.
 func Buffer(g Geometry, distance float64, opts ...BufferOption) (Geometry, error) {
-	params := jts.OperationBuffer_NewBufferParameters()
+	params := jts.OperationBuffer_BufferParameters_new()
 	for _, opt := range opts {
 		opt(params)
 	}
-
 	return catch(func() (Geometry, error) {
-		wkbReader := jts.Io_NewWKBReader()
-		jtsG, err := wkbReader.ReadBytes(g.AsBinary())
-		if err != nil {
-			return Geometry{}, wrap(err, "converting geometry to JTS")
-		}
-		jtsResult := jts.OperationBuffer_BufferOp_BufferOpWithParams(jtsG, distance, params)
-		wkbWriter := jts.Io_NewWKBWriter()
-		result, err := UnmarshalWKB(wkbWriter.Write(jtsResult), NoValidate{})
-		return result, wrap(err, "converting JTS buffer result to simplefeatures")
+		return geomFromJTS(jts.OperationBuffer_BufferOp_bufferOp_Geometry_double_BufferParameters(jtsFromGeom(g), distance, params))
 	})
 }
 
@@ -47,7 +38,7 @@ type BufferOption func(*jts.OperationBuffer_BufferParameters)
 // circle. It defaults to 8.
 func BufferQuadSegments(quadSegments int) BufferOption {
 	return func(p *jts.OperationBuffer_BufferParameters) {
-		p.SetQuadrantSegments(quadSegments)
+		p.SetQuadrantSegments_int(int32(quadSegments))
 	}
 }
 
@@ -55,14 +46,14 @@ func BufferQuadSegments(quadSegments int) BufferOption {
 // default.
 func BufferEndCapRound() BufferOption {
 	return func(p *jts.OperationBuffer_BufferParameters) {
-		p.SetEndCapStyle(jts.OperationBuffer_BufferParameters_CAP_ROUND)
+		p.SetEndCapStyle_int(jts.OperationBuffer_BufferParameters_CAP_ROUND)
 	}
 }
 
 // BufferEndCapFlat sets the end cap style to 'flat'. It is 'round' by default.
 func BufferEndCapFlat() BufferOption {
 	return func(p *jts.OperationBuffer_BufferParameters) {
-		p.SetEndCapStyle(jts.OperationBuffer_BufferParameters_CAP_FLAT)
+		p.SetEndCapStyle_int(jts.OperationBuffer_BufferParameters_CAP_FLAT)
 	}
 }
 
@@ -70,7 +61,7 @@ func BufferEndCapFlat() BufferOption {
 // default.
 func BufferEndCapSquare() BufferOption {
 	return func(p *jts.OperationBuffer_BufferParameters) {
-		p.SetEndCapStyle(jts.OperationBuffer_BufferParameters_CAP_SQUARE)
+		p.SetEndCapStyle_int(jts.OperationBuffer_BufferParameters_CAP_SQUARE)
 	}
 }
 
@@ -78,7 +69,7 @@ func BufferEndCapSquare() BufferOption {
 // default.
 func BufferJoinStyleRound() BufferOption {
 	return func(p *jts.OperationBuffer_BufferParameters) {
-		p.SetJoinStyle(jts.OperationBuffer_BufferParameters_JOIN_ROUND)
+		p.SetJoinStyle_int(jts.OperationBuffer_BufferParameters_JOIN_ROUND)
 	}
 }
 
@@ -87,8 +78,8 @@ func BufferJoinStyleRound() BufferOption {
 // join point. Corners with a ratio which exceed the limit will be beveled.
 func BufferJoinStyleMitre(mitreLimit float64) BufferOption {
 	return func(p *jts.OperationBuffer_BufferParameters) {
-		p.SetJoinStyle(jts.OperationBuffer_BufferParameters_JOIN_MITRE)
-		p.SetMitreLimit(mitreLimit)
+		p.SetJoinStyle_int(jts.OperationBuffer_BufferParameters_JOIN_MITRE)
+		p.SetMitreLimit_double(mitreLimit)
 	}
 }
 
@@ -96,7 +87,7 @@ func BufferJoinStyleMitre(mitreLimit float64) BufferOption {
 // default.
 func BufferJoinStyleBevel() BufferOption {
 	return func(p *jts.OperationBuffer_BufferParameters) {
-		p.SetJoinStyle(jts.OperationBuffer_BufferParameters_JOIN_BEVEL)
+		p.SetJoinStyle_int(jts.OperationBuffer_BufferParameters_JOIN_BEVEL)
 	}
 }
 
@@ -107,7 +98,7 @@ func BufferJoinStyleBevel() BufferOption {
 // The end cap style is ignored for single-sided buffers and forced to flat.
 func BufferSingleSided() BufferOption {
 	return func(p *jts.OperationBuffer_BufferParameters) {
-		p.SetSingleSided(true)
+		p.SetSingleSided_boolean(true)
 	}
 }
 
@@ -119,6 +110,6 @@ func BufferSingleSided() BufferOption {
 // accuracy in return for performance. The default is 0.01.
 func BufferSimplifyFactor(factor float64) BufferOption {
 	return func(p *jts.OperationBuffer_BufferParameters) {
-		p.SetSimplifyFactor(factor)
+		p.SetSimplifyFactor_double(factor)
 	}
 }
