@@ -4,6 +4,7 @@ package jts
 
 import (
 	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"sync/atomic"
 	"unsafe"
 )
 
@@ -11,11 +12,11 @@ import (
 type Dissolve_LineDissolver struct {
 	jhash_        int32
 	result        *Geom_Geometry
-	factory       *Geom_GeometryFactory
+	factory       atomic.Pointer[Geom_GeometryFactory]
 	graph         *Dissolve_DissolveEdgeGraph
 	lines         java.List
 	nodeEdgeStack *java.Stack
-	ringStartEdge *Dissolve_DissolveHalfEdge
+	ringStartEdge atomic.Pointer[Dissolve_DissolveHalfEdge]
 }
 
 func (this *Dissolve_LineDissolver) JClass_Dissolve_LineDissolver() *Dissolve_LineDissolver {
@@ -72,8 +73,8 @@ func (this *Dissolve_LineDissolver) Add_Collection(geometries java.Collection) {
 	}
 }
 func (this *Dissolve_LineDissolver) add_LineString(lineString *Geom_LineString) {
-	if this.factory == nil {
-		this.factory = lineString.GetFactory()
+	if this.factory.Load() == nil {
+		this.factory.Store(lineString.GetFactory())
 	}
 	var seq Geom_CoordinateSequence = lineString.GetCoordinateSequence()
 	var doneStart bool = false
@@ -109,7 +110,7 @@ func (this *Dissolve_LineDissolver) computeResult() {
 			this.process_HalfEdge(e)
 		}
 	}
-	this.result = this.factory.BuildGeometry_Collection(java.AnyTo[java.Collection](this.lines))
+	this.result = this.factory.Load().BuildGeometry_Collection(java.AnyTo[java.Collection](this.lines))
 }
 func (this *Dissolve_LineDissolver) process_HalfEdge(e *Edgegraph_HalfEdge) {
 	var eNode *Edgegraph_HalfEdge = e.PrevNode()
@@ -135,25 +136,25 @@ func (this *Dissolve_LineDissolver) updateRingStartEdge_DissolveHalfEdge(e *Diss
 			return
 		}
 	}
-	if this.ringStartEdge == nil {
-		this.ringStartEdge = e
+	if this.ringStartEdge.Load() == nil {
+		this.ringStartEdge.Store(e)
 		return
 	}
-	if e.Orig().CompareTo_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(this.ringStartEdge.Orig())))) < int32(0) {
-		this.ringStartEdge = e
+	if e.Orig().CompareTo_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(this.ringStartEdge.Load().Orig())))) < int32(0) {
+		this.ringStartEdge.Store(e)
 	}
 }
 func (this *Dissolve_LineDissolver) buildLine_HalfEdge(eStart *Edgegraph_HalfEdge) {
 	var line *Geom_CoordinateList = Geom_CoordinateList_new()
 	var e *Dissolve_DissolveHalfEdge = Dissolve_DissolveHalfEdge_downcast((*Edgegraph_HalfEdge)(unsafe.Pointer(eStart)))
-	this.ringStartEdge = nil
+	this.ringStartEdge.Store(nil)
 	Edgegraph_MarkHalfEdge_markBoth((*Edgegraph_HalfEdge)(unsafe.Pointer(e)))
 	line.Add_Coordinate_boolean(e.Orig().Copy(), false)
 	for e.Sym().Degree() == int32(2) {
 		this.updateRingStartEdge_DissolveHalfEdge(e)
 		var eNext *Dissolve_DissolveHalfEdge = Dissolve_DissolveHalfEdge_downcast((*Edgegraph_HalfEdge)(unsafe.Pointer(e.Next())))
 		if unsafe.Pointer(eNext) == unsafe.Pointer(eStart) {
-			this.buildRing_HalfEdge((*Edgegraph_HalfEdge)(unsafe.Pointer(this.ringStartEdge)))
+			this.buildRing_HalfEdge((*Edgegraph_HalfEdge)(unsafe.Pointer(this.ringStartEdge.Load())))
 			return
 		}
 		line.Add_Coordinate_boolean(eNext.Orig().Copy(), false)
@@ -180,7 +181,7 @@ func (this *Dissolve_LineDissolver) buildRing_HalfEdge(eStartRing *Edgegraph_Hal
 	this.addLine_CoordinateList(line)
 }
 func (this *Dissolve_LineDissolver) addLine_CoordinateList(line *Geom_CoordinateList) {
-	this.lines.Add_Object(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(this.factory.CreateLineString_CoordinateArr(line.ToCoordinateArray())))))
+	this.lines.Add_Object(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(this.factory.Load().CreateLineString_CoordinateArr(line.ToCoordinateArray())))))
 }
 func (this *Dissolve_LineDissolver) stackEdges_HalfEdge(node *Edgegraph_HalfEdge) {
 	var e *Edgegraph_HalfEdge = node

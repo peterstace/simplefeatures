@@ -15,10 +15,10 @@ type Geomgraph_GeometryGraph struct {
 	boundaryNodeRule             Algorithm_BoundaryNodeRule
 	useBoundaryDeterminationRule bool
 	argIndex                     int32
-	boundaryNodes                java.Collection
+	boundaryNodes                java.AtomicRef[java.Collection]
 	hasTooFewPoints              bool
 	invalidPoint                 *Geom_Coordinate
-	areaPtLocator                AlgorithmLocate_PointOnGeometryLocator
+	areaPtLocator                java.AtomicRef[AlgorithmLocate_PointOnGeometryLocator]
 	ptLocator                    *Algorithm_PointLocator
 }
 
@@ -72,7 +72,7 @@ func (this *Geomgraph_GeometryGraph) Geomgraph_GeometryGraph_init_int_Geometry(a
 	this.useBoundaryDeterminationRule = true
 	this.hasTooFewPoints = false
 	this.invalidPoint = nil
-	this.areaPtLocator = nil
+	this.areaPtLocator.Store(nil)
 	this.ptLocator = Algorithm_PointLocator_new()
 	this.Geomgraph_GeometryGraph_init_int_Geometry_BoundaryNodeRule(argIndex, parentGeom, Algorithm_BoundaryNodeRule_OGC_SFS_BOUNDARY_RULE)
 }
@@ -88,7 +88,7 @@ func (this *Geomgraph_GeometryGraph) Geomgraph_GeometryGraph_init_int_Geometry_B
 	this.useBoundaryDeterminationRule = true
 	this.hasTooFewPoints = false
 	this.invalidPoint = nil
-	this.areaPtLocator = nil
+	this.areaPtLocator.Store(nil)
 	this.ptLocator = Algorithm_PointLocator_new()
 	this.Geomgraph_PlanarGraph.Geomgraph_PlanarGraph_init()
 	this.argIndex = argIndex
@@ -122,10 +122,10 @@ func (this *Geomgraph_GeometryGraph) GetBoundaryNodeRule() Algorithm_BoundaryNod
 	return this.boundaryNodeRule
 }
 func (this *Geomgraph_GeometryGraph) GetBoundaryNodes() java.Collection {
-	if this.boundaryNodes == nil {
-		this.boundaryNodes = this.nodes.GetBoundaryNodes_int(this.argIndex)
+	if this.boundaryNodes.Load() == nil {
+		this.boundaryNodes.Store(this.nodes.GetBoundaryNodes_int(this.argIndex))
 	}
-	return this.boundaryNodes
+	return this.boundaryNodes.Load()
 }
 func (this *Geomgraph_GeometryGraph) GetBoundaryPoints() []*Geom_Coordinate {
 	var coll java.Collection = this.GetBoundaryNodes()
@@ -275,7 +275,7 @@ func (this *Geomgraph_GeometryGraph) insertPoint_int_Coordinate_int(argIndex int
 	var n *Geomgraph_Node = this.nodes.AddNode_Coordinate(coord)
 	var lbl *Geomgraph_Label = n.GetLabel()
 	if lbl == nil {
-		n.label = Geomgraph_Label_new_int_int(argIndex, onLocation)
+		n.label.Store(Geomgraph_Label_new_int_int(argIndex, onLocation))
 	} else {
 		lbl.SetLocation_int_int(argIndex, onLocation)
 	}
@@ -320,10 +320,10 @@ func (this *Geomgraph_GeometryGraph) addSelfIntersectionNode_int_Coordinate_int(
 }
 func (this *Geomgraph_GeometryGraph) Locate_Coordinate(pt *Geom_Coordinate) int32 {
 	if java.InstanceOf[Geom_Polygonal](Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(this.parentGeom)))) && (this.parentGeom.GetNumGeometries() > int32(50)) {
-		if this.areaPtLocator == nil {
-			this.areaPtLocator = java.AnyTo[AlgorithmLocate_PointOnGeometryLocator](java.Ref(AlgorithmLocate_IndexedPointInAreaLocator_new(this.parentGeom)))
+		if this.areaPtLocator.Load() == nil {
+			this.areaPtLocator.Store(java.AnyTo[AlgorithmLocate_PointOnGeometryLocator](java.Ref(AlgorithmLocate_IndexedPointInAreaLocator_new(this.parentGeom))))
 		}
-		return this.areaPtLocator.Locate_Coordinate(pt)
+		return this.areaPtLocator.Load().Locate_Coordinate(pt)
 	}
 	return this.ptLocator.Locate_Coordinate_Geometry(pt, this.parentGeom)
 }

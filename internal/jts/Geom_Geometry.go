@@ -4,13 +4,14 @@ package jts
 
 import (
 	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"sync/atomic"
 	"unsafe"
 )
 
 // org.locationtech.jts.geom.Geometry
 type Geom_Geometry struct {
 	jkind_   int32
-	envelope *Geom_Envelope
+	envelope atomic.Pointer[Geom_Envelope]
 	factory  *Geom_GeometryFactory
 	SRID     int32
 	userData any
@@ -186,16 +187,16 @@ func (this *Geom_Geometry) GetEnvelope() *Geom_Geometry {
 	return this.GetFactory().ToGeometry_Envelope(this.GetEnvelopeInternal())
 }
 func (this *Geom_Geometry) GetEnvelopeInternal() *Geom_Envelope {
-	if this.envelope == nil {
-		this.envelope = this.ComputeEnvelopeInternal()
+	if this.envelope.Load() == nil {
+		this.envelope.Store(this.ComputeEnvelopeInternal())
 	}
-	return Geom_Envelope_new_Envelope(this.envelope)
+	return Geom_Envelope_new_Envelope(this.envelope.Load())
 }
 func (this *Geom_Geometry) GeometryChanged() {
 	this.Apply_GeometryComponentFilter(Geom_Geometry_geometryChangedFilter)
 }
 func (this *Geom_Geometry) GeometryChangedAction() {
-	this.envelope = nil
+	this.envelope.Store(nil)
 }
 func (this *Geom_Geometry) Disjoint_Geometry(g *Geom_Geometry) bool {
 	return (!this.Intersects_Geometry(g))
@@ -285,8 +286,8 @@ func (this *Geom_Geometry) ConvexHull_impl() *Geom_Geometry {
 }
 func (this *Geom_Geometry) Reverse_impl() *Geom_Geometry {
 	var res *Geom_Geometry = this.ReverseInternal()
-	if this.envelope != nil {
-		res.envelope = this.envelope.Copy()
+	if this.envelope.Load() != nil {
+		res.envelope.Store(this.envelope.Load().Copy())
 	}
 	res.SetSRID_int(this.GetSRID())
 	return res
@@ -321,8 +322,8 @@ func (this *Geom_Geometry) Clone_impl() any {
 	if jf := java.Try(func() int {
 		{
 			var clone *Geom_Geometry = Geom_Geometry_fromAny(java.ObjectImpl_Clone(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(this)))))
-			if clone.envelope != nil {
-				clone.envelope = Geom_Envelope_new_Envelope(clone.envelope)
+			if clone.envelope.Load() != nil {
+				clone.envelope.Store(Geom_Envelope_new_Envelope(clone.envelope.Load()))
 			}
 			jret = Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(clone)))
 			return 1
@@ -349,12 +350,12 @@ func (this *Geom_Geometry) Clone_impl() any {
 }
 func (this *Geom_Geometry) Copy() *Geom_Geometry {
 	var copy_ *Geom_Geometry = this.CopyInternal()
-	copy_.envelope = func() *Geom_Envelope {
-		if this.envelope == nil {
+	copy_.envelope.Store(func() *Geom_Envelope {
+		if this.envelope.Load() == nil {
 			return nil
 		}
-		return this.envelope.Copy()
-	}()
+		return this.envelope.Load().Copy()
+	}())
 	copy_.SRID = this.SRID
 	copy_.userData = this.userData
 	return copy_

@@ -54,7 +54,7 @@ func (this *Geomgraph_Node) Geomgraph_Node_init(coord *Geom_Coordinate, edges *G
 	this.Geomgraph_GraphComponent.Geomgraph_GraphComponent_init()
 	this.coord = coord
 	this.edges = edges
-	this.label = Geomgraph_Label_new_int_int(int32(0), int32(-1))
+	this.label.Store(Geomgraph_Label_new_int_int(int32(0), int32(-1)))
 }
 func (this *Geomgraph_Node) GetCoordinate_impl() *Geom_Coordinate {
 	return this.coord
@@ -75,7 +75,7 @@ func (this *Geomgraph_Node) IsIncidentEdgeInResult() bool {
 	return false
 }
 func (this *Geomgraph_Node) IsIsolated_impl() bool {
-	return (this.label.GetGeometryCount() == int32(1))
+	return (this.label.Load().GetGeometryCount() == int32(1))
 }
 func (this *Geomgraph_Node) ComputeIM_IntersectionMatrix_impl(im *Geom_IntersectionMatrix) {
 }
@@ -84,34 +84,34 @@ func (this *Geomgraph_Node) Add_EdgeEnd(e *Geomgraph_EdgeEnd) {
 	e.SetNode_Node(this)
 }
 func (this *Geomgraph_Node) MergeLabel_Node(n *Geomgraph_Node) {
-	this.MergeLabel_Label(n.label)
+	this.MergeLabel_Label(n.label.Load())
 }
 func (this *Geomgraph_Node) MergeLabel_Label(label2 *Geomgraph_Label) {
 	{
 		var i int32 = int32(0)
 		for ; i < int32(2); i++ {
 			var loc int32 = this.ComputeMergedLocation_Label_int(label2, i)
-			var thisLoc int32 = this.label.GetLocation_int(i)
+			var thisLoc int32 = this.label.Load().GetLocation_int(i)
 			if thisLoc == int32(-1) {
-				this.label.SetLocation_int_int(i, loc)
+				this.label.Load().SetLocation_int_int(i, loc)
 			}
 		}
 	}
 }
 func (this *Geomgraph_Node) SetLabel_int_int(argIndex int32, onLocation int32) {
-	if this.label == nil {
-		this.label = Geomgraph_Label_new_int_int(argIndex, onLocation)
+	if this.label.Load() == nil {
+		this.label.Store(Geomgraph_Label_new_int_int(argIndex, onLocation))
 	} else {
-		this.label.SetLocation_int_int(argIndex, onLocation)
+		this.label.Load().SetLocation_int_int(argIndex, onLocation)
 	}
 }
 func (this *Geomgraph_Node) SetLabelBoundary_int(argIndex int32) {
-	if this.label == nil {
+	if this.label.Load() == nil {
 		return
 	}
 	var loc int32 = int32(-1)
-	if this.label != nil {
-		loc = this.label.GetLocation_int(argIndex)
+	if this.label.Load() != nil {
+		loc = this.label.Load().GetLocation_int(argIndex)
 	}
 	var newLoc int32
 	{
@@ -124,11 +124,11 @@ func (this *Geomgraph_Node) SetLabelBoundary_int(argIndex int32) {
 			newLoc = int32(1)
 		}
 	}
-	this.label.SetLocation_int_int(argIndex, newLoc)
+	this.label.Load().SetLocation_int_int(argIndex, newLoc)
 }
 func (this *Geomgraph_Node) ComputeMergedLocation_Label_int(label2 *Geomgraph_Label, eltIndex int32) int32 {
 	var loc int32 = int32(-1)
-	loc = this.label.GetLocation_int(eltIndex)
+	loc = this.label.Load().GetLocation_int(eltIndex)
 	if !label2.IsNull_int(eltIndex) {
 		var nLoc int32 = label2.GetLocation_int(eltIndex)
 		if loc != int32(1) {
@@ -138,7 +138,7 @@ func (this *Geomgraph_Node) ComputeMergedLocation_Label_int(label2 *Geomgraph_La
 	return loc
 }
 func (this *Geomgraph_Node) Print_PrintStream(out *java.PrintStream) {
-	out.Println_String(java.Concat(jlit_153, java.StrOfObject(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(this.coord)))), jlit_154, java.StrOfObject(java.Ref(this.label))))
+	out.Println_String(java.Concat(jlit_153, java.StrOfObject(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(this.coord)))), jlit_154, java.StrOfObject(java.Ref(this.label.Load()))))
 }
 func (this *Geomgraph_Node) ToString_impl() *java.String {
 	return java.Concat(jlit_155, java.StrOfDouble(this.coord.x), jlit_39, java.StrOfDouble(this.coord.y), jlit_40)

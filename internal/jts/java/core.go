@@ -265,27 +265,18 @@ var (
 	StaticInitFailures []string
 )
 
-// VolatileBool is a Java volatile boolean field, read and written atomically.
-type VolatileBool struct {
-	v int32
+// AtomicRef is a field whose Go type is an interface or a slice, read and
+// written atomically. Its zero value holds the zero value of T.
+type AtomicRef[T any] struct {
+	p atomic.Pointer[T]
 }
 
-func (b *VolatileBool) Load() bool { return atomic.LoadInt32(&b.v) != 0 }
-
-func (b *VolatileBool) Store(v bool) {
-	var x int32
-	if v {
-		x = 1
+func (r *AtomicRef[T]) Load() T {
+	if p := r.p.Load(); p != nil {
+		return *p
 	}
-	atomic.StoreInt32(&b.v, x)
+	var zero T
+	return zero
 }
 
-// VolatilePtr is a Java volatile field of class type T, read and written
-// atomically.
-type VolatilePtr[T any] struct {
-	p unsafe.Pointer
-}
-
-func (r *VolatilePtr[T]) Load() *T { return (*T)(atomic.LoadPointer(&r.p)) }
-
-func (r *VolatilePtr[T]) Store(v *T) { atomic.StorePointer(&r.p, unsafe.Pointer(v)) }
+func (r *AtomicRef[T]) Store(v T) { r.p.Store(&v) }

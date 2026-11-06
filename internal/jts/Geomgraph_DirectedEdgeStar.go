@@ -272,9 +272,9 @@ func (this *Geomgraph_DirectedEdgeStar) LinkAllDirectedEdges() {
 	var prevOut *Geomgraph_DirectedEdge = nil
 	var firstIn *Geomgraph_DirectedEdge = nil
 	{
-		var i int32 = (this.edgeList.Size() - int32(1))
+		var i int32 = (this.edgeList.Load().Size() - int32(1))
 		for ; i >= int32(0); i-- {
-			var nextOut *Geomgraph_DirectedEdge = Geomgraph_DirectedEdge_fromAny(this.edgeList.Get_int(i))
+			var nextOut *Geomgraph_DirectedEdge = Geomgraph_DirectedEdge_fromAny(this.edgeList.Load().Get_int(i))
 			var nextIn *Geomgraph_DirectedEdge = nextOut.GetSym()
 			if firstIn == nil {
 				firstIn = nextIn
@@ -332,7 +332,7 @@ func (this *Geomgraph_DirectedEdgeStar) ComputeDepths_DirectedEdge(de *Geomgraph
 	var edgeIndex int32 = this.FindIndex_EdgeEnd((*Geomgraph_EdgeEnd)(unsafe.Pointer(de)))
 	var startDepth int32 = de.GetDepth_int(int32(1))
 	var targetLastDepth int32 = de.GetDepth_int(int32(2))
-	var nextDepth int32 = this.computeDepths_int_int_int((edgeIndex + int32(1)), this.edgeList.Size(), startDepth)
+	var nextDepth int32 = this.computeDepths_int_int_int((edgeIndex + int32(1)), this.edgeList.Load().Size(), startDepth)
 	var lastDepth int32 = this.computeDepths_int_int_int(int32(0), edgeIndex, nextDepth)
 	if lastDepth != targetLastDepth {
 		panic(java.Ref(Geom_TopologyException_new_String(java.Concat(jlit_126, java.StrOfObject(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(de.GetCoordinate()))))))))
@@ -343,7 +343,7 @@ func (this *Geomgraph_DirectedEdgeStar) computeDepths_int_int_int(startIndex int
 	{
 		var i int32 = startIndex
 		for ; i < endIndex; i++ {
-			var nextDe *Geomgraph_DirectedEdge = Geomgraph_DirectedEdge_fromAny(this.edgeList.Get_int(i))
+			var nextDe *Geomgraph_DirectedEdge = Geomgraph_DirectedEdge_fromAny(this.edgeList.Load().Get_int(i))
 			nextDe.SetEdgeDepths_int_int(int32(2), currDepth)
 			currDepth = nextDe.GetDepth_int(int32(1))
 		}

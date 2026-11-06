@@ -4,13 +4,14 @@ package jts
 
 import (
 	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"sync/atomic"
 	"unsafe"
 )
 
 // org.locationtech.jts.operation.union.UnaryUnionOp
 type OperationUnion_UnaryUnionOp struct {
 	jhash_        int32
-	geomFact      *Geom_GeometryFactory
+	geomFact      atomic.Pointer[Geom_GeometryFactory]
 	extracter     *OperationUnion_InputExtracter
 	unionFunction OperationUnion_UnionStrategy
 }
@@ -46,10 +47,10 @@ func OperationUnion_UnaryUnionOp_new_Collection_GeometryFactory(geoms java.Colle
 	return this
 }
 func (this *OperationUnion_UnaryUnionOp) OperationUnion_UnaryUnionOp_init_Collection_GeometryFactory(geoms java.Collection, geomFact *Geom_GeometryFactory) {
-	this.geomFact = nil
+	this.geomFact.Store(nil)
 	this.unionFunction = OperationUnion_CascadedPolygonUnion_CLASSIC_UNION
 
-	this.geomFact = geomFact
+	this.geomFact.Store(geomFact)
 	this.extract_Collection(geoms)
 }
 func OperationUnion_UnaryUnionOp_new_Collection(geoms java.Collection) *OperationUnion_UnaryUnionOp {
@@ -58,7 +59,7 @@ func OperationUnion_UnaryUnionOp_new_Collection(geoms java.Collection) *Operatio
 	return this
 }
 func (this *OperationUnion_UnaryUnionOp) OperationUnion_UnaryUnionOp_init_Collection(geoms java.Collection) {
-	this.geomFact = nil
+	this.geomFact.Store(nil)
 	this.unionFunction = OperationUnion_CascadedPolygonUnion_CLASSIC_UNION
 
 	this.extract_Collection(geoms)
@@ -69,7 +70,7 @@ func OperationUnion_UnaryUnionOp_new_Geometry(geom *Geom_Geometry) *OperationUni
 	return this
 }
 func (this *OperationUnion_UnaryUnionOp) OperationUnion_UnaryUnionOp_init_Geometry(geom *Geom_Geometry) {
-	this.geomFact = nil
+	this.geomFact.Store(nil)
 	this.unionFunction = OperationUnion_CascadedPolygonUnion_CLASSIC_UNION
 
 	this.extract_Geometry(geom)
@@ -96,26 +97,26 @@ func (this *OperationUnion_UnaryUnionOp) extract_Geometry(geom *Geom_Geometry) {
 	this.extracter = OperationUnion_InputExtracter_extract_Geometry(geom)
 }
 func (this *OperationUnion_UnaryUnionOp) Union() *Geom_Geometry {
-	if this.geomFact == nil {
-		this.geomFact = this.extracter.GetFactory()
+	if this.geomFact.Load() == nil {
+		this.geomFact.Store(this.extracter.GetFactory())
 	}
-	if this.geomFact == nil {
+	if this.geomFact.Load() == nil {
 		return nil
 	}
 	if this.extracter.IsEmpty() {
-		return this.geomFact.CreateEmpty_int(this.extracter.GetDimension())
+		return this.geomFact.Load().CreateEmpty_int(this.extracter.GetDimension())
 	}
 	var points java.List = this.extracter.GetExtract_int(int32(0))
 	var lines java.List = this.extracter.GetExtract_int(int32(1))
 	var polygons java.List = this.extracter.GetExtract_int(int32(2))
 	var unionPoints *Geom_Geometry = nil
 	if points.Size() > int32(0) {
-		var ptGeom *Geom_Geometry = this.geomFact.BuildGeometry_Collection(java.AnyTo[java.Collection](points))
+		var ptGeom *Geom_Geometry = this.geomFact.Load().BuildGeometry_Collection(java.AnyTo[java.Collection](points))
 		unionPoints = this.unionNoOpt_Geometry(ptGeom)
 	}
 	var unionLines *Geom_Geometry = nil
 	if lines.Size() > int32(0) {
-		var lineGeom *Geom_Geometry = this.geomFact.BuildGeometry_Collection(java.AnyTo[java.Collection](lines))
+		var lineGeom *Geom_Geometry = this.geomFact.Load().BuildGeometry_Collection(java.AnyTo[java.Collection](lines))
 		unionLines = this.unionNoOpt_Geometry(lineGeom)
 	}
 	var unionPolygons *Geom_Geometry = nil
@@ -134,7 +135,7 @@ func (this *OperationUnion_UnaryUnionOp) Union() *Geom_Geometry {
 		}
 	}
 	if union == nil {
-		return (*Geom_Geometry)(unsafe.Pointer(this.geomFact.CreateGeometryCollection()))
+		return (*Geom_Geometry)(unsafe.Pointer(this.geomFact.Load().CreateGeometryCollection()))
 	}
 	return union
 }
@@ -151,6 +152,6 @@ func (this *OperationUnion_UnaryUnionOp) unionWithNull_Geometry_Geometry(g0 *Geo
 	return g0.Union_Geometry(g1)
 }
 func (this *OperationUnion_UnaryUnionOp) unionNoOpt_Geometry(g0 *Geom_Geometry) *Geom_Geometry {
-	var empty *Geom_Geometry = (*Geom_Geometry)(unsafe.Pointer(this.geomFact.CreatePoint()))
+	var empty *Geom_Geometry = (*Geom_Geometry)(unsafe.Pointer(this.geomFact.Load().CreatePoint()))
 	return this.unionFunction.Union_Geometry_Geometry(g0, empty)
 }

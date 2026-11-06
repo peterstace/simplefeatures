@@ -5,16 +5,17 @@ package jts
 import (
 	"github.com/peterstace/simplefeatures/internal/jts/java"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
+	"sync/atomic"
 	"unsafe"
 )
 
 // org.locationtech.jts.operation.buffer.BufferValidator
 type OperationBuffer_BufferValidator struct {
 	jhash_         int32
-	original       *Geom_Geometry
+	original       atomic.Pointer[Geom_Geometry]
 	bufferDistance float64
 	nameToTestMap  java.Map
-	buffer         *Geom_Geometry
+	buffer         atomic.Pointer[Geom_Geometry]
 	wkt            *java.String
 	geomFact       *Geom_GeometryFactory
 	wktWriter      *Io_WKTWriter
@@ -123,10 +124,10 @@ func (this *OperationBuffer_BufferValidator) SetBufferHolesExpected_boolean(buff
 	return this.addTest_Test((*OperationBuffer_BufferValidator_Test)(unsafe.Pointer(OperationBuffer_BufferValidator_3_new(this, bufferHolesExpected, jlit_2951))))
 }
 func (this *OperationBuffer_BufferValidator) getOriginal() *Geom_Geometry {
-	if this.original == nil {
-		this.original = this.wktReader.Read_String(this.wkt)
+	if this.original.Load() == nil {
+		this.original.Store(this.wktReader.Read_String(this.wkt))
 	}
-	return this.original
+	return this.original.Load()
 }
 func (this *OperationBuffer_BufferValidator) SetPrecisionModel_PrecisionModel(precisionModel *Geom_PrecisionModel) *OperationBuffer_BufferValidator {
 	this.wktReader = Io_WKTReader_new_GeometryFactory(Geom_GeometryFactory_new_PrecisionModel(precisionModel))
@@ -139,12 +140,12 @@ func (this *OperationBuffer_BufferValidator) SetFactory_PrecisionModel_int(preci
 func (this *OperationBuffer_BufferValidator) getBuffer() *Geom_Geometry {
 	var jret *Geom_Geometry
 	_ = jret
-	if this.buffer == nil {
-		this.buffer = this.getOriginal().Buffer_double_int(this.bufferDistance, int32(100))
+	if this.buffer.Load() == nil {
+		this.buffer.Store(this.getOriginal().Buffer_double_int(this.bufferDistance, int32(100)))
 		if (java.ObjectImpl_GetClass(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(this.getBuffer())))) == java.ClassOf("org.locationtech.jts.geom.GeometryCollection")) && this.getBuffer().IsEmpty() {
 			java.Try(func() int {
 				{
-					this.buffer = this.wktReader.Read_String(jlit_566)
+					this.buffer.Store(this.wktReader.Read_String(jlit_566))
 				}
 				return 0
 			}, func(jex any) (int, bool) {
@@ -160,7 +161,7 @@ func (this *OperationBuffer_BufferValidator) getBuffer() *Geom_Geometry {
 			}, nil)
 		}
 	}
-	return this.buffer
+	return this.buffer.Load()
 }
 func (this *OperationBuffer_BufferValidator) addContainsTest() {
 	this.addTest_Test((*OperationBuffer_BufferValidator_Test)(unsafe.Pointer(OperationBuffer_BufferValidator_4_new(this, jlit_2952))))

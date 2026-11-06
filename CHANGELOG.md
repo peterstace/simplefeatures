@@ -48,6 +48,11 @@
     used to give an error and now give a result, and others now give an error
     because JTS throws an exception for them.
 
+- Fix a data race when goroutines share a `PreparedGeometry`. Its first calls
+  fill cached envelopes and index bounds, which were written without
+  synchronization. `PreparedGeometry` is now documented as safe for concurrent
+  use.
+
 ## v0.59.0
 
 2026-03-27

@@ -5,6 +5,7 @@ package jts
 import (
 	"github.com/peterstace/simplefeatures/internal/jts/java"
 	"sync"
+	"sync/atomic"
 	"unsafe"
 )
 
@@ -13,7 +14,7 @@ type AlgorithmLocate_IndexedPointInAreaLocator struct {
 	jhash_ int32
 	jmon_  sync.Mutex
 	geom   *Geom_Geometry
-	index  java.VolatilePtr[AlgorithmLocate_IndexedPointInAreaLocator_IntervalIndexedGeometry]
+	index  atomic.Pointer[AlgorithmLocate_IndexedPointInAreaLocator_IntervalIndexedGeometry]
 }
 
 func (this *AlgorithmLocate_IndexedPointInAreaLocator) JClass_AlgorithmLocate_IndexedPointInAreaLocator() *AlgorithmLocate_IndexedPointInAreaLocator {

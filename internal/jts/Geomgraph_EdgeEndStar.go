@@ -12,7 +12,7 @@ type Geomgraph_EdgeEndStar struct {
 	jkind_           int32
 	jhash_           int32
 	edgeMap          java.Map
-	edgeList         java.List
+	edgeList         java.AtomicRef[java.List]
 	ptInAreaLocation []int32
 }
 
@@ -63,7 +63,7 @@ func (this *Geomgraph_EdgeEndStar) Geomgraph_EdgeEndStar_init() {
 }
 func (this *Geomgraph_EdgeEndStar) InsertEdgeEnd_EdgeEnd_Object(e *Geomgraph_EdgeEnd, obj any) {
 	this.edgeMap.Put_Object_Object(Geomgraph_EdgeEnd_toAny((*Geomgraph_EdgeEnd)(unsafe.Pointer(e))), obj)
-	this.edgeList = nil
+	this.edgeList.Store(nil)
 }
 func (this *Geomgraph_EdgeEndStar) GetCoordinate() *Geom_Coordinate {
 	var it java.Iterator = this.Iterator()
@@ -80,19 +80,19 @@ func (this *Geomgraph_EdgeEndStar) Iterator() java.Iterator {
 	return this.GetEdges().Iterator()
 }
 func (this *Geomgraph_EdgeEndStar) GetEdges() java.List {
-	if this.edgeList == nil {
-		this.edgeList = java.AnyTo[java.List](java.Ref(java.ArrayList_new_Collection(this.edgeMap.Values())))
+	if this.edgeList.Load() == nil {
+		this.edgeList.Store(java.AnyTo[java.List](java.Ref(java.ArrayList_new_Collection(this.edgeMap.Values()))))
 	}
-	return this.edgeList
+	return this.edgeList.Load()
 }
 func (this *Geomgraph_EdgeEndStar) GetNextCW_EdgeEnd(ee *Geomgraph_EdgeEnd) *Geomgraph_EdgeEnd {
 	this.GetEdges()
-	var i int32 = this.edgeList.IndexOf_Object(Geomgraph_EdgeEnd_toAny((*Geomgraph_EdgeEnd)(unsafe.Pointer(ee))))
+	var i int32 = this.edgeList.Load().IndexOf_Object(Geomgraph_EdgeEnd_toAny((*Geomgraph_EdgeEnd)(unsafe.Pointer(ee))))
 	var iNextCW int32 = (i - int32(1))
 	if i == int32(0) {
-		iNextCW = (this.edgeList.Size() - int32(1))
+		iNextCW = (this.edgeList.Load().Size() - int32(1))
 	}
-	return Geomgraph_EdgeEnd_fromAny(this.edgeList.Get_int(iNextCW))
+	return Geomgraph_EdgeEnd_fromAny(this.edgeList.Load().Get_int(iNextCW))
 }
 func (this *Geomgraph_EdgeEndStar) ComputeLabelling_GeometryGraphArr_impl(geomGraph []*Geomgraph_GeometryGraph) {
 	this.computeEdgeEndLabels_BoundaryNodeRule(geomGraph[int32(0)].GetBoundaryNodeRule())
@@ -233,8 +233,8 @@ func (this *Geomgraph_EdgeEndStar) FindIndex_EdgeEnd(eSearch *Geomgraph_EdgeEnd)
 	this.Iterator()
 	{
 		var i int32 = int32(0)
-		for ; i < this.edgeList.Size(); i++ {
-			var e *Geomgraph_EdgeEnd = Geomgraph_EdgeEnd_fromAny(this.edgeList.Get_int(i))
+		for ; i < this.edgeList.Load().Size(); i++ {
+			var e *Geomgraph_EdgeEnd = Geomgraph_EdgeEnd_fromAny(this.edgeList.Load().Get_int(i))
 			if unsafe.Pointer(e) == unsafe.Pointer(eSearch) {
 				return i
 			}

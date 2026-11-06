@@ -4,6 +4,7 @@ package jts
 
 import (
 	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"sync/atomic"
 	"unsafe"
 )
 
@@ -11,10 +12,10 @@ import (
 type Geomgraph_Edge struct {
 	Geomgraph_GraphComponent
 	pts        []*Geom_Coordinate
-	env        *Geom_Envelope
+	env        atomic.Pointer[Geom_Envelope]
 	eiList     *Geomgraph_EdgeIntersectionList
 	name       *java.String
-	mce        *GeomgraphIndex_MonotoneChainEdge
+	mce        atomic.Pointer[GeomgraphIndex_MonotoneChainEdge]
 	isIsolated bool
 	depth      *Geomgraph_Depth
 	depthDelta int32
@@ -63,7 +64,7 @@ func (this *Geomgraph_Edge) Geomgraph_Edge_init_CoordinateArr_Label(pts []*Geom_
 	this.depthDelta = int32(0)
 	this.Geomgraph_GraphComponent.Geomgraph_GraphComponent_init()
 	this.pts = pts
-	this.label = label
+	this.label.Store(label)
 }
 func Geomgraph_Edge_new_CoordinateArr(pts []*Geom_Coordinate) *Geomgraph_Edge {
 	this := &Geomgraph_Edge{}
@@ -104,16 +105,18 @@ func (this *Geomgraph_Edge) GetCoordinate_impl() *Geom_Coordinate {
 	return nil
 }
 func (this *Geomgraph_Edge) GetEnvelope() *Geom_Envelope {
-	if this.env == nil {
-		this.env = Geom_Envelope_new()
+	if this.env.Load() == nil {
+		var lazy_env *Geom_Envelope
+		lazy_env = Geom_Envelope_new()
 		{
 			var i int32 = int32(0)
 			for ; i < int32(len(this.pts)); i++ {
-				this.env.ExpandToInclude_Coordinate(this.pts[i])
+				lazy_env.ExpandToInclude_Coordinate(this.pts[i])
 			}
 		}
+		this.env.Store(lazy_env)
 	}
-	return this.env
+	return this.env.Load()
 }
 func (this *Geomgraph_Edge) GetDepth() *Geomgraph_Depth {
 	return this.depth
@@ -131,16 +134,16 @@ func (this *Geomgraph_Edge) GetEdgeIntersectionList() *Geomgraph_EdgeIntersectio
 	return this.eiList
 }
 func (this *Geomgraph_Edge) GetMonotoneChainEdge() *GeomgraphIndex_MonotoneChainEdge {
-	if this.mce == nil {
-		this.mce = GeomgraphIndex_MonotoneChainEdge_new(this)
+	if this.mce.Load() == nil {
+		this.mce.Store(GeomgraphIndex_MonotoneChainEdge_new(this))
 	}
-	return this.mce
+	return this.mce.Load()
 }
 func (this *Geomgraph_Edge) IsClosed() bool {
 	return this.pts[int32(0)].Equals_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(this.pts[(int32(len(this.pts)) - int32(1))]))))
 }
 func (this *Geomgraph_Edge) IsCollapsed() bool {
-	if !this.label.IsArea() {
+	if !this.label.Load().IsArea() {
 		return false
 	}
 	if int32(len(this.pts)) != int32(3) {
@@ -155,7 +158,7 @@ func (this *Geomgraph_Edge) GetCollapsedEdge() *Geomgraph_Edge {
 	var newPts []*Geom_Coordinate = make([]*Geom_Coordinate, int32(2))
 	newPts[int32(0)] = this.pts[int32(0)]
 	newPts[int32(1)] = this.pts[int32(1)]
-	var newe *Geomgraph_Edge = Geomgraph_Edge_new_CoordinateArr_Label(newPts, Geomgraph_Label_toLineLabel(this.label))
+	var newe *Geomgraph_Edge = Geomgraph_Edge_new_CoordinateArr_Label(newPts, Geomgraph_Label_toLineLabel(this.label.Load()))
 	return newe
 }
 func (this *Geomgraph_Edge) SetIsolated_boolean(isIsolated bool) {
@@ -188,7 +191,7 @@ func (this *Geomgraph_Edge) AddIntersection_LineIntersector_int_int_int(li *Algo
 	_ = ei
 }
 func (this *Geomgraph_Edge) ComputeIM_IntersectionMatrix_impl(im *Geom_IntersectionMatrix) {
-	Geomgraph_Edge_updateIM(this.label, im)
+	Geomgraph_Edge_updateIM(this.label.Load(), im)
 }
 func (this *Geomgraph_Edge) Equals_Object_impl(o any) bool {
 	if !(Geomgraph_Edge_isInstance(o)) {
@@ -261,7 +264,7 @@ func (this *Geomgraph_Edge) ToString_impl() *java.String {
 			builder.Append_String(java.Concat(java.StrOfDouble(this.pts[i].x), jlit_2, java.StrOfDouble(this.pts[i].y)))
 		}
 	}
-	builder.Append_String(java.Concat(jlit_132, java.StrOfObject(java.Ref(this.label)), jlit_2, java.StrOfInt(int32(this.depthDelta))))
+	builder.Append_String(java.Concat(jlit_132, java.StrOfObject(java.Ref(this.label.Load())), jlit_2, java.StrOfInt(int32(this.depthDelta))))
 	return builder.ToString()
 }
 func (this *Geomgraph_Edge) Print_PrintStream(out *java.PrintStream) {
@@ -276,7 +279,7 @@ func (this *Geomgraph_Edge) Print_PrintStream(out *java.PrintStream) {
 			out.Print_String(java.Concat(java.StrOfDouble(this.pts[i].x), jlit_2, java.StrOfDouble(this.pts[i].y)))
 		}
 	}
-	out.Print_String(java.Concat(jlit_132, java.StrOfObject(java.Ref(this.label)), jlit_2, java.StrOfInt(int32(this.depthDelta))))
+	out.Print_String(java.Concat(jlit_132, java.StrOfObject(java.Ref(this.label.Load())), jlit_2, java.StrOfInt(int32(this.depthDelta))))
 }
 func (this *Geomgraph_Edge) PrintReverse_PrintStream(out *java.PrintStream) {
 	out.Print_String(java.Concat(jlit_130, this.name, jlit_131))

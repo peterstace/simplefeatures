@@ -106,7 +106,7 @@ final class ClassEmitter {
         }
         for (JCTree t : c.decl.defs) {
             if (t instanceof JCVariableDecl v && !v.sym.isStatic()) {
-                String vt = tr.volatileType(v.sym);
+                String vt = tr.atomicType(v.sym);
                 w(model.fieldName(v.sym) + " " + (vt != null ? vt : tr.goType(v.sym.type)));
             }
         }
@@ -399,7 +399,7 @@ final class ClassEmitter {
         for (JCTree t : c.decl.defs) {
             if (t instanceof JCVariableDecl v && !v.sym.isStatic() && v.init != null) {
                 String value = b.exprTo(v.init, v.sym.type);
-                if (tr.volatileType(v.sym) != null) {
+                if (tr.atomicType(v.sym) != null) {
                     b.w("this." + model.fieldName(v.sym) + ".Store(" + value + ")");
                 } else {
                     b.w("this." + model.fieldName(v.sym) + " = " + value);

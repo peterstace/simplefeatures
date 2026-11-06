@@ -4,6 +4,7 @@ package jts
 
 import (
 	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"sync/atomic"
 	"unsafe"
 )
 
@@ -12,7 +13,7 @@ type OperationLinemerge_LineMerger struct {
 	jhash_            int32
 	graph             *OperationLinemerge_LineMergeGraph
 	mergedLineStrings java.Collection
-	factory           *Geom_GeometryFactory
+	factory           atomic.Pointer[Geom_GeometryFactory]
 	edgeStrings       java.Collection
 }
 
@@ -49,7 +50,7 @@ func OperationLinemerge_LineMerger_new() *OperationLinemerge_LineMerger {
 func (this *OperationLinemerge_LineMerger) OperationLinemerge_LineMerger_init() {
 	this.graph = OperationLinemerge_LineMergeGraph_new()
 	this.mergedLineStrings = nil
-	this.factory = nil
+	this.factory.Store(nil)
 	this.edgeStrings = nil
 
 }
@@ -67,8 +68,8 @@ func (this *OperationLinemerge_LineMerger) Add_Collection(geometries java.Collec
 	}
 }
 func (this *OperationLinemerge_LineMerger) add_LineString(lineString *Geom_LineString) {
-	if this.factory == nil {
-		this.factory = lineString.GetFactory()
+	if this.factory.Load() == nil {
+		this.factory.Store(lineString.GetFactory())
 	}
 	this.graph.AddEdge_LineString(lineString)
 }
@@ -134,7 +135,7 @@ func (this *OperationLinemerge_LineMerger) buildEdgeStringsStartingAt_Node(node 
 	}
 }
 func (this *OperationLinemerge_LineMerger) buildEdgeStringStartingWith_LineMergeDirectedEdge(start *OperationLinemerge_LineMergeDirectedEdge) *OperationLinemerge_EdgeString {
-	var edgeString *OperationLinemerge_EdgeString = OperationLinemerge_EdgeString_new(this.factory)
+	var edgeString *OperationLinemerge_EdgeString = OperationLinemerge_EdgeString_new(this.factory.Load())
 	var current *OperationLinemerge_LineMergeDirectedEdge = start
 	for jfirst := true; jfirst || ((current != nil) && (unsafe.Pointer(current) != unsafe.Pointer(start))); jfirst = false {
 		edgeString.Add_LineMergeDirectedEdge(current)

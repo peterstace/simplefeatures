@@ -4,6 +4,7 @@ package jts
 
 import (
 	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"sync/atomic"
 	"unsafe"
 )
 
@@ -12,7 +13,7 @@ type Linearref_LinearGeometryBuilder struct {
 	jhash_             int32
 	geomFact           *Geom_GeometryFactory
 	lines              java.List
-	coordList          *Geom_CoordinateList
+	coordList          atomic.Pointer[Geom_CoordinateList]
 	ignoreInvalidLines bool
 	fixInvalidLines    bool
 	lastPt             *Geom_Coordinate
@@ -50,7 +51,7 @@ func Linearref_LinearGeometryBuilder_new(geomFact *Geom_GeometryFactory) *Linear
 }
 func (this *Linearref_LinearGeometryBuilder) Linearref_LinearGeometryBuilder_init(geomFact *Geom_GeometryFactory) {
 	this.lines = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
-	this.coordList = nil
+	this.coordList.Store(nil)
 	this.ignoreInvalidLines = false
 	this.fixInvalidLines = false
 	this.lastPt = nil
@@ -67,29 +68,29 @@ func (this *Linearref_LinearGeometryBuilder) Add_Coordinate(pt *Geom_Coordinate)
 	this.Add_Coordinate_boolean(pt, true)
 }
 func (this *Linearref_LinearGeometryBuilder) Add_Coordinate_boolean(pt *Geom_Coordinate, allowRepeatedPoints bool) {
-	if this.coordList == nil {
-		this.coordList = Geom_CoordinateList_new()
+	if this.coordList.Load() == nil {
+		this.coordList.Store(Geom_CoordinateList_new())
 	}
-	this.coordList.Add_Coordinate_boolean(pt, allowRepeatedPoints)
+	this.coordList.Load().Add_Coordinate_boolean(pt, allowRepeatedPoints)
 	this.lastPt = pt
 }
 func (this *Linearref_LinearGeometryBuilder) GetLastCoordinate() *Geom_Coordinate {
 	return this.lastPt
 }
 func (this *Linearref_LinearGeometryBuilder) EndLine() {
-	if this.coordList == nil {
+	if this.coordList.Load() == nil {
 		return
 	}
-	if this.ignoreInvalidLines && (this.coordList.Size() < int32(2)) {
-		this.coordList = nil
+	if this.ignoreInvalidLines && (this.coordList.Load().Size() < int32(2)) {
+		this.coordList.Store(nil)
 		return
 	}
-	var rawPts []*Geom_Coordinate = this.coordList.ToCoordinateArray()
+	var rawPts []*Geom_Coordinate = this.coordList.Load().ToCoordinateArray()
 	var pts []*Geom_Coordinate = rawPts
 	if this.fixInvalidLines {
 		pts = this.validCoordinateSequence_CoordinateArr(rawPts)
 	}
-	this.coordList = nil
+	this.coordList.Store(nil)
 	var line *Geom_LineString = nil
 	java.Try(func() int {
 		{

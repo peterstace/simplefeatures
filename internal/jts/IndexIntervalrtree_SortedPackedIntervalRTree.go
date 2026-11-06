@@ -5,6 +5,7 @@ package jts
 import (
 	"github.com/peterstace/simplefeatures/internal/jts/java"
 	"sync"
+	"sync/atomic"
 	"unsafe"
 )
 
@@ -13,7 +14,7 @@ type IndexIntervalrtree_SortedPackedIntervalRTree struct {
 	jhash_ int32
 	jmon_  sync.Mutex
 	leaves java.List
-	root   java.VolatilePtr[IndexIntervalrtree_IntervalRTreeNode]
+	root   atomic.Pointer[IndexIntervalrtree_IntervalRTreeNode]
 }
 
 func (this *IndexIntervalrtree_SortedPackedIntervalRTree) JClass_IndexIntervalrtree_SortedPackedIntervalRTree() *IndexIntervalrtree_SortedPackedIntervalRTree {

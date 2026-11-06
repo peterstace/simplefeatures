@@ -4,6 +4,7 @@ package jts
 
 import (
 	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"sync/atomic"
 	"unsafe"
 )
 
@@ -11,7 +12,7 @@ import (
 type OperationPolygonize_Polygonizer struct {
 	jhash_               int32
 	lineStringAdder      *OperationPolygonize_Polygonizer_LineStringAdder
-	graph                *OperationPolygonize_PolygonizeGraph
+	graph                atomic.Pointer[OperationPolygonize_PolygonizeGraph]
 	dangles              java.Collection
 	cutEdges             java.List
 	invalidRingLines     java.List
@@ -20,7 +21,7 @@ type OperationPolygonize_Polygonizer struct {
 	polyList             java.List
 	isCheckingRingsValid bool
 	extractOnlyPolygonal bool
-	geomFactory          *Geom_GeometryFactory
+	geomFactory          atomic.Pointer[Geom_GeometryFactory]
 }
 
 func (this *OperationPolygonize_Polygonizer) JClass_OperationPolygonize_Polygonizer() *OperationPolygonize_Polygonizer {
@@ -62,7 +63,7 @@ func (this *OperationPolygonize_Polygonizer) OperationPolygonize_Polygonizer_ini
 	this.shellList = nil
 	this.polyList = nil
 	this.isCheckingRingsValid = true
-	this.geomFactory = nil
+	this.geomFactory.Store(nil)
 	this.OperationPolygonize_Polygonizer_init_boolean(false)
 }
 func OperationPolygonize_Polygonizer_new_boolean(extractOnlyPolygonal bool) *OperationPolygonize_Polygonizer {
@@ -79,7 +80,7 @@ func (this *OperationPolygonize_Polygonizer) OperationPolygonize_Polygonizer_ini
 	this.shellList = nil
 	this.polyList = nil
 	this.isCheckingRingsValid = true
-	this.geomFactory = nil
+	this.geomFactory.Store(nil)
 
 	this.extractOnlyPolygonal = extractOnlyPolygonal
 }
@@ -133,11 +134,11 @@ func (this *OperationPolygonize_Polygonizer) Add_Geometry(g *Geom_Geometry) {
 	g.Apply_GeometryComponentFilter(java.AnyTo[Geom_GeometryComponentFilter](java.Ref(this.lineStringAdder)))
 }
 func (this *OperationPolygonize_Polygonizer) add_LineString(line *Geom_LineString) {
-	this.geomFactory = line.GetFactory()
-	if this.graph == nil {
-		this.graph = OperationPolygonize_PolygonizeGraph_new(this.geomFactory)
+	this.geomFactory.Store(line.GetFactory())
+	if this.graph.Load() == nil {
+		this.graph.Store(OperationPolygonize_PolygonizeGraph_new(this.geomFactory.Load()))
 	}
-	this.graph.AddEdge_LineString(line)
+	this.graph.Load().AddEdge_LineString(line)
 }
 func (this *OperationPolygonize_Polygonizer) SetCheckRingsValid_boolean(isCheckingRingsValid bool) {
 	this.isCheckingRingsValid = isCheckingRingsValid
@@ -147,14 +148,14 @@ func (this *OperationPolygonize_Polygonizer) GetPolygons() java.Collection {
 	return java.AnyTo[java.Collection](this.polyList)
 }
 func (this *OperationPolygonize_Polygonizer) GetGeometry() *Geom_Geometry {
-	if this.geomFactory == nil {
-		this.geomFactory = Geom_GeometryFactory_new()
+	if this.geomFactory.Load() == nil {
+		this.geomFactory.Store(Geom_GeometryFactory_new())
 	}
 	this.polygonize()
 	if this.extractOnlyPolygonal {
-		return this.geomFactory.BuildGeometry_Collection(java.AnyTo[java.Collection](this.polyList))
+		return this.geomFactory.Load().BuildGeometry_Collection(java.AnyTo[java.Collection](this.polyList))
 	}
-	return (*Geom_Geometry)(unsafe.Pointer(this.geomFactory.CreateGeometryCollection_GeometryArr(Geom_GeometryFactory_toGeometryArray(java.AnyTo[java.Collection](this.polyList)))))
+	return (*Geom_Geometry)(unsafe.Pointer(this.geomFactory.Load().CreateGeometryCollection_GeometryArr(Geom_GeometryFactory_toGeometryArray(java.AnyTo[java.Collection](this.polyList)))))
 }
 func (this *OperationPolygonize_Polygonizer) GetDangles() java.Collection {
 	this.polygonize()
@@ -173,12 +174,12 @@ func (this *OperationPolygonize_Polygonizer) polygonize() {
 		return
 	}
 	this.polyList = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
-	if this.graph == nil {
+	if this.graph.Load() == nil {
 		return
 	}
-	this.dangles = java.AnyTo[java.Collection](this.graph.DeleteDangles())
-	this.cutEdges = this.graph.DeleteCutEdges()
-	var edgeRingList java.List = this.graph.GetEdgeRings()
+	this.dangles = java.AnyTo[java.Collection](this.graph.Load().DeleteDangles())
+	this.cutEdges = this.graph.Load().DeleteCutEdges()
+	var edgeRingList java.List = this.graph.Load().GetEdgeRings()
 	var validEdgeRingList java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
 	var invalidRings java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
 	if this.isCheckingRingsValid {

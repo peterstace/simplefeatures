@@ -10,8 +10,8 @@ import (
 type OperationOverlayng_InputGeometry struct {
 	jhash_      int32
 	geom        []*Geom_Geometry
-	ptLocatorA  AlgorithmLocate_PointOnGeometryLocator
-	ptLocatorB  AlgorithmLocate_PointOnGeometryLocator
+	ptLocatorA  java.AtomicRef[AlgorithmLocate_PointOnGeometryLocator]
+	ptLocatorB  java.AtomicRef[AlgorithmLocate_PointOnGeometryLocator]
 	isCollapsed []bool
 }
 
@@ -105,15 +105,15 @@ func (this *OperationOverlayng_InputGeometry) LocatePointInArea_int_Coordinate(g
 }
 func (this *OperationOverlayng_InputGeometry) getLocator_int(geomIndex int32) AlgorithmLocate_PointOnGeometryLocator {
 	if geomIndex == int32(0) {
-		if this.ptLocatorA == nil {
-			this.ptLocatorA = java.AnyTo[AlgorithmLocate_PointOnGeometryLocator](java.Ref(AlgorithmLocate_IndexedPointInAreaLocator_new(this.GetGeometry_int(geomIndex))))
+		if this.ptLocatorA.Load() == nil {
+			this.ptLocatorA.Store(java.AnyTo[AlgorithmLocate_PointOnGeometryLocator](java.Ref(AlgorithmLocate_IndexedPointInAreaLocator_new(this.GetGeometry_int(geomIndex)))))
 		}
-		return this.ptLocatorA
+		return this.ptLocatorA.Load()
 	} else {
-		if this.ptLocatorB == nil {
-			this.ptLocatorB = java.AnyTo[AlgorithmLocate_PointOnGeometryLocator](java.Ref(AlgorithmLocate_IndexedPointInAreaLocator_new(this.GetGeometry_int(geomIndex))))
+		if this.ptLocatorB.Load() == nil {
+			this.ptLocatorB.Store(java.AnyTo[AlgorithmLocate_PointOnGeometryLocator](java.Ref(AlgorithmLocate_IndexedPointInAreaLocator_new(this.GetGeometry_int(geomIndex)))))
 		}
-		return this.ptLocatorB
+		return this.ptLocatorB.Load()
 	}
 	panic("unreachable")
 }

@@ -4,6 +4,7 @@ package jts
 
 import (
 	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"sync/atomic"
 	"unsafe"
 )
 
@@ -307,7 +308,7 @@ func (this *Util_GeometricShapeFactory) CoordTrans_double_double_Coordinate(x fl
 type Util_GeometricShapeFactory_Dimensions struct {
 	jhash_ int32
 	base   *Geom_Coordinate
-	centre *Geom_Coordinate
+	centre atomic.Pointer[Geom_Coordinate]
 	width  float64
 	height float64
 }
@@ -352,13 +353,13 @@ func (this *Util_GeometricShapeFactory_Dimensions) GetBase() *Geom_Coordinate {
 	return this.base
 }
 func (this *Util_GeometricShapeFactory_Dimensions) SetCentre_Coordinate(centre *Geom_Coordinate) {
-	this.centre = centre
+	this.centre.Store(centre)
 }
 func (this *Util_GeometricShapeFactory_Dimensions) GetCentre() *Geom_Coordinate {
-	if this.centre == nil {
-		this.centre = Geom_Coordinate_new_double_double((this.base.x + (this.width / float64(int32(2)))), (this.base.y + (this.height / float64(int32(2)))))
+	if this.centre.Load() == nil {
+		this.centre.Store(Geom_Coordinate_new_double_double((this.base.x + (this.width / float64(int32(2)))), (this.base.y + (this.height / float64(int32(2))))))
 	}
-	return this.centre
+	return this.centre.Load()
 }
 func (this *Util_GeometricShapeFactory_Dimensions) SetSize_double(size float64) {
 	this.height = size
@@ -383,14 +384,14 @@ func (this *Util_GeometricShapeFactory_Dimensions) SetEnvelope_Envelope(env *Geo
 	this.width = env.GetWidth()
 	this.height = env.GetHeight()
 	this.base = Geom_Coordinate_new_double_double(env.GetMinX(), env.GetMinY())
-	this.centre = Geom_Coordinate_new_Coordinate(env.Centre())
+	this.centre.Store(Geom_Coordinate_new_Coordinate(env.Centre()))
 }
 func (this *Util_GeometricShapeFactory_Dimensions) GetEnvelope() *Geom_Envelope {
 	if this.base != nil {
 		return Geom_Envelope_new_double_double_double_double(this.base.x, (this.base.x + this.width), this.base.y, (this.base.y + this.height))
 	}
-	if this.centre != nil {
-		return Geom_Envelope_new_double_double_double_double((this.centre.x - (this.width / float64(int32(2)))), (this.centre.x + (this.width / float64(int32(2)))), (this.centre.y - (this.height / float64(int32(2)))), (this.centre.y + (this.height / float64(int32(2)))))
+	if this.centre.Load() != nil {
+		return Geom_Envelope_new_double_double_double_double((this.centre.Load().x - (this.width / float64(int32(2)))), (this.centre.Load().x + (this.width / float64(int32(2)))), (this.centre.Load().y - (this.height / float64(int32(2)))), (this.centre.Load().y + (this.height / float64(int32(2)))))
 	}
 	return Geom_Envelope_new_double_double_double_double(float64(int32(0)), this.width, float64(int32(0)), this.height)
 }

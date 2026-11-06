@@ -37,6 +37,16 @@ final class Body {
     private record Breakable(boolean loop, int closureDepth) {}
 
     private final Deque<Breakable> breakables = new ArrayDeque<>();
+
+    /**
+     * A field filled on first use whose null guard builds it in a local: the
+     * local name stands for field f inside the guard, loc is the field's
+     * atomic location, and breakDepth is the size of breakables at the guard.
+     */
+    private record LazyLocal(VarSymbol f, String name, String loc, int breakDepth) {}
+
+    /** The lazy locals of the null guards being translated, innermost last. */
+    private final Map<VarSymbol, LazyLocal> lazyLocals = new java.util.LinkedHashMap<>();
     private final Deque<Set<Integer>> tryFlows = new ArrayDeque<>();
 
     Body(Translator tr, Model.ClassInfo cls, Type retType) {
@@ -159,8 +169,19 @@ final class Body {
             case JCVariableDecl v -> localVar(v, false);
             case JCExpressionStatement es -> exprStmt(es.expr);
             case JCIf i -> {
+                LazyLocal lazy = lazyGuard(i);
                 w("if " + cond(i.cond) + " {");
-                inner(i.thenpart);
+                if (lazy == null) {
+                    inner(i.thenpart);
+                } else {
+                    w("var " + lazy.name() + " " + tr.goType(lazy.f().type));
+                    lazyLocals.put(lazy.f(), lazy);
+                    inner(i.thenpart);
+                    lazyLocals.remove(lazy.f());
+                    if (!endsInJump(i.thenpart)) {
+                        w(lazy.loc() + ".Store(" + lazy.name() + ")");
+                    }
+                }
                 if (i.elsepart != null) {
                     w("} else {");
                     inner(i.elsepart);
@@ -185,6 +206,7 @@ final class Body {
                 if (b.label != null) {
                     throw new Unsupported("labeled break");
                 }
+                requireInsideLazyGuards("break");
                 Breakable target = breakables.peek();
                 if (target.closureDepth < closureDepth) {
                     tryFlows.peek().add(2);
@@ -197,6 +219,7 @@ final class Body {
                 if (c.label != null) {
                     throw new Unsupported("labeled continue");
                 }
+                requireInsideLazyGuards("continue");
                 Breakable target = innermostLoop();
                 if (target.closureDepth < closureDepth) {
                     tryFlows.peek().add(3);
@@ -421,7 +444,11 @@ final class Body {
     }
 
     private void returnStmt(JCReturn r) {
-        if (r.expr == null) {
+        String v = r.expr == null ? null : exprTo(r.expr, retType);
+        for (LazyLocal l : lazyLocals.values()) {
+            w(l.loc() + ".Store(" + l.name() + ")");
+        }
+        if (v == null) {
             if (closureDepth > 0) {
                 tryFlows.peek().add(1);
                 w(flowReturn(1));
@@ -430,7 +457,6 @@ final class Body {
             }
             return;
         }
-        String v = exprTo(r.expr, retType);
         if (closureDepth > 0) {
             tryFlows.peek().add(1);
             w("jret = " + v);
@@ -571,9 +597,9 @@ final class Body {
         e = TreeInfo.skipParens(e);
         switch (e) {
             case JCAssign a: {
-                String vt = volatileTarget(a.lhs);
-                if (vt != null) {
-                    return vt + ".Store(" + exprTo(a.rhs, a.lhs.type) + ")";
+                String at = atomicTarget(a.lhs);
+                if (at != null) {
+                    return at + ".Store(" + exprTo(a.rhs, a.lhs.type) + ")";
                 }
                 return lvalue(a.lhs) + " = " + exprTo(a.rhs, a.lhs.type);
             }
@@ -645,29 +671,118 @@ final class Body {
         };
     }
 
-    private void requireNonVolatile(VarSymbol v) {
-        if (tr.volatileType(v) != null) {
-            throw new Unsupported("non-assignment write to volatile field " + v.name);
+    private void requireNonAtomic(VarSymbol v) {
+        if (tr.atomicType(v) != null) {
+            throw new Unsupported("non-assignment write to atomic field " + v.name);
         }
     }
 
-    /** The Go location of a volatile field assigned by e, or null. */
-    private String volatileTarget(JCExpression e) {
+    /** The Go location of an atomic field assigned by e, or null. */
+    private String atomicTarget(JCExpression e) {
         e = TreeInfo.skipParens(e);
+        if (lazyLocal(e) != null) {
+            return null;
+        }
         if (e instanceof JCIdent id && id.sym instanceof VarSymbol v && v.owner.kind != Kind.MTH
-                && !v.isStatic() && tr.volatileType(v) != null) {
+                && !v.isStatic() && tr.atomicType(v) != null) {
             ImplicitThis it = implicitThis((ClassSymbol) v.owner);
             return fieldLoc(it.expr, it.info, v);
         }
         if (e instanceof JCFieldAccess fa && fa.sym instanceof VarSymbol v && !v.isStatic()
-                && tr.volatileType(v) != null) {
+                && tr.atomicType(v) != null) {
             return fieldLoc(expr(fa.selected), classInfoOf(fa.selected.type), v);
         }
         return null;
     }
 
+    /**
+     * The lazy local for a field filled on first use, if its null guard i
+     * builds it in one, or null. A guard whose block also reads the field
+     * could publish it unfinished (MonotoneChain expands its envelope after
+     * creating it, for one), so the block works on a local, which is stored
+     * when the block ends or returns.
+     */
+    private LazyLocal lazyGuard(JCIf i) {
+        JCExpression operand = Model.nullGuardOperand(i.cond);
+        VarSymbol f = operand == null ? null : thisField(operand);
+        if (f == null || !model.lazyFields.contains(f) || lazyLocals.containsKey(f) || !reads(i.thenpart, f)) {
+            return null;
+        }
+        return new LazyLocal(f, "lazy_" + model.fieldName(f), atomicTarget(operand), breakables.size());
+    }
+
+    /** The field e refers to if e is a field of this object (f or this.f), or null. */
+    private VarSymbol thisField(JCExpression e) {
+        e = TreeInfo.skipParens(e);
+        if (e instanceof JCIdent id && id.sym instanceof VarSymbol v && v.owner.kind == Kind.TYP
+                && !v.isStatic() && implicitThis((ClassSymbol) v.owner).expr().equals("this")) {
+            return v;
+        }
+        if (e instanceof JCFieldAccess fa && fa.sym instanceof VarSymbol v && !v.isStatic()
+                && TreeInfo.skipParens(fa.selected) instanceof JCIdent sel && sel.name == model.names._this) {
+            return v;
+        }
+        return null;
+    }
+
+    /** The Go local that e stands for inside a null guard, or null. */
+    private String lazyLocal(JCExpression e) {
+        if (lazyLocals.isEmpty()) {
+            return null;
+        }
+        VarSymbol f = thisField(e);
+        LazyLocal l = f == null ? null : lazyLocals.get(f);
+        return l == null ? null : l.name();
+    }
+
+    /** Whether tree reads field f, other than by assigning it. */
+    private static boolean reads(JCTree tree, VarSymbol f) {
+        boolean[] found = {false};
+        new TreeScanner() {
+            @Override
+            public void visitIdent(JCIdent id) {
+                found[0] |= id.sym == f;
+            }
+
+            @Override
+            public void visitSelect(JCFieldAccess fa) {
+                found[0] |= fa.sym == f;
+                super.visitSelect(fa);
+            }
+
+            @Override
+            public void visitAssign(JCAssign a) {
+                if (TreeInfo.symbol(TreeInfo.skipParens(a.lhs)) != f) {
+                    scan(a.lhs);
+                }
+                scan(a.rhs);
+            }
+        }.scan(tree);
+        return found[0];
+    }
+
+    /** Fails a break or continue that would leave a null guard building a lazy local. */
+    private void requireInsideLazyGuards(String what) {
+        for (LazyLocal l : lazyLocals.values()) {
+            if (l.breakDepth() == breakables.size()) {
+                throw new Unsupported(what + " out of the null guard of lazy field " + l.f().name);
+            }
+        }
+    }
+
+    private static boolean endsInJump(JCStatement s) {
+        if (s instanceof JCBlock b) {
+            return !b.stats.isEmpty() && endsInJump(b.stats.last());
+        }
+        return s instanceof JCReturn || s instanceof JCThrow || s instanceof JCBreak || s instanceof JCContinue;
+    }
+
     String lvalue(JCExpression e) {
         e = TreeInfo.skipParens(e);
+        String lazy = lazyLocal(e);
+        if (lazy != null) {
+            return lazy;
+        }
         switch (e) {
             case JCIdent id -> {
                 if (id.sym instanceof VarSymbol v) {
@@ -682,7 +797,7 @@ final class Body {
                         return staticField(v);
                     }
                     ImplicitThis it = implicitThis((ClassSymbol) v.owner);
-                    requireNonVolatile(v);
+                    requireNonAtomic(v);
                     return fieldLoc(it.expr, it.info, v);
                 }
                 throw new Unsupported("lvalue ident");
@@ -692,7 +807,7 @@ final class Body {
                 if (v.isStatic()) {
                     return staticField(v);
                 }
-                requireNonVolatile(v);
+                requireNonAtomic(v);
                 return fieldLoc(expr(fa.selected), classInfoOf(fa.selected.type), v);
             }
             case JCArrayAccess aa -> {
@@ -747,9 +862,16 @@ final class Body {
                 return newClass(nc);
             case JCNewArray na:
                 return newArray(na);
-            case JCAssign a:
+            case JCAssign a: {
+                String at = atomicTarget(a.lhs);
+                if (at != null) {
+                    String t = tmp();
+                    return "func() " + tr.goType(a.lhs.type) + " { " + t + " := " + exprTo(a.rhs, a.lhs.type)
+                            + "; " + at + ".Store(" + t + "); return " + t + " }()";
+                }
                 tr.requireFunc("java.Assign");
                 return "java.Assign(&" + lvalue(a.lhs) + ", " + exprTo(a.rhs, a.lhs.type) + ")";
+            }
             case JCAssignOp a: {
                 String lv = lvalue(a.lhs);
                 String p = tmp();
@@ -822,6 +944,10 @@ final class Body {
             if (v.isStatic()) {
                 return staticField(v);
             }
+            String lazy = lazyLocal(id);
+            if (lazy != null) {
+                return lazy;
+            }
             ImplicitThis it = implicitThis((ClassSymbol) v.owner);
             return fieldRef(it.expr, it.info, v);
         }
@@ -851,6 +977,10 @@ final class Body {
             if (v.isStatic()) {
                 return staticField(v);
             }
+            String lazy = lazyLocal(fa);
+            if (lazy != null) {
+                return lazy;
+            }
             return fieldRef(expr(fa.selected), classInfoOf(fa.selected.type), v);
         }
         throw new Unsupported("field access " + fa.sym);
@@ -879,7 +1009,7 @@ final class Body {
     /** A read of field v. */
     private String fieldRef(String recv, Model.ClassInfo recvInfo, VarSymbol v) {
         String f = fieldLoc(recv, recvInfo, v);
-        return tr.volatileType(v) != null ? f + ".Load()" : f;
+        return tr.atomicType(v) != null ? f + ".Load()" : f;
     }
 
     /** The location of field v, for assignment. */

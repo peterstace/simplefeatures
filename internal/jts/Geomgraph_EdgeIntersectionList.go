@@ -108,7 +108,7 @@ func (this *Geomgraph_EdgeIntersectionList) CreateSplitEdge_EdgeIntersection_Edg
 	if useIntPt1 {
 		pts[ipt] = ei1.coord
 	}
-	return Geomgraph_Edge_new_CoordinateArr_Label(pts, Geomgraph_Label_new_Label(this.edge.label))
+	return Geomgraph_Edge_new_CoordinateArr_Label(pts, Geomgraph_Label_new_Label(this.edge.label.Load()))
 }
 func (this *Geomgraph_EdgeIntersectionList) Print_PrintStream(out *java.PrintStream) {
 	out.Println_String(jlit_145)

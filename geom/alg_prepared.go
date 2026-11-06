@@ -9,6 +9,8 @@ import "github.com/peterstace/simplefeatures/internal/jts"
 // prepared geometry caches spatial indices and other structures so that
 // repeated predicate evaluations (e.g. [PreparedGeometry.Intersects],
 // [PreparedGeometry.Contains]) against different test geometries are fast.
+//
+// It is safe for concurrent use by multiple goroutines.
 type PreparedGeometry struct {
 	prep jts.GeomPrep_PreparedGeometry
 }

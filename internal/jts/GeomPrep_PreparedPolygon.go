@@ -5,6 +5,7 @@ package jts
 import (
 	"github.com/peterstace/simplefeatures/internal/jts/java"
 	"sync"
+	"sync/atomic"
 	"unsafe"
 )
 
@@ -12,8 +13,8 @@ import (
 type GeomPrep_PreparedPolygon struct {
 	GeomPrep_BasicPreparedGeometry
 	isRectangle  bool
-	segIntFinder *Noding_FastSegmentSetIntersectionFinder
-	pia          AlgorithmLocate_PointOnGeometryLocator
+	segIntFinder atomic.Pointer[Noding_FastSegmentSetIntersectionFinder]
+	pia          java.AtomicRef[AlgorithmLocate_PointOnGeometryLocator]
 }
 
 func (this *GeomPrep_PreparedPolygon) JClass_GeomPrep_PreparedPolygon() *GeomPrep_PreparedPolygon {
@@ -62,26 +63,26 @@ func GeomPrep_PreparedPolygon_new(poly Geom_Polygonal) *GeomPrep_PreparedPolygon
 	return this
 }
 func (this *GeomPrep_PreparedPolygon) GeomPrep_PreparedPolygon_init(poly Geom_Polygonal) {
-	this.segIntFinder = nil
-	this.pia = nil
+	this.segIntFinder.Store(nil)
+	this.pia.Store(nil)
 	this.GeomPrep_BasicPreparedGeometry.GeomPrep_BasicPreparedGeometry_init(Geom_Geometry_fromAny(poly))
 	this.isRectangle = this.GetGeometry().IsRectangle()
 }
 func (this *GeomPrep_PreparedPolygon) GetIntersectionFinder() *Noding_FastSegmentSetIntersectionFinder {
 	this.jmon_.Lock()
 	defer this.jmon_.Unlock()
-	if this.segIntFinder == nil {
-		this.segIntFinder = Noding_FastSegmentSetIntersectionFinder_new(java.AnyTo[java.Collection](Noding_SegmentStringUtil_extractSegmentStrings(this.GetGeometry())))
+	if this.segIntFinder.Load() == nil {
+		this.segIntFinder.Store(Noding_FastSegmentSetIntersectionFinder_new(java.AnyTo[java.Collection](Noding_SegmentStringUtil_extractSegmentStrings(this.GetGeometry()))))
 	}
-	return this.segIntFinder
+	return this.segIntFinder.Load()
 }
 func (this *GeomPrep_PreparedPolygon) GetPointLocator() AlgorithmLocate_PointOnGeometryLocator {
 	this.jmon_.Lock()
 	defer this.jmon_.Unlock()
-	if this.pia == nil {
-		this.pia = java.AnyTo[AlgorithmLocate_PointOnGeometryLocator](java.Ref(AlgorithmLocate_IndexedPointInAreaLocator_new(this.GetGeometry())))
+	if this.pia.Load() == nil {
+		this.pia.Store(java.AnyTo[AlgorithmLocate_PointOnGeometryLocator](java.Ref(AlgorithmLocate_IndexedPointInAreaLocator_new(this.GetGeometry()))))
 	}
-	return this.pia
+	return this.pia.Load()
 }
 func (this *GeomPrep_PreparedPolygon) Intersects_Geometry_impl(g *Geom_Geometry) bool {
 	if !this.EnvelopesIntersect_Geometry(g) {

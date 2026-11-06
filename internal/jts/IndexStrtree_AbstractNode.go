@@ -12,7 +12,7 @@ type IndexStrtree_AbstractNode struct {
 	jkind_          int32
 	jhash_          int32
 	childBoundables *java.ArrayList
-	bounds          any
+	bounds          java.AtomicRef[any]
 	level           int32
 }
 
@@ -67,12 +67,12 @@ const IndexStrtree_AbstractNode_serialVersionUID int64 = int64(64937221859095737
 
 func (this *IndexStrtree_AbstractNode) IndexStrtree_AbstractNode_init() {
 	this.childBoundables = java.ArrayList_new()
-	this.bounds = nil
+	this.bounds.Store(nil)
 
 }
 func (this *IndexStrtree_AbstractNode) IndexStrtree_AbstractNode_init_int(level int32) {
 	this.childBoundables = java.ArrayList_new()
-	this.bounds = nil
+	this.bounds.Store(nil)
 
 	this.level = level
 }
@@ -80,10 +80,10 @@ func (this *IndexStrtree_AbstractNode) GetChildBoundables() java.List {
 	return java.AnyTo[java.List](java.Ref(this.childBoundables))
 }
 func (this *IndexStrtree_AbstractNode) GetBounds() any {
-	if this.bounds == nil {
-		this.bounds = this.ComputeBounds()
+	if this.bounds.Load() == nil {
+		this.bounds.Store(this.ComputeBounds())
 	}
-	return this.bounds
+	return this.bounds.Load()
 }
 func (this *IndexStrtree_AbstractNode) GetLevel() int32 {
 	return this.level
@@ -95,7 +95,7 @@ func (this *IndexStrtree_AbstractNode) IsEmpty() bool {
 	return this.childBoundables.IsEmpty()
 }
 func (this *IndexStrtree_AbstractNode) AddChildBoundable_Boundable(childBoundable IndexStrtree_Boundable) {
-	Util_Assert_isTrue_boolean((this.bounds == nil))
+	Util_Assert_isTrue_boolean((this.bounds.Load() == nil))
 	this.childBoundables.Add_Object(childBoundable)
 }
 func (this *IndexStrtree_AbstractNode) SetChildBoundables_ArrayList(childBoundables *java.ArrayList) {

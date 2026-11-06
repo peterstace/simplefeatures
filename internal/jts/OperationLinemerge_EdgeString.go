@@ -12,7 +12,7 @@ type OperationLinemerge_EdgeString struct {
 	jhash_        int32
 	factory       *Geom_GeometryFactory
 	directedEdges java.List
-	coordinates   []*Geom_Coordinate
+	coordinates   java.AtomicRef[[]*Geom_Coordinate]
 }
 
 func (this *OperationLinemerge_EdgeString) JClass_OperationLinemerge_EdgeString() *OperationLinemerge_EdgeString {
@@ -47,7 +47,7 @@ func OperationLinemerge_EdgeString_new(factory *Geom_GeometryFactory) *Operation
 }
 func (this *OperationLinemerge_EdgeString) OperationLinemerge_EdgeString_init(factory *Geom_GeometryFactory) {
 	this.directedEdges = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
-	this.coordinates = nil
+	this.coordinates.Store(nil)
 
 	this.factory = factory
 }
@@ -55,7 +55,8 @@ func (this *OperationLinemerge_EdgeString) Add_LineMergeDirectedEdge(directedEdg
 	this.directedEdges.Add_Object(Planargraph_GraphComponent_toAny((*Planargraph_GraphComponent)(unsafe.Pointer(directedEdge))))
 }
 func (this *OperationLinemerge_EdgeString) getCoordinates() []*Geom_Coordinate {
-	if this.coordinates == nil {
+	if this.coordinates.Load() == nil {
+		var lazy_coordinates []*Geom_Coordinate
 		var forwardDirectedEdges int32 = int32(0)
 		var reverseDirectedEdges int32 = int32(0)
 		var coordinateList *Geom_CoordinateList = Geom_CoordinateList_new()
@@ -71,12 +72,13 @@ func (this *OperationLinemerge_EdgeString) getCoordinates() []*Geom_Coordinate {
 				coordinateList.Add_CoordinateArr_boolean_boolean((OperationLinemerge_LineMergeEdge_downcast((*Planargraph_GraphComponent)(unsafe.Pointer(directedEdge.GetEdge())))).GetLine().GetCoordinates_impl(), false, directedEdge.GetEdgeDirection())
 			}
 		}
-		this.coordinates = coordinateList.ToCoordinateArray()
+		lazy_coordinates = coordinateList.ToCoordinateArray()
 		if reverseDirectedEdges > forwardDirectedEdges {
-			Geom_CoordinateArrays_reverse(this.coordinates)
+			Geom_CoordinateArrays_reverse(lazy_coordinates)
 		}
+		this.coordinates.Store(lazy_coordinates)
 	}
-	return this.coordinates
+	return this.coordinates.Load()
 }
 func (this *OperationLinemerge_EdgeString) ToLineString() *Geom_LineString {
 	return this.factory.CreateLineString_CoordinateArr(this.getCoordinates())

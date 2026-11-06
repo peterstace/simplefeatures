@@ -4,6 +4,7 @@ package jts
 
 import (
 	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"sync/atomic"
 )
 
 // org.locationtech.jts.index.chain.MonotoneChain
@@ -12,7 +13,7 @@ type IndexChain_MonotoneChain struct {
 	pts     []*Geom_Coordinate
 	start   int32
 	end     int32
-	env     *Geom_Envelope
+	env     atomic.Pointer[Geom_Envelope]
 	context any
 	id      int32
 }
@@ -48,7 +49,7 @@ func IndexChain_MonotoneChain_new(pts []*Geom_Coordinate, start int32, end int32
 	return this
 }
 func (this *IndexChain_MonotoneChain) IndexChain_MonotoneChain_init(pts []*Geom_Coordinate, start int32, end int32, context any) {
-	this.env = nil
+	this.env.Store(nil)
 	this.context = nil
 
 	this.pts = pts
@@ -71,15 +72,17 @@ func (this *IndexChain_MonotoneChain) GetEnvelope() *Geom_Envelope {
 	return this.GetEnvelope_double(float64(0.0))
 }
 func (this *IndexChain_MonotoneChain) GetEnvelope_double(expansionDistance float64) *Geom_Envelope {
-	if this.env == nil {
+	if this.env.Load() == nil {
+		var lazy_env *Geom_Envelope
 		var p0 *Geom_Coordinate = this.pts[this.start]
 		var p1 *Geom_Coordinate = this.pts[this.end]
-		this.env = Geom_Envelope_new_Coordinate_Coordinate(p0, p1)
+		lazy_env = Geom_Envelope_new_Coordinate_Coordinate(p0, p1)
 		if expansionDistance > float64(0.0) {
-			this.env.ExpandBy_double(expansionDistance)
+			lazy_env.ExpandBy_double(expansionDistance)
 		}
+		this.env.Store(lazy_env)
 	}
-	return this.env
+	return this.env.Load()
 }
 func (this *IndexChain_MonotoneChain) GetStartIndex() int32 {
 	return this.start

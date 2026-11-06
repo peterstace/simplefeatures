@@ -4,6 +4,7 @@ package jts
 
 import (
 	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"sync/atomic"
 	"unsafe"
 )
 
@@ -213,7 +214,7 @@ type Noding_NodeVertexIterator struct {
 	nodeList     *Noding_SegmentNodeList
 	edge         *Noding_NodedSegmentString
 	nodeIt       java.Iterator
-	currNode     *Noding_SegmentNode
+	currNode     atomic.Pointer[Noding_SegmentNode]
 	nextNode     *Noding_SegmentNode
 	currSegIndex int32
 }
@@ -249,7 +250,7 @@ func Noding_NodeVertexIterator_new(nodeList *Noding_SegmentNodeList) *Noding_Nod
 	return this
 }
 func (this *Noding_NodeVertexIterator) Noding_NodeVertexIterator_init(nodeList *Noding_SegmentNodeList) {
-	this.currNode = nil
+	this.currNode.Store(nil)
 	this.nextNode = nil
 	this.currSegIndex = int32(0)
 
@@ -265,22 +266,24 @@ func (this *Noding_NodeVertexIterator) HasNext() bool {
 	return true
 }
 func (this *Noding_NodeVertexIterator) Next() any {
-	if this.currNode == nil {
-		this.currNode = this.nextNode
-		this.currSegIndex = this.currNode.segmentIndex
+	if this.currNode.Load() == nil {
+		var lazy_currNode *Noding_SegmentNode
+		lazy_currNode = this.nextNode
+		this.currSegIndex = lazy_currNode.segmentIndex
 		this.readNextNode()
-		return java.Ref(this.currNode)
+		this.currNode.Store(lazy_currNode)
+		return java.Ref(lazy_currNode)
 	}
 	if this.nextNode == nil {
 		return nil
 	}
-	if this.nextNode.segmentIndex == this.currNode.segmentIndex {
-		this.currNode = this.nextNode
-		this.currSegIndex = this.currNode.segmentIndex
+	if this.nextNode.segmentIndex == this.currNode.Load().segmentIndex {
+		this.currNode.Store(this.nextNode)
+		this.currSegIndex = this.currNode.Load().segmentIndex
 		this.readNextNode()
-		return java.Ref(this.currNode)
+		return java.Ref(this.currNode.Load())
 	}
-	if this.nextNode.segmentIndex > this.currNode.segmentIndex {
+	if this.nextNode.segmentIndex > this.currNode.Load().segmentIndex {
 	}
 	return nil
 }

@@ -4,13 +4,14 @@ package jts
 
 import (
 	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"sync/atomic"
 	"unsafe"
 )
 
 // org.locationtech.jts.operation.union.InputExtracter
 type OperationUnion_InputExtracter struct {
 	jhash_      int32
-	geomFactory *Geom_GeometryFactory
+	geomFactory atomic.Pointer[Geom_GeometryFactory]
 	polygons    java.List
 	lines       java.List
 	points      java.List
@@ -48,7 +49,7 @@ func OperationUnion_InputExtracter_new() *OperationUnion_InputExtracter {
 	return this
 }
 func (this *OperationUnion_InputExtracter) OperationUnion_InputExtracter_init() {
-	this.geomFactory = nil
+	this.geomFactory.Store(nil)
 	this.polygons = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
 	this.lines = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
 	this.points = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
@@ -72,7 +73,7 @@ func (this *OperationUnion_InputExtracter) GetDimension() int32 {
 	return this.dimension
 }
 func (this *OperationUnion_InputExtracter) GetFactory() *Geom_GeometryFactory {
-	return this.geomFactory
+	return this.geomFactory.Load()
 }
 func (this *OperationUnion_InputExtracter) GetExtract_int(dim int32) java.List {
 	{
@@ -95,8 +96,8 @@ func (this *OperationUnion_InputExtracter) add_Collection(geoms java.Collection)
 	}
 }
 func (this *OperationUnion_InputExtracter) add_Geometry(geom *Geom_Geometry) {
-	if this.geomFactory == nil {
-		this.geomFactory = geom.GetFactory()
+	if this.geomFactory.Load() == nil {
+		this.geomFactory.Store(geom.GetFactory())
 	}
 	geom.Apply_GeometryFilter(java.AnyTo[Geom_GeometryFilter](java.Ref(this)))
 }

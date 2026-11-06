@@ -12,12 +12,14 @@ import com.sun.tools.javac.code.Types;
 import com.sun.tools.javac.tree.JCTree;
 import com.sun.tools.javac.tree.JCTree.JCClassDecl;
 import com.sun.tools.javac.tree.JCTree.JCCompilationUnit;
+import com.sun.tools.javac.tree.TreeInfo;
 import com.sun.tools.javac.tree.TreeScanner;
 import com.sun.tools.javac.util.Context;
 import com.sun.tools.javac.util.Names;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -38,6 +40,12 @@ final class Model {
     final Map<ClassSymbol, JCCompilationUnit> unitOf = new HashMap<>();
     private final Map<String, ClassSymbol> goNameOwners = new HashMap<>();
     private final Map<MethodSymbol, MethodSymbol> rootMemo = new HashMap<>();
+
+    /**
+     * Instance fields that are filled on first use: assigned under an
+     * "if (f == null)" guard. See computeLazyFields.
+     */
+    final Set<VarSymbol> lazyFields = new HashSet<>();
 
     /**
      * Whether the runtime declares a Go method on a JDK interface type (given
@@ -186,6 +194,7 @@ final class Model {
         computeMarkers();
         computeCaptures();
         computeMonitors();
+        computeLazyFields();
         for (ClassInfo c : classes.values()) {
             if (c.test && c.superInfo != null && !c.superInfo.test) {
                 markInMain(c);
@@ -641,6 +650,71 @@ final class Model {
                 }
             }.scan(c.decl);
         }
+    }
+
+    /**
+     * Finds the fields that are filled on first use. JTS fills them without a
+     * lock, so they are read and written atomically: an object shared between
+     * goroutines, such as a prepared geometry, may fill them from several at
+     * once.
+     */
+    private void computeLazyFields() {
+        for (ClassInfo c : classes.values()) {
+            new TreeScanner() {
+                @Override
+                public void visitIf(JCTree.JCIf tree) {
+                    VarSymbol f = nullGuardedField(tree.cond);
+                    if (f != null && assigns(tree.thenpart, f)) {
+                        lazyFields.add(f);
+                    }
+                    super.visitIf(tree);
+                }
+            }.scan(c.decl);
+        }
+    }
+
+    /** The JTS instance field f if cond is "f == null", or null. */
+    VarSymbol nullGuardedField(JCTree.JCExpression cond) {
+        JCTree.JCExpression operand = nullGuardOperand(cond);
+        if (operand == null) {
+            return null;
+        }
+        Symbol s = TreeInfo.symbol(operand);
+        if (s instanceof VarSymbol v && v.owner.kind == Kind.TYP && !v.isStatic()
+                && (v.flags() & Flags.FINAL) == 0 && isJts(v.owner)) {
+            return v;
+        }
+        return null;
+    }
+
+    /** The expression x if cond is "x == null" or "null == x", or null. */
+    static JCTree.JCExpression nullGuardOperand(JCTree.JCExpression cond) {
+        cond = TreeInfo.skipParens(cond);
+        if (!(cond instanceof JCTree.JCBinary b) || b.getTag() != JCTree.Tag.EQ) {
+            return null;
+        }
+        if (TreeInfo.isNull(b.rhs)) {
+            return TreeInfo.skipParens(b.lhs);
+        }
+        if (TreeInfo.isNull(b.lhs)) {
+            return TreeInfo.skipParens(b.rhs);
+        }
+        return null;
+    }
+
+    /** Whether tree assigns field f. */
+    static boolean assigns(JCTree tree, VarSymbol f) {
+        boolean[] found = {false};
+        new TreeScanner() {
+            @Override
+            public void visitAssign(JCTree.JCAssign a) {
+                if (TreeInfo.symbol(TreeInfo.skipParens(a.lhs)) == f) {
+                    found[0] = true;
+                }
+                super.visitAssign(a);
+            }
+        }.scan(tree);
+        return found[0];
     }
 
     // ---------------------------------------------------------------------

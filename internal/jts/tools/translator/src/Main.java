@@ -212,6 +212,7 @@ public final class Main {
         for (String pkg : List.of("math", "sync", "testing", "unsafe")) {
             IMPORTS.put(pkg, Pattern.compile("(?<![\\w.\"])" + pkg + "\\."));
         }
+        IMPORTS.put("sync/atomic", Pattern.compile("(?<![\\w.\"])atomic\\."));
         IMPORTS.put("github.com/peterstace/simplefeatures/internal/jts/java",
                 Pattern.compile("(?<![\\w.\"])java\\."));
         IMPORTS.put("github.com/peterstace/simplefeatures/internal/jts/junit",

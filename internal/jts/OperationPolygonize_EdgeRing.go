@@ -4,6 +4,7 @@ package jts
 
 import (
 	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"sync/atomic"
 	"unsafe"
 )
 
@@ -13,9 +14,9 @@ type OperationPolygonize_EdgeRing struct {
 	factory       *Geom_GeometryFactory
 	deList        java.List
 	ring          *Geom_LinearRing
-	locator       *AlgorithmLocate_IndexedPointInAreaLocator
-	ringPts       []*Geom_Coordinate
-	holes         java.List
+	locator       atomic.Pointer[AlgorithmLocate_IndexedPointInAreaLocator]
+	ringPts       java.AtomicRef[[]*Geom_Coordinate]
+	holes         java.AtomicRef[java.List]
 	shell         *OperationPolygonize_EdgeRing
 	isHole        bool
 	isValid       bool
@@ -57,7 +58,7 @@ func OperationPolygonize_EdgeRing_new(factory *Geom_GeometryFactory) *OperationP
 func (this *OperationPolygonize_EdgeRing) OperationPolygonize_EdgeRing_init(factory *Geom_GeometryFactory) {
 	this.deList = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
 	this.ring = nil
-	this.ringPts = nil
+	this.ringPts.Store(nil)
 	this.isValid = false
 	this.isProcessed = false
 	this.isIncludedSet = false
@@ -129,27 +130,27 @@ func (this *OperationPolygonize_EdgeRing) ComputeHole() {
 	this.isHole = Algorithm_Orientation_isCCW_CoordinateArr(ring.GetCoordinates_impl())
 }
 func (this *OperationPolygonize_EdgeRing) AddHole_LinearRing(hole *Geom_LinearRing) {
-	if this.holes == nil {
-		this.holes = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	if this.holes.Load() == nil {
+		this.holes.Store(java.AnyTo[java.List](java.Ref(java.ArrayList_new())))
 	}
-	this.holes.Add_Object(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(hole))))
+	this.holes.Load().Add_Object(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(hole))))
 }
 func (this *OperationPolygonize_EdgeRing) AddHole_EdgeRing(holeER *OperationPolygonize_EdgeRing) {
 	holeER.SetShell_EdgeRing(this)
 	var hole *Geom_LinearRing = holeER.GetRing()
-	if this.holes == nil {
-		this.holes = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	if this.holes.Load() == nil {
+		this.holes.Store(java.AnyTo[java.List](java.Ref(java.ArrayList_new())))
 	}
-	this.holes.Add_Object(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(hole))))
+	this.holes.Load().Add_Object(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(hole))))
 }
 func (this *OperationPolygonize_EdgeRing) GetPolygon() *Geom_Polygon {
 	var holeLR []*Geom_LinearRing = nil
-	if this.holes != nil {
-		holeLR = make([]*Geom_LinearRing, this.holes.Size())
+	if this.holes.Load() != nil {
+		holeLR = make([]*Geom_LinearRing, this.holes.Load().Size())
 		{
 			var i int32 = int32(0)
-			for ; i < this.holes.Size(); i++ {
-				holeLR[i] = Geom_LinearRing_fromAny(this.holes.Get_int(i))
+			for ; i < this.holes.Load().Size(); i++ {
+				holeLR[i] = Geom_LinearRing_fromAny(this.holes.Load().Get_int(i))
 			}
 		}
 	}
@@ -161,7 +162,7 @@ func (this *OperationPolygonize_EdgeRing) IsValid() bool {
 }
 func (this *OperationPolygonize_EdgeRing) ComputeValid() {
 	this.getCoordinates()
-	if int32(len(this.ringPts)) <= int32(3) {
+	if int32(len(this.ringPts.Load())) <= int32(3) {
 		this.isValid = false
 		return
 	}
@@ -179,10 +180,10 @@ func (this *OperationPolygonize_EdgeRing) SetIncluded_boolean(isIncluded bool) {
 	this.isIncludedSet = true
 }
 func (this *OperationPolygonize_EdgeRing) getLocator() AlgorithmLocate_PointOnGeometryLocator {
-	if this.locator == nil {
-		this.locator = AlgorithmLocate_IndexedPointInAreaLocator_new((*Geom_Geometry)(unsafe.Pointer(this.GetRing())))
+	if this.locator.Load() == nil {
+		this.locator.Store(AlgorithmLocate_IndexedPointInAreaLocator_new((*Geom_Geometry)(unsafe.Pointer(this.GetRing()))))
 	}
-	return java.AnyTo[AlgorithmLocate_PointOnGeometryLocator](java.Ref(this.locator))
+	return java.AnyTo[AlgorithmLocate_PointOnGeometryLocator](java.Ref(this.locator.Load()))
 }
 func (this *OperationPolygonize_EdgeRing) Locate_Coordinate(pt *Geom_Coordinate) int32 {
 	return this.getLocator().Locate_Coordinate(pt)
@@ -209,20 +210,20 @@ func (this *OperationPolygonize_EdgeRing) isPointInOrOut_EdgeRing(ring *Operatio
 	return false
 }
 func (this *OperationPolygonize_EdgeRing) getCoordinates() []*Geom_Coordinate {
-	if this.ringPts == nil {
+	if this.ringPts.Load() == nil {
 		var coordList *Geom_CoordinateList = Geom_CoordinateList_new()
 		for jt0 := this.deList.Iterator(); jt0.HasNext(); {
 			var de *OperationPolygonize_PolygonizeDirectedEdge = OperationPolygonize_PolygonizeDirectedEdge_fromAny(jt0.Next())
 			var edge *OperationPolygonize_PolygonizeEdge = OperationPolygonize_PolygonizeEdge_downcast((*Planargraph_GraphComponent)(unsafe.Pointer(de.GetEdge())))
 			OperationPolygonize_EdgeRing_addEdge(edge.GetLine().GetCoordinates_impl(), de.GetEdgeDirection(), coordList)
 		}
-		this.ringPts = coordList.ToCoordinateArray()
+		this.ringPts.Store(coordList.ToCoordinateArray())
 	}
-	return this.ringPts
+	return this.ringPts.Load()
 }
 func (this *OperationPolygonize_EdgeRing) GetLineString() *Geom_LineString {
 	this.getCoordinates()
-	return this.factory.CreateLineString_CoordinateArr(this.ringPts)
+	return this.factory.CreateLineString_CoordinateArr(this.ringPts.Load())
 }
 func (this *OperationPolygonize_EdgeRing) GetRing() *Geom_LinearRing {
 	var jret *Geom_LinearRing
@@ -233,7 +234,7 @@ func (this *OperationPolygonize_EdgeRing) GetRing() *Geom_LinearRing {
 	this.getCoordinates()
 	java.Try(func() int {
 		{
-			this.ring = this.factory.CreateLinearRing_CoordinateArr(this.ringPts)
+			this.ring = this.factory.CreateLinearRing_CoordinateArr(this.ringPts.Load())
 		}
 		return 0
 	}, func(jex any) (int, bool) {

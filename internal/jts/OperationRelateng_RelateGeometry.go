@@ -4,6 +4,7 @@ package jts
 
 import (
 	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"sync/atomic"
 	"unsafe"
 )
 
@@ -14,9 +15,9 @@ type OperationRelateng_RelateGeometry struct {
 	isPrepared       bool
 	geomEnv          *Geom_Envelope
 	geomDim          int32
-	uniquePoints     java.Set
+	uniquePoints     java.AtomicRef[java.Set]
 	boundaryNodeRule Algorithm_BoundaryNodeRule
-	locator          *OperationRelateng_RelatePointLocator
+	locator          atomic.Pointer[OperationRelateng_RelatePointLocator]
 	elementId        int32
 	hasPoints        bool
 	hasLines         bool
@@ -233,10 +234,10 @@ func (this *OperationRelateng_RelateGeometry) HasEdges() bool {
 	return (this.hasLines || this.hasAreas)
 }
 func (this *OperationRelateng_RelateGeometry) getLocator() *OperationRelateng_RelatePointLocator {
-	if this.locator == nil {
-		this.locator = OperationRelateng_RelatePointLocator_new_Geometry_boolean_BoundaryNodeRule(this.geom, this.isPrepared, this.boundaryNodeRule)
+	if this.locator.Load() == nil {
+		this.locator.Store(OperationRelateng_RelatePointLocator_new_Geometry_boolean_BoundaryNodeRule(this.geom, this.isPrepared, this.boundaryNodeRule))
 	}
-	return this.locator
+	return this.locator.Load()
 }
 func (this *OperationRelateng_RelateGeometry) IsNodeInArea_Coordinate_Geometry(nodePt *Geom_Coordinate, parentPolygonal *Geom_Geometry) bool {
 	var loc int32 = this.getLocator().LocateNodeWithDim_Coordinate_Geometry(nodePt, parentPolygonal)
@@ -274,10 +275,10 @@ func (this *OperationRelateng_RelateGeometry) HasBoundary() bool {
 	return this.getLocator().HasBoundary()
 }
 func (this *OperationRelateng_RelateGeometry) GetUniquePoints() java.Set {
-	if this.uniquePoints == nil {
-		this.uniquePoints = this.createUniquePoints()
+	if this.uniquePoints.Load() == nil {
+		this.uniquePoints.Store(this.createUniquePoints())
 	}
-	return this.uniquePoints
+	return this.uniquePoints.Load()
 }
 func (this *OperationRelateng_RelateGeometry) createUniquePoints() java.Set {
 	var pts java.List = GeomUtil_ComponentCoordinateExtracter_getCoordinates(this.geom)

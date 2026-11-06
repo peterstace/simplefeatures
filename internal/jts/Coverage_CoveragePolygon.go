@@ -4,6 +4,7 @@ package jts
 
 import (
 	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"sync/atomic"
 	"unsafe"
 )
 
@@ -12,7 +13,7 @@ type Coverage_CoveragePolygon struct {
 	jhash_  int32
 	polygon *Geom_Polygon
 	polyEnv *Geom_Envelope
-	locator *AlgorithmLocate_IndexedPointInAreaLocator
+	locator atomic.Pointer[AlgorithmLocate_IndexedPointInAreaLocator]
 }
 
 func (this *Coverage_CoveragePolygon) JClass_Coverage_CoveragePolygon() *Coverage_CoveragePolygon {
@@ -64,8 +65,8 @@ func (this *Coverage_CoveragePolygon) Contains_Coordinate(p *Geom_Coordinate) bo
 	return (int32(0) == pia.Locate_Coordinate(p))
 }
 func (this *Coverage_CoveragePolygon) getLocator() AlgorithmLocate_PointOnGeometryLocator {
-	if this.locator == nil {
-		this.locator = AlgorithmLocate_IndexedPointInAreaLocator_new((*Geom_Geometry)(unsafe.Pointer(this.polygon)))
+	if this.locator.Load() == nil {
+		this.locator.Store(AlgorithmLocate_IndexedPointInAreaLocator_new((*Geom_Geometry)(unsafe.Pointer(this.polygon))))
 	}
-	return java.AnyTo[AlgorithmLocate_PointOnGeometryLocator](java.Ref(this.locator))
+	return java.AnyTo[AlgorithmLocate_PointOnGeometryLocator](java.Ref(this.locator.Load()))
 }

@@ -4,6 +4,7 @@ package jts
 
 import (
 	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"sync/atomic"
 	"unsafe"
 )
 
@@ -205,7 +206,7 @@ func (this *Coverage_CoveragePolygonValidator) createInvalidLines_List(rings jav
 // org.locationtech.jts.coverage.CoveragePolygonValidator$CoverageRingSegment
 type Coverage_CoveragePolygonValidator_CoverageRingSegment struct {
 	Geom_LineSegment
-	ringForward  *Coverage_CoverageRing
+	ringForward  atomic.Pointer[Coverage_CoverageRing]
 	indexForward int32
 	ringOpp      *Coverage_CoverageRing
 	indexOpp     int32
@@ -255,7 +256,7 @@ func Coverage_CoveragePolygonValidator_CoverageRingSegment_new(p0 *Geom_Coordina
 	return this
 }
 func (this *Coverage_CoveragePolygonValidator_CoverageRingSegment) Coverage_CoveragePolygonValidator_CoverageRingSegment_init(p0 *Geom_Coordinate, p1 *Geom_Coordinate, ring *Coverage_CoverageRing, index int32) {
-	this.ringForward = nil
+	this.ringForward.Store(nil)
 	this.indexForward = int32(-1)
 	this.ringOpp = nil
 	this.indexOpp = int32(-1)
@@ -265,7 +266,7 @@ func (this *Coverage_CoveragePolygonValidator_CoverageRingSegment) Coverage_Cove
 		this.ringOpp = ring
 		this.indexOpp = index
 	} else {
-		this.ringForward = ring
+		this.ringForward.Store(ring)
 		this.indexForward = index
 	}
 }
@@ -284,20 +285,22 @@ func (this *Coverage_CoveragePolygonValidator_CoverageRingSegment) Match_Coverag
 	if isInvalid {
 		return
 	}
-	if this.ringForward == nil {
-		this.ringForward = seg.ringForward
+	if this.ringForward.Load() == nil {
+		var lazy_ringForward *Coverage_CoverageRing
+		lazy_ringForward = seg.ringForward.Load()
 		this.indexForward = seg.indexForward
+		this.ringForward.Store(lazy_ringForward)
 	} else {
 		this.ringOpp = seg.ringOpp
 		this.indexOpp = seg.indexOpp
 	}
-	this.ringForward.MarkMatched_int(this.indexForward)
+	this.ringForward.Load().MarkMatched_int(this.indexForward)
 	this.ringOpp.MarkMatched_int(this.indexOpp)
 }
 func (this *Coverage_CoveragePolygonValidator_CoverageRingSegment) checkInvalid_CoverageRingSegment(seg *Coverage_CoveragePolygonValidator_CoverageRingSegment) bool {
-	if (this.ringForward != nil) && (seg.ringForward != nil) {
-		this.ringForward.MarkInvalid_int(this.indexForward)
-		seg.ringForward.MarkInvalid_int(seg.indexForward)
+	if (this.ringForward.Load() != nil) && (seg.ringForward.Load() != nil) {
+		this.ringForward.Load().MarkInvalid_int(this.indexForward)
+		seg.ringForward.Load().MarkInvalid_int(seg.indexForward)
 		return true
 	}
 	if (this.ringOpp != nil) && (seg.ringOpp != nil) {

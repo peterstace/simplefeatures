@@ -4,6 +4,7 @@ package jts
 
 import (
 	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"sync/atomic"
 	"unsafe"
 )
 
@@ -11,7 +12,7 @@ import (
 type Geomgraph_GraphComponent struct {
 	jkind_       int32
 	jhash_       int32
-	label        *Geomgraph_Label
+	label        atomic.Pointer[Geomgraph_Label]
 	isInResult   bool
 	isCovered    bool
 	isCoveredSet bool
@@ -79,13 +80,13 @@ func (this *Geomgraph_GraphComponent) Geomgraph_GraphComponent_init_Label(label 
 	this.isCoveredSet = false
 	this.isVisited = false
 
-	this.label = label
+	this.label.Store(label)
 }
 func (this *Geomgraph_GraphComponent) GetLabel() *Geomgraph_Label {
-	return this.label
+	return this.label.Load()
 }
 func (this *Geomgraph_GraphComponent) SetLabel_Label(label *Geomgraph_Label) {
-	this.label = label
+	this.label.Store(label)
 }
 func (this *Geomgraph_GraphComponent) SetInResult_boolean(isInResult bool) {
 	this.isInResult = isInResult
@@ -110,7 +111,7 @@ func (this *Geomgraph_GraphComponent) SetVisited_boolean(isVisited bool) {
 	this.isVisited = isVisited
 }
 func (this *Geomgraph_GraphComponent) UpdateIM_IntersectionMatrix(im *Geom_IntersectionMatrix) {
-	Util_Assert_isTrue_boolean_String((this.label.GetGeometryCount() >= int32(2)), jlit_150)
+	Util_Assert_isTrue_boolean_String((this.label.Load().GetGeometryCount() >= int32(2)), jlit_150)
 	this.ComputeIM_IntersectionMatrix(im)
 }
 func (this *Geomgraph_GraphComponent) ComputeIM_IntersectionMatrix(a0 *Geom_IntersectionMatrix) {

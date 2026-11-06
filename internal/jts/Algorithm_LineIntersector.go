@@ -14,7 +14,7 @@ type Algorithm_LineIntersector struct {
 	result         int32
 	inputLines     [][]*Geom_Coordinate
 	intPt          []*Geom_Coordinate
-	intLineIndex   [][]int32
+	intLineIndex   java.AtomicRef[[][]int32]
 	isProper       bool
 	pa             *Geom_Coordinate
 	pb             *Geom_Coordinate
@@ -170,8 +170,8 @@ func (this *Algorithm_LineIntersector) GetIntersection_int(intIndex int32) *Geom
 	return this.intPt[intIndex]
 }
 func (this *Algorithm_LineIntersector) ComputeIntLineIndex() {
-	if this.intLineIndex == nil {
-		this.intLineIndex = java.NewArray2[int32](int32(2), int32(2))
+	if this.intLineIndex.Load() == nil {
+		this.intLineIndex.Store(java.NewArray2[int32](int32(2), int32(2)))
 		this.ComputeIntLineIndex_int(int32(0))
 		this.ComputeIntLineIndex_int(int32(1))
 	}
@@ -212,21 +212,21 @@ func (this *Algorithm_LineIntersector) IsProper() bool {
 }
 func (this *Algorithm_LineIntersector) GetIntersectionAlongSegment_int_int(segmentIndex int32, intIndex int32) *Geom_Coordinate {
 	this.ComputeIntLineIndex()
-	return this.intPt[this.intLineIndex[segmentIndex][intIndex]]
+	return this.intPt[this.intLineIndex.Load()[segmentIndex][intIndex]]
 }
 func (this *Algorithm_LineIntersector) GetIndexAlongSegment_int_int(segmentIndex int32, intIndex int32) int32 {
 	this.ComputeIntLineIndex()
-	return this.intLineIndex[segmentIndex][intIndex]
+	return this.intLineIndex.Load()[segmentIndex][intIndex]
 }
 func (this *Algorithm_LineIntersector) ComputeIntLineIndex_int(segmentIndex int32) {
 	var dist0 float64 = this.GetEdgeDistance_int_int(segmentIndex, int32(0))
 	var dist1 float64 = this.GetEdgeDistance_int_int(segmentIndex, int32(1))
 	if dist0 > dist1 {
-		this.intLineIndex[segmentIndex][int32(0)] = int32(0)
-		this.intLineIndex[segmentIndex][int32(1)] = int32(1)
+		this.intLineIndex.Load()[segmentIndex][int32(0)] = int32(0)
+		this.intLineIndex.Load()[segmentIndex][int32(1)] = int32(1)
 	} else {
-		this.intLineIndex[segmentIndex][int32(0)] = int32(1)
-		this.intLineIndex[segmentIndex][int32(1)] = int32(0)
+		this.intLineIndex.Load()[segmentIndex][int32(0)] = int32(1)
+		this.intLineIndex.Load()[segmentIndex][int32(1)] = int32(0)
 	}
 }
 func (this *Algorithm_LineIntersector) GetEdgeDistance_int_int(segmentIndex int32, intIndex int32) float64 {

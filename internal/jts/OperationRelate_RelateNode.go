@@ -60,7 +60,7 @@ func (this *OperationRelate_RelateNode) OperationRelate_RelateNode_init(coord *G
 	this.Geomgraph_Node.Geomgraph_Node_init(coord, edges)
 }
 func (this *OperationRelate_RelateNode) ComputeIM_IntersectionMatrix_impl(im *Geom_IntersectionMatrix) {
-	im.SetAtLeastIfValid_int_int_int(this.label.GetLocation_int(int32(0)), this.label.GetLocation_int(int32(1)), int32(0))
+	im.SetAtLeastIfValid_int_int_int(this.label.Load().GetLocation_int(int32(0)), this.label.Load().GetLocation_int(int32(1)), int32(0))
 }
 func (this *OperationRelate_RelateNode) UpdateIMFromEdges_IntersectionMatrix(im *Geom_IntersectionMatrix) {
 	(OperationRelate_EdgeEndBundleStar_downcast((*Geomgraph_EdgeEndStar)(unsafe.Pointer(this.edges)))).UpdateIM_IntersectionMatrix(im)

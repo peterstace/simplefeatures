@@ -4,6 +4,7 @@ package jts
 
 import (
 	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"sync/atomic"
 	"unsafe"
 )
 
@@ -11,7 +12,7 @@ import (
 type OperationLinemerge_LineSequencer struct {
 	jhash_            int32
 	graph             *OperationLinemerge_LineMergeGraph
-	factory           *Geom_GeometryFactory
+	factory           atomic.Pointer[Geom_GeometryFactory]
 	lineCount         int32
 	isRun             bool
 	sequencedGeometry *Geom_Geometry
@@ -50,7 +51,7 @@ func OperationLinemerge_LineSequencer_new() *OperationLinemerge_LineSequencer {
 }
 func (this *OperationLinemerge_LineSequencer) OperationLinemerge_LineSequencer_init() {
 	this.graph = OperationLinemerge_LineMergeGraph_new()
-	this.factory = Geom_GeometryFactory_new()
+	this.factory.Store(Geom_GeometryFactory_new())
 	this.lineCount = int32(0)
 	this.isRun = false
 	this.sequencedGeometry = nil
@@ -155,8 +156,8 @@ func (this *OperationLinemerge_LineSequencer) Add_Geometry(geometry *Geom_Geomet
 	geometry.Apply_GeometryComponentFilter(java.AnyTo[Geom_GeometryComponentFilter](java.Ref(OperationLinemerge_LineSequencer_1_new(this))))
 }
 func (this *OperationLinemerge_LineSequencer) addLine_LineString(lineString *Geom_LineString) {
-	if this.factory == nil {
-		this.factory = lineString.GetFactory()
+	if this.factory.Load() == nil {
+		this.factory.Store(lineString.GetFactory())
 	}
 	this.graph.AddEdge_LineString(lineString)
 	this.lineCount++
@@ -311,9 +312,9 @@ func (this *OperationLinemerge_LineSequencer) buildSequencedGeometry_List(sequen
 		}
 	}
 	if lines.Size() == int32(0) {
-		return (*Geom_Geometry)(unsafe.Pointer(this.factory.CreateMultiLineString_LineStringArr(make([]*Geom_LineString, int32(0)))))
+		return (*Geom_Geometry)(unsafe.Pointer(this.factory.Load().CreateMultiLineString_LineStringArr(make([]*Geom_LineString, int32(0)))))
 	}
-	return this.factory.BuildGeometry_Collection(java.AnyTo[java.Collection](lines))
+	return this.factory.Load().BuildGeometry_Collection(java.AnyTo[java.Collection](lines))
 }
 
 // org.locationtech.jts.operation.linemerge.LineSequencer$1

@@ -12,7 +12,7 @@ type OperationValid_IndexedNestedPolygonTester struct {
 	jhash_    int32
 	multiPoly *Geom_MultiPolygon
 	index     Index_SpatialIndex
-	locators  []*AlgorithmLocate_IndexedPointInAreaLocator
+	locators  java.AtomicRef[[]*AlgorithmLocate_IndexedPointInAreaLocator]
 	nestedPt  *Geom_Coordinate
 }
 
@@ -82,13 +82,13 @@ func (this *OperationValid_IndexedNestedPolygonTester) loadIndex() {
 	}
 }
 func (this *OperationValid_IndexedNestedPolygonTester) getLocator_int(polyIndex int32) *AlgorithmLocate_IndexedPointInAreaLocator {
-	if this.locators == nil {
-		this.locators = make([]*AlgorithmLocate_IndexedPointInAreaLocator, this.multiPoly.GetNumGeometries_impl())
+	if this.locators.Load() == nil {
+		this.locators.Store(make([]*AlgorithmLocate_IndexedPointInAreaLocator, this.multiPoly.GetNumGeometries_impl()))
 	}
-	var locator *AlgorithmLocate_IndexedPointInAreaLocator = this.locators[polyIndex]
+	var locator *AlgorithmLocate_IndexedPointInAreaLocator = this.locators.Load()[polyIndex]
 	if locator == nil {
 		locator = AlgorithmLocate_IndexedPointInAreaLocator_new(this.multiPoly.GetGeometryN_int_impl(polyIndex))
-		this.locators[polyIndex] = locator
+		this.locators.Load()[polyIndex] = locator
 	}
 	return locator
 }

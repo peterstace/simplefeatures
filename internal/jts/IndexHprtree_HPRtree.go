@@ -5,6 +5,7 @@ package jts
 import (
 	"github.com/peterstace/simplefeatures/internal/jts/java"
 	"sync"
+	"sync/atomic"
 )
 
 // org.locationtech.jts.index.hprtree.HPRtree
@@ -19,7 +20,7 @@ type IndexHprtree_HPRtree struct {
 	nodeBounds      []float64
 	itemBounds      []float64
 	itemValues      []any
-	isBuilt         java.VolatileBool
+	isBuilt         atomic.Bool
 }
 
 func (this *IndexHprtree_HPRtree) JClass_IndexHprtree_HPRtree() *IndexHprtree_HPRtree { return this }

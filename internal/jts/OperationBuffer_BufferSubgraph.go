@@ -4,6 +4,7 @@ package jts
 
 import (
 	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"sync/atomic"
 	"unsafe"
 )
 
@@ -14,7 +15,7 @@ type OperationBuffer_BufferSubgraph struct {
 	dirEdgeList    java.List
 	nodes          java.List
 	rightMostCoord *Geom_Coordinate
-	env            *Geom_Envelope
+	env            atomic.Pointer[Geom_Envelope]
 }
 
 func (this *OperationBuffer_BufferSubgraph) JClass_OperationBuffer_BufferSubgraph() *OperationBuffer_BufferSubgraph {
@@ -51,7 +52,7 @@ func (this *OperationBuffer_BufferSubgraph) OperationBuffer_BufferSubgraph_init(
 	this.dirEdgeList = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
 	this.nodes = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
 	this.rightMostCoord = nil
-	this.env = nil
+	this.env.Store(nil)
 
 	this.finder = OperationBuffer_RightmostEdgeFinder_new()
 }
@@ -62,7 +63,7 @@ func (this *OperationBuffer_BufferSubgraph) GetNodes() java.List {
 	return this.nodes
 }
 func (this *OperationBuffer_BufferSubgraph) GetEnvelope() *Geom_Envelope {
-	if this.env == nil {
+	if this.env.Load() == nil {
 		var edgeEnv *Geom_Envelope = Geom_Envelope_new()
 		{
 			var it java.Iterator = this.dirEdgeList.Iterator()
@@ -77,9 +78,9 @@ func (this *OperationBuffer_BufferSubgraph) GetEnvelope() *Geom_Envelope {
 				}
 			}
 		}
-		this.env = edgeEnv
+		this.env.Store(edgeEnv)
 	}
-	return this.env
+	return this.env.Load()
 }
 func (this *OperationBuffer_BufferSubgraph) GetRightmostCoordinate() *Geom_Coordinate {
 	return this.rightMostCoord

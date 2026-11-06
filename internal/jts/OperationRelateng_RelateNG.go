@@ -4,6 +4,7 @@ package jts
 
 import (
 	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"sync/atomic"
 	"unsafe"
 )
 
@@ -12,7 +13,7 @@ type OperationRelateng_RelateNG struct {
 	jhash_           int32
 	boundaryNodeRule Algorithm_BoundaryNodeRule
 	geomA            *OperationRelateng_RelateGeometry
-	edgeMutualInt    *Noding_MCIndexSegmentSetMutualIntersector
+	edgeMutualInt    atomic.Pointer[Noding_MCIndexSegmentSetMutualIntersector]
 }
 
 func (this *OperationRelateng_RelateNG) JClass_OperationRelateng_RelateNG() *OperationRelateng_RelateNG {
@@ -328,7 +329,7 @@ func (this *OperationRelateng_RelateNG) computeEdgesAll_List_Envelope_EdgeSegmen
 	edgeInt.Process_EdgeSegmentIntersector(intersector)
 }
 func (this *OperationRelateng_RelateNG) computeEdgesMutual_List_Envelope_EdgeSegmentIntersector(edgesB java.List, envInt *Geom_Envelope, intersector *OperationRelateng_EdgeSegmentIntersector) {
-	if this.edgeMutualInt == nil {
+	if this.edgeMutualInt.Load() == nil {
 		var envExtract *Geom_Envelope = func() *Geom_Envelope {
 			if this.geomA.IsPrepared() {
 				return nil
@@ -336,7 +337,7 @@ func (this *OperationRelateng_RelateNG) computeEdgesMutual_List_Envelope_EdgeSeg
 			return envInt
 		}()
 		var edgesA java.List = this.geomA.ExtractSegmentStrings_boolean_Envelope(true, envExtract)
-		this.edgeMutualInt = Noding_MCIndexSegmentSetMutualIntersector_new_Collection_Envelope(java.AnyTo[java.Collection](edgesA), envExtract)
+		this.edgeMutualInt.Store(Noding_MCIndexSegmentSetMutualIntersector_new_Collection_Envelope(java.AnyTo[java.Collection](edgesA), envExtract))
 	}
-	this.edgeMutualInt.Process_Collection_SegmentIntersector(java.AnyTo[java.Collection](edgesB), java.AnyTo[Noding_SegmentIntersector](java.Ref(intersector)))
+	this.edgeMutualInt.Load().Process_Collection_SegmentIntersector(java.AnyTo[java.Collection](edgesB), java.AnyTo[Noding_SegmentIntersector](java.Ref(intersector)))
 }

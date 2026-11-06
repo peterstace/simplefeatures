@@ -5,13 +5,14 @@ package jts
 import (
 	"github.com/peterstace/simplefeatures/internal/jts/java"
 	"sync"
+	"sync/atomic"
 	"unsafe"
 )
 
 // org.locationtech.jts.geom.prep.PreparedLineString
 type GeomPrep_PreparedLineString struct {
 	GeomPrep_BasicPreparedGeometry
-	segIntFinder *Noding_FastSegmentSetIntersectionFinder
+	segIntFinder atomic.Pointer[Noding_FastSegmentSetIntersectionFinder]
 }
 
 func (this *GeomPrep_PreparedLineString) JClass_GeomPrep_PreparedLineString() *GeomPrep_PreparedLineString {
@@ -60,16 +61,16 @@ func GeomPrep_PreparedLineString_new(line Geom_Lineal) *GeomPrep_PreparedLineStr
 	return this
 }
 func (this *GeomPrep_PreparedLineString) GeomPrep_PreparedLineString_init(line Geom_Lineal) {
-	this.segIntFinder = nil
+	this.segIntFinder.Store(nil)
 	this.GeomPrep_BasicPreparedGeometry.GeomPrep_BasicPreparedGeometry_init(Geom_Geometry_fromAny(line))
 }
 func (this *GeomPrep_PreparedLineString) GetIntersectionFinder() *Noding_FastSegmentSetIntersectionFinder {
 	this.jmon_.Lock()
 	defer this.jmon_.Unlock()
-	if this.segIntFinder == nil {
-		this.segIntFinder = Noding_FastSegmentSetIntersectionFinder_new(java.AnyTo[java.Collection](Noding_SegmentStringUtil_extractSegmentStrings(this.GetGeometry())))
+	if this.segIntFinder.Load() == nil {
+		this.segIntFinder.Store(Noding_FastSegmentSetIntersectionFinder_new(java.AnyTo[java.Collection](Noding_SegmentStringUtil_extractSegmentStrings(this.GetGeometry()))))
 	}
-	return this.segIntFinder
+	return this.segIntFinder.Load()
 }
 func (this *GeomPrep_PreparedLineString) Intersects_Geometry_impl(g *Geom_Geometry) bool {
 	if !this.EnvelopesIntersect_Geometry(g) {

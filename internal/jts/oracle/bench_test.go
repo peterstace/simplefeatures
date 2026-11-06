@@ -100,3 +100,44 @@ func BenchmarkOverlay(b *testing.B) {
 		})
 	}
 }
+
+// BenchmarkPrepared times geom's prepared predicates. The first call on a
+// prepared geometry builds its indexes, so "first" times Prepare plus one
+// call, and the others time calls on a geometry that is already prepared.
+// The polygon argument to Intersects doesn't have any vertex inside the
+// prepared polygon, so the call goes through the segment index.
+func BenchmarkPrepared(b *testing.B) {
+	for _, n := range []int{100, 1000, 10000} {
+		sa, sb := sfPolygon(wavy(0, 0, n)), sfPolygon(wavy(0.5, 0.3, n))
+		pt := sf.NewPointXY(0.1, 0.1).AsGeometry()
+		b.Run(fmt.Sprintf("first/intersects/n=%d", n), func(b *testing.B) {
+			for i := 0; i < b.N; i++ {
+				p, err := sf.Prepare(sa)
+				if err != nil {
+					b.Fatal(err)
+				}
+				if _, err := p.Intersects(sb); err != nil {
+					b.Fatal(err)
+				}
+			}
+		})
+		p, err := sf.Prepare(sa)
+		if err != nil {
+			b.Fatal(err)
+		}
+		b.Run(fmt.Sprintf("intersects/n=%d", n), func(b *testing.B) {
+			for i := 0; i < b.N; i++ {
+				if _, err := p.Intersects(sb); err != nil {
+					b.Fatal(err)
+				}
+			}
+		})
+		b.Run(fmt.Sprintf("contains-point/n=%d", n), func(b *testing.B) {
+			for i := 0; i < b.N; i++ {
+				if _, err := p.Contains(pt); err != nil {
+					b.Fatal(err)
+				}
+			}
+		})
+	}
+}

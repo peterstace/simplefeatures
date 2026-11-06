@@ -4,6 +4,7 @@ package jts
 
 import (
 	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"sync/atomic"
 	"unsafe"
 )
 
@@ -14,7 +15,7 @@ type OperationOverlayng_OverlayEdgeRing struct {
 	ring      *Geom_LinearRing
 	isHole    bool
 	ringPts   []*Geom_Coordinate
-	locator   *AlgorithmLocate_IndexedPointInAreaLocator
+	locator   atomic.Pointer[AlgorithmLocate_IndexedPointInAreaLocator]
 	shell     *OperationOverlayng_OverlayEdgeRing
 	holes     java.List
 }
@@ -123,10 +124,10 @@ func (this *OperationOverlayng_OverlayEdgeRing) FindEdgeRingContaining_List(erLi
 	return minContainingRing
 }
 func (this *OperationOverlayng_OverlayEdgeRing) getLocator() AlgorithmLocate_PointOnGeometryLocator {
-	if this.locator == nil {
-		this.locator = AlgorithmLocate_IndexedPointInAreaLocator_new((*Geom_Geometry)(unsafe.Pointer(this.GetRing())))
+	if this.locator.Load() == nil {
+		this.locator.Store(AlgorithmLocate_IndexedPointInAreaLocator_new((*Geom_Geometry)(unsafe.Pointer(this.GetRing()))))
 	}
-	return java.AnyTo[AlgorithmLocate_PointOnGeometryLocator](java.Ref(this.locator))
+	return java.AnyTo[AlgorithmLocate_PointOnGeometryLocator](java.Ref(this.locator.Load()))
 }
 func (this *OperationOverlayng_OverlayEdgeRing) Locate_Coordinate(pt *Geom_Coordinate) int32 {
 	return this.getLocator().Locate_Coordinate(pt)

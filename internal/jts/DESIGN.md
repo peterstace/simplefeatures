@@ -43,7 +43,7 @@ port, and requires identical output.
 `tools/setup.sh` puts JTS 1.20.0 sources, compiled JTS classes, and the JUnit
 jars needed to type-check the JTS tests in `tools/.cache` (not checked in).
 
-All Go code builds with Go 1.18, the version `go.mod` declares.
+All Go code builds with Go 1.19, the version `go.mod` declares.
 
 ## Translation Model
 
@@ -227,8 +227,17 @@ geometries and spatial indexes, which build their indexes lazily.
   any other object gets one from a table keyed by identity.
 - Java monitors are reentrant and Go mutexes are not. No JTS method locks a
   monitor it already holds.
-- A `volatile` field is a `java.VolatileBool` or `java.VolatilePtr`, which read
-  and write atomically. The volatile fields guard lazily built indexes.
+- Two kinds of field are read and written atomically: `volatile` fields, and
+  fields that a method fills on first use under an `if (f == null)` guard. JTS
+  fills the second kind, such as geometry envelopes and STR-tree node bounds,
+  without a lock, so goroutines sharing an object may fill one at the same
+  time. Each computes the same value. A field becomes an `atomic.Bool`, an
+  `atomic.Pointer`, or a `java.AtomicRef` when Go represents its type as an
+  interface or a slice.
+- A null guard whose block also reads the field builds the value in a local,
+  and stores it when the block ends or returns, so other goroutines never see
+  it half built. `MonotoneChain`, for one, expands its envelope after creating
+  it.
 
 ### Static Fields
 

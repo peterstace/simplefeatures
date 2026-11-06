@@ -4,13 +4,14 @@ package jts
 
 import (
 	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"sync/atomic"
 	"unsafe"
 )
 
 // org.locationtech.jts.index.kdtree.KdTree
 type IndexKdtree_KdTree struct {
 	jhash_        int32
-	root          *IndexKdtree_KdNode
+	root          atomic.Pointer[IndexKdtree_KdNode]
 	numberOfNodes int64
 	tolerance     float64
 }
@@ -42,7 +43,7 @@ func IndexKdtree_KdTree_new() *IndexKdtree_KdTree {
 	return this
 }
 func (this *IndexKdtree_KdTree) IndexKdtree_KdTree_init() {
-	this.root = nil
+	this.root.Store(nil)
 	this.IndexKdtree_KdTree_init_double(float64(0.0))
 }
 func IndexKdtree_KdTree_new_double(tolerance float64) *IndexKdtree_KdTree {
@@ -51,7 +52,7 @@ func IndexKdtree_KdTree_new_double(tolerance float64) *IndexKdtree_KdTree {
 	return this
 }
 func (this *IndexKdtree_KdTree) IndexKdtree_KdTree_init_double(tolerance float64) {
-	this.root = nil
+	this.root.Store(nil)
 
 	this.tolerance = tolerance
 }
@@ -81,10 +82,10 @@ func IndexKdtree_KdTree_toCoordinates_Collection_boolean(kdnodes java.Collection
 	return coord.ToCoordinateArray()
 }
 func (this *IndexKdtree_KdTree) GetRoot() *IndexKdtree_KdNode {
-	return this.root
+	return this.root.Load()
 }
 func (this *IndexKdtree_KdTree) IsEmpty() bool {
-	if this.root == nil {
+	if this.root.Load() == nil {
 		return true
 	}
 	return false
@@ -93,9 +94,11 @@ func (this *IndexKdtree_KdTree) Insert_Coordinate(p *Geom_Coordinate) *IndexKdtr
 	return this.Insert_Coordinate_Object(p, nil)
 }
 func (this *IndexKdtree_KdTree) Insert_Coordinate_Object(p *Geom_Coordinate, data any) *IndexKdtree_KdNode {
-	if this.root == nil {
-		this.root = IndexKdtree_KdNode_new_Coordinate_Object(p, data)
-		return this.root
+	if this.root.Load() == nil {
+		var lazy_root *IndexKdtree_KdNode
+		lazy_root = IndexKdtree_KdNode_new_Coordinate_Object(p, data)
+		this.root.Store(lazy_root)
+		return lazy_root
 	}
 	if this.tolerance > float64(int32(0)) {
 		var matchNode *IndexKdtree_KdNode = this.findBestMatchNode_Coordinate(p)
@@ -112,8 +115,8 @@ func (this *IndexKdtree_KdTree) findBestMatchNode_Coordinate(p *Geom_Coordinate)
 	return visitor.GetNode()
 }
 func (this *IndexKdtree_KdTree) insertExact_Coordinate_Object(p *Geom_Coordinate, data any) *IndexKdtree_KdNode {
-	var currentNode *IndexKdtree_KdNode = this.root
-	var leafNode *IndexKdtree_KdNode = this.root
+	var currentNode *IndexKdtree_KdNode = this.root.Load()
+	var leafNode *IndexKdtree_KdNode = this.root.Load()
 	var isXLevel bool = true
 	var isLessThan bool = true
 	for currentNode != nil {
@@ -147,7 +150,7 @@ func (this *IndexKdtree_KdTree) insertExact_Coordinate_Object(p *Geom_Coordinate
 }
 func (this *IndexKdtree_KdTree) Query_Envelope_KdNodeVisitor(queryEnv *Geom_Envelope, visitor IndexKdtree_KdNodeVisitor) {
 	var queryStack java.Deque = java.AnyTo[java.Deque](java.Ref(java.ArrayDeque_new()))
-	var currentNode *IndexKdtree_KdNode = this.root
+	var currentNode *IndexKdtree_KdNode = this.root.Load()
 	var isXLevel bool = true
 	for true {
 		if currentNode != nil {
@@ -193,7 +196,7 @@ func (this *IndexKdtree_KdTree) Query_Envelope_List(queryEnv *Geom_Envelope, res
 	this.Query_Envelope_KdNodeVisitor(queryEnv, java.AnyTo[IndexKdtree_KdNodeVisitor](java.Ref(IndexKdtree_KdTree_1_new(this, result))))
 }
 func (this *IndexKdtree_KdTree) Query_Coordinate(queryPt *Geom_Coordinate) *IndexKdtree_KdNode {
-	var currentNode *IndexKdtree_KdNode = this.root
+	var currentNode *IndexKdtree_KdNode = this.root.Load()
 	var isXLevel bool = true
 	for currentNode != nil {
 		if currentNode.GetCoordinate().Equals2D_Coordinate(queryPt) {
@@ -210,7 +213,7 @@ func (this *IndexKdtree_KdTree) Query_Coordinate(queryPt *Geom_Coordinate) *Inde
 	return nil
 }
 func (this *IndexKdtree_KdTree) Depth() int32 {
-	return this.depthNode_KdNode(this.root)
+	return this.depthNode_KdNode(this.root.Load())
 }
 func (this *IndexKdtree_KdTree) depthNode_KdNode(currentNode *IndexKdtree_KdNode) int32 {
 	if currentNode == nil {
@@ -226,7 +229,7 @@ func (this *IndexKdtree_KdTree) depthNode_KdNode(currentNode *IndexKdtree_KdNode
 	}()))
 }
 func (this *IndexKdtree_KdTree) Size() int32 {
-	return this.sizeNode_KdNode(this.root)
+	return this.sizeNode_KdNode(this.root.Load())
 }
 func (this *IndexKdtree_KdTree) sizeNode_KdNode(currentNode *IndexKdtree_KdNode) int32 {
 	if currentNode == nil {

@@ -4,6 +4,7 @@ package jts
 
 import (
 	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"sync/atomic"
 	"unsafe"
 )
 
@@ -13,10 +14,10 @@ type OperationRelateng_RelatePointLocator struct {
 	geom           *Geom_Geometry
 	isPrepared     bool
 	boundaryRule   Algorithm_BoundaryNodeRule
-	adjEdgeLocator *OperationRelateng_AdjacentEdgeLocator
-	points         java.Set
-	lines          java.List
-	polygons       java.List
+	adjEdgeLocator atomic.Pointer[OperationRelateng_AdjacentEdgeLocator]
+	points         java.AtomicRef[java.Set]
+	lines          java.AtomicRef[java.List]
+	polygons       java.AtomicRef[java.List]
 	polyLocator    []AlgorithmLocate_PointOnGeometryLocator
 	lineBoundary   *OperationRelateng_LinearBoundary
 	isEmpty        bool
@@ -72,17 +73,17 @@ func (this *OperationRelateng_RelatePointLocator) OperationRelateng_RelatePointL
 func (this *OperationRelateng_RelatePointLocator) init_Geometry(geom *Geom_Geometry) {
 	this.isEmpty = geom.IsEmpty()
 	this.extractElements_Geometry(geom)
-	if this.lines != nil {
-		this.lineBoundary = OperationRelateng_LinearBoundary_new(this.lines, this.boundaryRule)
+	if this.lines.Load() != nil {
+		this.lineBoundary = OperationRelateng_LinearBoundary_new(this.lines.Load(), this.boundaryRule)
 	}
-	if this.polygons != nil {
+	if this.polygons.Load() != nil {
 		this.polyLocator = func() []AlgorithmLocate_PointOnGeometryLocator {
 			if this.isPrepared {
-				return java.MapSlice(make([]*AlgorithmLocate_IndexedPointInAreaLocator, this.polygons.Size()), func(x *AlgorithmLocate_IndexedPointInAreaLocator) AlgorithmLocate_PointOnGeometryLocator {
+				return java.MapSlice(make([]*AlgorithmLocate_IndexedPointInAreaLocator, this.polygons.Load().Size()), func(x *AlgorithmLocate_IndexedPointInAreaLocator) AlgorithmLocate_PointOnGeometryLocator {
 					return java.AnyTo[AlgorithmLocate_PointOnGeometryLocator](java.Ref(x))
 				})
 			}
-			return java.MapSlice(make([]*AlgorithmLocate_SimplePointInAreaLocator, this.polygons.Size()), func(x *AlgorithmLocate_SimplePointInAreaLocator) AlgorithmLocate_PointOnGeometryLocator {
+			return java.MapSlice(make([]*AlgorithmLocate_SimplePointInAreaLocator, this.polygons.Load().Size()), func(x *AlgorithmLocate_SimplePointInAreaLocator) AlgorithmLocate_PointOnGeometryLocator {
 				return java.AnyTo[AlgorithmLocate_PointOnGeometryLocator](java.Ref(x))
 			})
 		}()
@@ -118,28 +119,28 @@ func (this *OperationRelateng_RelatePointLocator) extractElements_Geometry(geom 
 	}
 }
 func (this *OperationRelateng_RelatePointLocator) addPoint_Point(pt *Geom_Point) {
-	if this.points == nil {
-		this.points = java.AnyTo[java.Set](java.Ref(java.HashSet_new()))
+	if this.points.Load() == nil {
+		this.points.Store(java.AnyTo[java.Set](java.Ref(java.HashSet_new())))
 	}
-	this.points.Add_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(pt.GetCoordinate_impl()))))
+	this.points.Load().Add_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(pt.GetCoordinate_impl()))))
 }
 func (this *OperationRelateng_RelatePointLocator) addLine_LineString(line *Geom_LineString) {
-	if this.lines == nil {
-		this.lines = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	if this.lines.Load() == nil {
+		this.lines.Store(java.AnyTo[java.List](java.Ref(java.ArrayList_new())))
 	}
-	this.lines.Add_Object(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(line))))
+	this.lines.Load().Add_Object(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(line))))
 }
 func (this *OperationRelateng_RelatePointLocator) addPolygonal_Geometry(polygonal *Geom_Geometry) {
-	if this.polygons == nil {
-		this.polygons = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	if this.polygons.Load() == nil {
+		this.polygons.Store(java.AnyTo[java.List](java.Ref(java.ArrayList_new())))
 	}
-	this.polygons.Add_Object(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(polygonal))))
+	this.polygons.Load().Add_Object(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(polygonal))))
 }
 func (this *OperationRelateng_RelatePointLocator) Locate_Coordinate(p *Geom_Coordinate) int32 {
 	return OperationRelateng_DimensionLocation_location(this.LocateWithDim_Coordinate(p))
 }
 func (this *OperationRelateng_RelatePointLocator) LocateLineEndWithDim_Coordinate(p *Geom_Coordinate) int32 {
-	if this.polygons != nil {
+	if this.polygons.Load() != nil {
 		var locPoly int32 = this.locateOnPolygons_Coordinate_boolean_Geometry(p, false, nil)
 		if locPoly != int32(2) {
 			return OperationRelateng_DimensionLocation_locationArea(locPoly)
@@ -172,19 +173,19 @@ func (this *OperationRelateng_RelatePointLocator) locateWithDim_Coordinate_boole
 	return dimLoc
 }
 func (this *OperationRelateng_RelatePointLocator) computeDimLocation_Coordinate_boolean_Geometry(p *Geom_Coordinate, isNode bool, parentPolygonal *Geom_Geometry) int32 {
-	if this.polygons != nil {
+	if this.polygons.Load() != nil {
 		var locPoly int32 = this.locateOnPolygons_Coordinate_boolean_Geometry(p, isNode, parentPolygonal)
 		if locPoly != int32(2) {
 			return OperationRelateng_DimensionLocation_locationArea(locPoly)
 		}
 	}
-	if this.lines != nil {
+	if this.lines.Load() != nil {
 		var locLine int32 = this.locateOnLines_Coordinate_boolean(p, isNode)
 		if locLine != int32(2) {
 			return OperationRelateng_DimensionLocation_locationLine(locLine)
 		}
 	}
-	if this.points != nil {
+	if this.points.Load() != nil {
 		var locPt int32 = this.locateOnPoints_Coordinate(p)
 		if locPt != int32(2) {
 			return OperationRelateng_DimensionLocation_locationPoint(locPt)
@@ -193,7 +194,7 @@ func (this *OperationRelateng_RelatePointLocator) computeDimLocation_Coordinate_
 	return int32(2)
 }
 func (this *OperationRelateng_RelatePointLocator) locateOnPoints_Coordinate(p *Geom_Coordinate) int32 {
-	if this.points.Contains_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(p)))) {
+	if this.points.Load().Contains_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(p)))) {
 		return int32(0)
 	}
 	return int32(2)
@@ -205,7 +206,7 @@ func (this *OperationRelateng_RelatePointLocator) locateOnLines_Coordinate_boole
 	if isNode {
 		return int32(0)
 	}
-	for jt0 := this.lines.Iterator(); jt0.HasNext(); {
+	for jt0 := this.lines.Load().Iterator(); jt0.HasNext(); {
 		var line *Geom_LineString = Geom_LineString_fromAny(jt0.Next())
 		var loc int32 = this.locateOnLine_Coordinate_boolean_LineString(p, isNode, line)
 		if loc != int32(2) {
@@ -228,7 +229,7 @@ func (this *OperationRelateng_RelatePointLocator) locateOnPolygons_Coordinate_bo
 	var numBdy int32 = int32(0)
 	{
 		var i int32 = int32(0)
-		for ; i < this.polygons.Size(); i++ {
+		for ; i < this.polygons.Load().Size(); i++ {
 			var loc int32 = this.locateOnPolygonal_Coordinate_boolean_Geometry_int(p, isNode, parentPolygonal, i)
 			if loc == int32(0) {
 				return int32(0)
@@ -242,16 +243,16 @@ func (this *OperationRelateng_RelatePointLocator) locateOnPolygons_Coordinate_bo
 		return int32(1)
 	} else {
 		if numBdy > int32(1) {
-			if this.adjEdgeLocator == nil {
-				this.adjEdgeLocator = OperationRelateng_AdjacentEdgeLocator_new(this.geom)
+			if this.adjEdgeLocator.Load() == nil {
+				this.adjEdgeLocator.Store(OperationRelateng_AdjacentEdgeLocator_new(this.geom))
 			}
-			return this.adjEdgeLocator.Locate_Coordinate(p)
+			return this.adjEdgeLocator.Load().Locate_Coordinate(p)
 		}
 	}
 	return int32(2)
 }
 func (this *OperationRelateng_RelatePointLocator) locateOnPolygonal_Coordinate_boolean_Geometry_int(p *Geom_Coordinate, isNode bool, parentPolygonal *Geom_Geometry, index int32) int32 {
-	var polygonal *Geom_Geometry = Geom_Geometry_fromAny(this.polygons.Get_int(index))
+	var polygonal *Geom_Geometry = Geom_Geometry_fromAny(this.polygons.Load().Get_int(index))
 	if isNode && (unsafe.Pointer(parentPolygonal) == unsafe.Pointer(polygonal)) {
 		return int32(1)
 	}
@@ -261,7 +262,7 @@ func (this *OperationRelateng_RelatePointLocator) locateOnPolygonal_Coordinate_b
 func (this *OperationRelateng_RelatePointLocator) getLocator_int(index int32) AlgorithmLocate_PointOnGeometryLocator {
 	var locator AlgorithmLocate_PointOnGeometryLocator = this.polyLocator[index]
 	if locator == nil {
-		var polygonal *Geom_Geometry = Geom_Geometry_fromAny(this.polygons.Get_int(index))
+		var polygonal *Geom_Geometry = Geom_Geometry_fromAny(this.polygons.Load().Get_int(index))
 		locator = func() AlgorithmLocate_PointOnGeometryLocator {
 			if this.isPrepared {
 				return java.AnyTo[AlgorithmLocate_PointOnGeometryLocator](java.Ref(AlgorithmLocate_IndexedPointInAreaLocator_new(polygonal)))

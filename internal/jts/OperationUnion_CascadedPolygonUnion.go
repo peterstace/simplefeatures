@@ -10,7 +10,7 @@ import (
 // org.locationtech.jts.operation.union.CascadedPolygonUnion
 type OperationUnion_CascadedPolygonUnion struct {
 	jhash_         int32
-	inputPolys     java.Collection
+	inputPolys     java.AtomicRef[java.Collection]
 	geomFactory    *Geom_GeometryFactory
 	unionFun       OperationUnion_UnionStrategy
 	countRemainder int32
@@ -70,12 +70,12 @@ func (this *OperationUnion_CascadedPolygonUnion) OperationUnion_CascadedPolygonU
 	this.countRemainder = int32(0)
 	this.countInput = int32(0)
 
-	this.inputPolys = polys
+	this.inputPolys.Store(polys)
 	this.unionFun = unionFun
-	if this.inputPolys == nil {
-		this.inputPolys = java.AnyTo[java.Collection](java.Ref(java.ArrayList_new()))
+	if this.inputPolys.Load() == nil {
+		this.inputPolys.Store(java.AnyTo[java.Collection](java.Ref(java.ArrayList_new())))
 	}
-	this.countInput = this.inputPolys.Size()
+	this.countInput = this.inputPolys.Load().Size()
 	this.countRemainder = this.countInput
 }
 func OperationUnion_CascadedPolygonUnion_union_Collection(polys java.Collection) *Geom_Geometry {
@@ -103,22 +103,22 @@ func OperationUnion_CascadedPolygonUnion_restrictToPolygons(g *Geom_Geometry) *G
 	return (*Geom_Geometry)(unsafe.Pointer(g.GetFactory().CreateMultiPolygon_PolygonArr(Geom_GeometryFactory_toPolygonArray(java.AnyTo[java.Collection](polygons)))))
 }
 func (this *OperationUnion_CascadedPolygonUnion) Union() *Geom_Geometry {
-	if this.inputPolys == nil {
+	if this.inputPolys.Load() == nil {
 		panic(java.Ref(java.IllegalStateException_new_String(jlit_373)))
 	}
-	if this.inputPolys.IsEmpty() {
+	if this.inputPolys.Load().IsEmpty() {
 		return nil
 	}
-	this.geomFactory = (Geom_Geometry_fromAny(this.inputPolys.Iterator().Next())).GetFactory()
+	this.geomFactory = (Geom_Geometry_fromAny(this.inputPolys.Load().Iterator().Next())).GetFactory()
 	var index *IndexStrtree_STRtree = IndexStrtree_STRtree_new_int(int32(4))
 	{
-		var i java.Iterator = this.inputPolys.Iterator()
+		var i java.Iterator = this.inputPolys.Load().Iterator()
 		for i.HasNext() {
 			var item *Geom_Geometry = Geom_Geometry_fromAny(i.Next())
 			index.Insert_Envelope_Object(item.GetEnvelopeInternal(), Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(item))))
 		}
 	}
-	this.inputPolys = nil
+	this.inputPolys.Store(nil)
 	var itemTree java.List = index.ItemsTree()
 	var unionAll *Geom_Geometry = this.unionTree_List(itemTree)
 	return unionAll

@@ -4,6 +4,7 @@ package jts
 
 import (
 	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"sync/atomic"
 	"unsafe"
 )
 
@@ -14,7 +15,7 @@ type Triangulate_VoronoiDiagramBuilder struct {
 	tolerance  float64
 	subdiv     *TriangulateQuadedge_QuadEdgeSubdivision
 	clipEnv    *Geom_Envelope
-	diagramEnv *Geom_Envelope
+	diagramEnv atomic.Pointer[Geom_Envelope]
 }
 
 func (this *Triangulate_VoronoiDiagramBuilder) JClass_Triangulate_VoronoiDiagramBuilder() *Triangulate_VoronoiDiagramBuilder {
@@ -51,7 +52,7 @@ func (this *Triangulate_VoronoiDiagramBuilder) Triangulate_VoronoiDiagramBuilder
 	this.tolerance = float64(0.0)
 	this.subdiv = nil
 	this.clipEnv = nil
-	this.diagramEnv = nil
+	this.diagramEnv.Store(nil)
 
 }
 func Triangulate_VoronoiDiagramBuilder_clipGeometryCollection(geom *Geom_Geometry, clipEnv *Geom_Envelope) *Geom_Geometry {
@@ -93,14 +94,16 @@ func (this *Triangulate_VoronoiDiagramBuilder) create() {
 	if this.subdiv != nil {
 		return
 	}
-	this.diagramEnv = this.clipEnv
-	if this.diagramEnv == nil {
-		this.diagramEnv = Triangulate_DelaunayTriangulationBuilder_envelope(this.siteCoords)
-		var expandBy float64 = this.diagramEnv.GetDiameter()
-		this.diagramEnv.ExpandBy_double(expandBy)
+	this.diagramEnv.Store(this.clipEnv)
+	if this.diagramEnv.Load() == nil {
+		var lazy_diagramEnv *Geom_Envelope
+		lazy_diagramEnv = Triangulate_DelaunayTriangulationBuilder_envelope(this.siteCoords)
+		var expandBy float64 = lazy_diagramEnv.GetDiameter()
+		lazy_diagramEnv.ExpandBy_double(expandBy)
+		this.diagramEnv.Store(lazy_diagramEnv)
 	}
 	var vertices java.List = Triangulate_DelaunayTriangulationBuilder_toVertices(this.siteCoords)
-	this.subdiv = TriangulateQuadedge_QuadEdgeSubdivision_new(this.diagramEnv, this.tolerance)
+	this.subdiv = TriangulateQuadedge_QuadEdgeSubdivision_new(this.diagramEnv.Load(), this.tolerance)
 	var triangulator *Triangulate_IncrementalDelaunayTriangulator = Triangulate_IncrementalDelaunayTriangulator_new(this.subdiv)
 	triangulator.ForceConvex_boolean(false)
 	triangulator.InsertSites_Collection(java.AnyTo[java.Collection](vertices))
@@ -112,5 +115,5 @@ func (this *Triangulate_VoronoiDiagramBuilder) GetSubdivision() *TriangulateQuad
 func (this *Triangulate_VoronoiDiagramBuilder) GetDiagram_GeometryFactory(geomFact *Geom_GeometryFactory) *Geom_Geometry {
 	this.create()
 	var polys *Geom_Geometry = this.subdiv.GetVoronoiDiagram_GeometryFactory(geomFact)
-	return Triangulate_VoronoiDiagramBuilder_clipGeometryCollection(polys, this.diagramEnv)
+	return Triangulate_VoronoiDiagramBuilder_clipGeometryCollection(polys, this.diagramEnv.Load())
 }

@@ -4,6 +4,7 @@ package jts
 
 import (
 	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"sync/atomic"
 	"unsafe"
 )
 
@@ -14,8 +15,8 @@ type OperationValid_PolygonRing struct {
 	shell        *OperationValid_PolygonRing
 	ring         *Geom_LinearRing
 	touchSetRoot *OperationValid_PolygonRing
-	touches      java.Map
-	selfNodes    *java.ArrayList
+	touches      java.AtomicRef[java.Map]
+	selfNodes    atomic.Pointer[java.ArrayList]
 }
 
 func (this *OperationValid_PolygonRing) JClass_OperationValid_PolygonRing() *OperationValid_PolygonRing {
@@ -50,8 +51,8 @@ func OperationValid_PolygonRing_new_LinearRing(ring *Geom_LinearRing) *Operation
 }
 func (this *OperationValid_PolygonRing) OperationValid_PolygonRing_init_LinearRing(ring *Geom_LinearRing) {
 	this.touchSetRoot = nil
-	this.touches = nil
-	this.selfNodes = nil
+	this.touches.Store(nil)
+	this.selfNodes.Store(nil)
 
 	this.ring = ring
 	this.id = int32(-1)
@@ -64,8 +65,8 @@ func OperationValid_PolygonRing_new_LinearRing_int_PolygonRing(ring *Geom_Linear
 }
 func (this *OperationValid_PolygonRing) OperationValid_PolygonRing_init_LinearRing_int_PolygonRing(ring *Geom_LinearRing, index int32, shell *OperationValid_PolygonRing) {
 	this.touchSetRoot = nil
-	this.touches = nil
-	this.selfNodes = nil
+	this.touches.Store(nil)
+	this.selfNodes.Store(nil)
 
 	this.ring = ring
 	this.id = index
@@ -139,31 +140,31 @@ func (this *OperationValid_PolygonRing) getTouchSetRoot() *OperationValid_Polygo
 	return this.touchSetRoot
 }
 func (this *OperationValid_PolygonRing) hasTouches() bool {
-	return ((this.touches != nil) && (!this.touches.IsEmpty()))
+	return ((this.touches.Load() != nil) && (!this.touches.Load().IsEmpty()))
 }
 func (this *OperationValid_PolygonRing) getTouches() java.Collection {
-	return this.touches.Values()
+	return this.touches.Load().Values()
 }
 func (this *OperationValid_PolygonRing) addTouch_PolygonRing_Coordinate(ring *OperationValid_PolygonRing, pt *Geom_Coordinate) {
-	if this.touches == nil {
-		this.touches = java.AnyTo[java.Map](java.Ref(java.HashMap_new()))
+	if this.touches.Load() == nil {
+		this.touches.Store(java.AnyTo[java.Map](java.Ref(java.HashMap_new())))
 	}
-	var touch *OperationValid_PolygonRingTouch = OperationValid_PolygonRingTouch_fromAny(this.touches.Get_Object(any(int32(ring.id))))
+	var touch *OperationValid_PolygonRingTouch = OperationValid_PolygonRingTouch_fromAny(this.touches.Load().Get_Object(any(int32(ring.id))))
 	if touch == nil {
-		this.touches.Put_Object_Object(any(int32(ring.id)), java.Ref(OperationValid_PolygonRingTouch_new(ring, pt)))
+		this.touches.Load().Put_Object_Object(any(int32(ring.id)), java.Ref(OperationValid_PolygonRingTouch_new(ring, pt)))
 	}
 }
 func (this *OperationValid_PolygonRing) AddSelfTouch_Coordinate_Coordinate_Coordinate_Coordinate_Coordinate(origin *Geom_Coordinate, e00 *Geom_Coordinate, e01 *Geom_Coordinate, e10 *Geom_Coordinate, e11 *Geom_Coordinate) {
-	if this.selfNodes == nil {
-		this.selfNodes = java.ArrayList_new()
+	if this.selfNodes.Load() == nil {
+		this.selfNodes.Store(java.ArrayList_new())
 	}
-	this.selfNodes.Add_Object(java.Ref(OperationValid_PolygonRingSelfNode_new(origin, e00, e01, e10, e11)))
+	this.selfNodes.Load().Add_Object(java.Ref(OperationValid_PolygonRingSelfNode_new(origin, e00, e01, e10, e11)))
 }
 func (this *OperationValid_PolygonRing) isOnlyTouch_PolygonRing_Coordinate(ring *OperationValid_PolygonRing, pt *Geom_Coordinate) bool {
-	if this.touches == nil {
+	if this.touches.Load() == nil {
 		return true
 	}
-	var touch *OperationValid_PolygonRingTouch = OperationValid_PolygonRingTouch_fromAny(this.touches.Get_Object(any(int32(ring.id))))
+	var touch *OperationValid_PolygonRingTouch = OperationValid_PolygonRingTouch_fromAny(this.touches.Load().Get_Object(any(int32(ring.id))))
 	if touch == nil {
 		return true
 	}
@@ -207,12 +208,12 @@ func (this *OperationValid_PolygonRing) scanForHoleCycle_PolygonRingTouch_Polygo
 	return nil
 }
 func (this *OperationValid_PolygonRing) FindInteriorSelfNode() *Geom_Coordinate {
-	if this.selfNodes == nil {
+	if this.selfNodes.Load() == nil {
 		return nil
 	}
 	var isCCW bool = Algorithm_Orientation_isCCW_CoordinateArr(this.ring.GetCoordinates_impl())
 	var isInteriorOnRight bool = (this.IsShell() != isCCW)
-	for jt0 := this.selfNodes.Iterator(); jt0.HasNext(); {
+	for jt0 := this.selfNodes.Load().Iterator(); jt0.HasNext(); {
 		var selfNode *OperationValid_PolygonRingSelfNode = OperationValid_PolygonRingSelfNode_fromAny(jt0.Next())
 		if !selfNode.IsExterior_boolean(isInteriorOnRight) {
 			return selfNode.GetCoordinate()

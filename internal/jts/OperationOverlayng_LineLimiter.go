@@ -4,13 +4,14 @@ package jts
 
 import (
 	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"sync/atomic"
 )
 
 // org.locationtech.jts.operation.overlayng.LineLimiter
 type OperationOverlayng_LineLimiter struct {
 	jhash_      int32
 	limitEnv    *Geom_Envelope
-	ptList      *Geom_CoordinateList
+	ptList      atomic.Pointer[Geom_CoordinateList]
 	lastOutside *Geom_Coordinate
 	sections    java.List
 }
@@ -53,7 +54,7 @@ func (this *OperationOverlayng_LineLimiter) OperationOverlayng_LineLimiter_init(
 }
 func (this *OperationOverlayng_LineLimiter) Limit_CoordinateArr(pts []*Geom_Coordinate) java.List {
 	this.lastOutside = nil
-	this.ptList = nil
+	this.ptList.Store(nil)
 	this.sections = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
 	{
 		var i int32 = int32(0)
@@ -74,7 +75,7 @@ func (this *OperationOverlayng_LineLimiter) addPoint_Coordinate(p *Geom_Coordina
 		return
 	}
 	this.startSection()
-	this.ptList.Add_Coordinate_boolean(p, false)
+	this.ptList.Load().Add_Coordinate_boolean(p, false)
 }
 func (this *OperationOverlayng_LineLimiter) addOutside_Coordinate(p *Geom_Coordinate) {
 	var segIntersects bool = this.isLastSegmentIntersecting_Coordinate(p)
@@ -96,26 +97,26 @@ func (this *OperationOverlayng_LineLimiter) isLastSegmentIntersecting_Coordinate
 	return this.limitEnv.Intersects_Coordinate_Coordinate(this.lastOutside, p)
 }
 func (this *OperationOverlayng_LineLimiter) isSectionOpen() bool {
-	return (this.ptList != nil)
+	return (this.ptList.Load() != nil)
 }
 func (this *OperationOverlayng_LineLimiter) startSection() {
-	if this.ptList == nil {
-		this.ptList = Geom_CoordinateList_new()
+	if this.ptList.Load() == nil {
+		this.ptList.Store(Geom_CoordinateList_new())
 	}
 	if this.lastOutside != nil {
-		this.ptList.Add_Coordinate_boolean(this.lastOutside, false)
+		this.ptList.Load().Add_Coordinate_boolean(this.lastOutside, false)
 	}
 	this.lastOutside = nil
 }
 func (this *OperationOverlayng_LineLimiter) finishSection() {
-	if this.ptList == nil {
+	if this.ptList.Load() == nil {
 		return
 	}
 	if this.lastOutside != nil {
-		this.ptList.Add_Coordinate_boolean(this.lastOutside, false)
+		this.ptList.Load().Add_Coordinate_boolean(this.lastOutside, false)
 		this.lastOutside = nil
 	}
-	var section []*Geom_Coordinate = this.ptList.ToCoordinateArray()
+	var section []*Geom_Coordinate = this.ptList.Load().ToCoordinateArray()
 	this.sections.Add_Object(java.ArrRef(section))
-	this.ptList = nil
+	this.ptList.Store(nil)
 }

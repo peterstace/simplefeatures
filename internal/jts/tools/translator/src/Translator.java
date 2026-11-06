@@ -128,19 +128,27 @@ final class Translator {
         return q + "Func";
     }
 
-    /** The Go type of a Java volatile instance field, or null if v is not volatile. */
-    String volatileType(com.sun.tools.javac.code.Symbol.VarSymbol v) {
-        if ((v.flags() & com.sun.tools.javac.code.Flags.VOLATILE) == 0 || v.isStatic()) {
+    /**
+     * The Go type of an instance field that is read and written atomically,
+     * or null if v is not one. Those are volatile fields and the fields filled
+     * on first use (Model.lazyFields).
+     */
+    String atomicType(com.sun.tools.javac.code.Symbol.VarSymbol v) {
+        if (v.isStatic() || (v.flags() & com.sun.tools.javac.code.Flags.VOLATILE) == 0
+                && !model.lazyFields.contains(v)) {
             return null;
         }
         Repr r = repr(v.type);
         if (r.kind == Kind.PRIM && r.go.equals("bool")) {
-            return "java.VolatileBool";
+            return "atomic.Bool";
         }
-        if (r.kind == Kind.JCLASS) {
-            return "java.VolatilePtr[" + r.go.substring(1) + "]";
+        if (r.go.startsWith("*")) {
+            return "atomic.Pointer[" + r.go.substring(1) + "]";
         }
-        throw new Unsupported("volatile field of type " + v.type);
+        if (r.kind != Kind.PRIM) {
+            return "java.AtomicRef[" + r.go + "]";
+        }
+        throw new Unsupported("atomic field of type " + v.type);
     }
 
     String goType(Type t) {
