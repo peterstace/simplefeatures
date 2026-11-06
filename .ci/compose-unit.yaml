@@ -9,7 +9,6 @@ services:
       ./carto
       ./geom
       ./internal/jts/...
-      ./internal/jtsport/...
       ./rtree
     volumes:
       - ..:/go/src/github.com/peterstace/simplefeatures

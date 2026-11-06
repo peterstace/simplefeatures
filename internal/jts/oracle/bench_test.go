@@ -56,9 +56,9 @@ func geomCoord(c *jts.Geom_CoordinateXY) *jts.Geom_Coordinate {
 	return &c.Geom_Coordinate
 }
 
-// BenchmarkOverlay compares this port with the round 1 port used by the geom
-// package. The geom functions include converting to and from JTS geometries,
-// the port benchmarks do not.
+// BenchmarkOverlay times union and relate in the port, with and without
+// converting the inputs from geom, and through the geom functions, which also
+// convert the result.
 func BenchmarkOverlay(b *testing.B) {
 	for _, n := range []int{100, 1000, 10000} {
 		ra, rb := wavy(0, 0, n), wavy(0.5, 0.3, n)
@@ -69,7 +69,7 @@ func BenchmarkOverlay(b *testing.B) {
 				jts.OperationOverlayng_OverlayNGRobust_overlay(pa, pb, 2)
 			}
 		})
-		b.Run(fmt.Sprintf("round1/union/n=%d", n), func(b *testing.B) {
+		b.Run(fmt.Sprintf("geom/union/n=%d", n), func(b *testing.B) {
 			for i := 0; i < b.N; i++ {
 				if _, err := sf.Union(sa, sb); err != nil {
 					b.Fatal(err)
@@ -91,7 +91,7 @@ func BenchmarkOverlay(b *testing.B) {
 				jts.OperationRelateng_RelateNG_relate_Geometry_Geometry(pa, pb)
 			}
 		})
-		b.Run(fmt.Sprintf("round1/relate/n=%d", n), func(b *testing.B) {
+		b.Run(fmt.Sprintf("geom/relate/n=%d", n), func(b *testing.B) {
 			for i := 0; i < b.N; i++ {
 				if _, err := sf.Relate(sa, sb); err != nil {
 					b.Fatal(err)
