@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- Fix `MarshalTWKB` writing a `MultiLineString`, `MultiPolygon` or
+  `GeometryCollection` whose members are all empty as an empty geometry, so the
+  members were lost. A `MultiLineString` and `MultiPolygon` member now carries
+  its own point or ring count, and a `GeometryCollection` member its own empty
+  header, which `UnmarshalTWKB` already decodes. `MultiPoint` is unchanged:
+  its members are written as bare coordinates, so TWKB cannot represent an
+  empty `Point` member.
+
 - Fix `UnmarshalTWKB` dropping the Z and M of an empty `Polygon`,
   `MultiPoint`, `MultiLineString`, `MultiPolygon` or `GeometryCollection`,
   whether written with the empty flag or with a count of zero. A collection

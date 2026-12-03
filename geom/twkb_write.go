@@ -348,6 +348,11 @@ func (w *twkbWriter) writeMultiPoint(mp MultiPoint) error {
 		return fmt.Errorf("mismatched MultiPoint coordinate dimensions got %s expected %s", ctype, w.ctype)
 	}
 
+	// A MultiPoint is written as empty when it has no members at all, and also
+	// when every member is an empty Point. Its members are written as bare
+	// coordinates with no count or header, so TWKB cannot represent an empty
+	// Point member. Deciding how to handle that is left to #721, so the check
+	// here stays on IsEmpty until then.
 	if mp.IsEmpty() {
 		w.writeIsEmptyHeader()
 		return nil
@@ -375,7 +380,10 @@ func (w *twkbWriter) writeMultiLineString(ml MultiLineString) error {
 		return fmt.Errorf("mismatched MultiLineString coordinate dimensions got %s expected %s", ctype, w.ctype)
 	}
 
-	if ml.IsEmpty() {
+	// Each member carries its own point count, so a member that is an empty
+	// LineString can be written as a count of zero. Only a MultiLineString
+	// with no members at all is written as empty.
+	if ml.NumLineStrings() == 0 {
 		w.writeIsEmptyHeader()
 		return nil
 	}
@@ -402,7 +410,10 @@ func (w *twkbWriter) writeMultiPolygon(mp MultiPolygon) error {
 		return fmt.Errorf("mismatched MultiPolygon coordinate dimensions got %s expected %s", ctype, w.ctype)
 	}
 
-	if mp.IsEmpty() {
+	// Each member carries its own ring count, so a member that is an empty
+	// Polygon can be written as a count of zero. Only a MultiPolygon with no
+	// members at all is written as empty.
+	if mp.NumPolygons() == 0 {
 		w.writeIsEmptyHeader()
 		return nil
 	}
@@ -429,7 +440,10 @@ func (w *twkbWriter) writeGeometryCollection(gc GeometryCollection) error {
 		return fmt.Errorf("mismatched GeometryCollection coordinate dimensions got %s expected %s", ctype, w.ctype)
 	}
 
-	if gc.IsEmpty() {
+	// Each member carries its own header, so a member that is an empty
+	// geometry can be written with the empty flag. Only a GeometryCollection
+	// with no members at all is written as empty.
+	if gc.NumGeometries() == 0 {
 		w.writeIsEmptyHeader()
 		return nil
 	}
