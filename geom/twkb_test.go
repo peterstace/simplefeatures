@@ -311,6 +311,27 @@ var TWKBTestCases = []struct {
 		wkt:         "MULTILINESTRING((0 0,1 1),(2 2,3 3,4 4))",
 	},
 	{
+		description: "multilinestring with line string lacking data",
+		twkbHex:     "05000100",
+		wkt:         "MULTILINESTRING(EMPTY)",
+	},
+	{
+		description: "multilinestring with two line strings lacking data",
+		twkbHex:     "0500020000",
+		wkt:         "MULTILINESTRING(EMPTY,EMPTY)",
+	},
+	{
+		description: "multilinestring z with line string lacking data",
+		twkbHex:     "0508010100",
+		wkt:         "MULTILINESTRING Z (EMPTY)",
+		hasZ:        true,
+	},
+	{
+		description: "multilinestring with empty and nonempty line strings",
+		twkbHex:     "050002000202040404",
+		wkt:         "MULTILINESTRING(EMPTY,(1 2,3 4))",
+	},
+	{
 		description: "multipolygon lacking data",
 		twkbHex:     "0610",
 		wkt:         "MULTIPOLYGON EMPTY",
@@ -337,13 +358,11 @@ var TWKBTestCases = []struct {
 		description: "multipolygon with polygon lacking data",
 		twkbHex:     "06000100",
 		wkt:         "MULTIPOLYGON(EMPTY)",
-		skipEncode:  true,
 	},
 	{
 		description: "multipolygon with two polygons lacking data",
 		twkbHex:     "0600020000",
 		wkt:         "MULTIPOLYGON(EMPTY,EMPTY)",
-		skipEncode:  true,
 	},
 	{
 		description: "multipolygon unclosed rings with various contents",
@@ -411,6 +430,21 @@ var TWKBTestCases = []struct {
 		description: "geometry collection with point and empty",
 		twkbHex:     "070002010000020310",
 		wkt:         "GEOMETRYCOLLECTION(POINT(0 1),POLYGON EMPTY)",
+	},
+	{
+		description: "geometry collection with point lacking data",
+		twkbHex:     "0700010110",
+		wkt:         "GEOMETRYCOLLECTION(POINT EMPTY)",
+	},
+	{
+		description: "geometry collection with polygon lacking data",
+		twkbHex:     "0700010310",
+		wkt:         "GEOMETRYCOLLECTION(POLYGON EMPTY)",
+	},
+	{
+		description: "geometry collection with point and line string lacking data",
+		twkbHex:     "07000201100210",
+		wkt:         "GEOMETRYCOLLECTION(POINT EMPTY,LINESTRING EMPTY)",
 	},
 	{
 		description: "geometry collection",
