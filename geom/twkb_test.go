@@ -642,6 +642,80 @@ func TestZigZagInt(t *testing.T) {
 	}
 }
 
+func TestMarshalTWKBDefaultZMPrecision(t *testing.T) {
+	for _, tc := range []struct {
+		description string
+		wkt         string
+		precXY      int
+		opts        []geom.TWKBWriterOption
+		wantHex     string
+		wantErr     bool
+	}{
+		{
+			description: "point z with negative prec xy",
+			wkt:         "POINT Z (10 20 3)",
+			precXY:      -1,
+			wantHex:     "110801020406",
+		},
+		{
+			description: "point z with negative prec xy and explicit prec z",
+			wkt:         "POINT Z (10 20 3)",
+			precXY:      -1,
+			opts:        []geom.TWKBWriterOption{geom.TWKBPrecisionZ(0)},
+			wantHex:     "110801020406",
+		},
+		{
+			description: "point m with negative prec xy",
+			wkt:         "POINT M (10 20 3)",
+			precXY:      -1,
+			wantHex:     "110802020406",
+		},
+		{
+			description: "point zm with negative prec xy",
+			wkt:         "POINT ZM (10 20 3 4)",
+			precXY:      -8,
+			wantHex:     "f1080300000608",
+		},
+		{
+			description: "point z with prec xy 2 defaults prec z to 2",
+			wkt:         "POINT Z (1 2 3)",
+			precXY:      2,
+			wantHex:     "410809c8019003d804",
+		},
+		{
+			description: "linestring z empty with negative prec xy",
+			wkt:         "LINESTRING Z EMPTY",
+			precXY:      -1,
+			wantHex:     "1210",
+		},
+		{
+			description: "explicit negative prec z is still rejected",
+			wkt:         "POINT Z (10 20 3)",
+			precXY:      -1,
+			opts:        []geom.TWKBWriterOption{geom.TWKBPrecisionZ(-1)},
+			wantErr:     true,
+		},
+		{
+			description: "explicit negative prec m is still rejected",
+			wkt:         "POINT M (10 20 3)",
+			precXY:      -1,
+			opts:        []geom.TWKBWriterOption{geom.TWKBPrecisionM(-1)},
+			wantErr:     true,
+		},
+	} {
+		t.Run(tc.description, func(t *testing.T) {
+			g := test.FromWKT(t, tc.wkt)
+			got, err := geom.MarshalTWKB(g, tc.precXY, tc.opts...)
+			if tc.wantErr {
+				test.Err(t, err)
+				return
+			}
+			test.NoErr(t, err)
+			test.Eq(t, hex.EncodeToString(got), tc.wantHex)
+		})
+	}
+}
+
 func minMax(a, b float64) (float64, float64) {
 	return math.Min(a, b), math.Max(a, b)
 }
