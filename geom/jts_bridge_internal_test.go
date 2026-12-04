@@ -12,8 +12,8 @@ import (
 	"testing"
 	"unsafe"
 
-	"github.com/peterstace/simplefeatures/internal/jts"
 	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/jtsgen"
 )
 
 func TestJTSFromGeomMatchesWKBReader(t *testing.T) {
@@ -27,20 +27,20 @@ func TestJTSFromGeomMatchesWKBReader(t *testing.T) {
 }
 
 func TestGeomFromJTSMatchesWKBWriter(t *testing.T) {
-	var inputs []*jts.Geom_Geometry
+	var inputs []*jtsgen.Geom_Geometry
 	for _, g := range bridgeCorpus(t) {
-		var in *jts.Geom_Geometry
+		var in *jtsgen.Geom_Geometry
 		if captureJTS(func() string { in = jtsFromWKB(g); return "" }) != "" {
 			continue
 		}
-		for _, op := range []func() *jts.Geom_Geometry{
-			func() *jts.Geom_Geometry { return in },
+		for _, op := range []func() *jtsgen.Geom_Geometry{
+			func() *jtsgen.Geom_Geometry { return in },
 			in.GetBoundary,
 			in.GetEnvelope,
 			in.ConvexHull,
-			func() *jts.Geom_Geometry { return in.Buffer_double(0.5) },
+			func() *jtsgen.Geom_Geometry { return in.Buffer_double(0.5) },
 		} {
-			var out *jts.Geom_Geometry
+			var out *jtsgen.Geom_Geometry
 			if captureJTS(func() string { out = op(); return "" }) == "" {
 				inputs = append(inputs, out)
 			}
@@ -48,18 +48,18 @@ func TestGeomFromJTSMatchesWKBWriter(t *testing.T) {
 	}
 
 	// Points with NaN ordinates, which WKBReader never returns.
-	f := jts.Geom_GeometryFactory_new()
+	f := jtsgen.Geom_GeometryFactory_new()
 	nan := math.NaN()
-	pts := []*jts.Geom_Point{
-		f.CreatePoint_Coordinate(jts.Geom_Coordinate_new_double_double(nan, nan)),
-		f.CreatePoint_Coordinate(jts.Geom_Coordinate_new_double_double(nan, 1)),
-		f.CreatePoint_Coordinate(jts.Geom_Coordinate_new_double_double(1, nan)),
+	pts := []*jtsgen.Geom_Point{
+		f.CreatePoint_Coordinate(jtsgen.Geom_Coordinate_new_double_double(nan, nan)),
+		f.CreatePoint_Coordinate(jtsgen.Geom_Coordinate_new_double_double(nan, 1)),
+		f.CreatePoint_Coordinate(jtsgen.Geom_Coordinate_new_double_double(1, nan)),
 	}
 	for _, p := range pts {
 		inputs = append(inputs,
 			&p.Geom_Geometry,
-			&f.CreateMultiPoint_PointArr([]*jts.Geom_Point{p}).Geom_Geometry,
-			&f.CreateGeometryCollection_GeometryArr([]*jts.Geom_Geometry{&p.Geom_Geometry}).Geom_Geometry,
+			&f.CreateMultiPoint_PointArr([]*jtsgen.Geom_Point{p}).Geom_Geometry,
+			&f.CreateGeometryCollection_GeometryArr([]*jtsgen.Geom_Geometry{&p.Geom_Geometry}).Geom_Geometry,
 		)
 	}
 
@@ -131,13 +131,13 @@ func bridgeCorpus(t *testing.T) []Geometry {
 	return all
 }
 
-func jtsFromWKB(g Geometry) *jts.Geom_Geometry {
+func jtsFromWKB(g Geometry) *jtsgen.Geom_Geometry {
 	wkb := g.AsBinary()
-	return jts.Io_WKBReader_new().Read_byteArr(unsafe.Slice((*int8)(unsafe.Pointer(&wkb[0])), len(wkb)))
+	return jtsgen.Io_WKBReader_new().Read_byteArr(unsafe.Slice((*int8)(unsafe.Pointer(&wkb[0])), len(wkb)))
 }
 
-func geomFromWKB(g *jts.Geom_Geometry) (Geometry, error) {
-	wkb := jts.Io_WKBWriter_new().Write_Geometry(g)
+func geomFromWKB(g *jtsgen.Geom_Geometry) (Geometry, error) {
+	wkb := jtsgen.Io_WKBWriter_new().Write_Geometry(g)
 	return UnmarshalWKB(unsafe.Slice((*byte)(unsafe.Pointer(&wkb[0])), len(wkb)), NoValidate{})
 }
 
@@ -153,45 +153,45 @@ func captureJTS(f func() string) (reply string) {
 
 // dumpJTS describes g's classes, structure, coordinate sequences and the
 // bits of every ordinate.
-func dumpJTS(g *jts.Geom_Geometry) string {
+func dumpJTS(g *jtsgen.Geom_Geometry) string {
 	var sb strings.Builder
 	dumpJTSGeometry(g, &sb)
 	return sb.String()
 }
 
-func dumpJTSGeometry(g *jts.Geom_Geometry, sb *strings.Builder) {
-	fmt.Fprintf(sb, "%s/%d{", jtsClassName(jts.Geom_Geometry_toAny(g)), g.GetSRID())
+func dumpJTSGeometry(g *jtsgen.Geom_Geometry, sb *strings.Builder) {
+	fmt.Fprintf(sb, "%s/%d{", jtsClassName(jtsgen.Geom_Geometry_toAny(g)), g.GetSRID())
 	switch {
-	case jts.Geom_GeometryCollection_isKind(g):
+	case jtsgen.Geom_GeometryCollection_isKind(g):
 		for i := int32(0); i < g.GetNumGeometries(); i++ {
 			if i > 0 {
 				sb.WriteByte(',')
 			}
 			dumpJTSGeometry(g.GetGeometryN_int(i), sb)
 		}
-	case jts.Geom_Polygon_isKind(g):
-		p := jts.Geom_Polygon_downcast(g)
+	case jtsgen.Geom_Polygon_isKind(g):
+		p := jtsgen.Geom_Polygon_downcast(g)
 		dumpJTSGeometry(&p.GetExteriorRing().Geom_Geometry, sb)
 		for i := int32(0); i < p.GetNumInteriorRing(); i++ {
 			sb.WriteByte(',')
 			dumpJTSGeometry(&p.GetInteriorRingN_int(i).Geom_Geometry, sb)
 		}
-	case jts.Geom_LineString_isKind(g):
-		dumpJTSSequence(jts.Geom_LineString_downcast(g).GetCoordinateSequence(), sb)
-	case jts.Geom_Point_isKind(g):
-		dumpJTSSequence(jts.Geom_Point_downcast(g).GetCoordinateSequence(), sb)
+	case jtsgen.Geom_LineString_isKind(g):
+		dumpJTSSequence(jtsgen.Geom_LineString_downcast(g).GetCoordinateSequence(), sb)
+	case jtsgen.Geom_Point_isKind(g):
+		dumpJTSSequence(jtsgen.Geom_Point_downcast(g).GetCoordinateSequence(), sb)
 	}
 	sb.WriteByte('}')
 }
 
-func dumpJTSSequence(seq jts.Geom_CoordinateSequence, sb *strings.Builder) {
+func dumpJTSSequence(seq jtsgen.Geom_CoordinateSequence, sb *strings.Builder) {
 	fmt.Fprintf(sb, "%s/%d/%d[", jtsClassName(seq), seq.GetDimension(), seq.GetMeasures())
 	for i := int32(0); i < seq.Size(); i++ {
 		if i > 0 {
 			sb.WriteByte(';')
 		}
 		c := seq.GetCoordinate_int(i)
-		fmt.Fprintf(sb, "%s:%s,%s,%s,%s", jtsClassName(jts.Geom_Coordinate_toAny(c)),
+		fmt.Fprintf(sb, "%s:%s,%s,%s,%s", jtsClassName(jtsgen.Geom_Coordinate_toAny(c)),
 			jtsBits(c.GetX()), jtsBits(c.GetY()), jtsBits(c.GetZ()), jtsBits(c.GetM()))
 	}
 	sb.WriteByte(']')
@@ -211,10 +211,10 @@ func BenchmarkJTSBridge(b *testing.B) {
 	for _, n := range []int{100, 1000, 10000} {
 		ga, gb := wavyPolygon(0, 0, n), wavyPolygon(0.5, 0.3, n)
 		ja := jtsFromGeom(ga)
-		union := func(a, b *jts.Geom_Geometry) *jts.Geom_Geometry {
-			return jts.OperationOverlayng_OverlayNGRobust_overlay(a, b, jts.OperationOverlayng_OverlayNG_UNION)
+		union := func(a, b *jtsgen.Geom_Geometry) *jtsgen.Geom_Geometry {
+			return jtsgen.OperationOverlayng_OverlayNGRobust_overlay(a, b, jtsgen.OperationOverlayng_OverlayNG_UNION)
 		}
-		relate := jts.OperationRelateng_RelateNG_relate_Geometry_Geometry
+		relate := jtsgen.OperationRelateng_RelateNG_relate_Geometry_Geometry
 		for _, bm := range []struct {
 			name string
 			fn   func() error

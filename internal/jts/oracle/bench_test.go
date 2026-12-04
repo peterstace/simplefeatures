@@ -6,7 +6,7 @@ import (
 	"testing"
 
 	sf "github.com/peterstace/simplefeatures/geom"
-	"github.com/peterstace/simplefeatures/internal/jts"
+	"github.com/peterstace/simplefeatures/internal/jts/jtsgen"
 )
 
 // wavy returns the ring of a star-shaped polygon with n vertices centred on
@@ -21,11 +21,11 @@ func wavy(cx, cy float64, n int) [][2]float64 {
 	return append(pts, pts[0])
 }
 
-func portPolygon(ring [][2]float64) *jts.Geom_Geometry {
-	f := jts.Geom_GeometryFactory_new()
-	cs := make([]*jts.Geom_Coordinate, len(ring))
+func portPolygon(ring [][2]float64) *jtsgen.Geom_Geometry {
+	f := jtsgen.Geom_GeometryFactory_new()
+	cs := make([]*jtsgen.Geom_Coordinate, len(ring))
 	for i, p := range ring {
-		cs[i] = jts.Geom_Coordinate_new_double_double(p[0], p[1])
+		cs[i] = jtsgen.Geom_Coordinate_new_double_double(p[0], p[1])
 	}
 	return geom(f.CreatePolygon_CoordinateArr(cs))
 }
@@ -41,18 +41,18 @@ func sfPolygon(ring [][2]float64) sf.Geometry {
 
 // portFromSF converts a simplefeatures polygon to the port, allocating each
 // coordinate separately, as JTS's WKBReader would create them.
-func portFromSF(g sf.Geometry) *jts.Geom_Geometry {
-	f := jts.Geom_GeometryFactory_new()
+func portFromSF(g sf.Geometry) *jtsgen.Geom_Geometry {
+	f := jtsgen.Geom_GeometryFactory_new()
 	seq := g.MustAsPolygon().ExteriorRing().Coordinates()
-	cs := make([]*jts.Geom_Coordinate, seq.Length())
+	cs := make([]*jtsgen.Geom_Coordinate, seq.Length())
 	for i := range cs {
 		xy := seq.GetXY(i)
-		cs[i] = geomCoord(jts.Geom_CoordinateXY_new_double_double(xy.X, xy.Y))
+		cs[i] = geomCoord(jtsgen.Geom_CoordinateXY_new_double_double(xy.X, xy.Y))
 	}
 	return geom(f.CreatePolygon_CoordinateArr(cs))
 }
 
-func geomCoord(c *jts.Geom_CoordinateXY) *jts.Geom_Coordinate {
+func geomCoord(c *jtsgen.Geom_CoordinateXY) *jtsgen.Geom_Coordinate {
 	return &c.Geom_Coordinate
 }
 
@@ -66,7 +66,7 @@ func BenchmarkOverlay(b *testing.B) {
 		sa, sb := sfPolygon(ra), sfPolygon(rb)
 		b.Run(fmt.Sprintf("port/union/n=%d", n), func(b *testing.B) {
 			for i := 0; i < b.N; i++ {
-				jts.OperationOverlayng_OverlayNGRobust_overlay(pa, pb, 2)
+				jtsgen.OperationOverlayng_OverlayNGRobust_overlay(pa, pb, 2)
 			}
 		})
 		b.Run(fmt.Sprintf("geom/union/n=%d", n), func(b *testing.B) {
@@ -78,17 +78,17 @@ func BenchmarkOverlay(b *testing.B) {
 		})
 		b.Run(fmt.Sprintf("port+convert/union/n=%d", n), func(b *testing.B) {
 			for i := 0; i < b.N; i++ {
-				jts.OperationOverlayng_OverlayNGRobust_overlay(portFromSF(sa), portFromSF(sb), 2)
+				jtsgen.OperationOverlayng_OverlayNGRobust_overlay(portFromSF(sa), portFromSF(sb), 2)
 			}
 		})
 		b.Run(fmt.Sprintf("port+convert/relate/n=%d", n), func(b *testing.B) {
 			for i := 0; i < b.N; i++ {
-				jts.OperationRelateng_RelateNG_relate_Geometry_Geometry(portFromSF(sa), portFromSF(sb))
+				jtsgen.OperationRelateng_RelateNG_relate_Geometry_Geometry(portFromSF(sa), portFromSF(sb))
 			}
 		})
 		b.Run(fmt.Sprintf("port/relate/n=%d", n), func(b *testing.B) {
 			for i := 0; i < b.N; i++ {
-				jts.OperationRelateng_RelateNG_relate_Geometry_Geometry(pa, pb)
+				jtsgen.OperationRelateng_RelateNG_relate_Geometry_Geometry(pa, pb)
 			}
 		})
 		b.Run(fmt.Sprintf("geom/relate/n=%d", n), func(b *testing.B) {

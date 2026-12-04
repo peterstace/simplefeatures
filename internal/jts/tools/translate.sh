@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Regenerates the Go translation of JTS in internal/jts.
+# Regenerates the Go translation of JTS in internal/jts/jtsgen.
 
 set -euo pipefail
 
@@ -20,12 +20,12 @@ javac -nowarn -Xlint:none "${exports[@]}" -d "$classes" "$tools_dir"/translator/
 java -Xss64m "${exports[@]}" -cp "$classes" Main \
 	--jts "$cache/jts-1.20.0/modules/core/src" \
 	--classpath "$cache/junit.jar:$cache/hamcrest-core.jar" \
-	--out "$jts_dir" \
+	--out "$jts_dir/jtsgen" \
 	--reports "$tools_dir/translator"
 
 # The full list of runtime members referenced, ignoring what is missing.
 java -Xss64m "${exports[@]}" -cp "$classes" Main \
 	--jts "$cache/jts-1.20.0/modules/core/src" \
 	--classpath "$cache/junit.jar:$cache/hamcrest-core.jar" \
-	--out "$jts_dir" \
+	--out "$jts_dir/jtsgen" \
 	--api-report "$tools_dir/translator/runtime-api.txt"

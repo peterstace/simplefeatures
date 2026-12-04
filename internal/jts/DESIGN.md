@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Package `internal/jts` is a Go translation of JTS core 1.20.0 (the
+Package `internal/jts/jtsgen` is a Go translation of JTS core 1.20.0 (the
 `modules/core` Maven module, Java package `org.locationtech.jts`). It excludes
 `org.locationtech.jts.awt` (a Java2D bridge) and the XML-based readers in
 `io.gml2` and `io.kml`. The `geom` package exposes JTS operations to
@@ -23,15 +23,15 @@ the translator against it.
 | Component  | Location                         | Language | Written by          |
 | ---------- | -------------------------------- | -------- | ------------------- |
 | Translator | `tools/translator`               | Java     | hand                |
-| Port       | `*.go` in this directory         | Go       | translator only     |
+| Port       | `jtsgen/`                        | Go       | translator only     |
 | Runtime    | `java/`                          | Go       | hand                |
 | JUnit shim | `junit/`                         | Go       | hand                |
 | Oracle     | `tools/oracle` (JVM), `oracle/`  | Java, Go | hand                |
 
-The translator parses and type-checks the JTS sources with javac's compiler
-API and writes the Go package. Generated files are never edited by hand: a
-wrong result is fixed in the translator or the runtime, and the package is
-regenerated with `tools/translate.sh`.
+The translator parses and type-checks the JTS sources with javac's compiler API
+and writes the Go package in `jtsgen/`. Generated files are never edited by
+hand: a wrong result is fixed in the translator or the runtime, and the package
+is regenerated with `tools/translate.sh`.
 
 The runtime implements the JDK classes and language semantics that the
 generated code uses. It is small compared to the port and is where human review
@@ -335,7 +335,7 @@ Each geometry gets the unary operations, and pairs of geometries get the binary
 operations: relate and its predicates, prepared predicates, the four overlay
 operations, distance, and Hausdorff distance.
 
-The translated JTS JUnit tests (`go test` in this directory) complement the
+The translated JTS JUnit tests (`go test` in `jtsgen/`) complement the
 oracle. They cover the tests that JTS's own build runs: files named
 `*Test.java`, apart from `*PerfTest.java`, `*StressTest.java`, and the
 `test.jts.perf` package.

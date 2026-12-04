@@ -7,51 +7,51 @@ import (
 	"strings"
 	"unsafe"
 
-	"github.com/peterstace/simplefeatures/internal/jts"
 	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/jtsgen"
 )
 
 // port is the Go side of the oracle. It mirrors Driver.java: the same
 // commands produce replies in the same format.
 type port struct {
-	factory *jts.Geom_GeometryFactory
-	geoms   map[string]*jts.Geom_Geometry
+	factory *jtsgen.Geom_GeometryFactory
+	geoms   map[string]*jtsgen.Geom_Geometry
 }
 
 func newPort() *port {
 	return &port{
-		factory: jts.Geom_GeometryFactory_new(),
-		geoms:   map[string]*jts.Geom_Geometry{},
+		factory: jtsgen.Geom_GeometryFactory_new(),
+		geoms:   map[string]*jtsgen.Geom_Geometry{},
 	}
 }
 
 // setPrecisionModel mirrors the driver's pm command.
 func (p *port) setPrecisionModel(fields []string) {
-	var pm *jts.Geom_PrecisionModel
+	var pm *jtsgen.Geom_PrecisionModel
 	switch fields[1] {
 	case "FLOATING":
-		pm = jts.Geom_PrecisionModel_new()
+		pm = jtsgen.Geom_PrecisionModel_new()
 	case "FLOATING_SINGLE":
-		pm = jts.Geom_PrecisionModel_new_Type(jts.Geom_PrecisionModel_FLOATING_SINGLE)
+		pm = jtsgen.Geom_PrecisionModel_new_Type(jtsgen.Geom_PrecisionModel_FLOATING_SINGLE)
 	case "FIXED":
-		pm = jts.Geom_PrecisionModel_new_double(dbl(fields[2]))
+		pm = jtsgen.Geom_PrecisionModel_new_double(dbl(fields[2]))
 	default:
 		panic("precision model " + fields[1])
 	}
-	p.factory = jts.Geom_GeometryFactory_new_PrecisionModel(pm)
+	p.factory = jtsgen.Geom_GeometryFactory_new_PrecisionModel(pm)
 }
 
 // load mirrors the driver's load command. It returns a non-empty reply only
 // if loading failed.
 func (p *port) load(name, hexWKB string) (failure string) {
 	return capture(func() string {
-		bytes := jts.Io_WKBReader_hexToBytes(java.FromGo(hexWKB))
-		p.geoms[name] = jts.Io_WKBReader_new_GeometryFactory(p.factory).Read_byteArr(bytes)
+		bytes := jtsgen.Io_WKBReader_hexToBytes(java.FromGo(hexWKB))
+		p.geoms[name] = jtsgen.Io_WKBReader_new_GeometryFactory(p.factory).Read_byteArr(bytes)
 		return ""
 	})
 }
 
-func (p *port) g(name string) *jts.Geom_Geometry {
+func (p *port) g(name string) *jtsgen.Geom_Geometry {
 	g, ok := p.geoms[name]
 	if !ok {
 		panic("no geometry " + name)
@@ -67,23 +67,23 @@ func (p *port) op(f []string) string {
 func (p *port) run(f []string) string {
 	switch op := f[1]; op {
 	case "relate":
-		return jts.OperationRelateng_RelateNG_relate_Geometry_Geometry(p.g(f[2]), p.g(f[3])).ToString().Go()
+		return jtsgen.OperationRelateng_RelateNG_relate_Geometry_Geometry(p.g(f[2]), p.g(f[3])).ToString().Go()
 	case "relatePredicate":
-		return strconv.FormatBool(jts.OperationRelateng_RelateNG_relate_Geometry_Geometry_TopologyPredicate(
+		return strconv.FormatBool(jtsgen.OperationRelateng_RelateNG_relate_Geometry_Geometry_TopologyPredicate(
 			p.g(f[2]), p.g(f[3]), predicate(f[4])))
 	case "prepared":
-		return strconv.FormatBool(prepared(jts.GeomPrep_PreparedGeometryFactory_prepare(p.g(f[2])), p.g(f[3]), f[4]))
+		return strconv.FormatBool(prepared(jtsgen.GeomPrep_PreparedGeometryFactory_prepare(p.g(f[2])), p.g(f[3]), f[4]))
 	case "overlay":
-		return dump(jts.OperationOverlayng_OverlayNGRobust_overlay(p.g(f[2]), p.g(f[3]), atoi(f[4])))
+		return dump(jtsgen.OperationOverlayng_OverlayNGRobust_overlay(p.g(f[2]), p.g(f[3]), atoi(f[4])))
 	case "unaryUnion":
-		return dump(jts.OperationOverlayng_OverlayNGRobust_union_Geometry(p.g(f[2])))
+		return dump(jtsgen.OperationOverlayng_OverlayNGRobust_union_Geometry(p.g(f[2])))
 	case "buffer":
-		params := jts.OperationBuffer_BufferParameters_new_int_int_int_double(atoi(f[4]), atoi(f[5]), atoi(f[6]), dbl(f[7]))
-		return dump(jts.OperationBuffer_BufferOp_bufferOp_Geometry_double_BufferParameters(p.g(f[2]), dbl(f[3]), params))
+		params := jtsgen.OperationBuffer_BufferParameters_new_int_int_int_double(atoi(f[4]), atoi(f[5]), atoi(f[6]), dbl(f[7]))
+		return dump(jtsgen.OperationBuffer_BufferOp_bufferOp_Geometry_double_BufferParameters(p.g(f[2]), dbl(f[3]), params))
 	case "isValid":
-		return strconv.FormatBool(jts.OperationValid_IsValidOp_isValid_Geometry(p.g(f[2])))
+		return strconv.FormatBool(jtsgen.OperationValid_IsValidOp_isValid_Geometry(p.g(f[2])))
 	case "isSimple":
-		return strconv.FormatBool(jts.OperationValid_IsSimpleOp_isSimple(p.g(f[2])))
+		return strconv.FormatBool(jtsgen.OperationValid_IsSimpleOp_isSimple(p.g(f[2])))
 	case "area":
 		return bits(p.g(f[2]).GetArea())
 	case "length":
@@ -93,7 +93,7 @@ func (p *port) run(f []string) string {
 	case "interiorPoint":
 		return dump(geom(p.g(f[2]).GetInteriorPoint()))
 	case "convexHull":
-		return dump(jts.Algorithm_ConvexHull_new_Geometry(p.g(f[2])).GetConvexHull())
+		return dump(jtsgen.Algorithm_ConvexHull_new_Geometry(p.g(f[2])).GetConvexHull())
 	case "boundary":
 		return dump(p.g(f[2]).GetBoundary())
 	case "envelope":
@@ -103,13 +103,13 @@ func (p *port) run(f []string) string {
 		c.Normalize()
 		return dump(c)
 	case "distance":
-		return bits(jts.OperationDistance_DistanceOp_distance(p.g(f[2]), p.g(f[3])))
+		return bits(jtsgen.OperationDistance_DistanceOp_distance(p.g(f[2]), p.g(f[3])))
 	case "hausdorff":
-		return bits(jts.AlgorithmDistance_DiscreteHausdorffDistance_distance_Geometry_Geometry(p.g(f[2]), p.g(f[3])))
+		return bits(jtsgen.AlgorithmDistance_DiscreteHausdorffDistance_distance_Geometry_Geometry(p.g(f[2]), p.g(f[3])))
 	case "simplifyDP":
-		return dump(jts.Simplify_DouglasPeuckerSimplifier_simplify(p.g(f[2]), dbl(f[3])))
+		return dump(jtsgen.Simplify_DouglasPeuckerSimplifier_simplify(p.g(f[2]), dbl(f[3])))
 	case "simplifyTP":
-		return dump(jts.Simplify_TopologyPreservingSimplifier_simplify(p.g(f[2]), dbl(f[3])))
+		return dump(jtsgen.Simplify_TopologyPreservingSimplifier_simplify(p.g(f[2]), dbl(f[3])))
 	case "dump":
 		return dump(p.g(f[2]))
 	default:
@@ -117,33 +117,33 @@ func (p *port) run(f []string) string {
 	}
 }
 
-func predicate(name string) jts.OperationRelateng_TopologyPredicate {
+func predicate(name string) jtsgen.OperationRelateng_TopologyPredicate {
 	switch name {
 	case "intersects":
-		return jts.OperationRelateng_RelatePredicate_intersects()
+		return jtsgen.OperationRelateng_RelatePredicate_intersects()
 	case "contains":
-		return jts.OperationRelateng_RelatePredicate_contains()
+		return jtsgen.OperationRelateng_RelatePredicate_contains()
 	case "within":
-		return jts.OperationRelateng_RelatePredicate_within()
+		return jtsgen.OperationRelateng_RelatePredicate_within()
 	case "covers":
-		return jts.OperationRelateng_RelatePredicate_covers()
+		return jtsgen.OperationRelateng_RelatePredicate_covers()
 	case "coveredBy":
-		return jts.OperationRelateng_RelatePredicate_coveredBy()
+		return jtsgen.OperationRelateng_RelatePredicate_coveredBy()
 	case "crosses":
-		return jts.OperationRelateng_RelatePredicate_crosses()
+		return jtsgen.OperationRelateng_RelatePredicate_crosses()
 	case "disjoint":
-		return jts.OperationRelateng_RelatePredicate_disjoint()
+		return jtsgen.OperationRelateng_RelatePredicate_disjoint()
 	case "equalsTopo":
-		return jts.OperationRelateng_RelatePredicate_equalsTopo()
+		return jtsgen.OperationRelateng_RelatePredicate_equalsTopo()
 	case "overlaps":
-		return jts.OperationRelateng_RelatePredicate_overlaps()
+		return jtsgen.OperationRelateng_RelatePredicate_overlaps()
 	case "touches":
-		return jts.OperationRelateng_RelatePredicate_touches()
+		return jtsgen.OperationRelateng_RelatePredicate_touches()
 	}
 	panic("predicate " + name)
 }
 
-func prepared(pg jts.GeomPrep_PreparedGeometry, g *jts.Geom_Geometry, name string) bool {
+func prepared(pg jtsgen.GeomPrep_PreparedGeometry, g *jtsgen.Geom_Geometry, name string) bool {
 	switch name {
 	case "intersects":
 		return pg.Intersects_Geometry(g)
@@ -200,55 +200,55 @@ func className(o any) string {
 
 // geom upcasts a pointer to a generated geometry class to *Geom_Geometry.
 // Every part of a generated object starts at the object's address.
-func geom[T any](p *T) *jts.Geom_Geometry {
-	return (*jts.Geom_Geometry)(unsafe.Pointer(p))
+func geom[T any](p *T) *jtsgen.Geom_Geometry {
+	return (*jtsgen.Geom_Geometry)(unsafe.Pointer(p))
 }
 
 // dump mirrors Driver.dump.
-func dump(g *jts.Geom_Geometry) string {
+func dump(g *jtsgen.Geom_Geometry) string {
 	var sb strings.Builder
 	dumpGeom(g, &sb)
 	return sb.String()
 }
 
-func dumpGeom(g *jts.Geom_Geometry, sb *strings.Builder) {
+func dumpGeom(g *jtsgen.Geom_Geometry, sb *strings.Builder) {
 	if g == nil {
 		sb.WriteString("null")
 		return
 	}
-	sb.WriteString(simpleName(className(jts.Geom_Geometry_toAny(g))))
+	sb.WriteString(simpleName(className(jtsgen.Geom_Geometry_toAny(g))))
 	sb.WriteByte('{')
 	switch {
-	case jts.Geom_GeometryCollection_isKind(g):
+	case jtsgen.Geom_GeometryCollection_isKind(g):
 		for i := int32(0); i < g.GetNumGeometries(); i++ {
 			if i > 0 {
 				sb.WriteByte(',')
 			}
 			dumpGeom(g.GetGeometryN_int(i), sb)
 		}
-	case jts.Geom_Polygon_isKind(g):
-		p := jts.Geom_Polygon_downcast(g)
+	case jtsgen.Geom_Polygon_isKind(g):
+		p := jtsgen.Geom_Polygon_downcast(g)
 		dumpGeom(geom(p.GetExteriorRing()), sb)
 		for i := int32(0); i < p.GetNumInteriorRing(); i++ {
 			sb.WriteByte(',')
 			dumpGeom(geom(p.GetInteriorRingN_int(i)), sb)
 		}
-	case jts.Geom_LineString_isKind(g):
-		dumpSeq(jts.Geom_LineString_downcast(g).GetCoordinateSequence(), sb)
-	case jts.Geom_Point_isKind(g):
-		dumpSeq(jts.Geom_Point_downcast(g).GetCoordinateSequence(), sb)
+	case jtsgen.Geom_LineString_isKind(g):
+		dumpSeq(jtsgen.Geom_LineString_downcast(g).GetCoordinateSequence(), sb)
+	case jtsgen.Geom_Point_isKind(g):
+		dumpSeq(jtsgen.Geom_Point_downcast(g).GetCoordinateSequence(), sb)
 	}
 	sb.WriteByte('}')
 }
 
-func dumpSeq(seq jts.Geom_CoordinateSequence, sb *strings.Builder) {
+func dumpSeq(seq jtsgen.Geom_CoordinateSequence, sb *strings.Builder) {
 	fmt.Fprintf(sb, "%s/%d/%d[", simpleName(className(seq)), seq.GetDimension(), seq.GetMeasures())
 	for i := int32(0); i < seq.Size(); i++ {
 		if i > 0 {
 			sb.WriteByte(';')
 		}
 		c := seq.GetCoordinate_int(i)
-		fmt.Fprintf(sb, "%s:%s,%s,%s,%s", simpleName(className(jts.Geom_Coordinate_toAny(c))),
+		fmt.Fprintf(sb, "%s:%s,%s,%s,%s", simpleName(className(jtsgen.Geom_Coordinate_toAny(c))),
 			bits(c.GetX()), bits(c.GetY()), bits(c.GetZ()), bits(c.GetM()))
 	}
 	sb.WriteByte(']')

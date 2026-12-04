@@ -1,6 +1,6 @@
 package geom
 
-import "github.com/peterstace/simplefeatures/internal/jts"
+import "github.com/peterstace/simplefeatures/internal/jts/jtsgen"
 
 // PreparedGeometry is a geometry that has been preprocessed to efficiently
 // enable evaluation of spatial predicates against many other geometries.
@@ -12,19 +12,19 @@ import "github.com/peterstace/simplefeatures/internal/jts"
 //
 // It is safe for concurrent use by multiple goroutines.
 type PreparedGeometry struct {
-	prep jts.GeomPrep_PreparedGeometry
+	prep jtsgen.GeomPrep_PreparedGeometry
 }
 
 // Prepare preprocesses a geometry for efficient repeated predicate evaluation.
 func Prepare(g Geometry) (PreparedGeometry, error) {
 	return catch(func() (PreparedGeometry, error) {
 		return PreparedGeometry{
-			prep: jts.GeomPrep_PreparedGeometryFactory_prepare(jtsFromGeom(g)),
+			prep: jtsgen.GeomPrep_PreparedGeometryFactory_prepare(jtsFromGeom(g)),
 		}, nil
 	})
 }
 
-func (p PreparedGeometry) eval(g Geometry, pred func(*jts.Geom_Geometry) bool) (bool, error) {
+func (p PreparedGeometry) eval(g Geometry, pred func(*jtsgen.Geom_Geometry) bool) (bool, error) {
 	return catch(func() (bool, error) {
 		return pred(jtsFromGeom(g)), nil
 	})
