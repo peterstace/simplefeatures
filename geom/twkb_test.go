@@ -674,6 +674,32 @@ func TestUnmarshalTWKBHugeCount(t *testing.T) {
 			description: "multipoint id list count",
 			twkb:        append([]byte{0x04, 0x04}, maxUvarint...),
 		},
+		{
+			// The same count in the four paths that loop over their elements
+			// without comparing the count to the remaining buffer first. A
+			// count that narrows to a negative int used to skip the loop and
+			// decode as an empty geometry.
+			description: "multipoint count",
+			twkb:        append([]byte{0x04, 0x00}, maxUvarint...),
+		},
+		{
+			description: "multilinestring count",
+			twkb:        append([]byte{0x05, 0x00}, maxUvarint...),
+		},
+		{
+			description: "multipolygon count",
+			twkb:        append([]byte{0x06, 0x00}, maxUvarint...),
+		},
+		{
+			description: "geometrycollection count",
+			twkb:        append([]byte{0x07, 0x00}, maxUvarint...),
+		},
+		{
+			// A valid POINT(1 2) follows the count and must not be read as if
+			// the collection were empty.
+			description: "geometrycollection count with a point after it",
+			twkb:        append(append([]byte{0x07, 0x00}, maxUvarint...), 0x01, 0x00, 0x02, 0x04),
+		},
 	} {
 		t.Run(tc.description, func(t *testing.T) {
 			_, err := geom.UnmarshalTWKB(tc.twkb)
