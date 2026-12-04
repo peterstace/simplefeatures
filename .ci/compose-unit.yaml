@@ -1,14 +1,14 @@
 services:
   tests:
-    build:
-      context: .
-      dockerfile: unit.Dockerfile
+    image: golang:1.19
     working_dir: /go/src/github.com/peterstace/simplefeatures
     entrypoint: >-
       go test -covermode=count -coverpkg=./... -coverprofile=coverage.out -test.count=1 -test.run=.
       ./carto
       ./geom
-      ./internal/jts/...
+      ./internal/jts/java
+      ./internal/jts/jtsgen
+      ./internal/jts/junit
       ./rtree
     volumes:
       - ..:/go/src/github.com/peterstace/simplefeatures

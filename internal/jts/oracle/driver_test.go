@@ -23,8 +23,8 @@ type driver struct {
 const cacheDir = "../tools/.cache"
 
 // startDriver compiles (if needed) and starts the Java driver. It runs
-// tools/setup.sh first if the JTS cache is missing. Java (JDK 21) must be
-// installed: the oracle tests always run.
+// tools/setup.sh first if the JTS cache is missing, and fails the test if Java
+// (JDK 21) is not installed.
 func startDriver(t *testing.T) *driver {
 	t.Helper()
 	for _, tool := range []string{"java", "javac"} {
