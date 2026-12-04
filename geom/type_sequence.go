@@ -106,9 +106,12 @@ func (s Sequence) Reverse() Sequence {
 	return Sequence{s.ctype, nilIfEmpty(reversed)}
 }
 
-// Slice creates a new [Sequence] that is a subslice of this [Sequence]. Indexing
-// rules work in the same way as Go Slices.
+// Slice returns the [Sequence] of point locations from index i up to, but not
+// including, index j. It panics unless 0 <= i <= j <= s.Length().
 func (s Sequence) Slice(i, j int) Sequence {
+	if i < 0 || i > j || j > s.Length() {
+		panic(fmt.Sprintf("slice bounds out of range [%d:%d] with length %d", i, j, s.Length()))
+	}
 	stride := s.ctype.Dimension()
 	return Sequence{s.ctype, nilIfEmpty(s.floats[i*stride : j*stride])}
 }

@@ -221,3 +221,43 @@ func BenchmarkSequenceEnvelope(b *testing.B) {
 		})
 	}
 }
+
+func TestSequenceSlice(t *testing.T) {
+	seq := geom.NewSequence([]float64{0, 1, 2, 3, 4, 5}, geom.DimXY)
+	for _, tc := range []struct {
+		i, j int
+		want []float64
+	}{
+		{0, 3, []float64{0, 1, 2, 3, 4, 5}},
+		{0, 1, []float64{0, 1}},
+		{1, 3, []float64{2, 3, 4, 5}},
+		{1, 1, nil},
+		{3, 3, nil},
+	} {
+		tc := tc
+		t.Run(strconv.Itoa(tc.i)+"_"+strconv.Itoa(tc.j), func(t *testing.T) {
+			test.DeepEqual(t, seq.Slice(tc.i, tc.j), geom.NewSequence(tc.want, geom.DimXY))
+		})
+	}
+}
+
+func TestSequenceSlicePanicsOutOfRange(t *testing.T) {
+	seq := geom.NewSequence([]float64{0, 1, 2, 3}, geom.DimXY)
+	spare := make([]float64, 4, 6)
+	for _, tc := range []struct {
+		name string
+		fn   func()
+	}{
+		{"negative start", func() { seq.Slice(-1, 1) }},
+		{"start after end", func() { seq.Slice(2, 1) }},
+		{"end after length", func() { seq.Slice(0, 3) }},
+		{"extend non-empty sub-sequence", func() { seq.Slice(0, 1).Slice(0, 2) }},
+		{"extend empty sub-sequence", func() { seq.Slice(0, 0).Slice(0, 2) }},
+		{"extend into spare capacity", func() { geom.NewSequence(spare, geom.DimXY).Slice(0, 3) }},
+	} {
+		tc := tc
+		t.Run(tc.name, func(t *testing.T) {
+			test.Panics(t, tc.fn)
+		})
+	}
+}

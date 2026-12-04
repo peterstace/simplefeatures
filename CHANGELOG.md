@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- **Breaking change:** `Sequence.Slice` now panics unless
+  `0 <= i <= j <= Length()`. It used to follow the rules for reslicing a Go
+  slice, so when the `Sequence` had spare capacity it accepted a `j` past its
+  end and returned point locations from outside it. A `Sequence` has spare
+  capacity when it came from an earlier `Slice` call, or from `NewSequence`
+  given a slice with spare capacity.
+
 - Fix `reflect.DeepEqual` reporting an empty geometry as different from the
   zero value of its type, even though `ExactEquals` reports them as equal.
   Some methods returned an empty slice where the zero value holds nil:
