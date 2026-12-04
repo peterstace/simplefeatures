@@ -53,6 +53,32 @@
   envelope and a single pair gives a point envelope. An odd number of arguments
   panics.
 
+- Switch `Union`, `Intersection`, `Difference`, `SymmetricDifference`,
+  `UnaryUnion`, `UnionMany`, `Relate`, `Buffer`, `Prepare` and the
+  `PreparedGeometry` methods to a new port of JTS 1.20.0. The predicates built
+  on `Relate` (`Equals`, `Disjoint`, `Touches`, `Contains`, `Covers`, `Within`,
+  `CoveredBy`, `Crosses` and `Overlaps`) use it too. The new port is translated
+  from JTS by machine and checked against JTS running on the JVM, and
+  geometries are passed to it directly rather than encoded as WKB.
+
+  For inputs of 1,000 to 10,000 vertices, the overlays take 35% to 50% less
+  time, `Relate` and `Buffer` 55% to 70% less, and `Prepare` about 80% less.
+  Overlays of inputs with around 100 vertices take about the same time.
+
+  Some results change, and match JTS where they do:
+
+  - Points in a MultiPoint result can come in a different order. The order no
+    longer varies between calls with the same inputs.
+  - On arm64, ordinates can differ in their last bits.
+  - Results for some degenerate and invalid inputs change. Some of these inputs
+    used to give an error and now give a result, and others now give an error
+    because JTS throws an exception for them.
+
+- Fix a data race when goroutines share a `PreparedGeometry`. Its first calls
+  fill cached envelopes and index bounds, which were written without
+  synchronization. `PreparedGeometry` is now documented as safe for concurrent
+  use.
+
 ## v0.59.0
 
 2026-03-27

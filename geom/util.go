@@ -5,6 +5,8 @@ import (
 	"fmt"
 	"math"
 	"sort"
+
+	"github.com/peterstace/simplefeatures/internal/jts/java"
 )
 
 // TODO: Remove these when we require Go 1.21 (the min/max builtins can be used instead).
@@ -151,9 +153,12 @@ func catch[T any](fn func() (T, error)) (result T, err error) {
 	defer func() {
 		if panicked {
 			r := recover()
-			if r == nil {
+			switch {
+			case r == nil:
 				err = errors.New("panic: panic called with nil argument")
-			} else {
+			case java.Throwable_isInstance(r):
+				err = fmt.Errorf("panic: %s", java.Object_ToString(r).Go())
+			default:
 				err = fmt.Errorf("panic: %v", r)
 			}
 		}

@@ -2,6 +2,7 @@ package geom_test
 
 import (
 	"strconv"
+	"sync"
 	"testing"
 
 	"github.com/peterstace/simplefeatures/geom"
@@ -246,4 +247,73 @@ func TestPreparedGeometryMultipleEvaluations(t *testing.T) {
 			test.Eq(t, got, tt.want)
 		})
 	}
+}
+
+// TestPreparedGeometryConcurrentFirstUse shares each newly prepared geometry
+// between goroutines, so the first calls, which fill its caches and build its
+// indexes, run at the same time. Run it with -race.
+func TestPreparedGeometryConcurrentFirstUse(t *testing.T) {
+	targets := []string{
+		"POINT(1 1)",
+		"MULTIPOINT((1 1),(3 3))",
+		"LINESTRING(0 0,1 1,2 0,3 1,4 0)",
+		"MULTILINESTRING((0 0,4 4),(0 4,4 0))",
+		"POLYGON((0 0,4 0,4 1,1 1,1 3,4 3,4 4,0 4,0 0))",
+		"MULTIPOLYGON(((0 0,1 0,1 1,0 1,0 0)),((2 2,3 2,3 3,2 3,2 2)))",
+	}
+	args := []string{
+		"POINT(0.5 0.5)",
+		"LINESTRING(2 -1,2 5)",
+		"POLYGON((2 -1,3 -1,3 2,2 2,2 -1))",
+		"POLYGON((-1 -1,5 -1,5 5,-1 5,-1 -1))",
+	}
+	predicates := []struct {
+		name string
+		fn   func(geom.PreparedGeometry, geom.Geometry) (bool, error)
+	}{
+		{"Intersects", geom.PreparedGeometry.Intersects},
+		{"Contains", geom.PreparedGeometry.Contains},
+		{"ContainsProperly", geom.PreparedGeometry.ContainsProperly},
+		{"CoveredBy", geom.PreparedGeometry.CoveredBy},
+		{"Covers", geom.PreparedGeometry.Covers},
+		{"Disjoint", geom.PreparedGeometry.Disjoint},
+		{"Overlaps", geom.PreparedGeometry.Overlaps},
+		{"Touches", geom.PreparedGeometry.Touches},
+		{"Within", geom.PreparedGeometry.Within},
+	}
+	for i, targetWKT := range targets {
+		for j, argWKT := range args {
+			target := test.FromWKT(t, targetWKT)
+			arg := test.FromWKT(t, argWKT)
+			for _, pred := range predicates {
+				t.Run(strconv.Itoa(i)+"/"+strconv.Itoa(j)+"/"+pred.name, func(t *testing.T) {
+					want, err := pred.fn(mustPrepare(t, target), arg)
+					test.NoErr(t, err)
+
+					pg := mustPrepare(t, target)
+					var wg sync.WaitGroup
+					for k := 0; k < 8; k++ {
+						wg.Add(1)
+						go func() {
+							defer wg.Done()
+							got, err := pred.fn(pg, arg)
+							if err != nil {
+								t.Error(err)
+							} else if got != want {
+								t.Errorf("got %v, want %v", got, want)
+							}
+						}()
+					}
+					wg.Wait()
+				})
+			}
+		}
+	}
+}
+
+func mustPrepare(tb testing.TB, g geom.Geometry) geom.PreparedGeometry {
+	tb.Helper()
+	pg, err := geom.Prepare(g)
+	test.NoErr(tb, err)
+	return pg
 }

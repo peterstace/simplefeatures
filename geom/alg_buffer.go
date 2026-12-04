@@ -1,7 +1,7 @@
 package geom
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jtsport/jts"
+	"github.com/peterstace/simplefeatures/internal/jts/jtsgen"
 )
 
 // Buffer returns a geometry that contains all points within the given distance
@@ -22,63 +22,54 @@ import (
 //
 // An error may be returned in pathological cases of numerical degeneracy.
 func Buffer(g Geometry, distance float64, opts ...BufferOption) (Geometry, error) {
-	params := jts.OperationBuffer_NewBufferParameters()
+	params := jtsgen.OperationBuffer_BufferParameters_new()
 	for _, opt := range opts {
 		opt(params)
 	}
-
 	return catch(func() (Geometry, error) {
-		wkbReader := jts.Io_NewWKBReader()
-		jtsG, err := wkbReader.ReadBytes(g.AsBinary())
-		if err != nil {
-			return Geometry{}, wrap(err, "converting geometry to JTS")
-		}
-		jtsResult := jts.OperationBuffer_BufferOp_BufferOpWithParams(jtsG, distance, params)
-		wkbWriter := jts.Io_NewWKBWriter()
-		result, err := UnmarshalWKB(wkbWriter.Write(jtsResult), NoValidate{})
-		return result, wrap(err, "converting JTS buffer result to simplefeatures")
+		return geomFromJTS(jtsgen.OperationBuffer_BufferOp_bufferOp_Geometry_double_BufferParameters(jtsFromGeom(g), distance, params))
 	})
 }
 
 // BufferOption allows the behaviour of the [Buffer] operation to be modified.
-type BufferOption func(*jts.OperationBuffer_BufferParameters)
+type BufferOption func(*jtsgen.OperationBuffer_BufferParameters)
 
 // BufferQuadSegments sets the number of segments used to approximate a quarter
 // circle. It defaults to 8.
 func BufferQuadSegments(quadSegments int) BufferOption {
-	return func(p *jts.OperationBuffer_BufferParameters) {
-		p.SetQuadrantSegments(quadSegments)
+	return func(p *jtsgen.OperationBuffer_BufferParameters) {
+		p.SetQuadrantSegments_int(int32(quadSegments))
 	}
 }
 
 // BufferEndCapRound sets the end cap style to 'round'. It is 'round' by
 // default.
 func BufferEndCapRound() BufferOption {
-	return func(p *jts.OperationBuffer_BufferParameters) {
-		p.SetEndCapStyle(jts.OperationBuffer_BufferParameters_CAP_ROUND)
+	return func(p *jtsgen.OperationBuffer_BufferParameters) {
+		p.SetEndCapStyle_int(jtsgen.OperationBuffer_BufferParameters_CAP_ROUND)
 	}
 }
 
 // BufferEndCapFlat sets the end cap style to 'flat'. It is 'round' by default.
 func BufferEndCapFlat() BufferOption {
-	return func(p *jts.OperationBuffer_BufferParameters) {
-		p.SetEndCapStyle(jts.OperationBuffer_BufferParameters_CAP_FLAT)
+	return func(p *jtsgen.OperationBuffer_BufferParameters) {
+		p.SetEndCapStyle_int(jtsgen.OperationBuffer_BufferParameters_CAP_FLAT)
 	}
 }
 
 // BufferEndCapSquare sets the end cap style to 'square'. It is 'round' by
 // default.
 func BufferEndCapSquare() BufferOption {
-	return func(p *jts.OperationBuffer_BufferParameters) {
-		p.SetEndCapStyle(jts.OperationBuffer_BufferParameters_CAP_SQUARE)
+	return func(p *jtsgen.OperationBuffer_BufferParameters) {
+		p.SetEndCapStyle_int(jtsgen.OperationBuffer_BufferParameters_CAP_SQUARE)
 	}
 }
 
 // BufferJoinStyleRound sets the join style to 'round'. It is 'round' by
 // default.
 func BufferJoinStyleRound() BufferOption {
-	return func(p *jts.OperationBuffer_BufferParameters) {
-		p.SetJoinStyle(jts.OperationBuffer_BufferParameters_JOIN_ROUND)
+	return func(p *jtsgen.OperationBuffer_BufferParameters) {
+		p.SetJoinStyle_int(jtsgen.OperationBuffer_BufferParameters_JOIN_ROUND)
 	}
 }
 
@@ -86,17 +77,17 @@ func BufferJoinStyleRound() BufferOption {
 // default. The mitreLimit controls how far a mitre join can extend from the
 // join point. Corners with a ratio which exceed the limit will be beveled.
 func BufferJoinStyleMitre(mitreLimit float64) BufferOption {
-	return func(p *jts.OperationBuffer_BufferParameters) {
-		p.SetJoinStyle(jts.OperationBuffer_BufferParameters_JOIN_MITRE)
-		p.SetMitreLimit(mitreLimit)
+	return func(p *jtsgen.OperationBuffer_BufferParameters) {
+		p.SetJoinStyle_int(jtsgen.OperationBuffer_BufferParameters_JOIN_MITRE)
+		p.SetMitreLimit_double(mitreLimit)
 	}
 }
 
 // BufferJoinStyleBevel sets the join style to 'bevel'. It is 'round' by
 // default.
 func BufferJoinStyleBevel() BufferOption {
-	return func(p *jts.OperationBuffer_BufferParameters) {
-		p.SetJoinStyle(jts.OperationBuffer_BufferParameters_JOIN_BEVEL)
+	return func(p *jtsgen.OperationBuffer_BufferParameters) {
+		p.SetJoinStyle_int(jtsgen.OperationBuffer_BufferParameters_JOIN_BEVEL)
 	}
 }
 
@@ -106,8 +97,8 @@ func BufferJoinStyleBevel() BufferOption {
 // indicates the left-hand side, negative indicates the right-hand side.
 // The end cap style is ignored for single-sided buffers and forced to flat.
 func BufferSingleSided() BufferOption {
-	return func(p *jts.OperationBuffer_BufferParameters) {
-		p.SetSingleSided(true)
+	return func(p *jtsgen.OperationBuffer_BufferParameters) {
+		p.SetSingleSided_boolean(true)
 	}
 }
 
@@ -118,7 +109,7 @@ func BufferSingleSided() BufferOption {
 // relatively good accuracy for the generated buffer. Larger values sacrifice
 // accuracy in return for performance. The default is 0.01.
 func BufferSimplifyFactor(factor float64) BufferOption {
-	return func(p *jts.OperationBuffer_BufferParameters) {
-		p.SetSimplifyFactor(factor)
+	return func(p *jtsgen.OperationBuffer_BufferParameters) {
+		p.SetSimplifyFactor_double(factor)
 	}
 }
