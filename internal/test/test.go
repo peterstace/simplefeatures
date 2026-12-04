@@ -151,6 +151,13 @@ func NotDeepEqual(tb testing.TB, a, b any) {
 	}
 }
 
+func SliceEmpty[T any](tb testing.TB, s []T) {
+	tb.Helper()
+	if len(s) != 0 {
+		tb.Fatalf("slice should be empty, but is %v", s)
+	}
+}
+
 func ImageToPNG(tb testing.TB, img image.Image) []byte {
 	tb.Helper()
 	buf := new(bytes.Buffer)
