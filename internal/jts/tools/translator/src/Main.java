@@ -170,12 +170,17 @@ public final class Main {
             lambdas.append('\n');
         }
         write(out.resolve("jts_lambdas.go"), lambdas.toString());
-        StringBuilder lits = new StringBuilder();
+        // Literals used only by tests go in a test file, so that programs
+        // importing the package don't hold them in memory.
+        StringBuilder mainLits = new StringBuilder();
+        StringBuilder testLits = new StringBuilder();
         for (Map.Entry<String, Integer> e : tr.literals.entrySet()) {
-            lits.append("var jlit_").append(e.getValue()).append(" = java.Lit(")
+            (tr.mainLiterals.contains(e.getKey()) ? mainLits : testLits)
+                    .append("var jlit_").append(e.getValue()).append(" = java.Lit(")
                     .append(Translator.goQuote(e.getKey())).append(")\n");
         }
-        write(out.resolve("jts_strings.go"), lits.toString());
+        write(out.resolve("jts_strings.go"), mainLits.toString());
+        write(out.resolve("jts_strings_test.go"), testLits.toString());
         write(out.resolve("jts_layout_test.go"),
                 "func TestLayout(t *testing.T) {\n" + layout + "}\n\n"
                         + "func TestStaticInit(t *testing.T) {\nfor _, f := range java.StaticInitFailures {\nt.Error(f)\n}\n}\n");

@@ -4,6 +4,7 @@ import com.sun.tools.javac.code.Symbol.ClassSymbol;
 import com.sun.tools.javac.code.Symbol.MethodSymbol;
 import com.sun.tools.javac.code.Type;
 import com.sun.tools.javac.code.TypeTag;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -15,6 +16,8 @@ final class Translator {
     final Model model;
     final Runtime rt;
     final Map<String, Integer> literals = new LinkedHashMap<>();
+    /** String literals used by non-test code, which go in a non-test file. */
+    final Set<String> mainLiterals = new HashSet<>();
     /** Unsupported reason -> occurrences (method descriptions). */
     final Map<String, List<String>> unsupported = new TreeMap<>();
     /** Runtime identifier -> [uses, supported]. */
@@ -390,6 +393,9 @@ final class Translator {
         if (id == null) {
             id = literals.size();
             literals.put(s, id);
+        }
+        if (!emittingTest) {
+            mainLiterals.add(s);
         }
         return "jlit_" + id;
     }

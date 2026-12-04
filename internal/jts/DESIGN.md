@@ -200,6 +200,10 @@ and ordinal with `java.EnumConst`. The translator generates `values()` and
   evaluated.
 - A class literal (`Foo.class`) becomes a `*java.Class` identified by the
   class's binary name.
+- A string literal becomes a package-level variable holding an interned
+  `*java.String`, so identical literals are the same object, as in Java.
+  Literals used only by tests are declared in a test file, so programs that
+  import the package don't keep them in memory.
 
 ### Statements
 
