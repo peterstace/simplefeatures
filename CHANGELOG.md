@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+- Fix `reflect.DeepEqual` reporting an empty geometry as different from the
+  zero value of its type, even though `ExactEquals` reports them as equal.
+  Some methods returned an empty slice where the zero value holds nil:
+  `Reverse` on `LineString`, `Polygon`, `MultiLineString` and `MultiPolygon`;
+  `Densify` on `Polygon`, `MultiLineString` and `MultiPolygon`; `ForceCW` and
+  `ForceCCW` on a `MultiPolygon` or `GeometryCollection` holding an empty
+  `Polygon`; most methods of an empty `GeometryCollection`; and `Reverse` and
+  `Slice` on `Sequence`. Collections holding an empty member were affected in
+  the same way.
+
 - Fix `UnmarshalTWKB` dropping the Z and M of an empty `Polygon`,
   `MultiPoint`, `MultiLineString`, `MultiPolygon` or `GeometryCollection`,
   whether written with the empty flag or with a count of zero. A collection

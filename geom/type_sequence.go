@@ -31,13 +31,7 @@ func NewSequence(coordinates []float64, ctype CoordinatesType) Sequence {
 	if len(coordinates)%ctype.Dimension() != 0 {
 		panic("invalid coordinates length: inconsistent with CoordinatesType")
 	}
-	if len(coordinates) == 0 {
-		// Canonicalize empty slice to nil so that reflect.DeepEqual works
-		// correctly. This ensures Sequence{ctype, nil} and Sequence{ctype,
-		// []float64{}} are equal, matching the zero value representation.
-		coordinates = nil
-	}
-	return Sequence{ctype, coordinates}
+	return Sequence{ctype, nilIfEmpty(coordinates)}
 }
 
 // validate checks the X and Y values in the sequence for NaNs and infinities.
@@ -109,14 +103,14 @@ func (s Sequence) Reverse() Sequence {
 			s.floats[j*stride:(j+1)*stride],
 		)
 	}
-	return Sequence{s.ctype, reversed}
+	return Sequence{s.ctype, nilIfEmpty(reversed)}
 }
 
 // Slice creates a new [Sequence] that is a subslice of this [Sequence]. Indexing
 // rules work in the same way as Go Slices.
 func (s Sequence) Slice(i, j int) Sequence {
 	stride := s.ctype.Dimension()
-	return Sequence{s.ctype, s.floats[i*stride : j*stride]}
+	return Sequence{s.ctype, nilIfEmpty(s.floats[i*stride : j*stride])}
 }
 
 // ForceCoordinatesType returns a new [Sequence] with a different [CoordinatesType]. If a
@@ -126,10 +120,6 @@ func (s Sequence) ForceCoordinatesType(newCType CoordinatesType) Sequence {
 	if s.ctype == newCType {
 		return s
 	}
-	if len(s.floats) == 0 {
-		return Sequence{newCType, nil}
-	}
-
 	n := s.Length()
 	stride := newCType.Dimension()
 	flat := make([]float64, stride*n)
@@ -147,7 +137,7 @@ func (s Sequence) ForceCoordinatesType(newCType CoordinatesType) Sequence {
 			flat[stride*i+3] = c.M
 		}
 	}
-	return Sequence{newCType, flat}
+	return Sequence{newCType, nilIfEmpty(flat)}
 }
 
 // Force2D returns a new [Sequence] with Z and M values removed (if present).
