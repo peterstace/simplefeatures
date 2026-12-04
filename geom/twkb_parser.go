@@ -482,7 +482,7 @@ func (p *twkbParser) nextPolygon() (Polygon, error) {
 		ls := NewLineString(NewSequence(coords, p.ctype))
 		rings = append(rings, ls)
 	}
-	return Polygon{rings, p.ctype}, nil
+	return Polygon{nilIfEmpty(rings), p.ctype}, nil
 }
 
 func (p *twkbParser) parseMultiPoint() (MultiPoint, error) {
@@ -510,7 +510,7 @@ func (p *twkbParser) nextMultiPoint() (MultiPoint, error) {
 		}
 		pts = append(pts, pt)
 	}
-	return MultiPoint{pts, p.ctype}, nil
+	return MultiPoint{nilIfEmpty(pts), p.ctype}, nil
 }
 
 func (p *twkbParser) parseMultiLineString() (MultiLineString, error) {
@@ -538,7 +538,7 @@ func (p *twkbParser) nextMultiLineString() (MultiLineString, error) {
 		}
 		lines = append(lines, ls)
 	}
-	return MultiLineString{lines, p.ctype}, nil
+	return MultiLineString{nilIfEmpty(lines), p.ctype}, nil
 }
 
 func (p *twkbParser) parseMultiPolygon() (MultiPolygon, error) {
@@ -566,7 +566,7 @@ func (p *twkbParser) nextMultiPolygon() (MultiPolygon, error) {
 		}
 		polys = append(polys, poly)
 	}
-	return MultiPolygon{polys, p.ctype}, nil
+	return MultiPolygon{nilIfEmpty(polys), p.ctype}, nil
 }
 
 func (p *twkbParser) parseGeometryCollection() (GeometryCollection, error) {

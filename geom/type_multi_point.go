@@ -30,7 +30,7 @@ func NewMultiPoint(pts []Point) MultiPoint {
 	}
 
 	forced := forceCoordinatesTypeOfPointSlice(pts, ctype)
-	return MultiPoint{forced, ctype}
+	return MultiPoint{nilIfEmpty(forced), ctype}
 }
 
 // Validate checks if the [MultiPoint] is valid. The only validation rule is that
@@ -318,16 +318,12 @@ func (m MultiPoint) CoordinatesType() CoordinatesType {
 // dimension is added, then new values are populated with 0.
 func (m MultiPoint) ForceCoordinatesType(newCType CoordinatesType) MultiPoint {
 	newPoints := forceCoordinatesTypeOfPointSlice(m.points, newCType)
-	return MultiPoint{newPoints, newCType}
+	return MultiPoint{nilIfEmpty(newPoints), newCType}
 }
 
 // forceCoordinatesTypeOfPointSlice creates a new slice of Points, each forced
 // to a new coordinates type.
 func forceCoordinatesTypeOfPointSlice(pts []Point, ctype CoordinatesType) []Point {
-	if len(pts) == 0 {
-		// Canonicalize empty slice to nil so that reflect.DeepEqual works correctly.
-		return nil
-	}
 	cp := make([]Point, len(pts))
 	for i, pt := range pts {
 		cp[i] = pt.ForceCoordinatesType(ctype)

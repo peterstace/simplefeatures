@@ -36,7 +36,7 @@ func NewGeometryCollection(geoms []Geometry) GeometryCollection {
 			geoms[i] = geoms[i].ForceCoordinatesType(ctype)
 		}
 	}
-	return GeometryCollection{geoms, ctype}
+	return GeometryCollection{nilIfEmpty(geoms), ctype}
 }
 
 // Validate checks if the [GeometryCollection] is valid. The only validation rule
@@ -166,7 +166,7 @@ func (c GeometryCollection) Boundary() GeometryCollection {
 			bounds = append(bounds, bound)
 		}
 	}
-	return GeometryCollection{bounds, DimXY}
+	return GeometryCollection{nilIfEmpty(bounds), DimXY}
 }
 
 // Value implements the [database/sql/driver.Valuer] interface by returning the
@@ -256,7 +256,7 @@ func (c GeometryCollection) TransformXY(fn func(XY) XY) GeometryCollection {
 	for i := range c.geoms {
 		transformed[i] = c.geoms[i].TransformXY(fn)
 	}
-	return GeometryCollection{transformed, c.ctype}
+	return GeometryCollection{nilIfEmpty(transformed), c.ctype}
 }
 
 // Transform transforms this [GeometryCollection] into another [GeometryCollection]
@@ -270,7 +270,7 @@ func (c GeometryCollection) Transform(fn func(CoordinatesType, []float64) error)
 			return GeometryCollection{}, err
 		}
 	}
-	return GeometryCollection{transformed, c.ctype}, nil
+	return GeometryCollection{nilIfEmpty(transformed), c.ctype}, nil
 }
 
 // Reverse in the case of [GeometryCollection] reverses each component and also
@@ -284,7 +284,7 @@ func (c GeometryCollection) Reverse() GeometryCollection {
 		rev := c.GeometryN(n).Reverse()
 		geoms = append(geoms, rev)
 	}
-	return GeometryCollection{geoms, c.ctype}
+	return GeometryCollection{nilIfEmpty(geoms), c.ctype}
 }
 
 // Length of a [GeometryCollection] is the sum of the lengths of its parts.
@@ -441,7 +441,7 @@ func (c GeometryCollection) ForceCoordinatesType(newCType CoordinatesType) Geome
 	for i := range c.geoms {
 		gs[i] = c.geoms[i].ForceCoordinatesType(newCType)
 	}
-	return GeometryCollection{gs, newCType}
+	return GeometryCollection{nilIfEmpty(gs), newCType}
 }
 
 // Force2D returns a copy of the [GeometryCollection] with Z and M values removed.
@@ -500,7 +500,7 @@ func (c GeometryCollection) forceOrientation(forceCW bool) GeometryCollection {
 	for i, g := range c.geoms {
 		geoms[i] = g.forceOrientation(forceCW)
 	}
-	return GeometryCollection{geoms, c.ctype}
+	return GeometryCollection{nilIfEmpty(geoms), c.ctype}
 }
 
 // IsCW returns true iff all contained geometries are CW.
@@ -598,7 +598,7 @@ func (c GeometryCollection) Densify(maxDistance float64) GeometryCollection {
 	for i, g := range c.geoms {
 		gs[i] = g.Densify(maxDistance)
 	}
-	return GeometryCollection{gs, c.ctype}
+	return GeometryCollection{nilIfEmpty(gs), c.ctype}
 }
 
 // SnapToGrid returns a copy of the [GeometryCollection] with all coordinates
