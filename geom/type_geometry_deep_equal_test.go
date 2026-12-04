@@ -116,14 +116,17 @@ func TestReflectDeepEqualWorksForParsedZeroValues(t *testing.T) {
 		parse  func(*testing.T, geom.Geometry) geom.Geometry
 	}{
 		{"WKT", all, func(t *testing.T, g geom.Geometry) geom.Geometry {
+			t.Helper()
 			return test.FromWKT(t, g.AsText())
 		}},
 		{"WKB", all, func(t *testing.T, g geom.Geometry) geom.Geometry {
+			t.Helper()
 			got, err := geom.UnmarshalWKB(g.AsBinary())
 			test.NoErr(t, err)
 			return got
 		}},
 		{"GeoJSON", geojsonInputs, func(t *testing.T, g geom.Geometry) geom.Geometry {
+			t.Helper()
 			buf, err := g.MarshalJSON()
 			test.NoErr(t, err)
 			return test.FromGeoJSON(t, string(buf))
@@ -134,6 +137,7 @@ func TestReflectDeepEqualWorksForParsedZeroValues(t *testing.T) {
 		//
 		// TODO: Use all inputs except MULTIPOINT(EMPTY) once #730 is fixed.
 		{"TWKB", zeroValues(), func(t *testing.T, g geom.Geometry) geom.Geometry {
+			t.Helper()
 			buf, err := geom.MarshalTWKB(g, 0)
 			test.NoErr(t, err)
 			got, err := geom.UnmarshalTWKB(buf)
@@ -505,6 +509,12 @@ func TestReflectDeepEqualWorksForZeroValueMemberAfterReorienting(t *testing.T) {
 func TestReflectDeepEqualWorksForReversedSequence(t *testing.T) {
 	var zero geom.Sequence
 	test.DeepEqual(t, zero.Reverse(), zero)
+}
+
+func TestReflectDeepEqualWorksForEmptySliceOfSequence(t *testing.T) {
+	var zero geom.Sequence
+	seq := geom.NewSequence([]float64{0, 1, 2, 3}, geom.DimXY)
+	test.DeepEqual(t, seq.Slice(1, 1), zero)
 }
 
 func identityXY(xy geom.XY) geom.XY {
