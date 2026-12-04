@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Fix `MarshalTWKB` returning an error for a geometry with Z or M when `precXY`
+  is negative and `TWKBPrecisionZ` or `TWKBPrecisionM` is not given. The Z and
+  M precisions defaulted to `precXY`, but must be between 0 and +7. They now
+  default to 0 when `precXY` is negative. This also applies to empty
+  geometries with Z or M.
+
 - **Breaking change:** `Sequence.Slice` now panics unless
   `0 <= i <= j <= Length()`. It used to follow the rules for reslicing a Go
   slice, so when the `Sequence` had spare capacity it accepted a `j` past its
