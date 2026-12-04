@@ -157,7 +157,6 @@ var TWKBTestCases = []struct {
 		description: "polygon z lacking data",
 		twkbHex:     "031801",
 		wkt:         "POLYGON Z EMPTY",
-		skipEncode:  true,
 	},
 	{
 		description: "polygon no rings",
@@ -208,7 +207,6 @@ var TWKBTestCases = []struct {
 		description: "multipoint m lacking data",
 		twkbHex:     "041802",
 		wkt:         "MULTIPOINT M EMPTY",
-		skipEncode:  true,
 	},
 	{
 		description: "multipoint no contents",
@@ -291,7 +289,6 @@ var TWKBTestCases = []struct {
 		description: "multilinestring zm lacking data",
 		twkbHex:     "051803",
 		wkt:         "MULTILINESTRING ZM EMPTY",
-		skipEncode:  true,
 	},
 	{
 		description: "multilinestring no contents",
@@ -319,7 +316,6 @@ var TWKBTestCases = []struct {
 		description: "multipolygon z lacking data",
 		twkbHex:     "061801",
 		wkt:         "MULTIPOLYGON Z EMPTY",
-		skipEncode:  true,
 	},
 	{
 		description: "multipolygon no contents",
@@ -375,13 +371,11 @@ var TWKBTestCases = []struct {
 		description: "geometry collection z lacking data",
 		twkbHex:     "071801",
 		wkt:         "GEOMETRYCOLLECTION Z EMPTY",
-		skipEncode:  true,
 	},
 	{
 		description: "geometry collection z with polygon z lacking data",
 		twkbHex:     "07080102031801010801020406",
 		wkt:         "GEOMETRYCOLLECTION Z (POLYGON Z EMPTY,POINT Z (1 2 3))",
-		skipEncode:  true,
 	},
 	{
 		description: "geometry collection no contents",
@@ -638,6 +632,36 @@ func TestZigZagInt(t *testing.T) {
 			if tc.n != n {
 				t.Fatalf("expected: %v, got: %v", tc.n, n)
 			}
+		})
+	}
+}
+
+func TestMarshalTWKBEmptyKeepsZM(t *testing.T) {
+	for _, tc := range []struct {
+		wkt     string
+		wantHex string
+	}{
+		{"POINT Z EMPTY", "0118" + "01"},
+		{"POINT M EMPTY", "0118" + "02"},
+		{"POINT ZM EMPTY", "0118" + "03"},
+		{"LINESTRING Z EMPTY", "0218" + "01"},
+		{"POLYGON Z EMPTY", "0318" + "01"},
+		{"MULTIPOINT M EMPTY", "0418" + "02"},
+		{"MULTILINESTRING ZM EMPTY", "0518" + "03"},
+		{"MULTIPOLYGON Z EMPTY", "0618" + "01"},
+		{"GEOMETRYCOLLECTION Z EMPTY", "0718" + "01"},
+		{"GEOMETRYCOLLECTION Z (POLYGON Z EMPTY,POINT Z (1 2 3))", "07080102031801010801020406"},
+		{"GEOMETRYCOLLECTION M (POINT M EMPTY,POINT M (1 2 3))", "07080202011802010802020406"},
+	} {
+		t.Run(tc.wkt, func(t *testing.T) {
+			g := test.FromWKT(t, tc.wkt)
+			got, err := geom.MarshalTWKB(g, 0)
+			test.NoErr(t, err)
+			test.Eq(t, hex.EncodeToString(got), tc.wantHex)
+
+			back, err := geom.UnmarshalTWKB(got)
+			test.NoErr(t, err)
+			test.ExactEqualsWKT(t, back, tc.wkt)
 		})
 	}
 }
