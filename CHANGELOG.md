@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- `UnmarshalWKT` now accepts the non-standard variant where the Z, M or ZM
+  dimension is attached to the geometry tag without a space, such as `POINTZ`,
+  `POINTM` or `LINESTRINGZM`. This matches PostGIS. The spaced form (for
+  example `POINT Z`) is unchanged.
+
 - **Breaking change:** `Sequence.Slice` now panics unless
   `0 <= i <= j <= Length()`. It used to follow the rules for reslicing a Go
   slice, so when the `Sequence` had spare capacity it accepted a `j` past its
