@@ -9,6 +9,13 @@
   capacity when it came from an earlier `Slice` call, or from `NewSequence`
   given a slice with spare capacity.
 
+- Fix validation wrongly rejecting some nearly collinear rings and linear
+  features. Orientation tests used floating point arithmetic, so rounding could
+  make three nearly collinear points look collinear. The result is now exact
+  for the `float64` inputs, so such a ring is correctly treated as simple (for
+  example `POLYGON((-0.80952380952381 0.19047619047619,-0.5 0.5,0 1,-0.80952380952381 0.19047619047619))`
+  is now valid). This is also fixed for `IsSimple` and intersection checks.
+
 - Fix `reflect.DeepEqual` reporting an empty geometry as different from the
   zero value of its type, even though `ExactEquals` reports them as equal.
   Some methods returned an empty slice where the zero value holds nil:

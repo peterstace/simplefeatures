@@ -197,6 +197,19 @@ func TestPolygonValidation(t *testing.T) {
 	}
 }
 
+// Regression test for issue #296: the ring's vertices are nearly collinear.
+// Using exact arithmetic on the float64 coordinates, the ring is a thin but
+// non-degenerate triangle, so it is valid. Float rounding must not make it
+// appear to be collinear (and therefore not simple).
+func TestPolygonValidationNearlyCollinearRingIsValid(t *testing.T) {
+	poly, err := geom.UnmarshalWKT(
+		"POLYGON((-0.80952380952381 0.19047619047619,-0.5 0.5,0 1,-0.80952380952381 0.19047619047619))",
+		geom.NoValidate{},
+	)
+	test.NoErr(t, err)
+	test.NoErr(t, poly.Validate())
+}
+
 func TestMultiPointValidation(t *testing.T) {
 	t.Run("valid", func(t *testing.T) {
 		mp := geom.NewMultiPoint([]geom.Point{
