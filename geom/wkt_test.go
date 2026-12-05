@@ -18,6 +18,10 @@ func TestUnmarshalWKTValidGrammar(t *testing.T) {
 		{"lower case", "point (1 1)"},
 		{"no space between tag and coord", "point(1 1)"},
 		{"exponent", "point (1e3 1.5e2)"},
+		{"dimension suffix attached to tag Z", "POINTZ (1 2 3)"},
+		{"dimension suffix attached to tag M", "POINTM (1 2 3)"},
+		{"dimension suffix attached to tag ZM", "POINTZM (1 2 3 4)"},
+		{"dimension suffix attached to tag, empty", "LINESTRINGZ EMPTY"},
 		{
 			"multipoint with single empty point",
 			"MULTIPOINT(EMPTY)",
