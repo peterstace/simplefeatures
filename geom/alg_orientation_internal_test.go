@@ -1,6 +1,9 @@
 package geom
 
-import "testing"
+import (
+	"math"
+	"testing"
+)
 
 func TestOrientation(t *testing.T) {
 	testCases := []struct {
@@ -29,6 +32,16 @@ func TestOrientation(t *testing.T) {
 			p:        XY{1, 1},
 			q:        XY{2, 2},
 			s:        XY{3, 3},
+			expected: collinear,
+		},
+		{
+			// Non-finite inputs must not panic in the exact fallback. They
+			// keep the pre-exact-arithmetic result (NaN is reported as
+			// collinear).
+			name:     "when a coordinate is NaN",
+			p:        XY{0, 0},
+			q:        XY{math.NaN(), 0},
+			s:        XY{0, 1},
 			expected: collinear,
 		},
 	}
