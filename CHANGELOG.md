@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Add `Geometry.GobEncode` and `Geometry.GobDecode`, so that a `Geometry` can
+  be encoded with `encoding/gob`. The encoding is WKB, the same as `AsBinary`
+  and `UnmarshalWKB`. `GobDecode` validates the geometry, as `Scan` does.
+
 - **Breaking change:** `Sequence.Slice` now panics unless
   `0 <= i <= j <= Length()`. It used to follow the rules for reslicing a Go
   slice, so when the `Sequence` had spare capacity it accepted a `j` past its

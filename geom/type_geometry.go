@@ -346,6 +346,26 @@ func (g *Geometry) Scan(src any) error {
 	return nil
 }
 
+// GobEncode implements the [encoding/gob.GobEncoder] interface by returning the
+// WKB (Well Known Binary) representation of this [Geometry].
+func (g Geometry) GobEncode() ([]byte, error) {
+	return g.AsBinary(), nil
+}
+
+// GobDecode implements the [encoding/gob.GobDecoder] interface by parsing the
+// input as WKB (Well Known Binary).
+//
+// [Geometry] constraint validation is performed on the resultant geometry (an
+// error will be returned if the geometry is invalid).
+func (g *Geometry) GobDecode(wkb []byte) error {
+	unmarshalled, err := UnmarshalWKB(wkb)
+	if err != nil {
+		return wrap(err, "gob decoding as WKB")
+	}
+	*g = unmarshalled
+	return nil
+}
+
 // scanAsType helps to implement the sql.Scanner interface for concrete
 // geometry types. The src should be the input to Scan, typ should be the
 // concrete geometry type, and dst should be a pointer to the concrete geometry
