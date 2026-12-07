@@ -203,13 +203,17 @@ func (bcsb *OperationBuffer_BufferCurveSetBuilder) addPolygon(p *Geom_Polygon) {
 	}
 }
 
+// TRANSLITERATION NOTE: JTS adds the sides in addLinearRingSides and adjusts
+// polygon ring orientation in addPolygonRingSide. The Go port keeps the
+// orientation adjustment in addRingSide for both paths, so callers pass
+// the outward side as left using the clockwise convention.
+// See https://github.com/locationtech/jts/pull/1117.
 func (bcsb *OperationBuffer_BufferCurveSetBuilder) addRingBothSides(coord []*Geom_Coordinate, distance float64) {
-	// addRingSide interprets sides relative to a clockwise ring, so left is outward.
 	bcsb.addRingSide(coord, distance,
 		Geom_Position_Left,
 		Geom_Location_Exterior, Geom_Location_Interior)
 
-	// Skip the inward offset if erosion would eliminate it (JTS #1117).
+	// Skip the inward offset if erosion would eliminate it.
 	if !operationBuffer_bufferCurveSetBuilder_isRingFullyEroded(coord, Geom_CoordinateArrays_Envelope(coord), distance) {
 		bcsb.addRingSide(coord, distance,
 			Geom_Position_Right,
@@ -329,6 +333,11 @@ func operationBuffer_bufferCurveSetBuilder_hasPointOnBuffer(inputRing []*Geom_Co
 
 // operationBuffer_bufferCurveSetBuilder_isRingFullyEroded tests whether an
 // inward offset by a positive distance would completely erode the ring.
+//
+// TRANSLITERATION NOTE: The callers determine when erosion applies and
+// pass the coordinates, envelope, and positive inward distance
+// directly, so the Java overloads and isHole flag are unnecessary here.
+// See https://github.com/locationtech/jts/pull/1117.
 func operationBuffer_bufferCurveSetBuilder_isRingFullyEroded(ringCoord []*Geom_Coordinate, env *Geom_Envelope, distance float64) bool {
 	// A degenerate ring has no area.
 	if len(ringCoord) < 4 {
