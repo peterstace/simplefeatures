@@ -162,3 +162,13 @@ func catch[T any](fn func() (T, error)) (result T, err error) {
 	panicked = false
 	return
 }
+
+// nilIfEmpty returns nil if s is empty, and s otherwise. Every slice field of
+// the geometry types is set to either nil or the result of nilIfEmpty, so that
+// [reflect.DeepEqual] agrees with [ExactEquals]. A test checks this.
+func nilIfEmpty[T any](s []T) []T {
+	if len(s) == 0 {
+		return nil
+	}
+	return s
+}

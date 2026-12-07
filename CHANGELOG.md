@@ -2,6 +2,28 @@
 
 ## Unreleased
 
+- **Breaking change:** `Sequence.Slice` now panics unless
+  `0 <= i <= j <= Length()`. It used to follow the rules for reslicing a Go
+  slice, so when the `Sequence` had spare capacity it accepted a `j` past its
+  end and returned point locations from outside it. A `Sequence` has spare
+  capacity when it came from an earlier `Slice` call, or from `NewSequence`
+  given a slice with spare capacity.
+
+- Fix `reflect.DeepEqual` reporting an empty geometry as different from the
+  zero value of its type, even though `ExactEquals` reports them as equal.
+  Some methods returned an empty slice where the zero value holds nil:
+  `Reverse` on `LineString`, `Polygon`, `MultiLineString` and `MultiPolygon`;
+  `Densify` on `Polygon`, `MultiLineString` and `MultiPolygon`; `ForceCW` and
+  `ForceCCW` on a `MultiPolygon` or `GeometryCollection` holding an empty
+  `Polygon`; most methods of an empty `GeometryCollection`; and `Reverse` and
+  `Slice` on `Sequence`. Collections holding an empty member were affected in
+  the same way.
+
+- Fix `UnmarshalTWKB` dropping the Z and M of an empty `Polygon`,
+  `MultiPoint`, `MultiLineString`, `MultiPolygon` or `GeometryCollection`,
+  whether written with the empty flag or with a count of zero. A collection
+  containing one of them lost the Z and M of its other members too.
+
 - Fix spurious holes in buffers of closed lines when the inward offset is
   fully eroded.
 

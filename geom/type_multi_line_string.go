@@ -38,7 +38,7 @@ func NewMultiLineString(lines []LineString) MultiLineString {
 		lines[i] = lines[i].ForceCoordinatesType(ctype)
 	}
 
-	return MultiLineString{lines, ctype}
+	return MultiLineString{nilIfEmpty(lines), ctype}
 }
 
 // Validate checks if the MultiLineString is valid. The only validation rule is
@@ -402,7 +402,7 @@ func (m MultiLineString) Reverse() MultiLineString {
 	for i := 0; i < len(m.lines); i++ {
 		linestrings[i] = m.lines[i].Reverse()
 	}
-	return MultiLineString{linestrings, m.ctype}
+	return MultiLineString{nilIfEmpty(linestrings), m.ctype}
 }
 
 // CoordinatesType returns the [CoordinatesType] used to represent points making
@@ -414,15 +414,11 @@ func (m MultiLineString) CoordinatesType() CoordinatesType {
 // ForceCoordinatesType returns a new MultiLineString with a different [CoordinatesType]. If a
 // dimension is added, then new values are populated with 0.
 func (m MultiLineString) ForceCoordinatesType(newCType CoordinatesType) MultiLineString {
-	if len(m.lines) == 0 {
-		// Canonicalize empty slice to nil so that reflect.DeepEqual works correctly.
-		return MultiLineString{nil, newCType}
-	}
 	flat := make([]LineString, len(m.lines))
 	for i := range m.lines {
 		flat[i] = m.lines[i].ForceCoordinatesType(newCType)
 	}
-	return MultiLineString{flat, newCType}
+	return MultiLineString{nilIfEmpty(flat), newCType}
 }
 
 // Force2D returns a copy of the MultiLineString with Z and M values removed.
@@ -552,7 +548,7 @@ func (m MultiLineString) Densify(maxDistance float64) MultiLineString {
 	for i := range m.lines {
 		lss[i] = m.lines[i].Densify(maxDistance)
 	}
-	return MultiLineString{lss, m.ctype}
+	return MultiLineString{nilIfEmpty(lss), m.ctype}
 }
 
 // SnapToGrid returns a copy of the MultiLineString with all coordinates
