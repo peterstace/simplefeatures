@@ -34,7 +34,7 @@ func NewMultiPolygon(polys []Polygon) MultiPolygon {
 	for i := range polys {
 		polys[i] = polys[i].ForceCoordinatesType(ctype)
 	}
-	return MultiPolygon{polys, ctype}
+	return MultiPolygon{nilIfEmpty(polys), ctype}
 }
 
 // Validate checks if the MultiPolygon is valid.
@@ -409,7 +409,7 @@ func (m MultiPolygon) Reverse() MultiPolygon {
 	for i := 0; i < len(m.polys); i++ {
 		polys[i] = m.polys[i].Reverse()
 	}
-	return MultiPolygon{polys, m.ctype}
+	return MultiPolygon{nilIfEmpty(polys), m.ctype}
 }
 
 // CoordinatesType returns the [CoordinatesType] used to represent points making
@@ -421,15 +421,11 @@ func (m MultiPolygon) CoordinatesType() CoordinatesType {
 // ForceCoordinatesType returns a new MultiPolygon with a different [CoordinatesType]. If a
 // dimension is added, then new values are populated with 0.
 func (m MultiPolygon) ForceCoordinatesType(newCType CoordinatesType) MultiPolygon {
-	if len(m.polys) == 0 {
-		// Canonicalize empty slice to nil so that reflect.DeepEqual works correctly.
-		return MultiPolygon{nil, newCType}
-	}
 	flat := make([]Polygon, len(m.polys))
 	for i := range m.polys {
 		flat[i] = m.polys[i].ForceCoordinatesType(newCType)
 	}
-	return MultiPolygon{flat, newCType}
+	return MultiPolygon{nilIfEmpty(flat), newCType}
 }
 
 // Force2D returns a copy of the MultiPolygon with Z and M values removed.
@@ -482,7 +478,7 @@ func (m MultiPolygon) forceOrientation(forceCW bool) MultiPolygon {
 	for i, poly := range m.polys {
 		polys[i] = poly.forceOrientation(forceCW)
 	}
-	return MultiPolygon{polys, m.ctype}
+	return MultiPolygon{nilIfEmpty(polys), m.ctype}
 }
 
 // IsCW returns true iff all contained polygons are CW.
@@ -609,7 +605,7 @@ func (m MultiPolygon) Densify(maxDistance float64) MultiPolygon {
 	for i, p := range m.polys {
 		ps[i] = p.Densify(maxDistance)
 	}
-	return MultiPolygon{ps, m.ctype}
+	return MultiPolygon{nilIfEmpty(ps), m.ctype}
 }
 
 // SnapToGrid returns a MultiPolygon of the geometry with all coordinates
