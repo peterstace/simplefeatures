@@ -102,11 +102,14 @@ func collectionsOfZeroValues() []geom.Geometry {
 
 func TestReflectDeepEqualWorksForParsedZeroValues(t *testing.T) {
 	all := append(zeroValues(), collectionsOfZeroValues()...)
-	var geojsonInputs []geom.Geometry
+	// GeoJSON has no empty Point, and TWKB writes a bare MULTIPOINT(EMPTY) as
+	// an empty MultiPoint because it can't represent an empty Point member.
+	// A collection holding one of those keeps it, so only the bare geometry is
+	// left out.
+	var withoutEmptyMultiPoint []geom.Geometry
 	for _, g := range all {
-		// GeoJSON doesn't have an empty Point, so the empty member is dropped.
 		if g.AsText() != "MULTIPOINT(EMPTY)" {
-			geojsonInputs = append(geojsonInputs, g)
+			withoutEmptyMultiPoint = append(withoutEmptyMultiPoint, g)
 		}
 	}
 
@@ -125,18 +128,13 @@ func TestReflectDeepEqualWorksForParsedZeroValues(t *testing.T) {
 			test.NoErr(t, err)
 			return got
 		}},
-		{"GeoJSON", geojsonInputs, func(t *testing.T, g geom.Geometry) geom.Geometry {
+		{"GeoJSON", withoutEmptyMultiPoint, func(t *testing.T, g geom.Geometry) geom.Geometry {
 			t.Helper()
 			buf, err := g.MarshalJSON()
 			test.NoErr(t, err)
 			return test.FromGeoJSON(t, string(buf))
 		}},
-		// MarshalTWKB writes a collection whose members are all empty as an
-		// empty collection, and TWKB can't represent an empty MultiPoint
-		// member.
-		//
-		// TODO: Use all inputs except MULTIPOINT(EMPTY) once #730 is fixed.
-		{"TWKB", zeroValues(), func(t *testing.T, g geom.Geometry) geom.Geometry {
+		{"TWKB", withoutEmptyMultiPoint, func(t *testing.T, g geom.Geometry) geom.Geometry {
 			t.Helper()
 			buf, err := geom.MarshalTWKB(g, 0)
 			test.NoErr(t, err)
