@@ -103,9 +103,9 @@ func collectionsOfZeroValues() []geom.Geometry {
 func TestReflectDeepEqualWorksForParsedZeroValues(t *testing.T) {
 	all := append(zeroValues(), collectionsOfZeroValues()...)
 	// GeoJSON has no empty Point, and TWKB writes a bare MULTIPOINT(EMPTY) as
-	// an empty MultiPoint because it can't represent an empty Point member.
-	// A collection holding one of those keeps it, so only the bare geometry is
-	// left out.
+	// an empty MultiPoint because it can't represent an empty Point member
+	// (#721). A collection holding one of those keeps it, so only the bare
+	// geometry is left out.
 	var withoutEmptyMultiPoint []geom.Geometry
 	for _, g := range all {
 		if g.AsText() != "MULTIPOINT(EMPTY)" {
