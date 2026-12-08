@@ -27,13 +27,6 @@
   its members are written as bare coordinates, so TWKB cannot represent an
   empty `Point` member.
 
-- Fix `MarshalTWKB` writing a bounding box at the origin for a geometry with
-  no coordinates, such as a `MultiLineString`, `MultiPolygon` or
-  `GeometryCollection` whose members are all empty. A bounding box describes
-  coordinates, so none is written when there are none, and
-  `UnmarshalTWKBEnvelope` reports that the output has no bounding box, as it
-  did before the empty members were kept.
-
 - Fix `MarshalTWKB` writing headers that the metadata header does not account
   for when an empty geometry is written with a size or bounding box header
   requested. An empty geometry carries only the "is empty" flag, so a size
