@@ -24,6 +24,9 @@
   whether written with the empty flag or with a count of zero. A collection
   containing one of them lost the Z and M of its other members too.
 
+- Fix spurious holes in buffers of closed lines when the inward offset is
+  fully eroded.
+
 - Fix the bounding box of a `GeometryCollection` in the TWKB output. The
   sub-geometries of a collection are written by their own writers, so their
   coordinates never reached the bounding box of the collection, and a
