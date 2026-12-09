@@ -762,9 +762,7 @@ func minMax(a, b float64) (float64, float64) {
 
 // TestUnmarshalTWKBHugeCount checks that TWKBs specifying an element count that
 // is wildly larger than the remaining buffer are rejected with an error rather
-// than causing a panic (or an attempt at an enormous allocation). The counts are
-// attacker-controlled varints used to size allocations, so a value such as
-// 2^64-1 must be rejected before it reaches make().
+// than causing a panic or an enormous allocation.
 func TestUnmarshalTWKBHugeCount(t *testing.T) {
 	// A uvarint encoding of 2^64-1 (ten bytes).
 	maxUvarint := []byte{0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0x01}
@@ -789,10 +787,8 @@ func TestUnmarshalTWKBHugeCount(t *testing.T) {
 			twkb:        append([]byte{0x04, 0x04}, maxUvarint...),
 		},
 		{
-			// The same count in the four paths that loop over their elements
-			// without comparing the count to the remaining buffer first. A
-			// count that narrows to a negative int used to skip the loop and
-			// decode as an empty geometry.
+			// A count of 2^64-1 in each collection type must return an error
+			// because there aren't enough bytes remaining.
 			description: "multipoint count",
 			twkb:        append([]byte{0x04, 0x00}, maxUvarint...),
 		},
