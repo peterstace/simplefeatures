@@ -16,6 +16,11 @@ func TestUnmarshalWKTValidGrammar(t *testing.T) {
 		{"mixed case", "PoInT (1 1)"},
 		{"upper case", "POINT (1 1)"},
 		{"lower case", "point (1 1)"},
+		{"lower case z", "point z (1 2 3)"},
+		{"lower case m", "point m (1 2 3)"},
+		{"mixed case zm", "point zM (1 2 3 4)"},
+		{"lower case empty", "point empty"},
+		{"mixed case empty member", "multipoint(eMpTy, (1 2))"},
 		{"no space between tag and coord", "point(1 1)"},
 		{"exponent", "point (1e3 1.5e2)"},
 		{
@@ -63,6 +68,14 @@ func TestUnmarshalWKTSyntaxErrors(t *testing.T) {
 			"unknown geometry type",
 			"LINESTRANG(0 0,1 1)",
 			"unexpected token: 'LINESTRANG' (expected geometry tag)",
+		},
+		{
+			"non-ASCII dotless i in tag", "poınt (1 2)",
+			"unexpected token: 'POıNT' (expected geometry tag)",
+		},
+		{
+			"non-ASCII long s in tag", "MULTILINEſTRING ((1 2,3 4))",
+			"unexpected token: 'MULTILINEſTRING' (expected geometry tag)",
 		},
 		{
 			"square opening bracket instead of paren",

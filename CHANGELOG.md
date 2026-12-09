@@ -40,6 +40,10 @@
   whether written with the empty flag or with a count of zero. A collection
   containing one of them lost the Z and M of its other members too.
 
+- `UnmarshalWKT` now accepts ASCII upper and lower case for dimension markers
+  and `EMPTY`, as it already did for geometry types. Geometry types containing
+  non-ASCII lookalikes such as the dotless i in `poınt` are now rejected.
+
 - Fix spurious holes in buffers of closed lines when the inward offset is
   fully eroded.
 
