@@ -761,8 +761,7 @@ func minMax(a, b float64) (float64, float64) {
 }
 
 // TestUnmarshalTWKBHugeCount checks that TWKBs specifying an element count that
-// is wildly larger than the remaining buffer are rejected with an error rather
-// than causing a panic or an enormous allocation.
+// is wildly larger than the remaining buffer are rejected with an error.
 func TestUnmarshalTWKBHugeCount(t *testing.T) {
 	// A uvarint encoding of 2^64-1 (ten bytes).
 	maxUvarint := []byte{0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0x01}

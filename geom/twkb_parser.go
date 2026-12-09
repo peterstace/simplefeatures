@@ -502,12 +502,6 @@ func (p *twkbParser) nextMultiPoint() (MultiPoint, error) {
 			return MultiPoint{}, err
 		}
 	}
-	// A count larger than the buffer is caught by the loop itself: each
-	// iteration either reads at least one byte or returns an error, so a
-	// huge count fails on the first element that is not there. The counter
-	// is a uint64 so an attacker-controlled count cannot narrow to a
-	// negative int and skip the loop, which would decode the input as an
-	// empty geometry.
 	var pts []Point
 	for i := uint64(0); i < numPoints; i++ {
 		pt, err := p.nextPoint()
@@ -536,12 +530,6 @@ func (p *twkbParser) nextMultiLineString() (MultiLineString, error) {
 			return MultiLineString{}, err
 		}
 	}
-	// A count larger than the buffer is caught by the loop itself: each
-	// iteration either reads at least one byte or returns an error, so a
-	// huge count fails on the first element that is not there. The counter
-	// is a uint64 so an attacker-controlled count cannot narrow to a
-	// negative int and skip the loop, which would decode the input as an
-	// empty geometry.
 	var lines []LineString
 	for i := uint64(0); i < numLineStrings; i++ {
 		ls, err := p.nextLineString()
@@ -570,12 +558,6 @@ func (p *twkbParser) nextMultiPolygon() (MultiPolygon, error) {
 			return MultiPolygon{}, err
 		}
 	}
-	// A count larger than the buffer is caught by the loop itself: each
-	// iteration either reads at least one byte or returns an error, so a
-	// huge count fails on the first element that is not there. The counter
-	// is a uint64 so an attacker-controlled count cannot narrow to a
-	// negative int and skip the loop, which would decode the input as an
-	// empty geometry.
 	var polys []Polygon
 	for i := uint64(0); i < numPolygons; i++ {
 		poly, err := p.nextPolygon()
@@ -604,12 +586,6 @@ func (p *twkbParser) nextGeometryCollection() (GeometryCollection, error) {
 			return GeometryCollection{}, err
 		}
 	}
-	// A count larger than the buffer is caught by the loop itself: each
-	// iteration either reads at least one byte or returns an error, so a
-	// huge count fails on the first element that is not there. The counter
-	// is a uint64 so an attacker-controlled count cannot narrow to a
-	// negative int and skip the loop, which would decode the input as an
-	// empty geometry.
 	if numGeoms == 0 {
 		return GeometryCollection{}.ForceCoordinatesType(p.ctype), nil
 	}
