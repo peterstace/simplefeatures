@@ -79,6 +79,12 @@
   envelope and a single pair gives a point envelope. An odd number of arguments
   panics.
 
+- Fix a fatal stack overflow when parsing a `GeometryCollection` nested very
+  deeply with `UnmarshalWKB`, `UnmarshalWKT` or `UnmarshalTWKB`. These parsers
+  now return an error once collections are nested more than 1,000 levels deep,
+  instead of recursing until the goroutine stack overflows (which `recover`
+  cannot catch).
+
 ## v0.59.0
 
 2026-03-27
