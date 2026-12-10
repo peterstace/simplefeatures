@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- `UnmarshalWKT` now accepts the non-standard variant where the Z, M or ZM
+  dimension is attached to the geometry tag without a space, such as `POINTZ`,
+  `POINTM` or `LINESTRINGZM`. This matches PostGIS. The spaced form (for
+  example `POINT Z`) is unchanged.
+
 - Add `GobEncode` and `GobDecode` to `Geometry` and to each concrete geometry
   type, so that they can be encoded with `encoding/gob`. The encoding is WKB,
   the same as `AsBinary` and `UnmarshalWKB`. `GobDecode` doesn't validate the
