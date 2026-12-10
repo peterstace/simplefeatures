@@ -2,9 +2,12 @@
 
 ## Unreleased
 
-- Add `Geometry.GobEncode` and `Geometry.GobDecode`, so that a `Geometry` can
-  be encoded with `encoding/gob`. The encoding is WKB, the same as `AsBinary`
-  and `UnmarshalWKB`. `GobDecode` validates the geometry, as `Scan` does.
+- Add `GobEncode` and `GobDecode` to `Geometry` and to each concrete geometry
+  type, so that they can be encoded with `encoding/gob`. The encoding is WKB,
+  the same as `AsBinary` and `UnmarshalWKB`. `GobDecode` doesn't validate the
+  geometry, so a geometry that was encoded decodes even if it is invalid. WKB
+  can't represent a non-empty `Point` whose X or Y is NaN, so such a geometry
+  isn't preserved by a round trip.
 
 - **Breaking change:** `Sequence.Slice` now panics unless
   `0 <= i <= j <= Length()`. It used to follow the rules for reslicing a Go

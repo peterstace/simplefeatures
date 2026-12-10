@@ -348,6 +348,9 @@ func (g *Geometry) Scan(src any) error {
 
 // GobEncode implements the [encoding/gob.GobEncoder] interface by returning the
 // WKB (Well Known Binary) representation of this [Geometry].
+//
+// WKB can't represent a non-empty [Point] whose X or Y is NaN, so a geometry
+// containing one isn't preserved by a round trip through [Geometry.GobDecode].
 func (g Geometry) GobEncode() ([]byte, error) {
 	return g.AsBinary(), nil
 }
@@ -355,14 +358,32 @@ func (g Geometry) GobEncode() ([]byte, error) {
 // GobDecode implements the [encoding/gob.GobDecoder] interface by parsing the
 // input as WKB (Well Known Binary).
 //
-// [Geometry] constraint validation is performed on the resultant geometry (an
-// error will be returned if the geometry is invalid).
+// [Geometry] constraint validation isn't performed, so a geometry written by
+// [Geometry.GobEncode] decodes even if it's invalid.
 func (g *Geometry) GobDecode(wkb []byte) error {
-	unmarshalled, err := UnmarshalWKB(wkb)
+	unmarshalled, err := UnmarshalWKB(wkb, NoValidate{})
 	if err != nil {
 		return wrap(err, "gob decoding as WKB")
 	}
 	*g = unmarshalled
+	return nil
+}
+
+// gobDecodeAsType helps to implement the gob.GobDecoder interface for concrete
+// geometry types. The wkb should be the input to GobDecode, and dst should be a
+// pointer to the concrete geometry to update (e.g. *LineString). An error is
+// returned if the WKB doesn't represent the same type as dst. Like
+// [Geometry.GobDecode], it doesn't perform constraint validation.
+func gobDecodeAsType(wkb []byte, dst any) error {
+	g, err := UnmarshalWKB(wkb, NoValidate{})
+	if err != nil {
+		return wrap(err, "gob decoding as WKB")
+	}
+	dstType := dst.(interface{ Type() GeometryType }).Type()
+	if g.Type() != dstType {
+		return fmt.Errorf("gob decoded geometry is a %s rather than a %s", g.Type(), dstType)
+	}
+	assignToConcrete(dst, g)
 	return nil
 }
 
