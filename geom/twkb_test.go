@@ -17,17 +17,21 @@ import (
 // test functions to use it, and is exported to potentially allow
 // automated testing from external test frameworks.
 var TWKBTestCases = []struct {
-	description            string
-	twkbHex, wkt, postGIS  string
-	hasZ, hasM             bool
-	precXY, precZ, precM   int
-	hasSize                bool
-	hasBBox                bool
-	listedBBox             [2]string
-	hasIDList              bool
-	listedIDs              []int64
-	closeRings             bool
-	skipDecode, skipEncode bool
+	description           string
+	twkbHex, wkt, postGIS string
+	hasZ, hasM            bool
+	precXY, precZ, precM  int
+	hasSize               bool
+	hasBBox               bool
+	// requestSize and requestBBox pass the corresponding writer option even
+	// though the encoded bytes do not carry that header, because the geometry
+	// is empty and a header would describe data that isn't there.
+	requestSize, requestBBox bool
+	listedBBox               [2]string
+	hasIDList                bool
+	listedIDs                []int64
+	closeRings               bool
+	skipDecode, skipEncode   bool
 }{
 	// Several test cases adapted from https://github.com/TWKB/twkb.js/blob/master/test/twkb.spec.js
 	{
@@ -311,6 +315,53 @@ var TWKBTestCases = []struct {
 		wkt:         "MULTILINESTRING((0 0,1 1),(2 2,3 3,4 4))",
 	},
 	{
+		description: "multilinestring with line string lacking data",
+		twkbHex:     "05000100",
+		wkt:         "MULTILINESTRING(EMPTY)",
+	},
+	{
+		description: "multilinestring with two line strings lacking data",
+		twkbHex:     "0500020000",
+		wkt:         "MULTILINESTRING(EMPTY,EMPTY)",
+	},
+	{
+		description: "multilinestring z with line string lacking data",
+		twkbHex:     "0508010100",
+		wkt:         "MULTILINESTRING Z (EMPTY)",
+		hasZ:        true,
+	},
+	{
+		description: "multilinestring with empty and nonempty line strings",
+		twkbHex:     "050002000202040404",
+		wkt:         "MULTILINESTRING(EMPTY,(1 2,3 4))",
+	},
+	{
+		description: "multilinestring with line string lacking data and bbox",
+		twkbHex:     "05000100",
+		wkt:         "MULTILINESTRING(EMPTY)",
+		requestBBox: true,
+	},
+	{
+		description: "multilinestring with line string lacking data and size",
+		twkbHex:     "0502020100",
+		wkt:         "MULTILINESTRING(EMPTY)",
+		hasSize:     true,
+	},
+	{
+		description: "multilinestring z with line string lacking data and bbox",
+		twkbHex:     "0508010100",
+		wkt:         "MULTILINESTRING Z (EMPTY)",
+		hasZ:        true,
+		requestBBox: true,
+	},
+	{
+		description: "multilinestring with empty and nonempty line strings and bbox",
+		twkbHex:     "05010208020802000202020808",
+		wkt:         "MULTILINESTRING(EMPTY,(1 1,5 5))",
+		hasBBox:     true,
+		listedBBox:  [2]string{"POINT(1 1)", "POINT(5 5)"},
+	},
+	{
 		description: "multipolygon lacking data",
 		twkbHex:     "0610",
 		wkt:         "MULTIPOLYGON EMPTY",
@@ -337,13 +388,17 @@ var TWKBTestCases = []struct {
 		description: "multipolygon with polygon lacking data",
 		twkbHex:     "06000100",
 		wkt:         "MULTIPOLYGON(EMPTY)",
-		skipEncode:  true,
 	},
 	{
 		description: "multipolygon with two polygons lacking data",
 		twkbHex:     "0600020000",
 		wkt:         "MULTIPOLYGON(EMPTY,EMPTY)",
-		skipEncode:  true,
+	},
+	{
+		description: "multipolygon with polygon lacking data and bbox",
+		twkbHex:     "06000100",
+		wkt:         "MULTIPOLYGON(EMPTY)",
+		requestBBox: true,
 	},
 	{
 		description: "multipolygon unclosed rings with various contents",
@@ -411,6 +466,65 @@ var TWKBTestCases = []struct {
 		description: "geometry collection with point and empty",
 		twkbHex:     "070002010000020310",
 		wkt:         "GEOMETRYCOLLECTION(POINT(0 1),POLYGON EMPTY)",
+	},
+	{
+		description: "geometry collection with point lacking data",
+		twkbHex:     "0700010110",
+		wkt:         "GEOMETRYCOLLECTION(POINT EMPTY)",
+	},
+	{
+		description: "geometry collection with polygon lacking data",
+		twkbHex:     "0700010310",
+		wkt:         "GEOMETRYCOLLECTION(POLYGON EMPTY)",
+	},
+	{
+		description: "geometry collection with point and line string lacking data",
+		twkbHex:     "07000201100210",
+		wkt:         "GEOMETRYCOLLECTION(POINT EMPTY,LINESTRING EMPTY)",
+	},
+	{
+		description: "geometry collection with point lacking data and bbox",
+		twkbHex:     "0700010110",
+		wkt:         "GEOMETRYCOLLECTION(POINT EMPTY)",
+		requestBBox: true,
+	},
+	{
+		description: "geometry collection with two points lacking data and size",
+		twkbHex:     "0702050201100110",
+		wkt:         "GEOMETRYCOLLECTION(POINT EMPTY,POINT EMPTY)",
+		hasSize:     true,
+	},
+	{
+		description: "geometry collection with empty and nonempty points and size",
+		twkbHex:     "0702080201100102020204",
+		wkt:         "GEOMETRYCOLLECTION(POINT EMPTY,POINT(1 2))",
+		hasSize:     true,
+	},
+	{
+		description: "geometry collection with empty and nonempty points and bbox",
+		twkbHex:     "07010200040002011001000204",
+		wkt:         "GEOMETRYCOLLECTION(POINT EMPTY,POINT(1 2))",
+		hasBBox:     true,
+		listedBBox:  [2]string{"POINT(1 2)", "POINT(1 2)"},
+	},
+	{
+		description: "nested geometry collection with point lacking data and size",
+		twkbHex:     "07020701070203010110",
+		wkt:         "GEOMETRYCOLLECTION(GEOMETRYCOLLECTION(POINT EMPTY))",
+		hasSize:     true,
+	},
+	{
+		description: "point lacking data with bbox and size requested",
+		twkbHex:     "0110",
+		wkt:         "POINT EMPTY",
+		requestBBox: true,
+		requestSize: true,
+	},
+	{
+		description: "multipoint lacking data with bbox requested",
+		twkbHex:     "0410",
+		wkt:         "MULTIPOINT EMPTY",
+		requestBBox: true,
 	},
 	{
 		description: "geometry collection",
@@ -542,10 +656,10 @@ func TestTWKBUnmarshalMarshalValid(t *testing.T) {
 				if tc.hasM {
 					opts = append(opts, geom.TWKBPrecisionM(tc.precM))
 				}
-				if tc.hasSize {
+				if tc.hasSize || tc.requestSize {
 					opts = append(opts, geom.TWKBSizeHeader())
 				}
-				if tc.hasBBox {
+				if tc.hasBBox || tc.requestBBox {
 					opts = append(opts, geom.TWKBBoundingBoxHeader())
 				}
 				if tc.closeRings {

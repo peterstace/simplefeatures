@@ -189,6 +189,22 @@ func (c *GeometryCollection) Scan(src any) error {
 	return scanAsType(src, c)
 }
 
+// GobEncode implements the [encoding/gob.GobEncoder] interface by returning the
+// WKB (Well Known Binary) representation of this [GeometryCollection].
+func (c GeometryCollection) GobEncode() ([]byte, error) {
+	return c.AsBinary(), nil
+}
+
+// GobDecode implements the [encoding/gob.GobDecoder] interface by parsing the
+// input as WKB (Well Known Binary). If the WKB doesn't represent a [GeometryCollection]
+// geometry, then an error is returned.
+//
+// [Geometry] constraint validation isn't performed, so a geometry written by
+// GobEncode decodes even if it's invalid.
+func (c *GeometryCollection) GobDecode(wkb []byte) error {
+	return gobDecodeAsType(wkb, c)
+}
+
 // AsBinary returns the WKB (Well Known Text) representation of the geometry.
 func (c GeometryCollection) AsBinary() []byte {
 	return c.AppendWKB(make([]byte, 0, c.bytesInWKB()))
