@@ -37,6 +37,11 @@
   `Slice` on `Sequence`. Collections holding an empty member were affected in
   the same way.
 
+- Fix `UnmarshalTWKBSize` returning a negative or wrong size, with no error,
+  when the size varint in a TWKB header is too large to fit in an `int`.
+  `UnmarshalTWKB` and the other TWKB parsing functions also accepted such a
+  header. A size larger than the remaining input is now always an error.
+
 - Fix `MarshalTWKB` writing a `MultiLineString`, `MultiPolygon` or
   `GeometryCollection` whose members are all empty as an empty geometry, so the
   members were lost. A `MultiLineString` and `MultiPolygon` member now carries
