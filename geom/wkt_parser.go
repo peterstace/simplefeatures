@@ -92,12 +92,23 @@ func (p *parser) nextGeometryTaggedText() (Geometry, error) {
 	}
 }
 
+// WKT keywords are ASCII. Unicode case folding would also match unrelated
+// letters, for example the dotless i in "poınt".
+func upperWKTKeyword(tok string) string {
+	return strings.Map(func(r rune) rune {
+		if 'a' <= r && r <= 'z' {
+			return r - 'a' + 'A'
+		}
+		return r
+	}, tok)
+}
+
 func (p *parser) nextGeomTag() (string, CoordinatesType, error) {
 	tok, err := p.lexer.next()
 	if err != nil {
 		return "", 0, err
 	}
-	geomType := strings.ToUpper(tok)
+	geomType := upperWKTKeyword(tok)
 
 	// Variant (non-standard) form where the dimension is attached to the
 	// geometry tag without a space, e.g. POINTZ. This is accepted by PostGIS.
@@ -110,7 +121,7 @@ func (p *parser) nextGeomTag() (string, CoordinatesType, error) {
 		return "", 0, err
 	}
 	dim := DimXY
-	switch tok {
+	switch upperWKTKeyword(tok) {
 	case "Z":
 		dim = DimXYZ
 	case "M":
@@ -158,10 +169,13 @@ func (p *parser) nextEmptySetOrLeftParen() (string, error) {
 	if err != nil {
 		return "", err
 	}
-	if tok != "EMPTY" && tok != "(" {
-		return "", wantButGot("'EMPTY' or '('", tok)
+	if tok == "(" {
+		return tok, nil
 	}
-	return tok, nil
+	if upperWKTKeyword(tok) == "EMPTY" {
+		return "EMPTY", nil
+	}
+	return "", wantButGot("'EMPTY' or '('", tok)
 }
 
 func (p *parser) nextRightParen() error {
@@ -395,7 +409,7 @@ func (p *parser) nextMultiPointStylePoint(ctype CoordinatesType) (Coordinates, b
 	}
 
 	var useParens bool
-	switch tok {
+	switch upperWKTKeyword(tok) {
 	case "(":
 		if _, err := p.lexer.next(); err != nil {
 			return Coordinates{}, false, err
