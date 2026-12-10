@@ -26,10 +26,29 @@
   `Slice` on `Sequence`. Collections holding an empty member were affected in
   the same way.
 
+- Fix `MarshalTWKB` writing a `MultiLineString`, `MultiPolygon` or
+  `GeometryCollection` whose members are all empty as an empty geometry, so the
+  members were lost. A `MultiLineString` and `MultiPolygon` member now carries
+  its own point or ring count, and a `GeometryCollection` member its own empty
+  header, which `UnmarshalTWKB` already decodes. `MultiPoint` is unchanged:
+  its members are written as bare coordinates, so TWKB cannot represent an
+  empty `Point` member.
+
+- Fix `MarshalTWKB` writing headers that the metadata header does not account
+  for when an empty geometry is written with a size or bounding box header
+  requested. An empty geometry carries only the "is empty" flag, so a size
+  varint written after it made the output unreadable when it was a member of a
+  `GeometryCollection`. `UnmarshalTWKB` can now read back a collection
+  containing empty members when `TWKBSizeHeader` is used, including a
+  collection that mixes empty and non-empty members, which was already broken.
+
 - Fix `UnmarshalTWKB` dropping the Z and M of an empty `Polygon`,
   `MultiPoint`, `MultiLineString`, `MultiPolygon` or `GeometryCollection`,
   whether written with the empty flag or with a count of zero. A collection
   containing one of them lost the Z and M of its other members too.
+
+- Fix spurious holes in buffers of closed lines when the inward offset is
+  fully eroded.
 
 - Fix the bounding box of a `GeometryCollection` in the TWKB output. The
   sub-geometries of a collection are written by their own writers, so their
