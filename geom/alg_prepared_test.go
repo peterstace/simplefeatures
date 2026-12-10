@@ -247,3 +247,30 @@ func TestPreparedGeometryMultipleEvaluations(t *testing.T) {
 		})
 	}
 }
+
+func TestPreparedGeometryPuntalWithEmptyAndNestedComponents(t *testing.T) {
+	pg, err := geom.Prepare(test.FromWKT(t, "POLYGON ((0 0.25, 0.25 0.25, 0.25 0, 0 0, 0 0.25))"))
+	test.NoErr(t, err)
+
+	for _, tt := range []struct {
+		wkt  string
+		want bool
+	}{
+		{"MULTIPOINT ((0.1 0.1), EMPTY)", true},
+		{"MULTIPOINT (EMPTY)", false},
+		{"GEOMETRYCOLLECTION (MULTIPOINT ((0.1 0.1)))", true},
+		{"GEOMETRYCOLLECTION (MULTIPOINT ((0.1 0.1), EMPTY))", true},
+	} {
+		t.Run(tt.wkt, func(t *testing.T) {
+			g := test.FromWKT(t, tt.wkt)
+
+			got, err := pg.Contains(g)
+			test.NoErr(t, err)
+			test.Eq(t, got, tt.want)
+
+			got, err = pg.Covers(g)
+			test.NoErr(t, err)
+			test.Eq(t, got, tt.want)
+		})
+	}
+}
