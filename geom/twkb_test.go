@@ -775,8 +775,8 @@ func TestMarshalTWKBDefaultZMPrecision(t *testing.T) {
 			description: "point z with negative prec xy and explicit prec z",
 			wkt:         "POINT Z (10 20 3)",
 			precXY:      -1,
-			opts:        []geom.TWKBWriterOption{geom.TWKBPrecisionZ(0)},
-			wantHex:     "110801020406",
+			opts:        []geom.TWKBWriterOption{geom.TWKBPrecisionZ(2)},
+			wantHex:     "1108090204d804",
 		},
 		{
 			description: "point m with negative prec xy",
