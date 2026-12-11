@@ -289,7 +289,7 @@ func (m *MultiLineString) GobDecode(wkb []byte) error {
 	return gobDecodeAsType(wkb, m)
 }
 
-// AsBinary returns the WKB (Well Known Text) representation of the geometry.
+// AsBinary returns the WKB (Well Known Binary) representation of the geometry.
 func (m MultiLineString) AsBinary() []byte {
 	return m.AppendWKB(make([]byte, 0, m.bytesInWKB()))
 }
@@ -304,7 +304,7 @@ func (m MultiLineString) bytesInWKB() int {
 	return n
 }
 
-// AppendWKB appends the WKB (Well Known Text) representation of the geometry
+// AppendWKB appends the WKB (Well Known Binary) representation of the geometry
 // to the input slice.
 func (m MultiLineString) AppendWKB(dst []byte) []byte {
 	marsh := newWKBMarshaler(dst)

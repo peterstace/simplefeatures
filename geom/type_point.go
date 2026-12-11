@@ -142,7 +142,7 @@ func (p *Point) GobDecode(wkb []byte) error {
 	return gobDecodeAsType(wkb, p)
 }
 
-// AsBinary returns the WKB (Well Known Text) representation of the geometry.
+// AsBinary returns the WKB (Well Known Binary) representation of the geometry.
 func (p Point) AsBinary() []byte {
 	return p.AppendWKB(make([]byte, 0, p.bytesInWKB()))
 }
@@ -153,7 +153,7 @@ func (p Point) bytesInWKB() int {
 	return wkbHeaderBytes + 8*p.coords.Type.Dimension()
 }
 
-// AppendWKB appends the WKB (Well Known Text) representation of the geometry
+// AppendWKB appends the WKB (Well Known Binary) representation of the geometry
 // to the input slice.
 func (p Point) AppendWKB(dst []byte) []byte {
 	marsh := newWKBMarshaler(dst)
