@@ -816,6 +816,34 @@ func TestMarshalTWKBDefaultZMPrecision(t *testing.T) {
 			opts:        []geom.TWKBWriterOption{geom.TWKBPrecisionM(-1)},
 			wantErr:     true,
 		},
+		{
+			description: "out of range prec z is rejected for a geometry without z",
+			wkt:         "POINT (1 2)",
+			precXY:      0,
+			opts:        []geom.TWKBWriterOption{geom.TWKBPrecisionZ(99)},
+			wantErr:     true,
+		},
+		{
+			description: "out of range prec m is rejected for a geometry without m",
+			wkt:         "POINT Z (1 2 3)",
+			precXY:      0,
+			opts:        []geom.TWKBWriterOption{geom.TWKBPrecisionM(-1)},
+			wantErr:     true,
+		},
+		{
+			description: "out of range prec z is rejected for an empty geometry without z",
+			wkt:         "LINESTRING EMPTY",
+			precXY:      0,
+			opts:        []geom.TWKBWriterOption{geom.TWKBPrecisionZ(8)},
+			wantErr:     true,
+		},
+		{
+			description: "in range prec z and m are left out for a geometry without z or m",
+			wkt:         "POINT (1 2)",
+			precXY:      0,
+			opts:        []geom.TWKBWriterOption{geom.TWKBPrecisionZ(7), geom.TWKBPrecisionM(7)},
+			wantHex:     "01000204",
+		},
 	} {
 		t.Run(tc.description, func(t *testing.T) {
 			g := test.FromWKT(t, tc.wkt)

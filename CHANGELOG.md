@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- **Breaking change:** `MarshalTWKB` now returns an error when the
+  `TWKBPrecisionZ` or `TWKBPrecisionM` option is outside 0 to +7 even if the
+  geometry has no Z or M. It used to check the option only for the dimensions
+  the geometry has, so whether a bad option was rejected depended on the
+  geometry passed in.
+
 - Fix `MarshalTWKB` returning an error for a geometry with Z or M when `precXY`
   is negative and `TWKBPrecisionZ` or `TWKBPrecisionM` is not given. The Z and
   M precisions defaulted to `precXY`, but must be between 0 and +7. They now
