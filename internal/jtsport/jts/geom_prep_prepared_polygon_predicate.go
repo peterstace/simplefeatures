@@ -51,9 +51,7 @@ func (p *GeomPrep_PreparedPolygonPredicate) isAnyTestComponentInTarget(testGeom 
 }
 
 func (p *GeomPrep_PreparedPolygonPredicate) isAllTestPointsInTarget(testGeom *Geom_Geometry) bool {
-	for i := 0; i < testGeom.GetNumGeometries(); i++ {
-		pt := java.Cast[*Geom_Point](testGeom.GetGeometryN(i))
-		c := pt.GetCoordinate()
+	for _, c := range GeomUtil_ComponentCoordinateExtracter_GetCoordinates(testGeom) {
 		loc := p.targetPointLocator.Locate(c)
 		if loc == Geom_Location_Exterior {
 			return false
@@ -63,9 +61,7 @@ func (p *GeomPrep_PreparedPolygonPredicate) isAllTestPointsInTarget(testGeom *Ge
 }
 
 func (p *GeomPrep_PreparedPolygonPredicate) isAnyTestPointInTargetInterior(testGeom *Geom_Geometry) bool {
-	for i := 0; i < testGeom.GetNumGeometries(); i++ {
-		pt := java.Cast[*Geom_Point](testGeom.GetGeometryN(i))
-		c := pt.GetCoordinate()
+	for _, c := range GeomUtil_ComponentCoordinateExtracter_GetCoordinates(testGeom) {
 		loc := p.targetPointLocator.Locate(c)
 		if loc == Geom_Location_Interior {
 			return true
