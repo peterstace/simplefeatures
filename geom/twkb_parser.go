@@ -301,10 +301,12 @@ func (p *twkbParser) parseSize() error {
 	if err != nil {
 		return fmt.Errorf("size varint malformed: %w", err)
 	}
-	p.size = p.pos + int(bytesRemaining)
-	if p.size > len(p.twkb) {
-		return fmt.Errorf("remaining input (%d bytes) smaller than size varint indicates (%d bytes)", len(p.twkb)-p.pos, bytesRemaining)
+	// Compare before narrowing to an int, so that a huge size can't wrap.
+	remaining := len(p.twkb) - p.pos
+	if bytesRemaining > uint64(remaining) {
+		return fmt.Errorf("remaining input (%d bytes) smaller than size varint indicates (%d bytes)", remaining, bytesRemaining)
 	}
+	p.size = p.pos + int(bytesRemaining)
 	return nil
 }
 

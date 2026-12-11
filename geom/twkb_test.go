@@ -876,3 +876,46 @@ func TestUnmarshalTWKBHugeCount(t *testing.T) {
 		test.Err(t, err)
 	})
 }
+
+// TestUnmarshalTWKBHugeSize checks that a size varint larger than the
+// remaining input is rejected, even when it is too large to fit in an int.
+// Each input is POINT(1 2) with only the size flag set in the metadata header.
+func TestUnmarshalTWKBHugeSize(t *testing.T) {
+	for _, tc := range []struct {
+		description string
+		hex         string
+	}{
+		{"size 2^64-1", "0102ffffffffffffffffff010204"},
+		{"size 2^64-100", "01029cffffffffffffffff010204"},
+		{"size 2^63", "0102808080808080808080010204"},
+		{"size 2^63-1", "0102ffffffffffffffff7f0204"},
+		{"size one more than remaining", "0102030204"},
+	} {
+		t.Run(tc.description, func(t *testing.T) {
+			twkb, err := hex.DecodeString(tc.hex)
+			test.NoErr(t, err)
+
+			size, ok, err := geom.UnmarshalTWKBSize(twkb)
+			if err == nil {
+				t.Fatalf("UnmarshalTWKBSize: expected error, got size=%d ok=%v", size, ok)
+			}
+
+			_, err = geom.UnmarshalTWKB(twkb)
+			test.Err(t, err)
+		})
+	}
+
+	t.Run("size equal to remaining", func(t *testing.T) {
+		twkb, err := hex.DecodeString("0102020204")
+		test.NoErr(t, err)
+
+		size, ok, err := geom.UnmarshalTWKBSize(twkb)
+		test.NoErr(t, err)
+		test.True(t, ok)
+		test.Eq(t, size, len(twkb))
+
+		g, err := geom.UnmarshalTWKB(twkb)
+		test.NoErr(t, err)
+		test.Eq(t, g.AsText(), "POINT(1 2)")
+	})
+}
