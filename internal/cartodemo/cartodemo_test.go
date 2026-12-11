@@ -8,12 +8,14 @@ import (
 	"bytes"
 	"compress/gzip"
 	"encoding/json"
+	"flag"
 	"image"
 	"image/color"
 	"image/draw"
 	"io"
 	"math"
 	"os"
+	"path/filepath"
 	"testing"
 
 	"github.com/peterstace/simplefeatures/carto"
@@ -21,6 +23,14 @@ import (
 	"github.com/peterstace/simplefeatures/internal/cartodemo/rasterize"
 	"github.com/peterstace/simplefeatures/internal/test"
 )
+
+// update makes the tests write the maps they render over the PNGs in
+// testdata, which carto/README.md shows. Without it, the maps are written to a
+// temporary directory, so running the tests leaves the tracked images alone.
+// Regenerate them with:
+//
+//	go test ./internal/cartodemo -update
+var update = flag.Bool("update", false, "write the rendered maps over the PNGs in testdata")
 
 const (
 	pxWide      = 512
@@ -326,6 +336,9 @@ func (f *worldProjectionFixture) build(t *testing.T, outputPath string) {
 	rast.MultiLineString(mapOutline)
 	rast.Draw(img, img.Bounds(), image.NewUniform(color.Black), image.Point{})
 
+	if !*update {
+		outputPath = filepath.Join(t.TempDir(), filepath.Base(outputPath))
+	}
 	err := os.WriteFile(outputPath, test.ImageToPNG(t, img), 0o600)
 	test.NoErr(t, err)
 }
