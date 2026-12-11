@@ -53,6 +53,12 @@
   containing empty members when `TWKBSizeHeader` is used, including a
   collection that mixes empty and non-empty members, which was already broken.
 
+- Fix `UnmarshalTWKB` decoding a `MultiPoint`, `MultiLineString`,
+  `MultiPolygon` or `GeometryCollection` whose element count is 2^63 or
+  more as an empty geometry instead of returning an error. The loop counter
+  is now a `uint64`, so an attacker-controlled count cannot narrow to a
+  negative `int` and skip the loop.
+
 - Fix `UnmarshalTWKB` dropping the Z and M of an empty `Polygon`,
   `MultiPoint`, `MultiLineString`, `MultiPolygon` or `GeometryCollection`,
   whether written with the empty flag or with a count of zero. A collection

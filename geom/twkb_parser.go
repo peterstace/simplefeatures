@@ -503,7 +503,7 @@ func (p *twkbParser) nextMultiPoint() (MultiPoint, error) {
 		}
 	}
 	var pts []Point
-	for i := 0; i < int(numPoints); i++ {
+	for i := uint64(0); i < numPoints; i++ {
 		pt, err := p.nextPoint()
 		if err != nil {
 			return MultiPoint{}, err
@@ -531,7 +531,7 @@ func (p *twkbParser) nextMultiLineString() (MultiLineString, error) {
 		}
 	}
 	var lines []LineString
-	for i := 0; i < int(numLineStrings); i++ {
+	for i := uint64(0); i < numLineStrings; i++ {
 		ls, err := p.nextLineString()
 		if err != nil {
 			return MultiLineString{}, err
@@ -559,7 +559,7 @@ func (p *twkbParser) nextMultiPolygon() (MultiPolygon, error) {
 		}
 	}
 	var polys []Polygon
-	for i := 0; i < int(numPolygons); i++ {
+	for i := uint64(0); i < numPolygons; i++ {
 		poly, err := p.nextPolygon()
 		if err != nil {
 			return MultiPolygon{}, err
@@ -590,7 +590,7 @@ func (p *twkbParser) nextGeometryCollection() (GeometryCollection, error) {
 		return GeometryCollection{}.ForceCoordinatesType(p.ctype), nil
 	}
 	var geoms []Geometry
-	for i := 0; i < int(numGeoms); i++ {
+	for i := uint64(0); i < numGeoms; i++ {
 		subParser := newTWKBParser(p.twkb[p.pos:])
 		g, nbytes, err := subParser.parseGeometry()
 		if err != nil {

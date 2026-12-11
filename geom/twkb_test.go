@@ -835,10 +835,7 @@ func minMax(a, b float64) (float64, float64) {
 }
 
 // TestUnmarshalTWKBHugeCount checks that TWKBs specifying an element count that
-// is wildly larger than the remaining buffer are rejected with an error rather
-// than causing a panic (or an attempt at an enormous allocation). The counts are
-// attacker-controlled varints used to size allocations, so a value such as
-// 2^64-1 must be rejected before it reaches make().
+// is wildly larger than the remaining buffer are rejected with an error.
 func TestUnmarshalTWKBHugeCount(t *testing.T) {
 	// A uvarint encoding of 2^64-1 (ten bytes).
 	maxUvarint := []byte{0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0x01}
@@ -861,6 +858,30 @@ func TestUnmarshalTWKBHugeCount(t *testing.T) {
 			// MultiPoint, precision 0, ID list flag set, huge ID/point count.
 			description: "multipoint id list count",
 			twkb:        append([]byte{0x04, 0x04}, maxUvarint...),
+		},
+		{
+			// A count of 2^64-1 in each collection type must return an error
+			// because there aren't enough bytes remaining.
+			description: "multipoint count",
+			twkb:        append([]byte{0x04, 0x00}, maxUvarint...),
+		},
+		{
+			description: "multilinestring count",
+			twkb:        append([]byte{0x05, 0x00}, maxUvarint...),
+		},
+		{
+			description: "multipolygon count",
+			twkb:        append([]byte{0x06, 0x00}, maxUvarint...),
+		},
+		{
+			description: "geometrycollection count",
+			twkb:        append([]byte{0x07, 0x00}, maxUvarint...),
+		},
+		{
+			// A valid POINT(1 2) follows the count and must not be read as if
+			// the collection were empty.
+			description: "geometrycollection count with a point after it",
+			twkb:        append(append([]byte{0x07, 0x00}, maxUvarint...), 0x01, 0x00, 0x02, 0x04),
 		},
 	} {
 		t.Run(tc.description, func(t *testing.T) {
