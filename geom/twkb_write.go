@@ -13,11 +13,17 @@ import (
 // A negative precision rounds up to the left of the decimal place.
 //
 // Options can be supplied to control whether headers can be added, or
-// to control the precision of Z or M coordinates.
+// to control the precision of Z or M coordinates. If not set by an option, the
+// Z and M precisions default to precXY, except that they default to 0 when
+// precXY is negative (because the Z and M precisions must be between 0 and
+// +7).
 func MarshalTWKB(g Geometry, precXY int, opts ...TWKBWriterOption) ([]byte, error) {
 	var s twkbWriterOptionSet
-	s.precZ = precXY // Default if not set by opt.
-	s.precM = precXY // Default if not set by opt.
+	// Defaults if not set by opt. The Z and M precisions can't be negative.
+	s.precZ, s.precM = 0, 0
+	if precXY > 0 {
+		s.precZ, s.precM = precXY, precXY
+	}
 	for _, opt := range opts {
 		opt(&s)
 	}

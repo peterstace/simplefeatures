@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Fix `MarshalTWKB` returning an error for a geometry with Z or M when `precXY`
+  is negative and `TWKBPrecisionZ` or `TWKBPrecisionM` is not given. The Z and
+  M precisions defaulted to `precXY`, but must be between 0 and +7. They now
+  default to 0 when `precXY` is negative. This also applies to empty
+  geometries with Z or M.
+
 - `UnmarshalWKT` now accepts the non-standard variant where the Z, M or ZM
   dimension is attached to the geometry tag without a space, such as `POINTZ`,
   `POINTM` or `LINESTRINGZM`. This matches PostGIS. The spaced form (for
