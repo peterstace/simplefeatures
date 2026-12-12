@@ -507,10 +507,18 @@ func (w *twkbWriter) writeTypeAndPrecision(kind twkbGeometryType) {
 
 func (w *twkbWriter) writeIsEmptyHeader() {
 	w.isEmpty = true
-	// Because this is an empty object, we only need to write the "is empty" bit.
-	// In particular, we do not write any extended info, size, bbox, or ids,
-	// even if those were available or requested.
-	w.writeMetadataHeader(twkbIsEmpty)
+	// Because this is an empty object, we only need to write the "is empty" bit
+	// (and the extended precision information when the geometry has Z or M, so
+	// that the coordinates type is retained). In particular, we do not write any
+	// size, bbox, or ids, even if those were requested.
+	metaheader := twkbIsEmpty
+	if w.hasExt {
+		metaheader |= twkbHasExtPrec
+	}
+	w.writeMetadataHeader(metaheader)
+	if w.hasExt {
+		w.writeExtendedPrecision()
+	}
 }
 
 // writeInitialHeaders writes the metadata header (and extended precision

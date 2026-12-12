@@ -20,6 +20,13 @@
   can't represent a non-empty `Point` whose X or Y is NaN, so such a geometry
   isn't preserved by a round trip.
 
+- Fix `MarshalTWKB` dropping the Z and M of empty geometries. The extended
+  dimensions byte was not written for them, so `UnmarshalTWKB` returned an XY
+  geometry (for example `POINT Z EMPTY` came back as `POINT EMPTY`). An empty
+  member of a `GeometryCollection` lowered the coordinates type of the whole
+  collection in the same way. The bytes written for an empty geometry with Z or
+  M change, for example `POLYGON Z EMPTY` is now `031801` instead of `0310`.
+
 - **Breaking change:** `Sequence.Slice` now panics unless
   `0 <= i <= j <= Length()`. It used to follow the rules for reslicing a Go
   slice, so when the `Sequence` had spare capacity it accepted a `j` past its
