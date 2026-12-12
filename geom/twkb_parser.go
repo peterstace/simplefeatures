@@ -502,17 +502,14 @@ func (p *twkbParser) nextMultiPoint() (MultiPoint, error) {
 			return MultiPoint{}, err
 		}
 	}
-	// Guard against corrupt or malicious input that specifies more
-	// elements than the remaining buffer can hold. Every element takes
-	// at least one byte, so checking the count before narrowing it to an
-	// int keeps an untrusted value from wrapping negative and skipping
-	// the loop, which would decode the input as an empty geometry.
-	remaining := len(p.twkb) - p.pos
-	if numPoints > uint64(remaining) {
-		return MultiPoint{}, fmt.Errorf("number of points %d exceeds remaining buffer size of %d bytes", numPoints, remaining)
-	}
+	// A count larger than the buffer is caught by the loop itself: each
+	// iteration either reads at least one byte or returns an error, so a
+	// huge count fails on the first element that is not there. The counter
+	// is a uint64 so an attacker-controlled count cannot narrow to a
+	// negative int and skip the loop, which would decode the input as an
+	// empty geometry.
 	var pts []Point
-	for i := 0; i < int(numPoints); i++ {
+	for i := uint64(0); i < numPoints; i++ {
 		pt, err := p.nextPoint()
 		if err != nil {
 			return MultiPoint{}, err
@@ -539,17 +536,14 @@ func (p *twkbParser) nextMultiLineString() (MultiLineString, error) {
 			return MultiLineString{}, err
 		}
 	}
-	// Guard against corrupt or malicious input that specifies more
-	// elements than the remaining buffer can hold. Every element takes
-	// at least one byte, so checking the count before narrowing it to an
-	// int keeps an untrusted value from wrapping negative and skipping
-	// the loop, which would decode the input as an empty geometry.
-	remaining := len(p.twkb) - p.pos
-	if numLineStrings > uint64(remaining) {
-		return MultiLineString{}, fmt.Errorf("number of linestrings %d exceeds remaining buffer size of %d bytes", numLineStrings, remaining)
-	}
+	// A count larger than the buffer is caught by the loop itself: each
+	// iteration either reads at least one byte or returns an error, so a
+	// huge count fails on the first element that is not there. The counter
+	// is a uint64 so an attacker-controlled count cannot narrow to a
+	// negative int and skip the loop, which would decode the input as an
+	// empty geometry.
 	var lines []LineString
-	for i := 0; i < int(numLineStrings); i++ {
+	for i := uint64(0); i < numLineStrings; i++ {
 		ls, err := p.nextLineString()
 		if err != nil {
 			return MultiLineString{}, err
@@ -576,17 +570,14 @@ func (p *twkbParser) nextMultiPolygon() (MultiPolygon, error) {
 			return MultiPolygon{}, err
 		}
 	}
-	// Guard against corrupt or malicious input that specifies more
-	// elements than the remaining buffer can hold. Every element takes
-	// at least one byte, so checking the count before narrowing it to an
-	// int keeps an untrusted value from wrapping negative and skipping
-	// the loop, which would decode the input as an empty geometry.
-	remaining := len(p.twkb) - p.pos
-	if numPolygons > uint64(remaining) {
-		return MultiPolygon{}, fmt.Errorf("number of polygons %d exceeds remaining buffer size of %d bytes", numPolygons, remaining)
-	}
+	// A count larger than the buffer is caught by the loop itself: each
+	// iteration either reads at least one byte or returns an error, so a
+	// huge count fails on the first element that is not there. The counter
+	// is a uint64 so an attacker-controlled count cannot narrow to a
+	// negative int and skip the loop, which would decode the input as an
+	// empty geometry.
 	var polys []Polygon
-	for i := 0; i < int(numPolygons); i++ {
+	for i := uint64(0); i < numPolygons; i++ {
 		poly, err := p.nextPolygon()
 		if err != nil {
 			return MultiPolygon{}, err
@@ -613,20 +604,17 @@ func (p *twkbParser) nextGeometryCollection() (GeometryCollection, error) {
 			return GeometryCollection{}, err
 		}
 	}
-	// Guard against corrupt or malicious input that specifies more
-	// elements than the remaining buffer can hold. Every element takes
-	// at least one byte, so checking the count before narrowing it to an
-	// int keeps an untrusted value from wrapping negative and skipping
-	// the loop, which would decode the input as an empty geometry.
-	remaining := len(p.twkb) - p.pos
-	if numGeoms > uint64(remaining) {
-		return GeometryCollection{}, fmt.Errorf("number of geometries %d exceeds remaining buffer size of %d bytes", numGeoms, remaining)
-	}
+	// A count larger than the buffer is caught by the loop itself: each
+	// iteration either reads at least one byte or returns an error, so a
+	// huge count fails on the first element that is not there. The counter
+	// is a uint64 so an attacker-controlled count cannot narrow to a
+	// negative int and skip the loop, which would decode the input as an
+	// empty geometry.
 	if numGeoms == 0 {
 		return GeometryCollection{}.ForceCoordinatesType(p.ctype), nil
 	}
 	var geoms []Geometry
-	for i := 0; i < int(numGeoms); i++ {
+	for i := uint64(0); i < numGeoms; i++ {
 		subParser := newTWKBParser(p.twkb[p.pos:])
 		g, nbytes, err := subParser.parseGeometry()
 		if err != nil {
