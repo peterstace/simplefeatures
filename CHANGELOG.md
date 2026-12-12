@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Fix `UnmarshalTWKB` decoding a `MultiPoint`, `MultiLineString`,
+  `MultiPolygon` or `GeometryCollection` whose element count is 2^63 or
+  more as an empty geometry instead of returning an error. The count is
+  now compared with the remaining buffer before it is narrowed to an
+  `int`.
+
 - Fix `MarshalTWKB` returning an error for a geometry with Z or M when `precXY`
   is negative and `TWKBPrecisionZ` or `TWKBPrecisionM` is not given. The Z and
   M precisions defaulted to `precXY`, but must be between 0 and +7. They now

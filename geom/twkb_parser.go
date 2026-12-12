@@ -502,6 +502,15 @@ func (p *twkbParser) nextMultiPoint() (MultiPoint, error) {
 			return MultiPoint{}, err
 		}
 	}
+	// Guard against corrupt or malicious input that specifies more
+	// elements than the remaining buffer can hold. Every element takes
+	// at least one byte, so checking the count before narrowing it to an
+	// int keeps an untrusted value from wrapping negative and skipping
+	// the loop, which would decode the input as an empty geometry.
+	remaining := len(p.twkb) - p.pos
+	if numPoints > uint64(remaining) {
+		return MultiPoint{}, fmt.Errorf("number of points %d exceeds remaining buffer size of %d bytes", numPoints, remaining)
+	}
 	var pts []Point
 	for i := 0; i < int(numPoints); i++ {
 		pt, err := p.nextPoint()
@@ -529,6 +538,15 @@ func (p *twkbParser) nextMultiLineString() (MultiLineString, error) {
 		if err := p.parseIDList(numLineStrings); err != nil {
 			return MultiLineString{}, err
 		}
+	}
+	// Guard against corrupt or malicious input that specifies more
+	// elements than the remaining buffer can hold. Every element takes
+	// at least one byte, so checking the count before narrowing it to an
+	// int keeps an untrusted value from wrapping negative and skipping
+	// the loop, which would decode the input as an empty geometry.
+	remaining := len(p.twkb) - p.pos
+	if numLineStrings > uint64(remaining) {
+		return MultiLineString{}, fmt.Errorf("number of linestrings %d exceeds remaining buffer size of %d bytes", numLineStrings, remaining)
 	}
 	var lines []LineString
 	for i := 0; i < int(numLineStrings); i++ {
@@ -558,6 +576,15 @@ func (p *twkbParser) nextMultiPolygon() (MultiPolygon, error) {
 			return MultiPolygon{}, err
 		}
 	}
+	// Guard against corrupt or malicious input that specifies more
+	// elements than the remaining buffer can hold. Every element takes
+	// at least one byte, so checking the count before narrowing it to an
+	// int keeps an untrusted value from wrapping negative and skipping
+	// the loop, which would decode the input as an empty geometry.
+	remaining := len(p.twkb) - p.pos
+	if numPolygons > uint64(remaining) {
+		return MultiPolygon{}, fmt.Errorf("number of polygons %d exceeds remaining buffer size of %d bytes", numPolygons, remaining)
+	}
 	var polys []Polygon
 	for i := 0; i < int(numPolygons); i++ {
 		poly, err := p.nextPolygon()
@@ -585,6 +612,15 @@ func (p *twkbParser) nextGeometryCollection() (GeometryCollection, error) {
 		if err := p.parseIDList(numGeoms); err != nil {
 			return GeometryCollection{}, err
 		}
+	}
+	// Guard against corrupt or malicious input that specifies more
+	// elements than the remaining buffer can hold. Every element takes
+	// at least one byte, so checking the count before narrowing it to an
+	// int keeps an untrusted value from wrapping negative and skipping
+	// the loop, which would decode the input as an empty geometry.
+	remaining := len(p.twkb) - p.pos
+	if numGeoms > uint64(remaining) {
+		return GeometryCollection{}, fmt.Errorf("number of geometries %d exceeds remaining buffer size of %d bytes", numGeoms, remaining)
 	}
 	if numGeoms == 0 {
 		return GeometryCollection{}.ForceCoordinatesType(p.ctype), nil
