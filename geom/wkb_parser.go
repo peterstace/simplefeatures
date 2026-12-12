@@ -29,10 +29,16 @@ func UnmarshalWKB(wkb []byte, nv ...NoValidate) (Geometry, error) {
 	return g, nil
 }
 
+// maxGeometryCollectionDepth is the maximum number of nested
+// GeometryCollections permitted when parsing WKB, WKT, or TWKB. Deeper nesting
+// is rejected to avoid unbounded recursion (and stack exhaustion).
+const maxGeometryCollectionDepth = 1000
+
 type wkbParser struct {
-	body []byte
-	bo   byte
-	no   bool
+	body  []byte
+	bo    byte
+	no    bool
+	depth int
 }
 
 func (p *wkbParser) run() (Geometry, error) {
@@ -47,7 +53,7 @@ func (p *wkbParser) run() (Geometry, error) {
 }
 
 func (p *wkbParser) inner() (Geometry, error) {
-	inner := wkbParser{body: p.body}
+	inner := wkbParser{body: p.body, depth: p.depth + 1}
 	g, err := inner.run()
 	if err != nil {
 		return Geometry{}, err
@@ -377,6 +383,9 @@ func (p *wkbParser) parseMultiPolygon(ctype CoordinatesType) (MultiPolygon, erro
 }
 
 func (p *wkbParser) parseGeometryCollection(ctype CoordinatesType) (GeometryCollection, error) {
+	if p.depth >= maxGeometryCollectionDepth {
+		return GeometryCollection{}, wkbSyntaxError{"geometry collection nesting too deep"}
+	}
 	n, err := p.parseUint32()
 	if err != nil {
 		return GeometryCollection{}, err
