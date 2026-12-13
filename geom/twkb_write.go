@@ -13,11 +13,17 @@ import (
 // A negative precision rounds up to the left of the decimal place.
 //
 // Options can be supplied to control whether headers can be added, or
-// to control the precision of Z or M coordinates.
+// to control the precision of Z or M coordinates. If not set by an option, the
+// Z and M precisions default to precXY, except that they default to 0 when
+// precXY is negative (because the Z and M precisions must be between 0 and
+// +7).
 func MarshalTWKB(g Geometry, precXY int, opts ...TWKBWriterOption) ([]byte, error) {
 	var s twkbWriterOptionSet
-	s.precZ = precXY // Default if not set by opt.
-	s.precM = precXY // Default if not set by opt.
+	// Defaults if not set by opt. The Z and M precisions can't be negative.
+	s.precZ, s.precM = 0, 0
+	if precXY > 0 {
+		s.precZ, s.precM = precXY, precXY
+	}
 	for _, opt := range opts {
 		opt(&s)
 	}
@@ -216,6 +222,12 @@ func (w *twkbWriter) writeGeometry(g Geometry) error {
 	if err := w.writeGeometryByType(g); err != nil {
 		return err
 	}
+	if w.isEmpty {
+		// An empty geometry carries only the "is empty" flag. There is no
+		// data for a size or bbox header to describe, and writing one would
+		// leave bytes behind that the header does not account for.
+		return nil
+	}
 	w.writeAdditionalHeaders()
 	return nil
 }
@@ -252,7 +264,7 @@ func (w *twkbWriter) writePoint(pt Point) error {
 		w.writeIsEmptyHeader()
 		return nil
 	}
-	w.writeInitialHeaders()
+	w.writeInitialHeaders(true)
 
 	w.writePointCoords(pt)
 	return nil
@@ -284,7 +296,7 @@ func (w *twkbWriter) writeLineString(ls LineString) error {
 		w.writeIsEmptyHeader()
 		return nil
 	}
-	w.writeInitialHeaders()
+	w.writeInitialHeaders(true)
 
 	w.writeLineStringCoords(ls)
 	return nil
@@ -318,7 +330,7 @@ func (w *twkbWriter) writePolygon(poly Polygon) error {
 		w.writeIsEmptyHeader()
 		return nil
 	}
-	w.writeInitialHeaders()
+	w.writeInitialHeaders(true)
 
 	w.writePolygonRings(poly)
 	return nil
@@ -348,11 +360,16 @@ func (w *twkbWriter) writeMultiPoint(mp MultiPoint) error {
 		return fmt.Errorf("mismatched MultiPoint coordinate dimensions got %s expected %s", ctype, w.ctype)
 	}
 
+	// A MultiPoint is written as empty when it has no members at all, and also
+	// when every member is an empty Point. Its members are written as bare
+	// coordinates with no count or header, so TWKB cannot represent an empty
+	// Point member. Deciding how to handle that is left to #721, so the check
+	// here stays on IsEmpty until then.
 	if mp.IsEmpty() {
 		w.writeIsEmptyHeader()
 		return nil
 	}
-	w.writeInitialHeaders()
+	w.writeInitialHeaders(true)
 
 	numPoints := mp.NumPoints()
 	w.writeUnsignedVarint(uint64(numPoints))
@@ -375,11 +392,14 @@ func (w *twkbWriter) writeMultiLineString(ml MultiLineString) error {
 		return fmt.Errorf("mismatched MultiLineString coordinate dimensions got %s expected %s", ctype, w.ctype)
 	}
 
-	if ml.IsEmpty() {
+	// Each member carries its own point count, so a member that is an empty
+	// LineString can be written as a count of zero. Only a MultiLineString
+	// with no members at all is written as empty.
+	if ml.NumLineStrings() == 0 {
 		w.writeIsEmptyHeader()
 		return nil
 	}
-	w.writeInitialHeaders()
+	w.writeInitialHeaders(!ml.IsEmpty())
 
 	numLineStrings := ml.NumLineStrings()
 	w.writeUnsignedVarint(uint64(numLineStrings))
@@ -402,11 +422,14 @@ func (w *twkbWriter) writeMultiPolygon(mp MultiPolygon) error {
 		return fmt.Errorf("mismatched MultiPolygon coordinate dimensions got %s expected %s", ctype, w.ctype)
 	}
 
-	if mp.IsEmpty() {
+	// Each member carries its own ring count, so a member that is an empty
+	// Polygon can be written as a count of zero. Only a MultiPolygon with no
+	// members at all is written as empty.
+	if mp.NumPolygons() == 0 {
 		w.writeIsEmptyHeader()
 		return nil
 	}
-	w.writeInitialHeaders()
+	w.writeInitialHeaders(!mp.IsEmpty())
 
 	numPolygons := mp.NumPolygons()
 	w.writeUnsignedVarint(uint64(numPolygons))
@@ -429,11 +452,14 @@ func (w *twkbWriter) writeGeometryCollection(gc GeometryCollection) error {
 		return fmt.Errorf("mismatched GeometryCollection coordinate dimensions got %s expected %s", ctype, w.ctype)
 	}
 
-	if gc.IsEmpty() {
+	// Each member carries its own header, so a member that is an empty
+	// geometry can be written with the empty flag. Only a GeometryCollection
+	// with no members at all is written as empty.
+	if gc.NumGeometries() == 0 {
 		w.writeIsEmptyHeader()
 		return nil
 	}
-	w.writeInitialHeaders()
+	w.writeInitialHeaders(!gc.IsEmpty())
 
 	numGeometries := gc.NumGeometries()
 	w.writeUnsignedVarint(uint64(numGeometries))
@@ -481,13 +507,27 @@ func (w *twkbWriter) writeTypeAndPrecision(kind twkbGeometryType) {
 
 func (w *twkbWriter) writeIsEmptyHeader() {
 	w.isEmpty = true
-	// Because this is an empty object, we only need to write the "is empty" bit.
-	// In particular, we do not write any extended info, size, bbox, or ids,
-	// even if those were available or requested.
-	w.writeMetadataHeader(twkbIsEmpty)
+	// Because this is an empty object, we only need to write the "is empty" bit
+	// (and the extended precision information when the geometry has Z or M, so
+	// that the coordinates type is retained). In particular, we do not write any
+	// size, bbox, or ids, even if those were requested.
+	metaheader := twkbIsEmpty
+	if w.hasExt {
+		metaheader |= twkbHasExtPrec
+	}
+	w.writeMetadataHeader(metaheader)
+	if w.hasExt {
+		w.writeExtendedPrecision()
+	}
 }
 
-func (w *twkbWriter) writeInitialHeaders() {
+// writeInitialHeaders writes the metadata header (and extended precision
+// header, if needed). The hasCoords argument says whether the geometry being
+// written contains any coordinates. A bounding box describes coordinates, so
+// it is only written when there are some: a MultiLineString, MultiPolygon or
+// GeometryCollection whose members are all empty has an empty envelope, and
+// writing a bbox for it would put one at the origin instead.
+func (w *twkbWriter) writeInitialHeaders(hasCoords bool) {
 	var metaheader twkbMetadataHeader
 	if w.hasExt {
 		metaheader |= twkbHasExtPrec
@@ -495,8 +535,10 @@ func (w *twkbWriter) writeInitialHeaders() {
 	if w.hasSize {
 		metaheader |= twkbHasSize
 	}
-	if w.hasBBox {
+	if w.hasBBox && hasCoords {
 		metaheader |= twkbHasBBox
+	} else {
+		w.hasBBox = false
 	}
 	if w.hasIDs {
 		metaheader |= twkbHasIDs

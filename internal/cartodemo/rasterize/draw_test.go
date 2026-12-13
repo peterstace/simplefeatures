@@ -3,7 +3,6 @@ package rasterize_test
 import (
 	"image"
 	"image/color"
-	"os"
 	"testing"
 
 	"github.com/peterstace/simplefeatures/geom"
@@ -20,6 +19,5 @@ func TestDrawLine(t *testing.T) {
 	rast.LineString(g.MustAsLineString())
 	rast.Draw(img, img.Bounds(), image.NewUniform(color.Black), image.Point{})
 
-	err = os.WriteFile("testdata/line.png", test.ImageToPNG(t, img), 0o600)
-	test.NoErr(t, err)
+	checkGolden(t, "testdata/line.png", img)
 }

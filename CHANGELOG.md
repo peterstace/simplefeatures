@@ -2,6 +2,37 @@
 
 ## Unreleased
 
+- Fix `UnmarshalTWKB` decoding a `MultiPoint`, `MultiLineString`,
+  `MultiPolygon` or `GeometryCollection` whose element count is 2^63 or
+  more as an empty geometry instead of returning an error. The loop counter
+  is now a `uint64`, so an attacker-controlled count cannot narrow to a
+  negative `int` and skip the loop.
+
+- Fix `MarshalTWKB` returning an error for a geometry with Z or M when `precXY`
+  is negative and `TWKBPrecisionZ` or `TWKBPrecisionM` is not given. The Z and
+  M precisions defaulted to `precXY`, but must be between 0 and +7. They now
+  default to 0 when `precXY` is negative. This also applies to empty
+  geometries with Z or M.
+
+- `UnmarshalWKT` now accepts the non-standard variant where the Z, M or ZM
+  dimension is attached to the geometry tag without a space, such as `POINTZ`,
+  `POINTM` or `LINESTRINGZM`. This matches PostGIS. The spaced form (for
+  example `POINT Z`) is unchanged.
+
+- Add `GobEncode` and `GobDecode` to `Geometry` and to each concrete geometry
+  type, so that they can be encoded with `encoding/gob`. The encoding is WKB,
+  the same as `AsBinary` and `UnmarshalWKB`. `GobDecode` doesn't validate the
+  geometry, so a geometry that was encoded decodes even if it is invalid. WKB
+  can't represent a non-empty `Point` whose X or Y is NaN, so such a geometry
+  isn't preserved by a round trip.
+
+- Fix `MarshalTWKB` dropping the Z and M of empty geometries. The extended
+  dimensions byte was not written for them, so `UnmarshalTWKB` returned an XY
+  geometry (for example `POINT Z EMPTY` came back as `POINT EMPTY`). An empty
+  member of a `GeometryCollection` lowered the coordinates type of the whole
+  collection in the same way. The bytes written for an empty geometry with Z or
+  M change, for example `POLYGON Z EMPTY` is now `031801` instead of `0310`.
+
 - **Breaking change:** `Sequence.Slice` now panics unless
   `0 <= i <= j <= Length()`. It used to follow the rules for reslicing a Go
   slice, so when the `Sequence` had spare capacity it accepted a `j` past its
@@ -19,10 +50,29 @@
   `Slice` on `Sequence`. Collections holding an empty member were affected in
   the same way.
 
+- Fix `MarshalTWKB` writing a `MultiLineString`, `MultiPolygon` or
+  `GeometryCollection` whose members are all empty as an empty geometry, so the
+  members were lost. A `MultiLineString` and `MultiPolygon` member now carries
+  its own point or ring count, and a `GeometryCollection` member its own empty
+  header, which `UnmarshalTWKB` already decodes. `MultiPoint` is unchanged:
+  its members are written as bare coordinates, so TWKB cannot represent an
+  empty `Point` member.
+
+- Fix `MarshalTWKB` writing headers that the metadata header does not account
+  for when an empty geometry is written with a size or bounding box header
+  requested. An empty geometry carries only the "is empty" flag, so a size
+  varint written after it made the output unreadable when it was a member of a
+  `GeometryCollection`. `UnmarshalTWKB` can now read back a collection
+  containing empty members when `TWKBSizeHeader` is used, including a
+  collection that mixes empty and non-empty members, which was already broken.
+
 - Fix `UnmarshalTWKB` dropping the Z and M of an empty `Polygon`,
   `MultiPoint`, `MultiLineString`, `MultiPolygon` or `GeometryCollection`,
   whether written with the empty flag or with a count of zero. A collection
   containing one of them lost the Z and M of its other members too.
+
+- Fix spurious holes in buffers of closed lines when the inward offset is
+  fully eroded.
 
 - Fix the bounding box of a `GeometryCollection` in the TWKB output. The
   sub-geometries of a collection are written by their own writers, so their

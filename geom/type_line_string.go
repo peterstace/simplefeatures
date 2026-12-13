@@ -248,6 +248,22 @@ func (s *LineString) Scan(src any) error {
 	return scanAsType(src, s)
 }
 
+// GobEncode implements the [encoding/gob.GobEncoder] interface by returning the
+// WKB (Well Known Binary) representation of this [LineString].
+func (s LineString) GobEncode() ([]byte, error) {
+	return s.AsBinary(), nil
+}
+
+// GobDecode implements the [encoding/gob.GobDecoder] interface by parsing the
+// input as WKB (Well Known Binary). If the WKB doesn't represent a [LineString]
+// geometry, then an error is returned.
+//
+// [Geometry] constraint validation isn't performed, so a geometry written by
+// GobEncode decodes even if it's invalid.
+func (s *LineString) GobDecode(wkb []byte) error {
+	return gobDecodeAsType(wkb, s)
+}
+
 // AsBinary returns the WKB (Well Known Text) representation of the geometry.
 func (s LineString) AsBinary() []byte {
 	return s.AppendWKB(make([]byte, 0, s.bytesInWKB()))
