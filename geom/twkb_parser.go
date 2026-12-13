@@ -118,6 +118,9 @@ type twkbParser struct {
 	size   int
 
 	refpoint [twkbMaxDimensions]int64
+
+	// depth is the number of enclosing GeometryCollections.
+	depth int
 }
 
 func newTWKBParser(twkb []byte) twkbParser {
@@ -535,6 +538,9 @@ func (p *twkbParser) nextMultiPolygon() (MultiPolygon, error) {
 }
 
 func (p *twkbParser) nextGeometryCollection() (GeometryCollection, error) {
+	if p.depth >= maxGeometryCollectionDepth {
+		return GeometryCollection{}, errors.New("geometry collection nesting too deep")
+	}
 	numGeoms, err := p.parseCount()
 	if err != nil {
 		return GeometryCollection{}, fmt.Errorf("num geometries varint malformed: %w", err)
@@ -550,6 +556,7 @@ func (p *twkbParser) nextGeometryCollection() (GeometryCollection, error) {
 	var geoms []Geometry
 	for i := uint64(0); i < numGeoms; i++ {
 		subParser := newTWKBParser(p.twkb[p.pos:])
+		subParser.depth = p.depth + 1
 		g, nbytes, err := subParser.parseGeometry()
 		if err != nil {
 			p.pos += nbytes // Add sub-parser's last known position, for error reporting.
