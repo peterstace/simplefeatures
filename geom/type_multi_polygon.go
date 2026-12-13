@@ -277,6 +277,22 @@ func (m *MultiPolygon) Scan(src any) error {
 	return scanAsType(src, m)
 }
 
+// GobEncode implements the [encoding/gob.GobEncoder] interface by returning the
+// WKB (Well Known Binary) representation of this [MultiPolygon].
+func (m MultiPolygon) GobEncode() ([]byte, error) {
+	return m.AsBinary(), nil
+}
+
+// GobDecode implements the [encoding/gob.GobDecoder] interface by parsing the
+// input as WKB (Well Known Binary). If the WKB doesn't represent a [MultiPolygon]
+// geometry, then an error is returned.
+//
+// [Geometry] constraint validation isn't performed, so a geometry written by
+// GobEncode decodes even if it's invalid.
+func (m *MultiPolygon) GobDecode(wkb []byte) error {
+	return gobDecodeAsType(wkb, m)
+}
+
 // AsBinary returns the WKB (Well Known Text) representation of the geometry.
 func (m MultiPolygon) AsBinary() []byte {
 	return m.AppendWKB(make([]byte, 0, m.bytesInWKB()))

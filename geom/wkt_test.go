@@ -156,6 +156,16 @@ func TestUnmarshalWKTSyntaxErrors(t *testing.T) {
 			"MULTIPOINT((1 2),(EMPTY))",
 			"strconv.ParseFloat: parsing \"EMPTY\": invalid syntax",
 		},
+		{
+			"attached dimension suffix in wrong order",
+			"POINTMZ (1 2 3 4)",
+			"unexpected token: 'POINTMZ' (expected geometry tag)",
+		},
+		{
+			"attached dimension suffix plus spaced dimension",
+			"POINTZ Z (1 2 3)",
+			"unexpected token: 'Z' (expected 'EMPTY' or '(')",
+		},
 	} {
 		t.Run(tt.description, func(t *testing.T) {
 			_, err := geom.UnmarshalWKT(tt.wkt)
@@ -195,6 +205,21 @@ func TestUnmarshalWKT(t *testing.T) {
 		g2 := test.FromWKT(t, "MULTIPOINT(10 40,40 30,20 20,30 10)")
 		test.ExactEquals(t, g1, g2)
 	})
+}
+
+func TestUnmarshalWKTAttachedDimension(t *testing.T) {
+	for _, tc := range []struct{ attached, spaced string }{
+		{"POINTZ (1 2 3)", "POINT Z (1 2 3)"},
+		{"POINTM (1 2 3)", "POINT M (1 2 3)"},
+		{"POINTZM (1 2 3 4)", "POINT ZM (1 2 3 4)"},
+		{"LINESTRINGZ EMPTY", "LINESTRING Z EMPTY"},
+		{"MULTIPOINTM ((1 2 3))", "MULTIPOINT M ((1 2 3))"},
+		{"GEOMETRYCOLLECTIONZ (POINTZ (1 2 3))", "GEOMETRYCOLLECTION Z (POINT Z (1 2 3))"},
+	} {
+		t.Run(tc.attached, func(t *testing.T) {
+			test.ExactEquals(t, test.FromWKT(t, tc.attached), test.FromWKT(t, tc.spaced))
+		})
+	}
 }
 
 func TestAsTextEmpty(t *testing.T) {
@@ -244,6 +269,8 @@ func TestInconsistentDimensionTypeInWKT(t *testing.T) {
 		{false, "GEOMETRYCOLLECTION (POINT (1 2), POINT Z(2 3 0))"},
 		{false, "GEOMETRYCOLLECTION (POINT (1 2), POINT M(2 3 0))"},
 		{false, "GEOMETRYCOLLECTION (POINT (1 2), POINT ZM(2 3 0 0))"},
+
+		{false, "GEOMETRYCOLLECTIONZ (POINTM (1 2 3))"},
 
 		// These forms are accepted by PostGIS, but banned by the OGC spec.
 		// Simplefeatures follows the PostGIS behaviour (since it's a

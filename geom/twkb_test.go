@@ -161,7 +161,6 @@ var TWKBTestCases = []struct {
 		description: "polygon z lacking data",
 		twkbHex:     "031801",
 		wkt:         "POLYGON Z EMPTY",
-		skipEncode:  true,
 	},
 	{
 		description: "polygon no rings",
@@ -212,7 +211,6 @@ var TWKBTestCases = []struct {
 		description: "multipoint m lacking data",
 		twkbHex:     "041802",
 		wkt:         "MULTIPOINT M EMPTY",
-		skipEncode:  true,
 	},
 	{
 		description: "multipoint no contents",
@@ -295,7 +293,6 @@ var TWKBTestCases = []struct {
 		description: "multilinestring zm lacking data",
 		twkbHex:     "051803",
 		wkt:         "MULTILINESTRING ZM EMPTY",
-		skipEncode:  true,
 	},
 	{
 		description: "multilinestring no contents",
@@ -370,7 +367,6 @@ var TWKBTestCases = []struct {
 		description: "multipolygon z lacking data",
 		twkbHex:     "061801",
 		wkt:         "MULTIPOLYGON Z EMPTY",
-		skipEncode:  true,
 	},
 	{
 		description: "multipolygon no contents",
@@ -430,13 +426,11 @@ var TWKBTestCases = []struct {
 		description: "geometry collection z lacking data",
 		twkbHex:     "071801",
 		wkt:         "GEOMETRYCOLLECTION Z EMPTY",
-		skipEncode:  true,
 	},
 	{
 		description: "geometry collection z with polygon z lacking data",
 		twkbHex:     "07080102031801010801020406",
 		wkt:         "GEOMETRYCOLLECTION Z (POLYGON Z EMPTY,POINT Z (1 2 3))",
-		skipEncode:  true,
 	},
 	{
 		description: "geometry collection no contents",
@@ -756,15 +750,116 @@ func TestZigZagInt(t *testing.T) {
 	}
 }
 
+func TestMarshalTWKBDefaultZMPrecision(t *testing.T) {
+	for _, tc := range []struct {
+		description string
+		wkt         string
+		precXY      int
+		opts        []geom.TWKBWriterOption
+		wantHex     string
+		wantErr     bool
+	}{
+		{
+			description: "point z with negative prec xy",
+			wkt:         "POINT Z (10 20 3)",
+			precXY:      -1,
+			wantHex:     "110801020406",
+		},
+		{
+			description: "point z with negative prec xy and explicit prec z",
+			wkt:         "POINT Z (10 20 3)",
+			precXY:      -1,
+			opts:        []geom.TWKBWriterOption{geom.TWKBPrecisionZ(2)},
+			wantHex:     "1108090204d804",
+		},
+		{
+			description: "point m with negative prec xy",
+			wkt:         "POINT M (10 20 3)",
+			precXY:      -1,
+			wantHex:     "110802020406",
+		},
+		{
+			description: "point zm with negative prec xy",
+			wkt:         "POINT ZM (10 20 3 4)",
+			precXY:      -8,
+			wantHex:     "f1080300000608",
+		},
+		{
+			description: "point z with prec xy 2 defaults prec z to 2",
+			wkt:         "POINT Z (1 2 3)",
+			precXY:      2,
+			wantHex:     "410809c8019003d804",
+		},
+		{
+			description: "linestring z empty with negative prec xy",
+			wkt:         "LINESTRING Z EMPTY",
+			precXY:      -1,
+			wantHex:     "121801",
+		},
+		{
+			description: "explicit negative prec z is still rejected",
+			wkt:         "POINT Z (10 20 3)",
+			precXY:      -1,
+			opts:        []geom.TWKBWriterOption{geom.TWKBPrecisionZ(-1)},
+			wantErr:     true,
+		},
+		{
+			description: "explicit negative prec m is still rejected",
+			wkt:         "POINT M (10 20 3)",
+			precXY:      -1,
+			opts:        []geom.TWKBWriterOption{geom.TWKBPrecisionM(-1)},
+			wantErr:     true,
+		},
+	} {
+		t.Run(tc.description, func(t *testing.T) {
+			g := test.FromWKT(t, tc.wkt)
+			got, err := geom.MarshalTWKB(g, tc.precXY, tc.opts...)
+			if tc.wantErr {
+				test.Err(t, err)
+				return
+			}
+			test.NoErr(t, err)
+			test.Eq(t, hex.EncodeToString(got), tc.wantHex)
+		})
+	}
+}
+
+func TestMarshalTWKBEmptyKeepsZM(t *testing.T) {
+	for _, tc := range []struct {
+		wkt     string
+		wantHex string
+	}{
+		{"POINT Z EMPTY", "0118" + "01"},
+		{"POINT M EMPTY", "0118" + "02"},
+		{"POINT ZM EMPTY", "0118" + "03"},
+		{"LINESTRING Z EMPTY", "0218" + "01"},
+		{"POLYGON Z EMPTY", "0318" + "01"},
+		{"MULTIPOINT M EMPTY", "0418" + "02"},
+		{"MULTILINESTRING ZM EMPTY", "0518" + "03"},
+		{"MULTIPOLYGON Z EMPTY", "0618" + "01"},
+		{"GEOMETRYCOLLECTION Z EMPTY", "0718" + "01"},
+		{"GEOMETRYCOLLECTION Z (POLYGON Z EMPTY,POINT Z (1 2 3))", "07080102031801010801020406"},
+		{"GEOMETRYCOLLECTION M (POINT M EMPTY,POINT M (1 2 3))", "07080202011802010802020406"},
+	} {
+		t.Run(tc.wkt, func(t *testing.T) {
+			g := test.FromWKT(t, tc.wkt)
+			got, err := geom.MarshalTWKB(g, 0)
+			test.NoErr(t, err)
+			test.Eq(t, hex.EncodeToString(got), tc.wantHex)
+
+			back, err := geom.UnmarshalTWKB(got)
+			test.NoErr(t, err)
+			test.ExactEqualsWKT(t, back, tc.wkt)
+		})
+	}
+}
+
 func minMax(a, b float64) (float64, float64) {
 	return math.Min(a, b), math.Max(a, b)
 }
 
 // TestUnmarshalTWKBHugeCount checks that TWKBs specifying an element count that
-// is wildly larger than the remaining buffer are rejected with an error rather
-// than causing a panic (or an attempt at an enormous allocation). The counts are
-// attacker-controlled varints used to size allocations, so a value such as
-// 2^64-1 must be rejected before it reaches make().
+// is wildly larger than the remaining buffer are rejected with an error.
 func TestUnmarshalTWKBHugeCount(t *testing.T) {
 	// A uvarint encoding of 2^64-1 (ten bytes).
 	maxUvarint := []byte{0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0x01}
@@ -787,6 +882,30 @@ func TestUnmarshalTWKBHugeCount(t *testing.T) {
 			// MultiPoint, precision 0, ID list flag set, huge ID/point count.
 			description: "multipoint id list count",
 			twkb:        append([]byte{0x04, 0x04}, maxUvarint...),
+		},
+		{
+			// A count of 2^64-1 in each collection type must return an error
+			// because there aren't enough bytes remaining.
+			description: "multipoint count",
+			twkb:        append([]byte{0x04, 0x00}, maxUvarint...),
+		},
+		{
+			description: "multilinestring count",
+			twkb:        append([]byte{0x05, 0x00}, maxUvarint...),
+		},
+		{
+			description: "multipolygon count",
+			twkb:        append([]byte{0x06, 0x00}, maxUvarint...),
+		},
+		{
+			description: "geometrycollection count",
+			twkb:        append([]byte{0x07, 0x00}, maxUvarint...),
+		},
+		{
+			// A valid POINT(1 2) follows the count and must not be read as if
+			// the collection were empty.
+			description: "geometrycollection count with a point after it",
+			twkb:        append(append([]byte{0x07, 0x00}, maxUvarint...), 0x01, 0x00, 0x02, 0x04),
 		},
 	} {
 		t.Run(tc.description, func(t *testing.T) {
