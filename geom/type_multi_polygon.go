@@ -293,7 +293,7 @@ func (m *MultiPolygon) GobDecode(wkb []byte) error {
 	return gobDecodeAsType(wkb, m)
 }
 
-// AsBinary returns the WKB (Well Known Text) representation of the geometry.
+// AsBinary returns the WKB (Well Known Binary) representation of the geometry.
 func (m MultiPolygon) AsBinary() []byte {
 	return m.AppendWKB(make([]byte, 0, m.bytesInWKB()))
 }
@@ -308,7 +308,7 @@ func (m MultiPolygon) bytesInWKB() int {
 	return n
 }
 
-// AppendWKB appends the WKB (Well Known Text) representation of the geometry
+// AppendWKB appends the WKB (Well Known Binary) representation of the geometry
 // to the input slice.
 func (m MultiPolygon) AppendWKB(dst []byte) []byte {
 	marsh := newWKBMarshaler(dst)

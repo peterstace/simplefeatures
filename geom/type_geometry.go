@@ -287,7 +287,7 @@ func (g Geometry) AppendWKT(dst []byte) []byte {
 	return g.impl.AppendWKT(dst)
 }
 
-// AsBinary returns the WKB (Well Known Text) representation of the geometry.
+// AsBinary returns the WKB (Well Known Binary) representation of the geometry.
 func (g Geometry) AsBinary() []byte {
 	return g.AppendWKB(make([]byte, 0, g.bytesInWKB()))
 }
@@ -301,7 +301,7 @@ func (g Geometry) bytesInWKB() int {
 	return g.impl.bytesInWKB()
 }
 
-// AppendWKB appends the WKB (Well Known Text) representation of the geometry
+// AppendWKB appends the WKB (Well Known Binary) representation of the geometry
 // to the input slice.
 func (g Geometry) AppendWKB(dst []byte) []byte {
 	if g.impl == nil {
