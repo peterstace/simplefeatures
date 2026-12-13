@@ -52,6 +52,7 @@ func newParser(wkt string) *parser {
 
 type parser struct {
 	lexer wktLexer
+	depth int // number of enclosing GeometryCollections
 }
 
 func (p *parser) nextGeometryTaggedText() (Geometry, error) {
@@ -447,12 +448,17 @@ func (p *parser) nextMultiPolygonText(ctype CoordinatesType) (MultiPolygon, erro
 }
 
 func (p *parser) nextGeometryCollectionText(ctype CoordinatesType) (GeometryCollection, error) {
+	if p.depth >= maxGeometryCollectionDepth {
+		return GeometryCollection{}, wktSyntaxError{"geometry collection nesting too deep"}
+	}
 	var geoms []Geometry
 	tok, err := p.nextEmptySetOrLeftParen()
 	if err != nil {
 		return GeometryCollection{}, err
 	}
 	if tok == "(" {
+		p.depth++
+		defer func() { p.depth-- }()
 		for {
 			g, err := p.nextGeometryTaggedText()
 			if err != nil {

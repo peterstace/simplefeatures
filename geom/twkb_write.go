@@ -27,6 +27,17 @@ func MarshalTWKB(g Geometry, precXY int, opts ...TWKBWriterOption) ([]byte, erro
 	for _, opt := range opts {
 		opt(&s)
 	}
+	// Check the precisions before the ones for missing dimensions are cleared,
+	// so a bad option is an error whatever geometry is passed.
+	if precXY < -8 || precXY > 7 {
+		return []byte{}, fmt.Errorf("TWKB got precXY = %d, expected it to be between -8 and +7", precXY)
+	}
+	if s.precZ < 0 || s.precZ > 7 {
+		return []byte{}, fmt.Errorf("TWKB got precZ = %d, expected it to be between 0 and +7", s.precZ)
+	}
+	if s.precM < 0 || s.precM > 7 {
+		return []byte{}, fmt.Errorf("TWKB got precM = %d, expected it to be between 0 and +7", s.precM)
+	}
 	ctype := g.CoordinatesType()
 	hasZ := ctype.Is3D()
 	hasM := ctype.IsMeasured()
@@ -37,15 +48,6 @@ func MarshalTWKB(g Geometry, precXY int, opts ...TWKBWriterOption) ([]byte, erro
 	if !hasM {
 		// Set to zero if not needed, to avoid spurious data in a header.
 		s.precM = 0
-	}
-	if precXY < -8 || precXY > 7 {
-		return []byte{}, fmt.Errorf("TWKB got precXY = %d, expected it to be between -8 and +7", precXY)
-	}
-	if s.precZ < 0 || s.precZ > 7 {
-		return []byte{}, fmt.Errorf("TWKB got precZ = %d, expected it to be between 0 and +7", s.precZ)
-	}
-	if s.precM < 0 || s.precM > 7 {
-		return []byte{}, fmt.Errorf("TWKB got precM = %d, expected it to be between 0 and +7", s.precM)
 	}
 
 	w := newtwkbWriter(hasZ, hasM, precXY, s.precZ, s.precM, s.hasSize, s.hasBBox, s.closeRings, s.idList)
@@ -66,6 +68,8 @@ type twkbWriterOptionSet struct {
 }
 
 // TWKBPrecisionZ sets the Z precision to between 0 and 7 inclusive.
+// MarshalTWKB returns an error for a value outside that range, even when the
+// geometry has no Z (the precision is then left out of the output).
 func TWKBPrecisionZ(precZ int) TWKBWriterOption {
 	return func(s *twkbWriterOptionSet) {
 		s.precZ = precZ
@@ -73,6 +77,8 @@ func TWKBPrecisionZ(precZ int) TWKBWriterOption {
 }
 
 // TWKBPrecisionM sets the M precision to between 0 and 7 inclusive.
+// MarshalTWKB returns an error for a value outside that range, even when the
+// geometry has no M (the precision is then left out of the output).
 func TWKBPrecisionM(precM int) TWKBWriterOption {
 	return func(s *twkbWriterOptionSet) {
 		s.precM = precM
@@ -507,10 +513,18 @@ func (w *twkbWriter) writeTypeAndPrecision(kind twkbGeometryType) {
 
 func (w *twkbWriter) writeIsEmptyHeader() {
 	w.isEmpty = true
-	// Because this is an empty object, we only need to write the "is empty" bit.
-	// In particular, we do not write any extended info, size, bbox, or ids,
-	// even if those were available or requested.
-	w.writeMetadataHeader(twkbIsEmpty)
+	// Because this is an empty object, we only need to write the "is empty" bit
+	// (and the extended precision information when the geometry has Z or M, so
+	// that the coordinates type is retained). In particular, we do not write any
+	// size, bbox, or ids, even if those were requested.
+	metaheader := twkbIsEmpty
+	if w.hasExt {
+		metaheader |= twkbHasExtPrec
+	}
+	w.writeMetadataHeader(metaheader)
+	if w.hasExt {
+		w.writeExtendedPrecision()
+	}
 }
 
 // writeInitialHeaders writes the metadata header (and extended precision
