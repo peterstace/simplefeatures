@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- Fix `MarshalTWKB` writing an empty `Point` member of a `MultiPoint` as
+  `(0 0)`, so `MULTIPOINT(EMPTY,5 5)` came back from `UnmarshalTWKB` as
+  `MULTIPOINT((0 0),(5 5))` and `(0 0)` was included in the bounding box
+  header. TWKB cannot represent an empty member of a `MultiPoint`, so empty
+  members are now left out, as PostGIS does. An ID list must still have one ID
+  for each member, and the IDs of the empty members are left out with them.
+
 - **Breaking change:** `MarshalTWKB` now returns an error when the
   `TWKBPrecisionZ` or `TWKBPrecisionM` option is outside 0 to +7 even if the
   geometry has no Z or M. It used to check the option only for the dimensions

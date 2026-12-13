@@ -17,6 +17,11 @@ import (
 // Z and M precisions default to precXY, except that they default to 0 when
 // precXY is negative (because the Z and M precisions must be between 0 and
 // +7).
+//
+// TWKB cannot represent an empty Point inside a MultiPoint, so the empty Point
+// members of a MultiPoint are left out of the output (as PostGIS does). An ID
+// list given with TWKBIDList must still have one ID for each member of the
+// MultiPoint, and the IDs of the empty members are left out with them.
 func MarshalTWKB(g Geometry, precXY int, opts ...TWKBWriterOption) ([]byte, error) {
 	var s twkbWriterOptionSet
 	// Defaults if not set by opt. The Z and M precisions can't be negative.
@@ -386,8 +391,7 @@ func (w *twkbWriter) writeMultiPoint(mp MultiPoint) error {
 	// A MultiPoint is written as empty when it has no members at all, and also
 	// when every member is an empty Point. Its members are written as bare
 	// coordinates with no count or header, so TWKB cannot represent an empty
-	// Point member. Deciding how to handle that is left to #721, so the check
-	// here stays on IsEmpty until then.
+	// Point member. Empty members are left out instead, as PostGIS does.
 	if mp.IsEmpty() {
 		w.writeIsEmptyHeader()
 		return nil
@@ -395,14 +399,32 @@ func (w *twkbWriter) writeMultiPoint(mp MultiPoint) error {
 	w.writeInitialHeaders(true)
 
 	numPoints := mp.NumPoints()
-	w.writeUnsignedVarint(uint64(numPoints))
+	numNonEmpty := 0
+	for i := 0; i < numPoints; i++ {
+		if !mp.PointN(i).IsEmpty() {
+			numNonEmpty++
+		}
+	}
+	w.writeUnsignedVarint(uint64(numNonEmpty))
 
-	if err := w.writeIDList(numPoints); err != nil {
-		return err
+	// The ID list has one ID per member, including the empty ones, and the
+	// IDs of the empty members are left out along with them.
+	if w.hasIDs {
+		if numPoints != len(w.idList) {
+			return fmt.Errorf("unexpected ID list length %d, expected %d", len(w.idList), numPoints)
+		}
+		for i := 0; i < numPoints; i++ {
+			if !mp.PointN(i).IsEmpty() {
+				w.writeSignedVarint(w.idList[i])
+			}
+		}
 	}
 
 	for i := 0; i < numPoints; i++ {
 		pt := mp.PointN(i)
+		if pt.IsEmpty() {
+			continue
+		}
 		w.writePointCoords(pt)
 	}
 	return nil
