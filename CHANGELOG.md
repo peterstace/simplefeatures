@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- Fix `UnmarshalWKB` allocating a large slice for a `GeometryCollection`'s
+  members before parsing them. The slice was sized by the member count in the
+  header, which was checked only against the remaining input bytes. Nested
+  headers could each claim nearly all of the remaining input, so a 1 MB input
+  could allocate about 3 GB before returning an error. The slice now reserves
+  at most 1,024 members up front and grows as members are parsed. Results are
+  unchanged.
+
 - Fix `UnmarshalTWKB` decoding a `MultiPoint`, `MultiLineString`,
   `MultiPolygon` or `GeometryCollection` whose element count is 2^63 or
   more as an empty geometry instead of returning an error. The loop counter
