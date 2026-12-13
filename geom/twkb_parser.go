@@ -156,37 +156,37 @@ func (p *twkbParser) nextGeometry() (Geometry, error) {
 		}
 		return pt.AsGeometry(), nil
 	case twkbTypeLineString:
-		ls, err := p.parseLineString()
+		ls, err := p.nextLineString()
 		if err != nil {
 			return Geometry{}, err
 		}
 		return ls.AsGeometry(), nil
 	case twkbTypePolygon:
-		poly, err := p.parsePolygon()
+		poly, err := p.nextPolygon()
 		if err != nil {
 			return Geometry{}, err
 		}
 		return poly.AsGeometry(), nil
 	case twkbTypeMultiPoint:
-		mp, err := p.parseMultiPoint()
+		mp, err := p.nextMultiPoint()
 		if err != nil {
 			return Geometry{}, err
 		}
 		return mp.AsGeometry(), nil
 	case twkbTypeMultiLineString:
-		ml, err := p.parseMultiLineString()
+		ml, err := p.nextMultiLineString()
 		if err != nil {
 			return Geometry{}, err
 		}
 		return ml.AsGeometry(), nil
 	case twkbTypeMultiPolygon:
-		mp, err := p.parseMultiPolygon()
+		mp, err := p.nextMultiPolygon()
 		if err != nil {
 			return Geometry{}, err
 		}
 		return mp.AsGeometry(), nil
 	case twkbTypeGeometryCollection:
-		gc, err := p.parseGeometryCollection()
+		gc, err := p.nextGeometryCollection()
 		if err != nil {
 			return Geometry{}, err
 		}
@@ -420,13 +420,6 @@ func (p *twkbParser) nextPoint() (Point, error) {
 	return NewPoint(c), nil
 }
 
-func (p *twkbParser) parseLineString() (LineString, error) {
-	if p.isEmpty {
-		return NewLineString(NewSequence(nil, p.ctype)), nil
-	}
-	return p.nextLineString()
-}
-
 func (p *twkbParser) nextLineString() (LineString, error) {
 	coords, _, err := p.parsePointCountAndArray()
 	if err != nil {
@@ -435,15 +428,8 @@ func (p *twkbParser) nextLineString() (LineString, error) {
 	return NewLineString(NewSequence(coords, p.ctype)), nil
 }
 
-func (p *twkbParser) parsePolygon() (Polygon, error) {
-	if p.isEmpty {
-		return Polygon{}.ForceCoordinatesType(p.ctype), nil
-	}
-	return p.nextPolygon()
-}
-
 func (p *twkbParser) nextPolygon() (Polygon, error) {
-	numRings, err := p.parseUnsignedVarint()
+	numRings, err := p.parseCount()
 	if err != nil {
 		return Polygon{}, fmt.Errorf("num rings varint malformed: %w", err)
 	}
@@ -485,15 +471,8 @@ func (p *twkbParser) nextPolygon() (Polygon, error) {
 	return Polygon{nilIfEmpty(rings), p.ctype}, nil
 }
 
-func (p *twkbParser) parseMultiPoint() (MultiPoint, error) {
-	if p.isEmpty {
-		return MultiPoint{}.ForceCoordinatesType(p.ctype), nil
-	}
-	return p.nextMultiPoint()
-}
-
 func (p *twkbParser) nextMultiPoint() (MultiPoint, error) {
-	numPoints, err := p.parseUnsignedVarint()
+	numPoints, err := p.parseCount()
 	if err != nil {
 		return MultiPoint{}, fmt.Errorf("num points varint malformed: %w", err)
 	}
@@ -513,15 +492,8 @@ func (p *twkbParser) nextMultiPoint() (MultiPoint, error) {
 	return MultiPoint{nilIfEmpty(pts), p.ctype}, nil
 }
 
-func (p *twkbParser) parseMultiLineString() (MultiLineString, error) {
-	if p.isEmpty {
-		return MultiLineString{}.ForceCoordinatesType(p.ctype), nil
-	}
-	return p.nextMultiLineString()
-}
-
 func (p *twkbParser) nextMultiLineString() (MultiLineString, error) {
-	numLineStrings, err := p.parseUnsignedVarint()
+	numLineStrings, err := p.parseCount()
 	if err != nil {
 		return MultiLineString{}, fmt.Errorf("num linestrings varint malformed: %w", err)
 	}
@@ -541,15 +513,8 @@ func (p *twkbParser) nextMultiLineString() (MultiLineString, error) {
 	return MultiLineString{nilIfEmpty(lines), p.ctype}, nil
 }
 
-func (p *twkbParser) parseMultiPolygon() (MultiPolygon, error) {
-	if p.isEmpty {
-		return MultiPolygon{}.ForceCoordinatesType(p.ctype), nil
-	}
-	return p.nextMultiPolygon()
-}
-
 func (p *twkbParser) nextMultiPolygon() (MultiPolygon, error) {
-	numPolygons, err := p.parseUnsignedVarint()
+	numPolygons, err := p.parseCount()
 	if err != nil {
 		return MultiPolygon{}, fmt.Errorf("num polygons varint malformed: %w", err)
 	}
@@ -569,15 +534,8 @@ func (p *twkbParser) nextMultiPolygon() (MultiPolygon, error) {
 	return MultiPolygon{nilIfEmpty(polys), p.ctype}, nil
 }
 
-func (p *twkbParser) parseGeometryCollection() (GeometryCollection, error) {
-	if p.isEmpty {
-		return GeometryCollection{}.ForceCoordinatesType(p.ctype), nil
-	}
-	return p.nextGeometryCollection()
-}
-
 func (p *twkbParser) nextGeometryCollection() (GeometryCollection, error) {
-	numGeoms, err := p.parseUnsignedVarint()
+	numGeoms, err := p.parseCount()
 	if err != nil {
 		return GeometryCollection{}, fmt.Errorf("num geometries varint malformed: %w", err)
 	}
@@ -607,7 +565,7 @@ func (p *twkbParser) nextGeometryCollection() (GeometryCollection, error) {
 // Utilise and update the running memory of the previous reference point.
 // Return the slice of coords, the number of points, and any error.
 func (p *twkbParser) parsePointCountAndArray() ([]float64, int, error) {
-	numPoints, err := p.parseUnsignedVarint()
+	numPoints, err := p.parseCount()
 	if err != nil {
 		return nil, 0, fmt.Errorf("num points varint malformed: %w", err)
 	}
@@ -666,6 +624,15 @@ func (p *twkbParser) parseIDList(count uint64) error {
 		p.idList[i] = id
 	}
 	return nil
+}
+
+// parseCount reads the count that starts the body of a geometry. A geometry
+// flagged as empty doesn't have a body, so its count is zero.
+func (p *twkbParser) parseCount() (uint64, error) {
+	if p.isEmpty {
+		return 0, nil
+	}
+	return p.parseUnsignedVarint()
 }
 
 func (p *twkbParser) parseUnsignedVarint() (uint64, error) {
