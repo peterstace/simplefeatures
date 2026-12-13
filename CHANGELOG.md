@@ -8,6 +8,12 @@
   the geometry has, so whether a bad option was rejected depended on the
   geometry passed in.
 
+- Fix `UnmarshalTWKB` decoding a `MultiPoint`, `MultiLineString`,
+  `MultiPolygon` or `GeometryCollection` whose element count is 2^63 or
+  more as an empty geometry instead of returning an error. The loop counter
+  is now a `uint64`, so an attacker-controlled count cannot narrow to a
+  negative `int` and skip the loop.
+
 - Fix `MarshalTWKB` returning an error for a geometry with Z or M when `precXY`
   is negative and `TWKBPrecisionZ` or `TWKBPrecisionM` is not given. The Z and
   M precisions defaulted to `precXY`, but must be between 0 and +7. They now
@@ -25,6 +31,13 @@
   geometry, so a geometry that was encoded decodes even if it is invalid. WKB
   can't represent a non-empty `Point` whose X or Y is NaN, so such a geometry
   isn't preserved by a round trip.
+
+- Fix `MarshalTWKB` dropping the Z and M of empty geometries. The extended
+  dimensions byte was not written for them, so `UnmarshalTWKB` returned an XY
+  geometry (for example `POINT Z EMPTY` came back as `POINT EMPTY`). An empty
+  member of a `GeometryCollection` lowered the coordinates type of the whole
+  collection in the same way. The bytes written for an empty geometry with Z or
+  M change, for example `POLYGON Z EMPTY` is now `031801` instead of `0310`.
 
 - **Breaking change:** `Sequence.Slice` now panics unless
   `0 <= i <= j <= Length()`. It used to follow the rules for reslicing a Go
@@ -102,6 +115,12 @@
   `Envelope` containing all of the coordinates, so no arguments gives the empty
   envelope and a single pair gives a point envelope. An odd number of arguments
   panics.
+
+- Fix a fatal stack overflow when parsing a `GeometryCollection` nested very
+  deeply with `UnmarshalWKB`, `UnmarshalWKT` or `UnmarshalTWKB`. These parsers
+  now return an error once collections are nested more than 1,000 levels deep,
+  instead of recursing until the goroutine stack overflows (which `recover`
+  cannot catch).
 
 ## v0.59.0
 

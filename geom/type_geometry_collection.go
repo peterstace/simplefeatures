@@ -205,7 +205,7 @@ func (c *GeometryCollection) GobDecode(wkb []byte) error {
 	return gobDecodeAsType(wkb, c)
 }
 
-// AsBinary returns the WKB (Well Known Text) representation of the geometry.
+// AsBinary returns the WKB (Well Known Binary) representation of the geometry.
 func (c GeometryCollection) AsBinary() []byte {
 	return c.AppendWKB(make([]byte, 0, c.bytesInWKB()))
 }
@@ -220,7 +220,7 @@ func (c GeometryCollection) bytesInWKB() int {
 	return n
 }
 
-// AppendWKB appends the WKB (Well Known Text) representation of the geometry
+// AppendWKB appends the WKB (Well Known Binary) representation of the geometry
 // to the input slice.
 func (c GeometryCollection) AppendWKB(dst []byte) []byte {
 	marsh := newWKBMarshaler(dst)
