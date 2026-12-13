@@ -8,6 +8,13 @@
   the geometry has, so whether a bad option was rejected depended on the
   geometry passed in.
 
+- Fix `UnmarshalWKB` overflowing the stack (crashing the process) when a
+  `MultiPoint`, `MultiLineString` or `MultiPolygon` contains a member of the
+  same type that is itself nested deeply. The member's type is now checked
+  before its body is parsed, so a wrong member type is rejected without
+  recursing. A wrong member type is now reported as such even when the member
+  is truncated, instead of as an unexpected EOF.
+
 - Fix `UnmarshalTWKB` decoding a `MultiPoint`, `MultiLineString`,
   `MultiPolygon` or `GeometryCollection` whose element count is 2^63 or
   more as an empty geometry instead of returning an error. The loop counter
