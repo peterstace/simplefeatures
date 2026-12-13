@@ -264,7 +264,7 @@ func (s *LineString) GobDecode(wkb []byte) error {
 	return gobDecodeAsType(wkb, s)
 }
 
-// AsBinary returns the WKB (Well Known Text) representation of the geometry.
+// AsBinary returns the WKB (Well Known Binary) representation of the geometry.
 func (s LineString) AsBinary() []byte {
 	return s.AppendWKB(make([]byte, 0, s.bytesInWKB()))
 }
@@ -275,7 +275,7 @@ func (s LineString) bytesInWKB() int {
 	return wkbHeaderBytes + wkbSequenceBytes(s.seq)
 }
 
-// AppendWKB appends the WKB (Well Known Text) representation of the geometry
+// AppendWKB appends the WKB (Well Known Binary) representation of the geometry
 // to the input slice.
 func (s LineString) AppendWKB(dst []byte) []byte {
 	marsh := newWKBMarshaler(dst)

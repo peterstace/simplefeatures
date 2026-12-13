@@ -165,7 +165,7 @@ func (m *MultiPoint) GobDecode(wkb []byte) error {
 	return gobDecodeAsType(wkb, m)
 }
 
-// AsBinary returns the WKB (Well Known Text) representation of the geometry.
+// AsBinary returns the WKB (Well Known Binary) representation of the geometry.
 func (m MultiPoint) AsBinary() []byte {
 	return m.AppendWKB(make([]byte, 0, m.bytesInWKB()))
 }
@@ -177,7 +177,7 @@ func (m MultiPoint) bytesInWKB() int {
 	return wkbHeaderBytes + wkbCountBytes + len(m.points)*ptBytes
 }
 
-// AppendWKB appends the WKB (Well Known Text) representation of the geometry
+// AppendWKB appends the WKB (Well Known Binary) representation of the geometry
 // to the input slice.
 func (m MultiPoint) AppendWKB(dst []byte) []byte {
 	marsh := newWKBMarshaler(dst)
