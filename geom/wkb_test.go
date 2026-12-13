@@ -757,3 +757,23 @@ func TestWKBGeometryCollectionMixedCoordinateTypes(t *testing.T) {
 		}
 	}
 }
+
+// TestWKBMultiMemberTypeCheckedBeforeBody checks that the type of a multi
+// geometry's member is checked before the member's body is parsed. Otherwise,
+// a member that is itself a multi geometry would be parsed recursively, which
+// can overflow the stack.
+func TestWKBMultiMemberTypeCheckedBeforeBody(t *testing.T) {
+	wkbHex := "00" + // Big endian
+		"00000004" + // MultiPoint XY
+		"00000001" + // n=1
+		"00" + // Big endian
+		"00000002" + // LineString XY
+		"FFFFFFFF" // n=4294967295 points, but no point data
+	buf, err := hex.DecodeString(wkbHex)
+	test.NoErr(t, err)
+	_, err = geom.UnmarshalWKB(buf)
+	want := "invalid WKB syntax: MultiPoint contains non-Point element"
+	if err == nil || err.Error() != want {
+		t.Fatalf("got error %v, want %q", err, want)
+	}
+}
