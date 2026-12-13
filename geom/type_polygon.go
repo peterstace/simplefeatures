@@ -296,7 +296,7 @@ func (p *Polygon) GobDecode(wkb []byte) error {
 	return gobDecodeAsType(wkb, p)
 }
 
-// AsBinary returns the WKB (Well Known Text) representation of the geometry.
+// AsBinary returns the WKB (Well Known Binary) representation of the geometry.
 func (p Polygon) AsBinary() []byte {
 	return p.AppendWKB(make([]byte, 0, p.bytesInWKB()))
 }
@@ -311,7 +311,7 @@ func (p Polygon) bytesInWKB() int {
 	return n
 }
 
-// AppendWKB appends the WKB (Well Known Text) representation of the geometry
+// AppendWKB appends the WKB (Well Known Binary) representation of the geometry
 // to the input slice.
 func (p Polygon) AppendWKB(dst []byte) []byte {
 	marsh := newWKBMarshaler(dst)
