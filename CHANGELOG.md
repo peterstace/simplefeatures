@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- **Breaking change:** `MarshalTWKB` now returns an error when the
+  `TWKBPrecisionZ` or `TWKBPrecisionM` option is outside 0 to +7 even if the
+  geometry has no Z or M. It used to check the option only for the dimensions
+  the geometry has, so whether a bad option was rejected depended on the
+  geometry passed in.
+
 - Fix `UnmarshalTWKB` decoding a `MultiPoint`, `MultiLineString`,
   `MultiPolygon` or `GeometryCollection` whose element count is 2^63 or
   more as an empty geometry instead of returning an error. The loop counter
