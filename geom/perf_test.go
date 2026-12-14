@@ -463,3 +463,36 @@ func BenchmarkForceCWandForceCCW(b *testing.B) {
 		}
 	}
 }
+
+func BenchmarkRelate(b *testing.B) {
+	for _, sz := range []int{100, 1000, 10000} {
+		b.Run(fmt.Sprintf("n=%d", sz), func(b *testing.B) {
+			p1 := regularPolygon(geom.XY{0, 0}, 1.0, sz).AsGeometry()
+			p2 := regularPolygon(geom.XY{1, 0}, 0.5, 20).AsGeometry()
+			for i := 0; i < b.N; i++ {
+				if _, err := geom.Relate(p1, p2); err != nil {
+					b.Fatal(err)
+				}
+			}
+		})
+	}
+}
+
+func BenchmarkPreparedRelate(b *testing.B) {
+	for _, sz := range []int{100, 1000, 10000} {
+		b.Run(fmt.Sprintf("n=%d", sz), func(b *testing.B) {
+			p1 := regularPolygon(geom.XY{0, 0}, 1.0, sz).AsGeometry()
+			p2 := regularPolygon(geom.XY{1, 0}, 0.5, 20).AsGeometry()
+			prep, err := geom.Prepare(p1)
+			if err != nil {
+				b.Fatal(err)
+			}
+			b.ResetTimer()
+			for i := 0; i < b.N; i++ {
+				if _, err := prep.Relate(p2); err != nil {
+					b.Fatal(err)
+				}
+			}
+		})
+	}
+}

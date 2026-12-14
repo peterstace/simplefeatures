@@ -65,12 +65,11 @@ func relateWithEmptyInput(a, b Geometry) string {
 // jtsRelateNG invokes the JTS port's RelateNG operation.
 func jtsRelateNG(a, b Geometry) (string, error) {
 	return catch(func() (string, error) {
-		wkbReader := jts.Io_NewWKBReader()
-		jtsA, err := wkbReader.ReadBytes(a.AsBinary())
+		jtsA, err := toJTS(a)
 		if err != nil {
 			return "", wrap(err, "converting geometry A to JTS")
 		}
-		jtsB, err := wkbReader.ReadBytes(b.AsBinary())
+		jtsB, err := toJTS(b)
 		if err != nil {
 			return "", wrap(err, "converting geometry B to JTS")
 		}

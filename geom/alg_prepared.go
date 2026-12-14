@@ -10,7 +10,9 @@ import "github.com/peterstace/simplefeatures/internal/jtsport/jts"
 // repeated predicate evaluations (e.g. [PreparedGeometry.Intersects],
 // [PreparedGeometry.Contains]) against different test geometries are fast.
 type PreparedGeometry struct {
-	prep jts.GeomPrep_PreparedGeometry
+	geom   Geometry
+	prep   jts.GeomPrep_PreparedGeometry
+	relate *jts.OperationRelateng_RelateNG
 }
 
 // Prepare preprocesses a geometry for efficient repeated predicate evaluation.
@@ -21,17 +23,11 @@ func Prepare(g Geometry) (PreparedGeometry, error) {
 			return PreparedGeometry{}, err
 		}
 		return PreparedGeometry{
-			prep: jts.GeomPrep_PreparedGeometryFactory_Prepare(jtsG),
+			geom:   g,
+			prep:   jts.GeomPrep_PreparedGeometryFactory_Prepare(jtsG),
+			relate: jts.OperationRelateng_RelateNG_Prepare(jtsG),
 		}, nil
 	})
-}
-
-func toJTS(g Geometry) (*jts.Geom_Geometry, error) {
-	jtsG, err := jts.Io_NewWKBReader().ReadBytes(g.AsBinary())
-	if err != nil {
-		return nil, wrap(err, "converting geometry to JTS")
-	}
-	return jtsG, nil
 }
 
 func (p PreparedGeometry) eval(g Geometry, pred func(*jts.Geom_Geometry) bool) (bool, error) {
@@ -89,4 +85,26 @@ func (p PreparedGeometry) Touches(g Geometry) (bool, error) {
 // Within reports whether the prepared geometry is within g.
 func (p PreparedGeometry) Within(g Geometry) (bool, error) {
 	return p.eval(g, p.prep.Within)
+}
+
+// Relate calculates the DE-9IM matrix between the prepared geometry and g. The
+// result is the same as [Relate] with the prepared geometry as its first
+// argument.
+//
+// The prepared geometry's spatial index is built on the first call and reused
+// by later calls, so computing the matrix against many geometries is much
+// faster than calling [Relate] for each of them when the prepared geometry is
+// large.
+func (p PreparedGeometry) Relate(g Geometry) (string, error) {
+	if p.geom.IsEmpty() || g.IsEmpty() {
+		return relateWithEmptyInput(p.geom, g), nil
+	}
+	return catch(func() (string, error) {
+		jtsG, err := toJTS(g)
+		if err != nil {
+			return "", err
+		}
+		result := p.relate.Evaluate(jtsG).String()
+		return result, validateIntersectionMatrix(result)
+	})
 }

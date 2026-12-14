@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+- Add `PreparedGeometry.Relate`, which calculates the DE-9IM matrix between a
+  prepared geometry and another geometry. It gives the same result as
+  `Relate`, but the prepared geometry's spatial index is built once and reused
+  across calls, which is much faster when one large geometry is related to
+  many others.
+
+- Improve the performance of `Relate`, the relate-based predicates and
+  `PreparedGeometry`: geometries are now converted to the JTS port directly
+  from their coordinates, rather than marshalled to WKB and parsed back. The
+  results are unchanged.
+
 - **Breaking change:** `MarshalTWKB` now returns an error when the
   `TWKBPrecisionZ` or `TWKBPrecisionM` option is outside 0 to +7 even if the
   geometry has no Z or M. It used to check the option only for the dimensions
