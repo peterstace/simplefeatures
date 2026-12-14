@@ -141,13 +141,25 @@ type twkbWriter struct {
 
 	refpoint [twkbMaxDimensions]int64
 
-	bboxValid bool
-	bboxMin   [twkbMaxDimensions]int64
-	bboxMax   [twkbMaxDimensions]int64
+	// bbox is the bounding box that writePointArray extends. It points at
+	// ownBBox, except in the writers of the members of a collection, where it
+	// points at the box of the collection's writer. That way the coordinates
+	// of the members (including those of nested collections) reach the box of
+	// the outermost collection directly.
+	bbox    *twkbBBox
+	ownBBox twkbBBox
 
 	idList []int64
 
 	closeRings bool
+}
+
+// twkbBBox accumulates the bounding box of the coordinates written, in the
+// scaled integer form that they are written in.
+type twkbBBox struct {
+	valid bool
+	min   [twkbMaxDimensions]int64
+	max   [twkbMaxDimensions]int64
 }
 
 func newtwkbWriter(
@@ -161,6 +173,7 @@ func newtwkbWriter(
 		hasBBox:    hasBBox,
 		closeRings: closeRings,
 	}
+	w.bbox = &w.ownBBox
 
 	w.precXY = precXY
 	w.scalings[0] = math.Pow10(precXY)
@@ -203,7 +216,7 @@ func newtwkbWriter(
 }
 
 func copytwkbWriter(other *twkbWriter) *twkbWriter {
-	return newtwkbWriter(
+	w := newtwkbWriter(
 		other.hasZ,       // Assume child has same dimensionality as parent.
 		other.hasM,       // Assume child has same dimensionality as parent.
 		other.precXY,     // Same precision as in parent.
@@ -214,6 +227,10 @@ func copytwkbWriter(other *twkbWriter) *twkbWriter {
 		other.closeRings, // If parent requires closed rings, child should too.
 		nil,              // No ID list in sub-geometries.
 	)
+	// The child uses the same precision as the parent, so its coordinates are
+	// on the same integer scale and can extend the parent's box directly.
+	w.bbox = other.bbox
+	return w
 }
 
 func (w *twkbWriter) formTWKB() []byte {
@@ -480,30 +497,10 @@ func (w *twkbWriter) writeGeometryCollection(gc GeometryCollection) error {
 		if err := subWriter.writeGeometry(g); err != nil {
 			return err
 		}
-		w.widenBBox(subWriter)
 		subTWKB := subWriter.formTWKB()
 		w.twkbContents = append(w.twkbContents, subTWKB...)
 	}
 	return nil
-}
-
-// widenBBox widens the bounding box of the writer with the bounding box of
-// the given writer. The sub-geometries of a collection are written by their
-// own writers, so their coordinates do not reach the box of the collection
-// otherwise.
-func (w *twkbWriter) widenBBox(other *twkbWriter) {
-	if !other.bboxValid {
-		return
-	}
-	for d := 0; d < w.dimensions; d++ {
-		if !w.bboxValid || other.bboxMin[d] < w.bboxMin[d] {
-			w.bboxMin[d] = other.bboxMin[d]
-		}
-		if !w.bboxValid || other.bboxMax[d] > w.bboxMax[d] {
-			w.bboxMax[d] = other.bboxMax[d]
-		}
-	}
-	w.bboxValid = true
 }
 
 func (w *twkbWriter) writeTypeAndPrecision(kind twkbGeometryType) {
@@ -591,13 +588,13 @@ func (w *twkbWriter) writePointArray(numPoints int, coords []float64) {
 			ival := int64(math.Round(fval * w.scalings[d]))
 			// Compute bounding box.
 			switch {
-			case !w.bboxValid:
-				w.bboxMin[d] = ival
-				w.bboxMax[d] = ival
-			case ival < w.bboxMin[d]:
-				w.bboxMin[d] = ival
-			case ival > w.bboxMax[d]:
-				w.bboxMax[d] = ival
+			case !w.bbox.valid:
+				w.bbox.min[d] = ival
+				w.bbox.max[d] = ival
+			case ival < w.bbox.min[d]:
+				w.bbox.min[d] = ival
+			case ival > w.bbox.max[d]:
+				w.bbox.max[d] = ival
 			}
 			// Perform coord differencing to find the int value.
 			ival -= w.refpoint[d]
@@ -607,7 +604,7 @@ func (w *twkbWriter) writePointArray(numPoints int, coords []float64) {
 		}
 		// After at least one point, the bounding box becomes valid.
 		if i == 0 {
-			w.bboxValid = true
+			w.bbox.valid = true
 		}
 	}
 }
@@ -627,8 +624,8 @@ func (w *twkbWriter) writeBBoxHeader() {
 	// Store bbox min and delta for each dimension.
 	w.twkbBBox = make([]byte, 0, 2*w.dimensions*binary.MaxVarintLen64)
 	for d := 0; d < w.dimensions; d++ {
-		w.twkbBBox = binary.AppendVarint(w.twkbBBox, w.bboxMin[d])
-		w.twkbBBox = binary.AppendVarint(w.twkbBBox, w.bboxMax[d]-w.bboxMin[d])
+		w.twkbBBox = binary.AppendVarint(w.twkbBBox, w.bbox.min[d])
+		w.twkbBBox = binary.AppendVarint(w.twkbBBox, w.bbox.max[d]-w.bbox.min[d])
 	}
 }
 
