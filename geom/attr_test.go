@@ -777,6 +777,10 @@ func TestCentroid(t *testing.T) {
 		{"POLYGON((0 0,1 0,1 3,4 3,4 4,0 4,0 0))", "POINT(1.35714285714286 2.64285714285714)"},
 		{"POLYGON((151 -33,151.00001 -33,151.00001 -33.00001,151 -33.00001,151 -33))", "POINT(151.000005 -33.000005)"},
 
+		// Valid polygon whose area is calculated as zero due to rounding.
+		{"POLYGON((10 10,10 9.999999999999998,9.999999999999998 9.999999999999996,10 10))", "POINT(10 10)"},
+		{"POLYGON((0 0,20 0,20 20,0 20,0 0),(10 10,10 9.999999999999998,9.999999999999998 9.999999999999996,10 10))", "POINT(10 10)"},
+
 		{"MULTIPOINT EMPTY", "POINT EMPTY"},
 		{"MULTIPOINT(-1 0,-1 2,-1 3,-1 4,-1 7,0 1,0 3,1 1,2 0,6 0,7 8,9 8,10 6)", "POINT(2.30769230769231 3.30769230769231)"},
 		{"MULTIPOINT(EMPTY)", "POINT EMPTY"},
@@ -789,6 +793,9 @@ func TestCentroid(t *testing.T) {
 		{"MULTIPOLYGON(((0 0,1 0,0 1,0 0)),((2 0,4 0,4 2,2 2,2 0)))", "POINT(2.7037037037037 0.925925925925926)"},
 		{"MULTIPOLYGON(((151 -33,151.00001 -33,151.00001 -33.00001,151 -33.00001,151 -33)))", "POINT(151.000005 -33.000005)"},
 		{"MULTIPOLYGON(((0 0,0 1,1 1,1 0,0 0)),EMPTY)", "POINT(0.5 0.5)"},
+		{"MULTIPOLYGON(((0 0,1 0,1 1,0 1,0 0)),((10 10,10 9.999999999999998,9.999999999999998 9.999999999999996,10 10)))", "POINT(0.5 0.5)"},
+		{"MULTIPOLYGON(((10 10,10 9.999999999999998,9.999999999999998 9.999999999999996,10 10)),((0 0,1 0,1 1,0 1,0 0)))", "POINT(0.5 0.5)"},
+		{"MULTIPOLYGON(((10 10,10 9.999999999999998,9.999999999999998 9.999999999999996,10 10)),((20 20,20 19.999999999999996,19.999999999999996 19.999999999999993,20 20)))", "POINT(16.6666666667 16.6666666667)"},
 
 		{"GEOMETRYCOLLECTION EMPTY", "POINT EMPTY"},
 		{"GEOMETRYCOLLECTION(POINT EMPTY)", "POINT EMPTY"},
@@ -802,14 +809,45 @@ func TestCentroid(t *testing.T) {
 		{"GEOMETRYCOLLECTION(GEOMETRYCOLLECTION(LINESTRING(1 2,3 4),POINT(1 5)))", "POINT(2 3)"},
 		{"GEOMETRYCOLLECTION(POINT EMPTY,POINT(5 5))", "POINT(5 5)"},
 		{"GEOMETRYCOLLECTION(POLYGON((151 -33,151.00001 -33,151.00001 -33.00001,151 -33.00001,151 -33)))", "POINT(151.000005 -33.000005)"},
+		{"GEOMETRYCOLLECTION(POLYGON((0 0,1 0,1 1,0 1,0 0)),POLYGON((10 10,10 9.999999999999998,9.999999999999998 9.999999999999996,10 10)))", "POINT(0.5 0.5)"},
 	} {
 		t.Run(strconv.Itoa(i), func(t *testing.T) {
 			got := test.FromWKT(t, tt.input).Centroid()
-			want := test.FromWKT(t, tt.output)
-			if !geom.ExactEquals(want, got.AsGeometry(), geom.ToleranceXY(0.00000001)) {
-				t.Log(tt.input)
-				t.Errorf("got=%v want=%v", got.AsText(), tt.output)
-			}
+			checkCentroid(t, tt.input, got, tt.output)
+		})
+	}
+}
+
+func checkCentroid(t *testing.T, input string, got geom.Point, wantWKT string) {
+	t.Helper()
+	want := test.FromWKT(t, wantWKT)
+	// NaN coordinates are checked for explicitly because a comparison against
+	// a tolerance doesn't detect them.
+	xy, ok := got.XY()
+	hasNaN := ok && (math.IsNaN(xy.X) || math.IsNaN(xy.Y))
+	if hasNaN || !geom.ExactEquals(want, got.AsGeometry(), geom.ToleranceXY(0.00000001)) {
+		t.Log(input)
+		t.Errorf("got=%v want=%v", got.AsText(), wantWKT)
+	}
+}
+
+func TestCentroidZeroAreaInvalid(t *testing.T) {
+	// The inputs are invalid (their rings are collinear), so they can only be
+	// constructed when validation is skipped. Their areas are exactly zero,
+	// and the expected outputs match GEOS.
+	for i, tt := range []struct {
+		input  string
+		output string
+	}{
+		{"POLYGON((0 0,2 0,1 0,0 0))", "POINT(1 0)"},
+		{"POLYGON((0 0,4 0,4 4,0 4,0 0),(1 1,3 1,2 1,1 1))", "POINT(2 2)"},
+		{"MULTIPOLYGON(((0 0,1 0,1 1,0 1,0 0)),((0 5,0 9,0 6,0 5)))", "POINT(0.5 0.5)"},
+		{"MULTIPOLYGON(((0 0,2 0,1 0,0 0)),((0 5,0 9,0 6,0 5)))", "POINT(0.3333333333 4.6666666667)"},
+		{"GEOMETRYCOLLECTION(POLYGON((0 0,1 0,1 1,0 1,0 0)),POLYGON((0 5,0 9,0 6,0 5)))", "POINT(0.5 0.5)"},
+	} {
+		t.Run(strconv.Itoa(i), func(t *testing.T) {
+			got := test.FromWKT(t, tt.input, geom.NoValidate{}).Centroid()
+			checkCentroid(t, tt.input, got, tt.output)
 		})
 	}
 }

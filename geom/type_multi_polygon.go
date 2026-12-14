@@ -393,7 +393,10 @@ func (m MultiPolygon) Area(opts ...AreaOption) float64 {
 }
 
 // Centroid returns the multi polygon's centroid point. It returns the empty
-// [Point] if the multi polygon is empty.
+// [Point] if the multi polygon is empty. Polygons with an area of zero don't
+// contribute to the centroid, unless all of the polygons have an area of zero.
+// In that case, the centroid of the multi polygon's boundary is returned
+// instead.
 func (m MultiPolygon) Centroid() Point {
 	if m.IsEmpty() {
 		return NewEmptyPoint(DimXY)
@@ -406,9 +409,17 @@ func (m MultiPolygon) Centroid() Point {
 		areas[i] = area
 		totalArea += area
 	}
+	if totalArea == 0 {
+		// An area weighted centroid is undefined, so fall back to the length
+		// weighted centroid of the boundary (which is what GEOS does).
+		return m.Boundary().Centroid()
+	}
 
 	var weightedCentroid XY
 	for i := 0; i < m.NumPolygons(); i++ {
+		if areas[i] == 0 {
+			continue
+		}
 		centroid, ok := m.PolygonN(i).Centroid().XY()
 		if ok {
 			weightedCentroid = weightedCentroid.Add(centroid.Scale(areas[i] / totalArea))

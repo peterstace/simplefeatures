@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- Fix `Centroid` returning `POINT(NaN NaN)` for a `MultiPolygon` when any of
+  its polygons has an area of zero. Polygons with an area of zero no longer
+  contribute to the centroid. The same applies to a `Polygon` with an interior
+  ring that has an area of zero. When the whole `Polygon` or `MultiPolygon`
+  has an area of zero, `Centroid` now returns the centroid of its boundary
+  (which is what GEOS does) instead of `POINT(NaN NaN)`.
+
 - **Breaking change:** `MarshalTWKB` now returns an error when the
   `TWKBPrecisionZ` or `TWKBPrecisionM` option is outside 0 to +7 even if the
   geometry has no Z or M. It used to check the option only for the dimensions

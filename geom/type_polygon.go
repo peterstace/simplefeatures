@@ -466,7 +466,8 @@ func signedAreaOfLinearRing(lr LineString, transform func(XY) XY) float64 {
 }
 
 // Centroid returns the polygon's centroid point. It returns an empty [Point] if
-// the [Polygon] is empty.
+// the [Polygon] is empty. If the polygon has an area of zero, then the
+// centroid of its boundary is returned instead.
 func (p Polygon) Centroid() Point {
 	if p.IsEmpty() {
 		return NewEmptyPoint(DimXY)
@@ -485,6 +486,11 @@ func (p Polygon) Centroid() Point {
 		areas[i+1] = -math.Abs(signedAreaOfLinearRing(p.InteriorRingN(i), nil))
 		sumAreas += areas[i+1]
 	}
+	if sumAreas == 0 {
+		// An area weighted centroid is undefined, so fall back to the length
+		// weighted centroid of the boundary (which is what GEOS does).
+		return p.Boundary().Centroid()
+	}
 
 	centroid := weightedCentroid(p.ExteriorRing(), areas[0], sumAreas)
 	for i := 0; i < p.NumInteriorRings(); i++ {
@@ -495,6 +501,11 @@ func (p Polygon) Centroid() Point {
 }
 
 func weightedCentroid(ring LineString, ringArea, totalArea float64) XY {
+	if ringArea == 0 {
+		// The ring doesn't contribute to the centroid. Its own centroid may
+		// not be finite, so it can't be relied on to scale to zero.
+		return XY{}
+	}
 	centroid := centroidOfRing(ring)
 	return centroid.Scale(ringArea / totalArea)
 }
