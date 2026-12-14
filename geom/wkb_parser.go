@@ -422,15 +422,10 @@ func (p *wkbParser) parseGeometryCollection(ctype CoordinatesType) (GeometryColl
 	if uint64(n)*5 > uint64(len(p.body)) {
 		return GeometryCollection{}, wkbSyntaxError{"unexpected EOF"}
 	}
-	// n is only checked against the remaining bytes, so the capacity hint is
-	// capped. Nested headers could otherwise each allocate a large slice before
-	// any member is read. The slice grows past the hint as members are parsed.
-	const maxCapHint = 1024
-	capHint := uint32(maxCapHint)
-	if n < capHint {
-		capHint = n
-	}
-	geoms := make([]Geometry, 0, capHint)
+	// n is not used as a capacity hint. Nested headers could otherwise each
+	// reserve a large slice before any member is read. The slice grows as
+	// members are parsed instead.
+	var geoms []Geometry
 	for i := uint32(0); i < n; i++ {
 		g, err := p.inner()
 		if err != nil {
