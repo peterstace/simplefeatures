@@ -6,9 +6,8 @@
   members before parsing them. The slice was sized by the member count in the
   header, which was checked only against the remaining input bytes. Nested
   headers could each claim nearly all of the remaining input, so a 1 MB input
-  could allocate about 3 GB before returning an error. The slice now reserves
-  at most 1,024 members up front and grows as members are parsed. Results are
-  unchanged.
+  could allocate about 3 GB before returning an error. The slice now grows as
+  members are parsed and is not reserved up front. Results are unchanged.
 
 - **Breaking change:** `MarshalTWKB` now returns an error when the
   `TWKBPrecisionZ` or `TWKBPrecisionM` option is outside 0 to +7 even if the
@@ -23,7 +22,7 @@
   recursing. A wrong member type is now reported as such even when the member
   is truncated, instead of as an unexpected EOF.
 
->- Fix `UnmarshalTWKB` decoding a `MultiPoint`, `MultiLineString`,
+- Fix `UnmarshalTWKB` decoding a `MultiPoint`, `MultiLineString`,
   `MultiPolygon` or `GeometryCollection` whose element count is 2^63 or
   more as an empty geometry instead of returning an error. The loop counter
   is now a `uint64`, so an attacker-controlled count cannot narrow to a
