@@ -62,6 +62,18 @@ func (p *wkbParser) inner() (Geometry, error) {
 	return g, nil
 }
 
+// peekGeomType returns the type of the next geometry without consuming any of
+// its input. This allows the type of a multi geometry's member to be checked
+// before the member's body is parsed (which would otherwise recurse).
+func (p *wkbParser) peekGeomType() (GeometryType, error) {
+	peek := wkbParser{body: p.body}
+	if err := peek.parseByteOrder(); err != nil {
+		return 0, err
+	}
+	gtype, _, err := peek.parseGeomAndCoordType()
+	return gtype, err
+}
+
 func (p *wkbParser) parseByteOrder() error {
 	b, err := p.readByte()
 	if err != nil {
@@ -314,12 +326,16 @@ func (p *wkbParser) parseMultiPoint(ctype CoordinatesType) (MultiPoint, error) {
 	pts := make([]Point, n)
 
 	for i := uint32(0); i < n; i++ {
-		geom, err := p.inner()
+		gtype, err := p.peekGeomType()
 		if err != nil {
 			return MultiPoint{}, err
 		}
-		if !geom.IsPoint() {
+		if gtype != TypePoint {
 			return MultiPoint{}, wkbSyntaxError{"MultiPoint contains non-Point element"}
+		}
+		geom, err := p.inner()
+		if err != nil {
+			return MultiPoint{}, err
 		}
 		pts[i] = geom.MustAsPoint()
 	}
@@ -342,12 +358,16 @@ func (p *wkbParser) parseMultiLineString(ctype CoordinatesType) (MultiLineString
 	lss := make([]LineString, n)
 
 	for i := uint32(0); i < n; i++ {
-		geom, err := p.inner()
+		gtype, err := p.peekGeomType()
 		if err != nil {
 			return MultiLineString{}, err
 		}
-		if !geom.IsLineString() {
+		if gtype != TypeLineString {
 			return MultiLineString{}, wkbSyntaxError{"MultiLineString contains non-LineString element"}
+		}
+		geom, err := p.inner()
+		if err != nil {
+			return MultiLineString{}, err
 		}
 		lss[i] = geom.MustAsLineString()
 	}
@@ -370,12 +390,16 @@ func (p *wkbParser) parseMultiPolygon(ctype CoordinatesType) (MultiPolygon, erro
 	polys := make([]Polygon, n)
 
 	for i := uint32(0); i < n; i++ {
-		geom, err := p.inner()
+		gtype, err := p.peekGeomType()
 		if err != nil {
 			return MultiPolygon{}, err
 		}
-		if !geom.IsPolygon() {
+		if gtype != TypePolygon {
 			return MultiPolygon{}, wkbSyntaxError{"MultiPolygon contains non-Polygon element"}
+		}
+		geom, err := p.inner()
+		if err != nil {
+			return MultiPolygon{}, err
 		}
 		polys[i] = geom.MustAsPolygon()
 	}

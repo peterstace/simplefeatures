@@ -16,7 +16,14 @@
   the geometry has, so whether a bad option was rejected depended on the
   geometry passed in.
 
-- Fix `UnmarshalTWKB` decoding a `MultiPoint`, `MultiLineString`,
+- Fix `UnmarshalWKB` overflowing the stack (crashing the process) when a
+  `MultiPoint`, `MultiLineString` or `MultiPolygon` contains a member of the
+  same type that is itself nested deeply. The member's type is now checked
+  before its body is parsed, so a wrong member type is rejected without
+  recursing. A wrong member type is now reported as such even when the member
+  is truncated, instead of as an unexpected EOF.
+
+>- Fix `UnmarshalTWKB` decoding a `MultiPoint`, `MultiLineString`,
   `MultiPolygon` or `GeometryCollection` whose element count is 2^63 or
   more as an empty geometry instead of returning an error. The loop counter
   is now a `uint64`, so an attacker-controlled count cannot narrow to a
@@ -63,6 +70,11 @@
   `Polygon`; most methods of an empty `GeometryCollection`; and `Reverse` and
   `Slice` on `Sequence`. Collections holding an empty member were affected in
   the same way.
+
+- Fix `UnmarshalTWKBSize` returning a negative or wrong size, with no error,
+  when the size varint in a TWKB header is too large to fit in an `int`.
+  `UnmarshalTWKB` and the other TWKB parsing functions also accepted such a
+  header. A size larger than the remaining input is now always an error.
 
 - Fix `MarshalTWKB` writing a `MultiLineString`, `MultiPolygon` or
   `GeometryCollection` whose members are all empty as an empty geometry, so the
