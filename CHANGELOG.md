@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- Fix `UnmarshalWKB` allocating a large slice for a `GeometryCollection`'s
+  members before parsing them. The slice was sized by the member count in the
+  header, which was checked only against the remaining input bytes. Nested
+  headers could each claim nearly all of the remaining input, so a 1 MB input
+  could allocate about 3 GB before returning an error. The slice now grows as
+  members are parsed and is not reserved up front. Results are unchanged.
+
 - **Breaking change:** `MarshalTWKB` now returns an error when the
   `TWKBPrecisionZ` or `TWKBPrecisionM` option is outside 0 to +7 even if the
   geometry has no Z or M. It used to check the option only for the dimensions
