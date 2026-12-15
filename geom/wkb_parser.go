@@ -422,9 +422,9 @@ func (p *wkbParser) parseGeometryCollection(ctype CoordinatesType) (GeometryColl
 	if uint64(n)*5 > uint64(len(p.body)) {
 		return GeometryCollection{}, wkbSyntaxError{"unexpected EOF"}
 	}
-	// n is not used as a capacity hint. Nested headers could otherwise each
-	// reserve a large slice before any member is read. The slice grows as
-	// members are parsed instead.
+	// n isn't used to preallocate geoms. A deeply nested input, where every
+	// header claims many members, could otherwise allocate a large slice at
+	// every level of nesting.
 	var geoms []Geometry
 	for i := uint32(0); i < n; i++ {
 		g, err := p.inner()
