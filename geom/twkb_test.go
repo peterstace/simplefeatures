@@ -882,6 +882,91 @@ func TestMarshalTWKBEmptyKeepsZM(t *testing.T) {
 	}
 }
 
+// TestMarshalTWKBMultiPointEmptyMembers checks that the empty Point members of
+// a MultiPoint are left out of the output. TWKB writes MultiPoint members as
+// bare coordinates, so it has no way to mark one as empty. An ID list still
+// takes one ID per member, and the IDs of the empty members are left out with
+// them.
+func TestMarshalTWKBMultiPointEmptyMembers(t *testing.T) {
+	for _, tc := range []struct {
+		description string
+		wkt         string
+		opts        []geom.TWKBWriterOption
+		wantHex     string
+		wantWKT     string
+		wantIDs     []int64
+	}{
+		{
+			description: "empty first member",
+			wkt:         "MULTIPOINT(EMPTY,5 5)",
+			wantHex:     "040001" + "0a0a",
+			wantWKT:     "MULTIPOINT(5 5)",
+		},
+		{
+			description: "empty middle member",
+			wkt:         "MULTIPOINT(1 1,EMPTY,3 3)",
+			wantHex:     "040002" + "0202" + "0404",
+			wantWKT:     "MULTIPOINT(1 1,3 3)",
+		},
+		{
+			description: "empty member with Z",
+			wkt:         "MULTIPOINT Z (EMPTY,1 2 3)",
+			wantHex:     "04080101" + "020406",
+			wantWKT:     "MULTIPOINT Z (1 2 3)",
+		},
+		{
+			description: "empty member with bbox",
+			wkt:         "MULTIPOINT(EMPTY,5 5)",
+			opts:        []geom.TWKBWriterOption{geom.TWKBBoundingBoxHeader()},
+			wantHex:     "0401" + "0a000a00" + "01" + "0a0a",
+			wantWKT:     "MULTIPOINT(5 5)",
+		},
+		{
+			description: "empty member with size",
+			wkt:         "MULTIPOINT(EMPTY,5 5)",
+			opts:        []geom.TWKBWriterOption{geom.TWKBSizeHeader()},
+			wantHex:     "0402" + "03" + "01" + "0a0a",
+			wantWKT:     "MULTIPOINT(5 5)",
+		},
+		{
+			description: "empty member with ids",
+			wkt:         "MULTIPOINT(EMPTY,5 5)",
+			opts:        []geom.TWKBWriterOption{geom.TWKBIDList([]int64{7, 8})},
+			wantHex:     "0404" + "01" + "10" + "0a0a",
+			wantWKT:     "MULTIPOINT(5 5)",
+			wantIDs:     []int64{8},
+		},
+		{
+			description: "empty member in collection with bbox",
+			wkt:         "GEOMETRYCOLLECTION(MULTIPOINT(EMPTY,5 5))",
+			opts:        []geom.TWKBWriterOption{geom.TWKBBoundingBoxHeader()},
+			wantHex:     "0701" + "0a000a00" + "01" + "040001" + "0a0a",
+			wantWKT:     "GEOMETRYCOLLECTION(MULTIPOINT(5 5))",
+		},
+	} {
+		t.Run(tc.description, func(t *testing.T) {
+			g := test.FromWKT(t, tc.wkt)
+			got, err := geom.MarshalTWKB(g, 0, tc.opts...)
+			test.NoErr(t, err)
+			test.Eq(t, hex.EncodeToString(got), tc.wantHex)
+
+			back, err := geom.UnmarshalTWKB(got)
+			test.NoErr(t, err)
+			test.ExactEqualsWKT(t, back, tc.wantWKT)
+
+			ids, _, err := geom.UnmarshalTWKBIDList(got)
+			test.NoErr(t, err)
+			test.DeepEqual(t, ids, tc.wantIDs)
+		})
+	}
+
+	t.Run("id list must have one id per member", func(t *testing.T) {
+		g := test.FromWKT(t, "MULTIPOINT(EMPTY,5 5)")
+		_, err := geom.MarshalTWKB(g, 0, geom.TWKBIDList([]int64{8}))
+		test.Err(t, err)
+	})
+}
+
 func minMax(a, b float64) (float64, float64) {
 	return math.Min(a, b), math.Max(a, b)
 }
