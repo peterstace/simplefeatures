@@ -136,6 +136,19 @@ func TestPreparedGeometry(t *testing.T) {
 				},
 			}
 
+			t.Run("Relate", func(t *testing.T) {
+				got, err := pg.Relate(g2)
+				hard.NoErr(t, err)
+				want, err := geom.Relate(g1, g2)
+				hard.NoErr(t, err)
+				hard.Eq(t, got, want)
+
+				// A second call reuses the prepared index.
+				again, err := pg.Relate(g2)
+				hard.NoErr(t, err)
+				hard.Eq(t, again, want)
+			})
+
 			for _, pred := range predicates {
 				t.Run(pred.name, func(t *testing.T) {
 					got, gotErr := pred.got()

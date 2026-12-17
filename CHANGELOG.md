@@ -2,6 +2,31 @@
 
 ## Unreleased
 
+- Add `PreparedGeometry.Relate`, which calculates the DE-9IM matrix between a
+  prepared geometry and another geometry. It gives the same result as
+  `Relate`, but the prepared geometry's spatial index is built once and reused
+  across calls, which is much faster when one large geometry is related to
+  many others.
+
+- Improve the performance of `Relate`, the relate-based predicates and
+  `PreparedGeometry`: geometries are now converted to the JTS port directly
+  from their coordinates, rather than marshalled to WKB and parsed back. The
+  results are unchanged.
+
+- Fix `MarshalTWKB` writing an empty `Point` member of a `MultiPoint` as
+  `(0 0)`, so `MULTIPOINT(EMPTY,5 5)` came back from `UnmarshalTWKB` as
+  `MULTIPOINT((0 0),(5 5))` and `(0 0)` was included in the bounding box
+  header. TWKB cannot represent an empty member of a `MultiPoint`, so empty
+  members are now left out, as PostGIS does. An ID list must still have one ID
+  for each member, and the IDs of the empty members are left out with them.
+
+- Fix `UnmarshalWKB` allocating a large slice for a `GeometryCollection`'s
+  members before parsing them. The slice was sized by the member count in the
+  header, which was checked only against the remaining input bytes. Nested
+  headers could each claim nearly all of the remaining input, so a 1 MB input
+  could allocate about 3 GB before returning an error. The slice now grows as
+  members are parsed and is not reserved up front. Results are unchanged.
+
 - **Breaking change:** `MarshalTWKB` now returns an error when the
   `TWKBPrecisionZ` or `TWKBPrecisionM` option is outside 0 to +7 even if the
   geometry has no Z or M. It used to check the option only for the dimensions
