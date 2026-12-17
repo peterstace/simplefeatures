@@ -7,7 +7,7 @@ import (
 
 	"github.com/peterstace/simplefeatures/geom"
 	"github.com/peterstace/simplefeatures/internal/cartodemo/rasterize"
-	"github.com/peterstace/simplefeatures/internal/test"
+	"github.com/peterstace/simplefeatures/internal/test/hard"
 )
 
 func TestRasterizer(t *testing.T) {
@@ -47,7 +47,7 @@ func TestRasterizer(t *testing.T) {
 			rast := rasterize.NewRasterizer(sz, sz)
 
 			g, err := geom.UnmarshalWKT(tc.wkt)
-			test.NoErr(t, err)
+			hard.NoErr(t, err)
 			tc.draw(rast, g)
 
 			img := image.NewRGBA(image.Rect(0, 0, sz, sz))

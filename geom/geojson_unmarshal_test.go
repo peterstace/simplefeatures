@@ -8,6 +8,7 @@ import (
 
 	"github.com/peterstace/simplefeatures/geom"
 	"github.com/peterstace/simplefeatures/internal/test"
+	"github.com/peterstace/simplefeatures/internal/test/hard"
 )
 
 func TestGeoJSONUnmarshalValid(t *testing.T) {
@@ -173,9 +174,9 @@ func TestGeoJSONUnmarshalValid(t *testing.T) {
 	} {
 		t.Run(strconv.Itoa(i), func(t *testing.T) {
 			got, err := geom.UnmarshalGeoJSON([]byte(tt.geojson))
-			test.NoErr(t, err)
+			hard.NoErr(t, err)
 			want := test.FromWKT(t, tt.wkt)
-			test.ExactEquals(t, got, want)
+			hard.ExactEquals(t, got, want)
 		})
 	}
 }
@@ -225,9 +226,9 @@ func TestGeoJSONUnmarshalValidXYZM(t *testing.T) {
 	} {
 		t.Run(strconv.Itoa(i), func(t *testing.T) {
 			got, err := geom.UnmarshalGeoJSON([]byte(tt.geojson))
-			test.NoErr(t, err)
+			hard.NoErr(t, err)
 			want := test.FromWKT(t, tt.wkt)
-			test.ExactEquals(t, got, want)
+			hard.ExactEquals(t, got, want)
 		})
 	}
 }
@@ -272,9 +273,9 @@ func TestGeoJSONUnmarshalValidAllowAdditionalCoordDimensions(t *testing.T) {
 	} {
 		t.Run(strconv.Itoa(i), func(t *testing.T) {
 			got, err := geom.UnmarshalGeoJSON([]byte(tt.geojson))
-			test.NoErr(t, err)
+			hard.NoErr(t, err)
 			want := test.FromWKT(t, tt.wkt)
-			test.ExactEquals(t, got, want)
+			hard.ExactEquals(t, got, want)
 		})
 	}
 }
@@ -478,8 +479,8 @@ func TestGeoJSONUnmarshalIntoConcreteGeometryValid(t *testing.T) {
 	} {
 		t.Run(tc.target.Type().String(), func(t *testing.T) {
 			err := json.Unmarshal([]byte(tc.geojson), tc.target)
-			test.NoErr(t, err)
-			test.ExactEquals(t, tc.target.AsGeometry(), test.FromWKT(t, tc.wantWKT))
+			hard.NoErr(t, err)
+			hard.ExactEquals(t, tc.target.AsGeometry(), test.FromWKT(t, tc.wantWKT))
 		})
 	}
 }
@@ -522,7 +523,7 @@ func TestGeoJSONUnmarshalIntoConcreteGeometryWrongType(t *testing.T) {
 						SourceType:      srcTyp,
 						DestinationType: destType,
 					}
-					test.ErrIs(t, err, want)
+					hard.ErrIs(t, err, want)
 				})
 			}
 		})
@@ -535,31 +536,31 @@ func TestGeoJSONUnmarshalIntoConcreteGeometryDoesNotAlterParent(t *testing.T) {
 		parent := test.FromWKT(t, parentWKT).MustAsMultiPoint()
 		child := parent.PointN(0)
 		err := json.Unmarshal([]byte(`{"type":"Point","coordinates":[9,9]}`), &child)
-		test.NoErr(t, err)
-		test.ExactEquals(t, parent.AsGeometry(), test.FromWKT(t, parentWKT))
+		hard.NoErr(t, err)
+		hard.ExactEquals(t, parent.AsGeometry(), test.FromWKT(t, parentWKT))
 	})
 	t.Run("MultiLineString", func(t *testing.T) {
 		const parentWKT = "MULTILINESTRING((1 2,3 4))"
 		parent := test.FromWKT(t, parentWKT).MustAsMultiLineString()
 		child := parent.LineStringN(0)
 		err := json.Unmarshal([]byte(`{"type":"LineString","coordinates":[[9,9],[8,8]]}`), &child)
-		test.NoErr(t, err)
-		test.ExactEquals(t, parent.AsGeometry(), test.FromWKT(t, parentWKT))
+		hard.NoErr(t, err)
+		hard.ExactEquals(t, parent.AsGeometry(), test.FromWKT(t, parentWKT))
 	})
 	t.Run("MultiPolygon", func(t *testing.T) {
 		const parentWKT = "MULTIPOLYGON(((0 0,0 1,1 0,0 0)))"
 		parent := test.FromWKT(t, parentWKT).MustAsMultiPolygon()
 		child := parent.PolygonN(0)
 		err := json.Unmarshal([]byte(`{"type":"Polygon","coordinates":[[[4,4],[4,5],[5,4],[4,4]]]}`), &child)
-		test.NoErr(t, err)
-		test.ExactEquals(t, parent.AsGeometry(), test.FromWKT(t, parentWKT))
+		hard.NoErr(t, err)
+		hard.ExactEquals(t, parent.AsGeometry(), test.FromWKT(t, parentWKT))
 	})
 	t.Run("GeometryCollection", func(t *testing.T) {
 		const parentWKT = "GEOMETRYCOLLECTION(POINT(1 2))"
 		parent := test.FromWKT(t, parentWKT).MustAsGeometryCollection()
 		child := parent.GeometryN(0)
 		err := json.Unmarshal([]byte(`{"type":"Point","coordinates":[9,9]}`), &child)
-		test.NoErr(t, err)
-		test.ExactEquals(t, parent.AsGeometry(), test.FromWKT(t, parentWKT))
+		hard.NoErr(t, err)
+		hard.ExactEquals(t, parent.AsGeometry(), test.FromWKT(t, parentWKT))
 	})
 }

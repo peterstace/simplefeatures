@@ -7,6 +7,7 @@ import (
 
 	"github.com/peterstace/simplefeatures/geom"
 	"github.com/peterstace/simplefeatures/internal/test"
+	"github.com/peterstace/simplefeatures/internal/test/hard"
 )
 
 // Results for the following tests can be found using the following style of
@@ -1367,7 +1368,7 @@ func TestBinaryOp(t *testing.T) {
 					if err != nil {
 						t.Fatalf("could not perform op: %v", err)
 					}
-					test.ExactEquals(t, got, want, geom.IgnoreOrder, geom.ToleranceXY(1e-7))
+					hard.ExactEquals(t, got, want, geom.IgnoreOrder, geom.ToleranceXY(1e-7))
 				})
 			}
 			t.Run("relate", func(t *testing.T) {
@@ -1429,9 +1430,9 @@ func TestBinaryOpNoCrash(t *testing.T) {
 	} {
 		t.Run(strconv.Itoa(i), func(t *testing.T) {
 			gA, err := geom.UnmarshalWKT(tc.inputA)
-			test.NoErr(t, err)
+			hard.NoErr(t, err)
 			gB, err := geom.UnmarshalWKT(tc.inputB)
-			test.NoErr(t, err)
+			hard.NoErr(t, err)
 
 			for _, op := range []struct {
 				name string
@@ -1481,28 +1482,28 @@ func TestOverlayAndRelateBothInputsEmpty(t *testing.T) {
 			t.Run(fmt.Sprintf("%d_%d", i, j), func(t *testing.T) {
 				t.Run("union", func(t *testing.T) {
 					got, err := geom.Union(gA, gB)
-					test.NoErr(t, err)
-					test.ExactEqualsWKT(t, got, dimToEmpty[maxInt(inputA.dim, inputB.dim)])
+					hard.NoErr(t, err)
+					hard.ExactEqualsWKT(t, got, dimToEmpty[maxInt(inputA.dim, inputB.dim)])
 				})
 				t.Run("intersection", func(t *testing.T) {
 					got, err := geom.Intersection(gA, gB)
-					test.NoErr(t, err)
-					test.ExactEqualsWKT(t, got, dimToEmpty[minInt(inputA.dim, inputB.dim)])
+					hard.NoErr(t, err)
+					hard.ExactEqualsWKT(t, got, dimToEmpty[minInt(inputA.dim, inputB.dim)])
 				})
 				t.Run("difference", func(t *testing.T) {
 					got, err := geom.Difference(gA, gB)
-					test.NoErr(t, err)
-					test.ExactEqualsWKT(t, got, dimToEmpty[inputA.dim])
+					hard.NoErr(t, err)
+					hard.ExactEqualsWKT(t, got, dimToEmpty[inputA.dim])
 				})
 				t.Run("symmetric_difference", func(t *testing.T) {
 					got, err := geom.SymmetricDifference(gA, gB)
-					test.NoErr(t, err)
-					test.ExactEqualsWKT(t, got, dimToEmpty[maxInt(inputA.dim, inputB.dim)])
+					hard.NoErr(t, err)
+					hard.ExactEqualsWKT(t, got, dimToEmpty[maxInt(inputA.dim, inputB.dim)])
 				})
 				t.Run("relate", func(t *testing.T) {
 					got, err := geom.Relate(gA, gB)
-					test.NoErr(t, err)
-					test.Eq(t, got, "FFFFFFFF2")
+					hard.NoErr(t, err)
+					hard.Eq(t, got, "FFFFFFFF2")
 				})
 			})
 		}
@@ -1555,61 +1556,61 @@ func TestOverlayAndRelateOnlyOneInputEmpty(t *testing.T) {
 				t.Run("union", func(t *testing.T) {
 					t.Run("fwd", func(t *testing.T) {
 						got, err := geom.Union(emptyGeom, nonEmptyGeom)
-						test.NoErr(t, err)
-						test.ExactEquals(t, got, nonEmptyGeom, geom.IgnoreOrder)
+						hard.NoErr(t, err)
+						hard.ExactEquals(t, got, nonEmptyGeom, geom.IgnoreOrder)
 					})
 					t.Run("rev", func(t *testing.T) {
 						got, err := geom.Union(nonEmptyGeom, emptyGeom)
-						test.NoErr(t, err)
-						test.ExactEquals(t, got, nonEmptyGeom, geom.IgnoreOrder)
+						hard.NoErr(t, err)
+						hard.ExactEquals(t, got, nonEmptyGeom, geom.IgnoreOrder)
 					})
 				})
 				t.Run("intersection", func(t *testing.T) {
 					t.Run("fwd", func(t *testing.T) {
 						got, err := geom.Intersection(emptyGeom, nonEmptyGeom)
-						test.NoErr(t, err)
-						test.ExactEqualsWKT(t, got, dimToEmpty[minInt(emptyInput.dim, nonEmptyInput.dim)])
+						hard.NoErr(t, err)
+						hard.ExactEqualsWKT(t, got, dimToEmpty[minInt(emptyInput.dim, nonEmptyInput.dim)])
 					})
 					t.Run("rev", func(t *testing.T) {
 						got, err := geom.Intersection(nonEmptyGeom, emptyGeom)
-						test.NoErr(t, err)
-						test.ExactEqualsWKT(t, got, dimToEmpty[minInt(emptyInput.dim, nonEmptyInput.dim)])
+						hard.NoErr(t, err)
+						hard.ExactEqualsWKT(t, got, dimToEmpty[minInt(emptyInput.dim, nonEmptyInput.dim)])
 					})
 				})
 				t.Run("difference", func(t *testing.T) {
 					t.Run("fwd", func(t *testing.T) {
 						got, err := geom.Difference(emptyGeom, nonEmptyGeom)
-						test.NoErr(t, err)
-						test.ExactEqualsWKT(t, got, dimToEmpty[emptyInput.dim])
+						hard.NoErr(t, err)
+						hard.ExactEqualsWKT(t, got, dimToEmpty[emptyInput.dim])
 					})
 					t.Run("rev", func(t *testing.T) {
 						got, err := geom.Difference(nonEmptyGeom, emptyGeom)
-						test.NoErr(t, err)
-						test.ExactEquals(t, got, nonEmptyGeom, geom.IgnoreOrder)
+						hard.NoErr(t, err)
+						hard.ExactEquals(t, got, nonEmptyGeom, geom.IgnoreOrder)
 					})
 				})
 				t.Run("symmetric_difference", func(t *testing.T) {
 					t.Run("fwd", func(t *testing.T) {
 						got, err := geom.SymmetricDifference(emptyGeom, nonEmptyGeom)
-						test.NoErr(t, err)
-						test.ExactEquals(t, got, nonEmptyGeom, geom.IgnoreOrder)
+						hard.NoErr(t, err)
+						hard.ExactEquals(t, got, nonEmptyGeom, geom.IgnoreOrder)
 					})
 					t.Run("rev", func(t *testing.T) {
 						got, err := geom.SymmetricDifference(nonEmptyGeom, emptyGeom)
-						test.NoErr(t, err)
-						test.ExactEquals(t, got, nonEmptyGeom, geom.IgnoreOrder)
+						hard.NoErr(t, err)
+						hard.ExactEquals(t, got, nonEmptyGeom, geom.IgnoreOrder)
 					})
 				})
 				t.Run("relate", func(t *testing.T) {
 					t.Run("fwd", func(t *testing.T) {
 						got, err := geom.Relate(emptyGeom, nonEmptyGeom)
-						test.NoErr(t, err)
-						test.Eq(t, got, fwdRelate[nonEmptyInput.dim])
+						hard.NoErr(t, err)
+						hard.Eq(t, got, fwdRelate[nonEmptyInput.dim])
 					})
 					t.Run("rev", func(t *testing.T) {
 						got, err := geom.Relate(nonEmptyGeom, emptyGeom)
-						test.NoErr(t, err)
-						test.Eq(t, got, revRelate[nonEmptyInput.dim])
+						hard.NoErr(t, err)
+						hard.Eq(t, got, revRelate[nonEmptyInput.dim])
 					})
 				})
 			})
@@ -1639,9 +1640,9 @@ func TestIntersectionEnvelopesDisjoint(t *testing.T) {
 			})
 			t.Run(fmt.Sprintf("%d_%d", i, j), func(t *testing.T) {
 				got, err := geom.Intersection(gA, gB)
-				test.NoErr(t, err)
+				hard.NoErr(t, err)
 				want := dimToEmpty[minInt(inputA.dim, inputB.dim)]
-				test.ExactEqualsWKT(t, got, want)
+				hard.ExactEqualsWKT(t, got, want)
 			})
 		}
 	}
@@ -1808,13 +1809,13 @@ func TestUnaryUnionAndUnionMany(t *testing.T) {
 			}
 			t.Run("UnionMany", func(t *testing.T) {
 				got, err := geom.UnionMany(inputs)
-				test.NoErr(t, err)
-				test.ExactEqualsWKT(t, got, tc.wantWKT, geom.IgnoreOrder)
+				hard.NoErr(t, err)
+				hard.ExactEqualsWKT(t, got, tc.wantWKT, geom.IgnoreOrder)
 			})
 			t.Run("UnaryUnion", func(t *testing.T) {
 				got, err := geom.UnaryUnion(geom.NewGeometryCollection(inputs).AsGeometry())
-				test.NoErr(t, err)
-				test.ExactEqualsWKT(t, got, tc.wantWKT, geom.IgnoreOrder)
+				hard.NoErr(t, err)
+				hard.ExactEqualsWKT(t, got, tc.wantWKT, geom.IgnoreOrder)
 			})
 		})
 	}
@@ -1832,11 +1833,11 @@ func TestBinaryOpOutputOrdering(t *testing.T) {
 		t.Run(strconv.Itoa(i), func(t *testing.T) {
 			in := test.FromWKT(t, tc.wkt)
 			got1, err := geom.Union(in, in)
-			test.NoErr(t, err)
+			hard.NoErr(t, err)
 			got2, err := geom.Union(in, in)
-			test.NoErr(t, err)
+			hard.NoErr(t, err)
 			// Ensure ordering is stable over multiple executions:
-			test.ExactEquals(t, got1, got2)
+			hard.ExactEquals(t, got1, got2)
 		})
 	}
 }

@@ -5,7 +5,7 @@ import (
 	"testing"
 
 	"github.com/peterstace/simplefeatures/geom"
-	"github.com/peterstace/simplefeatures/internal/test"
+	"github.com/peterstace/simplefeatures/internal/test/hard"
 	"github.com/peterstace/simplefeatures/proj"
 )
 
@@ -90,26 +90,26 @@ func TestGeneric(t *testing.T) {
 	} {
 		t.Run(strconv.Itoa(i), func(t *testing.T) {
 			pj, err := proj.NewTransformation(tc.sourceCRS, tc.targetCRS)
-			test.NoErr(t, err)
+			hard.NoErr(t, err)
 			defer pj.Release()
 
 			input, err := geom.UnmarshalWKT(tc.input)
-			test.NoErr(t, err)
+			hard.NoErr(t, err)
 			want, err := geom.UnmarshalWKT(tc.want)
-			test.NoErr(t, err)
+			hard.NoErr(t, err)
 
 			transformed, err := input.Transform(pj.Forward)
 			if tc.fails != nil && tc.fails() {
-				test.Err(t, err)
+				hard.Err(t, err)
 				return
 			}
-			test.NoErr(t, err)
+			hard.NoErr(t, err)
 			if !geom.ExactEquals(transformed, want, geom.ToleranceXY(tc.toleranceXY)) {
 				t.Fatalf("got %v, want %v", transformed.AsText(), want.AsText())
 			}
 
 			roundTrip, err := transformed.Transform(pj.Inverse)
-			test.NoErr(t, err)
+			hard.NoErr(t, err)
 
 			const (
 				// Round trip tolerances are limited by float64 rounding error.

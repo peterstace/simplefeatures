@@ -6,6 +6,7 @@ import (
 
 	"github.com/peterstace/simplefeatures/geom"
 	"github.com/peterstace/simplefeatures/internal/test"
+	"github.com/peterstace/simplefeatures/internal/test/hard"
 )
 
 func TestRotatingCalipers(t *testing.T) {
@@ -146,12 +147,12 @@ func TestRotatingCalipers(t *testing.T) {
 
 			t.Run("RotatedMinimumAreaBoundingRectangle", func(t *testing.T) {
 				got := geom.RotatedMinimumAreaBoundingRectangle(in)
-				test.ExactEqualsWKT(t, got, tc.wantMinAreaRect, opts...)
+				hard.ExactEqualsWKT(t, got, tc.wantMinAreaRect, opts...)
 			})
 			t.Run("MinimumWidth", func(t *testing.T) {
 				if tc.wantMinWidthRect != "" {
 					got := geom.RotatedMinimumWidthBoundingRectangle(in)
-					test.ExactEqualsWKT(t, got, tc.wantMinWidthRect, opts...)
+					hard.ExactEqualsWKT(t, got, tc.wantMinWidthRect, opts...)
 				}
 			})
 		})

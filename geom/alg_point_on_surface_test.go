@@ -5,6 +5,7 @@ import (
 	"testing"
 
 	"github.com/peterstace/simplefeatures/internal/test"
+	"github.com/peterstace/simplefeatures/internal/test/hard"
 )
 
 func TestPointOnSurface(t *testing.T) {
@@ -81,7 +82,7 @@ func TestPointOnSurface(t *testing.T) {
 			input := test.FromWKT(t, tt.inputWKT)
 			got := input.PointOnSurface()
 			t.Logf("input: %v", tt.inputWKT)
-			test.ExactEquals(t, got.AsGeometry(), test.FromWKT(t, tt.outputWKT))
+			hard.ExactEquals(t, got.AsGeometry(), test.FromWKT(t, tt.outputWKT))
 		})
 	}
 }

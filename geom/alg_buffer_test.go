@@ -6,6 +6,7 @@ import (
 
 	"github.com/peterstace/simplefeatures/geom"
 	"github.com/peterstace/simplefeatures/internal/test"
+	"github.com/peterstace/simplefeatures/internal/test/hard"
 )
 
 func TestBuffer(t *testing.T) {
@@ -160,8 +161,8 @@ func TestBuffer(t *testing.T) {
 		t.Run(strconv.Itoa(i), func(t *testing.T) {
 			in := test.FromWKT(t, tc.input)
 			got, err := geom.Buffer(in, tc.dist, tc.opts...)
-			test.NoErr(t, err)
-			test.ExactEqualsWKT(t, got, tc.want, geom.ToleranceXY(1e-10))
+			hard.NoErr(t, err)
+			hard.ExactEqualsWKT(t, got, tc.want, geom.ToleranceXY(1e-10))
 		})
 	}
 }
@@ -181,8 +182,8 @@ func TestBufferClosedLineHoleErosion(t *testing.T) {
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			got, err := geom.Buffer(tc.input, tc.distance)
-			test.NoErr(t, err)
-			test.NoErr(t, got.Validate())
+			hard.NoErr(t, err)
+			hard.NoErr(t, got.Validate())
 			if !got.IsPolygon() {
 				t.Fatalf("got %s, want Polygon", got.Type())
 			}
@@ -190,7 +191,7 @@ func TestBufferClosedLineHoleErosion(t *testing.T) {
 				t.Errorf("got %d interior rings, want %d", holes, tc.holes)
 			}
 			covers, err := geom.Covers(got, tc.input)
-			test.NoErr(t, err)
+			hard.NoErr(t, err)
 			if !covers {
 				t.Error("buffer does not cover the input line")
 			}

@@ -8,6 +8,7 @@ import (
 
 	"github.com/peterstace/simplefeatures/geom"
 	"github.com/peterstace/simplefeatures/internal/test"
+	"github.com/peterstace/simplefeatures/internal/test/hard"
 	"github.com/peterstace/simplefeatures/rtree"
 )
 
@@ -45,7 +46,7 @@ func TestEnvelopeNew(t *testing.T) {
 	} {
 		t.Run(tc.desc, func(t *testing.T) {
 			got := geom.NewEnvelope(tc.xys...)
-			test.Eq(t, got, tc.want)
+			hard.Eq(t, got, tc.want)
 		})
 	}
 }
@@ -136,50 +137,50 @@ func TestEnvelopeAttributes(t *testing.T) {
 	} {
 		t.Run(tc.description, func(t *testing.T) {
 			t.Run("IsEmpty", func(t *testing.T) {
-				test.Eq(t, tc.env.IsEmpty(), tc.isEmpty)
+				hard.Eq(t, tc.env.IsEmpty(), tc.isEmpty)
 			})
 			t.Run("IsPoint", func(t *testing.T) {
-				test.Eq(t, tc.env.IsPoint(), tc.isPoint)
+				hard.Eq(t, tc.env.IsPoint(), tc.isPoint)
 			})
 			t.Run("IsLine", func(t *testing.T) {
-				test.Eq(t, tc.env.IsLine(), tc.isLine)
+				hard.Eq(t, tc.env.IsLine(), tc.isLine)
 			})
 			t.Run("IsRectangle", func(t *testing.T) {
-				test.Eq(t, tc.env.IsRectangle(), tc.isRect)
+				hard.Eq(t, tc.env.IsRectangle(), tc.isRect)
 			})
 			t.Run("Area", func(t *testing.T) {
-				test.Eq(t, tc.env.Area(), tc.area)
+				hard.Eq(t, tc.env.Area(), tc.area)
 			})
 			t.Run("Width", func(t *testing.T) {
-				test.Eq(t, tc.env.Width(), tc.width)
+				hard.Eq(t, tc.env.Width(), tc.width)
 			})
 			t.Run("Height", func(t *testing.T) {
-				test.Eq(t, tc.env.Height(), tc.height)
+				hard.Eq(t, tc.env.Height(), tc.height)
 			})
 			t.Run("Center", func(t *testing.T) {
-				test.ExactEqualsWKT(t, tc.env.Center().AsGeometry(), tc.center)
+				hard.ExactEqualsWKT(t, tc.env.Center().AsGeometry(), tc.center)
 			})
 			t.Run("Min", func(t *testing.T) {
-				test.ExactEqualsWKT(t, tc.env.Min().AsGeometry(), tc.min)
+				hard.ExactEqualsWKT(t, tc.env.Min().AsGeometry(), tc.min)
 			})
 			t.Run("Max", func(t *testing.T) {
-				test.ExactEqualsWKT(t, tc.env.Max().AsGeometry(), tc.max)
+				hard.ExactEqualsWKT(t, tc.env.Max().AsGeometry(), tc.max)
 			})
 			t.Run("MinMaxXYs", func(t *testing.T) {
 				gotMin, gotMax, gotOK := tc.env.MinMaxXYs()
-				test.Eq(t, gotOK, !tc.isEmpty)
+				hard.Eq(t, gotOK, !tc.isEmpty)
 				if gotOK {
 					wantMin, minOK := test.FromWKT(t, tc.min).MustAsPoint().XY()
-					test.True(t, minOK)
-					test.Eq(t, gotMin, wantMin)
+					hard.True(t, minOK)
+					hard.Eq(t, gotMin, wantMin)
 
 					wantMax, maxOK := test.FromWKT(t, tc.max).MustAsPoint().XY()
-					test.True(t, maxOK)
-					test.Eq(t, gotMax, wantMax)
+					hard.True(t, maxOK)
+					hard.Eq(t, gotMax, wantMax)
 				}
 			})
 			t.Run("AsGeometry", func(t *testing.T) {
-				test.ExactEqualsWKT(t, tc.env.AsGeometry(), tc.geom, geom.IgnoreOrder)
+				hard.ExactEqualsWKT(t, tc.env.AsGeometry(), tc.geom, geom.IgnoreOrder)
 			})
 		})
 	}
@@ -188,28 +189,28 @@ func TestEnvelopeAttributes(t *testing.T) {
 func TestEnvelopeExpandToIncludeXY(t *testing.T) {
 	t.Run("empty", func(t *testing.T) {
 		env := geom.Envelope{}.ExpandToIncludeXY(geom.XY{1, 2})
-		test.ExactEqualsWKT(t, env.Min().AsGeometry(), "POINT(1 2)")
-		test.ExactEqualsWKT(t, env.Max().AsGeometry(), "POINT(1 2)")
+		hard.ExactEqualsWKT(t, env.Min().AsGeometry(), "POINT(1 2)")
+		hard.ExactEqualsWKT(t, env.Max().AsGeometry(), "POINT(1 2)")
 	})
 	t.Run("single point extend to same", func(t *testing.T) {
 		env := geom.NewEnvelopeXY(1, 2).ExpandToIncludeXY(geom.XY{1, 2})
-		test.ExactEqualsWKT(t, env.Min().AsGeometry(), "POINT(1 2)")
-		test.ExactEqualsWKT(t, env.Max().AsGeometry(), "POINT(1 2)")
+		hard.ExactEqualsWKT(t, env.Min().AsGeometry(), "POINT(1 2)")
+		hard.ExactEqualsWKT(t, env.Max().AsGeometry(), "POINT(1 2)")
 	})
 	t.Run("single point extend to different", func(t *testing.T) {
 		env := geom.NewEnvelopeXY(1, 2).ExpandToIncludeXY(geom.XY{-1, 3})
-		test.ExactEqualsWKT(t, env.Min().AsGeometry(), "POINT(-1 2)")
-		test.ExactEqualsWKT(t, env.Max().AsGeometry(), "POINT(1 3)")
+		hard.ExactEqualsWKT(t, env.Min().AsGeometry(), "POINT(-1 2)")
+		hard.ExactEqualsWKT(t, env.Max().AsGeometry(), "POINT(1 3)")
 	})
 	t.Run("area extend within", func(t *testing.T) {
 		env := geom.NewEnvelopeXY(1, 2, 3, 4).ExpandToIncludeXY(geom.XY{2, 3})
-		test.ExactEqualsWKT(t, env.Min().AsGeometry(), "POINT(1 2)")
-		test.ExactEqualsWKT(t, env.Max().AsGeometry(), "POINT(3 4)")
+		hard.ExactEqualsWKT(t, env.Min().AsGeometry(), "POINT(1 2)")
+		hard.ExactEqualsWKT(t, env.Max().AsGeometry(), "POINT(3 4)")
 	})
 	t.Run("area extend outside", func(t *testing.T) {
 		env := geom.NewEnvelopeXY(1, 2, 3, 4).ExpandToIncludeXY(geom.XY{100, 200})
-		test.ExactEqualsWKT(t, env.Min().AsGeometry(), "POINT(1 2)")
-		test.ExactEqualsWKT(t, env.Max().AsGeometry(), "POINT(100 200)")
+		hard.ExactEqualsWKT(t, env.Min().AsGeometry(), "POINT(1 2)")
+		hard.ExactEqualsWKT(t, env.Max().AsGeometry(), "POINT(100 200)")
 	})
 }
 
@@ -250,7 +251,7 @@ func TestEnvelopeContains(t *testing.T) {
 			for xy, want := range tc.subtests {
 				t.Run(fmt.Sprintf("xy %v want %v", xy, want), func(t *testing.T) {
 					got := tc.env.Contains(xy)
-					test.Eq(t, got, want)
+					hard.Eq(t, got, want)
 				})
 			}
 		})
@@ -320,11 +321,11 @@ func TestEnvelopeExpandToIncludeEnvelope(t *testing.T) {
 	} {
 		t.Run(tc.desc+" fwd", func(t *testing.T) {
 			got := tc.e1.ExpandToIncludeEnvelope(tc.e2)
-			test.Eq(t, got, tc.want)
+			hard.Eq(t, got, tc.want)
 		})
 		t.Run(tc.desc+" rev", func(t *testing.T) {
 			got := tc.e2.ExpandToIncludeEnvelope(tc.e1)
-			test.Eq(t, got, tc.want)
+			hard.Eq(t, got, tc.want)
 		})
 	}
 }
@@ -380,7 +381,7 @@ func TestEnvelopeInvalidXYInteractions(t *testing.T) {
 		})
 		t.Run(fmt.Sprintf("contains_invalid_xy_%d", i), func(t *testing.T) {
 			env := geom.NewEnvelope(geom.XY{-1, -1}, geom.XY{1, 1})
-			test.False(t, env.Contains(tc.xy))
+			hard.False(t, env.Contains(tc.xy))
 		})
 	}
 }
@@ -499,13 +500,13 @@ func TestEnvelopeDistance(t *testing.T) {
 	t.Run("empty", func(t *testing.T) {
 		t.Run("both", func(t *testing.T) {
 			_, ok := geom.Envelope{}.Distance(geom.Envelope{})
-			test.False(t, ok)
+			hard.False(t, ok)
 		})
 		t.Run("only one", func(t *testing.T) {
 			_, ok := geom.Envelope{}.Distance(geom.NewEnvelopeXY(1, 2))
-			test.False(t, ok)
+			hard.False(t, ok)
 			_, ok = geom.NewEnvelopeXY(1, 2).Distance(geom.Envelope{})
-			test.False(t, ok)
+			hard.False(t, ok)
 		})
 	})
 	t.Run("non-empty", func(t *testing.T) {
@@ -537,10 +538,10 @@ func TestEnvelopeDistance(t *testing.T) {
 			t.Run(strconv.Itoa(i), func(t *testing.T) {
 				got1, ok1 := tt.env1.Distance(tt.env2)
 				got2, ok2 := tt.env2.Distance(tt.env1)
-				test.True(t, ok1)
-				test.True(t, ok2)
-				test.Eq(t, got1, got2)
-				test.Eq(t, got1, tt.want)
+				hard.True(t, ok1)
+				hard.True(t, ok2)
+				hard.Eq(t, got1, got2)
+				hard.Eq(t, got1, tt.want)
 			})
 		}
 	})
@@ -560,7 +561,7 @@ func TestEnvelopeTransformXY(t *testing.T) {
 	} {
 		t.Run(strconv.Itoa(i), func(t *testing.T) {
 			got := tc.input.TransformXY(transform)
-			test.Eq(t, got, tc.want)
+			hard.Eq(t, got, tc.want)
 		})
 	}
 }
@@ -572,7 +573,7 @@ func TestEnvelopeTransformBugFix(t *testing.T) {
 	got := env.TransformXY(func(in geom.XY) geom.XY {
 		return geom.XY{-in.X, -in.Y}
 	})
-	test.Eq(t, got, geom.NewEnvelopeXY(-3, -4, -1, -2))
+	hard.Eq(t, got, geom.NewEnvelopeXY(-3, -4, -1, -2))
 }
 
 func BenchmarkEnvelopeTransformXY(b *testing.B) {
@@ -606,21 +607,21 @@ func TestBoundingDiagonal(t *testing.T) {
 		t.Run(strconv.Itoa(i), func(t *testing.T) {
 			env := geom.NewEnvelope(tc.env...)
 			got := env.BoundingDiagonal()
-			test.ExactEqualsWKT(t, got, tc.want)
+			hard.ExactEqualsWKT(t, got, tc.want)
 		})
 	}
 }
 
 func TestEnvelopeEmptyAsBox(t *testing.T) {
 	_, ok := geom.Envelope{}.AsBox()
-	test.False(t, ok)
+	hard.False(t, ok)
 }
 
 func TestEnvelopeNonEmptyAsBox(t *testing.T) {
 	got, ok := geom.NewEnvelopeXY(1, 2, 3, 4).AsBox()
-	test.True(t, ok)
+	hard.True(t, ok)
 	want := rtree.Box{MinX: 1, MinY: 2, MaxX: 3, MaxY: 4}
-	test.True(t, got == want)
+	hard.True(t, got == want)
 }
 
 func TestEnvelopeString(t *testing.T) {
@@ -634,7 +635,7 @@ func TestEnvelopeString(t *testing.T) {
 		t.Run(strconv.Itoa(i), func(t *testing.T) {
 			got := fmt.Sprintf("%v", tc.env)
 			t.Log(got)
-			test.True(t, got == tc.want)
+			hard.True(t, got == tc.want)
 		})
 	}
 }

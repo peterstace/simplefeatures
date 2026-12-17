@@ -5,17 +5,18 @@ import (
 
 	"github.com/peterstace/simplefeatures/geom"
 	"github.com/peterstace/simplefeatures/internal/test"
+	"github.com/peterstace/simplefeatures/internal/test/hard"
 )
 
 func TestPointAccessorNonEmpty(t *testing.T) {
 	xy, ok := test.FromWKT(t, "POINT(1 2)").MustAsPoint().XY()
-	test.Eq(t, ok, true)
-	test.Eq(t, xy, geom.XY{1, 2})
+	hard.Eq(t, ok, true)
+	hard.Eq(t, xy, geom.XY{1, 2})
 }
 
 func TestPointAccessorEmpty(t *testing.T) {
 	_, ok := test.FromWKT(t, "POINT EMPTY").MustAsPoint().XY()
-	test.Eq(t, ok, false)
+	hard.Eq(t, ok, false)
 }
 
 func xyCoords(x, y float64) geom.Coordinates {
@@ -31,21 +32,21 @@ func TestLineStringAccessor(t *testing.T) {
 
 	t.Run("start", func(t *testing.T) {
 		want := geom.NewPoint(pt12)
-		test.ExactEquals(t, ls.StartPoint().AsGeometry(), want.AsGeometry())
+		hard.ExactEquals(t, ls.StartPoint().AsGeometry(), want.AsGeometry())
 	})
 	t.Run("end", func(t *testing.T) {
 		want := geom.NewPoint(pt56)
-		test.ExactEquals(t, ls.EndPoint().AsGeometry(), want.AsGeometry())
+		hard.ExactEquals(t, ls.EndPoint().AsGeometry(), want.AsGeometry())
 	})
 	t.Run("num points", func(t *testing.T) {
-		test.Eq(t, seq.Length(), 3)
+		hard.Eq(t, seq.Length(), 3)
 	})
 	t.Run("point n", func(t *testing.T) {
-		test.Panics(t, func() { seq.Get(-1) })
-		test.Eq(t, seq.Get(0), pt12)
-		test.Eq(t, seq.Get(1), pt34)
-		test.Eq(t, seq.Get(2), pt56)
-		test.Panics(t, func() { seq.Get(3) })
+		hard.Panics(t, func() { seq.Get(-1) })
+		hard.Eq(t, seq.Get(0), pt12)
+		hard.Eq(t, seq.Get(1), pt34)
+		hard.Eq(t, seq.Get(2), pt56)
+		hard.Panics(t, func() { seq.Get(3) })
 	})
 }
 
@@ -55,18 +56,18 @@ func TestLineStringEmptyAccessor(t *testing.T) {
 	emptyPoint := test.FromWKT(t, "POINT EMPTY")
 
 	t.Run("start", func(t *testing.T) {
-		test.ExactEquals(t, ls.StartPoint().AsGeometry(), emptyPoint)
+		hard.ExactEquals(t, ls.StartPoint().AsGeometry(), emptyPoint)
 	})
 	t.Run("end", func(t *testing.T) {
-		test.ExactEquals(t, ls.EndPoint().AsGeometry(), emptyPoint)
+		hard.ExactEquals(t, ls.EndPoint().AsGeometry(), emptyPoint)
 	})
 	t.Run("num points", func(t *testing.T) {
-		test.Eq(t, seq.Length(), 0)
+		hard.Eq(t, seq.Length(), 0)
 	})
 	t.Run("point n", func(t *testing.T) {
-		test.Panics(t, func() { seq.Get(-1) })
-		test.Panics(t, func() { seq.Get(0) })
-		test.Panics(t, func() { seq.Get(1) })
+		hard.Panics(t, func() { seq.Get(-1) })
+		hard.Panics(t, func() { seq.Get(0) })
+		hard.Panics(t, func() { seq.Get(1) })
 	})
 }
 
@@ -78,15 +79,15 @@ func TestLineStringAccessorWithDuplicates(t *testing.T) {
 	pt56 := xyCoords(5, 6)
 
 	t.Run("num points", func(t *testing.T) {
-		test.Eq(t, seq.Length(), 4)
+		hard.Eq(t, seq.Length(), 4)
 	})
 	t.Run("point n", func(t *testing.T) {
-		test.Panics(t, func() { seq.Get(-1) })
-		test.Eq(t, seq.Get(0), pt12)
-		test.Eq(t, seq.Get(1), pt34)
-		test.Eq(t, seq.Get(2), pt34)
-		test.Eq(t, seq.Get(3), pt56)
-		test.Panics(t, func() { seq.Get(4) })
+		hard.Panics(t, func() { seq.Get(-1) })
+		hard.Eq(t, seq.Get(0), pt12)
+		hard.Eq(t, seq.Get(1), pt34)
+		hard.Eq(t, seq.Get(2), pt34)
+		hard.Eq(t, seq.Get(3), pt56)
+		hard.Panics(t, func() { seq.Get(4) })
 	})
 }
 
@@ -98,18 +99,18 @@ func TestLineStringAccessorWithMoreDuplicates(t *testing.T) {
 	pt56 := xyCoords(5, 6)
 
 	t.Run("num points", func(t *testing.T) {
-		test.Eq(t, seq.Length(), 7)
+		hard.Eq(t, seq.Length(), 7)
 	})
 	t.Run("point n", func(t *testing.T) {
-		test.Panics(t, func() { seq.Get(-1) })
-		test.Eq(t, seq.Get(0), pt12)
-		test.Eq(t, seq.Get(1), pt12)
-		test.Eq(t, seq.Get(2), pt34)
-		test.Eq(t, seq.Get(3), pt34)
-		test.Eq(t, seq.Get(4), pt34)
-		test.Eq(t, seq.Get(5), pt56)
-		test.Eq(t, seq.Get(6), pt56)
-		test.Panics(t, func() { seq.Get(7) })
+		hard.Panics(t, func() { seq.Get(-1) })
+		hard.Eq(t, seq.Get(0), pt12)
+		hard.Eq(t, seq.Get(1), pt12)
+		hard.Eq(t, seq.Get(2), pt34)
+		hard.Eq(t, seq.Get(3), pt34)
+		hard.Eq(t, seq.Get(4), pt34)
+		hard.Eq(t, seq.Get(5), pt56)
+		hard.Eq(t, seq.Get(6), pt56)
+		hard.Panics(t, func() { seq.Get(7) })
 	})
 }
 
@@ -119,12 +120,12 @@ func TestPolygonAccessor(t *testing.T) {
 	inner0 := test.FromWKT(t, "LINESTRING(1 1,2 1,2 2,1 2,1 1)")
 	inner1 := test.FromWKT(t, "LINESTRING(3 1,4 1,4 2,3 2,3 1)")
 
-	test.ExactEquals(t, poly.ExteriorRing().AsGeometry(), outer)
-	test.Eq(t, poly.NumInteriorRings(), 2)
-	test.Panics(t, func() { poly.InteriorRingN(-1) })
-	test.ExactEquals(t, poly.InteriorRingN(0).AsGeometry(), inner0)
-	test.ExactEquals(t, poly.InteriorRingN(1).AsGeometry(), inner1)
-	test.Panics(t, func() { poly.InteriorRingN(2) })
+	hard.ExactEquals(t, poly.ExteriorRing().AsGeometry(), outer)
+	hard.Eq(t, poly.NumInteriorRings(), 2)
+	hard.Panics(t, func() { poly.InteriorRingN(-1) })
+	hard.ExactEquals(t, poly.InteriorRingN(0).AsGeometry(), inner0)
+	hard.ExactEquals(t, poly.InteriorRingN(1).AsGeometry(), inner1)
+	hard.Panics(t, func() { poly.InteriorRingN(2) })
 }
 
 func TestMultiPointAccessor(t *testing.T) {
@@ -133,12 +134,12 @@ func TestMultiPointAccessor(t *testing.T) {
 	pt1 := test.FromWKT(t, "POINT(2 3)")
 	pt2 := test.FromWKT(t, "POINT(8 7)")
 
-	test.Eq(t, mp.NumPoints(), 3)
-	test.Panics(t, func() { mp.PointN(-1) })
-	test.ExactEquals(t, mp.PointN(0).AsGeometry(), pt0)
-	test.ExactEquals(t, mp.PointN(1).AsGeometry(), pt1)
-	test.ExactEquals(t, mp.PointN(2).AsGeometry(), pt2)
-	test.Panics(t, func() { mp.PointN(3) })
+	hard.Eq(t, mp.NumPoints(), 3)
+	hard.Panics(t, func() { mp.PointN(-1) })
+	hard.ExactEquals(t, mp.PointN(0).AsGeometry(), pt0)
+	hard.ExactEquals(t, mp.PointN(1).AsGeometry(), pt1)
+	hard.ExactEquals(t, mp.PointN(2).AsGeometry(), pt2)
+	hard.Panics(t, func() { mp.PointN(3) })
 }
 
 func TestMultiLineStringAccessors(t *testing.T) {
@@ -146,11 +147,11 @@ func TestMultiLineStringAccessors(t *testing.T) {
 	ls0 := test.FromWKT(t, "LINESTRING(1 2,3 4,5 6)")
 	ls1 := test.FromWKT(t, "LINESTRING(7 8,9 10,11 12)")
 
-	test.Eq(t, mls.NumLineStrings(), 2)
-	test.Panics(t, func() { mls.LineStringN(-1) })
-	test.ExactEquals(t, mls.LineStringN(0).AsGeometry(), ls0)
-	test.ExactEquals(t, mls.LineStringN(1).AsGeometry(), ls1)
-	test.Panics(t, func() { mls.LineStringN(2) })
+	hard.Eq(t, mls.NumLineStrings(), 2)
+	hard.Panics(t, func() { mls.LineStringN(-1) })
+	hard.ExactEquals(t, mls.LineStringN(0).AsGeometry(), ls0)
+	hard.ExactEquals(t, mls.LineStringN(1).AsGeometry(), ls1)
+	hard.Panics(t, func() { mls.LineStringN(2) })
 }
 
 func TestMultiPolygonAccessors(t *testing.T) {
@@ -158,11 +159,11 @@ func TestMultiPolygonAccessors(t *testing.T) {
 	poly0 := test.FromWKT(t, "POLYGON((0 0,0 1,1 0,0 0))")
 	poly1 := test.FromWKT(t, "POLYGON((2 0,2 1,3 0,2 0))")
 
-	test.Eq(t, polys.NumPolygons(), 2)
-	test.Panics(t, func() { polys.PolygonN(-1) })
-	test.ExactEquals(t, polys.PolygonN(0).AsGeometry(), poly0)
-	test.ExactEquals(t, polys.PolygonN(1).AsGeometry(), poly1)
-	test.Panics(t, func() { polys.PolygonN(2) })
+	hard.Eq(t, polys.NumPolygons(), 2)
+	hard.Panics(t, func() { polys.PolygonN(-1) })
+	hard.ExactEquals(t, polys.PolygonN(0).AsGeometry(), poly0)
+	hard.ExactEquals(t, polys.PolygonN(1).AsGeometry(), poly1)
+	hard.Panics(t, func() { polys.PolygonN(2) })
 }
 
 func TestGeometryCollectionAccessors(t *testing.T) {
@@ -170,9 +171,9 @@ func TestGeometryCollectionAccessors(t *testing.T) {
 	geom0 := test.FromWKT(t, "POLYGON((0 0,0 1,1 0,0 0))")
 	geom1 := test.FromWKT(t, "POLYGON((2 0,2 1,3 0,2 0))")
 
-	test.Eq(t, geoms.NumGeometries(), 2)
-	test.Panics(t, func() { geoms.GeometryN(-1) })
-	test.ExactEquals(t, geoms.GeometryN(0), geom0)
-	test.ExactEquals(t, geoms.GeometryN(1), geom1)
-	test.Panics(t, func() { geoms.GeometryN(2) })
+	hard.Eq(t, geoms.NumGeometries(), 2)
+	hard.Panics(t, func() { geoms.GeometryN(-1) })
+	hard.ExactEquals(t, geoms.GeometryN(0), geom0)
+	hard.ExactEquals(t, geoms.GeometryN(1), geom1)
+	hard.Panics(t, func() { geoms.GeometryN(2) })
 }

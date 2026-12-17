@@ -4,7 +4,7 @@ import (
 	"testing"
 
 	"github.com/peterstace/simplefeatures/geom"
-	"github.com/peterstace/simplefeatures/internal/test"
+	"github.com/peterstace/simplefeatures/internal/test/hard"
 )
 
 // TestConstructorsCanonicalize tests that geometry constructors canonicalize
@@ -19,10 +19,10 @@ func TestConstructorsCanonicalize(t *testing.T) {
 		fromXYNil := geom.NewMultiPointXY()
 		fromXYEmpty := geom.NewMultiPointXY([]float64{}...)
 
-		test.DeepEqual(t, zero, fromNil)
-		test.DeepEqual(t, zero, fromEmpty)
-		test.DeepEqual(t, zero, fromXYNil)
-		test.DeepEqual(t, zero, fromXYEmpty)
+		hard.DeepEqual(t, zero, fromNil)
+		hard.DeepEqual(t, zero, fromEmpty)
+		hard.DeepEqual(t, zero, fromXYNil)
+		hard.DeepEqual(t, zero, fromXYEmpty)
 	})
 
 	t.Run("Sequence", func(t *testing.T) {
@@ -30,9 +30,9 @@ func TestConstructorsCanonicalize(t *testing.T) {
 		fromNil := geom.NewSequence(nil, geom.DimXY)
 		fromEmpty := geom.NewSequence([]float64{}, geom.DimXY)
 
-		test.DeepEqual(t, zero, fromNil)
-		test.DeepEqual(t, zero, fromEmpty)
-		test.DeepEqual(t, fromNil, fromEmpty)
+		hard.DeepEqual(t, zero, fromNil)
+		hard.DeepEqual(t, zero, fromEmpty)
+		hard.DeepEqual(t, fromNil, fromEmpty)
 	})
 
 	t.Run("LineString", func(t *testing.T) {
@@ -42,10 +42,10 @@ func TestConstructorsCanonicalize(t *testing.T) {
 		fromXYNil := geom.NewLineStringXY()
 		fromXYEmpty := geom.NewLineStringXY([]float64{}...)
 
-		test.DeepEqual(t, zero, fromNil)
-		test.DeepEqual(t, zero, fromEmpty)
-		test.DeepEqual(t, zero, fromXYNil)
-		test.DeepEqual(t, zero, fromXYEmpty)
+		hard.DeepEqual(t, zero, fromNil)
+		hard.DeepEqual(t, zero, fromEmpty)
+		hard.DeepEqual(t, zero, fromXYNil)
+		hard.DeepEqual(t, zero, fromXYEmpty)
 	})
 
 	t.Run("Polygon", func(t *testing.T) {
@@ -55,10 +55,10 @@ func TestConstructorsCanonicalize(t *testing.T) {
 		fromXYNil := geom.NewPolygonXY()
 		fromXYEmpty := geom.NewPolygonXY([][]float64{}...)
 
-		test.DeepEqual(t, zero, fromNil)
-		test.DeepEqual(t, zero, fromEmpty)
-		test.DeepEqual(t, zero, fromXYNil)
-		test.DeepEqual(t, zero, fromXYEmpty)
+		hard.DeepEqual(t, zero, fromNil)
+		hard.DeepEqual(t, zero, fromEmpty)
+		hard.DeepEqual(t, zero, fromXYNil)
+		hard.DeepEqual(t, zero, fromXYEmpty)
 	})
 
 	t.Run("MultiLineString", func(t *testing.T) {
@@ -68,10 +68,10 @@ func TestConstructorsCanonicalize(t *testing.T) {
 		fromXYNil := geom.NewMultiLineStringXY()
 		fromXYEmpty := geom.NewMultiLineStringXY([][]float64{}...)
 
-		test.DeepEqual(t, zero, fromNil)
-		test.DeepEqual(t, zero, fromEmpty)
-		test.DeepEqual(t, zero, fromXYNil)
-		test.DeepEqual(t, zero, fromXYEmpty)
+		hard.DeepEqual(t, zero, fromNil)
+		hard.DeepEqual(t, zero, fromEmpty)
+		hard.DeepEqual(t, zero, fromXYNil)
+		hard.DeepEqual(t, zero, fromXYEmpty)
 	})
 
 	t.Run("MultiPolygon", func(t *testing.T) {
@@ -81,10 +81,10 @@ func TestConstructorsCanonicalize(t *testing.T) {
 		fromXYNil := geom.NewMultiPolygonXY()
 		fromXYEmpty := geom.NewMultiPolygonXY([][][]float64{}...)
 
-		test.DeepEqual(t, zero, fromNil)
-		test.DeepEqual(t, zero, fromEmpty)
-		test.DeepEqual(t, zero, fromXYNil)
-		test.DeepEqual(t, zero, fromXYEmpty)
+		hard.DeepEqual(t, zero, fromNil)
+		hard.DeepEqual(t, zero, fromEmpty)
+		hard.DeepEqual(t, zero, fromXYNil)
+		hard.DeepEqual(t, zero, fromXYEmpty)
 	})
 
 	t.Run("GeometryCollection", func(t *testing.T) {
@@ -92,8 +92,8 @@ func TestConstructorsCanonicalize(t *testing.T) {
 		fromNil := geom.NewGeometryCollection(nil)
 		fromEmpty := geom.NewGeometryCollection([]geom.Geometry{})
 
-		test.DeepEqual(t, zero, fromNil)
-		test.DeepEqual(t, zero, fromEmpty)
-		test.DeepEqual(t, fromNil, fromEmpty)
+		hard.DeepEqual(t, zero, fromNil)
+		hard.DeepEqual(t, zero, fromEmpty)
+		hard.DeepEqual(t, fromNil, fromEmpty)
 	})
 }

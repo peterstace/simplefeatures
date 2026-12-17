@@ -6,6 +6,7 @@ import (
 
 	"github.com/peterstace/simplefeatures/geom"
 	"github.com/peterstace/simplefeatures/internal/test"
+	"github.com/peterstace/simplefeatures/internal/test/hard"
 )
 
 func TestPreparedGeometry(t *testing.T) {
@@ -84,7 +85,7 @@ func TestPreparedGeometry(t *testing.T) {
 			g2 := test.FromWKT(t, tt.wkt2)
 
 			pg, err := geom.Prepare(g1)
-			test.NoErr(t, err)
+			hard.NoErr(t, err)
 
 			type predicate struct {
 				name string
@@ -138,10 +139,10 @@ func TestPreparedGeometry(t *testing.T) {
 			for _, pred := range predicates {
 				t.Run(pred.name, func(t *testing.T) {
 					got, gotErr := pred.got()
-					test.NoErr(t, gotErr)
+					hard.NoErr(t, gotErr)
 					want, wantErr := pred.want()
-					test.NoErr(t, wantErr)
-					test.Eq(t, got, want)
+					hard.NoErr(t, wantErr)
+					hard.Eq(t, got, want)
 				})
 			}
 		})
@@ -213,18 +214,18 @@ func TestPreparedGeometryContainsProperly(t *testing.T) {
 			g2 := test.FromWKT(t, tt.wkt2)
 
 			pg, err := geom.Prepare(g1)
-			test.NoErr(t, err)
+			hard.NoErr(t, err)
 
 			got, err := pg.ContainsProperly(g2)
-			test.NoErr(t, err)
-			test.Eq(t, got, tt.want)
+			hard.NoErr(t, err)
+			hard.Eq(t, got, tt.want)
 		})
 	}
 }
 
 func TestPreparedGeometryMultipleEvaluations(t *testing.T) {
 	pg, err := geom.Prepare(test.FromWKT(t, "POLYGON((0 0,10 0,10 10,0 10,0 0))"))
-	test.NoErr(t, err)
+	hard.NoErr(t, err)
 
 	tests := []struct {
 		wkt  string
@@ -242,8 +243,8 @@ func TestPreparedGeometryMultipleEvaluations(t *testing.T) {
 		t.Run(strconv.Itoa(i), func(t *testing.T) {
 			g := test.FromWKT(t, tt.wkt)
 			got, err := pg.Intersects(g)
-			test.NoErr(t, err)
-			test.Eq(t, got, tt.want)
+			hard.NoErr(t, err)
+			hard.Eq(t, got, tt.want)
 		})
 	}
 }

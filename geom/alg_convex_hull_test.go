@@ -6,6 +6,7 @@ import (
 
 	"github.com/peterstace/simplefeatures/geom"
 	"github.com/peterstace/simplefeatures/internal/test"
+	"github.com/peterstace/simplefeatures/internal/test/hard"
 )
 
 func TestConvexHull(t *testing.T) {
@@ -201,7 +202,7 @@ func TestConvexHull(t *testing.T) {
 		t.Run(strconv.Itoa(i), func(t *testing.T) {
 			t.Logf("input: %s", tt.input)
 			got := test.FromWKT(t, tt.input).ConvexHull()
-			test.ExactEquals(t, got, test.FromWKT(t, tt.output), geom.IgnoreOrder)
+			hard.ExactEquals(t, got, test.FromWKT(t, tt.output), geom.IgnoreOrder)
 		})
 	}
 }

@@ -8,6 +8,7 @@ import (
 
 	"github.com/peterstace/simplefeatures/geom"
 	"github.com/peterstace/simplefeatures/internal/test"
+	"github.com/peterstace/simplefeatures/internal/test/hard"
 )
 
 func xy(x, y float64) geom.Coordinates {
@@ -17,7 +18,7 @@ func xy(x, y float64) geom.Coordinates {
 func TestPointValidation(t *testing.T) {
 	t.Run("valid", func(t *testing.T) {
 		pt := geom.NewPoint(xy(0, 0))
-		test.NoErr(t, pt.Validate())
+		hard.NoErr(t, pt.Validate())
 	})
 
 	nan := math.NaN()
@@ -47,7 +48,7 @@ func TestLineStringValidation(t *testing.T) {
 	t.Run("valid", func(t *testing.T) {
 		seq := geom.NewSequence([]float64{0, 0, 1, 1}, geom.DimXY)
 		ls := geom.NewLineString(seq)
-		test.NoErr(t, ls.Validate())
+		hard.NoErr(t, ls.Validate())
 	})
 
 	nan := math.NaN()
@@ -99,7 +100,7 @@ func TestPolygonValidation(t *testing.T) {
 			if err != nil {
 				t.Error(err)
 			}
-			test.NoErr(t, poly.Validate())
+			hard.NoErr(t, poly.Validate())
 		})
 	}
 
@@ -185,12 +186,12 @@ func TestPolygonValidation(t *testing.T) {
 			t.Run("Constructor", func(t *testing.T) {
 				_, err := geom.UnmarshalWKT(tc.wkt)
 				var ve geom.ValidationError
-				test.ErrAs(t, err, &ve)
-				test.Eq(t, string(ve.RuleViolation), string(tc.reason))
+				hard.ErrAs(t, err, &ve)
+				hard.Eq(t, string(ve.RuleViolation), string(tc.reason))
 			})
 			t.Run("Validate", func(t *testing.T) {
 				poly, err := geom.UnmarshalWKT(tc.wkt, geom.NoValidate{})
-				test.NoErr(t, err)
+				hard.NoErr(t, err)
 				expectRuleViolation(t, poly, tc.reason)
 			})
 		})
@@ -203,7 +204,7 @@ func TestMultiPointValidation(t *testing.T) {
 			geom.NewPoint(xy(0, 1)),
 			geom.NewPoint(xy(2, 3)),
 		})
-		test.NoErr(t, mp.Validate())
+		hard.NoErr(t, mp.Validate())
 	})
 
 	nan := math.NaN()
@@ -237,10 +238,10 @@ func TestMultiLineStringValidation(t *testing.T) {
 		return geom.NewMultiLineString(lss)
 	}
 	t.Run("valid_empty", func(t *testing.T) {
-		test.NoErr(t, newMLS([][]float64{}).Validate())
+		hard.NoErr(t, newMLS([][]float64{}).Validate())
 	})
 	t.Run("valid_single", func(t *testing.T) {
-		test.NoErr(t, newMLS([][]float64{{0, 1, 2, 3}}).Validate())
+		hard.NoErr(t, newMLS([][]float64{{0, 1, 2, 3}}).Validate())
 	})
 
 	nan := math.NaN()
@@ -346,7 +347,7 @@ func TestMultiPolygonValidation(t *testing.T) {
 
 func TestMultiPolygonConstraintValidation(t *testing.T) {
 	poly, err := geom.UnmarshalWKT("POLYGON((0 0,1 1,0 1,1 0,0 0))", geom.NoValidate{})
-	test.NoErr(t, err)
+	hard.NoErr(t, err)
 	expectRuleViolation(t, poly, geom.ViolateRingSimple)
 
 	mp := geom.NewMultiPolygon([]geom.Polygon{poly.MustAsPolygon()})
@@ -356,7 +357,7 @@ func TestMultiPolygonConstraintValidation(t *testing.T) {
 func TestGeometryCollectionValidation(t *testing.T) {
 	t.Run("valid", func(t *testing.T) {
 		gc := test.FromWKT(t, "GEOMETRYCOLLECTION(LINESTRING(0 1,2 3))", geom.NoValidate{})
-		test.NoErr(t, gc.Validate())
+		hard.NoErr(t, gc.Validate())
 	})
 	t.Run("invalid", func(t *testing.T) {
 		gc := test.FromWKT(t, "GEOMETRYCOLLECTION(LINESTRING(0 1))", geom.NoValidate{})

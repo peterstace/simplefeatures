@@ -4,6 +4,8 @@ import (
 	"testing"
 
 	"github.com/peterstace/simplefeatures/internal/test"
+	"github.com/peterstace/simplefeatures/internal/test/hard"
+	"github.com/peterstace/simplefeatures/internal/test/soft"
 )
 
 type recorder struct {
@@ -14,28 +16,27 @@ type recorder struct {
 func (r *recorder) Errorf(string, ...any) { r.errors++ }
 func (r *recorder) Fatalf(string, ...any) { r.fatals++ }
 
-func TestNonFatal(t *testing.T) {
+func TestAssertionModes(t *testing.T) {
 	r := &recorder{TB: t}
-	check := test.NonFatal(r)
-	test.Eq(check, 1, 2)
-	test.True(check, false)
-	test.Panics(check, func() {})
-	test.Eq(t, r.errors, 3)
-	test.Eq(t, r.fatals, 0)
+	soft.Eq(r, 1, 2)
+	soft.True(r, false)
+	soft.Panics(r, func() {})
+	hard.Eq(t, r.errors, 3)
+	hard.Eq(t, r.fatals, 0)
 
-	test.Panics(check, func() { panic("expected") })
-	test.Eq(check, 1, 1)
-	test.Eq(t, r.errors, 3)
+	soft.Panics(r, func() { panic("expected") })
+	soft.Eq(r, 1, 1)
+	hard.Eq(t, r.errors, 3)
 
-	test.Eq(r, 1, 2)
-	test.Panics(r, func() {})
-	test.Eq(t, r.fatals, 2)
+	hard.Eq(r, 1, 2)
+	hard.Panics(r, func() {})
+	hard.Eq(t, r.fatals, 2)
 }
 
-func TestNonFatalInvalidWKT(t *testing.T) {
+func TestSoftInvalidWKT(t *testing.T) {
 	r := &recorder{TB: t}
 	point := test.FromWKT(t, "POINT(1 2)")
-	test.ExactEqualsWKT(test.NonFatal(r), point, "invalid")
-	test.Eq(t, r.errors, 1)
-	test.Eq(t, r.fatals, 0)
+	soft.ExactEqualsWKT(r, point, "invalid")
+	hard.Eq(t, r.errors, 1)
+	hard.Eq(t, r.fatals, 0)
 }

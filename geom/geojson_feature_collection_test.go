@@ -9,6 +9,7 @@ import (
 
 	"github.com/peterstace/simplefeatures/geom"
 	"github.com/peterstace/simplefeatures/internal/test"
+	"github.com/peterstace/simplefeatures/internal/test/hard"
 )
 
 func TestGeoJSONFeatureCollectionValidUnmarshal(t *testing.T) {
@@ -58,19 +59,19 @@ func TestGeoJSONFeatureCollectionValidUnmarshal(t *testing.T) {
 
 	var fc geom.GeoJSONFeatureCollection
 	err := json.NewDecoder(strings.NewReader(input)).Decode(&fc)
-	test.NoErr(t, err)
+	hard.NoErr(t, err)
 
-	test.Eq(t, len(fc.Features), 2)
+	hard.Eq(t, len(fc.Features), 2)
 	f0 := fc.Features[0]
 	f1 := fc.Features[1]
 
-	test.Eq(t, f0.ID.(string), "id0")
-	test.Eq(t, reflect.DeepEqual(f0.Properties, map[string]any{"prop0": "value0", "prop1": "value1"}), true)
-	test.ExactEquals(t, f0.Geometry, test.FromWKT(t, "LINESTRING(102 0,103 1,104 0,105 1)"))
+	hard.Eq(t, f0.ID.(string), "id0")
+	hard.Eq(t, reflect.DeepEqual(f0.Properties, map[string]any{"prop0": "value0", "prop1": "value1"}), true)
+	hard.ExactEquals(t, f0.Geometry, test.FromWKT(t, "LINESTRING(102 0,103 1,104 0,105 1)"))
 
-	test.Eq(t, f1.ID.(string), "id1")
-	test.Eq(t, reflect.DeepEqual(f1.Properties, map[string]any{"prop0": "value2", "prop1": "value3"}), true)
-	test.ExactEquals(t, f1.Geometry, test.FromWKT(t, "POLYGON((100 0,101 0,101 1,100 1,100 0))"))
+	hard.Eq(t, f1.ID.(string), "id1")
+	hard.Eq(t, reflect.DeepEqual(f1.Properties, map[string]any{"prop0": "value2", "prop1": "value3"}), true)
+	hard.ExactEquals(t, f1.Geometry, test.FromWKT(t, "POLYGON((100 0,101 0,101 1,100 1,100 0))"))
 }
 
 func TestGeoJSONFeatureCollectionInvalidUnmarshal(t *testing.T) {
@@ -115,7 +116,7 @@ func TestGeoJSONFeatureCollectionInvalidUnmarshal(t *testing.T) {
 			// what the other test cases are based on.
 			var fc geom.GeoJSONFeatureCollection
 			r := strings.NewReader(tt.input)
-			test.NoErr(t, json.NewDecoder(r).Decode(&fc))
+			hard.NoErr(t, json.NewDecoder(r).Decode(&fc))
 			continue
 		}
 		t.Run(strconv.Itoa(i), func(t *testing.T) {
@@ -134,8 +135,8 @@ func TestGeoJSONFeatureCollectionInvalidUnmarshal(t *testing.T) {
 
 func TestGeoJSONFeatureCollectionEmpty(t *testing.T) {
 	out, err := json.Marshal(geom.GeoJSONFeatureCollection{})
-	test.NoErr(t, err)
-	test.Eq(t, string(out), `{"type":"FeatureCollection","features":[]}`)
+	hard.NoErr(t, err)
+	hard.Eq(t, string(out), `{"type":"FeatureCollection","features":[]}`)
 }
 
 func TestGeoJSONFeatureCollectionNil(t *testing.T) {
@@ -143,14 +144,14 @@ func TestGeoJSONFeatureCollectionNil(t *testing.T) {
 		Features:       nil,
 		ForeignMembers: nil,
 	})
-	test.NoErr(t, err)
-	test.Eq(t, string(out), `{"type":"FeatureCollection","features":[]}`)
+	hard.NoErr(t, err)
+	hard.Eq(t, string(out), `{"type":"FeatureCollection","features":[]}`)
 }
 
 func TestGeoJSONFeatureCollectionAndPropertiesNil(t *testing.T) {
 	out, err := json.Marshal(geom.GeoJSONFeatureCollection{Features: []geom.GeoJSONFeature{{Geometry: test.FromWKT(t, "POINT(1 2)")}}})
-	test.NoErr(t, err)
-	test.Eq(t, string(out), `{"type":"FeatureCollection","features":[{"type":"Feature","geometry":{"type":"Point","coordinates":[1,2]},"properties":{}}]}`)
+	hard.NoErr(t, err)
+	hard.Eq(t, string(out), `{"type":"FeatureCollection","features":[{"type":"Feature","geometry":{"type":"Point","coordinates":[1,2]},"properties":{}}]}`)
 }
 
 func TestGeoJSONFeatureCollectionAndPropertiesSet(t *testing.T) {
@@ -163,8 +164,8 @@ func TestGeoJSONFeatureCollectionAndPropertiesSet(t *testing.T) {
 			},
 		}},
 	})
-	test.NoErr(t, err)
-	test.Eq(t, string(out), `{"type":"FeatureCollection","features":[{"type":"Feature","geometry":{"type":"Point","coordinates":[1,2]},"id":"myid","properties":{"foo":"bar"}}]}`)
+	hard.NoErr(t, err)
+	hard.Eq(t, string(out), `{"type":"FeatureCollection","features":[{"type":"Feature","geometry":{"type":"Point","coordinates":[1,2]},"id":"myid","properties":{"foo":"bar"}}]}`)
 }
 
 func TestGeoJSONFeatureForeignMembers(t *testing.T) {
@@ -206,15 +207,15 @@ func TestGeoJSONFeatureForeignMembers(t *testing.T) {
 					ForeignMembers: tc.members,
 				}
 				got, err := json.Marshal(feat)
-				test.NoErr(t, err)
-				test.Eq(t, string(got), tc.json)
+				hard.NoErr(t, err)
+				hard.Eq(t, string(got), tc.json)
 			})
 			t.Run("unmarshal", func(t *testing.T) {
 				var feat geom.GeoJSONFeature
 				err := json.Unmarshal([]byte(tc.json), &feat)
-				test.NoErr(t, err)
+				hard.NoErr(t, err)
 				if len(feat.ForeignMembers) != 0 || len(tc.members) != 0 {
-					test.DeepEqual(t, feat.ForeignMembers, tc.members)
+					hard.DeepEqual(t, feat.ForeignMembers, tc.members)
 				}
 			})
 		})
@@ -248,7 +249,7 @@ func TestGeoJSONFeatureForeignMembersForbidden(t *testing.T) {
 				ForeignMembers: tc.members,
 			}
 			_, err := json.Marshal(feat)
-			test.ErrAs(t, err, &geom.DisallowedForeignMemberError{})
+			hard.ErrAs(t, err, &geom.DisallowedForeignMemberError{})
 		})
 	}
 }
@@ -291,15 +292,15 @@ func TestGeoJSONFeatureCollectionForeignMembers(t *testing.T) {
 					ForeignMembers: tc.members,
 				}
 				got, err := json.Marshal(fc)
-				test.NoErr(t, err)
-				test.Eq(t, string(got), tc.json)
+				hard.NoErr(t, err)
+				hard.Eq(t, string(got), tc.json)
 			})
 			t.Run("unmarshal", func(t *testing.T) {
 				var fc geom.GeoJSONFeatureCollection
 				err := json.Unmarshal([]byte(tc.json), &fc)
-				test.NoErr(t, err)
+				hard.NoErr(t, err)
 				if len(fc.ForeignMembers) != 0 || len(tc.members) != 0 {
-					test.DeepEqual(t, fc.ForeignMembers, tc.members)
+					hard.DeepEqual(t, fc.ForeignMembers, tc.members)
 				}
 			})
 		})
@@ -325,7 +326,7 @@ func TestGeoJSONFeatureCollectionForeignMembersForbidden(t *testing.T) {
 				ForeignMembers: tc.members,
 			}
 			_, err := json.Marshal(fc)
-			test.ErrAs(t, err, &geom.DisallowedForeignMemberError{})
+			hard.ErrAs(t, err, &geom.DisallowedForeignMemberError{})
 		})
 	}
 }

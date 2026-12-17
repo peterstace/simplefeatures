@@ -9,13 +9,13 @@ import (
 	"testing"
 
 	"github.com/peterstace/simplefeatures/geom"
-	"github.com/peterstace/simplefeatures/internal/test"
+	"github.com/peterstace/simplefeatures/internal/test/hard"
 )
 
 func expectRuleViolation(tb testing.TB, g interface{ Validate() error }, rv geom.RuleViolation) {
 	tb.Helper()
 	err := g.Validate()
 	var ve geom.ValidationError
-	test.ErrAs(tb, err, &ve)
-	test.Eq(tb, string(ve.RuleViolation), string(rv))
+	hard.ErrAs(tb, err, &ve)
+	hard.Eq(tb, string(ve.RuleViolation), string(rv))
 }
