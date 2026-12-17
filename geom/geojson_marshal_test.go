@@ -5,6 +5,7 @@ import (
 	"testing"
 
 	"github.com/peterstace/simplefeatures/internal/test"
+	"github.com/peterstace/simplefeatures/internal/test/hard"
 )
 
 func TestGeoJSONMarshal(t *testing.T) {
@@ -443,7 +444,7 @@ func TestGeoJSONMarshal(t *testing.T) {
 		t.Run(tt.wkt, func(t *testing.T) {
 			geom := test.FromWKT(t, tt.wkt)
 			gotJSON, err := json.Marshal(geom)
-			test.NoErr(t, err)
+			hard.NoErr(t, err)
 			if string(gotJSON) != tt.want {
 				t.Error("json doesn't match")
 				t.Logf("got:  %v", string(gotJSON))

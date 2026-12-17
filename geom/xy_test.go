@@ -6,7 +6,7 @@ import (
 	"testing"
 
 	"github.com/peterstace/simplefeatures/geom"
-	"github.com/peterstace/simplefeatures/internal/test"
+	"github.com/peterstace/simplefeatures/internal/test/hard"
 )
 
 func TestXYUnit(t *testing.T) {
@@ -50,7 +50,7 @@ func TestXYUnit(t *testing.T) {
 	} {
 		t.Run(tc.description, func(t *testing.T) {
 			got := tc.input.Unit()
-			test.LT(t, got.Sub(tc.want).Length(), 0.0000001)
+			hard.LT(t, got.Sub(tc.want).Length(), 0.0000001)
 		})
 	}
 }
@@ -81,12 +81,12 @@ func TestXYCross(t *testing.T) {
 		t.Run(strconv.Itoa(i), func(t *testing.T) {
 			t.Run("fwd", func(t *testing.T) {
 				got := tc.u.Cross(tc.v)
-				test.Eq(t, got, tc.want)
+				hard.Eq(t, got, tc.want)
 			})
 			t.Run("rev", func(t *testing.T) {
 				got := tc.v.Cross(tc.u)
 				want := -tc.want // Cross product is anti-commutative.
-				test.Eq(t, got, want)
+				hard.Eq(t, got, want)
 			})
 		})
 	}

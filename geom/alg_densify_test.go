@@ -6,6 +6,7 @@ import (
 
 	"github.com/peterstace/simplefeatures/geom"
 	"github.com/peterstace/simplefeatures/internal/test"
+	"github.com/peterstace/simplefeatures/internal/test/hard"
 )
 
 func TestDensifyEmpty(t *testing.T) {
@@ -28,7 +29,7 @@ func TestDensifyEmpty(t *testing.T) {
 				t.Run(ct.String(), func(t *testing.T) {
 					input := empty.ForceCoordinatesType(ct)
 					got := input.Densify(1.0)
-					test.ExactEquals(t, got, input)
+					hard.ExactEquals(t, got, input)
 				})
 			}
 		})
@@ -70,7 +71,7 @@ func TestDensify(t *testing.T) {
 		t.Run(strconv.Itoa(i), func(t *testing.T) {
 			input := test.FromWKT(t, tc.input)
 			got := input.Densify(tc.maxDist)
-			test.ExactEqualsWKT(t, got, tc.want)
+			hard.ExactEqualsWKT(t, got, tc.want)
 		})
 	}
 }
@@ -89,7 +90,7 @@ func TestDensifyInvalidMaxDist(t *testing.T) {
 	} {
 		t.Run(strconv.Itoa(i), func(t *testing.T) {
 			input := test.FromWKT(t, tc.input)
-			test.Panics(t, func() { input.Densify(tc.maxDist) })
+			hard.Panics(t, func() { input.Densify(tc.maxDist) })
 		})
 	}
 }

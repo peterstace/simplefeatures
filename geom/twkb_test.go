@@ -11,6 +11,7 @@ import (
 
 	"github.com/peterstace/simplefeatures/geom"
 	"github.com/peterstace/simplefeatures/internal/test"
+	"github.com/peterstace/simplefeatures/internal/test/hard"
 )
 
 // TWKBTestCases is outside a single test function to allow multiple
@@ -560,7 +561,7 @@ func TestTWKBUnmarshalMarshalValid(t *testing.T) {
 	for _, tc := range TWKBTestCases {
 		t.Run(tc.description, func(t *testing.T) {
 			twkb, err := hex.DecodeString(tc.twkbHex)
-			test.NoErr(t, err)
+			hard.NoErr(t, err)
 			t.Logf("TWKB (hex): %v", tc.twkbHex)
 
 			t.Run("decode", func(t *testing.T) {
@@ -570,19 +571,19 @@ func TestTWKBUnmarshalMarshalValid(t *testing.T) {
 
 				t.Run("geometry", func(t *testing.T) {
 					g, err := geom.UnmarshalTWKB(twkb)
-					test.NoErr(t, err)
-					test.ExactEqualsWKT(t, g, tc.wkt)
+					hard.NoErr(t, err)
+					hard.ExactEqualsWKT(t, g, tc.wkt)
 				})
 
 				t.Run("envelope", func(t *testing.T) {
 					gotExtEnv, ok, err := geom.UnmarshalTWKBEnvelope(twkb)
-					test.NoErr(t, err)
-					test.Eq(t, ok, tc.hasBBox)
+					hard.NoErr(t, err)
+					hard.Eq(t, ok, tc.hasBBox)
 					if ok {
 						wantC1, ok := test.FromWKT(t, tc.listedBBox[0]).MustAsPoint().Coordinates()
-						test.True(t, ok)
+						hard.True(t, ok)
 						wantC2, ok := test.FromWKT(t, tc.listedBBox[1]).MustAsPoint().Coordinates()
-						test.True(t, ok)
+						hard.True(t, ok)
 
 						wantC1.X, wantC2.X = minMax(wantC1.X, wantC2.X)
 						wantC1.Y, wantC2.Y = minMax(wantC1.Y, wantC2.Y)
@@ -590,34 +591,34 @@ func TestTWKBUnmarshalMarshalValid(t *testing.T) {
 						wantC1.M, wantC2.M = minMax(wantC1.M, wantC2.M)
 
 						gotXY1, gotXY2, ok := gotExtEnv.XYEnvelope.MinMaxXYs()
-						test.True(t, ok)
+						hard.True(t, ok)
 
 						ct := wantC1.Type
-						test.Eq(t, ct, wantC2.Type)
+						hard.Eq(t, ct, wantC2.Type)
 						minZ, maxZ, hasZ := gotExtEnv.ZRange.MinMax()
 						minM, maxM, hasM := gotExtEnv.MRange.MinMax()
-						test.Eq(t, hasZ, ct.Is3D())
-						test.Eq(t, hasM, ct.IsMeasured())
+						hard.Eq(t, hasZ, ct.Is3D())
+						hard.Eq(t, hasM, ct.IsMeasured())
 
-						test.Eq(t, gotXY1, wantC1.XY)
-						test.Eq(t, gotXY2, wantC2.XY)
+						hard.Eq(t, gotXY1, wantC1.XY)
+						hard.Eq(t, gotXY2, wantC2.XY)
 
 						if ct.Is3D() {
-							test.Eq(t, minZ, wantC1.Z)
-							test.Eq(t, maxZ, wantC2.Z)
+							hard.Eq(t, minZ, wantC1.Z)
+							hard.Eq(t, maxZ, wantC2.Z)
 						}
 						if ct.IsMeasured() {
-							test.Eq(t, minM, wantC1.M)
-							test.Eq(t, maxM, wantC2.M)
+							hard.Eq(t, minM, wantC1.M)
+							hard.Eq(t, maxM, wantC2.M)
 						}
 					}
 				})
 
 				t.Run("id list", func(t *testing.T) {
 					got, has, err := geom.UnmarshalTWKBIDList(twkb)
-					test.NoErr(t, err)
-					test.Eq(t, has, tc.hasIDList)
-					test.DeepEqual(t, got, tc.listedIDs)
+					hard.NoErr(t, err)
+					hard.Eq(t, has, tc.hasIDList)
+					hard.DeepEqual(t, got, tc.listedIDs)
 				})
 
 				t.Run("size", func(t *testing.T) {
@@ -626,10 +627,10 @@ func TestTWKBUnmarshalMarshalValid(t *testing.T) {
 							buf := make([]byte, len(twkb)+extra)
 							copy(buf, twkb)
 							got, ok, err := geom.UnmarshalTWKBSize(buf)
-							test.NoErr(t, err)
-							test.Eq(t, ok, tc.hasSize)
+							hard.NoErr(t, err)
+							hard.Eq(t, ok, tc.hasSize)
 							if tc.hasSize {
-								test.Eq(t, got, len(twkb))
+								hard.Eq(t, got, len(twkb))
 							}
 						})
 					}
@@ -713,7 +714,7 @@ func TestWriteTWKBSQLFile(t *testing.T) {
 	}
 
 	err := os.WriteFile("../twkb_sql.txt", []byte(sql), 0o600)
-	test.NoErr(t, err)
+	hard.NoErr(t, err)
 }
 
 func TestZigZagInt(t *testing.T) {
@@ -843,11 +844,11 @@ func TestMarshalTWKBDefaultZMPrecision(t *testing.T) {
 			g := test.FromWKT(t, tc.wkt)
 			got, err := geom.MarshalTWKB(g, tc.precXY, tc.opts...)
 			if tc.wantErr {
-				test.Err(t, err)
+				hard.Err(t, err)
 				return
 			}
-			test.NoErr(t, err)
-			test.Eq(t, hex.EncodeToString(got), tc.wantHex)
+			hard.NoErr(t, err)
+			hard.Eq(t, hex.EncodeToString(got), tc.wantHex)
 		})
 	}
 }
@@ -872,12 +873,12 @@ func TestMarshalTWKBEmptyKeepsZM(t *testing.T) {
 		t.Run(tc.wkt, func(t *testing.T) {
 			g := test.FromWKT(t, tc.wkt)
 			got, err := geom.MarshalTWKB(g, 0)
-			test.NoErr(t, err)
-			test.Eq(t, hex.EncodeToString(got), tc.wantHex)
+			hard.NoErr(t, err)
+			hard.Eq(t, hex.EncodeToString(got), tc.wantHex)
 
 			back, err := geom.UnmarshalTWKB(got)
-			test.NoErr(t, err)
-			test.ExactEqualsWKT(t, back, tc.wkt)
+			hard.NoErr(t, err)
+			hard.ExactEqualsWKT(t, back, tc.wkt)
 		})
 	}
 }
@@ -947,23 +948,23 @@ func TestMarshalTWKBMultiPointEmptyMembers(t *testing.T) {
 		t.Run(tc.description, func(t *testing.T) {
 			g := test.FromWKT(t, tc.wkt)
 			got, err := geom.MarshalTWKB(g, 0, tc.opts...)
-			test.NoErr(t, err)
-			test.Eq(t, hex.EncodeToString(got), tc.wantHex)
+			hard.NoErr(t, err)
+			hard.Eq(t, hex.EncodeToString(got), tc.wantHex)
 
 			back, err := geom.UnmarshalTWKB(got)
-			test.NoErr(t, err)
-			test.ExactEqualsWKT(t, back, tc.wantWKT)
+			hard.NoErr(t, err)
+			hard.ExactEqualsWKT(t, back, tc.wantWKT)
 
 			ids, _, err := geom.UnmarshalTWKBIDList(got)
-			test.NoErr(t, err)
-			test.DeepEqual(t, ids, tc.wantIDs)
+			hard.NoErr(t, err)
+			hard.DeepEqual(t, ids, tc.wantIDs)
 		})
 	}
 
 	t.Run("id list must have one id per member", func(t *testing.T) {
 		g := test.FromWKT(t, "MULTIPOINT(EMPTY,5 5)")
 		_, err := geom.MarshalTWKB(g, 0, geom.TWKBIDList([]int64{8}))
-		test.Err(t, err)
+		hard.Err(t, err)
 	})
 }
 
@@ -1023,7 +1024,7 @@ func TestUnmarshalTWKBHugeCount(t *testing.T) {
 	} {
 		t.Run(tc.description, func(t *testing.T) {
 			_, err := geom.UnmarshalTWKB(tc.twkb)
-			test.Err(t, err)
+			hard.Err(t, err)
 		})
 	}
 
@@ -1031,7 +1032,7 @@ func TestUnmarshalTWKBHugeCount(t *testing.T) {
 		// MultiPoint, precision 0, ID list flag set, huge ID/point count.
 		twkb := append([]byte{0x04, 0x04}, maxUvarint...)
 		_, _, err := geom.UnmarshalTWKBIDList(twkb)
-		test.Err(t, err)
+		hard.Err(t, err)
 	})
 }
 
@@ -1051,7 +1052,7 @@ func TestUnmarshalTWKBHugeSize(t *testing.T) {
 	} {
 		t.Run(tc.description, func(t *testing.T) {
 			twkb, err := hex.DecodeString(tc.hex)
-			test.NoErr(t, err)
+			hard.NoErr(t, err)
 
 			size, ok, err := geom.UnmarshalTWKBSize(twkb)
 			if err == nil {
@@ -1059,21 +1060,21 @@ func TestUnmarshalTWKBHugeSize(t *testing.T) {
 			}
 
 			_, err = geom.UnmarshalTWKB(twkb)
-			test.Err(t, err)
+			hard.Err(t, err)
 		})
 	}
 
 	t.Run("size equal to remaining", func(t *testing.T) {
 		twkb, err := hex.DecodeString("0102020204")
-		test.NoErr(t, err)
+		hard.NoErr(t, err)
 
 		size, ok, err := geom.UnmarshalTWKBSize(twkb)
-		test.NoErr(t, err)
-		test.True(t, ok)
-		test.Eq(t, size, len(twkb))
+		hard.NoErr(t, err)
+		hard.True(t, ok)
+		hard.Eq(t, size, len(twkb))
 
 		g, err := geom.UnmarshalTWKB(twkb)
-		test.NoErr(t, err)
-		test.Eq(t, g.AsText(), "POINT(1 2)")
+		hard.NoErr(t, err)
+		hard.Eq(t, g.AsText(), "POINT(1 2)")
 	})
 }

@@ -10,6 +10,7 @@ import (
 
 	"github.com/peterstace/simplefeatures/geom"
 	"github.com/peterstace/simplefeatures/internal/test"
+	"github.com/peterstace/simplefeatures/internal/test/hard"
 )
 
 // Test cases generated from:
@@ -375,10 +376,10 @@ func TestWKBParseValid(t *testing.T) {
 	} {
 		t.Run(strconv.Itoa(i), func(t *testing.T) {
 			buf, err := hex.DecodeString(tt.wkb)
-			test.NoErr(t, err)
+			hard.NoErr(t, err)
 			geom, err := geom.UnmarshalWKB(buf)
-			test.NoErr(t, err)
-			test.ExactEquals(t, geom, test.FromWKT(t, tt.wkt))
+			hard.NoErr(t, err)
+			hard.ExactEquals(t, geom, test.FromWKT(t, tt.wkt))
 		})
 	}
 }
@@ -524,7 +525,7 @@ func TestWKBParserSyntaxError(t *testing.T) {
 	} {
 		t.Run(tc.description, func(t *testing.T) {
 			wkb, err := hex.DecodeString(tc.wkbHex)
-			test.NoErr(t, err)
+			hard.NoErr(t, err)
 			_, err = geom.UnmarshalWKB(wkb)
 			if err == nil {
 				t.Fatal("expected an error but got nil")
@@ -566,10 +567,10 @@ func TestWKBMarshalValid(t *testing.T) {
 		t.Run(strconv.Itoa(i), func(t *testing.T) {
 			g := test.FromWKT(t, wkt)
 			buf := g.AsBinary()
-			test.Eq(t, cap(buf), len(buf))
+			hard.Eq(t, cap(buf), len(buf))
 			readBackGeom, err := geom.UnmarshalWKB(buf)
-			test.NoErr(t, err)
-			test.ExactEquals(t, readBackGeom, g)
+			hard.NoErr(t, err)
+			hard.ExactEquals(t, readBackGeom, g)
 		})
 	}
 }
@@ -660,7 +661,7 @@ func TestWKBMarshalEmptyPoint(t *testing.T) {
 			g := test.FromWKT(t, tt.wkt)
 			buf := g.AsBinary()
 			want, err := hex.DecodeString(tt.hex)
-			test.NoErr(t, err)
+			hard.NoErr(t, err)
 			if !bytes.Equal(want, buf) {
 				t.Logf("wkt: %v", tt.wkt)
 				t.Logf("want:\n%v", hex.Dump(want))
@@ -704,10 +705,10 @@ func TestWKBUnmarshalEndianess(t *testing.T) {
 		t.Run(strconv.Itoa(i), func(t *testing.T) {
 			want := test.FromWKT(t, tt.wkt)
 			wkb, err := hex.DecodeString(tt.hex)
-			test.NoErr(t, err)
+			hard.NoErr(t, err)
 			got, err := geom.UnmarshalWKB(wkb)
-			test.NoErr(t, err)
-			test.ExactEquals(t, got, want)
+			hard.NoErr(t, err)
+			hard.ExactEquals(t, got, want)
 		})
 	}
 }
@@ -745,13 +746,13 @@ func TestWKBGeometryCollectionMixedCoordinateTypes(t *testing.T) {
 					point.hex +
 					strings.Repeat(f64Zero, point.ct.Dimension())
 				buf, err := hex.DecodeString(hexStr)
-				test.NoErr(t, err)
+				hard.NoErr(t, err)
 				_, err = geom.UnmarshalWKB(buf)
 				if gc.ct == point.ct {
-					test.NoErr(t, err)
+					hard.NoErr(t, err)
 				} else {
 					wantErr := geom.MismatchedGeometryCollectionDimsError{gc.ct, point.ct}
-					test.ErrIs(t, err, wantErr)
+					hard.ErrIs(t, err, wantErr)
 				}
 			})
 		}
@@ -770,7 +771,7 @@ func TestWKBMultiMemberTypeCheckedBeforeBody(t *testing.T) {
 		"00000002" + // LineString XY
 		"FFFFFFFF" // n=4294967295 points, but no point data
 	buf, err := hex.DecodeString(wkbHex)
-	test.NoErr(t, err)
+	hard.NoErr(t, err)
 	_, err = geom.UnmarshalWKB(buf)
 	want := "invalid WKB syntax: MultiPoint contains non-Point element"
 	if err == nil || err.Error() != want {

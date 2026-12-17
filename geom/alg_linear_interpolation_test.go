@@ -6,6 +6,7 @@ import (
 	"testing"
 
 	"github.com/peterstace/simplefeatures/internal/test"
+	"github.com/peterstace/simplefeatures/internal/test/hard"
 )
 
 func TestInterpolatePointEmpty(t *testing.T) {
@@ -16,7 +17,7 @@ func TestInterpolatePointEmpty(t *testing.T) {
 				input := test.FromWKT(t, inputWKT).MustAsLineString()
 				wantWKT := "POINT " + variant + " EMPTY"
 				got := input.InterpolatePoint(ratio).AsGeometry()
-				test.ExactEqualsWKT(t, got, wantWKT)
+				hard.ExactEqualsWKT(t, got, wantWKT)
 			})
 		}
 	}
@@ -83,7 +84,7 @@ func TestInterpolatePoint(t *testing.T) {
 			t.Logf("ls:   %v", ls.AsText())
 			t.Logf("frac: %v", tc.frac)
 			got := ls.InterpolatePoint(tc.frac).AsGeometry()
-			test.ExactEqualsWKT(t, got, tc.wantWKT)
+			hard.ExactEqualsWKT(t, got, tc.wantWKT)
 		})
 	}
 }
@@ -100,7 +101,7 @@ func TestInterpolateEvenlySpacedPointsEmpty(t *testing.T) {
 				inputWKT := "LINESTRING " + variant + " EMPTY"
 				input := test.FromWKT(t, inputWKT).MustAsLineString()
 				got := input.InterpolateEvenlySpacedPoints(n).AsGeometry()
-				test.ExactEqualsWKT(t, got, want)
+				hard.ExactEqualsWKT(t, got, want)
 			})
 		}
 	}
@@ -125,7 +126,7 @@ func TestInterpolateEvenlySpacedPoints(t *testing.T) {
 		t.Run(strconv.Itoa(i), func(t *testing.T) {
 			ls := test.FromWKT(t, tc.lsWKT).MustAsLineString()
 			got := ls.InterpolateEvenlySpacedPoints(tc.n).AsGeometry()
-			test.ExactEqualsWKT(t, got, tc.wantWKT)
+			hard.ExactEqualsWKT(t, got, tc.wantWKT)
 		})
 	}
 }

@@ -6,7 +6,7 @@ import (
 	"testing"
 
 	"github.com/peterstace/simplefeatures/geom"
-	"github.com/peterstace/simplefeatures/internal/test"
+	"github.com/peterstace/simplefeatures/internal/test/hard"
 )
 
 // TestWKBNestedGeometryCollectionAllocation checks that nested GeometryCollection
@@ -40,10 +40,10 @@ func TestWKBNestedGeometryCollectionAllocation(t *testing.T) {
 	_, err := geom.UnmarshalWKB(wkb)
 	runtime.ReadMemStats(&after)
 
-	test.Err(t, err)
-	test.Eq(t, err.Error(), "invalid WKB syntax: invalid byte order: 0xff")
+	hard.Err(t, err)
+	hard.Eq(t, err.Error(), "invalid WKB syntax: invalid byte order: 0xff")
 
 	const limit = 1 << 20
 	allocated := after.TotalAlloc - before.TotalAlloc
-	test.LT(t, allocated, limit)
+	hard.LT(t, allocated, limit)
 }

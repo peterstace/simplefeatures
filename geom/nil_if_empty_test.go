@@ -10,7 +10,7 @@ import (
 	"go/types"
 	"testing"
 
-	"github.com/peterstace/simplefeatures/internal/test"
+	"github.com/peterstace/simplefeatures/internal/test/hard"
 )
 
 func TestSliceFieldsAreSetWithNilIfEmpty(t *testing.T) {
@@ -28,16 +28,16 @@ func TestSliceFieldsAreSetWithNilIfEmpty(t *testing.T) {
 		"GeometryCollection",
 	} {
 		obj := pkg.Scope().Lookup(name)
-		test.True(t, obj != nil)
+		hard.True(t, obj != nil)
 		st, ok := obj.Type().Underlying().(*types.Struct)
-		test.True(t, ok)
+		hard.True(t, ok)
 		for i := 0; i < st.NumFields(); i++ {
 			if _, ok := st.Field(i).Type().Underlying().(*types.Slice); ok {
 				sliceFields[st.Field(i)] = true
 			}
 		}
 	}
-	test.GT(t, len(sliceFields), 0)
+	hard.GT(t, len(sliceFields), 0)
 
 	nilIfEmpty := pkg.Scope().Lookup("nilIfEmpty")
 	isAllowed := func(expr ast.Expr) bool {
@@ -103,18 +103,18 @@ func TestSliceFieldsAreSetWithNilIfEmpty(t *testing.T) {
 			return true
 		})
 	}
-	test.SliceEmpty(t, violations)
+	hard.SliceEmpty(t, violations)
 }
 
 func typeCheckGeomPackage(t *testing.T) (*token.FileSet, []*ast.File, *types.Info, *types.Package) {
 	t.Helper()
 	buildPkg, err := build.ImportDir(".", 0)
-	test.NoErr(t, err)
+	hard.NoErr(t, err)
 	fset := token.NewFileSet()
 	var files []*ast.File
 	for _, name := range buildPkg.GoFiles {
 		file, err := parser.ParseFile(fset, name, nil, 0)
-		test.NoErr(t, err)
+		hard.NoErr(t, err)
 		files = append(files, file)
 	}
 	info := &types.Info{
@@ -124,6 +124,6 @@ func typeCheckGeomPackage(t *testing.T) (*token.FileSet, []*ast.File, *types.Inf
 	}
 	conf := types.Config{Importer: importer.ForCompiler(fset, "source", nil)}
 	pkg, err := conf.Check("github.com/peterstace/simplefeatures/geom", fset, files, info)
-	test.NoErr(t, err)
+	hard.NoErr(t, err)
 	return fset, files, info, pkg
 }

@@ -10,6 +10,7 @@ import (
 	"testing"
 
 	"github.com/peterstace/simplefeatures/internal/test"
+	"github.com/peterstace/simplefeatures/internal/test/hard"
 )
 
 // update makes the tests write the images they render over the golden PNGs in
@@ -24,14 +25,14 @@ func checkGolden(t *testing.T, path string, img *image.RGBA) {
 	t.Helper()
 	if *update {
 		err := os.WriteFile(path, test.ImageToPNG(t, img), 0o600)
-		test.NoErr(t, err)
+		hard.NoErr(t, err)
 		return
 	}
 
 	buf, err := os.ReadFile(path)
-	test.NoErr(t, err)
+	hard.NoErr(t, err)
 	decoded, err := png.Decode(bytes.NewReader(buf))
-	test.NoErr(t, err)
+	hard.NoErr(t, err)
 	want := image.NewRGBA(decoded.Bounds())
 	draw.Draw(want, want.Bounds(), decoded, decoded.Bounds().Min, draw.Src)
 

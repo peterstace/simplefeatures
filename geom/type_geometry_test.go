@@ -9,39 +9,40 @@ import (
 
 	"github.com/peterstace/simplefeatures/geom"
 	"github.com/peterstace/simplefeatures/internal/test"
+	"github.com/peterstace/simplefeatures/internal/test/hard"
 )
 
 func TestZeroGeometry(t *testing.T) {
 	var z geom.Geometry
-	test.Eq(t, z.IsGeometryCollection(), true)
+	hard.Eq(t, z.IsGeometryCollection(), true)
 	z.MustAsGeometryCollection() // Doesn't crash.
-	test.Eq(t, z.AsText(), "GEOMETRYCOLLECTION EMPTY")
+	hard.Eq(t, z.AsText(), "GEOMETRYCOLLECTION EMPTY")
 	gc, ok := z.AsGeometryCollection()
-	test.True(t, ok)
-	test.Eq(t, gc.NumGeometries(), 0)
+	hard.True(t, ok)
+	hard.Eq(t, gc.NumGeometries(), 0)
 
 	var buf bytes.Buffer
 	err := json.NewEncoder(&buf).Encode(z)
-	test.NoErr(t, err)
-	test.Eq(t, strings.TrimSpace(buf.String()), `{"type":"GeometryCollection","geometries":[]}`)
+	hard.NoErr(t, err)
+	hard.Eq(t, strings.TrimSpace(buf.String()), `{"type":"GeometryCollection","geometries":[]}`)
 
 	pt := geom.XY{1, 2}.AsPoint()
 	z = pt.AsGeometry() // Set away from zero value
-	test.Eq(t, z.IsPoint(), true)
+	hard.Eq(t, z.IsPoint(), true)
 	err = json.NewDecoder(&buf).Decode(&z)
-	test.NoErr(t, err)
-	test.Eq(t, z.IsPoint(), false)
-	test.Eq(t, z.IsGeometryCollection(), true)
-	test.Eq(t, z.IsEmpty(), true)
+	hard.NoErr(t, err)
+	hard.Eq(t, z.IsPoint(), false)
+	hard.Eq(t, z.IsGeometryCollection(), true)
+	hard.Eq(t, z.IsEmpty(), true)
 	z = geom.Geometry{}
 
 	zWKB := z.AsBinary() // Doesn't crash
-	test.Eq(t, cap(zWKB), len(zWKB))
+	hard.Eq(t, cap(zWKB), len(zWKB))
 
 	_, err = z.Value()
-	test.NoErr(t, err)
+	hard.NoErr(t, err)
 
-	test.Eq(t, z.Dimension(), -1)
+	hard.Eq(t, z.Dimension(), -1)
 }
 
 func TestGeometryType(t *testing.T) {
@@ -92,7 +93,7 @@ func TestGeometryTypeString(t *testing.T) {
 	} {
 		t.Run(tc.want, func(t *testing.T) {
 			got := tc.typ.String()
-			test.Eq(t, got, tc.want)
+			hard.Eq(t, got, tc.want)
 		})
 	}
 }
@@ -112,65 +113,65 @@ func TestAsConcreteType(t *testing.T) {
 
 			if g.IsGeometryCollection() {
 				concrete, ok := g.AsGeometryCollection()
-				test.True(t, ok)
-				test.False(t, concrete.IsEmpty())
+				hard.True(t, ok)
+				hard.False(t, concrete.IsEmpty())
 			} else {
 				_, ok := g.AsGeometryCollection()
-				test.False(t, ok)
+				hard.False(t, ok)
 			}
 
 			if g.IsPoint() {
 				concrete, ok := g.AsPoint()
-				test.True(t, ok)
-				test.False(t, concrete.IsEmpty())
+				hard.True(t, ok)
+				hard.False(t, concrete.IsEmpty())
 			} else {
 				_, ok := g.AsPoint()
-				test.False(t, ok)
+				hard.False(t, ok)
 			}
 
 			if g.IsLineString() {
 				concrete, ok := g.AsLineString()
-				test.True(t, ok)
-				test.False(t, concrete.IsEmpty())
+				hard.True(t, ok)
+				hard.False(t, concrete.IsEmpty())
 			} else {
 				_, ok := g.AsLineString()
-				test.False(t, ok)
+				hard.False(t, ok)
 			}
 
 			if g.IsPolygon() {
 				concrete, ok := g.AsPolygon()
-				test.True(t, ok)
-				test.False(t, concrete.IsEmpty())
+				hard.True(t, ok)
+				hard.False(t, concrete.IsEmpty())
 			} else {
 				_, ok := g.AsPolygon()
-				test.False(t, ok)
+				hard.False(t, ok)
 			}
 
 			if g.IsMultiPoint() {
 				concrete, ok := g.AsMultiPoint()
-				test.True(t, ok)
-				test.False(t, concrete.IsEmpty())
+				hard.True(t, ok)
+				hard.False(t, concrete.IsEmpty())
 			} else {
 				_, ok := g.AsMultiPoint()
-				test.False(t, ok)
+				hard.False(t, ok)
 			}
 
 			if g.IsMultiLineString() {
 				concrete, ok := g.AsMultiLineString()
-				test.True(t, ok)
-				test.False(t, concrete.IsEmpty())
+				hard.True(t, ok)
+				hard.False(t, concrete.IsEmpty())
 			} else {
 				_, ok := g.AsMultiLineString()
-				test.False(t, ok)
+				hard.False(t, ok)
 			}
 
 			if g.IsMultiPolygon() {
 				concrete, ok := g.AsMultiPolygon()
-				test.True(t, ok)
-				test.False(t, concrete.IsEmpty())
+				hard.True(t, ok)
+				hard.False(t, concrete.IsEmpty())
 			} else {
 				_, ok := g.AsMultiPolygon()
-				test.False(t, ok)
+				hard.False(t, ok)
 			}
 		})
 	}

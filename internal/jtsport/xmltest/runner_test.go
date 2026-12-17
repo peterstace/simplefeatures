@@ -11,7 +11,7 @@ import (
 	"testing"
 
 	"github.com/peterstace/simplefeatures/internal/jtsport/jts"
-	"github.com/peterstace/simplefeatures/internal/test"
+	"github.com/peterstace/simplefeatures/internal/test/hard"
 )
 
 func TestXMLTestSuite(t *testing.T) {
@@ -23,15 +23,15 @@ func TestXMLTestSuite(t *testing.T) {
 	var xmlFiles []string
 	for _, dir := range testXMLDirs {
 		files, err := filepath.Glob(filepath.Join(dir, "*.xml"))
-		test.NoErr(t, err)
+		hard.NoErr(t, err)
 		xmlFiles = append(xmlFiles, files...)
 	}
-	test.True(t, len(xmlFiles) > 0)
+	hard.True(t, len(xmlFiles) > 0)
 
 	reader := jts.JtstestTestrunner_NewTestReader()
 	for _, xmlFile := range xmlFiles {
 		testRun := reader.CreateTestRun(xmlFile, 0)
-		test.True(t, testRun != nil)
+		hard.True(t, testRun != nil)
 
 		fileName := filepath.Base(xmlFile)
 		t.Run(fileName, func(t *testing.T) {
@@ -50,7 +50,7 @@ func TestXMLTestSuite(t *testing.T) {
 							if tst.GetException() != nil {
 								t.Fatalf("error: %v", tst.GetException())
 							}
-							test.True(t, tst.IsPassed())
+							hard.True(t, tst.IsPassed())
 						})
 					}
 				})

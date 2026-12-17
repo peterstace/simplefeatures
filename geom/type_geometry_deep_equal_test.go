@@ -5,6 +5,7 @@ import (
 
 	"github.com/peterstace/simplefeatures/geom"
 	"github.com/peterstace/simplefeatures/internal/test"
+	"github.com/peterstace/simplefeatures/internal/test/hard"
 )
 
 // TestReflectDeepEqualWorks proves that reflect.DeepEqual works for comparing
@@ -34,8 +35,8 @@ func TestReflectDeepEqualWorks(t *testing.T) {
 		t.Run(tt.name, func(t *testing.T) {
 			g1 := test.FromWKT(t, tt.wkt)
 			g2 := test.FromWKT(t, tt.wkt)
-			test.ExactEquals(t, g1, g2) // The geometries are semantically equal.
-			test.DeepEqual(t, g1, g2)   // And reflect.DeepEqual works as expected.
+			hard.ExactEquals(t, g1, g2) // The geometries are semantically equal.
+			hard.DeepEqual(t, g1, g2)   // And reflect.DeepEqual works as expected.
 		})
 	}
 }
@@ -58,20 +59,20 @@ func TestReflectDeepEqualWorksForZeroValue(t *testing.T) {
 	g4 := geom.NewGeometryCollection([]geom.Geometry{}).AsGeometry()
 
 	// All four geometries are semantically equal.
-	test.ExactEquals(t, g1, g2)
-	test.ExactEquals(t, g1, g3)
-	test.ExactEquals(t, g1, g4)
-	test.ExactEquals(t, g2, g3)
-	test.ExactEquals(t, g2, g4)
-	test.ExactEquals(t, g3, g4)
+	hard.ExactEquals(t, g1, g2)
+	hard.ExactEquals(t, g1, g3)
+	hard.ExactEquals(t, g1, g4)
+	hard.ExactEquals(t, g2, g3)
+	hard.ExactEquals(t, g2, g4)
+	hard.ExactEquals(t, g3, g4)
 
 	// And reflect.DeepEqual works for all pairs.
-	test.DeepEqual(t, g1, g2)
-	test.DeepEqual(t, g1, g3)
-	test.DeepEqual(t, g1, g4)
-	test.DeepEqual(t, g2, g3)
-	test.DeepEqual(t, g2, g4)
-	test.DeepEqual(t, g3, g4)
+	hard.DeepEqual(t, g1, g2)
+	hard.DeepEqual(t, g1, g3)
+	hard.DeepEqual(t, g1, g4)
+	hard.DeepEqual(t, g2, g3)
+	hard.DeepEqual(t, g2, g4)
+	hard.DeepEqual(t, g3, g4)
 }
 
 func zeroValues() []geom.Geometry {
@@ -125,21 +126,21 @@ func TestReflectDeepEqualWorksForParsedZeroValues(t *testing.T) {
 		{"WKB", all, func(t *testing.T, g geom.Geometry) geom.Geometry {
 			t.Helper()
 			got, err := geom.UnmarshalWKB(g.AsBinary())
-			test.NoErr(t, err)
+			hard.NoErr(t, err)
 			return got
 		}},
 		{"GeoJSON", withoutEmptyMultiPoint, func(t *testing.T, g geom.Geometry) geom.Geometry {
 			t.Helper()
 			buf, err := g.MarshalJSON()
-			test.NoErr(t, err)
+			hard.NoErr(t, err)
 			return test.FromGeoJSON(t, string(buf))
 		}},
 		{"TWKB", withoutEmptyMultiPoint, func(t *testing.T, g geom.Geometry) geom.Geometry {
 			t.Helper()
 			buf, err := geom.MarshalTWKB(g, 0)
-			test.NoErr(t, err)
+			hard.NoErr(t, err)
 			got, err := geom.UnmarshalTWKB(buf)
-			test.NoErr(t, err)
+			hard.NoErr(t, err)
 			return got
 		}},
 	} {
@@ -149,8 +150,8 @@ func TestReflectDeepEqualWorksForParsedZeroValues(t *testing.T) {
 				want := want
 				t.Run(want.AsText(), func(t *testing.T) {
 					got := p.parse(t, want)
-					test.ExactEquals(t, got, want)
-					test.DeepEqual(t, got, want)
+					hard.ExactEquals(t, got, want)
+					hard.DeepEqual(t, got, want)
 				})
 			}
 		})
@@ -160,7 +161,7 @@ func TestReflectDeepEqualWorksForParsedZeroValues(t *testing.T) {
 func TestReflectDeepEqualWorksAfterOperationsOnZeroPoint(t *testing.T) {
 	var zero geom.Point
 	transformed, err := zero.Transform(noopTransform)
-	test.NoErr(t, err)
+	hard.NoErr(t, err)
 	for _, tc := range []struct {
 		name string
 		got  geom.Point
@@ -176,8 +177,8 @@ func TestReflectDeepEqualWorksAfterOperationsOnZeroPoint(t *testing.T) {
 		{"FlipCoordinates", zero.FlipCoordinates()},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
-			test.ExactEquals(t, tc.got.AsGeometry(), zero.AsGeometry())
-			test.DeepEqual(t, tc.got, zero)
+			hard.ExactEquals(t, tc.got.AsGeometry(), zero.AsGeometry())
+			hard.DeepEqual(t, tc.got, zero)
 		})
 	}
 }
@@ -185,7 +186,7 @@ func TestReflectDeepEqualWorksAfterOperationsOnZeroPoint(t *testing.T) {
 func TestReflectDeepEqualWorksAfterOperationsOnZeroLineString(t *testing.T) {
 	var zero geom.LineString
 	transformed, err := zero.Transform(noopTransform)
-	test.NoErr(t, err)
+	hard.NoErr(t, err)
 	for _, tc := range []struct {
 		name string
 		got  geom.LineString
@@ -203,8 +204,8 @@ func TestReflectDeepEqualWorksAfterOperationsOnZeroLineString(t *testing.T) {
 		{"Simplify", zero.Simplify(1)},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
-			test.ExactEquals(t, tc.got.AsGeometry(), zero.AsGeometry())
-			test.DeepEqual(t, tc.got, zero)
+			hard.ExactEquals(t, tc.got.AsGeometry(), zero.AsGeometry())
+			hard.DeepEqual(t, tc.got, zero)
 		})
 	}
 }
@@ -212,9 +213,9 @@ func TestReflectDeepEqualWorksAfterOperationsOnZeroLineString(t *testing.T) {
 func TestReflectDeepEqualWorksAfterOperationsOnZeroPolygon(t *testing.T) {
 	var zero geom.Polygon
 	transformed, err := zero.Transform(noopTransform)
-	test.NoErr(t, err)
+	hard.NoErr(t, err)
 	simplified, err := zero.Simplify(1)
-	test.NoErr(t, err)
+	hard.NoErr(t, err)
 	for _, tc := range []struct {
 		name string
 		got  geom.Polygon
@@ -234,8 +235,8 @@ func TestReflectDeepEqualWorksAfterOperationsOnZeroPolygon(t *testing.T) {
 		{"Simplify", simplified},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
-			test.ExactEquals(t, tc.got.AsGeometry(), zero.AsGeometry())
-			test.DeepEqual(t, tc.got, zero)
+			hard.ExactEquals(t, tc.got.AsGeometry(), zero.AsGeometry())
+			hard.DeepEqual(t, tc.got, zero)
 		})
 	}
 }
@@ -243,7 +244,7 @@ func TestReflectDeepEqualWorksAfterOperationsOnZeroPolygon(t *testing.T) {
 func TestReflectDeepEqualWorksAfterOperationsOnZeroMultiPoint(t *testing.T) {
 	var zero geom.MultiPoint
 	transformed, err := zero.Transform(noopTransform)
-	test.NoErr(t, err)
+	hard.NoErr(t, err)
 	for _, tc := range []struct {
 		name string
 		got  geom.MultiPoint
@@ -259,8 +260,8 @@ func TestReflectDeepEqualWorksAfterOperationsOnZeroMultiPoint(t *testing.T) {
 		{"FlipCoordinates", zero.FlipCoordinates()},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
-			test.ExactEquals(t, tc.got.AsGeometry(), zero.AsGeometry())
-			test.DeepEqual(t, tc.got, zero)
+			hard.ExactEquals(t, tc.got.AsGeometry(), zero.AsGeometry())
+			hard.DeepEqual(t, tc.got, zero)
 		})
 	}
 }
@@ -268,7 +269,7 @@ func TestReflectDeepEqualWorksAfterOperationsOnZeroMultiPoint(t *testing.T) {
 func TestReflectDeepEqualWorksAfterOperationsOnZeroMultiLineString(t *testing.T) {
 	var zero geom.MultiLineString
 	transformed, err := zero.Transform(noopTransform)
-	test.NoErr(t, err)
+	hard.NoErr(t, err)
 	for _, tc := range []struct {
 		name string
 		got  geom.MultiLineString
@@ -286,8 +287,8 @@ func TestReflectDeepEqualWorksAfterOperationsOnZeroMultiLineString(t *testing.T)
 		{"Simplify", zero.Simplify(1)},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
-			test.ExactEquals(t, tc.got.AsGeometry(), zero.AsGeometry())
-			test.DeepEqual(t, tc.got, zero)
+			hard.ExactEquals(t, tc.got.AsGeometry(), zero.AsGeometry())
+			hard.DeepEqual(t, tc.got, zero)
 		})
 	}
 }
@@ -295,9 +296,9 @@ func TestReflectDeepEqualWorksAfterOperationsOnZeroMultiLineString(t *testing.T)
 func TestReflectDeepEqualWorksAfterOperationsOnZeroMultiPolygon(t *testing.T) {
 	var zero geom.MultiPolygon
 	transformed, err := zero.Transform(noopTransform)
-	test.NoErr(t, err)
+	hard.NoErr(t, err)
 	simplified, err := zero.Simplify(1)
-	test.NoErr(t, err)
+	hard.NoErr(t, err)
 	for _, tc := range []struct {
 		name string
 		got  geom.MultiPolygon
@@ -317,8 +318,8 @@ func TestReflectDeepEqualWorksAfterOperationsOnZeroMultiPolygon(t *testing.T) {
 		{"Simplify", simplified},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
-			test.ExactEquals(t, tc.got.AsGeometry(), zero.AsGeometry())
-			test.DeepEqual(t, tc.got, zero)
+			hard.ExactEquals(t, tc.got.AsGeometry(), zero.AsGeometry())
+			hard.DeepEqual(t, tc.got, zero)
 		})
 	}
 }
@@ -326,9 +327,9 @@ func TestReflectDeepEqualWorksAfterOperationsOnZeroMultiPolygon(t *testing.T) {
 func TestReflectDeepEqualWorksAfterOperationsOnZeroGeometryCollection(t *testing.T) {
 	var zero geom.GeometryCollection
 	transformed, err := zero.Transform(noopTransform)
-	test.NoErr(t, err)
+	hard.NoErr(t, err)
 	simplified, err := zero.Simplify(1)
-	test.NoErr(t, err)
+	hard.NoErr(t, err)
 	for _, tc := range []struct {
 		name string
 		got  geom.GeometryCollection
@@ -348,8 +349,8 @@ func TestReflectDeepEqualWorksAfterOperationsOnZeroGeometryCollection(t *testing
 		{"Simplify", simplified},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
-			test.ExactEquals(t, tc.got.AsGeometry(), zero.AsGeometry())
-			test.DeepEqual(t, tc.got, zero)
+			hard.ExactEquals(t, tc.got.AsGeometry(), zero.AsGeometry())
+			hard.DeepEqual(t, tc.got, zero)
 		})
 	}
 }
@@ -360,7 +361,7 @@ func TestReflectDeepEqualWorksAfterOperationsOnZeroGeometryCollection(t *testing
 func TestReflectDeepEqualWorksAfterOperationsOnMultiPointOfZeroPoint(t *testing.T) {
 	input := geom.NewMultiPoint([]geom.Point{{}})
 	transformed, err := input.Transform(noopTransform)
-	test.NoErr(t, err)
+	hard.NoErr(t, err)
 	for _, tc := range []struct {
 		name string
 		got  geom.MultiPoint
@@ -376,8 +377,8 @@ func TestReflectDeepEqualWorksAfterOperationsOnMultiPointOfZeroPoint(t *testing.
 		{"FlipCoordinates", input.FlipCoordinates()},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
-			test.ExactEquals(t, tc.got.AsGeometry(), input.AsGeometry())
-			test.DeepEqual(t, tc.got, input)
+			hard.ExactEquals(t, tc.got.AsGeometry(), input.AsGeometry())
+			hard.DeepEqual(t, tc.got, input)
 		})
 	}
 }
@@ -385,7 +386,7 @@ func TestReflectDeepEqualWorksAfterOperationsOnMultiPointOfZeroPoint(t *testing.
 func TestReflectDeepEqualWorksAfterOperationsOnMultiLineStringOfZeroLineString(t *testing.T) {
 	input := geom.NewMultiLineString([]geom.LineString{{}})
 	transformed, err := input.Transform(noopTransform)
-	test.NoErr(t, err)
+	hard.NoErr(t, err)
 	for _, tc := range []struct {
 		name string
 		got  geom.MultiLineString
@@ -402,8 +403,8 @@ func TestReflectDeepEqualWorksAfterOperationsOnMultiLineStringOfZeroLineString(t
 		{"Densify", input.Densify(1)},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
-			test.ExactEquals(t, tc.got.AsGeometry(), input.AsGeometry())
-			test.DeepEqual(t, tc.got, input)
+			hard.ExactEquals(t, tc.got.AsGeometry(), input.AsGeometry())
+			hard.DeepEqual(t, tc.got, input)
 		})
 	}
 }
@@ -411,7 +412,7 @@ func TestReflectDeepEqualWorksAfterOperationsOnMultiLineStringOfZeroLineString(t
 func TestReflectDeepEqualWorksAfterOperationsOnMultiPolygonOfZeroPolygon(t *testing.T) {
 	input := geom.NewMultiPolygon([]geom.Polygon{{}})
 	transformed, err := input.Transform(noopTransform)
-	test.NoErr(t, err)
+	hard.NoErr(t, err)
 	for _, tc := range []struct {
 		name string
 		got  geom.MultiPolygon
@@ -430,8 +431,8 @@ func TestReflectDeepEqualWorksAfterOperationsOnMultiPolygonOfZeroPolygon(t *test
 		{"ForceCCW", input.ForceCCW()},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
-			test.ExactEquals(t, tc.got.AsGeometry(), input.AsGeometry())
-			test.DeepEqual(t, tc.got, input)
+			hard.ExactEquals(t, tc.got.AsGeometry(), input.AsGeometry())
+			hard.DeepEqual(t, tc.got, input)
 		})
 	}
 }
@@ -441,7 +442,7 @@ func TestReflectDeepEqualWorksAfterOperationsOnGeometryCollectionOfZeroValue(t *
 		input := geom.NewGeometryCollection([]geom.Geometry{member})
 		t.Run(input.AsText(), func(t *testing.T) {
 			transformed, err := input.Transform(noopTransform)
-			test.NoErr(t, err)
+			hard.NoErr(t, err)
 			for _, tc := range []struct {
 				name string
 				got  geom.GeometryCollection
@@ -460,8 +461,8 @@ func TestReflectDeepEqualWorksAfterOperationsOnGeometryCollectionOfZeroValue(t *
 				{"ForceCCW", input.ForceCCW()},
 			} {
 				t.Run(tc.name, func(t *testing.T) {
-					test.ExactEquals(t, tc.got.AsGeometry(), input.AsGeometry())
-					test.DeepEqual(t, tc.got, input)
+					hard.ExactEquals(t, tc.got.AsGeometry(), input.AsGeometry())
+					hard.DeepEqual(t, tc.got, input)
 				})
 			}
 		})
@@ -498,21 +499,21 @@ func TestReflectDeepEqualWorksForZeroValueMemberAfterReorienting(t *testing.T) {
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			got := tc.got()
-			test.ExactEquals(t, got.AsGeometry(), zero.AsGeometry())
-			test.DeepEqual(t, got, zero)
+			hard.ExactEquals(t, got.AsGeometry(), zero.AsGeometry())
+			hard.DeepEqual(t, got, zero)
 		})
 	}
 }
 
 func TestReflectDeepEqualWorksForReversedSequence(t *testing.T) {
 	var zero geom.Sequence
-	test.DeepEqual(t, zero.Reverse(), zero)
+	hard.DeepEqual(t, zero.Reverse(), zero)
 }
 
 func TestReflectDeepEqualWorksForEmptySliceOfSequence(t *testing.T) {
 	var zero geom.Sequence
 	seq := geom.NewSequence([]float64{0, 1, 2, 3}, geom.DimXY)
-	test.DeepEqual(t, seq.Slice(1, 1), zero)
+	hard.DeepEqual(t, seq.Slice(1, 1), zero)
 }
 
 func identityXY(xy geom.XY) geom.XY {

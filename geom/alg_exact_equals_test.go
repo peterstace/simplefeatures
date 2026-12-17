@@ -6,6 +6,7 @@ import (
 
 	"github.com/peterstace/simplefeatures/geom"
 	"github.com/peterstace/simplefeatures/internal/test"
+	"github.com/peterstace/simplefeatures/internal/test/hard"
 )
 
 func TestExactEqualsZTolerance(t *testing.T) {
@@ -321,5 +322,5 @@ func TestExactEqualsNonSimpleRing(t *testing.T) {
 	)
 	g1 := test.FromWKT(t, wkt1, geom.NoValidate{})
 	g2 := test.FromWKT(t, wkt2, geom.NoValidate{})
-	test.True(t, geom.ExactEquals(g1, g2, geom.IgnoreOrder))
+	hard.True(t, geom.ExactEquals(g1, g2, geom.IgnoreOrder))
 }
