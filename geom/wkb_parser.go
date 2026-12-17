@@ -422,20 +422,23 @@ func (p *wkbParser) parseGeometryCollection(ctype CoordinatesType) (GeometryColl
 	if uint64(n)*5 > uint64(len(p.body)) {
 		return GeometryCollection{}, wkbSyntaxError{"unexpected EOF"}
 	}
-	geoms := make([]Geometry, n)
-
+	// n isn't used to preallocate geoms. A deeply nested input, where every
+	// header claims many members, could otherwise allocate a large slice at
+	// every level of nesting.
+	var geoms []Geometry
 	for i := uint32(0); i < n; i++ {
-		geoms[i], err = p.inner()
+		g, err := p.inner()
 		if err != nil {
 			return GeometryCollection{}, err
 		}
-		if geoms[i].CoordinatesType() != ctype {
+		if g.CoordinatesType() != ctype {
 			err := mismatchedGeometryCollectionDimsError{
 				ctype,
-				geoms[i].CoordinatesType(),
+				g.CoordinatesType(),
 			}
 			return GeometryCollection{}, err
 		}
+		geoms = append(geoms, g)
 	}
 	return NewGeometryCollection(geoms), nil
 }
