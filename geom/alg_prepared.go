@@ -3,12 +3,16 @@ package geom
 import "github.com/peterstace/simplefeatures/internal/jtsport/jts"
 
 // PreparedGeometry is a geometry that has been preprocessed to efficiently
-// enable evaluation of spatial predicates against many other geometries.
+// enable evaluation of spatial predicates and [PreparedGeometry.Relate] against
+// many other geometries.
 //
 // It is created by calling [Prepare] with the geometry to be prepared. The
 // prepared geometry caches spatial indices and other structures so that
-// repeated predicate evaluations (e.g. [PreparedGeometry.Intersects],
-// [PreparedGeometry.Contains]) against different test geometries are fast.
+// repeated evaluations (e.g. [PreparedGeometry.Intersects],
+// [PreparedGeometry.Contains], [PreparedGeometry.Relate]) against different
+// test geometries are fast. The indices are built when they are first needed
+// and reused by later calls, which helps most when the prepared geometry is
+// large.
 type PreparedGeometry struct {
 	geom   Geometry
 	prep   jts.GeomPrep_PreparedGeometry
@@ -90,11 +94,6 @@ func (p PreparedGeometry) Within(g Geometry) (bool, error) {
 // Relate calculates the DE-9IM matrix between the prepared geometry and g. The
 // result is the same as [Relate] with the prepared geometry as its first
 // argument.
-//
-// The prepared geometry's spatial index is built on the first call and reused
-// by later calls, so computing the matrix against many geometries is much
-// faster than calling [Relate] for each of them when the prepared geometry is
-// large.
 func (p PreparedGeometry) Relate(g Geometry) (string, error) {
 	if p.geom.IsEmpty() || g.IsEmpty() {
 		return relateWithEmptyInput(p.geom, g), nil
