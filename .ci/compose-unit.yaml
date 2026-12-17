@@ -2,13 +2,27 @@ services:
   tests:
     image: golang:1.19
     working_dir: /go/src/github.com/peterstace/simplefeatures
-    entrypoint: >-
-      go test -covermode=count -coverpkg=./... -coverprofile=coverage.out -test.count=1 -test.run=.
-      ./carto
-      ./geom
-      ./internal/jtsport/...
-      ./rtree
+    # The excluded packages can't run in this image. The geos, proj,
+    # internal/rawgeos, internal/perf and internal/cmprefimpl/cmpgeos packages
+    # need the GEOS or PROJ C libraries. The internal/pgscan and
+    # internal/cmprefimpl/cmppg packages need a Postgres database.
+    entrypoint:
+      - sh
+      - -c
+      - >-
+        go test -covermode=count -coverpkg=./... -coverprofile=coverage.out -test.count=1 -test.run=.
+        $$(go list ./... | grep -v
+        -e '/geos$$'
+        -e '/proj$$'
+        -e '/internal/rawgeos$$'
+        -e '/internal/perf$$'
+        -e '/internal/pgscan$$'
+        -e '/internal/cmprefimpl/cmpgeos$$'
+        -e '/internal/cmprefimpl/cmppg$$')
     volumes:
       - ..:/go/src/github.com/peterstace/simplefeatures
     environment:
       - GO111MODULE=on
+      # go list records VCS information for main packages. That fails in this
+      # container, because git rejects a repository that root doesn't own.
+      - GOFLAGS=-buildvcs=false
