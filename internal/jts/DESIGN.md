@@ -83,8 +83,8 @@ starts with the type prefix.
 Instance method names carry the erased parameter types of the method they
 ultimately override (the root declaration), so overloads never collide and an
 override always has the same Go name as the method it overrides. A zero-argument
-method has no suffix. Static methods and constructors get the suffix only when
-their class overloads the name.
+method doesn't have a suffix. Static methods and constructors get the suffix
+only when their class overloads the name.
 
 JDK methods follow the same rules (`list.Get_int(i)`, `map.Put_Object_Object(k,
 v)`), with overload sets taken from the Java 8 API that JTS compiles against.
@@ -345,10 +345,9 @@ Each geometry gets the unary operations, and pairs of geometries get the binary
 operations: relate and its predicates, prepared predicates, the four overlay
 operations, distance, and Hausdorff distance.
 
-The translated JTS JUnit tests (`go test` in `jtsgen/`) complement the
-oracle. They cover the tests that JTS's own build runs: files named
-`*Test.java`, apart from `*PerfTest.java`, `*StressTest.java`, and the
-`test.jts.perf` package.
+The translated JTS JUnit tests (`go test` in `jtsgen/`) complement the oracle.
+They cover the tests that JTS's build runs: files named `*Test.java`, apart from
+`*PerfTest.java`, `*StressTest.java`, and the `test.jts.perf` package.
 
 The `oracle` package's tests fetch and build JTS with `tools/setup.sh` if
 needed, and fail if there is no JDK. CI runs that package as a separate job,
@@ -367,8 +366,8 @@ does not cover individual generated files.
 
 ## Known Deviations
 
-The oracle has found no difference in results. The following differences from
-Java are known; none is reachable from the operations the oracle exercises.
+The oracle hasn't found any difference in results. The following differences
+from Java are known; none is reachable from the operations the oracle exercises.
 
 Language semantics:
 
@@ -377,9 +376,9 @@ Language semantics:
 - Indexing a null array throws `ArrayIndexOutOfBoundsException` rather than
   `NullPointerException`, and `a.length` on a null array is 0.
 - Java evaluates operands left to right. Go fixes the order of calls but not of
-  plain variable reads relative to calls, so an expression that reads a
-  variable which a later operand's call modifies could differ. JTS has no such
-  expressions that the oracle has found.
+  plain variable reads relative to calls, so an expression that reads a variable
+  which a later operand's call modifies could differ. The oracle hasn't found
+  such an expression in JTS.
 - Arrays do not record their element class: storing an object of the wrong
   class through a covariant array reference does not throw
   `ArrayStoreException`, and `Array.newInstance` makes an array of the static
@@ -395,8 +394,8 @@ Runtime:
 
 - `Math.random` and `new Random()` are seeded nondeterministically, as in Java,
   so their results differ from run to run.
-- Boxed values have no identity, so the identity hash of a boxed value (which
-  JTS never requests) does not follow Java's.
+- Boxed values don't have an identity, so the identity hash of a boxed value
+  (which JTS never requests) does not follow Java's.
 - `File.list` returns names in sorted order; Java returns file system order.
 - Thread IDs, `Date.toString` time zones, and `Runtime` memory figures come from
   Go's environment.
