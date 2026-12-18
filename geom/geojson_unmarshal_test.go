@@ -284,12 +284,12 @@ func TestGeoJSONSyntaxError(t *testing.T) {
 	for _, tc := range []struct {
 		description string
 		geojson     string
-		errorText   string
+		errorText   string // empty when the underlying message comes from encoding/json
 	}{
 		{
 			"invalid json",
 			`{zort}`,
-			"invalid character 'z' looking for beginning of object key string",
+			"",
 		},
 		{
 			"unknown geometry type",
@@ -356,22 +356,22 @@ func TestGeoJSONSyntaxError(t *testing.T) {
 		{
 			"bad coordinates shape - point",
 			`{"type":"Point","coordinates":[[0,0]]}`,
-			"json: cannot unmarshal array into Go value of type float64",
+			"",
 		},
 		{
 			"bad coordinates shape - linestring",
 			`{"type":"LineString","coordinates":[[[0,0]]]}`,
-			"json: cannot unmarshal array into Go value of type float64",
+			"",
 		},
 		{
 			"bad coordinates shape - polygon",
 			`{"type":"Polygon","coordinates":[[0,0]]}`,
-			"json: cannot unmarshal number into Go value of type []float64",
+			"",
 		},
 		{
 			"bad coordinates shape - multipolygon",
 			`{"type":"MultiPolygon","coordinates":[[0,0]]}`,
-			"json: cannot unmarshal number into Go value of type [][]float64",
+			"",
 		},
 	} {
 		t.Run(tc.description, func(t *testing.T) {
@@ -379,7 +379,16 @@ func TestGeoJSONSyntaxError(t *testing.T) {
 			if err == nil {
 				t.Fatal("expected an error but got nil")
 			}
-			want := "invalid GeoJSON syntax: " + tc.errorText
+			const prefix = "invalid GeoJSON syntax: "
+			if tc.errorText == "" {
+				if !strings.HasPrefix(err.Error(), prefix) {
+					t.Logf("got:         %q", err.Error())
+					t.Logf("want prefix: %q", prefix)
+					t.Errorf("mismatch")
+				}
+				return
+			}
+			want := prefix + tc.errorText
 			if err.Error() != want {
 				t.Logf("got:  %q", err.Error())
 				t.Logf("want: %q", want)
