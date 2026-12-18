@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"sync/atomic"
 	"unsafe"
 )
@@ -13,12 +13,12 @@ type OperationPolygonize_Polygonizer struct {
 	jhash_               int32
 	lineStringAdder      *OperationPolygonize_Polygonizer_LineStringAdder
 	graph                atomic.Pointer[OperationPolygonize_PolygonizeGraph]
-	dangles              java.Collection
-	cutEdges             java.List
-	invalidRingLines     java.List
-	holeList             java.List
-	shellList            java.List
-	polyList             java.List
+	dangles              javaruntime.Collection
+	cutEdges             javaruntime.List
+	invalidRingLines     javaruntime.List
+	holeList             javaruntime.List
+	shellList            javaruntime.List
+	polyList             javaruntime.List
 	isCheckingRingsValid bool
 	extractOnlyPolygonal bool
 	geomFactory          atomic.Pointer[Geom_GeometryFactory]
@@ -56,9 +56,9 @@ func OperationPolygonize_Polygonizer_new() *OperationPolygonize_Polygonizer {
 }
 func (this *OperationPolygonize_Polygonizer) OperationPolygonize_Polygonizer_init() {
 	this.lineStringAdder = OperationPolygonize_Polygonizer_LineStringAdder_new(this)
-	this.dangles = java.AnyTo[java.Collection](java.Ref(java.ArrayList_new()))
-	this.cutEdges = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
-	this.invalidRingLines = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	this.dangles = javaruntime.AnyTo[javaruntime.Collection](javaruntime.Ref(javaruntime.ArrayList_new()))
+	this.cutEdges = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
+	this.invalidRingLines = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	this.holeList = nil
 	this.shellList = nil
 	this.polyList = nil
@@ -73,9 +73,9 @@ func OperationPolygonize_Polygonizer_new_boolean(extractOnlyPolygonal bool) *Ope
 }
 func (this *OperationPolygonize_Polygonizer) OperationPolygonize_Polygonizer_init_boolean(extractOnlyPolygonal bool) {
 	this.lineStringAdder = OperationPolygonize_Polygonizer_LineStringAdder_new(this)
-	this.dangles = java.AnyTo[java.Collection](java.Ref(java.ArrayList_new()))
-	this.cutEdges = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
-	this.invalidRingLines = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	this.dangles = javaruntime.AnyTo[javaruntime.Collection](javaruntime.Ref(javaruntime.ArrayList_new()))
+	this.cutEdges = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
+	this.invalidRingLines = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	this.holeList = nil
 	this.shellList = nil
 	this.polyList = nil
@@ -84,7 +84,7 @@ func (this *OperationPolygonize_Polygonizer) OperationPolygonize_Polygonizer_ini
 
 	this.extractOnlyPolygonal = extractOnlyPolygonal
 }
-func OperationPolygonize_Polygonizer_findDisjointShells(shellList java.List) {
+func OperationPolygonize_Polygonizer_findDisjointShells(shellList javaruntime.List) {
 	OperationPolygonize_Polygonizer_findOuterShells(shellList)
 	var isMoreToScan bool
 	for jfirst := true; jfirst || (isMoreToScan); jfirst = false {
@@ -101,7 +101,7 @@ func OperationPolygonize_Polygonizer_findDisjointShells(shellList java.List) {
 		}
 	}
 }
-func OperationPolygonize_Polygonizer_findOuterShells(shellList java.List) {
+func OperationPolygonize_Polygonizer_findOuterShells(shellList javaruntime.List) {
 	for jt0 := shellList.Iterator(); jt0.HasNext(); {
 		var er *OperationPolygonize_EdgeRing = OperationPolygonize_EdgeRing_fromAny(jt0.Next())
 		var outerHoleER *OperationPolygonize_EdgeRing = er.GetOuterHole()
@@ -111,8 +111,8 @@ func OperationPolygonize_Polygonizer_findOuterShells(shellList java.List) {
 		}
 	}
 }
-func OperationPolygonize_Polygonizer_extractPolygons(shellList java.List, includeAll bool) java.List {
-	var polyList java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+func OperationPolygonize_Polygonizer_extractPolygons(shellList javaruntime.List, includeAll bool) javaruntime.List {
+	var polyList javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	for jt0 := shellList.Iterator(); jt0.HasNext(); {
 		var er *OperationPolygonize_EdgeRing = OperationPolygonize_EdgeRing_fromAny(jt0.Next())
 		if includeAll || er.IsIncluded() {
@@ -121,9 +121,9 @@ func OperationPolygonize_Polygonizer_extractPolygons(shellList java.List, includ
 	}
 	return polyList
 }
-func (this *OperationPolygonize_Polygonizer) Add_Collection(geomList java.Collection) {
+func (this *OperationPolygonize_Polygonizer) Add_Collection(geomList javaruntime.Collection) {
 	{
-		var i java.Iterator = geomList.Iterator()
+		var i javaruntime.Iterator = geomList.Iterator()
 		for i.HasNext() {
 			var geometry *Geom_Geometry = Geom_Geometry_fromAny(i.Next())
 			this.Add_Geometry(geometry)
@@ -131,7 +131,7 @@ func (this *OperationPolygonize_Polygonizer) Add_Collection(geomList java.Collec
 	}
 }
 func (this *OperationPolygonize_Polygonizer) Add_Geometry(g *Geom_Geometry) {
-	g.Apply_GeometryComponentFilter(java.AnyTo[Geom_GeometryComponentFilter](java.Ref(this.lineStringAdder)))
+	g.Apply_GeometryComponentFilter(javaruntime.AnyTo[Geom_GeometryComponentFilter](javaruntime.Ref(this.lineStringAdder)))
 }
 func (this *OperationPolygonize_Polygonizer) add_LineString(line *Geom_LineString) {
 	this.geomFactory.Store(line.GetFactory())
@@ -143,9 +143,9 @@ func (this *OperationPolygonize_Polygonizer) add_LineString(line *Geom_LineStrin
 func (this *OperationPolygonize_Polygonizer) SetCheckRingsValid_boolean(isCheckingRingsValid bool) {
 	this.isCheckingRingsValid = isCheckingRingsValid
 }
-func (this *OperationPolygonize_Polygonizer) GetPolygons() java.Collection {
+func (this *OperationPolygonize_Polygonizer) GetPolygons() javaruntime.Collection {
 	this.polygonize()
-	return java.AnyTo[java.Collection](this.polyList)
+	return javaruntime.AnyTo[javaruntime.Collection](this.polyList)
 }
 func (this *OperationPolygonize_Polygonizer) GetGeometry() *Geom_Geometry {
 	if this.geomFactory.Load() == nil {
@@ -153,35 +153,35 @@ func (this *OperationPolygonize_Polygonizer) GetGeometry() *Geom_Geometry {
 	}
 	this.polygonize()
 	if this.extractOnlyPolygonal {
-		return this.geomFactory.Load().BuildGeometry_Collection(java.AnyTo[java.Collection](this.polyList))
+		return this.geomFactory.Load().BuildGeometry_Collection(javaruntime.AnyTo[javaruntime.Collection](this.polyList))
 	}
-	return (*Geom_Geometry)(unsafe.Pointer(this.geomFactory.Load().CreateGeometryCollection_GeometryArr(Geom_GeometryFactory_toGeometryArray(java.AnyTo[java.Collection](this.polyList)))))
+	return (*Geom_Geometry)(unsafe.Pointer(this.geomFactory.Load().CreateGeometryCollection_GeometryArr(Geom_GeometryFactory_toGeometryArray(javaruntime.AnyTo[javaruntime.Collection](this.polyList)))))
 }
-func (this *OperationPolygonize_Polygonizer) GetDangles() java.Collection {
+func (this *OperationPolygonize_Polygonizer) GetDangles() javaruntime.Collection {
 	this.polygonize()
 	return this.dangles
 }
-func (this *OperationPolygonize_Polygonizer) GetCutEdges() java.Collection {
+func (this *OperationPolygonize_Polygonizer) GetCutEdges() javaruntime.Collection {
 	this.polygonize()
-	return java.AnyTo[java.Collection](this.cutEdges)
+	return javaruntime.AnyTo[javaruntime.Collection](this.cutEdges)
 }
-func (this *OperationPolygonize_Polygonizer) GetInvalidRingLines() java.Collection {
+func (this *OperationPolygonize_Polygonizer) GetInvalidRingLines() javaruntime.Collection {
 	this.polygonize()
-	return java.AnyTo[java.Collection](this.invalidRingLines)
+	return javaruntime.AnyTo[javaruntime.Collection](this.invalidRingLines)
 }
 func (this *OperationPolygonize_Polygonizer) polygonize() {
 	if this.polyList != nil {
 		return
 	}
-	this.polyList = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	this.polyList = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	if this.graph.Load() == nil {
 		return
 	}
-	this.dangles = java.AnyTo[java.Collection](this.graph.Load().DeleteDangles())
+	this.dangles = javaruntime.AnyTo[javaruntime.Collection](this.graph.Load().DeleteDangles())
 	this.cutEdges = this.graph.Load().DeleteCutEdges()
-	var edgeRingList java.List = this.graph.Load().GetEdgeRings()
-	var validEdgeRingList java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
-	var invalidRings java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	var edgeRingList javaruntime.List = this.graph.Load().GetEdgeRings()
+	var validEdgeRingList javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
+	var invalidRings javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	if this.isCheckingRingsValid {
 		this.findValidRings_List_List_List(edgeRingList, validEdgeRingList, invalidRings)
 		this.invalidRingLines = this.extractInvalidLines_List(invalidRings)
@@ -190,7 +190,7 @@ func (this *OperationPolygonize_Polygonizer) polygonize() {
 	}
 	this.findShellsAndHoles_List(validEdgeRingList)
 	OperationPolygonize_HoleAssigner_assignHolesToShells(this.holeList, this.shellList)
-	java.Collections_sort_List_Comparator(this.shellList, java.AnyTo[java.Comparator](java.Ref(OperationPolygonize_EdgeRing_EnvelopeComparator_new())))
+	javaruntime.Collections_sort_List_Comparator(this.shellList, javaruntime.AnyTo[javaruntime.Comparator](javaruntime.Ref(OperationPolygonize_EdgeRing_EnvelopeComparator_new())))
 	var includeAll bool = true
 	if this.extractOnlyPolygonal {
 		OperationPolygonize_Polygonizer_findDisjointShells(this.shellList)
@@ -198,33 +198,33 @@ func (this *OperationPolygonize_Polygonizer) polygonize() {
 	}
 	this.polyList = OperationPolygonize_Polygonizer_extractPolygons(this.shellList, includeAll)
 }
-func (this *OperationPolygonize_Polygonizer) findValidRings_List_List_List(edgeRingList java.List, validEdgeRingList java.List, invalidRingList java.List) {
+func (this *OperationPolygonize_Polygonizer) findValidRings_List_List_List(edgeRingList javaruntime.List, validEdgeRingList javaruntime.List, invalidRingList javaruntime.List) {
 	for jt0 := edgeRingList.Iterator(); jt0.HasNext(); {
 		var er *OperationPolygonize_EdgeRing = OperationPolygonize_EdgeRing_fromAny(jt0.Next())
 		er.ComputeValid()
 		if er.IsValid() {
-			validEdgeRingList.Add_Object(java.Ref(er))
+			validEdgeRingList.Add_Object(javaruntime.Ref(er))
 		} else {
-			invalidRingList.Add_Object(java.Ref(er))
+			invalidRingList.Add_Object(javaruntime.Ref(er))
 		}
 	}
 }
-func (this *OperationPolygonize_Polygonizer) findShellsAndHoles_List(edgeRingList java.List) {
-	this.holeList = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
-	this.shellList = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+func (this *OperationPolygonize_Polygonizer) findShellsAndHoles_List(edgeRingList javaruntime.List) {
+	this.holeList = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
+	this.shellList = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	for jt0 := edgeRingList.Iterator(); jt0.HasNext(); {
 		var er *OperationPolygonize_EdgeRing = OperationPolygonize_EdgeRing_fromAny(jt0.Next())
 		er.ComputeHole()
 		if er.IsHole() {
-			this.holeList.Add_Object(java.Ref(er))
+			this.holeList.Add_Object(javaruntime.Ref(er))
 		} else {
-			this.shellList.Add_Object(java.Ref(er))
+			this.shellList.Add_Object(javaruntime.Ref(er))
 		}
 	}
 }
-func (this *OperationPolygonize_Polygonizer) extractInvalidLines_List(invalidRings java.List) java.List {
-	java.Collections_sort_List_Comparator(invalidRings, java.AnyTo[java.Comparator](java.Ref(OperationPolygonize_EdgeRing_EnvelopeAreaComparator_new())))
-	var invalidLines java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+func (this *OperationPolygonize_Polygonizer) extractInvalidLines_List(invalidRings javaruntime.List) javaruntime.List {
+	javaruntime.Collections_sort_List_Comparator(invalidRings, javaruntime.AnyTo[javaruntime.Comparator](javaruntime.Ref(OperationPolygonize_EdgeRing_EnvelopeAreaComparator_new())))
+	var invalidLines javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	for jt0 := invalidRings.Iterator(); jt0.HasNext(); {
 		var er *OperationPolygonize_EdgeRing = OperationPolygonize_EdgeRing_fromAny(jt0.Next())
 		if this.isIncludedInvalid_EdgeRing(er) {

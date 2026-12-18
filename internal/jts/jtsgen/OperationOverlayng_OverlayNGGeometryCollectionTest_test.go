@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -47,59 +47,59 @@ func OperationOverlayng_OverlayNGGeometryCollectionTest_downcast(p *Testjts_Geom
 		return nil
 	}
 	if p.jkind_ < 278 || p.jkind_ > 278 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.overlayng.OverlayNGGeometryCollectionTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.overlayng.OverlayNGGeometryCollectionTest"))
 	}
 	return (*OperationOverlayng_OverlayNGGeometryCollectionTest)(unsafe.Pointer(p))
 }
-func OperationOverlayng_OverlayNGGeometryCollectionTest_new(name *java.String) *OperationOverlayng_OverlayNGGeometryCollectionTest {
+func OperationOverlayng_OverlayNGGeometryCollectionTest_new(name *javaruntime.String) *OperationOverlayng_OverlayNGGeometryCollectionTest {
 	this := &OperationOverlayng_OverlayNGGeometryCollectionTest{}
 	this.jkind_ = 278
 	this.JSetSelf(this)
 	this.OperationOverlayng_OverlayNGGeometryCollectionTest_init(name)
 	return this
 }
-func (this *OperationOverlayng_OverlayNGGeometryCollectionTest) OperationOverlayng_OverlayNGGeometryCollectionTest_init(name *java.String) {
+func (this *OperationOverlayng_OverlayNGGeometryCollectionTest) OperationOverlayng_OverlayNGGeometryCollectionTest_init(name *javaruntime.String) {
 	this.OperationOverlayng_OverlayNGTestCase.OperationOverlayng_OverlayNGTestCase_init(name)
 }
 func (this *OperationOverlayng_OverlayNGGeometryCollectionTest) TestSimpleA_mP() {
-	var a *java.String = jlit_3788
-	var b *java.String = jlit_3789
+	var a *javaruntime.String = jlit_3788
+	var b *javaruntime.String = jlit_3789
 	this.CheckIntersection_String_String_String(a, b, jlit_482)
 	this.CheckUnion_String_String_String(a, b, jlit_3790)
 }
 func (this *OperationOverlayng_OverlayNGGeometryCollectionTest) TestSimpleP_mP() {
-	var a *java.String = jlit_1728
-	var b *java.String = jlit_3789
+	var a *javaruntime.String = jlit_1728
+	var b *javaruntime.String = jlit_3789
 	this.CheckIntersection_String_String_String(a, b, jlit_482)
 	this.CheckUnion_String_String_String(a, b, jlit_3791)
 }
 func (this *OperationOverlayng_OverlayNGGeometryCollectionTest) TestSimpleP_mL() {
-	var a *java.String = jlit_3792
-	var b *java.String = jlit_3793
+	var a *javaruntime.String = jlit_3792
+	var b *javaruntime.String = jlit_3793
 	this.CheckIntersection_String_String_String(a, b, jlit_898)
 	this.CheckUnion_String_String_String(a, b, jlit_3794)
 }
 func (this *OperationOverlayng_OverlayNGGeometryCollectionTest) TestSimpleP_mA() {
-	var a *java.String = jlit_3792
-	var b *java.String = jlit_3795
+	var a *javaruntime.String = jlit_3792
+	var b *javaruntime.String = jlit_3795
 	this.CheckIntersection_String_String_String(a, b, jlit_898)
 	this.CheckUnion_String_String_String(a, b, jlit_1453)
 }
 func (this *OperationOverlayng_OverlayNGGeometryCollectionTest) TestSimpleP_AA() {
-	var a *java.String = jlit_3792
-	var b *java.String = jlit_3796
+	var a *javaruntime.String = jlit_3792
+	var b *javaruntime.String = jlit_3796
 	this.CheckIntersection_String_String_String(a, b, jlit_898)
 	this.CheckUnion_String_String_String(a, b, jlit_1453)
 }
 func (this *OperationOverlayng_OverlayNGGeometryCollectionTest) TestSimpleL_AA() {
-	var a *java.String = jlit_1653
-	var b *java.String = jlit_3796
+	var a *javaruntime.String = jlit_1653
+	var b *javaruntime.String = jlit_3796
 	this.CheckIntersection_String_String_String(a, b, jlit_3797)
 	this.CheckUnion_String_String_String(a, b, jlit_3798)
 }
 func (this *OperationOverlayng_OverlayNGGeometryCollectionTest) TestSimpleA_AA() {
-	var a *java.String = jlit_969
-	var b *java.String = jlit_3796
+	var a *javaruntime.String = jlit_969
+	var b *javaruntime.String = jlit_3796
 	this.CheckIntersection_String_String_String(a, b, jlit_3799)
 	this.CheckUnion_String_String_String(a, b, jlit_3800)
 }

@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -46,7 +46,7 @@ func GeomPrep_PreparedPolygonContainsProperly_downcast(p *GeomPrep_PreparedPolyg
 		return nil
 	}
 	if p.jkind_ < 38 || p.jkind_ > 38 {
-		panic(java.ClassCastError(GeomPrep_PreparedPolygonPredicate_toAny(p), "org.locationtech.jts.geom.prep.PreparedPolygonContainsProperly"))
+		panic(javaruntime.ClassCastError(GeomPrep_PreparedPolygonPredicate_toAny(p), "org.locationtech.jts.geom.prep.PreparedPolygonContainsProperly"))
 	}
 	return (*GeomPrep_PreparedPolygonContainsProperly)(unsafe.Pointer(p))
 }
@@ -68,12 +68,12 @@ func (this *GeomPrep_PreparedPolygonContainsProperly) ContainsProperly_Geometry(
 	if !isAllInPrepGeomAreaInterior {
 		return false
 	}
-	var lineSegStr java.List = Noding_SegmentStringUtil_extractSegmentStrings(geom)
-	var segsIntersect bool = this.prepPoly.GetIntersectionFinder().Intersects_Collection(java.AnyTo[java.Collection](lineSegStr))
+	var lineSegStr javaruntime.List = Noding_SegmentStringUtil_extractSegmentStrings(geom)
+	var segsIntersect bool = this.prepPoly.GetIntersectionFinder().Intersects_Collection(javaruntime.AnyTo[javaruntime.Collection](lineSegStr))
 	if segsIntersect {
 		return false
 	}
-	if java.InstanceOf[Geom_Polygonal](Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(geom)))) {
+	if javaruntime.InstanceOf[Geom_Polygonal](Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(geom)))) {
 		var isTargetGeomInTestArea bool = this.IsAnyTargetComponentInAreaTest_Geometry_List(geom, this.prepPoly.GetRepresentativePoints())
 		if isTargetGeomInTestArea {
 			return false

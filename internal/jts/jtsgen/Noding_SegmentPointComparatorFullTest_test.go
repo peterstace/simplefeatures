@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -38,13 +38,13 @@ func Noding_SegmentPointComparatorFullTest_isInstance(o any) bool {
 	})
 	return ok
 }
-func Noding_SegmentPointComparatorFullTest_new(name *java.String) *Noding_SegmentPointComparatorFullTest {
+func Noding_SegmentPointComparatorFullTest_new(name *javaruntime.String) *Noding_SegmentPointComparatorFullTest {
 	this := &Noding_SegmentPointComparatorFullTest{}
 	this.JSetSelf(this)
 	this.Noding_SegmentPointComparatorFullTest_init(name)
 	return this
 }
-func (this *Noding_SegmentPointComparatorFullTest) Noding_SegmentPointComparatorFullTest_init(name *java.String) {
+func (this *Noding_SegmentPointComparatorFullTest) Noding_SegmentPointComparatorFullTest_init(name *javaruntime.String) {
 	this.pm = Geom_PrecisionModel_new_double(float64(1.0))
 	this.TestCase.TestCase_init_String(name)
 }

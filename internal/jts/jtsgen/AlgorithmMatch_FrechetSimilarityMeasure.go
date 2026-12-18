@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.algorithm.match.FrechetSimilarityMeasure
@@ -45,8 +45,8 @@ func (this *AlgorithmMatch_FrechetSimilarityMeasure) AlgorithmMatch_FrechetSimil
 
 }
 func (this *AlgorithmMatch_FrechetSimilarityMeasure) Measure_Geometry_Geometry(g1 *Geom_Geometry, g2 *Geom_Geometry) float64 {
-	if !g1.GetGeometryType().Equals_Object(java.Ref(g2.GetGeometryType())) {
-		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_38)))
+	if !g1.GetGeometryType().Equals_Object(javaruntime.Ref(g2.GetGeometryType())) {
+		panic(javaruntime.Ref(javaruntime.IllegalArgumentException_new_String(jlit_38)))
 	}
 	var frechetDistance float64 = AlgorithmDistance_DiscreteFrechetDistance_distance(g1, g2)
 	if frechetDistance == float64(0.0) {

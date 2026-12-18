@@ -3,14 +3,14 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.noding.ValidatingNoder
 type Noding_ValidatingNoder struct {
 	jhash_  int32
 	noder   Noding_Noder
-	nodedSS java.Collection
+	nodedSS javaruntime.Collection
 }
 
 func (this *Noding_ValidatingNoder) JClass_Noding_ValidatingNoder() *Noding_ValidatingNoder {
@@ -47,7 +47,7 @@ func (this *Noding_ValidatingNoder) Noding_ValidatingNoder_init(noder Noding_Nod
 
 	this.noder = noder
 }
-func (this *Noding_ValidatingNoder) ComputeNodes_Collection(segStrings java.Collection) {
+func (this *Noding_ValidatingNoder) ComputeNodes_Collection(segStrings javaruntime.Collection) {
 	this.noder.ComputeNodes_Collection(segStrings)
 	this.nodedSS = this.noder.GetNodedSubstrings()
 	this.validate()
@@ -56,7 +56,7 @@ func (this *Noding_ValidatingNoder) validate() {
 	var nv *Noding_FastNodingValidator = Noding_FastNodingValidator_new(this.nodedSS)
 	nv.CheckValid()
 }
-func (this *Noding_ValidatingNoder) GetNodedSubstrings() java.Collection {
+func (this *Noding_ValidatingNoder) GetNodedSubstrings() javaruntime.Collection {
 	return this.nodedSS
 }
 func (this *Noding_ValidatingNoder) JIface_Noding_Noder() {}

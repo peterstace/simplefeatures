@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -45,7 +45,7 @@ func AlgorithmHull_HullTri_downcast(p *TriangulateTri_Tri) *AlgorithmHull_HullTr
 		return nil
 	}
 	if p.jkind_ < 328 || p.jkind_ > 328 {
-		panic(java.ClassCastError(TriangulateTri_Tri_toAny(p), "org.locationtech.jts.algorithm.hull.HullTri"))
+		panic(javaruntime.ClassCastError(TriangulateTri_Tri_toAny(p), "org.locationtech.jts.algorithm.hull.HullTri"))
 	}
 	return (*AlgorithmHull_HullTri)(unsafe.Pointer(p))
 }
@@ -60,7 +60,7 @@ func (this *AlgorithmHull_HullTri) AlgorithmHull_HullTri_init(p0 *Geom_Coordinat
 	this.TriangulateTri_Tri.TriangulateTri_Tri_init(p0, p1, p2)
 	this.size = this.LengthOfLongestEdge()
 }
-func AlgorithmHull_HullTri_findTri(triList java.List, exceptTri *TriangulateTri_Tri) *AlgorithmHull_HullTri {
+func AlgorithmHull_HullTri_findTri(triList javaruntime.List, exceptTri *TriangulateTri_Tri) *AlgorithmHull_HullTri {
 	for jt0 := triList.Iterator(); jt0.HasNext(); {
 		var tri *AlgorithmHull_HullTri = AlgorithmHull_HullTri_fromAny(jt0.Next())
 		if unsafe.Pointer(tri) != unsafe.Pointer(exceptTri) {
@@ -69,7 +69,7 @@ func AlgorithmHull_HullTri_findTri(triList java.List, exceptTri *TriangulateTri_
 	}
 	return nil
 }
-func AlgorithmHull_HullTri_isAllMarked(triList java.List) bool {
+func AlgorithmHull_HullTri_isAllMarked(triList javaruntime.List) bool {
 	for jt0 := triList.Iterator(); jt0.HasNext(); {
 		var tri *AlgorithmHull_HullTri = AlgorithmHull_HullTri_fromAny(jt0.Next())
 		if !tri.IsMarked() {
@@ -78,14 +78,14 @@ func AlgorithmHull_HullTri_isAllMarked(triList java.List) bool {
 	}
 	return true
 }
-func AlgorithmHull_HullTri_clearMarks(triList java.List) {
+func AlgorithmHull_HullTri_clearMarks(triList javaruntime.List) {
 	for jt0 := triList.Iterator(); jt0.HasNext(); {
 		var tri *AlgorithmHull_HullTri = AlgorithmHull_HullTri_fromAny(jt0.Next())
 		tri.SetMarked_boolean(false)
 	}
 }
 func AlgorithmHull_HullTri_markConnected(triStart *AlgorithmHull_HullTri, exceptTri *TriangulateTri_Tri) {
-	var queue java.Deque = java.AnyTo[java.Deque](java.Ref(java.ArrayDeque_new()))
+	var queue javaruntime.Deque = javaruntime.AnyTo[javaruntime.Deque](javaruntime.Ref(javaruntime.ArrayDeque_new()))
 	queue.Add_Object(TriangulateTri_Tri_toAny((*TriangulateTri_Tri)(unsafe.Pointer(triStart))))
 	for !queue.IsEmpty() {
 		var tri *AlgorithmHull_HullTri = AlgorithmHull_HullTri_fromAny(queue.Pop())
@@ -104,7 +104,7 @@ func AlgorithmHull_HullTri_markConnected(triStart *AlgorithmHull_HullTri, except
 		}
 	}
 }
-func AlgorithmHull_HullTri_isConnected(triList java.List, removedTri *AlgorithmHull_HullTri) bool {
+func AlgorithmHull_HullTri_isConnected(triList javaruntime.List, removedTri *AlgorithmHull_HullTri) bool {
 	if triList.Size() == int32(0) {
 		return false
 	}
@@ -189,7 +189,7 @@ func (this *AlgorithmHull_HullTri) Adjacent2VertexIndex() int32 {
 	}
 	return int32(-1)
 }
-func (this *AlgorithmHull_HullTri) IsolatedVertexIndex_List(triList java.List) int32 {
+func (this *AlgorithmHull_HullTri) IsolatedVertexIndex_List(triList javaruntime.List) int32 {
 	{
 		var i int32 = int32(0)
 		for ; i < int32(3); i++ {
@@ -219,9 +219,9 @@ func (this *AlgorithmHull_HullTri) CompareTo_Object(jp_o any) int32 {
 	var o *AlgorithmHull_HullTri = AlgorithmHull_HullTri_fromAny(jp_o)
 	_ = o
 	if this.size == o.size {
-		return (-(java.Double_compare(this.GetArea(), o.GetArea())))
+		return (-(javaruntime.Double_compare(this.GetArea(), o.GetArea())))
 	}
-	return (-(java.Double_compare(this.size, o.size)))
+	return (-(javaruntime.Double_compare(this.size, o.size)))
 }
 func (this *AlgorithmHull_HullTri) HasBoundaryTouch() bool {
 	{

@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -47,7 +47,7 @@ func Precision_PointwisePrecisionReducerTransformer_downcast(p *GeomUtil_Geometr
 		return nil
 	}
 	if p.jkind_ < 51 || p.jkind_ > 51 {
-		panic(java.ClassCastError(GeomUtil_GeometryTransformer_toAny(p), "org.locationtech.jts.precision.PointwisePrecisionReducerTransformer"))
+		panic(javaruntime.ClassCastError(GeomUtil_GeometryTransformer_toAny(p), "org.locationtech.jts.precision.PointwisePrecisionReducerTransformer"))
 	}
 	return (*Precision_PointwisePrecisionReducerTransformer)(unsafe.Pointer(p))
 }

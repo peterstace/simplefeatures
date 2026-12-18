@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -53,25 +53,25 @@ func (this *NodingSnapround_GeometryNoder) NodingSnapround_GeometryNoder_init(pm
 func (this *NodingSnapround_GeometryNoder) SetValidate_boolean(isValidityChecked bool) {
 	this.isValidityChecked = isValidityChecked
 }
-func (this *NodingSnapround_GeometryNoder) Node_Collection(geoms java.Collection) java.List {
+func (this *NodingSnapround_GeometryNoder) Node_Collection(geoms javaruntime.Collection) javaruntime.List {
 	var geom0 *Geom_Geometry = Geom_Geometry_fromAny(geoms.Iterator().Next())
 	this.geomFact = geom0.GetFactory()
-	var segStrings java.List = this.toSegmentStrings_Collection(java.AnyTo[java.Collection](this.extractLines_Collection(geoms)))
-	var sr Noding_Noder = java.AnyTo[Noding_Noder](java.Ref(NodingSnapround_SnapRoundingNoder_new(this.pm)))
-	sr.ComputeNodes_Collection(java.AnyTo[java.Collection](segStrings))
-	var nodedLines java.Collection = sr.GetNodedSubstrings()
+	var segStrings javaruntime.List = this.toSegmentStrings_Collection(javaruntime.AnyTo[javaruntime.Collection](this.extractLines_Collection(geoms)))
+	var sr Noding_Noder = javaruntime.AnyTo[Noding_Noder](javaruntime.Ref(NodingSnapround_SnapRoundingNoder_new(this.pm)))
+	sr.ComputeNodes_Collection(javaruntime.AnyTo[javaruntime.Collection](segStrings))
+	var nodedLines javaruntime.Collection = sr.GetNodedSubstrings()
 	if this.isValidityChecked {
 		var nv *Noding_NodingValidator = Noding_NodingValidator_new(nodedLines)
 		nv.CheckValid()
 	}
 	return this.toLineStrings_Collection(nodedLines)
 }
-func (this *NodingSnapround_GeometryNoder) toLineStrings_Collection(segStrings java.Collection) java.List {
-	var lines java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+func (this *NodingSnapround_GeometryNoder) toLineStrings_Collection(segStrings javaruntime.Collection) javaruntime.List {
+	var lines javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	{
-		var it java.Iterator = segStrings.Iterator()
+		var it javaruntime.Iterator = segStrings.Iterator()
 		for it.HasNext() {
-			var ss Noding_SegmentString = java.AnyTo[Noding_SegmentString](it.Next())
+			var ss Noding_SegmentString = javaruntime.AnyTo[Noding_SegmentString](it.Next())
 			if ss.Size() < int32(2) {
 				continue
 			}
@@ -80,25 +80,25 @@ func (this *NodingSnapround_GeometryNoder) toLineStrings_Collection(segStrings j
 	}
 	return lines
 }
-func (this *NodingSnapround_GeometryNoder) extractLines_Collection(geoms java.Collection) java.List {
-	var lines java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
-	var lce *GeomUtil_LinearComponentExtracter = GeomUtil_LinearComponentExtracter_new_Collection(java.AnyTo[java.Collection](lines))
+func (this *NodingSnapround_GeometryNoder) extractLines_Collection(geoms javaruntime.Collection) javaruntime.List {
+	var lines javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
+	var lce *GeomUtil_LinearComponentExtracter = GeomUtil_LinearComponentExtracter_new_Collection(javaruntime.AnyTo[javaruntime.Collection](lines))
 	{
-		var it java.Iterator = geoms.Iterator()
+		var it javaruntime.Iterator = geoms.Iterator()
 		for it.HasNext() {
 			var geom *Geom_Geometry = Geom_Geometry_fromAny(it.Next())
-			geom.Apply_GeometryComponentFilter(java.AnyTo[Geom_GeometryComponentFilter](java.Ref(lce)))
+			geom.Apply_GeometryComponentFilter(javaruntime.AnyTo[Geom_GeometryComponentFilter](javaruntime.Ref(lce)))
 		}
 	}
 	return lines
 }
-func (this *NodingSnapround_GeometryNoder) toSegmentStrings_Collection(lines java.Collection) java.List {
-	var segStrings java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+func (this *NodingSnapround_GeometryNoder) toSegmentStrings_Collection(lines javaruntime.Collection) javaruntime.List {
+	var segStrings javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	{
-		var it java.Iterator = lines.Iterator()
+		var it javaruntime.Iterator = lines.Iterator()
 		for it.HasNext() {
 			var line *Geom_LineString = Geom_LineString_fromAny(it.Next())
-			segStrings.Add_Object(java.Ref(Noding_NodedSegmentString_new_CoordinateArr_Object(line.GetCoordinates_impl(), nil)))
+			segStrings.Add_Object(javaruntime.Ref(Noding_NodedSegmentString_new_CoordinateArr_Object(line.GetCoordinates_impl(), nil)))
 		}
 	}
 	return segStrings

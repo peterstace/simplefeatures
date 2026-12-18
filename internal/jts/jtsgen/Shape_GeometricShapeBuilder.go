@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -45,7 +45,7 @@ func Shape_GeometricShapeBuilder_downcast(p *Shape_GeometricShapeBuilder) *Shape
 		return nil
 	}
 	if p.jkind_ < 180 || p.jkind_ > 186 {
-		panic(java.ClassCastError(Shape_GeometricShapeBuilder_toAny(p), "org.locationtech.jts.shape.GeometricShapeBuilder"))
+		panic(javaruntime.ClassCastError(Shape_GeometricShapeBuilder_toAny(p), "org.locationtech.jts.shape.GeometricShapeBuilder"))
 	}
 	return (*Shape_GeometricShapeBuilder)(unsafe.Pointer(p))
 }
@@ -86,7 +86,7 @@ func (this *Shape_GeometricShapeBuilder) GetCentre() *Geom_Coordinate {
 	return this.extent.Centre()
 }
 func (this *Shape_GeometricShapeBuilder) GetDiameter() float64 {
-	return java.Math_min_double_double(this.extent.GetHeight(), this.extent.GetWidth())
+	return javaruntime.Math_min_double_double(this.extent.GetHeight(), this.extent.GetWidth())
 }
 func (this *Shape_GeometricShapeBuilder) GetRadius() float64 {
 	return (this.GetDiameter() / float64(int32(2)))
@@ -133,5 +133,5 @@ func (this *Shape_GeometricShapeBuilder) GetGeometry() *Geom_Geometry {
 	case 186:
 		return (*ShapeRandom_RandomPointsInGridBuilder)(unsafe.Pointer(this)).GetGeometry_impl()
 	}
-	panic(java.AbstractMethodError("org.locationtech.jts.shape.GeometricShapeBuilder.GetGeometry"))
+	panic(javaruntime.AbstractMethodError("org.locationtech.jts.shape.GeometricShapeBuilder.GetGeometry"))
 }

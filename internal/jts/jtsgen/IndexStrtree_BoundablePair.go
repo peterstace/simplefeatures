@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.index.strtree.BoundablePair
@@ -89,7 +89,7 @@ func (this *IndexStrtree_BoundablePair) CompareTo_Object(o any) int32 {
 func (this *IndexStrtree_BoundablePair) IsLeaves() bool {
 	return (!(IndexStrtree_BoundablePair_isComposite(this.boundable1) || IndexStrtree_BoundablePair_isComposite(this.boundable2)))
 }
-func (this *IndexStrtree_BoundablePair) ExpandToQueue_PriorityQueue_double(priQ *java.PriorityQueue, minDistance float64) {
+func (this *IndexStrtree_BoundablePair) ExpandToQueue_PriorityQueue_double(priQ *javaruntime.PriorityQueue, minDistance float64) {
 	var isComp1 bool = IndexStrtree_BoundablePair_isComposite(this.boundable1)
 	var isComp2 bool = IndexStrtree_BoundablePair_isComposite(this.boundable2)
 	if isComp1 && isComp2 {
@@ -111,14 +111,14 @@ func (this *IndexStrtree_BoundablePair) ExpandToQueue_PriorityQueue_double(priQ 
 			}
 		}
 	}
-	panic(java.Ref(java.IllegalArgumentException_new_String(jlit_177)))
+	panic(javaruntime.Ref(javaruntime.IllegalArgumentException_new_String(jlit_177)))
 }
-func (this *IndexStrtree_BoundablePair) expand_Boundable_Boundable_boolean_PriorityQueue_double(bndComposite IndexStrtree_Boundable, bndOther IndexStrtree_Boundable, isFlipped bool, priQ *java.PriorityQueue, minDistance float64) {
-	var children java.List = (IndexStrtree_AbstractNode_fromAny(bndComposite)).GetChildBoundables()
+func (this *IndexStrtree_BoundablePair) expand_Boundable_Boundable_boolean_PriorityQueue_double(bndComposite IndexStrtree_Boundable, bndOther IndexStrtree_Boundable, isFlipped bool, priQ *javaruntime.PriorityQueue, minDistance float64) {
+	var children javaruntime.List = (IndexStrtree_AbstractNode_fromAny(bndComposite)).GetChildBoundables()
 	{
-		var i java.Iterator = children.Iterator()
+		var i javaruntime.Iterator = children.Iterator()
 		for i.HasNext() {
-			var child IndexStrtree_Boundable = java.AnyTo[IndexStrtree_Boundable](i.Next())
+			var child IndexStrtree_Boundable = javaruntime.AnyTo[IndexStrtree_Boundable](i.Next())
 			var bp *IndexStrtree_BoundablePair
 			if isFlipped {
 				bp = IndexStrtree_BoundablePair_new(bndOther, child, this.itemDistance)
@@ -126,7 +126,7 @@ func (this *IndexStrtree_BoundablePair) expand_Boundable_Boundable_boolean_Prior
 				bp = IndexStrtree_BoundablePair_new(child, bndOther, this.itemDistance)
 			}
 			if bp.GetDistance() < minDistance {
-				priQ.Add_Object(java.Ref(bp))
+				priQ.Add_Object(javaruntime.Ref(bp))
 			}
 		}
 	}

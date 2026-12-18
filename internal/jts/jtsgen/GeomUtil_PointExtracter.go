@@ -3,14 +3,14 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
 // org.locationtech.jts.geom.util.PointExtracter
 type GeomUtil_PointExtracter struct {
 	jhash_ int32
-	pts    java.List
+	pts    javaruntime.List
 }
 
 func (this *GeomUtil_PointExtracter) JClass_GeomUtil_PointExtracter() *GeomUtil_PointExtracter {
@@ -38,30 +38,30 @@ func GeomUtil_PointExtracter_isInstance(o any) bool {
 	})
 	return ok
 }
-func GeomUtil_PointExtracter_new(pts java.List) *GeomUtil_PointExtracter {
+func GeomUtil_PointExtracter_new(pts javaruntime.List) *GeomUtil_PointExtracter {
 	this := &GeomUtil_PointExtracter{}
 	this.GeomUtil_PointExtracter_init(pts)
 	return this
 }
-func (this *GeomUtil_PointExtracter) GeomUtil_PointExtracter_init(pts java.List) {
+func (this *GeomUtil_PointExtracter) GeomUtil_PointExtracter_init(pts javaruntime.List) {
 
 	this.pts = pts
 }
-func GeomUtil_PointExtracter_getPoints_Geometry_List(geom *Geom_Geometry, list java.List) java.List {
+func GeomUtil_PointExtracter_getPoints_Geometry_List(geom *Geom_Geometry, list javaruntime.List) javaruntime.List {
 	if Geom_Point_isKind((*Geom_Geometry)(unsafe.Pointer(geom))) {
 		list.Add_Object(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(geom))))
 	} else {
 		if Geom_GeometryCollection_isKind((*Geom_Geometry)(unsafe.Pointer(geom))) {
-			geom.Apply_GeometryFilter(java.AnyTo[Geom_GeometryFilter](java.Ref(GeomUtil_PointExtracter_new(list))))
+			geom.Apply_GeometryFilter(javaruntime.AnyTo[Geom_GeometryFilter](javaruntime.Ref(GeomUtil_PointExtracter_new(list))))
 		}
 	}
 	return list
 }
-func GeomUtil_PointExtracter_getPoints_Geometry(geom *Geom_Geometry) java.List {
+func GeomUtil_PointExtracter_getPoints_Geometry(geom *Geom_Geometry) javaruntime.List {
 	if Geom_Point_isKind((*Geom_Geometry)(unsafe.Pointer(geom))) {
-		return java.Collections_singletonList(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(geom))))
+		return javaruntime.Collections_singletonList(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(geom))))
 	}
-	return GeomUtil_PointExtracter_getPoints_Geometry_List(geom, java.AnyTo[java.List](java.Ref(java.ArrayList_new())))
+	return GeomUtil_PointExtracter_getPoints_Geometry_List(geom, javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new())))
 }
 func (this *GeomUtil_PointExtracter) Filter_Geometry(geom *Geom_Geometry) {
 	if Geom_Point_isKind((*Geom_Geometry)(unsafe.Pointer(geom))) {

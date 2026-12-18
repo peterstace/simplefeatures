@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"sync/atomic"
 	"unsafe"
 )
@@ -15,8 +15,8 @@ type OperationValid_PolygonRing struct {
 	shell        *OperationValid_PolygonRing
 	ring         *Geom_LinearRing
 	touchSetRoot *OperationValid_PolygonRing
-	touches      java.AtomicRef[java.Map]
-	selfNodes    atomic.Pointer[java.ArrayList]
+	touches      javaruntime.AtomicRef[javaruntime.Map]
+	selfNodes    atomic.Pointer[javaruntime.ArrayList]
 }
 
 func (this *OperationValid_PolygonRing) JClass_OperationValid_PolygonRing() *OperationValid_PolygonRing {
@@ -95,7 +95,7 @@ func OperationValid_PolygonRing_addTouch(ring0 *OperationValid_PolygonRing, ring
 	ring1.addTouch_PolygonRing_Coordinate(ring0, pt)
 	return false
 }
-func OperationValid_PolygonRing_findHoleCycleLocation(polyRings java.List) *Geom_Coordinate {
+func OperationValid_PolygonRing_findHoleCycleLocation(polyRings javaruntime.List) *Geom_Coordinate {
 	for jt0 := polyRings.Iterator(); jt0.HasNext(); {
 		var polyRing *OperationValid_PolygonRing = OperationValid_PolygonRing_fromAny(jt0.Next())
 		if !polyRing.isInTouchSet() {
@@ -107,7 +107,7 @@ func OperationValid_PolygonRing_findHoleCycleLocation(polyRings java.List) *Geom
 	}
 	return nil
 }
-func OperationValid_PolygonRing_findInteriorSelfNode(polyRings java.List) *Geom_Coordinate {
+func OperationValid_PolygonRing_findInteriorSelfNode(polyRings javaruntime.List) *Geom_Coordinate {
 	for jt0 := polyRings.Iterator(); jt0.HasNext(); {
 		var polyRing *OperationValid_PolygonRing = OperationValid_PolygonRing_fromAny(jt0.Next())
 		var interiorSelfNode *Geom_Coordinate = polyRing.FindInteriorSelfNode()
@@ -117,11 +117,11 @@ func OperationValid_PolygonRing_findInteriorSelfNode(polyRings java.List) *Geom_
 	}
 	return nil
 }
-func OperationValid_PolygonRing_init(root *OperationValid_PolygonRing, touchStack java.Deque) {
+func OperationValid_PolygonRing_init(root *OperationValid_PolygonRing, touchStack javaruntime.Deque) {
 	for jt0 := root.getTouches().Iterator(); jt0.HasNext(); {
 		var touch *OperationValid_PolygonRingTouch = OperationValid_PolygonRingTouch_fromAny(jt0.Next())
 		touch.GetRing().setTouchSetRoot_PolygonRing(root)
-		touchStack.Push_Object(java.Ref(touch))
+		touchStack.Push_Object(javaruntime.Ref(touch))
 	}
 }
 func (this *OperationValid_PolygonRing) IsSamePolygon_PolygonRing(ring *OperationValid_PolygonRing) bool {
@@ -142,23 +142,23 @@ func (this *OperationValid_PolygonRing) getTouchSetRoot() *OperationValid_Polygo
 func (this *OperationValid_PolygonRing) hasTouches() bool {
 	return ((this.touches.Load() != nil) && (!this.touches.Load().IsEmpty()))
 }
-func (this *OperationValid_PolygonRing) getTouches() java.Collection {
+func (this *OperationValid_PolygonRing) getTouches() javaruntime.Collection {
 	return this.touches.Load().Values()
 }
 func (this *OperationValid_PolygonRing) addTouch_PolygonRing_Coordinate(ring *OperationValid_PolygonRing, pt *Geom_Coordinate) {
 	if this.touches.Load() == nil {
-		this.touches.Store(java.AnyTo[java.Map](java.Ref(java.HashMap_new())))
+		this.touches.Store(javaruntime.AnyTo[javaruntime.Map](javaruntime.Ref(javaruntime.HashMap_new())))
 	}
 	var touch *OperationValid_PolygonRingTouch = OperationValid_PolygonRingTouch_fromAny(this.touches.Load().Get_Object(any(int32(ring.id))))
 	if touch == nil {
-		this.touches.Load().Put_Object_Object(any(int32(ring.id)), java.Ref(OperationValid_PolygonRingTouch_new(ring, pt)))
+		this.touches.Load().Put_Object_Object(any(int32(ring.id)), javaruntime.Ref(OperationValid_PolygonRingTouch_new(ring, pt)))
 	}
 }
 func (this *OperationValid_PolygonRing) AddSelfTouch_Coordinate_Coordinate_Coordinate_Coordinate_Coordinate(origin *Geom_Coordinate, e00 *Geom_Coordinate, e01 *Geom_Coordinate, e10 *Geom_Coordinate, e11 *Geom_Coordinate) {
 	if this.selfNodes.Load() == nil {
-		this.selfNodes.Store(java.ArrayList_new())
+		this.selfNodes.Store(javaruntime.ArrayList_new())
 	}
-	this.selfNodes.Load().Add_Object(java.Ref(OperationValid_PolygonRingSelfNode_new(origin, e00, e01, e10, e11)))
+	this.selfNodes.Load().Add_Object(javaruntime.Ref(OperationValid_PolygonRingSelfNode_new(origin, e00, e01, e10, e11)))
 }
 func (this *OperationValid_PolygonRing) isOnlyTouch_PolygonRing_Coordinate(ring *OperationValid_PolygonRing, pt *Geom_Coordinate) bool {
 	if this.touches.Load() == nil {
@@ -179,7 +179,7 @@ func (this *OperationValid_PolygonRing) findHoleCycleLocation() *Geom_Coordinate
 	if !this.hasTouches() {
 		return nil
 	}
-	var touchStack java.Deque = java.AnyTo[java.Deque](java.Ref(java.ArrayDeque_new()))
+	var touchStack javaruntime.Deque = javaruntime.AnyTo[javaruntime.Deque](javaruntime.Ref(javaruntime.ArrayDeque_new()))
 	OperationValid_PolygonRing_init(root, touchStack)
 	for !touchStack.IsEmpty() {
 		var touch *OperationValid_PolygonRingTouch = OperationValid_PolygonRingTouch_fromAny(touchStack.Pop())
@@ -190,7 +190,7 @@ func (this *OperationValid_PolygonRing) findHoleCycleLocation() *Geom_Coordinate
 	}
 	return nil
 }
-func (this *OperationValid_PolygonRing) scanForHoleCycle_PolygonRingTouch_PolygonRing_Deque(currentTouch *OperationValid_PolygonRingTouch, root *OperationValid_PolygonRing, touchStack java.Deque) *Geom_Coordinate {
+func (this *OperationValid_PolygonRing) scanForHoleCycle_PolygonRingTouch_PolygonRing_Deque(currentTouch *OperationValid_PolygonRingTouch, root *OperationValid_PolygonRing, touchStack javaruntime.Deque) *Geom_Coordinate {
 	var ring *OperationValid_PolygonRing = currentTouch.GetRing()
 	var currentPt *Geom_Coordinate = currentTouch.GetCoordinate()
 	for jt0 := ring.getTouches().Iterator(); jt0.HasNext(); {
@@ -203,7 +203,7 @@ func (this *OperationValid_PolygonRing) scanForHoleCycle_PolygonRingTouch_Polygo
 			return touch.GetCoordinate()
 		}
 		touchRing.setTouchSetRoot_PolygonRing(root)
-		touchStack.Push_Object(java.Ref(touch))
+		touchStack.Push_Object(javaruntime.Ref(touch))
 	}
 	return nil
 }
@@ -221,7 +221,7 @@ func (this *OperationValid_PolygonRing) FindInteriorSelfNode() *Geom_Coordinate 
 	}
 	return nil
 }
-func (this *OperationValid_PolygonRing) ToString() *java.String {
+func (this *OperationValid_PolygonRing) ToString() *javaruntime.String {
 	return this.ring.ToString()
 }
 

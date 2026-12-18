@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -47,18 +47,18 @@ func Coverage_TPVWSimplifierTest_downcast(p *Testjts_GeometryTestCase) *Coverage
 		return nil
 	}
 	if p.jkind_ < 225 || p.jkind_ > 225 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.coverage.TPVWSimplifierTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.coverage.TPVWSimplifierTest"))
 	}
 	return (*Coverage_TPVWSimplifierTest)(unsafe.Pointer(p))
 }
-func Coverage_TPVWSimplifierTest_new(name *java.String) *Coverage_TPVWSimplifierTest {
+func Coverage_TPVWSimplifierTest_new(name *javaruntime.String) *Coverage_TPVWSimplifierTest {
 	this := &Coverage_TPVWSimplifierTest{}
 	this.jkind_ = 225
 	this.JSetSelf(this)
 	this.Coverage_TPVWSimplifierTest_init(name)
 	return this
 }
-func (this *Coverage_TPVWSimplifierTest) Coverage_TPVWSimplifierTest_init(name *java.String) {
+func (this *Coverage_TPVWSimplifierTest) Coverage_TPVWSimplifierTest_init(name *javaruntime.String) {
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func Coverage_TPVWSimplifierTest_createResult(edges []*Coverage_TPVWSimplifier_Edge, geomFactory *Geom_GeometryFactory) *Geom_MultiLineString {
@@ -87,16 +87,16 @@ func (this *Coverage_TPVWSimplifierTest) TestNoFreeRing() {
 func (this *Coverage_TPVWSimplifierTest) TestConstraint() {
 	this.checkSimplify_String_intArr_String_double_String(jlit_1473, []int32{}, jlit_1474, float64(int32(1)), jlit_1475)
 }
-func (this *Coverage_TPVWSimplifierTest) checkNoop_String_double(wkt *java.String, tolerance float64) {
+func (this *Coverage_TPVWSimplifierTest) checkNoop_String_double(wkt *javaruntime.String, tolerance float64) {
 	this.checkSimplify_String_intArr_String_double_String(wkt, nil, nil, tolerance, wkt)
 }
-func (this *Coverage_TPVWSimplifierTest) checkSimplify_String_double_String(wkt *java.String, tolerance float64, wktExpected *java.String) {
+func (this *Coverage_TPVWSimplifierTest) checkSimplify_String_double_String(wkt *javaruntime.String, tolerance float64, wktExpected *javaruntime.String) {
 	this.checkSimplify_String_intArr_String_double_String(wkt, nil, nil, tolerance, wktExpected)
 }
-func (this *Coverage_TPVWSimplifierTest) checkSimplify_String_intArr_double_String(wkt *java.String, freeRingIndex []int32, tolerance float64, wktExpected *java.String) {
+func (this *Coverage_TPVWSimplifierTest) checkSimplify_String_intArr_double_String(wkt *javaruntime.String, freeRingIndex []int32, tolerance float64, wktExpected *javaruntime.String) {
 	this.checkSimplify_String_intArr_String_double_String(wkt, freeRingIndex, nil, tolerance, wktExpected)
 }
-func (this *Coverage_TPVWSimplifierTest) checkSimplify_String_intArr_String_double_String(wkt *java.String, freeRingIndex []int32, wktConstraints *java.String, tolerance float64, wktExpected *java.String) {
+func (this *Coverage_TPVWSimplifierTest) checkSimplify_String_intArr_String_double_String(wkt *javaruntime.String, freeRingIndex []int32, wktConstraints *javaruntime.String, tolerance float64, wktExpected *javaruntime.String) {
 	var edges []*Coverage_TPVWSimplifier_Edge = this.createEdges_String_intArr_String_double(wkt, freeRingIndex, wktConstraints, tolerance)
 	var cornerArea *Coverage_CornerArea = Coverage_CornerArea_new()
 	Coverage_TPVWSimplifier_simplify(edges, cornerArea, float64(1.0))
@@ -104,16 +104,16 @@ func (this *Coverage_TPVWSimplifierTest) checkSimplify_String_intArr_String_doub
 	var actual *Geom_MultiLineString = Coverage_TPVWSimplifierTest_createResult(edges, expected.GetFactory())
 	this.CheckEqual_Geometry_Geometry(expected, (*Geom_Geometry)(unsafe.Pointer(actual)))
 }
-func (this *Coverage_TPVWSimplifierTest) createEdges_String_intArr_String_double(wkt *java.String, freeRingIndex []int32, wktConstraints *java.String, tolerance float64) []*Coverage_TPVWSimplifier_Edge {
-	var edgeList java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+func (this *Coverage_TPVWSimplifierTest) createEdges_String_intArr_String_double(wkt *javaruntime.String, freeRingIndex []int32, wktConstraints *javaruntime.String, tolerance float64) []*Coverage_TPVWSimplifier_Edge {
+	var edgeList javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	this.addEdges_String_intArr_double_List(wkt, freeRingIndex, tolerance, edgeList)
 	if wktConstraints != nil {
 		this.addEdges_String_intArr_double_List(wktConstraints, nil, float64(0.0), edgeList)
 	}
-	var edges []*Coverage_TPVWSimplifier_Edge = java.AnyTo[[]*Coverage_TPVWSimplifier_Edge](edgeList.ToArray_ObjectArr(java.ArrRef(make([]*Coverage_TPVWSimplifier_Edge, int32(0)))))
+	var edges []*Coverage_TPVWSimplifier_Edge = javaruntime.AnyTo[[]*Coverage_TPVWSimplifier_Edge](edgeList.ToArray_ObjectArr(javaruntime.ArrRef(make([]*Coverage_TPVWSimplifier_Edge, int32(0)))))
 	return edges
 }
-func (this *Coverage_TPVWSimplifierTest) addEdges_String_intArr_double_List(wkt *java.String, freeRings []int32, tolerance float64, edges java.List) {
+func (this *Coverage_TPVWSimplifierTest) addEdges_String_intArr_double_List(wkt *javaruntime.String, freeRings []int32, tolerance float64, edges javaruntime.List) {
 	var lines *Geom_MultiLineString = Geom_MultiLineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.Read_String(wkt))))
 	{
 		var i int32 = int32(0)
@@ -127,7 +127,7 @@ func (this *Coverage_TPVWSimplifierTest) addEdges_String_intArr_double_List(wkt 
 				return this.hasIndex_intArr_int(freeRings, i)
 			}()
 			var edge *Coverage_TPVWSimplifier_Edge = Coverage_TPVWSimplifier_Edge_new(line.GetCoordinates_impl(), tolerance, isFreeRing, isRemovable)
-			edges.Add_Object(java.Ref(edge))
+			edges.Add_Object(javaruntime.Ref(edge))
 		}
 	}
 }

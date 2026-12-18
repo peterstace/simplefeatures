@@ -333,8 +333,8 @@ final class Body {
                 case JCLASS, JIFACE -> iter = recv + ".Iterator()";
                 default -> throw new Unsupported("enhanced for over " + it);
             }
-            tr.requireMethod("java.Iterator", "HasNext");
-            tr.requireMethod("java.Iterator", "Next");
+            tr.requireMethod("javaruntime.Iterator", "HasNext");
+            tr.requireMethod("javaruntime.Iterator", "Next");
             String t = tmp();
             w("for " + t + " := " + iter + "; " + t + ".HasNext(); {");
             String n = declareLocal(v);
@@ -365,7 +365,7 @@ final class Body {
             }
         }
         if (isEnum) {
-            tr.requireMethod("java.Enum", "Ordinal");
+            tr.requireMethod("javaruntime.Enum", "Ordinal");
             w("switch " + expr(sw.selector) + ".Ordinal() {");
         } else {
             w("switch " + expr(sw.selector) + " {");
@@ -519,17 +519,17 @@ final class Body {
         if (r.kind() == Translator.Kind.JCLASS && r.info().root.hasMonitor) {
             return "(&" + expr(e) + ".jmon_)";
         }
-        return tr.requireFunc("java.MonitorOf") + "(" + exprTo(e, model.syms.objectType) + ")";
+        return tr.requireFunc("javaruntime.MonitorOf") + "(" + exprTo(e, model.syms.objectType) + ")";
     }
 
     /**
      * A try statement. rawFinally is Go code to run as the finally block when finalizer is
-     * null. With resource set, rawFinally closes a resource, which java.TryResource does in
-     * place of java.Try.
+     * null. With resource set, rawFinally closes a resource, which javaruntime.TryResource does in
+     * place of javaruntime.Try.
      */
     private void tryStmt(Runnable tryBody, List<JCCatch> catchers, JCBlock finalizer, String rawFinally,
             boolean resource) {
-        tr.requireFunc(resource ? "java.TryResource" : "java.Try");
+        tr.requireFunc(resource ? "javaruntime.TryResource" : "javaruntime.Try");
         Set<Integer> flows = new HashSet<>();
         tryFlows.push(flows);
         closureDepth++;
@@ -591,8 +591,8 @@ final class Body {
         tryFlows.pop();
         out.append(saved);
         String call = resource
-                ? "java.TryResource(" + body + ", func() { " + rawFinally + " })"
-                : "java.Try(" + body + ", " + catcher + ", " + fin + ")";
+                ? "javaruntime.TryResource(" + body + ", func() { " + rawFinally + " })"
+                : "javaruntime.Try(" + body + ", " + catcher + ", " + fin + ")";
         if (flows.isEmpty()) {
             w(call);
             return;
@@ -694,7 +694,7 @@ final class Body {
         Type res = op.type.getReturnType();
         JCTree.Tag tag = a.getTag().noAssignOp();
         if (tag == JCTree.Tag.PLUS && tr.isString(res)) {
-            return "java.Concat(" + strOf(lv, a.lhs.type) + ", " + strOf(expr(a.rhs), a.rhs.type) + ")";
+            return "javaruntime.Concat(" + strOf(lv, a.lhs.type) + ", " + strOf(expr(a.rhs), a.rhs.type) + ")";
         }
         List<Type> pt = op.type.getParameterTypes();
         String l = tr.conv(lv, a.lhs.type, pt.get(0));
@@ -911,8 +911,8 @@ final class Body {
                     return "func() " + tr.goType(a.lhs.type) + " { " + t + " := " + exprTo(a.rhs, a.lhs.type)
                             + "; " + at + ".Store(" + t + "); return " + t + " }()";
                 }
-                tr.requireFunc("java.Assign");
-                return "java.Assign(&" + lvalue(a.lhs) + ", " + exprTo(a.rhs, a.lhs.type) + ")";
+                tr.requireFunc("javaruntime.Assign");
+                return "javaruntime.Assign(&" + lvalue(a.lhs) + ", " + exprTo(a.rhs, a.lhs.type) + ")";
             }
             case JCAssignOp a: {
                 String lv = lvalue(a.lhs);
@@ -1010,7 +1010,7 @@ final class Body {
             } else {
                 name = ((ClassSymbol) ct.tsym).flatname.toString();
             }
-            return tr.requireFunc("java.ClassOf") + "(" + Translator.goQuote(name) + ")";
+            return tr.requireFunc("javaruntime.ClassOf") + "(" + Translator.goQuote(name) + ")";
         }
         if (fa.name == model.names.length && fa.selected.type.hasTag(TypeTag.ARRAY)) {
             return "int32(len(" + expr(fa.selected) + "))";
@@ -1205,11 +1205,11 @@ final class Body {
                 return recv + "." + n + "(" + args + ")";
             case ANY: {
                 String owner = m.owner.name.toString();
-                String f = tr.requireFunc("java." + owner + "_" + n);
+                String f = tr.requireFunc("javaruntime." + owner + "_" + n);
                 return f + "(" + recv + (a.isEmpty() ? "" : ", " + args) + ")";
             }
             case STRING:
-                tr.requireMethod("java.String", n);
+                tr.requireMethod("javaruntime.String", n);
                 return recv + "." + n + "(" + args + ")";
             case RTCLASS:
             case RTIFACE:
@@ -1222,15 +1222,15 @@ final class Body {
                         && !tr.rt.hasMethod(r.go().replace("*", ""), n)) {
                     // A JDK default method that the runtime's Go type lacks is
                     // a function taking the receiver.
-                    String f = tr.requireFunc("java." + root.owner.name + "_default_" + n);
+                    String f = tr.requireFunc("javaruntime." + root.owner.name + "_default_" + n);
                     return f + "(" + tr.toAny(recv, r) + (a.isEmpty() ? "" : ", " + args) + ")";
                 }
                 tr.requireMethod(r.go().replace("*", ""), n);
                 return recv + "." + n + "(" + args + ")";
             case ARRAY:
                 if (m.name.contentEquals("clone")) {
-                    tr.requireFunc("java.CloneSlice");
-                    return "java.CloneSlice(" + recv + ")";
+                    tr.requireFunc("javaruntime.CloneSlice");
+                    return "javaruntime.CloneSlice(" + recv + ")";
                 }
                 return objectImpl(n, tr.toAny(recv, r), a);
             default:
@@ -1239,12 +1239,12 @@ final class Body {
     }
 
     private String objectImpl(String n, String recvAny, List<String> a) {
-        String f = tr.requireFunc("java.ObjectImpl_" + n);
+        String f = tr.requireFunc("javaruntime.ObjectImpl_" + n);
         return f + "(" + recvAny + (a.isEmpty() ? "" : ", " + String.join(", ", a)) + ")";
     }
 
     private String objectDynamic(String n, String recvAny, List<String> a) {
-        String f = tr.requireFunc("java.Object_" + n);
+        String f = tr.requireFunc("javaruntime.Object_" + n);
         return f + "(" + recvAny + (a.isEmpty() ? "" : ", " + String.join(", ", a)) + ")";
     }
 
@@ -1383,7 +1383,7 @@ final class Body {
         for (int i = 0; i < na.dims.size(); i++) {
             inner = ((Type.ArrayType) inner).elemtype;
         }
-        String f = tr.requireFunc("java.NewArray" + na.dims.size());
+        String f = tr.requireFunc("javaruntime.NewArray" + na.dims.size());
         StringJoiner sj = new StringJoiner(", ", f + "[" + tr.goType(inner) + "](", ")");
         for (JCExpression d : na.dims) {
             sj.add(exprTo(d, model.syms.intType));
@@ -1496,10 +1496,10 @@ final class Body {
             case PREINC, PREDEC, POSTINC, POSTDEC: {
                 checkIncType(u.arg.type);
                 String f = switch (u.getTag()) {
-                    case PREINC -> "java.PreInc";
-                    case PREDEC -> "java.PreDec";
-                    case POSTINC -> "java.PostInc";
-                    default -> "java.PostDec";
+                    case PREINC -> "javaruntime.PreInc";
+                    case PREDEC -> "javaruntime.PreDec";
+                    case POSTINC -> "javaruntime.PostInc";
+                    default -> "javaruntime.PostDec";
                 };
                 tr.requireFunc(f);
                 return f + "(&" + lvalue(u.arg) + ")";
@@ -1575,12 +1575,12 @@ final class Body {
                 return "int32(uint32(" + l + ") >> (" + r + " & 31))";
             case BITAND:
                 if (res.hasTag(TypeTag.BOOLEAN)) {
-                    return tr.requireFunc("java.BoolAnd") + "(" + l + ", " + r + ")";
+                    return tr.requireFunc("javaruntime.BoolAnd") + "(" + l + ", " + r + ")";
                 }
                 return "(" + l + " & " + r + ")";
             case BITOR:
                 if (res.hasTag(TypeTag.BOOLEAN)) {
-                    return tr.requireFunc("java.BoolOr") + "(" + l + ", " + r + ")";
+                    return tr.requireFunc("javaruntime.BoolOr") + "(" + l + ", " + r + ")";
                 }
                 return "(" + l + " | " + r + ")";
             case BITXOR:
@@ -1626,14 +1626,15 @@ final class Body {
             return "(" + expr(b.lhs) + op + expr(b.rhs) + ")";
         }
         // Go's == panics on interfaces holding slices (Java arrays).
-        String same = tr.requireFunc("java.Same") + "(" + tr.toAny(expr(b.lhs), l) + ", " + tr.toAny(expr(b.rhs), r) + ")";
+        String same = tr.requireFunc("javaruntime.Same") + "(" + tr.toAny(expr(b.lhs), l) + ", "
+                + tr.toAny(expr(b.rhs), r) + ")";
         return eq ? same : "(!" + same + ")";
     }
 
     private String concat(JCBinary b) {
         List<JCExpression> parts = new ArrayList<>();
         flattenConcat(b, parts);
-        StringJoiner sj = new StringJoiner(", ", tr.requireFunc("java.Concat") + "(", ")");
+        StringJoiner sj = new StringJoiner(", ", tr.requireFunc("javaruntime.Concat") + "(", ")");
         for (JCExpression p : parts) {
             sj.add(strOf(expr(p), p.type));
         }
@@ -1652,14 +1653,14 @@ final class Body {
 
     String strOf(String e, Type t) {
         return switch (t.getTag()) {
-            case CHAR -> tr.requireFunc("java.StrOfChar") + "(" + e + ")";
-            case BYTE, SHORT, INT -> tr.requireFunc("java.StrOfInt") + "(int32(" + e + "))";
-            case LONG -> tr.requireFunc("java.StrOfLong") + "(" + e + ")";
-            case FLOAT -> tr.requireFunc("java.StrOfFloat") + "(" + e + ")";
-            case DOUBLE -> tr.requireFunc("java.StrOfDouble") + "(" + e + ")";
-            case BOOLEAN -> tr.requireFunc("java.StrOfBool") + "(" + e + ")";
+            case CHAR -> tr.requireFunc("javaruntime.StrOfChar") + "(" + e + ")";
+            case BYTE, SHORT, INT -> tr.requireFunc("javaruntime.StrOfInt") + "(int32(" + e + "))";
+            case LONG -> tr.requireFunc("javaruntime.StrOfLong") + "(" + e + ")";
+            case FLOAT -> tr.requireFunc("javaruntime.StrOfFloat") + "(" + e + ")";
+            case DOUBLE -> tr.requireFunc("javaruntime.StrOfDouble") + "(" + e + ")";
+            case BOOLEAN -> tr.requireFunc("javaruntime.StrOfBool") + "(" + e + ")";
             case BOT -> tr.literal("null");
-            default -> tr.isString(t) ? e : tr.requireFunc("java.StrOfObject") + "(" + tr.toAny(e, t) + ")";
+            default -> tr.isString(t) ? e : tr.requireFunc("javaruntime.StrOfObject") + "(" + tr.toAny(e, t) + ")";
         };
     }
 
@@ -1676,14 +1677,14 @@ final class Body {
             case RTIFACE:
             case STRING:
             case ARRAY:
-                tr.requireFunc("java.InstanceOf");
-                return "java.InstanceOf[" + t.go() + "](" + tr.toAny(e, f) + ")";
+                tr.requireFunc("javaruntime.InstanceOf");
+                return "javaruntime.InstanceOf[" + t.go() + "](" + tr.toAny(e, f) + ")";
             case RTCLASS: {
                 String q = t.go().substring(1);
                 return tr.requireFunc(q + "_isInstance") + "(" + tr.toAny(e, f) + ")";
             }
             case ANY: {
-                String q = "java." + model.types.erasure(target).tsym.name + "_isInstance";
+                String q = "javaruntime." + model.types.erasure(target).tsym.name + "_isInstance";
                 return tr.requireFunc(q) + "(" + tr.toAny(e, f) + ")";
             }
             default:

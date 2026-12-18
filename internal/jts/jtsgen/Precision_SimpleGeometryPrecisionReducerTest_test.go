@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 )
@@ -42,13 +42,13 @@ func Precision_SimpleGeometryPrecisionReducerTest_isInstance(o any) bool {
 	})
 	return ok
 }
-func Precision_SimpleGeometryPrecisionReducerTest_new(name *java.String) *Precision_SimpleGeometryPrecisionReducerTest {
+func Precision_SimpleGeometryPrecisionReducerTest_new(name *javaruntime.String) *Precision_SimpleGeometryPrecisionReducerTest {
 	this := &Precision_SimpleGeometryPrecisionReducerTest{}
 	this.JSetSelf(this)
 	this.Precision_SimpleGeometryPrecisionReducerTest_init(name)
 	return this
 }
-func (this *Precision_SimpleGeometryPrecisionReducerTest) Precision_SimpleGeometryPrecisionReducerTest_init(name *java.String) {
+func (this *Precision_SimpleGeometryPrecisionReducerTest) Precision_SimpleGeometryPrecisionReducerTest_init(name *javaruntime.String) {
 	this.pmFloat = Geom_PrecisionModel_new()
 	this.pmFixed1 = Geom_PrecisionModel_new_double(float64(int32(1)))
 	this.reducer = Precision_SimpleGeometryPrecisionReducer_new(this.pmFixed1)

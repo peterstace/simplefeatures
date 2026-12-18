@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -12,7 +12,7 @@ type OperationOverlayng_IntersectionPointBuilder struct {
 	jhash_               int32
 	geometryFactory      *Geom_GeometryFactory
 	graph                *OperationOverlayng_OverlayGraph
-	points               java.List
+	points               javaruntime.List
 	isAllowCollapseLines bool
 }
 
@@ -47,7 +47,7 @@ func OperationOverlayng_IntersectionPointBuilder_new(graph *OperationOverlayng_O
 	return this
 }
 func (this *OperationOverlayng_IntersectionPointBuilder) OperationOverlayng_IntersectionPointBuilder_init(graph *OperationOverlayng_OverlayGraph, geomFact *Geom_GeometryFactory) {
-	this.points = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	this.points = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	this.isAllowCollapseLines = true
 
 	this.graph = graph
@@ -56,7 +56,7 @@ func (this *OperationOverlayng_IntersectionPointBuilder) OperationOverlayng_Inte
 func (this *OperationOverlayng_IntersectionPointBuilder) SetStrictMode_boolean(isStrictMode bool) {
 	this.isAllowCollapseLines = (!isStrictMode)
 }
-func (this *OperationOverlayng_IntersectionPointBuilder) GetPoints() java.List {
+func (this *OperationOverlayng_IntersectionPointBuilder) GetPoints() javaruntime.List {
 	this.addResultPoints()
 	return this.points
 }
@@ -78,8 +78,8 @@ func (this *OperationOverlayng_IntersectionPointBuilder) isResultPoint_OverlayEd
 			return false
 		}
 		var label *OperationOverlayng_OverlayLabel = edge.GetLabel()
-		isEdgeOfA = java.BoolOr(isEdgeOfA, this.isEdgeOf_OverlayLabel_int(label, int32(0)))
-		isEdgeOfB = java.BoolOr(isEdgeOfB, this.isEdgeOf_OverlayLabel_int(label, int32(1)))
+		isEdgeOfA = javaruntime.BoolOr(isEdgeOfA, this.isEdgeOf_OverlayLabel_int(label, int32(0)))
+		isEdgeOfB = javaruntime.BoolOr(isEdgeOfB, this.isEdgeOf_OverlayLabel_int(label, int32(1)))
 		edge = OperationOverlayng_OverlayEdge_downcast((*Edgegraph_HalfEdge)(unsafe.Pointer(edge.ONext())))
 	}
 	var isNodeInBoth bool = (isEdgeOfA && isEdgeOfB)

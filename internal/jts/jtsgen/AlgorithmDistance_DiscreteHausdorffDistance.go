@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.algorithm.distance.DiscreteHausdorffDistance
@@ -94,7 +94,7 @@ func AlgorithmDistance_DiscreteHausdorffDistance_orientedDistanceLine_Geometry_G
 }
 func (this *AlgorithmDistance_DiscreteHausdorffDistance) SetDensifyFraction_double(densifyFrac float64) {
 	if (densifyFrac > float64(1.0)) || (densifyFrac <= float64(0.0)) {
-		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_32)))
+		panic(javaruntime.Ref(javaruntime.IllegalArgumentException_new_String(jlit_32)))
 	}
 	this.densifyFrac = densifyFrac
 }
@@ -115,11 +115,11 @@ func (this *AlgorithmDistance_DiscreteHausdorffDistance) compute_Geometry_Geomet
 }
 func (this *AlgorithmDistance_DiscreteHausdorffDistance) computeOrientedDistance_Geometry_Geometry_PointPairDistance(discreteGeom *Geom_Geometry, geom *Geom_Geometry, ptDist *AlgorithmDistance_PointPairDistance) {
 	var distFilter *AlgorithmDistance_DiscreteHausdorffDistance_MaxPointDistanceFilter = AlgorithmDistance_DiscreteHausdorffDistance_MaxPointDistanceFilter_new(geom)
-	discreteGeom.Apply_CoordinateFilter(java.AnyTo[Geom_CoordinateFilter](java.Ref(distFilter)))
+	discreteGeom.Apply_CoordinateFilter(javaruntime.AnyTo[Geom_CoordinateFilter](javaruntime.Ref(distFilter)))
 	ptDist.SetMaximum_PointPairDistance(distFilter.GetMaxPointDistance())
 	if this.densifyFrac > float64(int32(0)) {
 		var fracFilter *AlgorithmDistance_DiscreteHausdorffDistance_MaxDensifiedByFractionDistanceFilter = AlgorithmDistance_DiscreteHausdorffDistance_MaxDensifiedByFractionDistanceFilter_new(geom, this.densifyFrac)
-		discreteGeom.Apply_CoordinateSequenceFilter(java.AnyTo[Geom_CoordinateSequenceFilter](java.Ref(fracFilter)))
+		discreteGeom.Apply_CoordinateSequenceFilter(javaruntime.AnyTo[Geom_CoordinateSequenceFilter](javaruntime.Ref(fracFilter)))
 		ptDist.SetMaximum_PointPairDistance(fracFilter.GetMaxPointDistance())
 	}
 }
@@ -228,7 +228,7 @@ func (this *AlgorithmDistance_DiscreteHausdorffDistance_MaxDensifiedByFractionDi
 	this.numSubSegs = int32(0)
 
 	this.geom = geom
-	this.numSubSegs = java.F2I(java.Math_rint((float64(1.0) / fraction)))
+	this.numSubSegs = javaruntime.F2I(javaruntime.Math_rint((float64(1.0) / fraction)))
 }
 func (this *AlgorithmDistance_DiscreteHausdorffDistance_MaxDensifiedByFractionDistanceFilter) Filter_CoordinateSequence_int(seq Geom_CoordinateSequence, index int32) {
 	if index == int32(0) {

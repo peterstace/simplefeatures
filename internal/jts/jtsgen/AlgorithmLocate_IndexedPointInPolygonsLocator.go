@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.algorithm.locate.IndexedPointInPolygonsLocator
@@ -53,19 +53,19 @@ func (this *AlgorithmLocate_IndexedPointInPolygonsLocator) init() {
 	if this.index != nil {
 		return
 	}
-	var polys java.List = GeomUtil_PolygonalExtracter_getPolygonals_Geometry(this.geom)
+	var polys javaruntime.List = GeomUtil_PolygonalExtracter_getPolygonals_Geometry(this.geom)
 	this.index = IndexStrtree_STRtree_new()
 	{
 		var i int32 = int32(0)
 		for ; i < polys.Size(); i++ {
 			var poly *Geom_Geometry = Geom_Geometry_fromAny(polys.Get_int(i))
-			this.index.Insert_Envelope_Object(poly.GetEnvelopeInternal(), java.Ref(AlgorithmLocate_IndexedPointInAreaLocator_new(poly)))
+			this.index.Insert_Envelope_Object(poly.GetEnvelopeInternal(), javaruntime.Ref(AlgorithmLocate_IndexedPointInAreaLocator_new(poly)))
 		}
 	}
 }
 func (this *AlgorithmLocate_IndexedPointInPolygonsLocator) Locate_Coordinate(p *Geom_Coordinate) int32 {
 	this.init()
-	var results java.List = this.index.Query_Envelope(Geom_Envelope_new_Coordinate(p))
+	var results javaruntime.List = this.index.Query_Envelope(Geom_Envelope_new_Coordinate(p))
 	for jt0 := results.Iterator(); jt0.HasNext(); {
 		var ptLocater *AlgorithmLocate_IndexedPointInAreaLocator = AlgorithmLocate_IndexedPointInAreaLocator_fromAny(jt0.Next())
 		var loc int32 = ptLocater.Locate_Coordinate(p)

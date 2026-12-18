@@ -3,18 +3,18 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
 // org.locationtech.jts.triangulate.ConformingDelaunayTriangulationBuilder
 type Triangulate_ConformingDelaunayTriangulationBuilder struct {
 	jhash_              int32
-	siteCoords          java.Collection
+	siteCoords          javaruntime.Collection
 	constraintLines     *Geom_Geometry
 	tolerance           float64
 	subdiv              *TriangulateQuadedge_QuadEdgeSubdivision
-	constraintVertexMap java.Map
+	constraintVertexMap javaruntime.Map
 }
 
 func (this *Triangulate_ConformingDelaunayTriangulationBuilder) JClass_Triangulate_ConformingDelaunayTriangulationBuilder() *Triangulate_ConformingDelaunayTriangulationBuilder {
@@ -52,14 +52,14 @@ func Triangulate_ConformingDelaunayTriangulationBuilder_new() *Triangulate_Confo
 func (this *Triangulate_ConformingDelaunayTriangulationBuilder) Triangulate_ConformingDelaunayTriangulationBuilder_init() {
 	this.tolerance = float64(0.0)
 	this.subdiv = nil
-	this.constraintVertexMap = java.AnyTo[java.Map](java.Ref(java.TreeMap_new()))
+	this.constraintVertexMap = javaruntime.AnyTo[javaruntime.Map](javaruntime.Ref(javaruntime.TreeMap_new()))
 
 }
-func Triangulate_ConformingDelaunayTriangulationBuilder_createConstraintSegments_Geometry(geom *Geom_Geometry) java.List {
-	var lines java.List = GeomUtil_LinearComponentExtracter_getLines_Geometry(geom)
-	var constraintSegs java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+func Triangulate_ConformingDelaunayTriangulationBuilder_createConstraintSegments_Geometry(geom *Geom_Geometry) javaruntime.List {
+	var lines javaruntime.List = GeomUtil_LinearComponentExtracter_getLines_Geometry(geom)
+	var constraintSegs javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	{
-		var i java.Iterator = lines.Iterator()
+		var i javaruntime.Iterator = lines.Iterator()
 		for i.HasNext() {
 			var line *Geom_LineString = Geom_LineString_fromAny(i.Next())
 			Triangulate_ConformingDelaunayTriangulationBuilder_createConstraintSegments_LineString_List(line, constraintSegs)
@@ -67,17 +67,17 @@ func Triangulate_ConformingDelaunayTriangulationBuilder_createConstraintSegments
 	}
 	return constraintSegs
 }
-func Triangulate_ConformingDelaunayTriangulationBuilder_createConstraintSegments_LineString_List(line *Geom_LineString, constraintSegs java.List) {
+func Triangulate_ConformingDelaunayTriangulationBuilder_createConstraintSegments_LineString_List(line *Geom_LineString, constraintSegs javaruntime.List) {
 	var coords []*Geom_Coordinate = line.GetCoordinates_impl()
 	{
 		var i int32 = int32(1)
 		for ; i < int32(len(coords)); i++ {
-			constraintSegs.Add_Object(java.Ref(Triangulate_Segment_new_Coordinate_Coordinate(coords[(i-int32(1))], coords[i])))
+			constraintSegs.Add_Object(javaruntime.Ref(Triangulate_Segment_new_Coordinate_Coordinate(coords[(i-int32(1))], coords[i])))
 		}
 	}
 }
 func (this *Triangulate_ConformingDelaunayTriangulationBuilder) SetSites_Geometry(geom *Geom_Geometry) {
-	this.siteCoords = java.AnyTo[java.Collection](java.Ref(Triangulate_DelaunayTriangulationBuilder_extractUniqueCoordinates(geom)))
+	this.siteCoords = javaruntime.AnyTo[javaruntime.Collection](javaruntime.Ref(Triangulate_DelaunayTriangulationBuilder_extractUniqueCoordinates(geom)))
 }
 func (this *Triangulate_ConformingDelaunayTriangulationBuilder) SetConstraints_Geometry(constraintLines *Geom_Geometry) {
 	this.constraintLines = constraintLines
@@ -90,23 +90,23 @@ func (this *Triangulate_ConformingDelaunayTriangulationBuilder) create() {
 		return
 	}
 	var siteEnv *Geom_Envelope = Triangulate_DelaunayTriangulationBuilder_envelope(this.siteCoords)
-	var segments java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	var segments javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	if this.constraintLines != nil {
 		siteEnv.ExpandToInclude_Envelope(this.constraintLines.GetEnvelopeInternal())
 		this.createVertices_Geometry(this.constraintLines)
 		segments = Triangulate_ConformingDelaunayTriangulationBuilder_createConstraintSegments_Geometry(this.constraintLines)
 	}
-	var sites java.List = this.createSiteVertices_Collection(this.siteCoords)
-	var cdt *Triangulate_ConformingDelaunayTriangulator = Triangulate_ConformingDelaunayTriangulator_new(java.AnyTo[java.Collection](sites), this.tolerance)
-	cdt.SetConstraints_List_List(segments, java.AnyTo[java.List](java.Ref(java.ArrayList_new_Collection(this.constraintVertexMap.Values()))))
+	var sites javaruntime.List = this.createSiteVertices_Collection(this.siteCoords)
+	var cdt *Triangulate_ConformingDelaunayTriangulator = Triangulate_ConformingDelaunayTriangulator_new(javaruntime.AnyTo[javaruntime.Collection](sites), this.tolerance)
+	cdt.SetConstraints_List_List(segments, javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new_Collection(this.constraintVertexMap.Values()))))
 	cdt.FormInitialDelaunay()
 	cdt.EnforceConstraints()
 	this.subdiv = cdt.GetSubdivision()
 }
-func (this *Triangulate_ConformingDelaunayTriangulationBuilder) createSiteVertices_Collection(coords java.Collection) java.List {
-	var verts java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+func (this *Triangulate_ConformingDelaunayTriangulationBuilder) createSiteVertices_Collection(coords javaruntime.Collection) javaruntime.List {
+	var verts javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	{
-		var i java.Iterator = coords.Iterator()
+		var i javaruntime.Iterator = coords.Iterator()
 		for i.HasNext() {
 			var coord *Geom_Coordinate = Geom_Coordinate_fromAny(i.Next())
 			if this.constraintVertexMap.ContainsKey_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(coord)))) {

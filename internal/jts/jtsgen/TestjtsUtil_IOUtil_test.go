@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -32,7 +32,7 @@ func TestjtsUtil_IOUtil_isInstance(o any) bool {
 	return ok
 }
 
-var TestjtsUtil_IOUtil_reader *Io_WKTReader = java.StaticInit(func() *Io_WKTReader { return Io_WKTReader_new() })
+var TestjtsUtil_IOUtil_reader *Io_WKTReader = javaruntime.StaticInit(func() *Io_WKTReader { return Io_WKTReader_new() })
 
 func TestjtsUtil_IOUtil_new() *TestjtsUtil_IOUtil {
 	this := &TestjtsUtil_IOUtil{}
@@ -42,11 +42,11 @@ func TestjtsUtil_IOUtil_new() *TestjtsUtil_IOUtil {
 func (this *TestjtsUtil_IOUtil) TestjtsUtil_IOUtil_init() {
 
 }
-func TestjtsUtil_IOUtil_read(wkt *java.String) *Geom_Geometry {
+func TestjtsUtil_IOUtil_read(wkt *javaruntime.String) *Geom_Geometry {
 	var jret *Geom_Geometry
 	_ = jret
 	var rdr *Io_WKTReader = Io_WKTReader_new()
-	if jf := java.Try(func() int {
+	if jf := javaruntime.Try(func() int {
 		{
 			jret = rdr.Read_String(wkt)
 			return 1
@@ -56,7 +56,7 @@ func TestjtsUtil_IOUtil_read(wkt *java.String) *Geom_Geometry {
 		if Io_ParseException_isInstance(jex) {
 			var ex *Io_ParseException = Io_ParseException_fromAny(jex)
 			{
-				panic(java.Ref(java.RuntimeException_new_Throwable((*java.Throwable)(unsafe.Pointer(ex)))))
+				panic(javaruntime.Ref(javaruntime.RuntimeException_new_Throwable((*javaruntime.Throwable)(unsafe.Pointer(ex)))))
 			}
 			return 0, true
 		}
@@ -68,8 +68,8 @@ func TestjtsUtil_IOUtil_read(wkt *java.String) *Geom_Geometry {
 	}
 	panic("unreachable")
 }
-func TestjtsUtil_IOUtil_readWKT_StringArr(inputWKT []*java.String) java.List {
-	var geometries java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+func TestjtsUtil_IOUtil_readWKT_StringArr(inputWKT []*javaruntime.String) javaruntime.List {
+	var geometries javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	{
 		var i int32 = int32(0)
 		for ; i < int32(len(inputWKT)); i++ {
@@ -78,25 +78,25 @@ func TestjtsUtil_IOUtil_readWKT_StringArr(inputWKT []*java.String) java.List {
 	}
 	return geometries
 }
-func TestjtsUtil_IOUtil_readWKT_String(inputWKT *java.String) *Geom_Geometry {
+func TestjtsUtil_IOUtil_readWKT_String(inputWKT *javaruntime.String) *Geom_Geometry {
 	return TestjtsUtil_IOUtil_reader.Read_String(inputWKT)
 }
-func TestjtsUtil_IOUtil_readWKTFile_String(filename *java.String) java.List {
+func TestjtsUtil_IOUtil_readWKTFile_String(filename *javaruntime.String) javaruntime.List {
 	var fileRdr *Io_WKTFileReader = Io_WKTFileReader_new_String_WKTReader(filename, TestjtsUtil_IOUtil_reader)
-	var geoms java.List = fileRdr.Read()
+	var geoms javaruntime.List = fileRdr.Read()
 	return geoms
 }
-func TestjtsUtil_IOUtil_readWKTFile_Reader(rdr *java.Reader) java.List {
+func TestjtsUtil_IOUtil_readWKTFile_Reader(rdr *javaruntime.Reader) javaruntime.List {
 	var fileRdr *Io_WKTFileReader = Io_WKTFileReader_new_Reader_WKTReader(rdr, TestjtsUtil_IOUtil_reader)
-	var geoms java.List = fileRdr.Read()
+	var geoms javaruntime.List = fileRdr.Read()
 	return geoms
 }
-func TestjtsUtil_IOUtil_readWKBHexFile(filename *java.String) java.List {
+func TestjtsUtil_IOUtil_readWKBHexFile(filename *javaruntime.String) javaruntime.List {
 	var reader *Io_WKBReader = Io_WKBReader_new()
 	var fileReader *Io_WKBHexFileReader = Io_WKBHexFileReader_new_String_WKBReader(filename, reader)
 	return fileReader.Read()
 }
-func TestjtsUtil_IOUtil_readFile(filename *java.String) java.List {
+func TestjtsUtil_IOUtil_readFile(filename *javaruntime.String) javaruntime.List {
 	if filename.EndsWith_String(jlit_5340) {
 		return TestjtsUtil_IOUtil_readWKBHexFile(filename)
 	}

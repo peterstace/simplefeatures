@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 )
@@ -36,13 +36,13 @@ func IndexStrtree_IntervalTest_isInstance(o any) bool {
 	})
 	return ok
 }
-func IndexStrtree_IntervalTest_new(Name_ *java.String) *IndexStrtree_IntervalTest {
+func IndexStrtree_IntervalTest_new(Name_ *javaruntime.String) *IndexStrtree_IntervalTest {
 	this := &IndexStrtree_IntervalTest{}
 	this.JSetSelf(this)
 	this.IndexStrtree_IntervalTest_init(Name_)
 	return this
 }
-func (this *IndexStrtree_IntervalTest) IndexStrtree_IntervalTest_init(Name_ *java.String) {
+func (this *IndexStrtree_IntervalTest) IndexStrtree_IntervalTest_init(Name_ *javaruntime.String) {
 	this.TestCase.TestCase_init_String(Name_)
 }
 func (this *IndexStrtree_IntervalTest) TestIntersectsBasic() {
@@ -62,16 +62,16 @@ func (this *IndexStrtree_IntervalTest) TestIntersectsZeroWidthInterval() {
 	junit.TestCase_assertTrue_boolean(IndexStrtree_Interval_new_double_double(float64(int32(10)), float64(int32(12))).Intersects_Interval(IndexStrtree_Interval_new_double_double(float64(int32(10)), float64(int32(10)))))
 }
 func (this *IndexStrtree_IntervalTest) TestCopyConstructor() {
-	junit.TestCase_assertEquals_Object_Object(java.Ref(IndexStrtree_Interval_new_double_double(float64(int32(3)), float64(int32(4)))), java.Ref(IndexStrtree_Interval_new_double_double(float64(int32(3)), float64(int32(4)))))
-	junit.TestCase_assertEquals_Object_Object(java.Ref(IndexStrtree_Interval_new_double_double(float64(int32(3)), float64(int32(4)))), java.Ref(IndexStrtree_Interval_new_Interval(IndexStrtree_Interval_new_double_double(float64(int32(3)), float64(int32(4))))))
+	junit.TestCase_assertEquals_Object_Object(javaruntime.Ref(IndexStrtree_Interval_new_double_double(float64(int32(3)), float64(int32(4)))), javaruntime.Ref(IndexStrtree_Interval_new_double_double(float64(int32(3)), float64(int32(4)))))
+	junit.TestCase_assertEquals_Object_Object(javaruntime.Ref(IndexStrtree_Interval_new_double_double(float64(int32(3)), float64(int32(4)))), javaruntime.Ref(IndexStrtree_Interval_new_Interval(IndexStrtree_Interval_new_double_double(float64(int32(3)), float64(int32(4))))))
 }
 func (this *IndexStrtree_IntervalTest) TestGetCentre() {
 	junit.TestCase_assertEquals_double_double_double(float64(6.5), IndexStrtree_Interval_new_double_double(float64(int32(4)), float64(int32(9))).GetCentre(), float64(1.0e-10))
 }
 func (this *IndexStrtree_IntervalTest) TestExpandToInclude() {
-	junit.TestCase_assertEquals_Object_Object(java.Ref(IndexStrtree_Interval_new_double_double(float64(int32(3)), float64(int32(8)))), java.Ref(IndexStrtree_Interval_new_double_double(float64(int32(3)), float64(int32(4))).ExpandToInclude_Interval(IndexStrtree_Interval_new_double_double(float64(int32(7)), float64(int32(8))))))
-	junit.TestCase_assertEquals_Object_Object(java.Ref(IndexStrtree_Interval_new_double_double(float64(int32(3)), float64(int32(7)))), java.Ref(IndexStrtree_Interval_new_double_double(float64(int32(3)), float64(int32(7))).ExpandToInclude_Interval(IndexStrtree_Interval_new_double_double(float64(int32(4)), float64(int32(5))))))
-	junit.TestCase_assertEquals_Object_Object(java.Ref(IndexStrtree_Interval_new_double_double(float64(int32(3)), float64(int32(8)))), java.Ref(IndexStrtree_Interval_new_double_double(float64(int32(3)), float64(int32(7))).ExpandToInclude_Interval(IndexStrtree_Interval_new_double_double(float64(int32(4)), float64(int32(8))))))
+	junit.TestCase_assertEquals_Object_Object(javaruntime.Ref(IndexStrtree_Interval_new_double_double(float64(int32(3)), float64(int32(8)))), javaruntime.Ref(IndexStrtree_Interval_new_double_double(float64(int32(3)), float64(int32(4))).ExpandToInclude_Interval(IndexStrtree_Interval_new_double_double(float64(int32(7)), float64(int32(8))))))
+	junit.TestCase_assertEquals_Object_Object(javaruntime.Ref(IndexStrtree_Interval_new_double_double(float64(int32(3)), float64(int32(7)))), javaruntime.Ref(IndexStrtree_Interval_new_double_double(float64(int32(3)), float64(int32(7))).ExpandToInclude_Interval(IndexStrtree_Interval_new_double_double(float64(int32(4)), float64(int32(5))))))
+	junit.TestCase_assertEquals_Object_Object(javaruntime.Ref(IndexStrtree_Interval_new_double_double(float64(int32(3)), float64(int32(8)))), javaruntime.Ref(IndexStrtree_Interval_new_double_double(float64(int32(3)), float64(int32(7))).ExpandToInclude_Interval(IndexStrtree_Interval_new_double_double(float64(int32(4)), float64(int32(8))))))
 }
 func TestIndexStrtree_IntervalTest_testCopyConstructor(t *testing.T) {
 	junit.Run(t, func() {

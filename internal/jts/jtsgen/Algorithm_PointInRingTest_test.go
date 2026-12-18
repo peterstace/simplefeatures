@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -48,22 +48,22 @@ func Algorithm_PointInRingTest_downcast(p *Testjts_GeometryTestCase) *Algorithm_
 		return nil
 	}
 	if p.jkind_ < 202 || p.jkind_ > 202 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.algorithm.PointInRingTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.algorithm.PointInRingTest"))
 	}
 	return (*Algorithm_PointInRingTest)(unsafe.Pointer(p))
 }
-func Algorithm_PointInRingTest_new(name *java.String) *Algorithm_PointInRingTest {
+func Algorithm_PointInRingTest_new(name *javaruntime.String) *Algorithm_PointInRingTest {
 	this := &Algorithm_PointInRingTest{}
 	this.jkind_ = 202
 	this.JSetSelf(this)
 	this.Algorithm_PointInRingTest_init(name)
 	return this
 }
-func (this *Algorithm_PointInRingTest) Algorithm_PointInRingTest_init(name *java.String) {
+func (this *Algorithm_PointInRingTest) Algorithm_PointInRingTest_init(name *javaruntime.String) {
 	this.reader = Io_WKTReader_new()
 	this.Algorithm_AbstractPointInRingTest.Algorithm_AbstractPointInRingTest_init(name)
 }
-func (this *Algorithm_PointInRingTest) RunPtInRing_int_Coordinate_String_impl(expectedLoc int32, pt *Geom_Coordinate, wkt *java.String) {
+func (this *Algorithm_PointInRingTest) RunPtInRing_int_Coordinate_String_impl(expectedLoc int32, pt *Geom_Coordinate, wkt *javaruntime.String) {
 	if expectedLoc == int32(1) {
 		return
 	}

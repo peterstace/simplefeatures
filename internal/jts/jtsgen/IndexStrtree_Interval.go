@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.index.strtree.Interval
@@ -54,8 +54,8 @@ func (this *IndexStrtree_Interval) GetCentre() float64 {
 	return ((this.min + this.max) / float64(int32(2)))
 }
 func (this *IndexStrtree_Interval) ExpandToInclude_Interval(other *IndexStrtree_Interval) *IndexStrtree_Interval {
-	this.max = java.Math_max_double_double(this.max, other.max)
-	this.min = java.Math_min_double_double(this.min, other.min)
+	this.max = javaruntime.Math_max_double_double(this.max, other.max)
+	this.min = javaruntime.Math_min_double_double(this.min, other.min)
 	return this
 }
 func (this *IndexStrtree_Interval) Intersects_Interval(other *IndexStrtree_Interval) bool {
@@ -73,9 +73,9 @@ func (this *IndexStrtree_Interval) HashCode() int32 {
 	_ = prime
 	var result int32 = int32(1)
 	var temp int64
-	temp = java.Double_doubleToLongBits(this.max)
+	temp = javaruntime.Double_doubleToLongBits(this.max)
 	result = ((int32(31) * result) + int32((temp ^ (int64(uint64(temp) >> (int32(32) & 63))))))
-	temp = java.Double_doubleToLongBits(this.min)
+	temp = javaruntime.Double_doubleToLongBits(this.min)
 	result = ((int32(31) * result) + int32((temp ^ (int64(uint64(temp) >> (int32(32) & 63))))))
 	return result
 }

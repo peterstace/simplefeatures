@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -47,18 +47,18 @@ func Precision_GeometryPrecisionReducerTest_downcast(p *Testjts_GeometryTestCase
 		return nil
 	}
 	if p.jkind_ < 309 || p.jkind_ > 309 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.precision.GeometryPrecisionReducerTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.precision.GeometryPrecisionReducerTest"))
 	}
 	return (*Precision_GeometryPrecisionReducerTest)(unsafe.Pointer(p))
 }
-func Precision_GeometryPrecisionReducerTest_new(name *java.String) *Precision_GeometryPrecisionReducerTest {
+func Precision_GeometryPrecisionReducerTest_new(name *javaruntime.String) *Precision_GeometryPrecisionReducerTest {
 	this := &Precision_GeometryPrecisionReducerTest{}
 	this.jkind_ = 309
 	this.JSetSelf(this)
 	this.Precision_GeometryPrecisionReducerTest_init(name)
 	return this
 }
-func (this *Precision_GeometryPrecisionReducerTest) Precision_GeometryPrecisionReducerTest_init(name *java.String) {
+func (this *Precision_GeometryPrecisionReducerTest) Precision_GeometryPrecisionReducerTest_init(name *javaruntime.String) {
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *Precision_GeometryPrecisionReducerTest) TestPoint() {
@@ -136,21 +136,21 @@ func (this *Precision_GeometryPrecisionReducerTest) TestGridsize() {
 func (this *Precision_GeometryPrecisionReducerTest) TestLargeGridsizeFail() {
 	this.checkReduce_double_String_String(float64(int32(-612)), jlit_4968, jlit_4969)
 }
-func (this *Precision_GeometryPrecisionReducerTest) checkReduce_String_String(wkt *java.String, wktExpected *java.String) {
+func (this *Precision_GeometryPrecisionReducerTest) checkReduce_String_String(wkt *javaruntime.String, wktExpected *javaruntime.String) {
 	this.checkReduce_double_String_String(float64(int32(1)), wkt, wktExpected)
 }
-func (this *Precision_GeometryPrecisionReducerTest) checkReduce_double_String_String(scaleFactor float64, wkt *java.String, wktExpected *java.String) {
+func (this *Precision_GeometryPrecisionReducerTest) checkReduce_double_String_String(scaleFactor float64, wkt *javaruntime.String, wktExpected *javaruntime.String) {
 	var pm *Geom_PrecisionModel = Geom_PrecisionModel_new_double(scaleFactor)
 	var reducer *Precision_GeometryPrecisionReducer = Precision_GeometryPrecisionReducer_new(pm)
 	this.checkReduce_GeometryPrecisionReducer_String_String(reducer, wkt, wktExpected)
 }
-func (this *Precision_GeometryPrecisionReducerTest) checkReduceKeepCollapsed_double_String_String(scaleFactor float64, wkt *java.String, wktExpected *java.String) {
+func (this *Precision_GeometryPrecisionReducerTest) checkReduceKeepCollapsed_double_String_String(scaleFactor float64, wkt *javaruntime.String, wktExpected *javaruntime.String) {
 	var pm *Geom_PrecisionModel = Geom_PrecisionModel_new_double(scaleFactor)
 	var reducer *Precision_GeometryPrecisionReducer = Precision_GeometryPrecisionReducer_new(pm)
 	reducer.SetRemoveCollapsedComponents_boolean(false)
 	this.checkReduce_GeometryPrecisionReducer_String_String(reducer, wkt, wktExpected)
 }
-func (this *Precision_GeometryPrecisionReducerTest) checkReduce_GeometryPrecisionReducer_String_String(reducer *Precision_GeometryPrecisionReducer, wkt *java.String, wktExpected *java.String) {
+func (this *Precision_GeometryPrecisionReducerTest) checkReduce_GeometryPrecisionReducer_String_String(reducer *Precision_GeometryPrecisionReducer, wkt *javaruntime.String, wktExpected *javaruntime.String) {
 	var g *Geom_Geometry = this.Read_String(wkt)
 	var expected *Geom_Geometry = this.Read_String(wktExpected)
 	var actual *Geom_Geometry = reducer.Reduce_Geometry(g)

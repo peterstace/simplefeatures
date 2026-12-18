@@ -3,14 +3,14 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
 // org.locationtech.jts.simplify.ComponentJumpChecker
 type Simplify_ComponentJumpChecker struct {
 	jhash_     int32
-	components java.Collection
+	components javaruntime.Collection
 }
 
 func (this *Simplify_ComponentJumpChecker) JClass_Simplify_ComponentJumpChecker() *Simplify_ComponentJumpChecker {
@@ -38,12 +38,12 @@ func Simplify_ComponentJumpChecker_isInstance(o any) bool {
 	})
 	return ok
 }
-func Simplify_ComponentJumpChecker_new(taggedLines java.Collection) *Simplify_ComponentJumpChecker {
+func Simplify_ComponentJumpChecker_new(taggedLines javaruntime.Collection) *Simplify_ComponentJumpChecker {
 	this := &Simplify_ComponentJumpChecker{}
 	this.Simplify_ComponentJumpChecker_init(taggedLines)
 	return this
 }
-func (this *Simplify_ComponentJumpChecker) Simplify_ComponentJumpChecker_init(taggedLines java.Collection) {
+func (this *Simplify_ComponentJumpChecker) Simplify_ComponentJumpChecker_init(taggedLines javaruntime.Collection) {
 
 	this.components = taggedLines
 }

@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"sync/atomic"
 	"unsafe"
 )
@@ -48,7 +48,7 @@ func Geom_GeometryCollection_downcast(p *Geom_Geometry) *Geom_GeometryCollection
 		return nil
 	}
 	if p.jkind_ < 65 || p.jkind_ > 68 {
-		panic(java.ClassCastError(Geom_Geometry_toAny(p), "org.locationtech.jts.geom.GeometryCollection"))
+		panic(javaruntime.ClassCastError(Geom_Geometry_toAny(p), "org.locationtech.jts.geom.GeometryCollection"))
 	}
 	return (*Geom_GeometryCollection)(unsafe.Pointer(p))
 }
@@ -75,8 +75,8 @@ func (this *Geom_GeometryCollection) Geom_GeometryCollection_init_GeometryArr_Ge
 	if geometries == nil {
 		geometries = []*Geom_Geometry{}
 	}
-	if Geom_Geometry_hasNullElements(java.MapSlice(geometries, func(x *Geom_Geometry) any { return Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(x))) })) {
-		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_76)))
+	if Geom_Geometry_hasNullElements(javaruntime.MapSlice(geometries, func(x *Geom_Geometry) any { return Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(x))) })) {
+		panic(javaruntime.Ref(javaruntime.IllegalArgumentException_new_String(jlit_76)))
 	}
 	this.geometries = geometries
 }
@@ -137,7 +137,7 @@ func (this *Geom_GeometryCollection) GetBoundaryDimension_impl() int32 {
 	{
 		var i int32 = int32(0)
 		for ; i < int32(len(this.geometries)); i++ {
-			dimension = java.Math_max_int_int(dimension, (this.geometries[i]).GetBoundaryDimension())
+			dimension = javaruntime.Math_max_int_int(dimension, (this.geometries[i]).GetBoundaryDimension())
 		}
 	}
 	return dimension
@@ -158,7 +158,7 @@ func (this *Geom_GeometryCollection) GetNumPoints_impl() int32 {
 	}
 	return numPoints
 }
-func (this *Geom_GeometryCollection) GetGeometryType_impl() *java.String {
+func (this *Geom_GeometryCollection) GetGeometryType_impl() *javaruntime.String {
 	return jlit_74
 }
 func (this *Geom_GeometryCollection) GetBoundary_impl() *Geom_Geometry {
@@ -267,7 +267,7 @@ func (this *Geom_GeometryCollection) Normalize_impl() {
 			this.geometries[i].Normalize()
 		}
 	}
-	java.Arrays_sort_ObjectArr(java.ArrRef(this.geometries))
+	javaruntime.Arrays_sort_ObjectArr(javaruntime.ArrRef(this.geometries))
 }
 func (this *Geom_GeometryCollection) ComputeEnvelopeInternal_impl() *Geom_Envelope {
 	var envelope *Geom_Envelope = Geom_Envelope_new()
@@ -280,9 +280,9 @@ func (this *Geom_GeometryCollection) ComputeEnvelopeInternal_impl() *Geom_Envelo
 	return envelope
 }
 func (this *Geom_GeometryCollection) CompareToSameClass_Object_impl(o any) int32 {
-	var theseElements *java.TreeSet = java.TreeSet_new_Collection(java.AnyTo[java.Collection](java.Arrays_asList(java.ArrRef(this.geometries))))
-	var otherElements *java.TreeSet = java.TreeSet_new_Collection(java.AnyTo[java.Collection](java.Arrays_asList(java.ArrRef((Geom_GeometryCollection_fromAny(o)).geometries))))
-	return this.Compare_Collection_Collection(java.AnyTo[java.Collection](java.Ref(theseElements)), java.AnyTo[java.Collection](java.Ref(otherElements)))
+	var theseElements *javaruntime.TreeSet = javaruntime.TreeSet_new_Collection(javaruntime.AnyTo[javaruntime.Collection](javaruntime.Arrays_asList(javaruntime.ArrRef(this.geometries))))
+	var otherElements *javaruntime.TreeSet = javaruntime.TreeSet_new_Collection(javaruntime.AnyTo[javaruntime.Collection](javaruntime.Arrays_asList(javaruntime.ArrRef((Geom_GeometryCollection_fromAny(o)).geometries))))
+	return this.Compare_Collection_Collection(javaruntime.AnyTo[javaruntime.Collection](javaruntime.Ref(theseElements)), javaruntime.AnyTo[javaruntime.Collection](javaruntime.Ref(otherElements)))
 }
 func (this *Geom_GeometryCollection) CompareToSameClass_Object_CoordinateSequenceComparator_impl(o any, comp *Geom_CoordinateSequenceComparator) int32 {
 	var gc *Geom_GeometryCollection = Geom_GeometryCollection_fromAny(o)

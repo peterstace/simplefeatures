@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"sync/atomic"
 	"unsafe"
 )
@@ -12,9 +12,9 @@ import (
 type OperationLinemerge_LineMerger struct {
 	jhash_            int32
 	graph             *OperationLinemerge_LineMergeGraph
-	mergedLineStrings java.Collection
+	mergedLineStrings javaruntime.Collection
 	factory           atomic.Pointer[Geom_GeometryFactory]
-	edgeStrings       java.Collection
+	edgeStrings       javaruntime.Collection
 }
 
 func (this *OperationLinemerge_LineMerger) JClass_OperationLinemerge_LineMerger() *OperationLinemerge_LineMerger {
@@ -55,12 +55,12 @@ func (this *OperationLinemerge_LineMerger) OperationLinemerge_LineMerger_init() 
 
 }
 func (this *OperationLinemerge_LineMerger) Add_Geometry(geometry *Geom_Geometry) {
-	geometry.Apply_GeometryComponentFilter(java.AnyTo[Geom_GeometryComponentFilter](java.Ref(OperationLinemerge_LineMerger_1_new(this))))
+	geometry.Apply_GeometryComponentFilter(javaruntime.AnyTo[Geom_GeometryComponentFilter](javaruntime.Ref(OperationLinemerge_LineMerger_1_new(this))))
 }
-func (this *OperationLinemerge_LineMerger) Add_Collection(geometries java.Collection) {
+func (this *OperationLinemerge_LineMerger) Add_Collection(geometries javaruntime.Collection) {
 	this.mergedLineStrings = nil
 	{
-		var i java.Iterator = geometries.Iterator()
+		var i javaruntime.Iterator = geometries.Iterator()
 		for i.HasNext() {
 			var geometry *Geom_Geometry = Geom_Geometry_fromAny(i.Next())
 			this.Add_Geometry(geometry)
@@ -79,12 +79,12 @@ func (this *OperationLinemerge_LineMerger) merge() {
 	}
 	Planargraph_GraphComponent_setMarked(this.graph.NodeIterator(), false)
 	Planargraph_GraphComponent_setMarked(this.graph.EdgeIterator(), false)
-	this.edgeStrings = java.AnyTo[java.Collection](java.Ref(java.ArrayList_new()))
+	this.edgeStrings = javaruntime.AnyTo[javaruntime.Collection](javaruntime.Ref(javaruntime.ArrayList_new()))
 	this.buildEdgeStringsForObviousStartNodes()
 	this.buildEdgeStringsForIsolatedLoops()
-	this.mergedLineStrings = java.AnyTo[java.Collection](java.Ref(java.ArrayList_new()))
+	this.mergedLineStrings = javaruntime.AnyTo[javaruntime.Collection](javaruntime.Ref(javaruntime.ArrayList_new()))
 	{
-		var i java.Iterator = this.edgeStrings.Iterator()
+		var i javaruntime.Iterator = this.edgeStrings.Iterator()
 		for i.HasNext() {
 			var edgeString *OperationLinemerge_EdgeString = OperationLinemerge_EdgeString_fromAny(i.Next())
 			this.mergedLineStrings.Add_Object(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(edgeString.ToLineString()))))
@@ -99,7 +99,7 @@ func (this *OperationLinemerge_LineMerger) buildEdgeStringsForIsolatedLoops() {
 }
 func (this *OperationLinemerge_LineMerger) buildEdgeStringsForUnprocessedNodes() {
 	{
-		var i java.Iterator = this.graph.GetNodes().Iterator()
+		var i javaruntime.Iterator = this.graph.GetNodes().Iterator()
 		for i.HasNext() {
 			var node *Planargraph_Node = Planargraph_Node_fromAny(i.Next())
 			if !node.IsMarked() {
@@ -112,7 +112,7 @@ func (this *OperationLinemerge_LineMerger) buildEdgeStringsForUnprocessedNodes()
 }
 func (this *OperationLinemerge_LineMerger) buildEdgeStringsForNonDegree2Nodes() {
 	{
-		var i java.Iterator = this.graph.GetNodes().Iterator()
+		var i javaruntime.Iterator = this.graph.GetNodes().Iterator()
 		for i.HasNext() {
 			var node *Planargraph_Node = Planargraph_Node_fromAny(i.Next())
 			if node.GetDegree() != int32(2) {
@@ -124,13 +124,13 @@ func (this *OperationLinemerge_LineMerger) buildEdgeStringsForNonDegree2Nodes() 
 }
 func (this *OperationLinemerge_LineMerger) buildEdgeStringsStartingAt_Node(node *Planargraph_Node) {
 	{
-		var i java.Iterator = node.GetOutEdges().Iterator()
+		var i javaruntime.Iterator = node.GetOutEdges().Iterator()
 		for i.HasNext() {
 			var directedEdge *OperationLinemerge_LineMergeDirectedEdge = OperationLinemerge_LineMergeDirectedEdge_fromAny(i.Next())
 			if directedEdge.GetEdge().IsMarked() {
 				continue
 			}
-			this.edgeStrings.Add_Object(java.Ref(this.buildEdgeStringStartingWith_LineMergeDirectedEdge(directedEdge)))
+			this.edgeStrings.Add_Object(javaruntime.Ref(this.buildEdgeStringStartingWith_LineMergeDirectedEdge(directedEdge)))
 		}
 	}
 }
@@ -144,7 +144,7 @@ func (this *OperationLinemerge_LineMerger) buildEdgeStringStartingWith_LineMerge
 	}
 	return edgeString
 }
-func (this *OperationLinemerge_LineMerger) GetMergedLineStrings() java.Collection {
+func (this *OperationLinemerge_LineMerger) GetMergedLineStrings() javaruntime.Collection {
 	this.merge()
 	return this.mergedLineStrings
 }

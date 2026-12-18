@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -70,7 +70,7 @@ func Algorithm_Distance_segmentToSegment(A *Geom_Coordinate, B *Geom_Coordinate,
 }
 func Algorithm_Distance_pointToSegmentString(p *Geom_Coordinate, line []*Geom_Coordinate) float64 {
 	if int32(len(line)) == int32(0) {
-		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_8)))
+		panic(javaruntime.Ref(javaruntime.IllegalArgumentException_new_String(jlit_8)))
 	}
 	var minDistance float64 = p.Distance_Coordinate(line[int32(0)])
 	{
@@ -97,7 +97,7 @@ func Algorithm_Distance_pointToSegment(p *Geom_Coordinate, A *Geom_Coordinate, B
 		return p.Distance_Coordinate(B)
 	}
 	var s float64 = ((float64((A.y-p.y)*(B.x-A.x)) - float64((A.x-p.x)*(B.y-A.y))) / len2)
-	return float64(java.Math_abs_double(s) * java.Math_sqrt(len2))
+	return float64(javaruntime.Math_abs_double(s) * javaruntime.Math_sqrt(len2))
 }
 func Algorithm_Distance_pointToSegmentSq(p *Geom_Coordinate, A *Geom_Coordinate, B *Geom_Coordinate) float64 {
 	if (A.x == B.x) && (A.y == B.y) {
@@ -117,10 +117,10 @@ func Algorithm_Distance_pointToSegmentSq(p *Geom_Coordinate, A *Geom_Coordinate,
 func Algorithm_Distance_pointToLinePerpendicular(p *Geom_Coordinate, A *Geom_Coordinate, B *Geom_Coordinate) float64 {
 	var len2 float64 = (float64((B.x-A.x)*(B.x-A.x)) + float64((B.y-A.y)*(B.y-A.y)))
 	var s float64 = ((float64((A.y-p.y)*(B.x-A.x)) - float64((A.x-p.x)*(B.y-A.y))) / len2)
-	return float64(java.Math_abs_double(s) * java.Math_sqrt(len2))
+	return float64(javaruntime.Math_abs_double(s) * javaruntime.Math_sqrt(len2))
 }
 func Algorithm_Distance_pointToLinePerpendicularSigned(p *Geom_Coordinate, A *Geom_Coordinate, B *Geom_Coordinate) float64 {
 	var len2 float64 = (float64((B.x-A.x)*(B.x-A.x)) + float64((B.y-A.y)*(B.y-A.y)))
 	var s float64 = ((float64((A.y-p.y)*(B.x-A.x)) - float64((A.x-p.x)*(B.y-A.y))) / len2)
-	return float64(s * java.Math_sqrt(len2))
+	return float64(s * javaruntime.Math_sqrt(len2))
 }

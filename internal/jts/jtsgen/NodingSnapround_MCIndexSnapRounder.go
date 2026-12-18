@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -15,7 +15,7 @@ type NodingSnapround_MCIndexSnapRounder struct {
 	scaleFactor     float64
 	noder           *Noding_MCIndexNoder
 	pointSnapper    *NodingSnapround_MCIndexPointSnapper
-	nodedSegStrings java.Collection
+	nodedSegStrings javaruntime.Collection
 }
 
 func (this *NodingSnapround_MCIndexSnapRounder) JClass_NodingSnapround_MCIndexSnapRounder() *NodingSnapround_MCIndexSnapRounder {
@@ -55,29 +55,29 @@ func (this *NodingSnapround_MCIndexSnapRounder) NodingSnapround_MCIndexSnapRound
 	this.li.SetPrecisionModel_PrecisionModel(pm)
 	this.scaleFactor = pm.GetScale()
 }
-func (this *NodingSnapround_MCIndexSnapRounder) GetNodedSubstrings() java.Collection {
-	return java.AnyTo[java.Collection](Noding_NodedSegmentString_getNodedSubstrings_Collection(this.nodedSegStrings))
+func (this *NodingSnapround_MCIndexSnapRounder) GetNodedSubstrings() javaruntime.Collection {
+	return javaruntime.AnyTo[javaruntime.Collection](Noding_NodedSegmentString_getNodedSubstrings_Collection(this.nodedSegStrings))
 }
-func (this *NodingSnapround_MCIndexSnapRounder) ComputeNodes_Collection(inputSegmentStrings java.Collection) {
+func (this *NodingSnapround_MCIndexSnapRounder) ComputeNodes_Collection(inputSegmentStrings javaruntime.Collection) {
 	this.nodedSegStrings = inputSegmentStrings
 	this.noder = Noding_MCIndexNoder_new()
 	this.pointSnapper = NodingSnapround_MCIndexPointSnapper_new(this.noder.GetIndex())
 	this.snapRound_Collection_LineIntersector(inputSegmentStrings, this.li)
 }
-func (this *NodingSnapround_MCIndexSnapRounder) snapRound_Collection_LineIntersector(segStrings java.Collection, li *Algorithm_LineIntersector) {
-	var intersections java.List = this.findInteriorIntersections_Collection_LineIntersector(segStrings, li)
-	this.computeIntersectionSnaps_Collection(java.AnyTo[java.Collection](intersections))
+func (this *NodingSnapround_MCIndexSnapRounder) snapRound_Collection_LineIntersector(segStrings javaruntime.Collection, li *Algorithm_LineIntersector) {
+	var intersections javaruntime.List = this.findInteriorIntersections_Collection_LineIntersector(segStrings, li)
+	this.computeIntersectionSnaps_Collection(javaruntime.AnyTo[javaruntime.Collection](intersections))
 	this.ComputeVertexSnaps_Collection(segStrings)
 }
-func (this *NodingSnapround_MCIndexSnapRounder) findInteriorIntersections_Collection_LineIntersector(segStrings java.Collection, li *Algorithm_LineIntersector) java.List {
+func (this *NodingSnapround_MCIndexSnapRounder) findInteriorIntersections_Collection_LineIntersector(segStrings javaruntime.Collection, li *Algorithm_LineIntersector) javaruntime.List {
 	var intFinderAdder *Noding_InteriorIntersectionFinderAdder = Noding_InteriorIntersectionFinderAdder_new(li)
-	this.noder.SetSegmentIntersector_SegmentIntersector(java.AnyTo[Noding_SegmentIntersector](java.Ref(intFinderAdder)))
+	this.noder.SetSegmentIntersector_SegmentIntersector(javaruntime.AnyTo[Noding_SegmentIntersector](javaruntime.Ref(intFinderAdder)))
 	this.noder.ComputeNodes_Collection_impl(segStrings)
 	return intFinderAdder.GetInteriorIntersections()
 }
-func (this *NodingSnapround_MCIndexSnapRounder) computeIntersectionSnaps_Collection(snapPts java.Collection) {
+func (this *NodingSnapround_MCIndexSnapRounder) computeIntersectionSnaps_Collection(snapPts javaruntime.Collection) {
 	{
-		var it java.Iterator = snapPts.Iterator()
+		var it javaruntime.Iterator = snapPts.Iterator()
 		for it.HasNext() {
 			var snapPt *Geom_Coordinate = Geom_Coordinate_fromAny(it.Next())
 			var hotPixel *NodingSnapround_HotPixel = NodingSnapround_HotPixel_new(snapPt, this.scaleFactor)
@@ -85,9 +85,9 @@ func (this *NodingSnapround_MCIndexSnapRounder) computeIntersectionSnaps_Collect
 		}
 	}
 }
-func (this *NodingSnapround_MCIndexSnapRounder) ComputeVertexSnaps_Collection(edges java.Collection) {
+func (this *NodingSnapround_MCIndexSnapRounder) ComputeVertexSnaps_Collection(edges javaruntime.Collection) {
 	{
-		var i0 java.Iterator = edges.Iterator()
+		var i0 javaruntime.Iterator = edges.Iterator()
 		for i0.HasNext() {
 			var edge0 *Noding_NodedSegmentString = Noding_NodedSegmentString_fromAny(i0.Next())
 			this.computeVertexSnaps_NodedSegmentString(edge0)
@@ -100,7 +100,7 @@ func (this *NodingSnapround_MCIndexSnapRounder) computeVertexSnaps_NodedSegmentS
 		var i int32 = int32(0)
 		for ; i < int32(len(pts0)); i++ {
 			var hotPixel *NodingSnapround_HotPixel = NodingSnapround_HotPixel_new(pts0[i], this.scaleFactor)
-			var isNodeAdded bool = this.pointSnapper.Snap_HotPixel_SegmentString_int(hotPixel, java.AnyTo[Noding_SegmentString](java.Ref(e)), i)
+			var isNodeAdded bool = this.pointSnapper.Snap_HotPixel_SegmentString_int(hotPixel, javaruntime.AnyTo[Noding_SegmentString](javaruntime.Ref(e)), i)
 			if isNodeAdded {
 				e.AddIntersection_Coordinate_int(pts0[i], i)
 			}

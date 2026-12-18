@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.operation.buffer.SegmentMCIndex
@@ -48,15 +48,15 @@ func (this *OperationBuffer_SegmentMCIndex) OperationBuffer_SegmentMCIndex_init(
 }
 func (this *OperationBuffer_SegmentMCIndex) buildIndex_CoordinateArr(segs []*Geom_Coordinate) *IndexStrtree_STRtree {
 	var index *IndexStrtree_STRtree = IndexStrtree_STRtree_new()
-	var segChains java.List = IndexChain_MonotoneChainBuilder_getChains_CoordinateArr_Object(segs, java.ArrRef(segs))
+	var segChains javaruntime.List = IndexChain_MonotoneChainBuilder_getChains_CoordinateArr_Object(segs, javaruntime.ArrRef(segs))
 	for jt0 := segChains.Iterator(); jt0.HasNext(); {
 		var mc *IndexChain_MonotoneChain = IndexChain_MonotoneChain_fromAny(jt0.Next())
-		index.Insert_Envelope_Object(mc.GetEnvelope(), java.Ref(mc))
+		index.Insert_Envelope_Object(mc.GetEnvelope(), javaruntime.Ref(mc))
 	}
 	return index
 }
 func (this *OperationBuffer_SegmentMCIndex) Query_Envelope_MonotoneChainSelectAction(env *Geom_Envelope, action *IndexChain_MonotoneChainSelectAction) {
-	this.index.Query_Envelope_ItemVisitor(env, java.AnyTo[Index_ItemVisitor](java.Ref(OperationBuffer_SegmentMCIndex_1_new(this, env, action))))
+	this.index.Query_Envelope_ItemVisitor(env, javaruntime.AnyTo[Index_ItemVisitor](javaruntime.Ref(OperationBuffer_SegmentMCIndex_1_new(this, env, action))))
 }
 
 // org.locationtech.jts.operation.buffer.SegmentMCIndex$1

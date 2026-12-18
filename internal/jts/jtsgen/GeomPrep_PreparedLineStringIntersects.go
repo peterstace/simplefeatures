@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.geom.prep.PreparedLineStringIntersects
@@ -51,9 +51,9 @@ func GeomPrep_PreparedLineStringIntersects_intersects(prep *GeomPrep_PreparedLin
 	return op.Intersects_Geometry(geom)
 }
 func (this *GeomPrep_PreparedLineStringIntersects) Intersects_Geometry(geom *Geom_Geometry) bool {
-	var lineSegStr java.List = Noding_SegmentStringUtil_extractSegmentStrings(geom)
+	var lineSegStr javaruntime.List = Noding_SegmentStringUtil_extractSegmentStrings(geom)
 	if lineSegStr.Size() > int32(0) {
-		var segsIntersect bool = this.prepLine.GetIntersectionFinder().Intersects_Collection(java.AnyTo[java.Collection](lineSegStr))
+		var segsIntersect bool = this.prepLine.GetIntersectionFinder().Intersects_Collection(javaruntime.AnyTo[javaruntime.Collection](lineSegStr))
 		if segsIntersect {
 			return true
 		}
@@ -68,9 +68,9 @@ func (this *GeomPrep_PreparedLineStringIntersects) Intersects_Geometry(geom *Geo
 }
 func (this *GeomPrep_PreparedLineStringIntersects) IsAnyTestPointInTarget_Geometry(testGeom *Geom_Geometry) bool {
 	var locator *Algorithm_PointLocator = Algorithm_PointLocator_new()
-	var coords java.List = GeomUtil_ComponentCoordinateExtracter_getCoordinates(testGeom)
+	var coords javaruntime.List = GeomUtil_ComponentCoordinateExtracter_getCoordinates(testGeom)
 	{
-		var i java.Iterator = coords.Iterator()
+		var i javaruntime.Iterator = coords.Iterator()
 		for i.HasNext() {
 			var p *Geom_Coordinate = Geom_Coordinate_fromAny(i.Next())
 			if locator.Intersects_Coordinate_Geometry(p, this.prepLine.GetGeometry()) {

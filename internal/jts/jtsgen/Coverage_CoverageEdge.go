@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -147,7 +147,7 @@ func Coverage_CoverageEdge_findDistinctPoint(pts []*Geom_Coordinate, index int32
 			}
 		}
 	}
-	panic(java.Ref(java.IllegalStateException_new_String(jlit_42)))
+	panic(javaruntime.Ref(javaruntime.IllegalStateException_new_String(jlit_42)))
 }
 func (this *Coverage_CoverageEdge) IncRingCount() {
 	this.ringCount++
@@ -189,7 +189,7 @@ func (this *Coverage_CoverageEdge) GetStartCoordinate() *Geom_Coordinate {
 func (this *Coverage_CoverageEdge) ToLineString_GeometryFactory(geomFactory *Geom_GeometryFactory) *Geom_LineString {
 	return geomFactory.CreateLineString_CoordinateArr(this.GetCoordinates())
 }
-func (this *Coverage_CoverageEdge) ToString() *java.String {
+func (this *Coverage_CoverageEdge) ToString() *javaruntime.String {
 	return Io_WKTWriter_toLineString_CoordinateArr(this.pts)
 }
 func (this *Coverage_CoverageEdge) AddIndex_int(index int32) {

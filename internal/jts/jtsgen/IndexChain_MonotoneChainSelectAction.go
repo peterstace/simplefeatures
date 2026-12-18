@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -49,7 +49,7 @@ func IndexChain_MonotoneChainSelectAction_downcast(p *IndexChain_MonotoneChainSe
 		return nil
 	}
 	if p.jkind_ < 120 || p.jkind_ > 122 {
-		panic(java.ClassCastError(IndexChain_MonotoneChainSelectAction_toAny(p), "org.locationtech.jts.index.chain.MonotoneChainSelectAction"))
+		panic(javaruntime.ClassCastError(IndexChain_MonotoneChainSelectAction_toAny(p), "org.locationtech.jts.index.chain.MonotoneChainSelectAction"))
 	}
 	return (*IndexChain_MonotoneChainSelectAction)(unsafe.Pointer(p))
 }

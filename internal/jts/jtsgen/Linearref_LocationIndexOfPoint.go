@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.linearref.LocationIndexOfPoint
@@ -62,11 +62,11 @@ func (this *Linearref_LocationIndexOfPoint) IndexOfAfter_Coordinate_LinearLocati
 		return this.IndexOf_Coordinate(inputPt)
 	}
 	var endLoc *Linearref_LinearLocation = Linearref_LinearLocation_getEndLocation(this.linearGeom)
-	if endLoc.CompareTo_Object(java.Ref(minIndex)) <= int32(0) {
+	if endLoc.CompareTo_Object(javaruntime.Ref(minIndex)) <= int32(0) {
 		return endLoc
 	}
 	var closestAfter *Linearref_LinearLocation = this.indexOfFromStart_Coordinate_LinearLocation(inputPt, minIndex)
-	Util_Assert_isTrue_boolean_String((closestAfter.CompareTo_Object(java.Ref(minIndex)) >= int32(0)), jlit_240)
+	Util_Assert_isTrue_boolean_String((closestAfter.CompareTo_Object(javaruntime.Ref(minIndex)) >= int32(0)), jlit_240)
 	return closestAfter
 }
 func (this *Linearref_LocationIndexOfPoint) indexOfFromStart_Coordinate_LinearLocation(inputPt *Geom_Coordinate, minIndex *Linearref_LinearLocation) *Linearref_LinearLocation {

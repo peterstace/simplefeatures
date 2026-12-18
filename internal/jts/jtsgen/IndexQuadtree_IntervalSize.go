@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.index.quadtree.IntervalSize
@@ -52,7 +52,7 @@ func IndexQuadtree_IntervalSize_isZeroWidth(min_ float64, max_ float64) bool {
 	if width == float64(0.0) {
 		return true
 	}
-	var maxAbs float64 = java.Math_max_double_double(java.Math_abs_double(min_), java.Math_abs_double(max_))
+	var maxAbs float64 = javaruntime.Math_max_double_double(javaruntime.Math_abs_double(min_), javaruntime.Math_abs_double(max_))
 	var scaledInterval float64 = (width / maxAbs)
 	var level int32 = IndexQuadtree_DoubleBits_exponent(scaledInterval)
 	return (level <= int32(-50))

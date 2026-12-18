@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -11,7 +11,7 @@ import (
 type Noding_FastNodingValidator struct {
 	jhash_               int32
 	li                   *Algorithm_LineIntersector
-	segStrings           java.Collection
+	segStrings           javaruntime.Collection
 	findAllIntersections bool
 	segInt               *Noding_NodingIntersectionFinder
 	isValid              bool
@@ -42,12 +42,12 @@ func Noding_FastNodingValidator_isInstance(o any) bool {
 	})
 	return ok
 }
-func Noding_FastNodingValidator_new(segStrings java.Collection) *Noding_FastNodingValidator {
+func Noding_FastNodingValidator_new(segStrings javaruntime.Collection) *Noding_FastNodingValidator {
 	this := &Noding_FastNodingValidator{}
 	this.Noding_FastNodingValidator_init(segStrings)
 	return this
 }
-func (this *Noding_FastNodingValidator) Noding_FastNodingValidator_init(segStrings java.Collection) {
+func (this *Noding_FastNodingValidator) Noding_FastNodingValidator_init(segStrings javaruntime.Collection) {
 	this.li = (*Algorithm_LineIntersector)(unsafe.Pointer(Algorithm_RobustLineIntersector_new()))
 	this.findAllIntersections = false
 	this.segInt = nil
@@ -55,7 +55,7 @@ func (this *Noding_FastNodingValidator) Noding_FastNodingValidator_init(segStrin
 
 	this.segStrings = segStrings
 }
-func Noding_FastNodingValidator_computeIntersections(segStrings java.Collection) java.List {
+func Noding_FastNodingValidator_computeIntersections(segStrings javaruntime.Collection) javaruntime.List {
 	var nv *Noding_FastNodingValidator = Noding_FastNodingValidator_new(segStrings)
 	nv.SetFindAllIntersections_boolean(true)
 	nv.IsValid()
@@ -64,24 +64,24 @@ func Noding_FastNodingValidator_computeIntersections(segStrings java.Collection)
 func (this *Noding_FastNodingValidator) SetFindAllIntersections_boolean(findAllIntersections bool) {
 	this.findAllIntersections = findAllIntersections
 }
-func (this *Noding_FastNodingValidator) GetIntersections() java.List {
+func (this *Noding_FastNodingValidator) GetIntersections() javaruntime.List {
 	return this.segInt.GetIntersections()
 }
 func (this *Noding_FastNodingValidator) IsValid() bool {
 	this.execute()
 	return this.isValid
 }
-func (this *Noding_FastNodingValidator) GetErrorMessage() *java.String {
+func (this *Noding_FastNodingValidator) GetErrorMessage() *javaruntime.String {
 	if this.isValid {
 		return jlit_259
 	}
 	var intSegs []*Geom_Coordinate = this.segInt.GetIntersectionSegments()
-	return java.Concat(jlit_260, Io_WKTWriter_toLineString_Coordinate_Coordinate(intSegs[int32(0)], intSegs[int32(1)]), jlit_261, Io_WKTWriter_toLineString_Coordinate_Coordinate(intSegs[int32(2)], intSegs[int32(3)]))
+	return javaruntime.Concat(jlit_260, Io_WKTWriter_toLineString_Coordinate_Coordinate(intSegs[int32(0)], intSegs[int32(1)]), jlit_261, Io_WKTWriter_toLineString_Coordinate_Coordinate(intSegs[int32(2)], intSegs[int32(3)]))
 }
 func (this *Noding_FastNodingValidator) CheckValid() {
 	this.execute()
 	if !this.isValid {
-		panic(java.Ref(Geom_TopologyException_new_String_Coordinate(this.GetErrorMessage(), this.segInt.GetIntersection())))
+		panic(javaruntime.Ref(Geom_TopologyException_new_String_Coordinate(this.GetErrorMessage(), this.segInt.GetIntersection())))
 	}
 }
 func (this *Noding_FastNodingValidator) execute() {
@@ -95,7 +95,7 @@ func (this *Noding_FastNodingValidator) checkInteriorIntersections() {
 	this.segInt = Noding_NodingIntersectionFinder_new(this.li)
 	this.segInt.SetFindAllIntersections_boolean(this.findAllIntersections)
 	var noder *Noding_MCIndexNoder = Noding_MCIndexNoder_new()
-	noder.SetSegmentIntersector_SegmentIntersector(java.AnyTo[Noding_SegmentIntersector](java.Ref(this.segInt)))
+	noder.SetSegmentIntersector_SegmentIntersector(javaruntime.AnyTo[Noding_SegmentIntersector](javaruntime.Ref(this.segInt)))
 	noder.ComputeNodes_Collection_impl(this.segStrings)
 	if this.segInt.HasIntersection() {
 		this.isValid = false

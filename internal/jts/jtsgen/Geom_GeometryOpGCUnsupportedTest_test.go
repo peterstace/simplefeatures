@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -47,53 +47,53 @@ func Geom_GeometryOpGCUnsupportedTest_downcast(p *Testjts_GeometryTestCase) *Geo
 		return nil
 	}
 	if p.jkind_ < 238 || p.jkind_ > 238 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.geom.GeometryOpGCUnsupportedTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.geom.GeometryOpGCUnsupportedTest"))
 	}
 	return (*Geom_GeometryOpGCUnsupportedTest)(unsafe.Pointer(p))
 }
 
-var Geom_GeometryOpGCUnsupportedTest_WKT_GC *java.String = jlit_1752
-var Geom_GeometryOpGCUnsupportedTest_WKT_POLY *java.String = jlit_1753
+var Geom_GeometryOpGCUnsupportedTest_WKT_GC *javaruntime.String = jlit_1752
+var Geom_GeometryOpGCUnsupportedTest_WKT_POLY *javaruntime.String = jlit_1753
 
-func Geom_GeometryOpGCUnsupportedTest_new(name *java.String) *Geom_GeometryOpGCUnsupportedTest {
+func Geom_GeometryOpGCUnsupportedTest_new(name *javaruntime.String) *Geom_GeometryOpGCUnsupportedTest {
 	this := &Geom_GeometryOpGCUnsupportedTest{}
 	this.jkind_ = 238
 	this.JSetSelf(this)
 	this.Geom_GeometryOpGCUnsupportedTest_init(name)
 	return this
 }
-func (this *Geom_GeometryOpGCUnsupportedTest) Geom_GeometryOpGCUnsupportedTest_init(name *java.String) {
+func (this *Geom_GeometryOpGCUnsupportedTest) Geom_GeometryOpGCUnsupportedTest_init(name *javaruntime.String) {
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *Geom_GeometryOpGCUnsupportedTest) TestBoundary() {
 	var a *Geom_Geometry = this.Read_String(Geom_GeometryOpGCUnsupportedTest_WKT_GC)
 	var b *Geom_Geometry = this.Read_String(Geom_GeometryOpGCUnsupportedTest_WKT_POLY)
 	_ = b
-	(Geom_GeometryOpGCUnsupportedTest_1_new(this, a)).Check_Class(java.ClassOf("java.lang.IllegalArgumentException"))
+	(Geom_GeometryOpGCUnsupportedTest_1_new(this, a)).Check_Class(javaruntime.ClassOf("java.lang.IllegalArgumentException"))
 }
 func (this *Geom_GeometryOpGCUnsupportedTest) TestRelate() {
 	var a *Geom_Geometry = this.Read_String(Geom_GeometryOpGCUnsupportedTest_WKT_GC)
 	var b *Geom_Geometry = this.Read_String(Geom_GeometryOpGCUnsupportedTest_WKT_POLY)
-	(Geom_GeometryOpGCUnsupportedTest_2_new(this, a, b)).Check_Class(java.ClassOf("java.lang.IllegalArgumentException"))
-	(Geom_GeometryOpGCUnsupportedTest_3_new(this, b, a)).Check_Class(java.ClassOf("java.lang.IllegalArgumentException"))
+	(Geom_GeometryOpGCUnsupportedTest_2_new(this, a, b)).Check_Class(javaruntime.ClassOf("java.lang.IllegalArgumentException"))
+	(Geom_GeometryOpGCUnsupportedTest_3_new(this, b, a)).Check_Class(javaruntime.ClassOf("java.lang.IllegalArgumentException"))
 }
 func (this *Geom_GeometryOpGCUnsupportedTest) TestUnion() {
 	var a *Geom_Geometry = this.Read_String(Geom_GeometryOpGCUnsupportedTest_WKT_GC)
 	var b *Geom_Geometry = this.Read_String(Geom_GeometryOpGCUnsupportedTest_WKT_POLY)
-	(Geom_GeometryOpGCUnsupportedTest_4_new(this, a, b)).Check_Class(java.ClassOf("java.lang.IllegalArgumentException"))
-	(Geom_GeometryOpGCUnsupportedTest_5_new(this, b, a)).Check_Class(java.ClassOf("java.lang.IllegalArgumentException"))
+	(Geom_GeometryOpGCUnsupportedTest_4_new(this, a, b)).Check_Class(javaruntime.ClassOf("java.lang.IllegalArgumentException"))
+	(Geom_GeometryOpGCUnsupportedTest_5_new(this, b, a)).Check_Class(javaruntime.ClassOf("java.lang.IllegalArgumentException"))
 }
 func (this *Geom_GeometryOpGCUnsupportedTest) TestDifference() {
 	var a *Geom_Geometry = this.Read_String(Geom_GeometryOpGCUnsupportedTest_WKT_GC)
 	var b *Geom_Geometry = this.Read_String(Geom_GeometryOpGCUnsupportedTest_WKT_POLY)
-	(Geom_GeometryOpGCUnsupportedTest_6_new(this, a, b)).Check_Class(java.ClassOf("java.lang.IllegalArgumentException"))
-	(Geom_GeometryOpGCUnsupportedTest_7_new(this, b, a)).Check_Class(java.ClassOf("java.lang.IllegalArgumentException"))
+	(Geom_GeometryOpGCUnsupportedTest_6_new(this, a, b)).Check_Class(javaruntime.ClassOf("java.lang.IllegalArgumentException"))
+	(Geom_GeometryOpGCUnsupportedTest_7_new(this, b, a)).Check_Class(javaruntime.ClassOf("java.lang.IllegalArgumentException"))
 }
 func (this *Geom_GeometryOpGCUnsupportedTest) TestSymDifference() {
 	var a *Geom_Geometry = this.Read_String(Geom_GeometryOpGCUnsupportedTest_WKT_GC)
 	var b *Geom_Geometry = this.Read_String(Geom_GeometryOpGCUnsupportedTest_WKT_POLY)
-	(Geom_GeometryOpGCUnsupportedTest_8_new(this, a, b)).Check_Class(java.ClassOf("java.lang.IllegalArgumentException"))
-	(Geom_GeometryOpGCUnsupportedTest_9_new(this, b, a)).Check_Class(java.ClassOf("java.lang.IllegalArgumentException"))
+	(Geom_GeometryOpGCUnsupportedTest_8_new(this, a, b)).Check_Class(javaruntime.ClassOf("java.lang.IllegalArgumentException"))
+	(Geom_GeometryOpGCUnsupportedTest_9_new(this, b, a)).Check_Class(javaruntime.ClassOf("java.lang.IllegalArgumentException"))
 }
 func TestGeom_GeometryOpGCUnsupportedTest_testBoundary(t *testing.T) {
 	junit.Run(t, func() {
@@ -177,7 +177,7 @@ func Geom_GeometryOpGCUnsupportedTest_1_downcast(p *Geom_GeometryOpGCUnsupported
 		return nil
 	}
 	if p.jkind_ < 74 || p.jkind_ > 74 {
-		panic(java.ClassCastError(Geom_GeometryOpGCUnsupportedTest_FailureChecker_toAny(p), "org.locationtech.jts.geom.GeometryOpGCUnsupportedTest$1"))
+		panic(javaruntime.ClassCastError(Geom_GeometryOpGCUnsupportedTest_FailureChecker_toAny(p), "org.locationtech.jts.geom.GeometryOpGCUnsupportedTest$1"))
 	}
 	return (*Geom_GeometryOpGCUnsupportedTest_1)(unsafe.Pointer(p))
 }
@@ -238,7 +238,7 @@ func Geom_GeometryOpGCUnsupportedTest_2_downcast(p *Geom_GeometryOpGCUnsupported
 		return nil
 	}
 	if p.jkind_ < 75 || p.jkind_ > 75 {
-		panic(java.ClassCastError(Geom_GeometryOpGCUnsupportedTest_FailureChecker_toAny(p), "org.locationtech.jts.geom.GeometryOpGCUnsupportedTest$2"))
+		panic(javaruntime.ClassCastError(Geom_GeometryOpGCUnsupportedTest_FailureChecker_toAny(p), "org.locationtech.jts.geom.GeometryOpGCUnsupportedTest$2"))
 	}
 	return (*Geom_GeometryOpGCUnsupportedTest_2)(unsafe.Pointer(p))
 }
@@ -300,7 +300,7 @@ func Geom_GeometryOpGCUnsupportedTest_3_downcast(p *Geom_GeometryOpGCUnsupported
 		return nil
 	}
 	if p.jkind_ < 76 || p.jkind_ > 76 {
-		panic(java.ClassCastError(Geom_GeometryOpGCUnsupportedTest_FailureChecker_toAny(p), "org.locationtech.jts.geom.GeometryOpGCUnsupportedTest$3"))
+		panic(javaruntime.ClassCastError(Geom_GeometryOpGCUnsupportedTest_FailureChecker_toAny(p), "org.locationtech.jts.geom.GeometryOpGCUnsupportedTest$3"))
 	}
 	return (*Geom_GeometryOpGCUnsupportedTest_3)(unsafe.Pointer(p))
 }
@@ -362,7 +362,7 @@ func Geom_GeometryOpGCUnsupportedTest_4_downcast(p *Geom_GeometryOpGCUnsupported
 		return nil
 	}
 	if p.jkind_ < 77 || p.jkind_ > 77 {
-		panic(java.ClassCastError(Geom_GeometryOpGCUnsupportedTest_FailureChecker_toAny(p), "org.locationtech.jts.geom.GeometryOpGCUnsupportedTest$4"))
+		panic(javaruntime.ClassCastError(Geom_GeometryOpGCUnsupportedTest_FailureChecker_toAny(p), "org.locationtech.jts.geom.GeometryOpGCUnsupportedTest$4"))
 	}
 	return (*Geom_GeometryOpGCUnsupportedTest_4)(unsafe.Pointer(p))
 }
@@ -424,7 +424,7 @@ func Geom_GeometryOpGCUnsupportedTest_5_downcast(p *Geom_GeometryOpGCUnsupported
 		return nil
 	}
 	if p.jkind_ < 78 || p.jkind_ > 78 {
-		panic(java.ClassCastError(Geom_GeometryOpGCUnsupportedTest_FailureChecker_toAny(p), "org.locationtech.jts.geom.GeometryOpGCUnsupportedTest$5"))
+		panic(javaruntime.ClassCastError(Geom_GeometryOpGCUnsupportedTest_FailureChecker_toAny(p), "org.locationtech.jts.geom.GeometryOpGCUnsupportedTest$5"))
 	}
 	return (*Geom_GeometryOpGCUnsupportedTest_5)(unsafe.Pointer(p))
 }
@@ -486,7 +486,7 @@ func Geom_GeometryOpGCUnsupportedTest_6_downcast(p *Geom_GeometryOpGCUnsupported
 		return nil
 	}
 	if p.jkind_ < 79 || p.jkind_ > 79 {
-		panic(java.ClassCastError(Geom_GeometryOpGCUnsupportedTest_FailureChecker_toAny(p), "org.locationtech.jts.geom.GeometryOpGCUnsupportedTest$6"))
+		panic(javaruntime.ClassCastError(Geom_GeometryOpGCUnsupportedTest_FailureChecker_toAny(p), "org.locationtech.jts.geom.GeometryOpGCUnsupportedTest$6"))
 	}
 	return (*Geom_GeometryOpGCUnsupportedTest_6)(unsafe.Pointer(p))
 }
@@ -548,7 +548,7 @@ func Geom_GeometryOpGCUnsupportedTest_7_downcast(p *Geom_GeometryOpGCUnsupported
 		return nil
 	}
 	if p.jkind_ < 80 || p.jkind_ > 80 {
-		panic(java.ClassCastError(Geom_GeometryOpGCUnsupportedTest_FailureChecker_toAny(p), "org.locationtech.jts.geom.GeometryOpGCUnsupportedTest$7"))
+		panic(javaruntime.ClassCastError(Geom_GeometryOpGCUnsupportedTest_FailureChecker_toAny(p), "org.locationtech.jts.geom.GeometryOpGCUnsupportedTest$7"))
 	}
 	return (*Geom_GeometryOpGCUnsupportedTest_7)(unsafe.Pointer(p))
 }
@@ -610,7 +610,7 @@ func Geom_GeometryOpGCUnsupportedTest_8_downcast(p *Geom_GeometryOpGCUnsupported
 		return nil
 	}
 	if p.jkind_ < 81 || p.jkind_ > 81 {
-		panic(java.ClassCastError(Geom_GeometryOpGCUnsupportedTest_FailureChecker_toAny(p), "org.locationtech.jts.geom.GeometryOpGCUnsupportedTest$8"))
+		panic(javaruntime.ClassCastError(Geom_GeometryOpGCUnsupportedTest_FailureChecker_toAny(p), "org.locationtech.jts.geom.GeometryOpGCUnsupportedTest$8"))
 	}
 	return (*Geom_GeometryOpGCUnsupportedTest_8)(unsafe.Pointer(p))
 }
@@ -672,7 +672,7 @@ func Geom_GeometryOpGCUnsupportedTest_9_downcast(p *Geom_GeometryOpGCUnsupported
 		return nil
 	}
 	if p.jkind_ < 82 || p.jkind_ > 82 {
-		panic(java.ClassCastError(Geom_GeometryOpGCUnsupportedTest_FailureChecker_toAny(p), "org.locationtech.jts.geom.GeometryOpGCUnsupportedTest$9"))
+		panic(javaruntime.ClassCastError(Geom_GeometryOpGCUnsupportedTest_FailureChecker_toAny(p), "org.locationtech.jts.geom.GeometryOpGCUnsupportedTest$9"))
 	}
 	return (*Geom_GeometryOpGCUnsupportedTest_9)(unsafe.Pointer(p))
 }
@@ -729,7 +729,7 @@ func Geom_GeometryOpGCUnsupportedTest_FailureChecker_downcast(p *Geom_GeometryOp
 		return nil
 	}
 	if p.jkind_ < 73 || p.jkind_ > 82 {
-		panic(java.ClassCastError(Geom_GeometryOpGCUnsupportedTest_FailureChecker_toAny(p), "org.locationtech.jts.geom.GeometryOpGCUnsupportedTest$FailureChecker"))
+		panic(javaruntime.ClassCastError(Geom_GeometryOpGCUnsupportedTest_FailureChecker_toAny(p), "org.locationtech.jts.geom.GeometryOpGCUnsupportedTest$FailureChecker"))
 	}
 	return (*Geom_GeometryOpGCUnsupportedTest_FailureChecker)(unsafe.Pointer(p))
 }
@@ -765,13 +765,13 @@ func Geom_GeometryOpGCUnsupportedTest_FailureChecker_toAny(p *Geom_GeometryOpGCU
 func (this *Geom_GeometryOpGCUnsupportedTest_FailureChecker) Geom_GeometryOpGCUnsupportedTest_FailureChecker_init() {
 
 }
-func (this *Geom_GeometryOpGCUnsupportedTest_FailureChecker) Check_Class(exClz *java.Class) {
+func (this *Geom_GeometryOpGCUnsupportedTest_FailureChecker) Check_Class(exClz *javaruntime.Class) {
 	junit.TestCase_assertTrue_boolean(this.IsError_Class(exClz))
 }
-func (this *Geom_GeometryOpGCUnsupportedTest_FailureChecker) IsError_Class(exClz *java.Class) bool {
+func (this *Geom_GeometryOpGCUnsupportedTest_FailureChecker) IsError_Class(exClz *javaruntime.Class) bool {
 	var jret bool
 	_ = jret
-	if jf := java.Try(func() int {
+	if jf := javaruntime.Try(func() int {
 		{
 			this.Operation()
 			jret = false
@@ -779,10 +779,10 @@ func (this *Geom_GeometryOpGCUnsupportedTest_FailureChecker) IsError_Class(exClz
 		}
 		return 0
 	}, func(jex any) (int, bool) {
-		if java.Throwable_isInstance(jex) {
-			var t_ *java.Throwable = java.Throwable_fromAny(jex)
+		if javaruntime.Throwable_isInstance(jex) {
+			var t_ *javaruntime.Throwable = javaruntime.Throwable_fromAny(jex)
 			{
-				if java.Object_GetClass(java.Ref(t_)) == exClz {
+				if javaruntime.Object_GetClass(javaruntime.Ref(t_)) == exClz {
 					jret = true
 					return 1, true
 				}
@@ -827,5 +827,5 @@ func (this *Geom_GeometryOpGCUnsupportedTest_FailureChecker) Operation() {
 		(*Geom_GeometryOpGCUnsupportedTest_9)(unsafe.Pointer(this)).Operation_impl()
 		return
 	}
-	panic(java.AbstractMethodError("org.locationtech.jts.geom.GeometryOpGCUnsupportedTest$FailureChecker.Operation"))
+	panic(javaruntime.AbstractMethodError("org.locationtech.jts.geom.GeometryOpGCUnsupportedTest$FailureChecker.Operation"))
 }

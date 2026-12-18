@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 )
@@ -37,26 +37,26 @@ func OperationBuffer_BufferResultValidatorTest_isInstance(o any) bool {
 	})
 	return ok
 }
-func OperationBuffer_BufferResultValidatorTest_new(name *java.String) *OperationBuffer_BufferResultValidatorTest {
+func OperationBuffer_BufferResultValidatorTest_new(name *javaruntime.String) *OperationBuffer_BufferResultValidatorTest {
 	this := &OperationBuffer_BufferResultValidatorTest{}
 	this.JSetSelf(this)
 	this.OperationBuffer_BufferResultValidatorTest_init(name)
 	return this
 }
-func (this *OperationBuffer_BufferResultValidatorTest) OperationBuffer_BufferResultValidatorTest_init(name *java.String) {
+func (this *OperationBuffer_BufferResultValidatorTest) OperationBuffer_BufferResultValidatorTest_init(name *javaruntime.String) {
 	this.rdr = Io_WKTReader_new()
 	this.TestCase.TestCase_init_String(name)
 }
 func (this *OperationBuffer_BufferResultValidatorTest) TestRandomLineString_envDistanceFailure() {
-	var wkt *java.String = jlit_3136
+	var wkt *javaruntime.String = jlit_3136
 	this.RunTest_String_double(wkt, float64(1.0))
 }
-func (this *OperationBuffer_BufferResultValidatorTest) RunTest_String_double(wkt *java.String, dist float64) {
+func (this *OperationBuffer_BufferResultValidatorTest) RunTest_String_double(wkt *javaruntime.String, dist float64) {
 	var g *Geom_Geometry = this.rdr.Read_String(wkt)
 	var buf *Geom_Geometry = g.Buffer_double(dist)
 	var validator *OperationBufferValidate_BufferResultValidator = OperationBufferValidate_BufferResultValidator_new(g, dist, buf)
 	if !validator.IsValid() {
-		var msg *java.String = validator.GetErrorMessage()
+		var msg *javaruntime.String = validator.GetErrorMessage()
 		_ = msg
 	}
 	junit.TestCase_assertTrue_boolean(validator.IsValid())

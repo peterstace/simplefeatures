@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -53,7 +53,7 @@ func Simplify_VWSimplifier_simplify(geom *Geom_Geometry, distanceTolerance float
 }
 func (this *Simplify_VWSimplifier) SetDistanceTolerance_double(distanceTolerance float64) {
 	if distanceTolerance < float64(0.0) {
-		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_30)))
+		panic(javaruntime.Ref(javaruntime.IllegalArgumentException_new_String(jlit_30)))
 	}
 	this.distanceTolerance = distanceTolerance
 }
@@ -108,7 +108,7 @@ func Simplify_VWSimplifier_VWTransformer_downcast(p *GeomUtil_GeometryTransforme
 		return nil
 	}
 	if p.jkind_ < 55 || p.jkind_ > 55 {
-		panic(java.ClassCastError(GeomUtil_GeometryTransformer_toAny(p), "org.locationtech.jts.simplify.VWSimplifier$VWTransformer"))
+		panic(javaruntime.ClassCastError(GeomUtil_GeometryTransformer_toAny(p), "org.locationtech.jts.simplify.VWSimplifier$VWTransformer"))
 	}
 	return (*Simplify_VWSimplifier_VWTransformer)(unsafe.Pointer(p))
 }

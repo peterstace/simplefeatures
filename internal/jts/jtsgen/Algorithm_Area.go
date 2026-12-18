@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.algorithm.Area
@@ -39,10 +39,10 @@ func (this *Algorithm_Area) Algorithm_Area_init() {
 
 }
 func Algorithm_Area_ofRing_CoordinateArr(ring []*Geom_Coordinate) float64 {
-	return java.Math_abs_double(Algorithm_Area_ofRingSigned_CoordinateArr(ring))
+	return javaruntime.Math_abs_double(Algorithm_Area_ofRingSigned_CoordinateArr(ring))
 }
 func Algorithm_Area_ofRing_CoordinateSequence(ring Geom_CoordinateSequence) float64 {
-	return java.Math_abs_double(Algorithm_Area_ofRingSigned_CoordinateSequence(ring))
+	return javaruntime.Math_abs_double(Algorithm_Area_ofRingSigned_CoordinateSequence(ring))
 }
 func Algorithm_Area_ofRingSigned_CoordinateArr(ring []*Geom_Coordinate) float64 {
 	if int32(len(ring)) < int32(3) {

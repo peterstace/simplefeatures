@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -12,7 +12,7 @@ type ShapeRandom_RandomPointsInGridBuilder struct {
 	Shape_GeometricShapeBuilder
 	isConstrainedToCircle bool
 	gutterFraction        float64
-	random                *java.Random
+	random                *javaruntime.Random
 }
 
 func (this *ShapeRandom_RandomPointsInGridBuilder) JClass_ShapeRandom_RandomPointsInGridBuilder() *ShapeRandom_RandomPointsInGridBuilder {
@@ -49,7 +49,7 @@ func ShapeRandom_RandomPointsInGridBuilder_downcast(p *Shape_GeometricShapeBuild
 		return nil
 	}
 	if p.jkind_ < 186 || p.jkind_ > 186 {
-		panic(java.ClassCastError(Shape_GeometricShapeBuilder_toAny(p), "org.locationtech.jts.shape.random.RandomPointsInGridBuilder"))
+		panic(javaruntime.ClassCastError(Shape_GeometricShapeBuilder_toAny(p), "org.locationtech.jts.shape.random.RandomPointsInGridBuilder"))
 	}
 	return (*ShapeRandom_RandomPointsInGridBuilder)(unsafe.Pointer(p))
 }
@@ -62,7 +62,7 @@ func ShapeRandom_RandomPointsInGridBuilder_new() *ShapeRandom_RandomPointsInGrid
 func (this *ShapeRandom_RandomPointsInGridBuilder) ShapeRandom_RandomPointsInGridBuilder_init() {
 	this.isConstrainedToCircle = false
 	this.gutterFraction = float64(int32(0))
-	this.random = java.Random_new()
+	this.random = javaruntime.Random_new()
 	this.Shape_GeometricShapeBuilder.Shape_GeometricShapeBuilder_init(Geom_GeometryFactory_new())
 }
 func ShapeRandom_RandomPointsInGridBuilder_new_GeometryFactory(geomFact *Geom_GeometryFactory) *ShapeRandom_RandomPointsInGridBuilder {
@@ -74,10 +74,10 @@ func ShapeRandom_RandomPointsInGridBuilder_new_GeometryFactory(geomFact *Geom_Ge
 func (this *ShapeRandom_RandomPointsInGridBuilder) ShapeRandom_RandomPointsInGridBuilder_init_GeometryFactory(geomFact *Geom_GeometryFactory) {
 	this.isConstrainedToCircle = false
 	this.gutterFraction = float64(int32(0))
-	this.random = java.Random_new()
+	this.random = javaruntime.Random_new()
 	this.Shape_GeometricShapeBuilder.Shape_GeometricShapeBuilder_init(geomFact)
 }
-func (this *ShapeRandom_RandomPointsInGridBuilder) SetRandom_Random(random *java.Random) {
+func (this *ShapeRandom_RandomPointsInGridBuilder) SetRandom_Random(random *javaruntime.Random) {
 	this.random = random
 }
 func (this *ShapeRandom_RandomPointsInGridBuilder) SetConstrainedToCircle_boolean(isConstrainedToCircle bool) {
@@ -87,7 +87,7 @@ func (this *ShapeRandom_RandomPointsInGridBuilder) SetGutterFraction_double(gutt
 	this.gutterFraction = gutterFraction
 }
 func (this *ShapeRandom_RandomPointsInGridBuilder) GetGeometry_impl() *Geom_Geometry {
-	var nCells int32 = java.F2I(java.Math_sqrt(float64(this.numPts)))
+	var nCells int32 = javaruntime.F2I(javaruntime.Math_sqrt(float64(this.numPts)))
 	if (nCells * nCells) < this.numPts {
 		nCells = (nCells + int32(1))
 	}
@@ -109,7 +109,7 @@ func (this *ShapeRandom_RandomPointsInGridBuilder) GetGeometry_impl() *Geom_Geom
 				for ; j < nCells; j++ {
 					var orgX float64 = ((this.GetExtent().GetMinX() + float64(float64(i)*gridDX)) + gutterOffsetX)
 					var orgY float64 = ((this.GetExtent().GetMinY() + float64(float64(j)*gridDY)) + gutterOffsetY)
-					pts[java.PostInc(&index)] = this.randomPointInCell_double_double_double_double(orgX, orgY, cellDX, cellDY)
+					pts[javaruntime.PostInc(&index)] = this.randomPointInCell_double_double_double_double(orgX, orgY, cellDX, cellDY)
 				}
 			}
 		}
@@ -132,9 +132,9 @@ func (this *ShapeRandom_RandomPointsInGridBuilder) randomPointInCircle_double_do
 	var centreY float64 = (orgY + (height / float64(int32(2))))
 	var rndAng float64 = float64(float64(6.283185307179586) * this.random.NextDouble())
 	var rndRadius float64 = this.random.NextDouble()
-	var rndRadius2 float64 = java.Math_sqrt(rndRadius)
-	var rndX float64 = float64(float64((width/float64(int32(2)))*rndRadius2) * java.Math_cos(rndAng))
-	var rndY float64 = float64(float64((height/float64(int32(2)))*rndRadius2) * java.Math_sin(rndAng))
+	var rndRadius2 float64 = javaruntime.Math_sqrt(rndRadius)
+	var rndX float64 = float64(float64((width/float64(int32(2)))*rndRadius2) * javaruntime.Math_cos(rndAng))
+	var rndY float64 = float64(float64((height/float64(int32(2)))*rndRadius2) * javaruntime.Math_sin(rndAng))
 	var x0 float64 = (centreX + rndX)
 	var y0 float64 = (centreY + rndY)
 	return Geom_Coordinate_new_double_double(x0, y0)

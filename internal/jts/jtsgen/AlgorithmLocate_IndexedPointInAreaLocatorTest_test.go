@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -48,22 +48,22 @@ func AlgorithmLocate_IndexedPointInAreaLocatorTest_downcast(p *Testjts_GeometryT
 		return nil
 	}
 	if p.jkind_ < 199 || p.jkind_ > 199 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.algorithm.locate.IndexedPointInAreaLocatorTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.algorithm.locate.IndexedPointInAreaLocatorTest"))
 	}
 	return (*AlgorithmLocate_IndexedPointInAreaLocatorTest)(unsafe.Pointer(p))
 }
-func AlgorithmLocate_IndexedPointInAreaLocatorTest_new(name *java.String) *AlgorithmLocate_IndexedPointInAreaLocatorTest {
+func AlgorithmLocate_IndexedPointInAreaLocatorTest_new(name *javaruntime.String) *AlgorithmLocate_IndexedPointInAreaLocatorTest {
 	this := &AlgorithmLocate_IndexedPointInAreaLocatorTest{}
 	this.jkind_ = 199
 	this.JSetSelf(this)
 	this.AlgorithmLocate_IndexedPointInAreaLocatorTest_init(name)
 	return this
 }
-func (this *AlgorithmLocate_IndexedPointInAreaLocatorTest) AlgorithmLocate_IndexedPointInAreaLocatorTest_init(name *java.String) {
+func (this *AlgorithmLocate_IndexedPointInAreaLocatorTest) AlgorithmLocate_IndexedPointInAreaLocatorTest_init(name *javaruntime.String) {
 	this.reader = Io_WKTReader_new()
 	this.Algorithm_AbstractPointInRingTest.Algorithm_AbstractPointInRingTest_init(name)
 }
-func (this *AlgorithmLocate_IndexedPointInAreaLocatorTest) RunPtInRing_int_Coordinate_String_impl(expectedLoc int32, pt *Geom_Coordinate, wkt *java.String) {
+func (this *AlgorithmLocate_IndexedPointInAreaLocatorTest) RunPtInRing_int_Coordinate_String_impl(expectedLoc int32, pt *Geom_Coordinate, wkt *javaruntime.String) {
 	var geom *Geom_Geometry = this.reader.Read_String(wkt)
 	var loc *AlgorithmLocate_IndexedPointInAreaLocator = AlgorithmLocate_IndexedPointInAreaLocator_new(geom)
 	var result int32 = loc.Locate_Coordinate(pt)

@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.operation.relateng.PolygonNodeConverter
@@ -44,9 +44,9 @@ func OperationRelateng_PolygonNodeConverter_new() *OperationRelateng_PolygonNode
 func (this *OperationRelateng_PolygonNodeConverter) OperationRelateng_PolygonNodeConverter_init() {
 
 }
-func OperationRelateng_PolygonNodeConverter_convert(polySections java.List) java.List {
-	polySections.Sort_Comparator(java.AnyTo[java.Comparator](java.Ref(OperationRelateng_NodeSection_EdgeAngleComparator_new())))
-	var sections java.List = OperationRelateng_PolygonNodeConverter_extractUnique(polySections)
+func OperationRelateng_PolygonNodeConverter_convert(polySections javaruntime.List) javaruntime.List {
+	polySections.Sort_Comparator(javaruntime.AnyTo[javaruntime.Comparator](javaruntime.Ref(OperationRelateng_NodeSection_EdgeAngleComparator_new())))
+	var sections javaruntime.List = OperationRelateng_PolygonNodeConverter_extractUnique(polySections)
 	if sections.Size() == int32(1) {
 		return sections
 	}
@@ -54,14 +54,14 @@ func OperationRelateng_PolygonNodeConverter_convert(polySections java.List) java
 	if shellIndex < int32(0) {
 		return OperationRelateng_PolygonNodeConverter_convertHoles(sections)
 	}
-	var convertedSections java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	var convertedSections javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	var nextShellIndex int32 = shellIndex
 	for jfirst := true; jfirst || (nextShellIndex != shellIndex); jfirst = false {
 		nextShellIndex = OperationRelateng_PolygonNodeConverter_convertShellAndHoles(sections, nextShellIndex, convertedSections)
 	}
 	return convertedSections
 }
-func OperationRelateng_PolygonNodeConverter_convertShellAndHoles(sections java.List, shellIndex int32, convertedSections java.List) int32 {
+func OperationRelateng_PolygonNodeConverter_convertShellAndHoles(sections javaruntime.List, shellIndex int32, convertedSections javaruntime.List) int32 {
 	var shellSection *OperationRelateng_NodeSection = OperationRelateng_NodeSection_fromAny(sections.Get_int(shellIndex))
 	var inVertex *Geom_Coordinate = shellSection.GetVertex_int(int32(0))
 	var i int32 = OperationRelateng_PolygonNodeConverter_next(sections, shellIndex)
@@ -70,17 +70,17 @@ func OperationRelateng_PolygonNodeConverter_convertShellAndHoles(sections java.L
 		holeSection = OperationRelateng_NodeSection_fromAny(sections.Get_int(i))
 		var outVertex *Geom_Coordinate = holeSection.GetVertex_int(int32(1))
 		var ns *OperationRelateng_NodeSection = OperationRelateng_PolygonNodeConverter_createSection(shellSection, inVertex, outVertex)
-		convertedSections.Add_Object(java.Ref(ns))
+		convertedSections.Add_Object(javaruntime.Ref(ns))
 		inVertex = holeSection.GetVertex_int(int32(0))
 		i = OperationRelateng_PolygonNodeConverter_next(sections, i)
 	}
 	var outVertex *Geom_Coordinate = shellSection.GetVertex_int(int32(1))
 	var ns *OperationRelateng_NodeSection = OperationRelateng_PolygonNodeConverter_createSection(shellSection, inVertex, outVertex)
-	convertedSections.Add_Object(java.Ref(ns))
+	convertedSections.Add_Object(javaruntime.Ref(ns))
 	return i
 }
-func OperationRelateng_PolygonNodeConverter_convertHoles(sections java.List) java.List {
-	var convertedSections java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+func OperationRelateng_PolygonNodeConverter_convertHoles(sections javaruntime.List) javaruntime.List {
+	var convertedSections javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	var copySection *OperationRelateng_NodeSection = OperationRelateng_NodeSection_fromAny(sections.Get_int(int32(0)))
 	{
 		var i int32 = int32(0)
@@ -89,7 +89,7 @@ func OperationRelateng_PolygonNodeConverter_convertHoles(sections java.List) jav
 			var inVertex *Geom_Coordinate = OperationRelateng_NodeSection_fromAny(sections.Get_int(i)).GetVertex_int(int32(0))
 			var outVertex *Geom_Coordinate = OperationRelateng_NodeSection_fromAny(sections.Get_int(inext)).GetVertex_int(int32(1))
 			var ns *OperationRelateng_NodeSection = OperationRelateng_PolygonNodeConverter_createSection(copySection, inVertex, outVertex)
-			convertedSections.Add_Object(java.Ref(ns))
+			convertedSections.Add_Object(javaruntime.Ref(ns))
 		}
 	}
 	return convertedSections
@@ -97,27 +97,27 @@ func OperationRelateng_PolygonNodeConverter_convertHoles(sections java.List) jav
 func OperationRelateng_PolygonNodeConverter_createSection(ns *OperationRelateng_NodeSection, v0 *Geom_Coordinate, v1 *Geom_Coordinate) *OperationRelateng_NodeSection {
 	return OperationRelateng_NodeSection_new(ns.IsA(), int32(2), ns.Id(), int32(0), ns.GetPolygonal(), ns.IsNodeAtVertex(), v0, ns.NodePt(), v1)
 }
-func OperationRelateng_PolygonNodeConverter_extractUnique(sections java.List) java.List {
-	var uniqueSections java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+func OperationRelateng_PolygonNodeConverter_extractUnique(sections javaruntime.List) javaruntime.List {
+	var uniqueSections javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	var lastUnique *OperationRelateng_NodeSection = OperationRelateng_NodeSection_fromAny(sections.Get_int(int32(0)))
-	uniqueSections.Add_Object(java.Ref(lastUnique))
+	uniqueSections.Add_Object(javaruntime.Ref(lastUnique))
 	for jt0 := sections.Iterator(); jt0.HasNext(); {
 		var ns *OperationRelateng_NodeSection = OperationRelateng_NodeSection_fromAny(jt0.Next())
-		if int32(0) != lastUnique.CompareTo_Object(java.Ref(ns)) {
-			uniqueSections.Add_Object(java.Ref(ns))
+		if int32(0) != lastUnique.CompareTo_Object(javaruntime.Ref(ns)) {
+			uniqueSections.Add_Object(javaruntime.Ref(ns))
 			lastUnique = ns
 		}
 	}
 	return uniqueSections
 }
-func OperationRelateng_PolygonNodeConverter_next(ns java.List, i int32) int32 {
+func OperationRelateng_PolygonNodeConverter_next(ns javaruntime.List, i int32) int32 {
 	var next int32 = (i + int32(1))
 	if next >= ns.Size() {
 		next = int32(0)
 	}
 	return next
 }
-func OperationRelateng_PolygonNodeConverter_findShell(polySections java.List) int32 {
+func OperationRelateng_PolygonNodeConverter_findShell(polySections javaruntime.List) int32 {
 	{
 		var i int32 = int32(0)
 		for ; i < polySections.Size(); i++ {

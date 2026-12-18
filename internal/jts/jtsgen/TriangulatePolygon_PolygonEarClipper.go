@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -61,7 +61,7 @@ func (this *TriangulatePolygon_PolygonEarClipper) TriangulatePolygon_PolygonEarC
 	this.vertexFirst = int32(0)
 	this.vertexCoordIndex = Index_VertexSequencePackedRtree_new(this.vertex)
 }
-func TriangulatePolygon_PolygonEarClipper_triangulate(polyShell []*Geom_Coordinate) java.List {
+func TriangulatePolygon_PolygonEarClipper_triangulate(polyShell []*Geom_Coordinate) javaruntime.List {
 	var clipper *TriangulatePolygon_PolygonEarClipper = TriangulatePolygon_PolygonEarClipper_new(polyShell)
 	return clipper.Compute()
 }
@@ -93,8 +93,8 @@ func TriangulatePolygon_PolygonEarClipper_isCornerInvalid(pts []*Geom_Coordinate
 func (this *TriangulatePolygon_PolygonEarClipper) SetSkipFlatCorners_boolean(isFlatCornersSkipped bool) {
 	this.isFlatCornersSkipped = isFlatCornersSkipped
 }
-func (this *TriangulatePolygon_PolygonEarClipper) Compute() java.List {
-	var triList java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+func (this *TriangulatePolygon_PolygonEarClipper) Compute() javaruntime.List {
+	var triList javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	var cornerScanCount int32 = int32(0)
 	this.initCornerIndex()
 	var corner []*Geom_Coordinate = make([]*Geom_Coordinate, int32(3))
@@ -107,7 +107,7 @@ func (this *TriangulatePolygon_PolygonEarClipper) Compute() java.List {
 			}
 			cornerScanCount++
 			if cornerScanCount > (int32(2) * this.vertexSize) {
-				panic(java.Ref(java.IllegalStateException_new_String(jlit_421)))
+				panic(javaruntime.Ref(javaruntime.IllegalStateException_new_String(jlit_421)))
 			}
 		} else {
 			if this.isValidEar_int_CoordinateArr(this.cornerIndex[int32(1)], corner) {
@@ -117,7 +117,7 @@ func (this *TriangulatePolygon_PolygonEarClipper) Compute() java.List {
 			}
 		}
 		if cornerScanCount > (int32(2) * this.vertexSize) {
-			panic(java.Ref(java.IllegalStateException_new_String(jlit_422)))
+			panic(javaruntime.Ref(javaruntime.IllegalStateException_new_String(jlit_422)))
 		}
 		if this.vertexSize < int32(3) {
 			return triList

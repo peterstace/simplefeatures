@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.precision.CommonBits
@@ -79,7 +79,7 @@ func Precision_CommonBits_getBit(bits int64, i int32) int32 {
 	}()
 }
 func (this *Precision_CommonBits) Add_double(num float64) {
-	var numBits int64 = java.Double_doubleToLongBits(num)
+	var numBits int64 = javaruntime.Double_doubleToLongBits(num)
 	if this.isFirst {
 		this.commonBits = numBits
 		this.commonSignExp = Precision_CommonBits_signExpBits(this.commonBits)
@@ -95,13 +95,13 @@ func (this *Precision_CommonBits) Add_double(num float64) {
 	this.commonBits = Precision_CommonBits_zeroLowerBits(this.commonBits, (int32(64) - (int32(12) + this.commonMantissaBitsCount)))
 }
 func (this *Precision_CommonBits) GetCommon() float64 {
-	return java.Double_longBitsToDouble(this.commonBits)
+	return javaruntime.Double_longBitsToDouble(this.commonBits)
 }
-func (this *Precision_CommonBits) ToString_long(bits int64) *java.String {
-	var x float64 = java.Double_longBitsToDouble(bits)
-	var numStr *java.String = java.Long_toBinaryString(bits)
-	var padStr *java.String = java.Concat(jlit_173, numStr)
-	var bitStr *java.String = padStr.Substring_int((padStr.Length() - int32(64)))
-	var str *java.String = java.Concat(bitStr.Substring_int_int(int32(0), int32(1)), jlit_143, bitStr.Substring_int_int(int32(1), int32(12)), jlit_407, bitStr.Substring_int(int32(12)), jlit_106, java.StrOfDouble(x), jlit_107)
+func (this *Precision_CommonBits) ToString_long(bits int64) *javaruntime.String {
+	var x float64 = javaruntime.Double_longBitsToDouble(bits)
+	var numStr *javaruntime.String = javaruntime.Long_toBinaryString(bits)
+	var padStr *javaruntime.String = javaruntime.Concat(jlit_173, numStr)
+	var bitStr *javaruntime.String = padStr.Substring_int((padStr.Length() - int32(64)))
+	var str *javaruntime.String = javaruntime.Concat(bitStr.Substring_int_int(int32(0), int32(1)), jlit_143, bitStr.Substring_int_int(int32(1), int32(12)), jlit_407, bitStr.Substring_int(int32(12)), jlit_106, javaruntime.StrOfDouble(x), jlit_107)
 	return str
 }

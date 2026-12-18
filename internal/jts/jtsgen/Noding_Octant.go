@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -41,10 +41,10 @@ func (this *Noding_Octant) Noding_Octant_init() {
 }
 func Noding_Octant_octant_double_double(dx float64, dy float64) int32 {
 	if (dx == float64(0.0)) && (dy == float64(0.0)) {
-		panic(java.Ref(java.IllegalArgumentException_new_String(java.Concat(jlit_268, java.StrOfDouble(dx), jlit_47, java.StrOfDouble(dy), jlit_104))))
+		panic(javaruntime.Ref(javaruntime.IllegalArgumentException_new_String(javaruntime.Concat(jlit_268, javaruntime.StrOfDouble(dx), jlit_47, javaruntime.StrOfDouble(dy), jlit_104))))
 	}
-	var adx float64 = java.Math_abs_double(dx)
-	var ady float64 = java.Math_abs_double(dy)
+	var adx float64 = javaruntime.Math_abs_double(dx)
+	var ady float64 = javaruntime.Math_abs_double(dy)
 	if dx >= float64(int32(0)) {
 		if dy >= float64(int32(0)) {
 			if adx >= ady {
@@ -80,7 +80,7 @@ func Noding_Octant_octant_Coordinate_Coordinate(p0 *Geom_Coordinate, p1 *Geom_Co
 	var dx float64 = (p1.x - p0.x)
 	var dy float64 = (p1.y - p0.y)
 	if (dx == float64(0.0)) && (dy == float64(0.0)) {
-		panic(java.Ref(java.IllegalArgumentException_new_String(java.Concat(jlit_269, java.StrOfObject(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(p0))))))))
+		panic(javaruntime.Ref(javaruntime.IllegalArgumentException_new_String(javaruntime.Concat(jlit_269, javaruntime.StrOfObject(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(p0))))))))
 	}
 	return Noding_Octant_octant_double_double(dx, dy)
 }

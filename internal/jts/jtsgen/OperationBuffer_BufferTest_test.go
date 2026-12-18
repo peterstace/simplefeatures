@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"math"
 	"testing"
@@ -48,18 +48,18 @@ func OperationBuffer_BufferTest_downcast(p *Testjts_GeometryTestCase) *Operation
 		return nil
 	}
 	if p.jkind_ < 258 || p.jkind_ > 258 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.buffer.BufferTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.buffer.BufferTest"))
 	}
 	return (*OperationBuffer_BufferTest)(unsafe.Pointer(p))
 }
-func OperationBuffer_BufferTest_new(name *java.String) *OperationBuffer_BufferTest {
+func OperationBuffer_BufferTest_new(name *javaruntime.String) *OperationBuffer_BufferTest {
 	this := &OperationBuffer_BufferTest{}
 	this.jkind_ = 258
 	this.JSetSelf(this)
 	this.OperationBuffer_BufferTest_init(name)
 	return this
 }
-func (this *OperationBuffer_BufferTest) OperationBuffer_BufferTest_init(name *java.String) {
+func (this *OperationBuffer_BufferTest) OperationBuffer_BufferTest_init(name *javaruntime.String) {
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func OperationBuffer_BufferTest_infCoords(size int32) []*Geom_Coordinate {
@@ -315,44 +315,44 @@ func (this *OperationBuffer_BufferTest) TestBowtiePolygonHoleLargestAreaRetained
 	this.CheckEqual_Geometry_Geometry(expected, result)
 }
 func (this *OperationBuffer_BufferTest) TestPolygon4NegBufferEmpty() {
-	var wkt *java.String = jlit_3195
+	var wkt *javaruntime.String = jlit_3195
 	this.checkBufferPolygonEmpty_String_double_boolean(wkt, float64(int32(-9)), false)
 	this.checkBufferPolygonEmpty_String_double_boolean(wkt, float64(int32(-10)), true)
 	this.checkBufferPolygonEmpty_String_double_boolean(wkt, float64(int32(-15)), true)
 	this.checkBufferPolygonEmpty_String_double_boolean(wkt, float64(int32(-18)), true)
 }
 func (this *OperationBuffer_BufferTest) TestPolygon5NegBufferEmpty() {
-	var wkt *java.String = jlit_3196
+	var wkt *javaruntime.String = jlit_3196
 	this.checkBufferPolygonEmpty_String_double_boolean(wkt, float64(int32(-8)), false)
 	this.checkBufferPolygonEmpty_String_double_boolean(wkt, float64(-8.6), true)
 	this.checkBufferPolygonEmpty_String_double_boolean(wkt, float64(-9.6), true)
 	this.checkBufferPolygonEmpty_String_double_boolean(wkt, float64(int32(-11)), true)
 }
 func (this *OperationBuffer_BufferTest) TestPolygonHole5BufferNoHole() {
-	var wkt *java.String = jlit_3197
+	var wkt *javaruntime.String = jlit_3197
 	this.checkBufferHasHole_String_double_boolean(wkt, float64(int32(8)), true)
 	this.checkBufferHasHole_String_double_boolean(wkt, float64(8.6), false)
 	this.checkBufferHasHole_String_double_boolean(wkt, float64(9.6), false)
 	this.checkBufferHasHole_String_double_boolean(wkt, float64(int32(11)), false)
 }
 func (this *OperationBuffer_BufferTest) TestMultiPolygonElementRemoved() {
-	var wkt *java.String = jlit_3198
+	var wkt *javaruntime.String = jlit_3198
 	this.checkBufferNumGeometries_String_double_int(wkt, float64(int32(-9)), int32(2))
 	this.checkBufferNumGeometries_String_double_int(wkt, float64(int32(-10)), int32(1))
 	this.checkBufferNumGeometries_String_double_int(wkt, float64(int32(-15)), int32(1))
 	this.checkBufferNumGeometries_String_double_int(wkt, float64(int32(-18)), int32(1))
 }
 func (this *OperationBuffer_BufferTest) TestLineClosedNoHole() {
-	var wkt *java.String = jlit_3199
+	var wkt *javaruntime.String = jlit_3199
 	this.checkBufferHasHole_String_double_boolean(wkt, float64(int32(70)), false)
 }
 func (this *OperationBuffer_BufferTest) TestSmallPolygonNegativeBuffer_1() {
-	var wkt *java.String = jlit_3200
+	var wkt *javaruntime.String = jlit_3200
 	this.checkBuffer_String_double_String(wkt, float64(-3.8), jlit_3201)
 	this.checkBuffer_String_double_String(wkt, float64(int32(-7)), jlit_3202)
 }
 func (this *OperationBuffer_BufferTest) TestSmallPolygonNegativeBuffer_2() {
-	var wkt *java.String = jlit_3203
+	var wkt *javaruntime.String = jlit_3203
 	this.checkBuffer_String_double_String(wkt, float64(int32(-5)), jlit_3204)
 	this.checkBuffer_String_double_String(wkt, float64(int32(-30)), jlit_3205)
 }
@@ -377,35 +377,35 @@ func (this *OperationBuffer_BufferTest) TestRingEndSimplified() {
 	this.checkBuffer_String_double_BufferParameters_String(jlit_3208, float64(int32(20)), OperationBuffer_BufferTest_bufParamRoundMitre(float64(int32(5))), jlit_3207)
 }
 func (this *OperationBuffer_BufferTest) TestPolygonQS_1KeepHoles() {
-	var wkt *java.String = jlit_3209
+	var wkt *javaruntime.String = jlit_3209
 	var geom *Geom_Polygon = Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(this.Read_String(wkt))))
 	var buf *Geom_Polygon = Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(geom.Buffer_double_int(float64(1.0e-5), int32(1)))))
 	junit.TestCase_assertEquals_int_int(geom.GetNumInteriorRing(), buf.GetNumInteriorRing())
 }
 func (this *OperationBuffer_BufferTest) TestRingHoleEroded() {
-	var wkt *java.String = jlit_3210
+	var wkt *javaruntime.String = jlit_3210
 	this.checkBuffer_String_double_String(wkt, float64(int32(100)), jlit_3211)
 	this.checkBuffer_String_double_String(wkt, float64(int32(10)), jlit_3212)
 	this.checkBuffer_String_double_String(wkt, float64(int32(2)), jlit_3213)
 }
 func (this *OperationBuffer_BufferTest) TestRingCCW() {
-	var wkt *java.String = jlit_3214
+	var wkt *javaruntime.String = jlit_3214
 	this.checkBuffer_String_double_String(wkt, float64(int32(1)), jlit_3215)
 }
 func (this *OperationBuffer_BufferTest) TestElementErodedEx() {
-	var wkt *java.String = jlit_3216
+	var wkt *javaruntime.String = jlit_3216
 	this.checkBuffer_String_double_String(wkt, float64(int32(-1)), jlit_3217)
 }
 func (this *OperationBuffer_BufferTest) TestBufferByZeroKeepsAllElements() {
-	var wkt *java.String = jlit_3218
+	var wkt *javaruntime.String = jlit_3218
 	this.checkBuffer_String_double_String(wkt, float64(int32(0)), jlit_3218)
 }
 func (this *OperationBuffer_BufferTest) TestArtifactsRemovedFromLineBuffer() {
-	var wkt *java.String = jlit_3219
+	var wkt *javaruntime.String = jlit_3219
 	this.checkBufferNumGeometries_String_double_int(wkt, float64(int32(100)), int32(1))
 }
 func (this *OperationBuffer_BufferTest) TestArtifactsRemovedFromLineBufferFlatEnd() {
-	var wkt *java.String = jlit_3220
+	var wkt *javaruntime.String = jlit_3220
 	var geom *Geom_Geometry = this.Read_String(wkt)
 	var buf *Geom_Geometry = OperationBuffer_BufferOp_bufferOp_Geometry_double_BufferParameters(geom, float64(int32(50)), OperationBuffer_BufferTest_bufParamEndCapFlat())
 	junit.TestCase_assertEquals_int_int(int32(1), buf.GetNumGeometries())
@@ -429,19 +429,19 @@ func (this *OperationBuffer_BufferTest) TestInvalidCoordHole() {
 	var bufferInf *Geom_Geometry = polyInfHole.Buffer_double(float64(int32(1)))
 	this.CheckEqual_Geometry_Geometry(bufferOrig, bufferInf)
 }
-func (this *OperationBuffer_BufferTest) checkBuffer_String_double_BufferParameters_String(wkt *java.String, dist float64, param *OperationBuffer_BufferParameters, wktExpected *java.String) {
+func (this *OperationBuffer_BufferTest) checkBuffer_String_double_BufferParameters_String(wkt *javaruntime.String, dist float64, param *OperationBuffer_BufferParameters, wktExpected *javaruntime.String) {
 	var geom *Geom_Geometry = this.Read_String(wkt)
 	var result *Geom_Geometry = OperationBuffer_BufferOp_bufferOp_Geometry_double_BufferParameters(geom, dist, param)
 	var expected *Geom_Geometry = this.Read_String(wktExpected)
 	this.CheckEqual_Geometry_Geometry_double(expected, result, float64(0.01))
 }
-func (this *OperationBuffer_BufferTest) checkBuffer_String_double_String(wkt *java.String, dist float64, wktExpected *java.String) {
+func (this *OperationBuffer_BufferTest) checkBuffer_String_double_String(wkt *javaruntime.String, dist float64, wktExpected *javaruntime.String) {
 	var geom *Geom_Geometry = this.Read_String(wkt)
 	var result *Geom_Geometry = OperationBuffer_BufferOp_bufferOp_Geometry_double(geom, dist)
 	var expected *Geom_Geometry = this.Read_String(wktExpected)
 	this.CheckEqual_Geometry_Geometry_double(expected, result, float64(0.01))
 }
-func (this *OperationBuffer_BufferTest) checkBufferPolygonEmpty_String_double_boolean(wkt *java.String, dist float64, isEmptyExpected bool) {
+func (this *OperationBuffer_BufferTest) checkBufferPolygonEmpty_String_double_boolean(wkt *javaruntime.String, dist float64, isEmptyExpected bool) {
 	var a *Geom_Geometry = this.Read_String(wkt)
 	this.checkBufferPolygonEmpty_Geometry_double_boolean(a, dist, isEmptyExpected)
 }
@@ -450,12 +450,12 @@ func (this *OperationBuffer_BufferTest) checkBufferPolygonEmpty_Geometry_double_
 	junit.TestCase_assertTrue_boolean(Geom_Polygon_isKind((*Geom_Geometry)(unsafe.Pointer(result))))
 	junit.TestCase_assertTrue_boolean((isEmptyExpected == result.IsEmpty()))
 }
-func (this *OperationBuffer_BufferTest) checkBufferHasHole_String_double_boolean(wkt *java.String, dist float64, isHoleExpected bool) {
+func (this *OperationBuffer_BufferTest) checkBufferHasHole_String_double_boolean(wkt *javaruntime.String, dist float64, isHoleExpected bool) {
 	var a *Geom_Geometry = this.Read_String(wkt)
 	var result *Geom_Geometry = a.Buffer_double(dist)
 	junit.TestCase_assertTrue_boolean((isHoleExpected == this.hasHole_Geometry(result)))
 }
-func (this *OperationBuffer_BufferTest) checkBufferNumGeometries_String_double_int(wkt *java.String, dist float64, numExpected int32) {
+func (this *OperationBuffer_BufferTest) checkBufferNumGeometries_String_double_int(wkt *javaruntime.String, dist float64, numExpected int32) {
 	var a *Geom_Geometry = this.Read_String(wkt)
 	var result *Geom_Geometry = a.Buffer_double(dist)
 	junit.TestCase_assertEquals_int_int(numExpected, result.GetNumGeometries())

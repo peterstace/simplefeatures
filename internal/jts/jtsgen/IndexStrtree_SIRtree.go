@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"sync"
 	"unsafe"
 )
@@ -11,7 +11,7 @@ import (
 // org.locationtech.jts.index.strtree.SIRtree
 type IndexStrtree_SIRtree struct {
 	IndexStrtree_AbstractSTRtree
-	comparator   java.Comparator
+	comparator   javaruntime.Comparator
 	intersectsOp IndexStrtree_AbstractSTRtree_IntersectsOp
 }
 
@@ -44,7 +44,7 @@ func IndexStrtree_SIRtree_downcast(p *IndexStrtree_AbstractSTRtree) *IndexStrtre
 		return nil
 	}
 	if p.jkind_ < 133 || p.jkind_ > 134 {
-		panic(java.ClassCastError(IndexStrtree_AbstractSTRtree_toAny(p), "org.locationtech.jts.index.strtree.SIRtree"))
+		panic(javaruntime.ClassCastError(IndexStrtree_AbstractSTRtree_toAny(p), "org.locationtech.jts.index.strtree.SIRtree"))
 	}
 	return (*IndexStrtree_SIRtree)(unsafe.Pointer(p))
 }
@@ -55,8 +55,8 @@ func IndexStrtree_SIRtree_new() *IndexStrtree_SIRtree {
 	return this
 }
 func (this *IndexStrtree_SIRtree) IndexStrtree_SIRtree_init() {
-	this.comparator = java.AnyTo[java.Comparator](java.Ref(IndexStrtree_SIRtree_1_new(this)))
-	this.intersectsOp = java.AnyTo[IndexStrtree_AbstractSTRtree_IntersectsOp](java.Ref(IndexStrtree_SIRtree_2_new(this)))
+	this.comparator = javaruntime.AnyTo[javaruntime.Comparator](javaruntime.Ref(IndexStrtree_SIRtree_1_new(this)))
+	this.intersectsOp = javaruntime.AnyTo[IndexStrtree_AbstractSTRtree_IntersectsOp](javaruntime.Ref(IndexStrtree_SIRtree_2_new(this)))
 	this.IndexStrtree_SIRtree_init_int(int32(10))
 }
 func IndexStrtree_SIRtree_new_int(nodeCapacity int32) *IndexStrtree_SIRtree {
@@ -66,26 +66,26 @@ func IndexStrtree_SIRtree_new_int(nodeCapacity int32) *IndexStrtree_SIRtree {
 	return this
 }
 func (this *IndexStrtree_SIRtree) IndexStrtree_SIRtree_init_int(nodeCapacity int32) {
-	this.comparator = java.AnyTo[java.Comparator](java.Ref(IndexStrtree_SIRtree_1_new(this)))
-	this.intersectsOp = java.AnyTo[IndexStrtree_AbstractSTRtree_IntersectsOp](java.Ref(IndexStrtree_SIRtree_2_new(this)))
+	this.comparator = javaruntime.AnyTo[javaruntime.Comparator](javaruntime.Ref(IndexStrtree_SIRtree_1_new(this)))
+	this.intersectsOp = javaruntime.AnyTo[IndexStrtree_AbstractSTRtree_IntersectsOp](javaruntime.Ref(IndexStrtree_SIRtree_2_new(this)))
 	this.IndexStrtree_AbstractSTRtree.IndexStrtree_AbstractSTRtree_init_int(nodeCapacity)
 }
 func (this *IndexStrtree_SIRtree) CreateNode_int_impl(level int32) *IndexStrtree_AbstractNode {
 	return (*IndexStrtree_AbstractNode)(unsafe.Pointer(IndexStrtree_SIRtree_3_new(this, level)))
 }
 func (this *IndexStrtree_SIRtree) Insert_double_double_Object(x1 float64, x2 float64, item any) {
-	this.IndexStrtree_AbstractSTRtree.Insert_Object_Object(java.Ref(IndexStrtree_Interval_new_double_double(java.Math_min_double_double(x1, x2), java.Math_max_double_double(x1, x2))), item)
+	this.IndexStrtree_AbstractSTRtree.Insert_Object_Object(javaruntime.Ref(IndexStrtree_Interval_new_double_double(javaruntime.Math_min_double_double(x1, x2), javaruntime.Math_max_double_double(x1, x2))), item)
 }
-func (this *IndexStrtree_SIRtree) Query_double(x float64) java.List {
+func (this *IndexStrtree_SIRtree) Query_double(x float64) javaruntime.List {
 	return this.Query_double_double(x, x)
 }
-func (this *IndexStrtree_SIRtree) Query_double_double(x1 float64, x2 float64) java.List {
-	return this.IndexStrtree_AbstractSTRtree.Query_Object(java.Ref(IndexStrtree_Interval_new_double_double(java.Math_min_double_double(x1, x2), java.Math_max_double_double(x1, x2))))
+func (this *IndexStrtree_SIRtree) Query_double_double(x1 float64, x2 float64) javaruntime.List {
+	return this.IndexStrtree_AbstractSTRtree.Query_Object(javaruntime.Ref(IndexStrtree_Interval_new_double_double(javaruntime.Math_min_double_double(x1, x2), javaruntime.Math_max_double_double(x1, x2))))
 }
 func (this *IndexStrtree_SIRtree) GetIntersectsOp_impl() IndexStrtree_AbstractSTRtree_IntersectsOp {
 	return this.intersectsOp
 }
-func (this *IndexStrtree_SIRtree) GetComparator_impl() java.Comparator {
+func (this *IndexStrtree_SIRtree) GetComparator_impl() javaruntime.Comparator {
 	return this.comparator
 }
 
@@ -130,7 +130,7 @@ func (this *IndexStrtree_SIRtree_1) IndexStrtree_SIRtree_1_init() {
 
 }
 func (this *IndexStrtree_SIRtree_1) Compare_Object_Object(o1 any, o2 any) int32 {
-	return IndexStrtree_AbstractSTRtree_compareDoubles((IndexStrtree_Interval_fromAny((java.AnyTo[IndexStrtree_Boundable](o1)).GetBounds())).GetCentre(), (IndexStrtree_Interval_fromAny((java.AnyTo[IndexStrtree_Boundable](o2)).GetBounds())).GetCentre())
+	return IndexStrtree_AbstractSTRtree_compareDoubles((IndexStrtree_Interval_fromAny((javaruntime.AnyTo[IndexStrtree_Boundable](o1)).GetBounds())).GetCentre(), (IndexStrtree_Interval_fromAny((javaruntime.AnyTo[IndexStrtree_Boundable](o2)).GetBounds())).GetCentre())
 }
 
 // org.locationtech.jts.index.strtree.SIRtree$2
@@ -218,7 +218,7 @@ func IndexStrtree_SIRtree_3_downcast(p *IndexStrtree_AbstractNode) *IndexStrtree
 		return nil
 	}
 	if p.jkind_ < 130 || p.jkind_ > 130 {
-		panic(java.ClassCastError(IndexStrtree_AbstractNode_toAny(p), "org.locationtech.jts.index.strtree.SIRtree$3"))
+		panic(javaruntime.ClassCastError(IndexStrtree_AbstractNode_toAny(p), "org.locationtech.jts.index.strtree.SIRtree$3"))
 	}
 	return (*IndexStrtree_SIRtree_3)(unsafe.Pointer(p))
 }
@@ -235,9 +235,9 @@ func (this *IndexStrtree_SIRtree_3) IndexStrtree_SIRtree_3_init(level int32) {
 func (this *IndexStrtree_SIRtree_3) ComputeBounds_impl() any {
 	var bounds *IndexStrtree_Interval = nil
 	{
-		var i java.Iterator = this.GetChildBoundables().Iterator()
+		var i javaruntime.Iterator = this.GetChildBoundables().Iterator()
 		for i.HasNext() {
-			var childBoundable IndexStrtree_Boundable = java.AnyTo[IndexStrtree_Boundable](i.Next())
+			var childBoundable IndexStrtree_Boundable = javaruntime.AnyTo[IndexStrtree_Boundable](i.Next())
 			if bounds == nil {
 				bounds = IndexStrtree_Interval_new_Interval(IndexStrtree_Interval_fromAny(childBoundable.GetBounds()))
 			} else {
@@ -245,5 +245,5 @@ func (this *IndexStrtree_SIRtree_3) ComputeBounds_impl() any {
 			}
 		}
 	}
-	return java.Ref(bounds)
+	return javaruntime.Ref(bounds)
 }

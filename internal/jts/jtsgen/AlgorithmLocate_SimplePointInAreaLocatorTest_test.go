@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -48,22 +48,22 @@ func AlgorithmLocate_SimplePointInAreaLocatorTest_downcast(p *Testjts_GeometryTe
 		return nil
 	}
 	if p.jkind_ < 200 || p.jkind_ > 200 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.algorithm.locate.SimplePointInAreaLocatorTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.algorithm.locate.SimplePointInAreaLocatorTest"))
 	}
 	return (*AlgorithmLocate_SimplePointInAreaLocatorTest)(unsafe.Pointer(p))
 }
-func AlgorithmLocate_SimplePointInAreaLocatorTest_new(name *java.String) *AlgorithmLocate_SimplePointInAreaLocatorTest {
+func AlgorithmLocate_SimplePointInAreaLocatorTest_new(name *javaruntime.String) *AlgorithmLocate_SimplePointInAreaLocatorTest {
 	this := &AlgorithmLocate_SimplePointInAreaLocatorTest{}
 	this.jkind_ = 200
 	this.JSetSelf(this)
 	this.AlgorithmLocate_SimplePointInAreaLocatorTest_init(name)
 	return this
 }
-func (this *AlgorithmLocate_SimplePointInAreaLocatorTest) AlgorithmLocate_SimplePointInAreaLocatorTest_init(name *java.String) {
+func (this *AlgorithmLocate_SimplePointInAreaLocatorTest) AlgorithmLocate_SimplePointInAreaLocatorTest_init(name *javaruntime.String) {
 	this.reader = Io_WKTReader_new()
 	this.Algorithm_AbstractPointInRingTest.Algorithm_AbstractPointInRingTest_init(name)
 }
-func (this *AlgorithmLocate_SimplePointInAreaLocatorTest) RunPtInRing_int_Coordinate_String_impl(expectedLoc int32, pt *Geom_Coordinate, wkt *java.String) {
+func (this *AlgorithmLocate_SimplePointInAreaLocatorTest) RunPtInRing_int_Coordinate_String_impl(expectedLoc int32, pt *Geom_Coordinate, wkt *javaruntime.String) {
 	var geom *Geom_Geometry = this.reader.Read_String(wkt)
 	var loc *AlgorithmLocate_SimplePointInAreaLocator = AlgorithmLocate_SimplePointInAreaLocator_new(geom)
 	var result int32 = loc.Locate_Coordinate(pt)

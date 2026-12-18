@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.geom.impl.CoordinateArraySequenceFactory
@@ -39,7 +39,7 @@ func GeomImpl_CoordinateArraySequenceFactory_isInstance(o any) bool {
 
 const GeomImpl_CoordinateArraySequenceFactory_serialVersionUID int64 = int64(-4099577099607551657)
 
-var GeomImpl_CoordinateArraySequenceFactory_instanceObject *GeomImpl_CoordinateArraySequenceFactory = java.StaticInit(func() *GeomImpl_CoordinateArraySequenceFactory { return GeomImpl_CoordinateArraySequenceFactory_new() })
+var GeomImpl_CoordinateArraySequenceFactory_instanceObject *GeomImpl_CoordinateArraySequenceFactory = javaruntime.StaticInit(func() *GeomImpl_CoordinateArraySequenceFactory { return GeomImpl_CoordinateArraySequenceFactory_new() })
 
 func GeomImpl_CoordinateArraySequenceFactory_new() *GeomImpl_CoordinateArraySequenceFactory {
 	this := &GeomImpl_CoordinateArraySequenceFactory{}
@@ -53,13 +53,13 @@ func GeomImpl_CoordinateArraySequenceFactory_instance() *GeomImpl_CoordinateArra
 	return GeomImpl_CoordinateArraySequenceFactory_instanceObject
 }
 func (this *GeomImpl_CoordinateArraySequenceFactory) readResolve() any {
-	return java.Ref(GeomImpl_CoordinateArraySequenceFactory_instance())
+	return javaruntime.Ref(GeomImpl_CoordinateArraySequenceFactory_instance())
 }
 func (this *GeomImpl_CoordinateArraySequenceFactory) Create_CoordinateArr(coordinates []*Geom_Coordinate) Geom_CoordinateSequence {
-	return java.AnyTo[Geom_CoordinateSequence](java.Ref(GeomImpl_CoordinateArraySequence_new_CoordinateArr(coordinates)))
+	return javaruntime.AnyTo[Geom_CoordinateSequence](javaruntime.Ref(GeomImpl_CoordinateArraySequence_new_CoordinateArr(coordinates)))
 }
 func (this *GeomImpl_CoordinateArraySequenceFactory) Create_CoordinateSequence(coordSeq Geom_CoordinateSequence) Geom_CoordinateSequence {
-	return java.AnyTo[Geom_CoordinateSequence](java.Ref(GeomImpl_CoordinateArraySequence_new_CoordinateSequence(coordSeq)))
+	return javaruntime.AnyTo[Geom_CoordinateSequence](javaruntime.Ref(GeomImpl_CoordinateArraySequence_new_CoordinateSequence(coordSeq)))
 }
 func (this *GeomImpl_CoordinateArraySequenceFactory) Create_int_int(size int32, dimension int32) Geom_CoordinateSequence {
 	if dimension > int32(3) {
@@ -68,7 +68,7 @@ func (this *GeomImpl_CoordinateArraySequenceFactory) Create_int_int(size int32, 
 	if dimension < int32(2) {
 		dimension = int32(2)
 	}
-	return java.AnyTo[Geom_CoordinateSequence](java.Ref(GeomImpl_CoordinateArraySequence_new_int_int(size, dimension)))
+	return javaruntime.AnyTo[Geom_CoordinateSequence](javaruntime.Ref(GeomImpl_CoordinateArraySequence_new_int_int(size, dimension)))
 }
 func (this *GeomImpl_CoordinateArraySequenceFactory) Create_int_int_int(size int32, dimension int32, measures int32) Geom_CoordinateSequence {
 	var spatial int32 = (dimension - measures)
@@ -81,6 +81,6 @@ func (this *GeomImpl_CoordinateArraySequenceFactory) Create_int_int_int(size int
 	if spatial < int32(2) {
 		spatial = int32(2)
 	}
-	return java.AnyTo[Geom_CoordinateSequence](java.Ref(GeomImpl_CoordinateArraySequence_new_int_int_int(size, (spatial + measures), measures)))
+	return javaruntime.AnyTo[Geom_CoordinateSequence](javaruntime.Ref(GeomImpl_CoordinateArraySequence_new_int_int_int(size, (spatial + measures), measures)))
 }
 func (this *GeomImpl_CoordinateArraySequenceFactory) JIface_Geom_CoordinateSequenceFactory() {}

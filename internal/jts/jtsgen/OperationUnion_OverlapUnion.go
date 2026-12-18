@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -84,8 +84,8 @@ func OperationUnion_OverlapUnion_containsProperly_Envelope_Coordinate(env *Geom_
 	}
 	return ((((p.GetX() > env.GetMinX()) && (p.GetX() < env.GetMaxX())) && (p.GetY() > env.GetMinY())) && (p.GetY() < env.GetMaxY()))
 }
-func OperationUnion_OverlapUnion_extractBorderSegments(geom *Geom_Geometry, env *Geom_Envelope, segs java.List) {
-	geom.Apply_CoordinateSequenceFilter(java.AnyTo[Geom_CoordinateSequenceFilter](java.Ref(OperationUnion_OverlapUnion_1_new(env, segs))))
+func OperationUnion_OverlapUnion_extractBorderSegments(geom *Geom_Geometry, env *Geom_Envelope, segs javaruntime.List) {
+	geom.Apply_CoordinateSequenceFilter(javaruntime.AnyTo[Geom_CoordinateSequenceFilter](javaruntime.Ref(OperationUnion_OverlapUnion_1_new(env, segs))))
 }
 func (this *OperationUnion_OverlapUnion) Union() *Geom_Geometry {
 	var overlapEnv *Geom_Envelope = OperationUnion_OverlapUnion_overlapEnvelope(this.g0, this.g1)
@@ -94,7 +94,7 @@ func (this *OperationUnion_OverlapUnion) Union() *Geom_Geometry {
 		var g1Copy *Geom_Geometry = this.g1.Copy()
 		return GeomUtil_GeometryCombiner_combine_Geometry_Geometry(g0Copy, g1Copy)
 	}
-	var disjointPolys java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	var disjointPolys javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	var g0Overlap *Geom_Geometry = this.extractByEnvelope_Envelope_Geometry_List(overlapEnv, this.g0, disjointPolys)
 	var g1Overlap *Geom_Geometry = this.extractByEnvelope_Envelope_Geometry_List(overlapEnv, this.g1, disjointPolys)
 	var unionGeom *Geom_Geometry = this.unionFull_Geometry_Geometry(g0Overlap, g1Overlap)
@@ -110,16 +110,16 @@ func (this *OperationUnion_OverlapUnion) Union() *Geom_Geometry {
 func (this *OperationUnion_OverlapUnion) IsUnionOptimized() bool {
 	return this.isUnionSafe
 }
-func (this *OperationUnion_OverlapUnion) combine_Geometry_List(unionGeom *Geom_Geometry, disjointPolys java.List) *Geom_Geometry {
+func (this *OperationUnion_OverlapUnion) combine_Geometry_List(unionGeom *Geom_Geometry, disjointPolys javaruntime.List) *Geom_Geometry {
 	if disjointPolys.Size() <= int32(0) {
 		return unionGeom
 	}
 	disjointPolys.Add_Object(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(unionGeom))))
-	var result *Geom_Geometry = GeomUtil_GeometryCombiner_combine_Collection(java.AnyTo[java.Collection](disjointPolys))
+	var result *Geom_Geometry = GeomUtil_GeometryCombiner_combine_Collection(javaruntime.AnyTo[javaruntime.Collection](disjointPolys))
 	return result
 }
-func (this *OperationUnion_OverlapUnion) extractByEnvelope_Envelope_Geometry_List(env *Geom_Envelope, geom *Geom_Geometry, disjointGeoms java.List) *Geom_Geometry {
-	var intersectingGeoms java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+func (this *OperationUnion_OverlapUnion) extractByEnvelope_Envelope_Geometry_List(env *Geom_Envelope, geom *Geom_Geometry, disjointGeoms javaruntime.List) *Geom_Geometry {
+	var intersectingGeoms javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	{
 		var i int32 = int32(0)
 		for ; i < geom.GetNumGeometries(); i++ {
@@ -132,7 +132,7 @@ func (this *OperationUnion_OverlapUnion) extractByEnvelope_Envelope_Geometry_Lis
 			}
 		}
 	}
-	return this.geomFactory.BuildGeometry_Collection(java.AnyTo[java.Collection](intersectingGeoms))
+	return this.geomFactory.BuildGeometry_Collection(javaruntime.AnyTo[javaruntime.Collection](intersectingGeoms))
 }
 func (this *OperationUnion_OverlapUnion) unionFull_Geometry_Geometry(geom0 *Geom_Geometry, geom1 *Geom_Geometry) *Geom_Geometry {
 	if (geom0.GetNumGeometries() == int32(0)) && (geom1.GetNumGeometries() == int32(0)) {
@@ -142,16 +142,16 @@ func (this *OperationUnion_OverlapUnion) unionFull_Geometry_Geometry(geom0 *Geom
 	return union
 }
 func (this *OperationUnion_OverlapUnion) isBorderSegmentsSame_Geometry_Envelope(result *Geom_Geometry, env *Geom_Envelope) bool {
-	var segsBefore java.List = this.extractBorderSegments_Geometry_Geometry_Envelope(this.g0, this.g1, env)
-	var segsAfter java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	var segsBefore javaruntime.List = this.extractBorderSegments_Geometry_Geometry_Envelope(this.g0, this.g1, env)
+	var segsAfter javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	OperationUnion_OverlapUnion_extractBorderSegments(result, env, segsAfter)
 	return this.isEqual_List_List(segsBefore, segsAfter)
 }
-func (this *OperationUnion_OverlapUnion) isEqual_List_List(segs0 java.List, segs1 java.List) bool {
+func (this *OperationUnion_OverlapUnion) isEqual_List_List(segs0 javaruntime.List, segs1 javaruntime.List) bool {
 	if segs0.Size() != segs1.Size() {
 		return false
 	}
-	var segIndex java.Set = java.AnyTo[java.Set](java.Ref(java.HashSet_new_Collection(java.AnyTo[java.Collection](segs0))))
+	var segIndex javaruntime.Set = javaruntime.AnyTo[javaruntime.Set](javaruntime.Ref(javaruntime.HashSet_new_Collection(javaruntime.AnyTo[javaruntime.Collection](segs0))))
 	for jt0 := segs1.Iterator(); jt0.HasNext(); {
 		var seg *Geom_LineSegment = Geom_LineSegment_fromAny(jt0.Next())
 		if !segIndex.Contains_Object(Geom_LineSegment_toAny((*Geom_LineSegment)(unsafe.Pointer(seg)))) {
@@ -160,8 +160,8 @@ func (this *OperationUnion_OverlapUnion) isEqual_List_List(segs0 java.List, segs
 	}
 	return true
 }
-func (this *OperationUnion_OverlapUnion) extractBorderSegments_Geometry_Geometry_Envelope(geom0 *Geom_Geometry, geom1 *Geom_Geometry, env *Geom_Envelope) java.List {
-	var segs java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+func (this *OperationUnion_OverlapUnion) extractBorderSegments_Geometry_Geometry_Envelope(geom0 *Geom_Geometry, geom1 *Geom_Geometry, env *Geom_Envelope) javaruntime.List {
+	var segs javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	OperationUnion_OverlapUnion_extractBorderSegments(geom0, env, segs)
 	if geom1 != nil {
 		OperationUnion_OverlapUnion_extractBorderSegments(geom1, env, segs)
@@ -173,7 +173,7 @@ func (this *OperationUnion_OverlapUnion) extractBorderSegments_Geometry_Geometry
 type OperationUnion_OverlapUnion_1 struct {
 	jhash_   int32
 	cap_env  *Geom_Envelope
-	cap_segs java.List
+	cap_segs javaruntime.List
 }
 
 func (this *OperationUnion_OverlapUnion_1) JClass_OperationUnion_OverlapUnion_1() *OperationUnion_OverlapUnion_1 {
@@ -201,7 +201,7 @@ func OperationUnion_OverlapUnion_1_isInstance(o any) bool {
 	})
 	return ok
 }
-func OperationUnion_OverlapUnion_1_new(cap_env *Geom_Envelope, cap_segs java.List) *OperationUnion_OverlapUnion_1 {
+func OperationUnion_OverlapUnion_1_new(cap_env *Geom_Envelope, cap_segs javaruntime.List) *OperationUnion_OverlapUnion_1 {
 	this := &OperationUnion_OverlapUnion_1{}
 	this.cap_env = cap_env
 	this.cap_segs = cap_segs

@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -47,18 +47,18 @@ func AlgorithmConstruct_MaximumInscribedCircleTest_downcast(p *Testjts_GeometryT
 		return nil
 	}
 	if p.jkind_ < 190 || p.jkind_ > 190 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.algorithm.construct.MaximumInscribedCircleTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.algorithm.construct.MaximumInscribedCircleTest"))
 	}
 	return (*AlgorithmConstruct_MaximumInscribedCircleTest)(unsafe.Pointer(p))
 }
-func AlgorithmConstruct_MaximumInscribedCircleTest_new(name *java.String) *AlgorithmConstruct_MaximumInscribedCircleTest {
+func AlgorithmConstruct_MaximumInscribedCircleTest_new(name *javaruntime.String) *AlgorithmConstruct_MaximumInscribedCircleTest {
 	this := &AlgorithmConstruct_MaximumInscribedCircleTest{}
 	this.jkind_ = 190
 	this.JSetSelf(this)
 	this.AlgorithmConstruct_MaximumInscribedCircleTest_init(name)
 	return this
 }
-func (this *AlgorithmConstruct_MaximumInscribedCircleTest) AlgorithmConstruct_MaximumInscribedCircleTest_init(name *java.String) {
+func (this *AlgorithmConstruct_MaximumInscribedCircleTest) AlgorithmConstruct_MaximumInscribedCircleTest_init(name *javaruntime.String) {
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *AlgorithmConstruct_MaximumInscribedCircleTest) TestTriangleRight() {
@@ -91,12 +91,12 @@ func (this *AlgorithmConstruct_MaximumInscribedCircleTest) TestKite() {
 	this.checkCircle_String_double_double_double_double(jlit_872, float64(0.01), float64(238.19660112501052), float64(138.19660112501052), float64(61.803398874989476))
 }
 func (this *AlgorithmConstruct_MaximumInscribedCircleTest) TestKiteWithHole() {
-	var wkt *java.String = jlit_873
+	var wkt *javaruntime.String = jlit_873
 	this.checkCircle_String_double_double_double_double(wkt, float64(0.01), float64(257.47), float64(157.47), float64(42.529))
 	this.checkCircleAutoTol_String_double_double_double_double(wkt, float64(0.001), float64(257.47), float64(157.47), float64(42.529))
 }
 func (this *AlgorithmConstruct_MaximumInscribedCircleTest) TestDoubleKite() {
-	var wkt *java.String = jlit_874
+	var wkt *javaruntime.String = jlit_874
 	this.checkCircle_String_double_double_double_double(wkt, float64(0.01), float64(411.38), float64(149.99), float64(78.75))
 	this.checkCircleAutoTol_String_double_double_double_double(wkt, float64(0.001), float64(411.392), float64(149.971), float64(78.7378))
 }
@@ -118,17 +118,17 @@ func (this *AlgorithmConstruct_MaximumInscribedCircleTest) TestVeryThin() {
 func (this *AlgorithmConstruct_MaximumInscribedCircleTest) TestQuadWithCollinearVertex() {
 	this.checkCircle_String_double_double_double_double(jlit_880, float64(0.001), float64(5.0), float64(3.34314575050762), float64(1.6568542494923801))
 }
-func (this *AlgorithmConstruct_MaximumInscribedCircleTest) checkCircle_String_double(wkt *java.String, tolerance float64) {
+func (this *AlgorithmConstruct_MaximumInscribedCircleTest) checkCircle_String_double(wkt *javaruntime.String, tolerance float64) {
 	var geom *Geom_Geometry = this.Read_String(wkt)
 	var mic *AlgorithmConstruct_MaximumInscribedCircle = AlgorithmConstruct_MaximumInscribedCircle_new_Geometry_double(geom, tolerance)
 	var centerPoint *Geom_Geometry = (*Geom_Geometry)(unsafe.Pointer(mic.GetCenter()))
 	var dist float64 = geom.GetBoundary().Distance_Geometry(centerPoint)
 	junit.TestCase_assertTrue_boolean((dist < float64(float64(int32(2))*tolerance)))
 }
-func (this *AlgorithmConstruct_MaximumInscribedCircleTest) checkCircle_String_double_double_double_double(wkt *java.String, tolerance float64, x float64, y float64, expectedRadius float64) {
+func (this *AlgorithmConstruct_MaximumInscribedCircleTest) checkCircle_String_double_double_double_double(wkt *javaruntime.String, tolerance float64, x float64, y float64, expectedRadius float64) {
 	this.checkCircle_Geometry_double_double_double_double(this.Read_String(wkt), tolerance, x, y, expectedRadius)
 }
-func (this *AlgorithmConstruct_MaximumInscribedCircleTest) checkCircleAutoTol_String_double_double_double_double(wkt *java.String, tolerance float64, x float64, y float64, expectedRadius float64) {
+func (this *AlgorithmConstruct_MaximumInscribedCircleTest) checkCircleAutoTol_String_double_double_double_double(wkt *javaruntime.String, tolerance float64, x float64, y float64, expectedRadius float64) {
 	this.checkCircleAutoTol_Geometry_double_double_double_double(this.Read_String(wkt), tolerance, x, y, expectedRadius)
 }
 func (this *AlgorithmConstruct_MaximumInscribedCircleTest) checkCircle_Geometry_double_double_double_double(geom *Geom_Geometry, tolerance float64, x float64, y float64, expectedRadius float64) {

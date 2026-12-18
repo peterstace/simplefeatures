@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -15,7 +15,7 @@ type OperationRelate_RelateComputer struct {
 	arg           []*Geomgraph_GeometryGraph
 	nodes         *Geomgraph_NodeMap
 	im            *Geom_IntersectionMatrix
-	isolatedEdges *java.ArrayList
+	isolatedEdges *javaruntime.ArrayList
 	invalidPoint  *Geom_Coordinate
 }
 
@@ -54,7 +54,7 @@ func (this *OperationRelate_RelateComputer) OperationRelate_RelateComputer_init(
 	this.ptLocator = Algorithm_PointLocator_new()
 	this.nodes = Geomgraph_NodeMap_new((*Geomgraph_NodeFactory)(unsafe.Pointer(OperationRelate_RelateNodeFactory_new())))
 	this.im = nil
-	this.isolatedEdges = java.ArrayList_new()
+	this.isolatedEdges = javaruntime.ArrayList_new()
 
 	this.arg = arg
 }
@@ -84,9 +84,9 @@ func (this *OperationRelate_RelateComputer) ComputeIM() *Geom_IntersectionMatrix
 	this.labelIsolatedNodes()
 	this.computeProperIntersectionIM_SegmentIntersector_IntersectionMatrix(intersector, im)
 	var eeBuilder *OperationRelate_EdgeEndBuilder = OperationRelate_EdgeEndBuilder_new()
-	var ee0 java.List = eeBuilder.ComputeEdgeEnds_Iterator(this.arg[int32(0)].GetEdgeIterator())
+	var ee0 javaruntime.List = eeBuilder.ComputeEdgeEnds_Iterator(this.arg[int32(0)].GetEdgeIterator())
 	this.insertEdgeEnds_List(ee0)
-	var ee1 java.List = eeBuilder.ComputeEdgeEnds_Iterator(this.arg[int32(1)].GetEdgeIterator())
+	var ee1 javaruntime.List = eeBuilder.ComputeEdgeEnds_Iterator(this.arg[int32(1)].GetEdgeIterator())
 	this.insertEdgeEnds_List(ee1)
 	this.labelNodeEdges()
 	this.labelIsolatedEdges_int_int(int32(0), int32(1))
@@ -94,9 +94,9 @@ func (this *OperationRelate_RelateComputer) ComputeIM() *Geom_IntersectionMatrix
 	this.updateIM_IntersectionMatrix(im)
 	return im
 }
-func (this *OperationRelate_RelateComputer) insertEdgeEnds_List(ee java.List) {
+func (this *OperationRelate_RelateComputer) insertEdgeEnds_List(ee javaruntime.List) {
 	{
-		var i java.Iterator = ee.Iterator()
+		var i javaruntime.Iterator = ee.Iterator()
 		for i.HasNext() {
 			var e *Geomgraph_EdgeEnd = Geomgraph_EdgeEnd_fromAny(i.Next())
 			this.nodes.Add_EdgeEnd(e)
@@ -140,7 +140,7 @@ func (this *OperationRelate_RelateComputer) computeProperIntersectionIM_SegmentI
 }
 func (this *OperationRelate_RelateComputer) copyNodesAndLabels_int(argIndex int32) {
 	{
-		var i java.Iterator = this.arg[argIndex].GetNodeIterator()
+		var i javaruntime.Iterator = this.arg[argIndex].GetNodeIterator()
 		for i.HasNext() {
 			var graphNode *Geomgraph_Node = Geomgraph_Node_fromAny(i.Next())
 			var newNode *Geomgraph_Node = this.nodes.AddNode_Coordinate(graphNode.GetCoordinate_impl())
@@ -150,12 +150,12 @@ func (this *OperationRelate_RelateComputer) copyNodesAndLabels_int(argIndex int3
 }
 func (this *OperationRelate_RelateComputer) computeIntersectionNodes_int(argIndex int32) {
 	{
-		var i java.Iterator = this.arg[argIndex].GetEdgeIterator()
+		var i javaruntime.Iterator = this.arg[argIndex].GetEdgeIterator()
 		for i.HasNext() {
 			var e *Geomgraph_Edge = Geomgraph_Edge_fromAny(i.Next())
 			var eLoc int32 = e.GetLabel().GetLocation_int(argIndex)
 			{
-				var eiIt java.Iterator = e.GetEdgeIntersectionList().Iterator()
+				var eiIt javaruntime.Iterator = e.GetEdgeIntersectionList().Iterator()
 				for eiIt.HasNext() {
 					var ei *Geomgraph_EdgeIntersection = Geomgraph_EdgeIntersection_fromAny(eiIt.Next())
 					var n *OperationRelate_RelateNode = OperationRelate_RelateNode_downcast((*Geomgraph_GraphComponent)(unsafe.Pointer(this.nodes.AddNode_Coordinate(ei.coord))))
@@ -173,12 +173,12 @@ func (this *OperationRelate_RelateComputer) computeIntersectionNodes_int(argInde
 }
 func (this *OperationRelate_RelateComputer) labelIntersectionNodes_int(argIndex int32) {
 	{
-		var i java.Iterator = this.arg[argIndex].GetEdgeIterator()
+		var i javaruntime.Iterator = this.arg[argIndex].GetEdgeIterator()
 		for i.HasNext() {
 			var e *Geomgraph_Edge = Geomgraph_Edge_fromAny(i.Next())
 			var eLoc int32 = e.GetLabel().GetLocation_int(argIndex)
 			{
-				var eiIt java.Iterator = e.GetEdgeIntersectionList().Iterator()
+				var eiIt javaruntime.Iterator = e.GetEdgeIntersectionList().Iterator()
 				for eiIt.HasNext() {
 					var ei *Geomgraph_EdgeIntersection = Geomgraph_EdgeIntersection_fromAny(eiIt.Next())
 					var n *OperationRelate_RelateNode = OperationRelate_RelateNode_downcast((*Geomgraph_GraphComponent)(unsafe.Pointer(this.nodes.Find_Coordinate(ei.coord))))
@@ -208,7 +208,7 @@ func (this *OperationRelate_RelateComputer) computeDisjointIM_IntersectionMatrix
 }
 func (this *OperationRelate_RelateComputer) labelNodeEdges() {
 	{
-		var ni java.Iterator = this.nodes.Iterator()
+		var ni javaruntime.Iterator = this.nodes.Iterator()
 		for ni.HasNext() {
 			var node *OperationRelate_RelateNode = OperationRelate_RelateNode_fromAny(ni.Next())
 			node.GetEdges().ComputeLabelling_GeometryGraphArr(this.arg)
@@ -217,14 +217,14 @@ func (this *OperationRelate_RelateComputer) labelNodeEdges() {
 }
 func (this *OperationRelate_RelateComputer) updateIM_IntersectionMatrix(im *Geom_IntersectionMatrix) {
 	{
-		var ei java.Iterator = this.isolatedEdges.Iterator()
+		var ei javaruntime.Iterator = this.isolatedEdges.Iterator()
 		for ei.HasNext() {
 			var e *Geomgraph_Edge = Geomgraph_Edge_fromAny(ei.Next())
 			e.UpdateIM_IntersectionMatrix(im)
 		}
 	}
 	{
-		var ni java.Iterator = this.nodes.Iterator()
+		var ni javaruntime.Iterator = this.nodes.Iterator()
 		for ni.HasNext() {
 			var node *OperationRelate_RelateNode = OperationRelate_RelateNode_fromAny(ni.Next())
 			node.UpdateIM_IntersectionMatrix(im)
@@ -234,7 +234,7 @@ func (this *OperationRelate_RelateComputer) updateIM_IntersectionMatrix(im *Geom
 }
 func (this *OperationRelate_RelateComputer) labelIsolatedEdges_int_int(thisIndex int32, targetIndex int32) {
 	{
-		var ei java.Iterator = this.arg[thisIndex].GetEdgeIterator()
+		var ei javaruntime.Iterator = this.arg[thisIndex].GetEdgeIterator()
 		for ei.HasNext() {
 			var e *Geomgraph_Edge = Geomgraph_Edge_fromAny(ei.Next())
 			if e.IsIsolated_impl() {
@@ -254,7 +254,7 @@ func (this *OperationRelate_RelateComputer) labelIsolatedEdge_Edge_int_Geometry(
 }
 func (this *OperationRelate_RelateComputer) labelIsolatedNodes() {
 	{
-		var ni java.Iterator = this.nodes.Iterator()
+		var ni javaruntime.Iterator = this.nodes.Iterator()
 		for ni.HasNext() {
 			var n *Geomgraph_Node = Geomgraph_Node_fromAny(ni.Next())
 			var label *Geomgraph_Label = n.GetLabel()

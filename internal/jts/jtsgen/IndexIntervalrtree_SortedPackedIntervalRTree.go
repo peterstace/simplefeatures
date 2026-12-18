@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"sync"
 	"sync/atomic"
 	"unsafe"
@@ -13,7 +13,7 @@ import (
 type IndexIntervalrtree_SortedPackedIntervalRTree struct {
 	jhash_ int32
 	jmon_  sync.Mutex
-	leaves java.List
+	leaves javaruntime.List
 	root   atomic.Pointer[IndexIntervalrtree_IntervalRTreeNode]
 }
 
@@ -50,13 +50,13 @@ func IndexIntervalrtree_SortedPackedIntervalRTree_new() *IndexIntervalrtree_Sort
 	return this
 }
 func (this *IndexIntervalrtree_SortedPackedIntervalRTree) IndexIntervalrtree_SortedPackedIntervalRTree_init() {
-	this.leaves = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	this.leaves = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	this.root.Store(nil)
 
 }
 func (this *IndexIntervalrtree_SortedPackedIntervalRTree) Insert_double_double_Object(min_ float64, max_ float64, item any) {
 	if this.root.Load() != nil {
-		panic(java.Ref(java.IllegalStateException_new_String(jlit_169)))
+		panic(javaruntime.Ref(javaruntime.IllegalStateException_new_String(jlit_169)))
 	}
 	this.leaves.Add_Object(IndexIntervalrtree_IntervalRTreeNode_toAny((*IndexIntervalrtree_IntervalRTreeNode)(unsafe.Pointer(IndexIntervalrtree_IntervalRTreeLeafNode_new(min_, max_, item)))))
 }
@@ -78,10 +78,10 @@ func (this *IndexIntervalrtree_SortedPackedIntervalRTree) buildRoot() {
 	this.root.Store(this.buildTree())
 }
 func (this *IndexIntervalrtree_SortedPackedIntervalRTree) buildTree() *IndexIntervalrtree_IntervalRTreeNode {
-	java.Collections_sort_List_Comparator(this.leaves, java.AnyTo[java.Comparator](java.Ref(IndexIntervalrtree_IntervalRTreeNode_NodeComparator_new())))
-	var src java.List = this.leaves
-	var temp java.List = nil
-	var dest java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	javaruntime.Collections_sort_List_Comparator(this.leaves, javaruntime.AnyTo[javaruntime.Comparator](javaruntime.Ref(IndexIntervalrtree_IntervalRTreeNode_NodeComparator_new())))
+	var src javaruntime.List = this.leaves
+	var temp javaruntime.List = nil
+	var dest javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	for true {
 		this.buildLevel_List_List(src, dest)
 		if dest.Size() == int32(1) {
@@ -93,7 +93,7 @@ func (this *IndexIntervalrtree_SortedPackedIntervalRTree) buildTree() *IndexInte
 	}
 	panic("unreachable")
 }
-func (this *IndexIntervalrtree_SortedPackedIntervalRTree) buildLevel_List_List(src java.List, dest java.List) {
+func (this *IndexIntervalrtree_SortedPackedIntervalRTree) buildLevel_List_List(src javaruntime.List, dest javaruntime.List) {
 	dest.Clear()
 	{
 		var i int32 = int32(0)

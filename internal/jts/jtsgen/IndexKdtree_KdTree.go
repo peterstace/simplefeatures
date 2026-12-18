@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"math"
 	"sync/atomic"
 	"unsafe"
@@ -59,13 +59,13 @@ func (this *IndexKdtree_KdTree) IndexKdtree_KdTree_init_double(tolerance float64
 	this.tolerance = tolerance
 	this.toleranceSq = float64(tolerance * tolerance)
 }
-func IndexKdtree_KdTree_toCoordinates_Collection(kdnodes java.Collection) []*Geom_Coordinate {
+func IndexKdtree_KdTree_toCoordinates_Collection(kdnodes javaruntime.Collection) []*Geom_Coordinate {
 	return IndexKdtree_KdTree_toCoordinates_Collection_boolean(kdnodes, false)
 }
-func IndexKdtree_KdTree_toCoordinates_Collection_boolean(kdnodes java.Collection, includeRepeated bool) []*Geom_Coordinate {
+func IndexKdtree_KdTree_toCoordinates_Collection_boolean(kdnodes javaruntime.Collection, includeRepeated bool) []*Geom_Coordinate {
 	var coord *Geom_CoordinateList = Geom_CoordinateList_new()
 	{
-		var it java.Iterator = kdnodes.Iterator()
+		var it javaruntime.Iterator = kdnodes.Iterator()
 		for it.HasNext() {
 			var node *IndexKdtree_KdNode = IndexKdtree_KdNode_fromAny(it.Next())
 			var count int32 = func() int32 {
@@ -118,8 +118,8 @@ func (this *IndexKdtree_KdTree) NearestNeighbor_Coordinate(query *Geom_Coordinat
 	}
 	var bestNode *IndexKdtree_KdNode = nil
 	var bestDistSq float64 = math.Inf(1)
-	var stack java.Deque = java.AnyTo[java.Deque](java.Ref(java.ArrayDeque_new()))
-	stack.Push_Object(java.Ref(this.root.Load()))
+	var stack javaruntime.Deque = javaruntime.AnyTo[javaruntime.Deque](javaruntime.Ref(javaruntime.ArrayDeque_new()))
+	stack.Push_Object(javaruntime.Ref(this.root.Load()))
 	for !stack.IsEmpty() {
 		var node *IndexKdtree_KdNode = IndexKdtree_KdNode_fromAny(stack.Pop())
 		if node == nil {
@@ -153,34 +153,34 @@ func (this *IndexKdtree_KdTree) NearestNeighbor_Coordinate(query *Geom_Coordinat
 			return node.GetLeft()
 		}()
 		if (farChild != nil) && (float64(diff*diff) < bestDistSq) {
-			stack.Push_Object(java.Ref(farChild))
+			stack.Push_Object(javaruntime.Ref(farChild))
 		}
 		if nearChild != nil {
-			stack.Push_Object(java.Ref(nearChild))
+			stack.Push_Object(javaruntime.Ref(nearChild))
 		}
 	}
 	return bestNode
 }
-func (this *IndexKdtree_KdTree) NearestNeighbors_Coordinate_int(query *Geom_Coordinate, k int32) java.List {
+func (this *IndexKdtree_KdTree) NearestNeighbors_Coordinate_int(query *Geom_Coordinate, k int32) javaruntime.List {
 	if (this.root.Load() == nil) || (k <= int32(0)) {
-		return java.Collections_emptyList()
+		return javaruntime.Collections_emptyList()
 	}
-	var heap *java.PriorityQueue = java.PriorityQueue_new_int(k)
+	var heap *javaruntime.PriorityQueue = javaruntime.PriorityQueue_new_int(k)
 	var worstDistSq float64 = math.Inf(1)
-	var stack java.Deque = java.AnyTo[java.Deque](java.Ref(java.ArrayDeque_new()))
+	var stack javaruntime.Deque = javaruntime.AnyTo[javaruntime.Deque](javaruntime.Ref(javaruntime.ArrayDeque_new()))
 	var node *IndexKdtree_KdNode = this.root.Load()
 	for (node != nil) || (!stack.IsEmpty()) {
 		if node != nil {
 			var distSq float64 = query.DistanceSq_Coordinate(node.GetCoordinate())
 			if heap.Size() < k {
-				heap.Offer_Object(java.Ref(IndexKdtree_KdTree_Neighbor_new(node, distSq)))
+				heap.Offer_Object(javaruntime.Ref(IndexKdtree_KdTree_Neighbor_new(node, distSq)))
 				if heap.Size() == k {
 					worstDistSq = IndexKdtree_KdTree_Neighbor_fromAny(heap.Peek()).distSq
 				}
 			} else {
 				if distSq < worstDistSq {
 					heap.Poll()
-					heap.Offer_Object(java.Ref(IndexKdtree_KdTree_Neighbor_new(node, distSq)))
+					heap.Offer_Object(javaruntime.Ref(IndexKdtree_KdTree_Neighbor_new(node, distSq)))
 					worstDistSq = IndexKdtree_KdTree_Neighbor_fromAny(heap.Peek()).distSq
 				}
 			}
@@ -210,7 +210,7 @@ func (this *IndexKdtree_KdTree) NearestNeighbors_Coordinate_int(query *Geom_Coor
 				return node.GetLeft()
 			}()
 			if farChild != nil {
-				stack.Push_Object(java.Ref(IndexKdtree_KdTree_NNStackFrame_new(farChild, axisIsX, split)))
+				stack.Push_Object(javaruntime.Ref(IndexKdtree_KdTree_NNStackFrame_new(farChild, axisIsX, split)))
 			}
 			node = nearChild
 		} else {
@@ -229,16 +229,16 @@ func (this *IndexKdtree_KdTree) NearestNeighbors_Coordinate_int(query *Geom_Coor
 			}
 		}
 	}
-	var result java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new_int(heap.Size())))
+	var result javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new_int(heap.Size())))
 	for !heap.IsEmpty() {
-		result.Add_Object(java.Ref(IndexKdtree_KdTree_Neighbor_fromAny(heap.Poll()).node))
+		result.Add_Object(javaruntime.Ref(IndexKdtree_KdTree_Neighbor_fromAny(heap.Poll()).node))
 	}
-	java.Collections_reverse(result)
+	javaruntime.Collections_reverse(result)
 	return result
 }
 func (this *IndexKdtree_KdTree) FindBestMatchNode_Coordinate(p *Geom_Coordinate) *IndexKdtree_KdNode {
 	var visitor *IndexKdtree_KdTree_BestMatchVisitor = IndexKdtree_KdTree_BestMatchVisitor_new(p, this.tolerance)
-	this.Query_Envelope_KdNodeVisitor(visitor.QueryEnvelope(), java.AnyTo[IndexKdtree_KdNodeVisitor](java.Ref(visitor)))
+	this.Query_Envelope_KdNodeVisitor(visitor.QueryEnvelope(), javaruntime.AnyTo[IndexKdtree_KdNodeVisitor](javaruntime.Ref(visitor)))
 	return visitor.GetNode()
 }
 func (this *IndexKdtree_KdTree) insertExact_Coordinate_Object(p *Geom_Coordinate, data any) *IndexKdtree_KdNode {
@@ -290,8 +290,8 @@ func (this *IndexKdtree_KdTree) Query_Envelope_KdNodeVisitor(queryEnv *Geom_Enve
 	var maxX float64 = queryEnv.GetMaxX()
 	var minY float64 = queryEnv.GetMinY()
 	var maxY float64 = queryEnv.GetMaxY()
-	var stack java.Deque = java.AnyTo[java.Deque](java.Ref(java.ArrayDeque_new()))
-	stack.Push_Object(java.Ref(this.root.Load()))
+	var stack javaruntime.Deque = javaruntime.AnyTo[javaruntime.Deque](javaruntime.Ref(javaruntime.ArrayDeque_new()))
+	stack.Push_Object(javaruntime.Ref(this.root.Load()))
 	for !stack.IsEmpty() {
 		var node *IndexKdtree_KdNode = IndexKdtree_KdNode_fromAny(stack.Pop())
 		if node == nil {
@@ -306,28 +306,28 @@ func (this *IndexKdtree_KdTree) Query_Envelope_KdNodeVisitor(queryEnv *Geom_Enve
 		var axisIsX bool = node.IsAxisX()
 		if axisIsX {
 			if (minX <= x) && (node.GetLeft() != nil) {
-				stack.Push_Object(java.Ref(node.GetLeft()))
+				stack.Push_Object(javaruntime.Ref(node.GetLeft()))
 			}
 			if (maxX >= x) && (node.GetRight() != nil) {
-				stack.Push_Object(java.Ref(node.GetRight()))
+				stack.Push_Object(javaruntime.Ref(node.GetRight()))
 			}
 		} else {
 			if (minY <= y) && (node.GetLeft() != nil) {
-				stack.Push_Object(java.Ref(node.GetLeft()))
+				stack.Push_Object(javaruntime.Ref(node.GetLeft()))
 			}
 			if (maxY >= y) && (node.GetRight() != nil) {
-				stack.Push_Object(java.Ref(node.GetRight()))
+				stack.Push_Object(javaruntime.Ref(node.GetRight()))
 			}
 		}
 	}
 }
-func (this *IndexKdtree_KdTree) Query_Envelope(queryEnv *Geom_Envelope) java.List {
-	var result java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+func (this *IndexKdtree_KdTree) Query_Envelope(queryEnv *Geom_Envelope) javaruntime.List {
+	var result javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	this.Query_Envelope_List(queryEnv, result)
 	return result
 }
-func (this *IndexKdtree_KdTree) Query_Envelope_List(queryEnv *Geom_Envelope, result java.List) {
-	this.Query_Envelope_KdNodeVisitor(queryEnv, java.AnyTo[IndexKdtree_KdNodeVisitor](java.Ref(IndexKdtree_KdTree_1_new(this, result))))
+func (this *IndexKdtree_KdTree) Query_Envelope_List(queryEnv *Geom_Envelope, result javaruntime.List) {
+	this.Query_Envelope_KdNodeVisitor(queryEnv, javaruntime.AnyTo[IndexKdtree_KdNodeVisitor](javaruntime.Ref(IndexKdtree_KdTree_1_new(this, result))))
 }
 func (this *IndexKdtree_KdTree) Query_Coordinate(queryPt *Geom_Coordinate) *IndexKdtree_KdNode {
 	var currentNode *IndexKdtree_KdNode = this.root.Load()
@@ -346,20 +346,20 @@ func (this *IndexKdtree_KdTree) Query_Coordinate(queryPt *Geom_Coordinate) *Inde
 	}
 	return nil
 }
-func (this *IndexKdtree_KdTree) GetNodes() java.List {
-	var nodeList java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+func (this *IndexKdtree_KdTree) GetNodes() javaruntime.List {
+	var nodeList javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	if this.root.Load() == nil {
 		return nodeList
 	}
-	var stack java.Deque = java.AnyTo[java.Deque](java.Ref(java.ArrayDeque_new()))
+	var stack javaruntime.Deque = javaruntime.AnyTo[javaruntime.Deque](javaruntime.Ref(javaruntime.ArrayDeque_new()))
 	var currentNode *IndexKdtree_KdNode = this.root.Load()
 	for (currentNode != nil) || (!stack.IsEmpty()) {
 		if currentNode != nil {
-			stack.Push_Object(java.Ref(currentNode))
+			stack.Push_Object(javaruntime.Ref(currentNode))
 			currentNode = currentNode.GetLeft()
 		} else {
 			currentNode = IndexKdtree_KdNode_fromAny(stack.Pop())
-			nodeList.Add_Object(java.Ref(currentNode))
+			nodeList.Add_Object(javaruntime.Ref(currentNode))
 			currentNode = currentNode.GetRight()
 		}
 	}
@@ -441,7 +441,7 @@ func (this *IndexKdtree_KdTree_Neighbor) IndexKdtree_KdTree_Neighbor_init(node *
 func (this *IndexKdtree_KdTree_Neighbor) CompareTo_Object(jp_o any) int32 {
 	var o *IndexKdtree_KdTree_Neighbor = IndexKdtree_KdTree_Neighbor_fromAny(jp_o)
 	_ = o
-	return java.Double_compare(o.distSq, this.distSq)
+	return javaruntime.Double_compare(o.distSq, this.distSq)
 }
 
 // org.locationtech.jts.index.kdtree.KdTree$NNStackFrame
@@ -564,7 +564,7 @@ func (this *IndexKdtree_KdTree_BestMatchVisitor) JIface_IndexKdtree_KdNodeVisito
 type IndexKdtree_KdTree_1 struct {
 	jhash_     int32
 	outer_     *IndexKdtree_KdTree
-	cap_result java.List
+	cap_result javaruntime.List
 }
 
 func (this *IndexKdtree_KdTree_1) JClass_IndexKdtree_KdTree_1() *IndexKdtree_KdTree_1 { return this }
@@ -588,7 +588,7 @@ func IndexKdtree_KdTree_1_isInstance(o any) bool {
 	_, ok := o.(interface{ JClass_IndexKdtree_KdTree_1() *IndexKdtree_KdTree_1 })
 	return ok
 }
-func IndexKdtree_KdTree_1_new(outer_ *IndexKdtree_KdTree, cap_result java.List) *IndexKdtree_KdTree_1 {
+func IndexKdtree_KdTree_1_new(outer_ *IndexKdtree_KdTree, cap_result javaruntime.List) *IndexKdtree_KdTree_1 {
 	this := &IndexKdtree_KdTree_1{}
 	this.outer_ = outer_
 	this.cap_result = cap_result
@@ -599,6 +599,6 @@ func (this *IndexKdtree_KdTree_1) IndexKdtree_KdTree_1_init() {
 
 }
 func (this *IndexKdtree_KdTree_1) Visit_KdNode(node *IndexKdtree_KdNode) {
-	this.cap_result.Add_Object(java.Ref(node))
+	this.cap_result.Add_Object(javaruntime.Ref(node))
 }
 func (this *IndexKdtree_KdTree_1) JIface_IndexKdtree_KdNodeVisitor() {}

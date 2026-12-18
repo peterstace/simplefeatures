@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -47,18 +47,18 @@ func Precision_GeometryPrecisionReducerPointwiseTest_downcast(p *Testjts_Geometr
 		return nil
 	}
 	if p.jkind_ < 308 || p.jkind_ > 308 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.precision.GeometryPrecisionReducerPointwiseTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.precision.GeometryPrecisionReducerPointwiseTest"))
 	}
 	return (*Precision_GeometryPrecisionReducerPointwiseTest)(unsafe.Pointer(p))
 }
-func Precision_GeometryPrecisionReducerPointwiseTest_new(name *java.String) *Precision_GeometryPrecisionReducerPointwiseTest {
+func Precision_GeometryPrecisionReducerPointwiseTest_new(name *javaruntime.String) *Precision_GeometryPrecisionReducerPointwiseTest {
 	this := &Precision_GeometryPrecisionReducerPointwiseTest{}
 	this.jkind_ = 308
 	this.JSetSelf(this)
 	this.Precision_GeometryPrecisionReducerPointwiseTest_init(name)
 	return this
 }
-func (this *Precision_GeometryPrecisionReducerPointwiseTest) Precision_GeometryPrecisionReducerPointwiseTest_init(name *java.String) {
+func (this *Precision_GeometryPrecisionReducerPointwiseTest) Precision_GeometryPrecisionReducerPointwiseTest_init(name *javaruntime.String) {
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *Precision_GeometryPrecisionReducerPointwiseTest) TestLineWithCollapse() {
@@ -79,7 +79,7 @@ func (this *Precision_GeometryPrecisionReducerPointwiseTest) TestPolygonWithColl
 func (this *Precision_GeometryPrecisionReducerPointwiseTest) TestPolygonWithCollapsedPoint() {
 	this.checkReducePointwise_String_String(jlit_4922, jlit_4923)
 }
-func (this *Precision_GeometryPrecisionReducerPointwiseTest) checkReducePointwise_String_String(wkt *java.String, wktExpected *java.String) {
+func (this *Precision_GeometryPrecisionReducerPointwiseTest) checkReducePointwise_String_String(wkt *javaruntime.String, wktExpected *javaruntime.String) {
 	var g *Geom_Geometry = this.Read_String(wkt)
 	var gExpected *Geom_Geometry = this.Read_String(wktExpected)
 	var pm *Geom_PrecisionModel = Geom_PrecisionModel_new_double(float64(int32(1)))

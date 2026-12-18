@@ -23,13 +23,13 @@ fixes that no release has yet. A later commit is ported by naming it in
 
 ## Components
 
-| Component  | Location                         | Language | Written by          |
-| ---------- | -------------------------------- | -------- | ------------------- |
-| Translator | `tools/translator`               | Java     | hand                |
-| Port       | `jtsgen/`                        | Go       | translator only     |
-| Runtime    | `java/`                          | Go       | hand                |
-| JUnit shim | `junit/`                         | Go       | hand                |
-| Oracle     | `tools/oracle` (JVM), `oracle/`  | Java, Go | hand                |
+| Component  | Location                        | Language | Written by      |
+| ---        | ---                             | ---      | ---             |
+| Translator | `tools/translator`              | Java     | hand            |
+| Port       | `jtsgen/`                       | Go       | translator only |
+| Runtime    | `javaruntime/`                  | Go       | hand            |
+| JUnit shim | `junit/`                        | Go       | hand            |
+| Oracle     | `tools/oracle` (JVM), `oracle/` | Java, Go | hand            |
 
 The translator parses and type-checks the JTS sources with javac's compiler API
 and writes the Go package in `jtsgen/`. Generated files are never edited by
@@ -60,17 +60,17 @@ them.
 
 ### Names
 
-| Java                                        | Go                                                |
-| ------------------------------------------- | ------------------------------------------------- |
-| class `geom.impl.CoordinateArraySequence`   | type `GeomImpl_CoordinateArraySequence`           |
-| nested class `geom.Geometry.Foo`            | type `Geom_Geometry_Foo`                          |
-| static method `algorithm.Orientation.index` | func `Algorithm_Orientation_index`                |
-| static field `geom.Geometry.TYPENAME_POINT` | var or const `Geom_Geometry_TYPENAME_POINT`       |
-| constructor `new LineString(seq, factory)`  | func `Geom_LineString_new`                        |
-| instance method `getArea()`                 | method `GetArea`                                  |
-| instance method `equals(Geometry)`          | method `Equals_Geometry`                          |
-| private instance method `init(...)`         | method `init_...` (lowercase first letter)        |
-| instance field `points`                     | field `points`                                    |
+| Java                                        | Go                                          |
+| ---                                         | ---                                         |
+| class `geom.impl.CoordinateArraySequence`   | type `GeomImpl_CoordinateArraySequence`     |
+| nested class `geom.Geometry.Foo`            | type `Geom_Geometry_Foo`                    |
+| static method `algorithm.Orientation.index` | func `Algorithm_Orientation_index`          |
+| static field `geom.Geometry.TYPENAME_POINT` | var or const `Geom_Geometry_TYPENAME_POINT` |
+| constructor `new LineString(seq, factory)`  | func `Geom_LineString_new`                  |
+| instance method `getArea()`                 | method `GetArea`                            |
+| instance method `equals(Geometry)`          | method `Equals_Geometry`                    |
+| private instance method `init(...)`         | method `init_...` (lowercase first letter)  |
+| instance field `points`                     | field `points`                              |
 
 The type prefix comes from the Java package below `org.locationtech.jts`. The
 JTS test-support package `test.jts` gets the prefix `Testjts`, because
@@ -95,17 +95,17 @@ get a trailing underscore.
 
 ### Types
 
-| Java                                  | Go                                     |
-| ------------------------------------- | -------------------------------------- |
-| `boolean`                             | `bool`                                 |
-| `byte`, `short`, `char`               | `int8`, `int16`, `uint16`              |
-| `int`, `long`                         | `int32`, `int64`                       |
-| `float`, `double`                     | `float32`, `float64`                   |
-| class `C`                             | `*C`                                   |
-| JTS interface `I`                     | Go interface `I`                       |
-| `Object`, type variables, boxed types | `any`                                  |
-| `String`                              | `*java.String`                         |
-| `T[]`                                 | `[]T`                                  |
+| Java                                  | Go                        |
+| ---                                   | ---                       |
+| `boolean`                             | `bool`                    |
+| `byte`, `short`, `char`               | `int8`, `int16`, `uint16` |
+| `int`, `long`                         | `int32`, `int64`          |
+| `float`, `double`                     | `float32`, `float64`      |
+| class `C`                             | `*C`                      |
+| JTS interface `I`                     | Go interface `I`          |
+| `Object`, type variables, boxed types | `any`                     |
+| `String`                              | `*javaruntime.String`     |
+| `T[]`                                 | `[]T`                     |
 
 Generics are erased, as javac erases them. Where javac would insert a cast after
 reading through an erased type, the translator inserts the equivalent Go
@@ -153,8 +153,8 @@ that inherits the default gets a method that calls it.
 A method of a JDK interface is part of a class's dispatch only if a JTS class
 implements it, or if it is a default method that the runtime's Go interface
 declares (such as `Iterator.remove`), in which case the class gets a method that
-calls the runtime function `java.<Interface>_default_<method>`. Otherwise a
-runtime superclass supplies the method. A call to any other JDK default method
+calls the runtime function `javaruntime.<Interface>_default_<method>`. Otherwise
+a runtime superclass supplies the method. A call to any other JDK default method
 (such as `Collection.stream`) calls that runtime function directly.
 
 Each concrete class has a `JShallowCopy` method, which implements
@@ -173,15 +173,15 @@ JUnit's `TestCase`. The runtime base class is embedded like any other
 superclass. Code that holds such an object through the runtime type (a `catch
 (RuntimeException e)` that rethrows `e`, say) only has a pointer to the embedded
 part. To get from there back to the whole object, these runtime classes record
-it: the generated constructor calls `JSetSelf`, and `java.Ref` returns the
-recorded object when it converts the part to an `any`.
+it: the generated constructor calls `JSetSelf`, and `javaruntime.Ref` returns
+the recorded object when it converts the part to an `any`.
 
 Public instance fields of runtime classes are exported Go fields named `F_` plus
 the Java name, such as `StreamTokenizer.F_sval`.
 
 An enum constant is created by the enum's constructor and then given its name
-and ordinal with `java.EnumConst`. The translator generates `values()` and
-`valueOf()`, and a `switch` on an enum switches on the ordinal.
+and ordinal with `javaruntime.EnumConst`. The translator generates `values()`
+and `valueOf()`, and a `switch` on an enum switches on the ordinal.
 
 ### Expressions
 
@@ -202,10 +202,10 @@ and ordinal with `java.EnumConst`. The translator generates `values()` and
   helpers that take a pointer to the target.
 - `?:` becomes an immediately called function literal, so only one branch is
   evaluated.
-- A class literal (`Foo.class`) becomes a `*java.Class` identified by the
+- A class literal (`Foo.class`) becomes a `*javaruntime.Class` identified by the
   class's binary name.
 - A string literal becomes a package-level variable holding an interned
-  `*java.String`, so identical literals are the same object, as in Java.
+  `*javaruntime.String`, so identical literals are the same object, as in Java.
   Literals used only by tests are declared in a test file, so programs that
   import the package don't keep them in memory.
 
@@ -240,10 +240,10 @@ geometries and spatial indexes, which build their indexes lazily.
 - Two kinds of field are read and written atomically: `volatile` fields, and
   fields that a method fills on first use under an `if (f == null)` guard. JTS
   fills the second kind, such as geometry envelopes and STR-tree node bounds,
-  without a lock, so goroutines sharing an object may fill one at the same
-  time. Each computes the same value. A field becomes an `atomic.Bool`, an
-  `atomic.Pointer`, or a `java.AtomicRef` when Go represents its type as an
-  interface or a slice.
+  without a lock, so goroutines sharing an object may fill one at the same time.
+  Each computes the same value. A field becomes an `atomic.Bool`, an
+  `atomic.Pointer`, or a `javaruntime.AtomicRef` when Go represents its type as
+  an interface or a slice.
 - A null guard whose block also reads the field builds the value in a local,
   and stores it when the block ends or returns, so other goroutines never see
   it half built. `MonotoneChain`, for one, expands its envelope after creating
@@ -258,10 +258,10 @@ orders give the same result only when static initializers have no side effects
 on other classes.
 
 Every static initializer that calls a method or constructor runs inside
-`java.StaticInit`. If it panics, the field keeps its zero value and the panic
-is recorded; a generated
-test fails while any are recorded. This keeps one failing initializer from
-stopping the whole program, which Java's lazy initialization would also avoid.
+`javaruntime.StaticInit`. If it panics, the field keeps its zero value and the
+panic is recorded; a generated test fails while any are recorded. This keeps one
+failing initializer from stopping the whole program, which Java's lazy
+initialization would also avoid.
 
 ### Unsupported Constructs
 
@@ -306,8 +306,8 @@ Each item below can change results, so the runtime reproduces JDK 21 exactly.
 - **Exceptions**: the class hierarchy, and messages where JTS inspects them.
 
 Each runtime area has a differential test: a Java program under
-`tools/jdkvectors` records JDK results in `java/testdata`, and a Go test replays
-them.
+`tools/jdkvectors` records JDK results in `javaruntime/testdata`, and a Go test
+replays them.
 
 ## Oracle
 

@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -47,39 +47,39 @@ func IndexStrtree_STRtreeNearestNeighbourTest_downcast(p *Testjts_GeometryTestCa
 		return nil
 	}
 	if p.jkind_ < 246 || p.jkind_ > 246 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.index.strtree.STRtreeNearestNeighbourTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.index.strtree.STRtreeNearestNeighbourTest"))
 	}
 	return (*IndexStrtree_STRtreeNearestNeighbourTest)(unsafe.Pointer(p))
 }
 
-var IndexStrtree_STRtreeNearestNeighbourTest_POINTS_B *java.String = jlit_2310
-var IndexStrtree_STRtreeNearestNeighbourTest_POINTS_A *java.String = jlit_2311
+var IndexStrtree_STRtreeNearestNeighbourTest_POINTS_B *javaruntime.String = jlit_2310
+var IndexStrtree_STRtreeNearestNeighbourTest_POINTS_A *javaruntime.String = jlit_2311
 
-func IndexStrtree_STRtreeNearestNeighbourTest_new(Name_ *java.String) *IndexStrtree_STRtreeNearestNeighbourTest {
+func IndexStrtree_STRtreeNearestNeighbourTest_new(Name_ *javaruntime.String) *IndexStrtree_STRtreeNearestNeighbourTest {
 	this := &IndexStrtree_STRtreeNearestNeighbourTest{}
 	this.jkind_ = 246
 	this.JSetSelf(this)
 	this.IndexStrtree_STRtreeNearestNeighbourTest_init(Name_)
 	return this
 }
-func (this *IndexStrtree_STRtreeNearestNeighbourTest) IndexStrtree_STRtreeNearestNeighbourTest_init(Name_ *java.String) {
+func (this *IndexStrtree_STRtreeNearestNeighbourTest) IndexStrtree_STRtreeNearestNeighbourTest_init(Name_ *javaruntime.String) {
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(Name_)
 }
 func (this *IndexStrtree_STRtreeNearestNeighbourTest) TestNearestNeighboursEmpty() {
 	var tree *IndexStrtree_STRtree = IndexStrtree_STRtree_new()
-	var nn []any = tree.NearestNeighbour_ItemDistance(java.AnyTo[IndexStrtree_ItemDistance](java.Ref(IndexStrtree_GeometryItemDistance_new())))
+	var nn []any = tree.NearestNeighbour_ItemDistance(javaruntime.AnyTo[IndexStrtree_ItemDistance](javaruntime.Ref(IndexStrtree_GeometryItemDistance_new())))
 	junit.TestCase_assertTrue_boolean((nn == nil))
 }
 func (this *IndexStrtree_STRtreeNearestNeighbourTest) TestNearestNeighboursTreesEmpty() {
 	var tree *IndexStrtree_STRtree = IndexStrtree_STRtree_new()
 	var tree2 *IndexStrtree_STRtree = IndexStrtree_STRtree_new()
-	var nn []any = tree.NearestNeighbour_STRtree_ItemDistance(tree2, java.AnyTo[IndexStrtree_ItemDistance](java.Ref(IndexStrtree_GeometryItemDistance_new())))
+	var nn []any = tree.NearestNeighbour_STRtree_ItemDistance(tree2, javaruntime.AnyTo[IndexStrtree_ItemDistance](javaruntime.Ref(IndexStrtree_GeometryItemDistance_new())))
 	junit.TestCase_assertTrue_boolean((nn == nil))
 }
 func (this *IndexStrtree_STRtreeNearestNeighbourTest) TestNearestNeighbourEmpty() {
 	var tree *IndexStrtree_STRtree = IndexStrtree_STRtree_new()
 	var geom *Geom_Geometry = this.Read_String(jlit_550)
-	var nn any = tree.NearestNeighbour_Envelope_Object_ItemDistance(geom.GetEnvelopeInternal(), Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(geom))), java.AnyTo[IndexStrtree_ItemDistance](java.Ref(IndexStrtree_GeometryItemDistance_new())))
+	var nn any = tree.NearestNeighbour_Envelope_Object_ItemDistance(geom.GetEnvelopeInternal(), Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(geom))), javaruntime.AnyTo[IndexStrtree_ItemDistance](javaruntime.Ref(IndexStrtree_GeometryItemDistance_new())))
 	junit.TestCase_assertTrue_boolean((nn == nil))
 }
 func (this *IndexStrtree_STRtreeNearestNeighbourTest) TestNearestNeighbours() {
@@ -98,13 +98,13 @@ func (this *IndexStrtree_STRtreeNearestNeighbourTest) TestWithinDistance() {
 func (this *IndexStrtree_STRtreeNearestNeighbourTest) TestKNearestNeighborsEmpty() {
 	var tree *IndexStrtree_STRtree = IndexStrtree_STRtree_new()
 	var geom *Geom_Geometry = this.Read_String(jlit_550)
-	var nn []any = tree.NearestNeighbour_Envelope_Object_ItemDistance_int(geom.GetEnvelopeInternal(), Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(geom))), java.AnyTo[IndexStrtree_ItemDistance](java.Ref(IndexStrtree_GeometryItemDistance_new())), int32(5))
+	var nn []any = tree.NearestNeighbour_Envelope_Object_ItemDistance_int(geom.GetEnvelopeInternal(), Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(geom))), javaruntime.AnyTo[IndexStrtree_ItemDistance](javaruntime.Ref(IndexStrtree_GeometryItemDistance_new())), int32(5))
 	junit.TestCase_assertTrue_boolean((int32(len(nn)) == int32(0)))
 }
-func (this *IndexStrtree_STRtreeNearestNeighbourTest) checkNN_String_String(wktItems *java.String, wktExpected *java.String) {
+func (this *IndexStrtree_STRtreeNearestNeighbourTest) checkNN_String_String(wktItems *javaruntime.String, wktExpected *javaruntime.String) {
 	var items *Geom_Geometry = this.Read_String(wktItems)
 	var tree *IndexStrtree_STRtree = this.createTree_Geometry(items)
-	var nearest []any = tree.NearestNeighbour_ItemDistance(java.AnyTo[IndexStrtree_ItemDistance](java.Ref(IndexStrtree_GeometryItemDistance_new())))
+	var nearest []any = tree.NearestNeighbour_ItemDistance(javaruntime.AnyTo[IndexStrtree_ItemDistance](javaruntime.Ref(IndexStrtree_GeometryItemDistance_new())))
 	if wktExpected == nil {
 		junit.TestCase_assertTrue_boolean((nearest == nil))
 		return
@@ -113,23 +113,23 @@ func (this *IndexStrtree_STRtreeNearestNeighbourTest) checkNN_String_String(wktI
 	var isFound bool = this.isEqualUnordered_ObjectArr_Geometry_Geometry(nearest, expected.GetGeometryN_int(int32(0)), expected.GetGeometryN_int(int32(1)))
 	junit.TestCase_assertTrue_boolean(isFound)
 }
-func (this *IndexStrtree_STRtreeNearestNeighbourTest) checkNN_String_String_String_String(wktItems1 *java.String, wktItems2 *java.String, wktExpected1 *java.String, wktExpected2 *java.String) {
+func (this *IndexStrtree_STRtreeNearestNeighbourTest) checkNN_String_String_String_String(wktItems1 *javaruntime.String, wktItems2 *javaruntime.String, wktExpected1 *javaruntime.String, wktExpected2 *javaruntime.String) {
 	var items1 *Geom_Geometry = this.Read_String(wktItems1)
 	var items2 *Geom_Geometry = this.Read_String(wktItems2)
 	var expected1 *Geom_Geometry = this.Read_String(wktExpected1)
 	var expected2 *Geom_Geometry = this.Read_String(wktExpected2)
 	var tree1 *IndexStrtree_STRtree = this.createTree_Geometry(items1)
 	var tree2 *IndexStrtree_STRtree = this.createTree_Geometry(items2)
-	var nearest []any = tree1.NearestNeighbour_STRtree_ItemDistance(tree2, java.AnyTo[IndexStrtree_ItemDistance](java.Ref(IndexStrtree_GeometryItemDistance_new())))
+	var nearest []any = tree1.NearestNeighbour_STRtree_ItemDistance(tree2, javaruntime.AnyTo[IndexStrtree_ItemDistance](javaruntime.Ref(IndexStrtree_GeometryItemDistance_new())))
 	var isFound bool = this.isEqual_ObjectArr_Geometry_Geometry(nearest, expected1, expected2)
 	junit.TestCase_assertTrue_boolean(isFound)
 }
-func (this *IndexStrtree_STRtreeNearestNeighbourTest) checkWithinDistance_String_String_double_boolean(wktItems1 *java.String, wktItems2 *java.String, distance float64, expected bool) {
+func (this *IndexStrtree_STRtreeNearestNeighbourTest) checkWithinDistance_String_String_double_boolean(wktItems1 *javaruntime.String, wktItems2 *javaruntime.String, distance float64, expected bool) {
 	var items1 *Geom_Geometry = this.Read_String(wktItems1)
 	var items2 *Geom_Geometry = this.Read_String(wktItems2)
 	var tree1 *IndexStrtree_STRtree = this.createTree_Geometry(items1)
 	var tree2 *IndexStrtree_STRtree = this.createTree_Geometry(items2)
-	var result bool = tree1.IsWithinDistance_STRtree_ItemDistance_double(tree2, java.AnyTo[IndexStrtree_ItemDistance](java.Ref(IndexStrtree_GeometryItemDistance_new())), distance)
+	var result bool = tree1.IsWithinDistance_STRtree_ItemDistance_double(tree2, javaruntime.AnyTo[IndexStrtree_ItemDistance](javaruntime.Ref(IndexStrtree_GeometryItemDistance_new())), distance)
 	junit.TestCase_assertEquals_boolean_boolean(result, expected)
 }
 func (this *IndexStrtree_STRtreeNearestNeighbourTest) isEqualUnordered_ObjectArr_Geometry_Geometry(items []any, g1 *Geom_Geometry, g2 *Geom_Geometry) bool {
@@ -159,9 +159,9 @@ func (this *IndexStrtree_STRtreeNearestNeighbourTest) TestKNearestNeighbors() {
 	var coordinate *Geom_Coordinate = Geom_Coordinate_new_double_double(float64(10.1), float64(-10.1))
 	var queryCenter *Geom_Point = geometryFactory.CreatePoint_Coordinate(coordinate)
 	var valueRange int32 = int32(1000)
-	var testDataset java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
-	var correctData java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
-	var random *java.Random = java.Random_new()
+	var testDataset javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
+	var correctData javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
+	var random *javaruntime.Random = javaruntime.Random_new()
 	var distanceComparator *IndexStrtree_GeometryDistanceComparator = IndexStrtree_GeometryDistanceComparator_new(queryCenter, true)
 	{
 		var i int32 = int32(0)
@@ -171,7 +171,7 @@ func (this *IndexStrtree_STRtreeNearestNeighbourTest) TestKNearestNeighbors() {
 			testDataset.Add_Object(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(spatialObject))))
 		}
 	}
-	java.Collections_sort_List_Comparator(testDataset, java.AnyTo[java.Comparator](java.Ref(distanceComparator)))
+	javaruntime.Collections_sort_List_Comparator(testDataset, javaruntime.AnyTo[javaruntime.Comparator](javaruntime.Ref(distanceComparator)))
 	{
 		var i int32 = int32(0)
 		for ; i < topK; i++ {
@@ -186,9 +186,9 @@ func (this *IndexStrtree_STRtreeNearestNeighbourTest) TestKNearestNeighbors() {
 		}
 	}
 	strtree.Query_Envelope(Geom_Envelope_new_double_double_double_double(float64(1.1), float64(1.1), float64(2.1), float64(2.1)))
-	var testTopK []any = strtree.NearestNeighbour_Envelope_Object_ItemDistance_int(queryCenter.GetEnvelopeInternal(), Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(queryCenter))), java.AnyTo[IndexStrtree_ItemDistance](java.Ref(IndexStrtree_GeometryItemDistance_new())), topK)
-	var topKList java.List = java.Arrays_asList(java.ArrRef(testTopK))
-	java.Collections_sort_List_Comparator(topKList, java.AnyTo[java.Comparator](java.Ref(distanceComparator)))
+	var testTopK []any = strtree.NearestNeighbour_Envelope_Object_ItemDistance_int(queryCenter.GetEnvelopeInternal(), Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(queryCenter))), javaruntime.AnyTo[IndexStrtree_ItemDistance](javaruntime.Ref(IndexStrtree_GeometryItemDistance_new())), topK)
+	var topKList javaruntime.List = javaruntime.Arrays_asList(javaruntime.ArrRef(testTopK))
+	javaruntime.Collections_sort_List_Comparator(topKList, javaruntime.AnyTo[javaruntime.Comparator](javaruntime.Ref(distanceComparator)))
 	var difference int32 = int32(0)
 	{
 		var i int32 = int32(0)

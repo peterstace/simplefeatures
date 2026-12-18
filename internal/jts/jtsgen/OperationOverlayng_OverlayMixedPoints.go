@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -74,11 +74,11 @@ func OperationOverlayng_OverlayMixedPoints_overlay(opCode int32, geom0 *Geom_Geo
 }
 func OperationOverlayng_OverlayMixedPoints_extractCoordinates(points *Geom_Geometry, pm *Geom_PrecisionModel) []*Geom_Coordinate {
 	var coords *Geom_CoordinateList = Geom_CoordinateList_new()
-	points.Apply_CoordinateFilter(java.AnyTo[Geom_CoordinateFilter](java.Ref(OperationOverlayng_OverlayMixedPoints_1_new(pm, coords))))
+	points.Apply_CoordinateFilter(javaruntime.AnyTo[Geom_CoordinateFilter](javaruntime.Ref(OperationOverlayng_OverlayMixedPoints_1_new(pm, coords))))
 	return coords.ToCoordinateArray()
 }
-func OperationOverlayng_OverlayMixedPoints_extractPolygons(geom *Geom_Geometry) java.List {
-	var list java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+func OperationOverlayng_OverlayMixedPoints_extractPolygons(geom *Geom_Geometry) javaruntime.List {
+	var list javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	{
 		var i int32 = int32(0)
 		for ; i < geom.GetNumGeometries(); i++ {
@@ -90,8 +90,8 @@ func OperationOverlayng_OverlayMixedPoints_extractPolygons(geom *Geom_Geometry) 
 	}
 	return list
 }
-func OperationOverlayng_OverlayMixedPoints_extractLines(geom *Geom_Geometry) java.List {
-	var list java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+func OperationOverlayng_OverlayMixedPoints_extractLines(geom *Geom_Geometry) javaruntime.List {
+	var list javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	{
 		var i int32 = int32(0)
 		for ; i < geom.GetNumGeometries(); i++ {
@@ -125,9 +125,9 @@ func (this *OperationOverlayng_OverlayMixedPoints) GetResult() *Geom_Geometry {
 }
 func (this *OperationOverlayng_OverlayMixedPoints) createLocator_Geometry(geomNonPoint *Geom_Geometry) AlgorithmLocate_PointOnGeometryLocator {
 	if this.geomNonPointDim == int32(2) {
-		return java.AnyTo[AlgorithmLocate_PointOnGeometryLocator](java.Ref(AlgorithmLocate_IndexedPointInAreaLocator_new(geomNonPoint)))
+		return javaruntime.AnyTo[AlgorithmLocate_PointOnGeometryLocator](javaruntime.Ref(AlgorithmLocate_IndexedPointInAreaLocator_new(geomNonPoint)))
 	} else {
-		return java.AnyTo[AlgorithmLocate_PointOnGeometryLocator](java.Ref(OperationOverlayng_IndexedPointOnLineLocator_new(geomNonPoint)))
+		return javaruntime.AnyTo[AlgorithmLocate_PointOnGeometryLocator](javaruntime.Ref(OperationOverlayng_IndexedPointOnLineLocator_new(geomNonPoint)))
 	}
 	panic("unreachable")
 }
@@ -142,12 +142,12 @@ func (this *OperationOverlayng_OverlayMixedPoints) computeIntersection_Coordinat
 	return this.createPointResult_List(this.findPoints_boolean_CoordinateArr(true, coords))
 }
 func (this *OperationOverlayng_OverlayMixedPoints) computeUnion_CoordinateArr(coords []*Geom_Coordinate) *Geom_Geometry {
-	var resultPointList java.List = this.findPoints_boolean_CoordinateArr(false, coords)
-	var resultLineList java.List = nil
+	var resultPointList javaruntime.List = this.findPoints_boolean_CoordinateArr(false, coords)
+	var resultLineList javaruntime.List = nil
 	if this.geomNonPointDim == int32(1) {
 		resultLineList = OperationOverlayng_OverlayMixedPoints_extractLines(this.geomNonPoint)
 	}
-	var resultPolyList java.List = nil
+	var resultPolyList javaruntime.List = nil
 	if this.geomNonPointDim == int32(2) {
 		resultPolyList = OperationOverlayng_OverlayMixedPoints_extractPolygons(this.geomNonPoint)
 	}
@@ -159,7 +159,7 @@ func (this *OperationOverlayng_OverlayMixedPoints) computeDifference_CoordinateA
 	}
 	return this.createPointResult_List(this.findPoints_boolean_CoordinateArr(false, coords))
 }
-func (this *OperationOverlayng_OverlayMixedPoints) createPointResult_List(points java.List) *Geom_Geometry {
+func (this *OperationOverlayng_OverlayMixedPoints) createPointResult_List(points javaruntime.List) *Geom_Geometry {
 	if points.Size() == int32(0) {
 		return this.geometryFactory.CreateEmpty_int(int32(0))
 	} else {
@@ -167,11 +167,11 @@ func (this *OperationOverlayng_OverlayMixedPoints) createPointResult_List(points
 			return (*Geom_Geometry)(unsafe.Pointer(Geom_Point_fromAny(points.Get_int(int32(0)))))
 		}
 	}
-	var pointsArray []*Geom_Point = Geom_GeometryFactory_toPointArray(java.AnyTo[java.Collection](points))
+	var pointsArray []*Geom_Point = Geom_GeometryFactory_toPointArray(javaruntime.AnyTo[javaruntime.Collection](points))
 	return (*Geom_Geometry)(unsafe.Pointer(this.geometryFactory.CreateMultiPoint_PointArr(pointsArray)))
 }
-func (this *OperationOverlayng_OverlayMixedPoints) findPoints_boolean_CoordinateArr(isCovered bool, coords []*Geom_Coordinate) java.List {
-	var resultCoords java.Set = java.AnyTo[java.Set](java.Ref(java.HashSet_new()))
+func (this *OperationOverlayng_OverlayMixedPoints) findPoints_boolean_CoordinateArr(isCovered bool, coords []*Geom_Coordinate) javaruntime.List {
+	var resultCoords javaruntime.Set = javaruntime.AnyTo[javaruntime.Set](javaruntime.Ref(javaruntime.HashSet_new()))
 	for _, jv := range coords {
 		var coord *Geom_Coordinate = jv
 		if this.hasLocation_boolean_Coordinate(isCovered, coord) {
@@ -180,8 +180,8 @@ func (this *OperationOverlayng_OverlayMixedPoints) findPoints_boolean_Coordinate
 	}
 	return this.createPoints_Set(resultCoords)
 }
-func (this *OperationOverlayng_OverlayMixedPoints) createPoints_Set(coords java.Set) java.List {
-	var points java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+func (this *OperationOverlayng_OverlayMixedPoints) createPoints_Set(coords javaruntime.Set) javaruntime.List {
+	var points javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	for jt0 := coords.Iterator(); jt0.HasNext(); {
 		var coord *Geom_Coordinate = Geom_Coordinate_fromAny(jt0.Next())
 		var point *Geom_Point = this.geometryFactory.CreatePoint_Coordinate(coord)

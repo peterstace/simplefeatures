@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"math"
 	"testing"
@@ -12,8 +12,8 @@ import (
 // org.locationtech.jts.operation.distance3d.Distance3DOpTest
 type OperationDistance3d_Distance3DOpTest struct {
 	junit.TestCase
-	polyHoleFlat  *java.String
-	poly2HoleFlat *java.String
+	polyHoleFlat  *javaruntime.String
+	poly2HoleFlat *javaruntime.String
 }
 
 func (this *OperationDistance3d_Distance3DOpTest) JClass_OperationDistance3d_Distance3DOpTest() *OperationDistance3d_Distance3DOpTest {
@@ -40,18 +40,18 @@ func OperationDistance3d_Distance3DOpTest_isInstance(o any) bool {
 	return ok
 }
 
-var OperationDistance3d_Distance3DOpTest_geomFact *Geom_GeometryFactory = java.StaticInit(func() *Geom_GeometryFactory { return Geom_GeometryFactory_new() })
-var OperationDistance3d_Distance3DOpTest_rdr *Io_WKTReader = java.StaticInit(func() *Io_WKTReader { return Io_WKTReader_new() })
+var OperationDistance3d_Distance3DOpTest_geomFact *Geom_GeometryFactory = javaruntime.StaticInit(func() *Geom_GeometryFactory { return Geom_GeometryFactory_new() })
+var OperationDistance3d_Distance3DOpTest_rdr *Io_WKTReader = javaruntime.StaticInit(func() *Io_WKTReader { return Io_WKTReader_new() })
 
 const OperationDistance3d_Distance3DOpTest_DIST_TOLERANCE float64 = float64(1.0e-5)
 
-func OperationDistance3d_Distance3DOpTest_new(name *java.String) *OperationDistance3d_Distance3DOpTest {
+func OperationDistance3d_Distance3DOpTest_new(name *javaruntime.String) *OperationDistance3d_Distance3DOpTest {
 	this := &OperationDistance3d_Distance3DOpTest{}
 	this.JSetSelf(this)
 	this.OperationDistance3d_Distance3DOpTest_init(name)
 	return this
 }
-func (this *OperationDistance3d_Distance3DOpTest) OperationDistance3d_Distance3DOpTest_init(name *java.String) {
+func (this *OperationDistance3d_Distance3DOpTest) OperationDistance3d_Distance3DOpTest_init(name *javaruntime.String) {
 	this.polyHoleFlat = jlit_3511
 	this.poly2HoleFlat = jlit_3512
 	this.TestCase.TestCase_init_String(name)
@@ -163,19 +163,19 @@ func (this *OperationDistance3d_Distance3DOpTest) TestMultiPolygon() {
 func (this *OperationDistance3d_Distance3DOpTest) TestMultiMixed() {
 	this.checkDistance_String_String_double_CoordinateArr(jlit_3591, jlit_3586, float64(int32(1)), []*Geom_Coordinate{this.coord_double_double_double(float64(int32(100)), float64(int32(100)), float64(int32(100))), this.coord_double_double_double(float64(int32(100)), float64(int32(100)), float64(int32(99)))})
 }
-func (this *OperationDistance3d_Distance3DOpTest) checkDistance_String_String_double(wkt1 *java.String, wkt2 *java.String, expectedDistance float64) {
+func (this *OperationDistance3d_Distance3DOpTest) checkDistance_String_String_double(wkt1 *javaruntime.String, wkt2 *javaruntime.String, expectedDistance float64) {
 	this.checkDistance_String_String_double_double(wkt1, wkt2, expectedDistance, float64(1.0e-5))
 }
-func (this *OperationDistance3d_Distance3DOpTest) checkDistance_String_String_double_CoordinateArr(wkt1 *java.String, wkt2 *java.String, expectedDistance float64, expectedCoordinates []*Geom_Coordinate) {
+func (this *OperationDistance3d_Distance3DOpTest) checkDistance_String_String_double_CoordinateArr(wkt1 *javaruntime.String, wkt2 *javaruntime.String, expectedDistance float64, expectedCoordinates []*Geom_Coordinate) {
 	this.checkDistance_String_String_double_CoordinateArr_double(wkt1, wkt2, expectedDistance, expectedCoordinates, float64(1.0e-5))
 }
-func (this *OperationDistance3d_Distance3DOpTest) checkDistance_String_String_double_double(wkt1 *java.String, wkt2 *java.String, expectedDistance float64, tolerance float64) {
+func (this *OperationDistance3d_Distance3DOpTest) checkDistance_String_String_double_double(wkt1 *javaruntime.String, wkt2 *javaruntime.String, expectedDistance float64, tolerance float64) {
 	this.checkDistance_String_String_double_CoordinateArr_double(wkt1, wkt2, expectedDistance, make([]*Geom_Coordinate, int32(0)), tolerance)
 }
-func (this *OperationDistance3d_Distance3DOpTest) checkDistance_String_String_double_CoordinateArr_double(wkt1 *java.String, wkt2 *java.String, expectedDistance float64, expectedCoords []*Geom_Coordinate, tolerance float64) {
+func (this *OperationDistance3d_Distance3DOpTest) checkDistance_String_String_double_CoordinateArr_double(wkt1 *javaruntime.String, wkt2 *javaruntime.String, expectedDistance float64, expectedCoords []*Geom_Coordinate, tolerance float64) {
 	var g1 *Geom_Geometry
 	var g2 *Geom_Geometry
-	java.Try(func() int {
+	javaruntime.Try(func() int {
 		{
 			g1 = OperationDistance3d_Distance3DOpTest_rdr.Read_String(wkt1)
 		}
@@ -184,13 +184,13 @@ func (this *OperationDistance3d_Distance3DOpTest) checkDistance_String_String_do
 		if Io_ParseException_isInstance(jex) {
 			var e *Io_ParseException = Io_ParseException_fromAny(jex)
 			{
-				panic(java.Ref(java.RuntimeException_new_String(java.ObjectImpl_ToString(java.Ref(e)))))
+				panic(javaruntime.Ref(javaruntime.RuntimeException_new_String(javaruntime.ObjectImpl_ToString(javaruntime.Ref(e)))))
 			}
 			return 0, true
 		}
 		return 0, false
 	}, nil)
-	java.Try(func() int {
+	javaruntime.Try(func() int {
 		{
 			g2 = OperationDistance3d_Distance3DOpTest_rdr.Read_String(wkt2)
 		}
@@ -199,7 +199,7 @@ func (this *OperationDistance3d_Distance3DOpTest) checkDistance_String_String_do
 		if Io_ParseException_isInstance(jex) {
 			var e *Io_ParseException = Io_ParseException_fromAny(jex)
 			{
-				panic(java.Ref(java.RuntimeException_new_String(java.ObjectImpl_ToString(java.Ref(e)))))
+				panic(javaruntime.Ref(javaruntime.RuntimeException_new_String(javaruntime.ObjectImpl_ToString(javaruntime.Ref(e)))))
 			}
 			return 0, true
 		}
@@ -216,10 +216,10 @@ func (this *OperationDistance3d_Distance3DOpTest) checkDistance_Geometry_Geometr
 		var nearestCoords []*Geom_Coordinate = distOp.NearestPoints()
 		junit.TestCase_assertTrue_boolean(nearestCoords[int32(0)].Equals2D_Coordinate_double(expectedCoords[int32(0)], tolerance))
 		junit.TestCase_assertTrue_boolean(nearestCoords[int32(1)].Equals2D_Coordinate_double(expectedCoords[int32(1)], tolerance))
-		if !java.Double_isNaN(expectedCoords[int32(0)].GetZ()) {
+		if !javaruntime.Double_isNaN(expectedCoords[int32(0)].GetZ()) {
 			junit.TestCase_assertTrue_boolean(nearestCoords[int32(0)].EqualInZ_Coordinate_double(expectedCoords[int32(0)], tolerance))
 		}
-		if !java.Double_isNaN(expectedCoords[int32(1)].GetZ()) {
+		if !javaruntime.Double_isNaN(expectedCoords[int32(1)].GetZ()) {
 			junit.TestCase_assertTrue_boolean(nearestCoords[int32(1)].EqualInZ_Coordinate_double(expectedCoords[int32(1)], tolerance))
 		}
 	}

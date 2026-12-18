@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"sync"
 	"sync/atomic"
 	"unsafe"
@@ -50,7 +50,7 @@ func GeomPrep_PreparedLineString_downcast(p *GeomPrep_BasicPreparedGeometry) *Ge
 		return nil
 	}
 	if p.jkind_ < 31 || p.jkind_ > 31 {
-		panic(java.ClassCastError(GeomPrep_BasicPreparedGeometry_toAny(p), "org.locationtech.jts.geom.prep.PreparedLineString"))
+		panic(javaruntime.ClassCastError(GeomPrep_BasicPreparedGeometry_toAny(p), "org.locationtech.jts.geom.prep.PreparedLineString"))
 	}
 	return (*GeomPrep_PreparedLineString)(unsafe.Pointer(p))
 }
@@ -68,7 +68,7 @@ func (this *GeomPrep_PreparedLineString) GetIntersectionFinder() *Noding_FastSeg
 	this.jmon_.Lock()
 	defer this.jmon_.Unlock()
 	if this.segIntFinder.Load() == nil {
-		this.segIntFinder.Store(Noding_FastSegmentSetIntersectionFinder_new(java.AnyTo[java.Collection](Noding_SegmentStringUtil_extractSegmentStrings(this.GetGeometry()))))
+		this.segIntFinder.Store(Noding_FastSegmentSetIntersectionFinder_new(javaruntime.AnyTo[javaruntime.Collection](Noding_SegmentStringUtil_extractSegmentStrings(this.GetGeometry()))))
 	}
 	return this.segIntFinder.Load()
 }

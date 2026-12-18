@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -47,18 +47,18 @@ func Simplify_TopologyPreservingSimplifierTest_downcast(p *Testjts_GeometryTestC
 		return nil
 	}
 	if p.jkind_ < 315 || p.jkind_ > 315 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.simplify.TopologyPreservingSimplifierTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.simplify.TopologyPreservingSimplifierTest"))
 	}
 	return (*Simplify_TopologyPreservingSimplifierTest)(unsafe.Pointer(p))
 }
-func Simplify_TopologyPreservingSimplifierTest_new(name *java.String) *Simplify_TopologyPreservingSimplifierTest {
+func Simplify_TopologyPreservingSimplifierTest_new(name *javaruntime.String) *Simplify_TopologyPreservingSimplifierTest {
 	this := &Simplify_TopologyPreservingSimplifierTest{}
 	this.jkind_ = 315
 	this.JSetSelf(this)
 	this.Simplify_TopologyPreservingSimplifierTest_init(name)
 	return this
 }
-func (this *Simplify_TopologyPreservingSimplifierTest) Simplify_TopologyPreservingSimplifierTest_init(name *java.String) {
+func (this *Simplify_TopologyPreservingSimplifierTest) Simplify_TopologyPreservingSimplifierTest_init(name *javaruntime.String) {
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *Simplify_TopologyPreservingSimplifierTest) TestPoint() {
@@ -160,14 +160,14 @@ func (this *Simplify_TopologyPreservingSimplifierTest) TestRingEndpointRemoval()
 func (this *Simplify_TopologyPreservingSimplifierTest) TestPolygonJumping() {
 	this.checkTPS_String_double_String(jlit_5141, float64(0.1), jlit_5142)
 }
-func (this *Simplify_TopologyPreservingSimplifierTest) checkTPS_String_double_String(wkt *java.String, tolerance float64, wktExpected *java.String) {
+func (this *Simplify_TopologyPreservingSimplifierTest) checkTPS_String_double_String(wkt *javaruntime.String, tolerance float64, wktExpected *javaruntime.String) {
 	var geom *Geom_Geometry = this.Read_String(wkt)
 	var actual *Geom_Geometry = Simplify_TopologyPreservingSimplifier_simplify(geom, tolerance)
 	var expected *Geom_Geometry = this.Read_String(wktExpected)
 	this.CheckValid_Geometry(actual)
 	this.CheckEqual_Geometry_Geometry(expected, actual)
 }
-func (this *Simplify_TopologyPreservingSimplifierTest) checkTPSNoChange_String_double(wkt *java.String, tolerance float64) {
+func (this *Simplify_TopologyPreservingSimplifierTest) checkTPSNoChange_String_double(wkt *javaruntime.String, tolerance float64) {
 	this.checkTPS_String_double_String(wkt, tolerance, wkt)
 }
 func TestSimplify_TopologyPreservingSimplifierTest_testFlattishPolygon(t *testing.T) {

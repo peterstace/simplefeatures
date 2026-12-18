@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.geomgraph.TopologyLocation
@@ -194,8 +194,8 @@ func (this *Geomgraph_TopologyLocation) Merge_TopologyLocation(gl *Geomgraph_Top
 		}
 	}
 }
-func (this *Geomgraph_TopologyLocation) ToString() *java.String {
-	var buf *java.StringBuffer = java.StringBuffer_new()
+func (this *Geomgraph_TopologyLocation) ToString() *javaruntime.String {
+	var buf *javaruntime.StringBuffer = javaruntime.StringBuffer_new()
 	if int32(len(this.location)) > int32(1) {
 		buf.Append_char(Geom_Location_toLocationSymbol(this.location[int32(1)]))
 	}

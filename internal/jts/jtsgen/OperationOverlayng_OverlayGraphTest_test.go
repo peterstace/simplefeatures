@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -47,22 +47,22 @@ func OperationOverlayng_OverlayGraphTest_downcast(p *Testjts_GeometryTestCase) *
 		return nil
 	}
 	if p.jkind_ < 268 || p.jkind_ > 268 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.overlayng.OverlayGraphTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.overlayng.OverlayGraphTest"))
 	}
 	return (*OperationOverlayng_OverlayGraphTest)(unsafe.Pointer(p))
 }
-func OperationOverlayng_OverlayGraphTest_new(name *java.String) *OperationOverlayng_OverlayGraphTest {
+func OperationOverlayng_OverlayGraphTest_new(name *javaruntime.String) *OperationOverlayng_OverlayGraphTest {
 	this := &OperationOverlayng_OverlayGraphTest{}
 	this.jkind_ = 268
 	this.JSetSelf(this)
 	this.OperationOverlayng_OverlayGraphTest_init(name)
 	return this
 }
-func (this *OperationOverlayng_OverlayGraphTest) OperationOverlayng_OverlayGraphTest_init(name *java.String) {
+func (this *OperationOverlayng_OverlayGraphTest) OperationOverlayng_OverlayGraphTest_init(name *javaruntime.String) {
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func OperationOverlayng_OverlayGraphTest_findEdge(graph *OperationOverlayng_OverlayGraph, orgx float64, orgy float64, destx float64, desty float64) *OperationOverlayng_OverlayEdge {
-	var edges java.Collection = graph.GetEdges()
+	var edges javaruntime.Collection = graph.GetEdges()
 	for jt0 := edges.Iterator(); jt0.HasNext(); {
 		var e *OperationOverlayng_OverlayEdge = OperationOverlayng_OverlayEdge_fromAny(jt0.Next())
 		if OperationOverlayng_OverlayGraphTest_isEdgeOrgDest(e, orgx, orgy, destx, desty) {
@@ -147,7 +147,7 @@ func (this *OperationOverlayng_OverlayGraphTest) checkPrev_OverlayEdge_OverlayEd
 }
 func (this *OperationOverlayng_OverlayGraphTest) checkNodeValid_OverlayEdge(e *OperationOverlayng_OverlayEdge) {
 	var isNodeValid bool = e.IsEdgesSorted()
-	junit.TestCase_assertTrue_String_boolean(java.Concat(jlit_1542, e.ToStringNode()), isNodeValid)
+	junit.TestCase_assertTrue_String_boolean(javaruntime.Concat(jlit_1542, e.ToStringNode()), isNodeValid)
 }
 func (this *OperationOverlayng_OverlayGraphTest) createGraph_CoordinateArrArr(edges [][]*Geom_Coordinate) *OperationOverlayng_OverlayGraph {
 	var graph *OperationOverlayng_OverlayGraph = OperationOverlayng_OverlayGraph_new()

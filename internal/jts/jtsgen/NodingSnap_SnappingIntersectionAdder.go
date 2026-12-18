@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -55,7 +55,7 @@ func NodingSnap_SnappingIntersectionAdder_isAdjacent(ss0 Noding_SegmentString, s
 	if ss0 != ss1 {
 		return false
 	}
-	var isAdjacent bool = (java.Math_abs_int((segIndex0 - segIndex1)) == int32(1))
+	var isAdjacent bool = (javaruntime.Math_abs_int((segIndex0 - segIndex1)) == int32(1))
 	if isAdjacent {
 		return true
 	}

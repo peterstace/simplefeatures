@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -34,15 +34,15 @@ func Geom_GeometryOverlay_isInstance(o any) bool {
 	return ok
 }
 
-var Geom_GeometryOverlay_OVERLAY_PROPERTY_NAME *java.String = jlit_79
-var Geom_GeometryOverlay_OVERLAY_PROPERTY_VALUE_NG *java.String = jlit_80
-var Geom_GeometryOverlay_OVERLAY_PROPERTY_VALUE_OLD *java.String = jlit_81
+var Geom_GeometryOverlay_OVERLAY_PROPERTY_NAME *javaruntime.String = jlit_79
+var Geom_GeometryOverlay_OVERLAY_PROPERTY_VALUE_NG *javaruntime.String = jlit_80
+var Geom_GeometryOverlay_OVERLAY_PROPERTY_VALUE_OLD *javaruntime.String = jlit_81
 var Geom_GeometryOverlay_OVERLAY_NG_DEFAULT bool = false
 var Geom_GeometryOverlay_isOverlayNG bool = Geom_GeometryOverlay_OVERLAY_NG_DEFAULT
 
 func init() {
-	java.StaticInit(func() int {
-		Geom_GeometryOverlay_setOverlayImpl(java.System_getProperty_String(Geom_GeometryOverlay_OVERLAY_PROPERTY_NAME))
+	javaruntime.StaticInit(func() int {
+		Geom_GeometryOverlay_setOverlayImpl(javaruntime.System_getProperty_String(Geom_GeometryOverlay_OVERLAY_PROPERTY_NAME))
 		return 0
 	})
 }
@@ -54,7 +54,7 @@ func Geom_GeometryOverlay_new() *Geom_GeometryOverlay {
 func (this *Geom_GeometryOverlay) Geom_GeometryOverlay_init() {
 
 }
-func Geom_GeometryOverlay_setOverlayImpl(overlayImplCode *java.String) {
+func Geom_GeometryOverlay_setOverlayImpl(overlayImplCode *javaruntime.String) {
 	if overlayImplCode == nil {
 		return
 	}
@@ -88,7 +88,7 @@ func Geom_GeometryOverlay_intersection(a *Geom_Geometry, b *Geom_Geometry) *Geom
 	}
 	if a.IsGeometryCollection() {
 		var g2 *Geom_Geometry = b
-		return (*Geom_Geometry)(unsafe.Pointer(GeomUtil_GeometryCollectionMapper_map(Geom_GeometryCollection_downcast((*Geom_Geometry)(unsafe.Pointer(a))), java.AnyTo[GeomUtil_GeometryMapper_MapOp](java.Ref(Geom_GeometryOverlay_1_new(g2))))))
+		return (*Geom_Geometry)(unsafe.Pointer(GeomUtil_GeometryCollectionMapper_map(Geom_GeometryCollection_downcast((*Geom_Geometry)(unsafe.Pointer(a))), javaruntime.AnyTo[GeomUtil_GeometryMapper_MapOp](javaruntime.Ref(Geom_GeometryOverlay_1_new(g2))))))
 	}
 	return Geom_GeometryOverlay_overlay(a, b, int32(1))
 }

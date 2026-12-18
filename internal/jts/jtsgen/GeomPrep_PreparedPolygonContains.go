@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -46,7 +46,7 @@ func GeomPrep_PreparedPolygonContains_downcast(p *GeomPrep_PreparedPolygonPredic
 		return nil
 	}
 	if p.jkind_ < 36 || p.jkind_ > 36 {
-		panic(java.ClassCastError(GeomPrep_PreparedPolygonPredicate_toAny(p), "org.locationtech.jts.geom.prep.PreparedPolygonContains"))
+		panic(javaruntime.ClassCastError(GeomPrep_PreparedPolygonPredicate_toAny(p), "org.locationtech.jts.geom.prep.PreparedPolygonContains"))
 	}
 	return (*GeomPrep_PreparedPolygonContains)(unsafe.Pointer(p))
 }

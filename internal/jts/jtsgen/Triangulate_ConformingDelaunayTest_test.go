@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 )
@@ -40,25 +40,25 @@ func Triangulate_ConformingDelaunayTest_isInstance(o any) bool {
 
 const Triangulate_ConformingDelaunayTest_COMPARISON_TOLERANCE float64 = float64(1.0e-7)
 
-func Triangulate_ConformingDelaunayTest_new(name *java.String) *Triangulate_ConformingDelaunayTest {
+func Triangulate_ConformingDelaunayTest_new(name *javaruntime.String) *Triangulate_ConformingDelaunayTest {
 	this := &Triangulate_ConformingDelaunayTest{}
 	this.JSetSelf(this)
 	this.Triangulate_ConformingDelaunayTest_init(name)
 	return this
 }
-func (this *Triangulate_ConformingDelaunayTest) Triangulate_ConformingDelaunayTest_init(name *java.String) {
+func (this *Triangulate_ConformingDelaunayTest) Triangulate_ConformingDelaunayTest_init(name *javaruntime.String) {
 	this.reader = Io_WKTReader_new()
 	this.TestCase.TestCase_init_String(name)
 }
 func (this *Triangulate_ConformingDelaunayTest) TestRandom() {
-	var wkt *java.String = jlit_5175
-	var lineWKT *java.String = jlit_5176
-	var expected *java.String = jlit_5177
+	var wkt *javaruntime.String = jlit_5175
+	var lineWKT *javaruntime.String = jlit_5176
+	var expected *javaruntime.String = jlit_5177
 	this.RunDelaunay_String_String_boolean_String(wkt, lineWKT, false, expected)
-	var expectedTri *java.String = jlit_5178
+	var expectedTri *javaruntime.String = jlit_5178
 	this.RunDelaunay_String_String_boolean_String(wkt, lineWKT, true, expectedTri)
 }
-func (this *Triangulate_ConformingDelaunayTest) RunDelaunay_String_String_boolean_String(sitesWKT *java.String, constraintsWKT *java.String, computeTriangles bool, expectedWKT *java.String) {
+func (this *Triangulate_ConformingDelaunayTest) RunDelaunay_String_String_boolean_String(sitesWKT *javaruntime.String, constraintsWKT *javaruntime.String, computeTriangles bool, expectedWKT *javaruntime.String) {
 	var sites *Geom_Geometry = this.reader.Read_String(sitesWKT)
 	var constraints *Geom_Geometry = this.reader.Read_String(constraintsWKT)
 	var builder *Triangulate_ConformingDelaunayTriangulationBuilder = Triangulate_ConformingDelaunayTriangulationBuilder_new()

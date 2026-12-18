@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.index.quadtree.Key
@@ -80,7 +80,7 @@ func (this *IndexQuadtree_Key) ComputeKey_Envelope(itemEnv *Geom_Envelope) {
 }
 func (this *IndexQuadtree_Key) computeKey_int_Envelope(level int32, itemEnv *Geom_Envelope) {
 	var quadSize float64 = IndexQuadtree_DoubleBits_powerOf2(level)
-	this.pt.x = float64(java.Math_floor((itemEnv.GetMinX() / quadSize)) * quadSize)
-	this.pt.y = float64(java.Math_floor((itemEnv.GetMinY() / quadSize)) * quadSize)
+	this.pt.x = float64(javaruntime.Math_floor((itemEnv.GetMinX() / quadSize)) * quadSize)
+	this.pt.y = float64(javaruntime.Math_floor((itemEnv.GetMinY() / quadSize)) * quadSize)
 	this.env.Init_double_double_double_double(this.pt.x, (this.pt.x + quadSize), this.pt.y, (this.pt.y + quadSize))
 }

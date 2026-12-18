@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 )
@@ -12,11 +12,11 @@ import (
 type Geom_PredicateShortCircuitTest struct {
 	junit.TestCase
 	rdr                       *Io_WKTReader
-	polyInsidePoly            []*java.String
-	polyPartiallyOverlapsPoly []*java.String
-	polyTouchesPolyAtPoint    []*java.String
-	polyTouchesPolyAtLine     []*java.String
-	polyInsideHoleInPoly      []*java.String
+	polyInsidePoly            []*javaruntime.String
+	polyPartiallyOverlapsPoly []*javaruntime.String
+	polyTouchesPolyAtPoint    []*javaruntime.String
+	polyTouchesPolyAtLine     []*javaruntime.String
+	polyInsideHoleInPoly      []*javaruntime.String
 }
 
 func (this *Geom_PredicateShortCircuitTest) JClass_Geom_PredicateShortCircuitTest() *Geom_PredicateShortCircuitTest {
@@ -42,19 +42,19 @@ func Geom_PredicateShortCircuitTest_isInstance(o any) bool {
 	})
 	return ok
 }
-func Geom_PredicateShortCircuitTest_new(name *java.String) *Geom_PredicateShortCircuitTest {
+func Geom_PredicateShortCircuitTest_new(name *javaruntime.String) *Geom_PredicateShortCircuitTest {
 	this := &Geom_PredicateShortCircuitTest{}
 	this.JSetSelf(this)
 	this.Geom_PredicateShortCircuitTest_init(name)
 	return this
 }
-func (this *Geom_PredicateShortCircuitTest) Geom_PredicateShortCircuitTest_init(name *java.String) {
+func (this *Geom_PredicateShortCircuitTest) Geom_PredicateShortCircuitTest_init(name *javaruntime.String) {
 	this.rdr = Io_WKTReader_new()
-	this.polyInsidePoly = []*java.String{jlit_1985, jlit_1986}
-	this.polyPartiallyOverlapsPoly = []*java.String{jlit_1987, jlit_1988}
-	this.polyTouchesPolyAtPoint = []*java.String{jlit_1987, jlit_1989}
-	this.polyTouchesPolyAtLine = []*java.String{jlit_1987, jlit_1990}
-	this.polyInsideHoleInPoly = []*java.String{jlit_1991, jlit_1992}
+	this.polyInsidePoly = []*javaruntime.String{jlit_1985, jlit_1986}
+	this.polyPartiallyOverlapsPoly = []*javaruntime.String{jlit_1987, jlit_1988}
+	this.polyTouchesPolyAtPoint = []*javaruntime.String{jlit_1987, jlit_1989}
+	this.polyTouchesPolyAtLine = []*javaruntime.String{jlit_1987, jlit_1990}
+	this.polyInsideHoleInPoly = []*javaruntime.String{jlit_1991, jlit_1992}
 	this.TestCase.TestCase_init_String(name)
 }
 func (this *Geom_PredicateShortCircuitTest) TestAll() {
@@ -64,7 +64,7 @@ func (this *Geom_PredicateShortCircuitTest) TestAll() {
 	this.DoPredicates_StringArr(this.polyTouchesPolyAtLine)
 	this.DoPredicates_StringArr(this.polyInsideHoleInPoly)
 }
-func (this *Geom_PredicateShortCircuitTest) DoPredicates_StringArr(wkt []*java.String) {
+func (this *Geom_PredicateShortCircuitTest) DoPredicates_StringArr(wkt []*javaruntime.String) {
 	var a *Geom_Geometry = this.rdr.Read_String(wkt[int32(0)])
 	var b *Geom_Geometry = this.rdr.Read_String(wkt[int32(1)])
 	this.DoPredicates_Geometry_Geometry(a, b)

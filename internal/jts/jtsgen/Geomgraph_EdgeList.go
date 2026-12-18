@@ -3,15 +3,15 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
 // org.locationtech.jts.geomgraph.EdgeList
 type Geomgraph_EdgeList struct {
 	jhash_ int32
-	edges  java.List
-	ocaMap java.Map
+	edges  javaruntime.List
+	ocaMap javaruntime.Map
 }
 
 func (this *Geomgraph_EdgeList) JClass_Geomgraph_EdgeList() *Geomgraph_EdgeList { return this }
@@ -39,32 +39,32 @@ func Geomgraph_EdgeList_new() *Geomgraph_EdgeList {
 	return this
 }
 func (this *Geomgraph_EdgeList) Geomgraph_EdgeList_init() {
-	this.edges = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
-	this.ocaMap = java.AnyTo[java.Map](java.Ref(java.TreeMap_new()))
+	this.edges = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
+	this.ocaMap = javaruntime.AnyTo[javaruntime.Map](javaruntime.Ref(javaruntime.TreeMap_new()))
 
 }
 func (this *Geomgraph_EdgeList) Add_Edge(e *Geomgraph_Edge) {
 	this.edges.Add_Object(Geomgraph_GraphComponent_toAny((*Geomgraph_GraphComponent)(unsafe.Pointer(e))))
 	var oca *Noding_OrientedCoordinateArray = Noding_OrientedCoordinateArray_new(e.GetCoordinates())
-	this.ocaMap.Put_Object_Object(java.Ref(oca), Geomgraph_GraphComponent_toAny((*Geomgraph_GraphComponent)(unsafe.Pointer(e))))
+	this.ocaMap.Put_Object_Object(javaruntime.Ref(oca), Geomgraph_GraphComponent_toAny((*Geomgraph_GraphComponent)(unsafe.Pointer(e))))
 }
-func (this *Geomgraph_EdgeList) AddAll_Collection(edgeColl java.Collection) {
+func (this *Geomgraph_EdgeList) AddAll_Collection(edgeColl javaruntime.Collection) {
 	{
-		var i java.Iterator = edgeColl.Iterator()
+		var i javaruntime.Iterator = edgeColl.Iterator()
 		for i.HasNext() {
 			this.Add_Edge(Geomgraph_Edge_fromAny(i.Next()))
 		}
 	}
 }
-func (this *Geomgraph_EdgeList) GetEdges() java.List {
+func (this *Geomgraph_EdgeList) GetEdges() javaruntime.List {
 	return this.edges
 }
 func (this *Geomgraph_EdgeList) FindEqualEdge_Edge(e *Geomgraph_Edge) *Geomgraph_Edge {
 	var oca *Noding_OrientedCoordinateArray = Noding_OrientedCoordinateArray_new(e.GetCoordinates())
-	var matchEdge *Geomgraph_Edge = Geomgraph_Edge_fromAny(this.ocaMap.Get_Object(java.Ref(oca)))
+	var matchEdge *Geomgraph_Edge = Geomgraph_Edge_fromAny(this.ocaMap.Get_Object(javaruntime.Ref(oca)))
 	return matchEdge
 }
-func (this *Geomgraph_EdgeList) Iterator() java.Iterator {
+func (this *Geomgraph_EdgeList) Iterator() javaruntime.Iterator {
 	return this.edges.Iterator()
 }
 func (this *Geomgraph_EdgeList) Get_int(i int32) *Geomgraph_Edge {
@@ -81,7 +81,7 @@ func (this *Geomgraph_EdgeList) FindEdgeIndex_Edge(e *Geomgraph_Edge) int32 {
 	}
 	return int32(-1)
 }
-func (this *Geomgraph_EdgeList) Print_PrintStream(out *java.PrintStream) {
+func (this *Geomgraph_EdgeList) Print_PrintStream(out *javaruntime.PrintStream) {
 	out.Print_String(jlit_155)
 	{
 		var j int32 = int32(0)
@@ -98,7 +98,7 @@ func (this *Geomgraph_EdgeList) Print_PrintStream(out *java.PrintStream) {
 					if i > int32(0) {
 						out.Print_String(jlit_59)
 					}
-					out.Print_String(java.Concat(java.StrOfDouble(pts[i].x), jlit_2, java.StrOfDouble(pts[i].y)))
+					out.Print_String(javaruntime.Concat(javaruntime.StrOfDouble(pts[i].x), jlit_2, javaruntime.StrOfDouble(pts[i].y)))
 				}
 			}
 			out.Println_String(jlit_48)

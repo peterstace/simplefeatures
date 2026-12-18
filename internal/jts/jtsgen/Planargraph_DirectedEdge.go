@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -55,7 +55,7 @@ func Planargraph_DirectedEdge_downcast(p *Planargraph_GraphComponent) *Planargra
 		return nil
 	}
 	if p.jkind_ < 170 || p.jkind_ > 172 {
-		panic(java.ClassCastError(Planargraph_GraphComponent_toAny(p), "org.locationtech.jts.planargraph.DirectedEdge"))
+		panic(javaruntime.ClassCastError(Planargraph_GraphComponent_toAny(p), "org.locationtech.jts.planargraph.DirectedEdge"))
 	}
 	return (*Planargraph_DirectedEdge)(unsafe.Pointer(p))
 }
@@ -76,12 +76,12 @@ func (this *Planargraph_DirectedEdge) Planargraph_DirectedEdge_init(from *Planar
 	this.quadrant = Geom_Quadrant_quadrant_Coordinate_Coordinate(this.p0, this.p1)
 	var dx float64 = (this.p1.x - this.p0.x)
 	var dy float64 = (this.p1.y - this.p0.y)
-	this.angle = java.Math_atan2(dy, dx)
+	this.angle = javaruntime.Math_atan2(dy, dx)
 }
-func Planargraph_DirectedEdge_toEdges(dirEdges java.Collection) java.List {
-	var edges java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+func Planargraph_DirectedEdge_toEdges(dirEdges javaruntime.Collection) javaruntime.List {
+	var edges javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	{
-		var i java.Iterator = dirEdges.Iterator()
+		var i javaruntime.Iterator = dirEdges.Iterator()
 		for i.HasNext() {
 			edges.Add_Object(Planargraph_GraphComponent_toAny((*Planargraph_GraphComponent)(unsafe.Pointer((Planargraph_DirectedEdge_fromAny(i.Next())).parentEdge))))
 		}
@@ -141,9 +141,9 @@ func (this *Planargraph_DirectedEdge) CompareDirection_DirectedEdge(e *Planargra
 	}
 	return Algorithm_Orientation_index(e.p0, e.p1, this.p1)
 }
-func (this *Planargraph_DirectedEdge) Print_PrintStream(out *java.PrintStream) {
-	var className *java.String = java.ObjectImpl_GetClass(Planargraph_GraphComponent_toAny((*Planargraph_GraphComponent)(unsafe.Pointer(this)))).GetName()
+func (this *Planargraph_DirectedEdge) Print_PrintStream(out *javaruntime.PrintStream) {
+	var className *javaruntime.String = javaruntime.ObjectImpl_GetClass(Planargraph_GraphComponent_toAny((*Planargraph_GraphComponent)(unsafe.Pointer(this)))).GetName()
 	var lastDotPos int32 = className.LastIndexOf_int(int32(uint16(46)))
-	var name *java.String = className.Substring_int((lastDotPos + int32(1)))
-	out.Print_String(java.Concat(jlit_143, name, jlit_139, java.StrOfObject(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(this.p0)))), jlit_13, java.StrOfObject(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(this.p1)))), jlit_2, java.StrOfInt(int32(this.quadrant)), jlit_144, java.StrOfDouble(this.angle)))
+	var name *javaruntime.String = className.Substring_int((lastDotPos + int32(1)))
+	out.Print_String(javaruntime.Concat(jlit_143, name, jlit_139, javaruntime.StrOfObject(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(this.p0)))), jlit_13, javaruntime.StrOfObject(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(this.p1)))), jlit_2, javaruntime.StrOfInt(int32(this.quadrant)), jlit_144, javaruntime.StrOfDouble(this.angle)))
 }

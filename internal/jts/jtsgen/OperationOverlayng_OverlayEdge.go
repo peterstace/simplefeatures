@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -57,7 +57,7 @@ func OperationOverlayng_OverlayEdge_downcast(p *Edgegraph_HalfEdge) *OperationOv
 		return nil
 	}
 	if p.jkind_ < 15 || p.jkind_ > 15 {
-		panic(java.ClassCastError(Edgegraph_HalfEdge_toAny(p), "org.locationtech.jts.operation.overlayng.OverlayEdge"))
+		panic(javaruntime.ClassCastError(Edgegraph_HalfEdge_toAny(p), "org.locationtech.jts.operation.overlayng.OverlayEdge"))
 	}
 	return (*OperationOverlayng_OverlayEdge)(unsafe.Pointer(p))
 }
@@ -96,8 +96,8 @@ func OperationOverlayng_OverlayEdge_createEdgePair(pts []*Geom_Coordinate, lbl *
 	e0.Link_HalfEdge((*Edgegraph_HalfEdge)(unsafe.Pointer(e1)))
 	return e0
 }
-func OperationOverlayng_OverlayEdge_nodeComparator() java.Comparator {
-	return java.AnyTo[java.Comparator](java.Ref(OperationOverlayng_OverlayEdge_1_new()))
+func OperationOverlayng_OverlayEdge_nodeComparator() javaruntime.Comparator {
+	return javaruntime.AnyTo[javaruntime.Comparator](javaruntime.Ref(OperationOverlayng_OverlayEdge_1_new()))
 }
 func (this *OperationOverlayng_OverlayEdge) IsForward() bool {
 	return this.direction
@@ -121,7 +121,7 @@ func (this *OperationOverlayng_OverlayEdge) GetCoordinatesOriented() []*Geom_Coo
 	if this.direction {
 		return this.pts
 	}
-	var copy_ []*Geom_Coordinate = java.AnyTo[[]*Geom_Coordinate](java.CloneSlice(this.pts))
+	var copy_ []*Geom_Coordinate = javaruntime.AnyTo[[]*Geom_Coordinate](javaruntime.CloneSlice(this.pts))
 	Geom_CoordinateArrays_reverse(copy_)
 	return copy_
 }
@@ -227,18 +227,18 @@ func (this *OperationOverlayng_OverlayEdge) GetEdgeRingMax() *OperationOverlayng
 func (this *OperationOverlayng_OverlayEdge) SetEdgeRingMax_MaximalEdgeRing(maximalEdgeRing *OperationOverlayng_MaximalEdgeRing) {
 	this.maxEdgeRing = maximalEdgeRing
 }
-func (this *OperationOverlayng_OverlayEdge) ToString_impl() *java.String {
+func (this *OperationOverlayng_OverlayEdge) ToString_impl() *javaruntime.String {
 	var orig *Geom_Coordinate = this.Orig()
 	var dest *Geom_Coordinate = this.Dest()
-	var dirPtStr *java.String = func() *java.String {
+	var dirPtStr *javaruntime.String = func() *javaruntime.String {
 		if int32(len(this.pts)) > int32(2) {
-			return java.Concat(jlit_47, Io_WKTWriter_format_Coordinate(this.DirectionPt_impl()))
+			return javaruntime.Concat(jlit_47, Io_WKTWriter_format_Coordinate(this.DirectionPt_impl()))
 		}
 		return jlit_141
 	}()
-	return java.Concat(jlit_328, Io_WKTWriter_format_Coordinate(orig), dirPtStr, jlit_313, Io_WKTWriter_format_Coordinate(dest), jlit_318, this.label.ToString_boolean(this.direction), this.resultSymbol(), jlit_329, this.SymOE().GetLabel().ToString_boolean(this.SymOE().direction), this.SymOE().resultSymbol())
+	return javaruntime.Concat(jlit_328, Io_WKTWriter_format_Coordinate(orig), dirPtStr, jlit_313, Io_WKTWriter_format_Coordinate(dest), jlit_318, this.label.ToString_boolean(this.direction), this.resultSymbol(), jlit_329, this.SymOE().GetLabel().ToString_boolean(this.SymOE().direction), this.SymOE().resultSymbol())
 }
-func (this *OperationOverlayng_OverlayEdge) resultSymbol() *java.String {
+func (this *OperationOverlayng_OverlayEdge) resultSymbol() *javaruntime.String {
 	if this.isInResultArea {
 		return jlit_330
 	}

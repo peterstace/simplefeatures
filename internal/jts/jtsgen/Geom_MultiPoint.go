@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -33,7 +33,7 @@ func Geom_MultiPoint_downcast(p *Geom_Geometry) *Geom_MultiPoint {
 		return nil
 	}
 	if p.jkind_ < 67 || p.jkind_ > 67 {
-		panic(java.ClassCastError(Geom_Geometry_toAny(p), "org.locationtech.jts.geom.MultiPoint"))
+		panic(javaruntime.ClassCastError(Geom_Geometry_toAny(p), "org.locationtech.jts.geom.MultiPoint"))
 	}
 	return (*Geom_MultiPoint)(unsafe.Pointer(p))
 }
@@ -47,7 +47,7 @@ func Geom_MultiPoint_new_PointArr_PrecisionModel_int(points []*Geom_Point, preci
 	return this
 }
 func (this *Geom_MultiPoint) Geom_MultiPoint_init_PointArr_PrecisionModel_int(points []*Geom_Point, precisionModel *Geom_PrecisionModel, SRID int32) {
-	this.Geom_GeometryCollection.Geom_GeometryCollection_init_GeometryArr_GeometryFactory(java.SliceCast[*Geom_Geometry](points), Geom_GeometryFactory_new_PrecisionModel_int(precisionModel, SRID))
+	this.Geom_GeometryCollection.Geom_GeometryCollection_init_GeometryArr_GeometryFactory(javaruntime.SliceCast[*Geom_Geometry](points), Geom_GeometryFactory_new_PrecisionModel_int(precisionModel, SRID))
 }
 func Geom_MultiPoint_new_PointArr_GeometryFactory(points []*Geom_Point, factory *Geom_GeometryFactory) *Geom_MultiPoint {
 	this := &Geom_MultiPoint{}
@@ -56,7 +56,7 @@ func Geom_MultiPoint_new_PointArr_GeometryFactory(points []*Geom_Point, factory 
 	return this
 }
 func (this *Geom_MultiPoint) Geom_MultiPoint_init_PointArr_GeometryFactory(points []*Geom_Point, factory *Geom_GeometryFactory) {
-	this.Geom_GeometryCollection.Geom_GeometryCollection_init_GeometryArr_GeometryFactory(java.SliceCast[*Geom_Geometry](points), factory)
+	this.Geom_GeometryCollection.Geom_GeometryCollection_init_GeometryArr_GeometryFactory(javaruntime.SliceCast[*Geom_Geometry](points), factory)
 }
 func (this *Geom_MultiPoint) GetDimension_impl() int32 {
 	return int32(0)
@@ -67,7 +67,7 @@ func (this *Geom_MultiPoint) HasDimension_int_impl(dim int32) bool {
 func (this *Geom_MultiPoint) GetBoundaryDimension_impl() int32 {
 	return int32(-1)
 }
-func (this *Geom_MultiPoint) GetGeometryType_impl() *java.String {
+func (this *Geom_MultiPoint) GetGeometryType_impl() *javaruntime.String {
 	return jlit_68
 }
 func (this *Geom_MultiPoint) GetBoundary_impl() *Geom_Geometry {

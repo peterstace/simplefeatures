@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"math"
 	"testing"
@@ -48,18 +48,18 @@ func GeomUtil_GeometryFixerTest_downcast(p *Testjts_GeometryTestCase) *GeomUtil_
 		return nil
 	}
 	if p.jkind_ < 229 || p.jkind_ > 229 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.geom.util.GeometryFixerTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.geom.util.GeometryFixerTest"))
 	}
 	return (*GeomUtil_GeometryFixerTest)(unsafe.Pointer(p))
 }
-func GeomUtil_GeometryFixerTest_new(name *java.String) *GeomUtil_GeometryFixerTest {
+func GeomUtil_GeometryFixerTest_new(name *javaruntime.String) *GeomUtil_GeometryFixerTest {
 	this := &GeomUtil_GeometryFixerTest{}
 	this.jkind_ = 229
 	this.JSetSelf(this)
 	this.GeomUtil_GeometryFixerTest_init(name)
 	return this
 }
-func (this *GeomUtil_GeometryFixerTest) GeomUtil_GeometryFixerTest_init(name *java.String) {
+func (this *GeomUtil_GeometryFixerTest) GeomUtil_GeometryFixerTest_init(name *javaruntime.String) {
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *GeomUtil_GeometryFixerTest) TestPoint() {
@@ -253,30 +253,30 @@ func (this *GeomUtil_GeometryFixerTest) TestDimensionConsistence() {
 	var fix3d *Geom_Geometry = GeomUtil_GeometryFixer_fix_Geometry(geom3d)
 	junit.TestCase_assertEquals_int_int(int32(3), Geom_CoordinateArrays_dimension(fix3d.GetCoordinates()))
 }
-func (this *GeomUtil_GeometryFixerTest) checkFix_String(wkt *java.String) {
+func (this *GeomUtil_GeometryFixerTest) checkFix_String(wkt *javaruntime.String) {
 	var geom *Geom_Geometry = this.Read_String(wkt)
 	var fix *Geom_Geometry = GeomUtil_GeometryFixer_fix_Geometry(geom)
 	junit.TestCase_assertTrue_String_boolean(jlit_2168, fix.IsValid())
 }
-func (this *GeomUtil_GeometryFixerTest) checkFix_String_String(wkt *java.String, wktExpected *java.String) {
+func (this *GeomUtil_GeometryFixerTest) checkFix_String_String(wkt *javaruntime.String, wktExpected *javaruntime.String) {
 	var geom *Geom_Geometry = this.Read_String(wkt)
 	this.checkFix_Geometry_boolean_boolean_String(geom, false, true, wktExpected)
 }
-func (this *GeomUtil_GeometryFixerTest) checkFix_String_String_boolean(wkt *java.String, wktExpected *java.String, keepMulti bool) {
+func (this *GeomUtil_GeometryFixerTest) checkFix_String_String_boolean(wkt *javaruntime.String, wktExpected *javaruntime.String, keepMulti bool) {
 	var geom *Geom_Geometry = this.Read_String(wkt)
 	this.checkFix_Geometry_boolean_boolean_String(geom, false, keepMulti, wktExpected)
 }
-func (this *GeomUtil_GeometryFixerTest) checkFixKeepCollapse_String_String(wkt *java.String, wktExpected *java.String) {
+func (this *GeomUtil_GeometryFixerTest) checkFixKeepCollapse_String_String(wkt *javaruntime.String, wktExpected *javaruntime.String) {
 	var geom *Geom_Geometry = this.Read_String(wkt)
 	this.checkFix_Geometry_boolean_boolean_String(geom, true, true, wktExpected)
 }
-func (this *GeomUtil_GeometryFixerTest) checkFix_Geometry_String(input *Geom_Geometry, wktExpected *java.String) {
+func (this *GeomUtil_GeometryFixerTest) checkFix_Geometry_String(input *Geom_Geometry, wktExpected *javaruntime.String) {
 	this.checkFix_Geometry_boolean_boolean_String(input, false, true, wktExpected)
 }
-func (this *GeomUtil_GeometryFixerTest) checkFixKeepCollapse_Geometry_String(input *Geom_Geometry, wktExpected *java.String) {
+func (this *GeomUtil_GeometryFixerTest) checkFixKeepCollapse_Geometry_String(input *Geom_Geometry, wktExpected *javaruntime.String) {
 	this.checkFix_Geometry_boolean_boolean_String(input, true, true, wktExpected)
 }
-func (this *GeomUtil_GeometryFixerTest) checkFix_Geometry_boolean_boolean_String(input *Geom_Geometry, keepCollapse bool, keepMulti bool, wktExpected *java.String) {
+func (this *GeomUtil_GeometryFixerTest) checkFix_Geometry_boolean_boolean_String(input *Geom_Geometry, keepCollapse bool, keepMulti bool, wktExpected *javaruntime.String) {
 	var actual *Geom_Geometry
 	if keepCollapse {
 		var fixer *GeomUtil_GeometryFixer = GeomUtil_GeometryFixer_new(input)
@@ -314,15 +314,15 @@ func (this *GeomUtil_GeometryFixerTest) isIn_Coordinate_CoordinateArr(p *Geom_Co
 	}
 	return false
 }
-func (this *GeomUtil_GeometryFixerTest) checkFixZ_String_String(wkt *java.String, wktExpected *java.String) {
+func (this *GeomUtil_GeometryFixerTest) checkFixZ_String_String(wkt *javaruntime.String, wktExpected *javaruntime.String) {
 	var geom *Geom_Geometry = this.Read_String(wkt)
 	this.checkFixZ_Geometry_boolean_String(geom, false, wktExpected)
 }
-func (this *GeomUtil_GeometryFixerTest) checkFixZKeepCollapse_String_String(wkt *java.String, wktExpected *java.String) {
+func (this *GeomUtil_GeometryFixerTest) checkFixZKeepCollapse_String_String(wkt *javaruntime.String, wktExpected *javaruntime.String) {
 	var geom *Geom_Geometry = this.Read_String(wkt)
 	this.checkFixZ_Geometry_boolean_String(geom, true, wktExpected)
 }
-func (this *GeomUtil_GeometryFixerTest) checkFixZ_Geometry_boolean_String(input *Geom_Geometry, keepCollapse bool, wktExpected *java.String) {
+func (this *GeomUtil_GeometryFixerTest) checkFixZ_Geometry_boolean_String(input *Geom_Geometry, keepCollapse bool, wktExpected *javaruntime.String) {
 	var actual *Geom_Geometry
 	if keepCollapse {
 		var fixer *GeomUtil_GeometryFixer = GeomUtil_GeometryFixer_new(input)

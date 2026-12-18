@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -11,8 +11,8 @@ import (
 type IndexStrtree_AbstractNode struct {
 	jkind_          int32
 	jhash_          int32
-	childBoundables *java.ArrayList
-	bounds          java.AtomicRef[any]
+	childBoundables *javaruntime.ArrayList
+	bounds          javaruntime.AtomicRef[any]
 	level           int32
 }
 
@@ -45,7 +45,7 @@ func IndexStrtree_AbstractNode_downcast(p *IndexStrtree_AbstractNode) *IndexStrt
 		return nil
 	}
 	if p.jkind_ < 129 || p.jkind_ > 131 {
-		panic(java.ClassCastError(IndexStrtree_AbstractNode_toAny(p), "org.locationtech.jts.index.strtree.AbstractNode"))
+		panic(javaruntime.ClassCastError(IndexStrtree_AbstractNode_toAny(p), "org.locationtech.jts.index.strtree.AbstractNode"))
 	}
 	return (*IndexStrtree_AbstractNode)(unsafe.Pointer(p))
 }
@@ -66,18 +66,18 @@ func IndexStrtree_AbstractNode_toAny(p *IndexStrtree_AbstractNode) any {
 const IndexStrtree_AbstractNode_serialVersionUID int64 = int64(6493722185909573708)
 
 func (this *IndexStrtree_AbstractNode) IndexStrtree_AbstractNode_init() {
-	this.childBoundables = java.ArrayList_new()
+	this.childBoundables = javaruntime.ArrayList_new()
 	this.bounds.Store(nil)
 
 }
 func (this *IndexStrtree_AbstractNode) IndexStrtree_AbstractNode_init_int(level int32) {
-	this.childBoundables = java.ArrayList_new()
+	this.childBoundables = javaruntime.ArrayList_new()
 	this.bounds.Store(nil)
 
 	this.level = level
 }
-func (this *IndexStrtree_AbstractNode) GetChildBoundables() java.List {
-	return java.AnyTo[java.List](java.Ref(this.childBoundables))
+func (this *IndexStrtree_AbstractNode) GetChildBoundables() javaruntime.List {
+	return javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(this.childBoundables))
 }
 func (this *IndexStrtree_AbstractNode) GetBounds() any {
 	if this.bounds.Load() == nil {
@@ -98,7 +98,7 @@ func (this *IndexStrtree_AbstractNode) AddChildBoundable_Boundable(childBoundabl
 	Util_Assert_isTrue_boolean((this.bounds.Load() == nil))
 	this.childBoundables.Add_Object(childBoundable)
 }
-func (this *IndexStrtree_AbstractNode) SetChildBoundables_ArrayList(childBoundables *java.ArrayList) {
+func (this *IndexStrtree_AbstractNode) SetChildBoundables_ArrayList(childBoundables *javaruntime.ArrayList) {
 	this.childBoundables = childBoundables
 }
 func (this *IndexStrtree_AbstractNode) ComputeBounds() any {
@@ -108,6 +108,6 @@ func (this *IndexStrtree_AbstractNode) ComputeBounds() any {
 	case 131:
 		return (*IndexStrtree_STRtree_STRtreeNode)(unsafe.Pointer(this)).ComputeBounds_impl()
 	}
-	panic(java.AbstractMethodError("org.locationtech.jts.index.strtree.AbstractNode.ComputeBounds"))
+	panic(javaruntime.AbstractMethodError("org.locationtech.jts.index.strtree.AbstractNode.ComputeBounds"))
 }
 func (this *IndexStrtree_AbstractNode) JIface_IndexStrtree_Boundable() {}

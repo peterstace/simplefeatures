@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 )
@@ -29,19 +29,19 @@ func Math_Vector2DTest_isInstance(o any) bool {
 
 const Math_Vector2DTest_TOLERANCE float64 = float64(1.0e-5)
 
-func Math_Vector2DTest_new(name *java.String) *Math_Vector2DTest {
+func Math_Vector2DTest_new(name *javaruntime.String) *Math_Vector2DTest {
 	this := &Math_Vector2DTest{}
 	this.JSetSelf(this)
 	this.Math_Vector2DTest_init(name)
 	return this
 }
-func (this *Math_Vector2DTest) Math_Vector2DTest_init(name *java.String) {
+func (this *Math_Vector2DTest) Math_Vector2DTest_init(name *javaruntime.String) {
 	this.TestCase.TestCase_init_String(name)
 }
 func (this *Math_Vector2DTest) TestLength() {
 	junit.TestCase_assertEquals_double_double_double(Math_Vector2D_create_double_double(float64(int32(0)), float64(int32(1))).Length(), float64(1.0), float64(1.0e-5))
 	junit.TestCase_assertEquals_double_double_double(Math_Vector2D_create_double_double(float64(int32(0)), float64(int32(-1))).Length(), float64(1.0), float64(1.0e-5))
-	junit.TestCase_assertEquals_double_double_double(Math_Vector2D_create_double_double(float64(int32(1)), float64(int32(1))).Length(), java.Math_sqrt(float64(2.0)), float64(1.0e-5))
+	junit.TestCase_assertEquals_double_double_double(Math_Vector2D_create_double_double(float64(int32(1)), float64(int32(1))).Length(), javaruntime.Math_sqrt(float64(2.0)), float64(1.0e-5))
 	junit.TestCase_assertEquals_double_double_double(Math_Vector2D_create_double_double(float64(int32(3)), float64(int32(4))).Length(), float64(int32(5)), float64(1.0e-5))
 }
 func (this *Math_Vector2DTest) TestIsParallel() {
@@ -54,7 +54,7 @@ func (this *Math_Vector2DTest) TestToCoordinate() {
 	this.AssertEquals_Vector2D_Vector2D_double(Math_Vector2D_create_Coordinate(Math_Vector2D_create_double_double(float64(int32(1)), float64(int32(2))).ToCoordinate()), Math_Vector2D_create_double_double(float64(int32(1)), float64(int32(2))), float64(1.0e-5))
 }
 func (this *Math_Vector2DTest) AssertEquals_Vector2D_Vector2D(v1 *Math_Vector2D, v2 *Math_Vector2D) {
-	junit.TestCase_assertTrue_boolean(v1.Equals_Object(java.Ref(v2)))
+	junit.TestCase_assertTrue_boolean(v1.Equals_Object(javaruntime.Ref(v2)))
 }
 func (this *Math_Vector2DTest) AssertEquals_Vector2D_Vector2D_double(v1 *Math_Vector2D, v2 *Math_Vector2D, tolerance float64) {
 	junit.TestCase_assertEquals_double_double_double(v1.GetX(), v2.GetX(), tolerance)

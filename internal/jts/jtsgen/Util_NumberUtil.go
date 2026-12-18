@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.util.NumberUtil
@@ -39,5 +39,5 @@ func (this *Util_NumberUtil) Util_NumberUtil_init() {
 
 }
 func Util_NumberUtil_equalsWithTolerance(x1 float64, x2 float64, tolerance float64) bool {
-	return (java.Math_abs_double((x1 - x2)) <= tolerance)
+	return (javaruntime.Math_abs_double((x1 - x2)) <= tolerance)
 }

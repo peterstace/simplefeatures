@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -47,18 +47,18 @@ func OperationOverlayng_OverlayNGInvalidTest_downcast(p *Testjts_GeometryTestCas
 		return nil
 	}
 	if p.jkind_ < 279 || p.jkind_ > 279 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.overlayng.OverlayNGInvalidTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.overlayng.OverlayNGInvalidTest"))
 	}
 	return (*OperationOverlayng_OverlayNGInvalidTest)(unsafe.Pointer(p))
 }
-func OperationOverlayng_OverlayNGInvalidTest_new(name *java.String) *OperationOverlayng_OverlayNGInvalidTest {
+func OperationOverlayng_OverlayNGInvalidTest_new(name *javaruntime.String) *OperationOverlayng_OverlayNGInvalidTest {
 	this := &OperationOverlayng_OverlayNGInvalidTest{}
 	this.jkind_ = 279
 	this.JSetSelf(this)
 	this.OperationOverlayng_OverlayNGInvalidTest_init(name)
 	return this
 }
-func (this *OperationOverlayng_OverlayNGInvalidTest) OperationOverlayng_OverlayNGInvalidTest_init(name *java.String) {
+func (this *OperationOverlayng_OverlayNGInvalidTest) OperationOverlayng_OverlayNGInvalidTest_init(name *javaruntime.String) {
 	this.OperationOverlayng_OverlayNGTestCase.OperationOverlayng_OverlayNGTestCase_init(name)
 }
 func (this *OperationOverlayng_OverlayNGInvalidTest) TestPolygonFlatIntersection() {

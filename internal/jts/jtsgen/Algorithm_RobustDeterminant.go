@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.algorithm.RobustDeterminant
@@ -165,7 +165,7 @@ func Algorithm_RobustDeterminant_signOfDet2x2(x1 float64, y1 float64, x2 float64
 	}
 	for true {
 		count = (count + int64(int32(1)))
-		k = java.Math_floor((x2 / x1))
+		k = javaruntime.Math_floor((x2 / x1))
 		x2 = (x2 - float64(k*x1))
 		y2 = (y2 - float64(k*y1))
 		if y2 < float64(0.0) {
@@ -197,7 +197,7 @@ func Algorithm_RobustDeterminant_signOfDet2x2(x1 float64, y1 float64, x2 float64
 		if x2 == float64(0.0) {
 			return sign
 		}
-		k = java.Math_floor((x1 / x2))
+		k = javaruntime.Math_floor((x1 / x2))
 		x1 = (x1 - float64(k*x2))
 		y1 = (y1 - float64(k*y2))
 		if y1 < float64(0.0) {

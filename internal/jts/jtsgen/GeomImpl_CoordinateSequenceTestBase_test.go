@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"unsafe"
 )
@@ -42,7 +42,7 @@ func GeomImpl_CoordinateSequenceTestBase_downcast(p *GeomImpl_CoordinateSequence
 		return nil
 	}
 	if p.jkind_ < 22 || p.jkind_ > 26 {
-		panic(java.ClassCastError(GeomImpl_CoordinateSequenceTestBase_toAny(p), "org.locationtech.jts.geom.impl.CoordinateSequenceTestBase"))
+		panic(javaruntime.ClassCastError(GeomImpl_CoordinateSequenceTestBase_toAny(p), "org.locationtech.jts.geom.impl.CoordinateSequenceTestBase"))
 	}
 	return (*GeomImpl_CoordinateSequenceTestBase)(unsafe.Pointer(p))
 }
@@ -68,14 +68,14 @@ func GeomImpl_CoordinateSequenceTestBase_toAny(p *GeomImpl_CoordinateSequenceTes
 
 const GeomImpl_CoordinateSequenceTestBase_SIZE int32 = int32(100)
 
-func (this *GeomImpl_CoordinateSequenceTestBase) GeomImpl_CoordinateSequenceTestBase_init(name *java.String) {
+func (this *GeomImpl_CoordinateSequenceTestBase) GeomImpl_CoordinateSequenceTestBase_init(name *javaruntime.String) {
 	this.TestCase.TestCase_init_String(name)
 }
 func GeomImpl_CoordinateSequenceTestBase_serialize(seq Geom_CoordinateSequence) []int8 {
-	panic(java.Unsupported("runtime java.ObjectOutputStream_new_OutputStream"))
+	panic(javaruntime.Unsupported("runtime javaruntime.ObjectOutputStream_new_OutputStream"))
 }
 func GeomImpl_CoordinateSequenceTestBase_deserialize(data []int8) Geom_CoordinateSequence {
-	panic(java.Unsupported("runtime java.ObjectInputStream_new_InputStream"))
+	panic(javaruntime.Unsupported("runtime javaruntime.ObjectInputStream_new_InputStream"))
 }
 func (this *GeomImpl_CoordinateSequenceTestBase) TestZeroLength() {
 	var seq Geom_CoordinateSequence = this.GetCSFactory().Create_int_int(int32(0), int32(3))
@@ -110,7 +110,7 @@ func (this *GeomImpl_CoordinateSequenceTestBase) Test2DZOrdinate() {
 		var i int32 = int32(0)
 		for ; i < seq.Size(); i++ {
 			var p *Geom_Coordinate = seq.GetCoordinate_int(i)
-			junit.TestCase_assertTrue_boolean(java.Double_isNaN(p.GetZ()))
+			junit.TestCase_assertTrue_boolean(javaruntime.Double_isNaN(p.GetZ()))
 		}
 	}
 }
@@ -245,7 +245,7 @@ func (this *GeomImpl_CoordinateSequenceTestBase) IsEqual_CoordinateSequence_Coor
 	return true
 }
 func (this *GeomImpl_CoordinateSequenceTestBase) IsEqual_double_double(expected float64, actual float64) bool {
-	return ((expected == actual) || (java.Double_isNaN(expected) && java.Double_isNaN(actual)))
+	return ((expected == actual) || (javaruntime.Double_isNaN(expected) && javaruntime.Double_isNaN(actual)))
 }
 func (this *GeomImpl_CoordinateSequenceTestBase) GetCSFactory() Geom_CoordinateSequenceFactory {
 	switch this.jkind_ {
@@ -258,5 +258,5 @@ func (this *GeomImpl_CoordinateSequenceTestBase) GetCSFactory() Geom_CoordinateS
 	case 26:
 		return (*GeomImpl_PackedCoordinateSequenceTest)(unsafe.Pointer(this)).GetCSFactory_impl()
 	}
-	panic(java.AbstractMethodError("org.locationtech.jts.geom.impl.CoordinateSequenceTestBase.GetCSFactory"))
+	panic(javaruntime.AbstractMethodError("org.locationtech.jts.geom.impl.CoordinateSequenceTestBase.GetCSFactory"))
 }

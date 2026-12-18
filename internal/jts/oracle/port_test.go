@@ -7,7 +7,7 @@ import (
 	"strings"
 	"unsafe"
 
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/jtsgen"
 )
 
@@ -45,7 +45,7 @@ func (p *port) setPrecisionModel(fields []string) {
 // if loading failed.
 func (p *port) load(name, hexWKB string) (failure string) {
 	return capture(func() string {
-		bytes := jtsgen.Io_WKBReader_hexToBytes(java.FromGo(hexWKB))
+		bytes := jtsgen.Io_WKBReader_hexToBytes(javaruntime.FromGo(hexWKB))
 		p.geoms[name] = jtsgen.Io_WKBReader_new_GeometryFactory(p.factory).Read_byteArr(bytes)
 		return ""
 	})
@@ -178,7 +178,7 @@ func capture(f func() string) (reply string) {
 		if r == nil {
 			return
 		}
-		if u, ok := r.(java.UnsupportedError); ok {
+		if u, ok := r.(javaruntime.UnsupportedError); ok {
 			reply = "UNTRANSLATED " + u.Reason
 			return
 		}
@@ -188,7 +188,7 @@ func capture(f func() string) (reply string) {
 					reply = fmt.Sprintf("PANIC %v", r)
 				}
 			}()
-			return "EXC " + className(java.Throwable_ofPanic(r))
+			return "EXC " + className(javaruntime.Throwable_ofPanic(r))
 		}()
 	}()
 	return f()

@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"math"
 )
 
@@ -166,7 +166,7 @@ func Geom_Triangle_angleBisector(a *Geom_Coordinate, b *Geom_Coordinate, c *Geom
 	return splitPt
 }
 func Geom_Triangle_area(a *Geom_Coordinate, b *Geom_Coordinate, c *Geom_Coordinate) float64 {
-	return java.Math_abs_double(((float64((c.x-a.x)*(b.y-a.y)) - float64((b.x-a.x)*(c.y-a.y))) / float64(int32(2))))
+	return javaruntime.Math_abs_double(((float64((c.x-a.x)*(b.y-a.y)) - float64((b.x-a.x)*(c.y-a.y))) / float64(int32(2))))
 }
 func Geom_Triangle_signedArea(a *Geom_Coordinate, b *Geom_Coordinate, c *Geom_Coordinate) float64 {
 	return ((float64((c.x-a.x)*(b.y-a.y)) - float64((b.x-a.x)*(c.y-a.y))) / float64(int32(2)))
@@ -182,7 +182,7 @@ func Geom_Triangle_area3D(a *Geom_Coordinate, b *Geom_Coordinate, c *Geom_Coordi
 	var crossy float64 = (float64(uz*vx) - float64(ux*vz))
 	var crossz float64 = (float64(ux*vy) - float64(uy*vx))
 	var absSq float64 = ((float64(crossx*crossx) + float64(crossy*crossy)) + float64(crossz*crossz))
-	var area3D float64 = (java.Math_sqrt(absSq) / float64(int32(2)))
+	var area3D float64 = (javaruntime.Math_sqrt(absSq) / float64(int32(2)))
 	return area3D
 }
 func Geom_Triangle_interpolateZ(p *Geom_Coordinate, v0 *Geom_Coordinate, v1 *Geom_Coordinate, v2 *Geom_Coordinate) float64 {
@@ -235,7 +235,7 @@ func (this *Geom_Triangle) Area3D() float64 {
 }
 func (this *Geom_Triangle) InterpolateZ_Coordinate(p *Geom_Coordinate) float64 {
 	if p == nil {
-		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_108)))
+		panic(javaruntime.Ref(javaruntime.IllegalArgumentException_new_String(jlit_108)))
 	}
 	return Geom_Triangle_interpolateZ(p, this.p0, this.p1, this.p2)
 }

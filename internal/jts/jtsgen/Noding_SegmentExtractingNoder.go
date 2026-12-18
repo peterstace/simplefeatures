@@ -3,14 +3,14 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
 // org.locationtech.jts.noding.SegmentExtractingNoder
 type Noding_SegmentExtractingNoder struct {
 	jhash_  int32
-	segList java.List
+	segList javaruntime.List
 }
 
 func (this *Noding_SegmentExtractingNoder) JClass_Noding_SegmentExtractingNoder() *Noding_SegmentExtractingNoder {
@@ -46,29 +46,29 @@ func Noding_SegmentExtractingNoder_new() *Noding_SegmentExtractingNoder {
 func (this *Noding_SegmentExtractingNoder) Noding_SegmentExtractingNoder_init() {
 
 }
-func Noding_SegmentExtractingNoder_extractSegments_Collection(segStrings java.Collection) java.List {
-	var segList java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+func Noding_SegmentExtractingNoder_extractSegments_Collection(segStrings javaruntime.Collection) javaruntime.List {
+	var segList javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	for jt0 := segStrings.Iterator(); jt0.HasNext(); {
-		var ss Noding_SegmentString = java.AnyTo[Noding_SegmentString](jt0.Next())
+		var ss Noding_SegmentString = javaruntime.AnyTo[Noding_SegmentString](jt0.Next())
 		Noding_SegmentExtractingNoder_extractSegments_SegmentString_List(ss, segList)
 	}
 	return segList
 }
-func Noding_SegmentExtractingNoder_extractSegments_SegmentString_List(ss Noding_SegmentString, segList java.List) {
+func Noding_SegmentExtractingNoder_extractSegments_SegmentString_List(ss Noding_SegmentString, segList javaruntime.List) {
 	{
 		var i int32 = int32(0)
 		for ; i < (ss.Size() - int32(1)); i++ {
 			var p0 *Geom_Coordinate = ss.GetCoordinate_int(i)
 			var p1 *Geom_Coordinate = ss.GetCoordinate_int((i + int32(1)))
-			var seg Noding_SegmentString = java.AnyTo[Noding_SegmentString](Noding_BasicSegmentString_toAny((*Noding_BasicSegmentString)(unsafe.Pointer(Noding_BasicSegmentString_new([]*Geom_Coordinate{p0, p1}, ss.GetData())))))
+			var seg Noding_SegmentString = javaruntime.AnyTo[Noding_SegmentString](Noding_BasicSegmentString_toAny((*Noding_BasicSegmentString)(unsafe.Pointer(Noding_BasicSegmentString_new([]*Geom_Coordinate{p0, p1}, ss.GetData())))))
 			segList.Add_Object(seg)
 		}
 	}
 }
-func (this *Noding_SegmentExtractingNoder) ComputeNodes_Collection(segStrings java.Collection) {
+func (this *Noding_SegmentExtractingNoder) ComputeNodes_Collection(segStrings javaruntime.Collection) {
 	this.segList = Noding_SegmentExtractingNoder_extractSegments_Collection(segStrings)
 }
-func (this *Noding_SegmentExtractingNoder) GetNodedSubstrings() java.Collection {
-	return java.AnyTo[java.Collection](this.segList)
+func (this *Noding_SegmentExtractingNoder) GetNodedSubstrings() javaruntime.Collection {
+	return javaruntime.AnyTo[javaruntime.Collection](this.segList)
 }
 func (this *Noding_SegmentExtractingNoder) JIface_Noding_Noder() {}

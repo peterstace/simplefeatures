@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -12,7 +12,7 @@ import (
 // org.locationtech.jts.operation.relateng.RelateNGTest
 type OperationRelateng_RelateNGTest struct {
 	OperationRelateng_RelateNGTestCase
-	empties []*java.String
+	empties []*javaruntime.String
 }
 
 func (this *OperationRelateng_RelateNGTest) JClass_OperationRelateng_RelateNGTest() *OperationRelateng_RelateNGTest {
@@ -48,47 +48,47 @@ func OperationRelateng_RelateNGTest_downcast(p *Testjts_GeometryTestCase) *Opera
 		return nil
 	}
 	if p.jkind_ < 299 || p.jkind_ > 299 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.relateng.RelateNGTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.relateng.RelateNGTest"))
 	}
 	return (*OperationRelateng_RelateNGTest)(unsafe.Pointer(p))
 }
-func OperationRelateng_RelateNGTest_new(name *java.String) *OperationRelateng_RelateNGTest {
+func OperationRelateng_RelateNGTest_new(name *javaruntime.String) *OperationRelateng_RelateNGTest {
 	this := &OperationRelateng_RelateNGTest{}
 	this.jkind_ = 299
 	this.JSetSelf(this)
 	this.OperationRelateng_RelateNGTest_init(name)
 	return this
 }
-func (this *OperationRelateng_RelateNGTest) OperationRelateng_RelateNGTest_init(name *java.String) {
-	this.empties = []*java.String{jlit_580, jlit_896, jlit_548, jlit_581, jlit_1706, jlit_1052, jlit_1412}
+func (this *OperationRelateng_RelateNGTest) OperationRelateng_RelateNGTest_init(name *javaruntime.String) {
+	this.empties = []*javaruntime.String{jlit_580, jlit_896, jlit_548, jlit_581, jlit_1706, jlit_1052, jlit_1412}
 	this.OperationRelateng_RelateNGTestCase.OperationRelateng_RelateNGTestCase_init(name)
 }
 func (this *OperationRelateng_RelateNGTest) TestPointsDisjoint() {
-	var a *java.String = jlit_482
-	var b *java.String = jlit_550
+	var a *javaruntime.String = jlit_482
+	var b *javaruntime.String = jlit_550
 	this.CheckIntersectsDisjoint_String_String_boolean(a, b, false)
 	this.CheckContainsWithin_String_String_boolean(a, b, false)
 	this.CheckEquals_String_String_boolean(a, b, false)
 	this.CheckRelate_String_String_String(a, b, jlit_4551)
 }
 func (this *OperationRelateng_RelateNGTest) TestPointsContained() {
-	var a *java.String = jlit_4552
-	var b *java.String = jlit_4553
+	var a *javaruntime.String = jlit_4552
+	var b *javaruntime.String = jlit_4553
 	this.CheckIntersectsDisjoint_String_String_boolean(a, b, true)
 	this.CheckContainsWithin_String_String_boolean(a, b, true)
 	this.CheckEquals_String_String_boolean(a, b, false)
 	this.CheckRelate_String_String_String(a, b, jlit_1793)
 }
 func (this *OperationRelateng_RelateNGTest) TestPointsEqual() {
-	var a *java.String = jlit_4552
-	var b *java.String = jlit_4552
+	var a *javaruntime.String = jlit_4552
+	var b *javaruntime.String = jlit_4552
 	this.CheckIntersectsDisjoint_String_String_boolean(a, b, true)
 	this.CheckContainsWithin_String_String_boolean(a, b, true)
 	this.CheckEquals_String_String_boolean(a, b, true)
 }
 func (this *OperationRelateng_RelateNGTest) TestValidateRelatePP_13() {
-	var a *java.String = jlit_4554
-	var b *java.String = jlit_4555
+	var a *javaruntime.String = jlit_4554
+	var b *javaruntime.String = jlit_4555
 	this.CheckIntersectsDisjoint_String_String_boolean(a, b, true)
 	this.CheckContainsWithin_String_String_boolean(a, b, false)
 	this.CheckContainsWithin_String_String_boolean(b, a, false)
@@ -97,8 +97,8 @@ func (this *OperationRelateng_RelateNGTest) TestValidateRelatePP_13() {
 	this.CheckTouches_String_String_boolean(a, b, false)
 }
 func (this *OperationRelateng_RelateNGTest) TestLinePointContains() {
-	var a *java.String = jlit_1500
-	var b *java.String = jlit_4552
+	var a *javaruntime.String = jlit_1500
+	var b *javaruntime.String = jlit_4552
 	this.CheckRelate_String_String_String(a, b, jlit_4556)
 	this.CheckIntersectsDisjoint_String_String_boolean(a, b, true)
 	this.CheckContainsWithin_String_String_boolean(a, b, true)
@@ -107,8 +107,8 @@ func (this *OperationRelateng_RelateNGTest) TestLinePointContains() {
 	this.CheckCoversCoveredBy_String_String_boolean(b, a, false)
 }
 func (this *OperationRelateng_RelateNGTest) TestLinePointOverlaps() {
-	var a *java.String = jlit_481
-	var b *java.String = jlit_4552
+	var a *javaruntime.String = jlit_481
+	var b *javaruntime.String = jlit_4552
 	this.CheckIntersectsDisjoint_String_String_boolean(a, b, true)
 	this.CheckContainsWithin_String_String_boolean(a, b, false)
 	this.CheckContainsWithin_String_String_boolean(b, a, false)
@@ -116,8 +116,8 @@ func (this *OperationRelateng_RelateNGTest) TestLinePointOverlaps() {
 	this.CheckCoversCoveredBy_String_String_boolean(b, a, false)
 }
 func (this *OperationRelateng_RelateNGTest) TestZeroLengthLinePoint() {
-	var a *java.String = jlit_2700
-	var b *java.String = jlit_482
+	var a *javaruntime.String = jlit_2700
+	var b *javaruntime.String = jlit_482
 	this.CheckRelate_String_String_String(a, b, jlit_1790)
 	this.CheckIntersectsDisjoint_String_String_boolean(a, b, true)
 	this.CheckContainsWithin_String_String_boolean(a, b, true)
@@ -127,8 +127,8 @@ func (this *OperationRelateng_RelateNGTest) TestZeroLengthLinePoint() {
 	this.CheckEquals_String_String_boolean(a, b, true)
 }
 func (this *OperationRelateng_RelateNGTest) TestZeroLengthLineLine() {
-	var a *java.String = jlit_4557
-	var b *java.String = jlit_2701
+	var a *javaruntime.String = jlit_4557
+	var b *javaruntime.String = jlit_2701
 	this.CheckRelate_String_String_String(a, b, jlit_1790)
 	this.CheckIntersectsDisjoint_String_String_boolean(a, b, true)
 	this.CheckContainsWithin_String_String_boolean(a, b, true)
@@ -138,8 +138,8 @@ func (this *OperationRelateng_RelateNGTest) TestZeroLengthLineLine() {
 	this.CheckEquals_String_String_boolean(a, b, true)
 }
 func (this *OperationRelateng_RelateNGTest) TestNonZeroLengthLinePoint() {
-	var a *java.String = jlit_4418
-	var b *java.String = jlit_550
+	var a *javaruntime.String = jlit_4418
+	var b *javaruntime.String = jlit_550
 	this.CheckRelate_String_String_String(a, b, jlit_4558)
 	this.CheckIntersectsDisjoint_String_String_boolean(a, b, true)
 	this.CheckContainsWithin_String_String_boolean(a, b, true)
@@ -149,87 +149,87 @@ func (this *OperationRelateng_RelateNGTest) TestNonZeroLengthLinePoint() {
 	this.CheckEquals_String_String_boolean(a, b, false)
 }
 func (this *OperationRelateng_RelateNGTest) TestLinePointIntAndExt() {
-	var a *java.String = jlit_4559
-	var b *java.String = jlit_4560
+	var a *javaruntime.String = jlit_4559
+	var b *javaruntime.String = jlit_4560
 	this.CheckRelate_String_String_String(a, b, jlit_4561)
 }
 func (this *OperationRelateng_RelateNGTest) TestLinesCrossProper() {
-	var a *java.String = jlit_3346
-	var b *java.String = jlit_4562
+	var a *javaruntime.String = jlit_3346
+	var b *javaruntime.String = jlit_4562
 	this.CheckIntersectsDisjoint_String_String_boolean(a, b, true)
 	this.CheckContainsWithin_String_String_boolean(a, b, false)
 }
 func (this *OperationRelateng_RelateNGTest) TestLinesOverlap() {
-	var a *java.String = jlit_4563
-	var b *java.String = jlit_4564
+	var a *javaruntime.String = jlit_4563
+	var b *javaruntime.String = jlit_4564
 	this.CheckIntersectsDisjoint_String_String_boolean(a, b, true)
 	this.CheckTouches_String_String_boolean(a, b, false)
 	this.CheckOverlaps_String_String_boolean(a, b, true)
 }
 func (this *OperationRelateng_RelateNGTest) TestLinesCrossVertex() {
-	var a *java.String = jlit_4565
-	var b *java.String = jlit_4566
+	var a *javaruntime.String = jlit_4565
+	var b *javaruntime.String = jlit_4566
 	this.CheckIntersectsDisjoint_String_String_boolean(a, b, true)
 }
 func (this *OperationRelateng_RelateNGTest) TestLinesTouchVertex() {
-	var a *java.String = jlit_1827
-	var b *java.String = jlit_4567
+	var a *javaruntime.String = jlit_1827
+	var b *javaruntime.String = jlit_4567
 	this.CheckIntersectsDisjoint_String_String_boolean(a, b, true)
 }
 func (this *OperationRelateng_RelateNGTest) TestLinesDisjointByEnvelope() {
-	var a *java.String = jlit_3346
-	var b *java.String = jlit_4568
+	var a *javaruntime.String = jlit_3346
+	var b *javaruntime.String = jlit_4568
 	this.CheckIntersectsDisjoint_String_String_boolean(a, b, false)
 	this.CheckContainsWithin_String_String_boolean(a, b, false)
 }
 func (this *OperationRelateng_RelateNGTest) TestLinesDisjoint() {
-	var a *java.String = jlit_3346
-	var b *java.String = jlit_4569
+	var a *javaruntime.String = jlit_3346
+	var b *javaruntime.String = jlit_4569
 	this.CheckIntersectsDisjoint_String_String_boolean(a, b, false)
 	this.CheckContainsWithin_String_String_boolean(a, b, false)
 }
 func (this *OperationRelateng_RelateNGTest) TestLinesClosedEmpty() {
-	var a *java.String = jlit_3082
-	var b *java.String = jlit_896
+	var a *javaruntime.String = jlit_3082
+	var b *javaruntime.String = jlit_896
 	this.CheckRelate_String_String_String(a, b, jlit_4570)
 	this.CheckIntersectsDisjoint_String_String_boolean(a, b, false)
 	this.CheckContainsWithin_String_String_boolean(a, b, false)
 }
 func (this *OperationRelateng_RelateNGTest) TestLinesRingTouchAtNode() {
-	var a *java.String = jlit_4571
-	var b *java.String = jlit_4572
+	var a *javaruntime.String = jlit_4571
+	var b *javaruntime.String = jlit_4572
 	this.CheckRelate_String_String_String(a, b, jlit_4355)
 	this.CheckIntersectsDisjoint_String_String_boolean(a, b, true)
 	this.CheckContainsWithin_String_String_boolean(a, b, false)
 	this.CheckTouches_String_String_boolean(a, b, true)
 }
 func (this *OperationRelateng_RelateNGTest) TestLinesTouchAtBdy() {
-	var a *java.String = jlit_4573
-	var b *java.String = jlit_4572
+	var a *javaruntime.String = jlit_4573
+	var b *javaruntime.String = jlit_4572
 	this.CheckRelate_String_String_String(a, b, jlit_4347)
 	this.CheckIntersectsDisjoint_String_String_boolean(a, b, true)
 	this.CheckContainsWithin_String_String_boolean(a, b, false)
 	this.CheckTouches_String_String_boolean(a, b, true)
 }
 func (this *OperationRelateng_RelateNGTest) TestLinesOverlapWithDisjointLine() {
-	var a *java.String = jlit_2693
-	var b *java.String = jlit_4574
+	var a *javaruntime.String = jlit_2693
+	var b *javaruntime.String = jlit_4574
 	this.CheckRelate_String_String_String(a, b, jlit_4575)
 	this.CheckIntersectsDisjoint_String_String_boolean(a, b, true)
 	this.CheckContainsWithin_String_String_boolean(a, b, false)
 	this.CheckOverlaps_String_String_boolean(a, b, true)
 }
 func (this *OperationRelateng_RelateNGTest) TestLinesDisjointOverlappingEnvelopes() {
-	var a *java.String = jlit_4576
-	var b *java.String = jlit_4577
+	var a *javaruntime.String = jlit_4576
+	var b *javaruntime.String = jlit_4577
 	this.CheckRelate_String_String_String(a, b, jlit_4578)
 	this.CheckIntersectsDisjoint_String_String_boolean(a, b, false)
 	this.CheckContainsWithin_String_String_boolean(a, b, false)
 	this.CheckTouches_String_String_boolean(a, b, false)
 }
 func (this *OperationRelateng_RelateNGTest) TestLineDisjointMultiLineWithBoundaryInExterior_JTS1175() {
-	var a *java.String = jlit_4579
-	var b *java.String = jlit_4580
+	var a *javaruntime.String = jlit_4579
+	var b *javaruntime.String = jlit_4580
 	this.CheckRelate_String_String_String(a, b, jlit_4578)
 	this.CheckRelate_String_String_String(b, a, jlit_4578)
 	this.CheckIntersectsDisjoint_String_String_boolean(a, b, false)
@@ -237,8 +237,8 @@ func (this *OperationRelateng_RelateNGTest) TestLineDisjointMultiLineWithBoundar
 	this.CheckTouches_String_String_boolean(a, b, false)
 }
 func (this *OperationRelateng_RelateNGTest) TestLinesCross_JTS270() {
-	var a *java.String = jlit_4581
-	var b *java.String = jlit_4582
+	var a *javaruntime.String = jlit_4581
+	var b *javaruntime.String = jlit_4582
 	this.CheckIntersectsDisjoint_String_String_boolean(a, b, true)
 	this.CheckContainsWithin_String_String_boolean(a, b, false)
 	this.CheckCoversCoveredBy_String_String_boolean(a, b, false)
@@ -247,8 +247,8 @@ func (this *OperationRelateng_RelateNGTest) TestLinesCross_JTS270() {
 	this.CheckTouches_String_String_boolean(a, b, true)
 }
 func (this *OperationRelateng_RelateNGTest) TestLinesContained_JTS396() {
-	var a *java.String = jlit_4340
-	var b *java.String = jlit_4341
+	var a *javaruntime.String = jlit_4340
+	var b *javaruntime.String = jlit_4341
 	this.CheckIntersectsDisjoint_String_String_boolean(a, b, true)
 	this.CheckContainsWithin_String_String_boolean(a, b, true)
 	this.CheckCoversCoveredBy_String_String_boolean(a, b, true)
@@ -257,8 +257,8 @@ func (this *OperationRelateng_RelateNGTest) TestLinesContained_JTS396() {
 	this.CheckTouches_String_String_boolean(a, b, false)
 }
 func (this *OperationRelateng_RelateNGTest) TestLinesContainedWithSelfIntersection() {
-	var a *java.String = jlit_4583
-	var b *java.String = jlit_4341
+	var a *javaruntime.String = jlit_4583
+	var b *javaruntime.String = jlit_4341
 	this.CheckContainsWithin_String_String_boolean(a, b, true)
 	this.CheckCoversCoveredBy_String_String_boolean(a, b, true)
 	this.CheckCrosses_String_String_boolean(a, b, false)
@@ -266,8 +266,8 @@ func (this *OperationRelateng_RelateNGTest) TestLinesContainedWithSelfIntersecti
 	this.CheckTouches_String_String_boolean(a, b, false)
 }
 func (this *OperationRelateng_RelateNGTest) TestLineContainedInRing() {
-	var a *java.String = jlit_4584
-	var b *java.String = jlit_4585
+	var a *javaruntime.String = jlit_4584
+	var b *javaruntime.String = jlit_4585
 	this.CheckIntersectsDisjoint_String_String_boolean(a, b, true)
 	this.CheckContainsWithin_String_String_boolean(b, a, true)
 	this.CheckCoversCoveredBy_String_String_boolean(b, a, true)
@@ -276,8 +276,8 @@ func (this *OperationRelateng_RelateNGTest) TestLineContainedInRing() {
 	this.CheckTouches_String_String_boolean(a, b, false)
 }
 func (this *OperationRelateng_RelateNGTest) TestLineLineProperIntersection() {
-	var a *java.String = jlit_4342
-	var b *java.String = jlit_481
+	var a *javaruntime.String = jlit_4342
+	var b *javaruntime.String = jlit_481
 	this.CheckContainsWithin_String_String_boolean(a, b, true)
 	this.CheckCoversCoveredBy_String_String_boolean(a, b, true)
 	this.CheckCrosses_String_String_boolean(a, b, false)
@@ -285,32 +285,32 @@ func (this *OperationRelateng_RelateNGTest) TestLineLineProperIntersection() {
 	this.CheckTouches_String_String_boolean(a, b, false)
 }
 func (this *OperationRelateng_RelateNGTest) TestLineSelfIntersectionCollinear() {
-	var a *java.String = jlit_4586
-	var b *java.String = jlit_4587
+	var a *javaruntime.String = jlit_4586
+	var b *javaruntime.String = jlit_4587
 	this.CheckRelate_String_String_String(a, b, jlit_4588)
 }
 func (this *OperationRelateng_RelateNGTest) TestPolygonPointInside() {
-	var a *java.String = jlit_1652
-	var b *java.String = jlit_550
+	var a *javaruntime.String = jlit_1652
+	var b *javaruntime.String = jlit_550
 	this.CheckIntersectsDisjoint_String_String_boolean(a, b, true)
 	this.CheckContainsWithin_String_String_boolean(a, b, true)
 }
 func (this *OperationRelateng_RelateNGTest) TestPolygonPointOutside() {
-	var a *java.String = jlit_4589
-	var b *java.String = jlit_4590
+	var a *javaruntime.String = jlit_4589
+	var b *javaruntime.String = jlit_4590
 	this.CheckIntersectsDisjoint_String_String_boolean(a, b, false)
 	this.CheckContainsWithin_String_String_boolean(a, b, false)
 }
 func (this *OperationRelateng_RelateNGTest) TestPolygonPointInBoundary() {
-	var a *java.String = jlit_4589
-	var b *java.String = jlit_1681
+	var a *javaruntime.String = jlit_4589
+	var b *javaruntime.String = jlit_1681
 	this.CheckIntersectsDisjoint_String_String_boolean(a, b, true)
 	this.CheckContainsWithin_String_String_boolean(a, b, false)
 	this.CheckCoversCoveredBy_String_String_boolean(a, b, true)
 }
 func (this *OperationRelateng_RelateNGTest) TestAreaPointInExterior() {
-	var a *java.String = jlit_4591
-	var b *java.String = jlit_4592
+	var a *javaruntime.String = jlit_4591
+	var b *javaruntime.String = jlit_4592
 	this.CheckRelate_String_String_String(a, b, jlit_4593)
 	this.CheckIntersectsDisjoint_String_String_boolean(a, b, false)
 	this.CheckContainsWithin_String_String_boolean(a, b, false)
@@ -319,15 +319,15 @@ func (this *OperationRelateng_RelateNGTest) TestAreaPointInExterior() {
 	this.CheckOverlaps_String_String_boolean(a, b, false)
 }
 func (this *OperationRelateng_RelateNGTest) TestAreaLineContainedAtLineVertex() {
-	var a *java.String = jlit_4591
-	var b *java.String = jlit_4594
+	var a *javaruntime.String = jlit_4591
+	var b *javaruntime.String = jlit_4594
 	this.CheckIntersectsDisjoint_String_String_boolean(a, b, true)
 	this.CheckTouches_String_String_boolean(a, b, false)
 	this.CheckOverlaps_String_String_boolean(a, b, false)
 }
 func (this *OperationRelateng_RelateNGTest) TestAreaLineTouchAtLineVertex() {
-	var a *java.String = jlit_4591
-	var b *java.String = jlit_4595
+	var a *javaruntime.String = jlit_4591
+	var b *javaruntime.String = jlit_4595
 	this.CheckIntersectsDisjoint_String_String_boolean(a, b, true)
 	this.CheckContainsWithin_String_String_boolean(a, b, false)
 	this.CheckCoversCoveredBy_String_String_boolean(a, b, false)
@@ -335,21 +335,21 @@ func (this *OperationRelateng_RelateNGTest) TestAreaLineTouchAtLineVertex() {
 	this.CheckOverlaps_String_String_boolean(a, b, false)
 }
 func (this *OperationRelateng_RelateNGTest) TestPolygonLineInside() {
-	var a *java.String = jlit_1652
-	var b *java.String = jlit_4595
+	var a *javaruntime.String = jlit_1652
+	var b *javaruntime.String = jlit_4595
 	this.CheckRelate_String_String_String(a, b, jlit_4469)
 	this.CheckIntersectsDisjoint_String_String_boolean(a, b, true)
 	this.CheckContainsWithin_String_String_boolean(a, b, true)
 }
 func (this *OperationRelateng_RelateNGTest) TestPolygonLineOutside() {
-	var a *java.String = jlit_4589
-	var b *java.String = jlit_4596
+	var a *javaruntime.String = jlit_4589
+	var b *javaruntime.String = jlit_4596
 	this.CheckIntersectsDisjoint_String_String_boolean(a, b, false)
 	this.CheckContainsWithin_String_String_boolean(a, b, false)
 }
 func (this *OperationRelateng_RelateNGTest) TestPolygonLineInBoundary() {
-	var a *java.String = jlit_4589
-	var b *java.String = jlit_2728
+	var a *javaruntime.String = jlit_4589
+	var b *javaruntime.String = jlit_2728
 	this.CheckIntersectsDisjoint_String_String_boolean(a, b, true)
 	this.CheckContainsWithin_String_String_boolean(a, b, false)
 	this.CheckCoversCoveredBy_String_String_boolean(a, b, true)
@@ -357,8 +357,8 @@ func (this *OperationRelateng_RelateNGTest) TestPolygonLineInBoundary() {
 	this.CheckOverlaps_String_String_boolean(a, b, false)
 }
 func (this *OperationRelateng_RelateNGTest) TestPolygonLineCrossingContained() {
-	var a *java.String = jlit_4597
-	var b *java.String = jlit_4598
+	var a *javaruntime.String = jlit_4597
+	var b *javaruntime.String = jlit_4598
 	this.CheckRelate_String_String_String(a, b, jlit_4435)
 	this.CheckIntersectsDisjoint_String_String_boolean(a, b, true)
 	this.CheckContainsWithin_String_String_boolean(a, b, true)
@@ -367,8 +367,8 @@ func (this *OperationRelateng_RelateNGTest) TestPolygonLineCrossingContained() {
 	this.CheckOverlaps_String_String_boolean(a, b, false)
 }
 func (this *OperationRelateng_RelateNGTest) TestValidateRelateLA_220() {
-	var a *java.String = jlit_4599
-	var b *java.String = jlit_4600
+	var a *javaruntime.String = jlit_4599
+	var b *javaruntime.String = jlit_4600
 	this.CheckIntersectsDisjoint_String_String_boolean(a, b, true)
 	this.CheckContainsWithin_String_String_boolean(a, b, false)
 	this.CheckCoversCoveredBy_String_String_boolean(a, b, false)
@@ -376,8 +376,8 @@ func (this *OperationRelateng_RelateNGTest) TestValidateRelateLA_220() {
 	this.CheckOverlaps_String_String_boolean(a, b, false)
 }
 func (this *OperationRelateng_RelateNGTest) TestLineCrossingPolygonAtShellHolePoint() {
-	var a *java.String = jlit_4601
-	var b *java.String = jlit_4602
+	var a *javaruntime.String = jlit_4601
+	var b *javaruntime.String = jlit_4602
 	this.CheckRelate_String_String_String(a, b, jlit_4438)
 	this.CheckTouches_String_String_boolean(a, b, true)
 	this.CheckIntersectsDisjoint_String_String_boolean(a, b, true)
@@ -387,8 +387,8 @@ func (this *OperationRelateng_RelateNGTest) TestLineCrossingPolygonAtShellHolePo
 	this.CheckOverlaps_String_String_boolean(a, b, false)
 }
 func (this *OperationRelateng_RelateNGTest) TestLineCrossingPolygonAtNonVertex() {
-	var a *java.String = jlit_4603
-	var b *java.String = jlit_4600
+	var a *javaruntime.String = jlit_4603
+	var b *javaruntime.String = jlit_4600
 	this.CheckIntersectsDisjoint_String_String_boolean(a, b, true)
 	this.CheckContainsWithin_String_String_boolean(a, b, false)
 	this.CheckCoversCoveredBy_String_String_boolean(a, b, false)
@@ -396,27 +396,27 @@ func (this *OperationRelateng_RelateNGTest) TestLineCrossingPolygonAtNonVertex()
 	this.CheckOverlaps_String_String_boolean(a, b, false)
 }
 func (this *OperationRelateng_RelateNGTest) TestPolygonLinesContainedCollinearEdge() {
-	var a *java.String = jlit_4604
-	var b *java.String = jlit_4605
+	var a *javaruntime.String = jlit_4604
+	var b *javaruntime.String = jlit_4605
 	this.CheckRelate_String_String_String(a, b, jlit_4606)
 }
 func (this *OperationRelateng_RelateNGTest) TestPolygonsEdgeAdjacent() {
-	var a *java.String = jlit_1212
-	var b *java.String = jlit_4607
+	var a *javaruntime.String = jlit_1212
+	var b *javaruntime.String = jlit_4607
 	this.CheckOverlaps_String_String_boolean(a, b, false)
 	this.CheckTouches_String_String_boolean(a, b, true)
 	this.CheckOverlaps_String_String_boolean(a, b, false)
 }
 func (this *OperationRelateng_RelateNGTest) TestPolygonsEdgeAdjacent2() {
-	var a *java.String = jlit_4608
-	var b *java.String = jlit_4609
+	var a *javaruntime.String = jlit_4608
+	var b *javaruntime.String = jlit_4609
 	this.CheckOverlaps_String_String_boolean(a, b, false)
 	this.CheckTouches_String_String_boolean(a, b, true)
 	this.CheckOverlaps_String_String_boolean(a, b, false)
 }
 func (this *OperationRelateng_RelateNGTest) TestPolygonsNested() {
-	var a *java.String = jlit_834
-	var b *java.String = jlit_969
+	var a *javaruntime.String = jlit_834
+	var b *javaruntime.String = jlit_969
 	this.CheckIntersectsDisjoint_String_String_boolean(a, b, true)
 	this.CheckContainsWithin_String_String_boolean(a, b, true)
 	this.CheckCoversCoveredBy_String_String_boolean(a, b, true)
@@ -424,8 +424,8 @@ func (this *OperationRelateng_RelateNGTest) TestPolygonsNested() {
 	this.CheckTouches_String_String_boolean(a, b, false)
 }
 func (this *OperationRelateng_RelateNGTest) TestPolygonsOverlapProper() {
-	var a *java.String = jlit_4610
-	var b *java.String = jlit_969
+	var a *javaruntime.String = jlit_4610
+	var b *javaruntime.String = jlit_969
 	this.CheckIntersectsDisjoint_String_String_boolean(a, b, true)
 	this.CheckContainsWithin_String_String_boolean(a, b, false)
 	this.CheckCoversCoveredBy_String_String_boolean(a, b, false)
@@ -433,8 +433,8 @@ func (this *OperationRelateng_RelateNGTest) TestPolygonsOverlapProper() {
 	this.CheckTouches_String_String_boolean(a, b, false)
 }
 func (this *OperationRelateng_RelateNGTest) TestPolygonsOverlapAtNodes() {
-	var a *java.String = jlit_4591
-	var b *java.String = jlit_4611
+	var a *javaruntime.String = jlit_4591
+	var b *javaruntime.String = jlit_4611
 	this.CheckIntersectsDisjoint_String_String_boolean(a, b, true)
 	this.CheckContainsWithin_String_String_boolean(a, b, false)
 	this.CheckCoversCoveredBy_String_String_boolean(a, b, false)
@@ -442,23 +442,23 @@ func (this *OperationRelateng_RelateNGTest) TestPolygonsOverlapAtNodes() {
 	this.CheckTouches_String_String_boolean(a, b, false)
 }
 func (this *OperationRelateng_RelateNGTest) TestPolygonsContainedAtNodes() {
-	var a *java.String = jlit_4612
-	var b *java.String = jlit_4613
+	var a *javaruntime.String = jlit_4612
+	var b *javaruntime.String = jlit_4613
 	this.CheckContainsWithin_String_String_boolean(a, b, true)
 	this.CheckCoversCoveredBy_String_String_boolean(a, b, true)
 	this.CheckOverlaps_String_String_boolean(a, b, false)
 	this.CheckTouches_String_String_boolean(a, b, false)
 }
 func (this *OperationRelateng_RelateNGTest) TestPolygonsNestedWithHole() {
-	var a *java.String = jlit_4614
-	var b *java.String = jlit_4615
+	var a *javaruntime.String = jlit_4614
+	var b *javaruntime.String = jlit_4615
 	this.CheckContainsWithin_String_String_boolean(a, b, false)
 	this.CheckContainsWithin_String_String_boolean(b, a, false)
 	this.CheckPredicate_TopologyPredicate_String_String_boolean(OperationRelateng_RelatePredicate_contains(), a, b, false)
 }
 func (this *OperationRelateng_RelateNGTest) TestPolygonsOverlappingWithBoundaryInside() {
-	var a *java.String = jlit_4616
-	var b *java.String = jlit_4617
+	var a *javaruntime.String = jlit_4616
+	var b *javaruntime.String = jlit_4617
 	this.CheckRelate_String_String_String(a, b, jlit_4618)
 	this.CheckIntersectsDisjoint_String_String_boolean(a, b, true)
 	this.CheckContainsWithin_String_String_boolean(a, b, false)
@@ -468,16 +468,16 @@ func (this *OperationRelateng_RelateNGTest) TestPolygonsOverlappingWithBoundaryI
 	this.CheckTouches_String_String_boolean(a, b, false)
 }
 func (this *OperationRelateng_RelateNGTest) TestPolygonsOverlapVeryNarrow() {
-	var a *java.String = jlit_4619
-	var b *java.String = jlit_4620
+	var a *javaruntime.String = jlit_4619
+	var b *javaruntime.String = jlit_4620
 	this.CheckRelate_String_String_String(a, b, jlit_4621)
 	this.CheckIntersectsDisjoint_String_String_boolean(a, b, true)
 	this.CheckContainsWithin_String_String_boolean(a, b, false)
 	this.CheckContainsWithin_String_String_boolean(b, a, false)
 }
 func (this *OperationRelateng_RelateNGTest) TestSelfNodingPolygonWithHole() {
-	var a *java.String = jlit_4622
-	var b *java.String = jlit_4623
+	var a *javaruntime.String = jlit_4622
+	var b *javaruntime.String = jlit_4623
 	this.CheckRelate_String_String_String(a, b, jlit_4624)
 	this.CheckIntersectsDisjoint_String_String_boolean(a, b, true)
 	this.CheckContainsWithin_String_String_boolean(a, b, false)
@@ -488,8 +488,8 @@ func (this *OperationRelateng_RelateNGTest) TestSelfNodingPolygonWithHole() {
 	this.CheckTouches_String_String_boolean(a, b, false)
 }
 func (this *OperationRelateng_RelateNGTest) TestSelfNodingMultiPolygonWithHole() {
-	var a *java.String = jlit_4625
-	var b *java.String = jlit_4623
+	var a *javaruntime.String = jlit_4625
+	var b *javaruntime.String = jlit_4623
 	this.CheckRelate_String_String_String(a, b, jlit_4624)
 	this.CheckIntersectsDisjoint_String_String_boolean(a, b, true)
 	this.CheckContainsWithin_String_String_boolean(a, b, false)
@@ -500,8 +500,8 @@ func (this *OperationRelateng_RelateNGTest) TestSelfNodingMultiPolygonWithHole()
 	this.CheckTouches_String_String_boolean(a, b, false)
 }
 func (this *OperationRelateng_RelateNGTest) TestSelfNodingNestedGC() {
-	var a *java.String = jlit_4626
-	var b *java.String = jlit_4627
+	var a *javaruntime.String = jlit_4626
+	var b *javaruntime.String = jlit_4627
 	this.CheckRelate_String_String_String(a, b, jlit_4628)
 	this.CheckIntersectsDisjoint_String_String_boolean(a, b, true)
 	this.CheckContainsWithin_String_String_boolean(a, b, true)
@@ -512,8 +512,8 @@ func (this *OperationRelateng_RelateNGTest) TestSelfNodingNestedGC() {
 	this.CheckTouches_String_String_boolean(a, b, false)
 }
 func (this *OperationRelateng_RelateNGTest) TestSelfNodingBOverlappingPolygons() {
-	var a *java.String = jlit_4629
-	var b *java.String = jlit_4630
+	var a *javaruntime.String = jlit_4629
+	var b *javaruntime.String = jlit_4630
 	this.CheckRelate_String_String_String(a, b, jlit_4631)
 	this.CheckIntersectsDisjoint_String_String_boolean(a, b, true)
 	this.CheckContainsWithin_String_String_boolean(a, b, false)
@@ -524,8 +524,8 @@ func (this *OperationRelateng_RelateNGTest) TestSelfNodingBOverlappingPolygons()
 	this.CheckTouches_String_String_boolean(a, b, false)
 }
 func (this *OperationRelateng_RelateNGTest) TestSelfNodingMultiPolygonTouch() {
-	var a *java.String = jlit_4632
-	var b *java.String = jlit_4591
+	var a *javaruntime.String = jlit_4632
+	var b *javaruntime.String = jlit_4591
 	this.CheckIntersectsDisjoint_String_String_boolean(a, b, true)
 	this.CheckContainsWithin_String_String_boolean(a, b, true)
 	this.CheckContainsWithin_String_String_boolean(b, a, false)
@@ -535,8 +535,8 @@ func (this *OperationRelateng_RelateNGTest) TestSelfNodingMultiPolygonTouch() {
 	this.CheckTouches_String_String_boolean(a, b, false)
 }
 func (this *OperationRelateng_RelateNGTest) TestSelfNodingBLines() {
-	var a *java.String = jlit_4633
-	var b *java.String = jlit_4634
+	var a *javaruntime.String = jlit_4633
+	var b *javaruntime.String = jlit_4634
 	this.CheckRelate_String_String_String(a, b, jlit_4635)
 	this.CheckIntersectsDisjoint_String_String_boolean(a, b, true)
 	this.CheckContainsWithin_String_String_boolean(a, b, false)
@@ -547,8 +547,8 @@ func (this *OperationRelateng_RelateNGTest) TestSelfNodingBLines() {
 	this.CheckTouches_String_String_boolean(a, b, true)
 }
 func (this *OperationRelateng_RelateNGTest) TestValidateRelateAA_86() {
-	var a *java.String = jlit_4636
-	var b *java.String = jlit_4637
+	var a *javaruntime.String = jlit_4636
+	var b *javaruntime.String = jlit_4637
 	this.CheckIntersectsDisjoint_String_String_boolean(a, b, true)
 	this.CheckContainsWithin_String_String_boolean(a, b, false)
 	this.CheckCoversCoveredBy_String_String_boolean(a, b, false)
@@ -557,8 +557,8 @@ func (this *OperationRelateng_RelateNGTest) TestValidateRelateAA_86() {
 	this.CheckTouches_String_String_boolean(a, b, true)
 }
 func (this *OperationRelateng_RelateNGTest) TestValidateRelateAA_97() {
-	var a *java.String = jlit_4638
-	var b *java.String = jlit_4639
+	var a *javaruntime.String = jlit_4638
+	var b *javaruntime.String = jlit_4639
 	this.CheckIntersectsDisjoint_String_String_boolean(a, b, true)
 	this.CheckContainsWithin_String_String_boolean(a, b, false)
 	this.CheckCoversCoveredBy_String_String_boolean(a, b, false)
@@ -567,55 +567,55 @@ func (this *OperationRelateng_RelateNGTest) TestValidateRelateAA_97() {
 	this.CheckTouches_String_String_boolean(a, b, true)
 }
 func (this *OperationRelateng_RelateNGTest) TestAdjacentPolygons() {
-	var a *java.String = jlit_4640
-	var b *java.String = jlit_4641
+	var a *javaruntime.String = jlit_4640
+	var b *javaruntime.String = jlit_4641
 	this.CheckRelateMatches_String_String_String_boolean(a, b, jlit_39, true)
 }
 func (this *OperationRelateng_RelateNGTest) TestAdjacentPolygonsTouchingAtPoint() {
-	var a *java.String = jlit_4640
-	var b *java.String = jlit_4642
+	var a *javaruntime.String = jlit_4640
+	var b *javaruntime.String = jlit_4642
 	this.CheckRelateMatches_String_String_String_boolean(a, b, jlit_39, false)
 }
 func (this *OperationRelateng_RelateNGTest) TestAdjacentPolygonsOverlappping() {
-	var a *java.String = jlit_4640
-	var b *java.String = jlit_4643
+	var a *javaruntime.String = jlit_4640
+	var b *javaruntime.String = jlit_4643
 	this.CheckRelateMatches_String_String_String_boolean(a, b, jlit_39, false)
 }
 func (this *OperationRelateng_RelateNGTest) TestContainsProperlyPolygonContained() {
-	var a *java.String = jlit_834
-	var b *java.String = jlit_4644
+	var a *javaruntime.String = jlit_834
+	var b *javaruntime.String = jlit_4644
 	this.CheckRelateMatches_String_String_String_boolean(a, b, jlit_111, true)
 }
 func (this *OperationRelateng_RelateNGTest) TestContainsProperlyPolygonTouching() {
-	var a *java.String = jlit_834
-	var b *java.String = jlit_1451
+	var a *javaruntime.String = jlit_834
+	var b *javaruntime.String = jlit_1451
 	this.CheckRelateMatches_String_String_String_boolean(a, b, jlit_111, false)
 }
 func (this *OperationRelateng_RelateNGTest) TestContainsProperlyPolygonsOverlapping() {
-	var a *java.String = jlit_4645
-	var b *java.String = jlit_4646
+	var a *javaruntime.String = jlit_4645
+	var b *javaruntime.String = jlit_4646
 	this.CheckRelateMatches_String_String_String_boolean(a, b, jlit_111, true)
 }
 func (this *OperationRelateng_RelateNGTest) TestRepeatedPointLL() {
-	var a *java.String = jlit_4647
-	var b *java.String = jlit_4648
+	var a *javaruntime.String = jlit_4647
+	var b *javaruntime.String = jlit_4648
 	this.CheckRelate_String_String_String(a, b, jlit_4649)
 	this.CheckIntersectsDisjoint_String_String_boolean(a, b, true)
 }
 func (this *OperationRelateng_RelateNGTest) TestRepeatedPointAA() {
-	var a *java.String = jlit_4650
-	var b *java.String = jlit_4651
+	var a *javaruntime.String = jlit_4650
+	var b *javaruntime.String = jlit_4651
 	this.CheckRelate_String_String_String(a, b, jlit_4449)
 }
 func (this *OperationRelateng_RelateNGTest) TestEmptyEmpty() {
 	{
 		var i int32 = int32(0)
 		for ; i < int32(len(this.empties)); i++ {
-			var a *java.String = this.empties[i]
+			var a *javaruntime.String = this.empties[i]
 			{
 				var j int32 = int32(0)
 				for ; j < int32(len(this.empties)); j++ {
-					var b *java.String = this.empties[j]
+					var b *javaruntime.String = this.empties[j]
 					this.CheckRelate_String_String_String(a, b, jlit_4652)
 					this.CheckEquals_String_String_boolean(a, b, true)
 					this.CheckIntersectsDisjoint_String_String_boolean(a, b, false)
@@ -626,13 +626,13 @@ func (this *OperationRelateng_RelateNGTest) TestEmptyEmpty() {
 	}
 }
 func (this *OperationRelateng_RelateNGTest) TestEmptyNonEmpty() {
-	var nonEmptyPoint *java.String = jlit_550
-	var nonEmptyLine *java.String = jlit_1028
-	var nonEmptyPolygon *java.String = jlit_1690
+	var nonEmptyPoint *javaruntime.String = jlit_550
+	var nonEmptyLine *javaruntime.String = jlit_1028
+	var nonEmptyPolygon *javaruntime.String = jlit_1690
 	{
 		var i int32 = int32(0)
 		for ; i < int32(len(this.empties)); i++ {
-			var empty *java.String = this.empties[i]
+			var empty *javaruntime.String = this.empties[i]
 			this.CheckRelate_String_String_String(empty, nonEmptyPoint, jlit_4653)
 			this.CheckRelate_String_String_String(nonEmptyPoint, empty, jlit_4654)
 			this.CheckRelate_String_String_String(empty, nonEmptyLine, jlit_4357)
@@ -655,23 +655,23 @@ func (this *OperationRelateng_RelateNGTest) TestEmptyNonEmpty() {
 	}
 }
 func (this *OperationRelateng_RelateNGTest) TestEmptyHole() {
-	var a *java.String = jlit_4658
-	var b *java.String = jlit_4659
+	var a *javaruntime.String = jlit_4658
+	var b *javaruntime.String = jlit_4659
 	this.CheckIntersectsDisjoint_String_String_boolean(a, b, true)
 	this.CheckContainsWithin_String_String_boolean(a, b, false)
 }
 func (this *OperationRelateng_RelateNGTest) TestPreparedAA() {
-	var a *java.String = jlit_4660
-	var b *java.String = jlit_4661
+	var a *javaruntime.String = jlit_4660
+	var b *javaruntime.String = jlit_4661
 	this.CheckPrepared_String_String(a, b)
 }
 func (this *OperationRelateng_RelateNGTest) TestPreparedPA() {
-	var a *java.String = jlit_898
-	var b *java.String = jlit_834
+	var a *javaruntime.String = jlit_898
+	var b *javaruntime.String = jlit_834
 	this.CheckPrepared_String_String(a, b)
 	this.CheckPrepared_String_String(b, a)
-	var pattern *java.String = jlit_1777
-	var patternTrans *java.String = Geom_IntersectionMatrix_transpose(pattern)
+	var pattern *javaruntime.String = jlit_1777
+	var patternTrans *javaruntime.String = Geom_IntersectionMatrix_transpose(pattern)
 	this.CheckPreparedMatches_String_String_String(a, b, pattern)
 	this.CheckPreparedMatches_String_String_String(b, a, patternTrans)
 }

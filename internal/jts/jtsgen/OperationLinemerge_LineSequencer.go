@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"sync/atomic"
 	"unsafe"
 )
@@ -68,9 +68,9 @@ func OperationLinemerge_LineSequencer_isSequenced(geom *Geom_Geometry) bool {
 		return true
 	}
 	var mls *Geom_MultiLineString = Geom_MultiLineString_downcast((*Geom_Geometry)(unsafe.Pointer(geom)))
-	var prevSubgraphNodes java.Set = java.AnyTo[java.Set](java.Ref(java.TreeSet_new()))
+	var prevSubgraphNodes javaruntime.Set = javaruntime.AnyTo[javaruntime.Set](javaruntime.Ref(javaruntime.TreeSet_new()))
 	var lastNode *Geom_Coordinate = nil
-	var currNodes java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	var currNodes javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	{
 		var i int32 = int32(0)
 		for ; i < mls.GetNumGeometries_impl(); i++ {
@@ -85,7 +85,7 @@ func OperationLinemerge_LineSequencer_isSequenced(geom *Geom_Geometry) bool {
 			}
 			if lastNode != nil {
 				if !startNode.Equals_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(lastNode)))) {
-					prevSubgraphNodes.AddAll_Collection(java.AnyTo[java.Collection](currNodes))
+					prevSubgraphNodes.AddAll_Collection(javaruntime.AnyTo[javaruntime.Collection](currNodes))
 					currNodes.Clear()
 				}
 			}
@@ -100,7 +100,7 @@ func OperationLinemerge_LineSequencer_findUnvisitedBestOrientedDE(node *Planargr
 	var wellOrientedDE *Planargraph_DirectedEdge = nil
 	var unvisitedDE *Planargraph_DirectedEdge = nil
 	{
-		var i java.Iterator = node.GetOutEdges().Iterator()
+		var i javaruntime.Iterator = node.GetOutEdges().Iterator()
 		for i.HasNext() {
 			var de *Planargraph_DirectedEdge = Planargraph_DirectedEdge_fromAny(i.Next())
 			if !de.GetEdge().IsVisited() {
@@ -120,7 +120,7 @@ func OperationLinemerge_LineSequencer_findLowestDegreeNode(graph *Planargraph_Su
 	var minDegree int32 = int32(2147483647)
 	var minDegreeNode *Planargraph_Node = nil
 	{
-		var i java.Iterator = graph.NodeIterator()
+		var i javaruntime.Iterator = graph.NodeIterator()
 		for i.HasNext() {
 			var node *Planargraph_Node = Planargraph_Node_fromAny(i.Next())
 			if (minDegreeNode == nil) || (node.GetDegree() < minDegree) {
@@ -143,9 +143,9 @@ func OperationLinemerge_LineSequencer_reverse(line *Geom_LineString) *Geom_LineS
 	}
 	return line.GetFactory().CreateLineString_CoordinateArr(revPts)
 }
-func (this *OperationLinemerge_LineSequencer) Add_Collection(geometries java.Collection) {
+func (this *OperationLinemerge_LineSequencer) Add_Collection(geometries javaruntime.Collection) {
 	{
-		var i java.Iterator = geometries.Iterator()
+		var i javaruntime.Iterator = geometries.Iterator()
 		for i.HasNext() {
 			var geometry *Geom_Geometry = Geom_Geometry_fromAny(i.Next())
 			this.Add_Geometry(geometry)
@@ -153,7 +153,7 @@ func (this *OperationLinemerge_LineSequencer) Add_Collection(geometries java.Col
 	}
 }
 func (this *OperationLinemerge_LineSequencer) Add_Geometry(geometry *Geom_Geometry) {
-	geometry.Apply_GeometryComponentFilter(java.AnyTo[Geom_GeometryComponentFilter](java.Ref(OperationLinemerge_LineSequencer_1_new(this))))
+	geometry.Apply_GeometryComponentFilter(javaruntime.AnyTo[Geom_GeometryComponentFilter](javaruntime.Ref(OperationLinemerge_LineSequencer_1_new(this))))
 }
 func (this *OperationLinemerge_LineSequencer) addLine_LineString(lineString *Geom_LineString) {
 	if this.factory.Load() == nil {
@@ -175,7 +175,7 @@ func (this *OperationLinemerge_LineSequencer) computeSequence() {
 		return
 	}
 	this.isRun = true
-	var sequences java.List = this.findSequences()
+	var sequences javaruntime.List = this.findSequences()
 	if sequences == nil {
 		return
 	}
@@ -185,16 +185,16 @@ func (this *OperationLinemerge_LineSequencer) computeSequence() {
 	Util_Assert_isTrue_boolean_String((this.lineCount == finalLineCount), jlit_303)
 	Util_Assert_isTrue_boolean_String((Geom_LineString_isKind((*Geom_Geometry)(unsafe.Pointer(this.sequencedGeometry))) || Geom_MultiLineString_isKind((*Geom_Geometry)(unsafe.Pointer(this.sequencedGeometry)))), jlit_304)
 }
-func (this *OperationLinemerge_LineSequencer) findSequences() java.List {
-	var sequences java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+func (this *OperationLinemerge_LineSequencer) findSequences() javaruntime.List {
+	var sequences javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	var csFinder *PlanargraphAlgorithm_ConnectedSubgraphFinder = PlanargraphAlgorithm_ConnectedSubgraphFinder_new((*Planargraph_PlanarGraph)(unsafe.Pointer(this.graph)))
-	var subgraphs java.List = csFinder.GetConnectedSubgraphs()
+	var subgraphs javaruntime.List = csFinder.GetConnectedSubgraphs()
 	{
-		var i java.Iterator = subgraphs.Iterator()
+		var i javaruntime.Iterator = subgraphs.Iterator()
 		for i.HasNext() {
 			var subgraph *Planargraph_Subgraph = Planargraph_Subgraph_fromAny(i.Next())
 			if this.hasSequence_Subgraph(subgraph) {
-				var seq java.List = this.findSequence_Subgraph(subgraph)
+				var seq javaruntime.List = this.findSequence_Subgraph(subgraph)
 				sequences.Add_Object(seq)
 			} else {
 				return nil
@@ -206,7 +206,7 @@ func (this *OperationLinemerge_LineSequencer) findSequences() java.List {
 func (this *OperationLinemerge_LineSequencer) hasSequence_Subgraph(graph *Planargraph_Subgraph) bool {
 	var oddDegreeCount int32 = int32(0)
 	{
-		var i java.Iterator = graph.NodeIterator()
+		var i javaruntime.Iterator = graph.NodeIterator()
 		for i.HasNext() {
 			var node *Planargraph_Node = Planargraph_Node_fromAny(i.Next())
 			if (node.GetDegree() % int32(2)) == int32(1) {
@@ -216,13 +216,13 @@ func (this *OperationLinemerge_LineSequencer) hasSequence_Subgraph(graph *Planar
 	}
 	return (oddDegreeCount <= int32(2))
 }
-func (this *OperationLinemerge_LineSequencer) findSequence_Subgraph(graph *Planargraph_Subgraph) java.List {
+func (this *OperationLinemerge_LineSequencer) findSequence_Subgraph(graph *Planargraph_Subgraph) javaruntime.List {
 	Planargraph_GraphComponent_setVisited(graph.EdgeIterator(), false)
 	var startNode *Planargraph_Node = OperationLinemerge_LineSequencer_findLowestDegreeNode(graph)
 	var startDE *Planargraph_DirectedEdge = Planargraph_DirectedEdge_fromAny(startNode.GetOutEdges().Iterator().Next())
 	var startDESym *Planargraph_DirectedEdge = startDE.GetSym()
-	var seq java.List = java.AnyTo[java.List](java.Ref(java.LinkedList_new()))
-	var lit java.ListIterator = seq.ListIterator()
+	var seq javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.LinkedList_new()))
+	var lit javaruntime.ListIterator = seq.ListIterator()
 	this.addReverseSubpath_DirectedEdge_ListIterator_boolean(startDESym, lit, false)
 	for lit.HasPrevious() {
 		var prev *Planargraph_DirectedEdge = Planargraph_DirectedEdge_fromAny(lit.Previous())
@@ -231,10 +231,10 @@ func (this *OperationLinemerge_LineSequencer) findSequence_Subgraph(graph *Plana
 			this.addReverseSubpath_DirectedEdge_ListIterator_boolean(unvisitedOutDE.GetSym(), lit, true)
 		}
 	}
-	var orientedSeq java.List = this.orient_List(seq)
+	var orientedSeq javaruntime.List = this.orient_List(seq)
 	return orientedSeq
 }
-func (this *OperationLinemerge_LineSequencer) addReverseSubpath_DirectedEdge_ListIterator_boolean(de *Planargraph_DirectedEdge, lit java.ListIterator, expectedClosed bool) {
+func (this *OperationLinemerge_LineSequencer) addReverseSubpath_DirectedEdge_ListIterator_boolean(de *Planargraph_DirectedEdge, lit javaruntime.ListIterator, expectedClosed bool) {
 	var endNode *Planargraph_Node = de.GetToNode()
 	var fromNode *Planargraph_Node = nil
 	for true {
@@ -251,7 +251,7 @@ func (this *OperationLinemerge_LineSequencer) addReverseSubpath_DirectedEdge_Lis
 		Util_Assert_isTrue_boolean_String((unsafe.Pointer(fromNode) == unsafe.Pointer(endNode)), jlit_305)
 	}
 }
-func (this *OperationLinemerge_LineSequencer) orient_List(seq java.List) java.List {
+func (this *OperationLinemerge_LineSequencer) orient_List(seq javaruntime.List) javaruntime.List {
 	var startEdge *Planargraph_DirectedEdge = Planargraph_DirectedEdge_fromAny(seq.Get_int(int32(0)))
 	var endEdge *Planargraph_DirectedEdge = Planargraph_DirectedEdge_fromAny(seq.Get_int((seq.Size() - int32(1))))
 	var startNode *Planargraph_Node = startEdge.GetFromNode()
@@ -279,25 +279,25 @@ func (this *OperationLinemerge_LineSequencer) orient_List(seq java.List) java.Li
 	}
 	return seq
 }
-func (this *OperationLinemerge_LineSequencer) reverse_List(seq java.List) java.List {
-	var newSeq *java.LinkedList = java.LinkedList_new()
+func (this *OperationLinemerge_LineSequencer) reverse_List(seq javaruntime.List) javaruntime.List {
+	var newSeq *javaruntime.LinkedList = javaruntime.LinkedList_new()
 	{
-		var i java.Iterator = seq.Iterator()
+		var i javaruntime.Iterator = seq.Iterator()
 		for i.HasNext() {
 			var de *Planargraph_DirectedEdge = Planargraph_DirectedEdge_fromAny(i.Next())
 			newSeq.AddFirst_Object(Planargraph_GraphComponent_toAny((*Planargraph_GraphComponent)(unsafe.Pointer(de.GetSym()))))
 		}
 	}
-	return java.AnyTo[java.List](java.Ref(newSeq))
+	return javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(newSeq))
 }
-func (this *OperationLinemerge_LineSequencer) buildSequencedGeometry_List(sequences java.List) *Geom_Geometry {
-	var lines java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+func (this *OperationLinemerge_LineSequencer) buildSequencedGeometry_List(sequences javaruntime.List) *Geom_Geometry {
+	var lines javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	{
-		var i1 java.Iterator = sequences.Iterator()
+		var i1 javaruntime.Iterator = sequences.Iterator()
 		for i1.HasNext() {
-			var seq java.List = java.AnyTo[java.List](i1.Next())
+			var seq javaruntime.List = javaruntime.AnyTo[javaruntime.List](i1.Next())
 			{
-				var i2 java.Iterator = seq.Iterator()
+				var i2 javaruntime.Iterator = seq.Iterator()
 				for i2.HasNext() {
 					var de *Planargraph_DirectedEdge = Planargraph_DirectedEdge_fromAny(i2.Next())
 					var e *OperationLinemerge_LineMergeEdge = OperationLinemerge_LineMergeEdge_downcast((*Planargraph_GraphComponent)(unsafe.Pointer(de.GetEdge())))
@@ -314,7 +314,7 @@ func (this *OperationLinemerge_LineSequencer) buildSequencedGeometry_List(sequen
 	if lines.Size() == int32(0) {
 		return (*Geom_Geometry)(unsafe.Pointer(this.factory.Load().CreateMultiLineString_LineStringArr(make([]*Geom_LineString, int32(0)))))
 	}
-	return this.factory.Load().BuildGeometry_Collection(java.AnyTo[java.Collection](lines))
+	return this.factory.Load().BuildGeometry_Collection(javaruntime.AnyTo[javaruntime.Collection](lines))
 }
 
 // org.locationtech.jts.operation.linemerge.LineSequencer$1

@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -39,18 +39,18 @@ func Algorithm_AreaTest_downcast(p *Testjts_GeometryTestCase) *Algorithm_AreaTes
 		return nil
 	}
 	if p.jkind_ < 204 || p.jkind_ > 204 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.algorithm.AreaTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.algorithm.AreaTest"))
 	}
 	return (*Algorithm_AreaTest)(unsafe.Pointer(p))
 }
-func Algorithm_AreaTest_new(name *java.String) *Algorithm_AreaTest {
+func Algorithm_AreaTest_new(name *javaruntime.String) *Algorithm_AreaTest {
 	this := &Algorithm_AreaTest{}
 	this.jkind_ = 204
 	this.JSetSelf(this)
 	this.Algorithm_AreaTest_init(name)
 	return this
 }
-func (this *Algorithm_AreaTest) Algorithm_AreaTest_init(name *java.String) {
+func (this *Algorithm_AreaTest) Algorithm_AreaTest_init(name *javaruntime.String) {
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *Algorithm_AreaTest) TestArea() {
@@ -62,7 +62,7 @@ func (this *Algorithm_AreaTest) TestAreaSignedCW() {
 func (this *Algorithm_AreaTest) TestAreaSignedCCW() {
 	this.CheckAreaOfRingSigned_String_double(jlit_474, float64(-10000.0))
 }
-func (this *Algorithm_AreaTest) CheckAreaOfRing_String_double(wkt *java.String, expectedArea float64) {
+func (this *Algorithm_AreaTest) CheckAreaOfRing_String_double(wkt *javaruntime.String, expectedArea float64) {
 	var ring *Geom_LinearRing = Geom_LinearRing_downcast((*Geom_Geometry)(unsafe.Pointer(this.Read_String(wkt))))
 	var ringPts []*Geom_Coordinate = ring.GetCoordinates_impl()
 	var actual1 float64 = Algorithm_Area_ofRing_CoordinateArr(ringPts)
@@ -71,7 +71,7 @@ func (this *Algorithm_AreaTest) CheckAreaOfRing_String_double(wkt *java.String, 
 	var actual2 float64 = Algorithm_Area_ofRing_CoordinateSequence(ringSeq)
 	junit.TestCase_assertEquals_Object_Object(any(float64(actual2)), any(float64(expectedArea)))
 }
-func (this *Algorithm_AreaTest) CheckAreaOfRingSigned_String_double(wkt *java.String, expectedArea float64) {
+func (this *Algorithm_AreaTest) CheckAreaOfRingSigned_String_double(wkt *javaruntime.String, expectedArea float64) {
 	var ring *Geom_LinearRing = Geom_LinearRing_downcast((*Geom_Geometry)(unsafe.Pointer(this.Read_String(wkt))))
 	var ringPts []*Geom_Coordinate = ring.GetCoordinates_impl()
 	var actual1 float64 = Algorithm_Area_ofRingSigned_CoordinateArr(ringPts)

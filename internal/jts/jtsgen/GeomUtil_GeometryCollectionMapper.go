@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -53,7 +53,7 @@ func GeomUtil_GeometryCollectionMapper_map(gc *Geom_GeometryCollection, op GeomU
 	return mapper.Map_GeometryCollection(gc)
 }
 func (this *GeomUtil_GeometryCollectionMapper) Map_GeometryCollection(gc *Geom_GeometryCollection) *Geom_GeometryCollection {
-	var mapped java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	var mapped javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	{
 		var i int32 = int32(0)
 		for ; i < gc.GetNumGeometries_impl(); i++ {
@@ -63,5 +63,5 @@ func (this *GeomUtil_GeometryCollectionMapper) Map_GeometryCollection(gc *Geom_G
 			}
 		}
 	}
-	return gc.GetFactory().CreateGeometryCollection_GeometryArr(Geom_GeometryFactory_toGeometryArray(java.AnyTo[java.Collection](mapped)))
+	return gc.GetFactory().CreateGeometryCollection_GeometryArr(Geom_GeometryFactory_toGeometryArray(javaruntime.AnyTo[javaruntime.Collection](mapped)))
 }

@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -41,30 +41,30 @@ func Geom_LineSegmentTest_downcast(p *Testjts_GeometryTestCase) *Geom_LineSegmen
 		return nil
 	}
 	if p.jkind_ < 242 || p.jkind_ > 242 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.geom.LineSegmentTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.geom.LineSegmentTest"))
 	}
 	return (*Geom_LineSegmentTest)(unsafe.Pointer(p))
 }
 
-var Geom_LineSegmentTest_ROOT2 float64 = java.StaticInit(func() float64 { return java.Math_sqrt(float64(int32(2))) })
+var Geom_LineSegmentTest_ROOT2 float64 = javaruntime.StaticInit(func() float64 { return javaruntime.Math_sqrt(float64(int32(2))) })
 
 const Geom_LineSegmentTest_MAX_ABS_ERROR_INTERSECTION float64 = float64(1.0e-5)
 
-func Geom_LineSegmentTest_new(name *java.String) *Geom_LineSegmentTest {
+func Geom_LineSegmentTest_new(name *javaruntime.String) *Geom_LineSegmentTest {
 	this := &Geom_LineSegmentTest{}
 	this.jkind_ = 242
 	this.JSetSelf(this)
 	this.Geom_LineSegmentTest_init(name)
 	return this
 }
-func (this *Geom_LineSegmentTest) Geom_LineSegmentTest_init(name *java.String) {
+func (this *Geom_LineSegmentTest) Geom_LineSegmentTest_init(name *javaruntime.String) {
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func Geom_LineSegmentTest_equalsTolerance(p0 *Geom_Coordinate, p1 *Geom_Coordinate, tolerance float64) bool {
-	if java.Math_abs_double((p0.x - p1.x)) > tolerance {
+	if javaruntime.Math_abs_double((p0.x - p1.x)) > tolerance {
 		return false
 	}
-	if java.Math_abs_double((p0.y - p1.y)) > tolerance {
+	if javaruntime.Math_abs_double((p0.y - p1.y)) > tolerance {
 		return false
 	}
 	return true
@@ -78,7 +78,7 @@ func (this *Geom_LineSegmentTest) checkHashcode_LineSegment_LineSegment(seg *Geo
 }
 func (this *Geom_LineSegmentTest) TestProjectionFactor() {
 	var seg *Geom_LineSegment = Geom_LineSegment_new_double_double_double_double(float64(int32(10)), float64(int32(0)), float64(int32(10)), float64(int32(0)))
-	junit.TestCase_assertTrue_boolean(java.Double_isNaN(seg.ProjectionFactor_Coordinate(Geom_Coordinate_new_double_double(float64(int32(11)), float64(int32(0))))))
+	junit.TestCase_assertTrue_boolean(javaruntime.Double_isNaN(seg.ProjectionFactor_Coordinate(Geom_Coordinate_new_double_double(float64(int32(11)), float64(int32(0))))))
 	var seg2 *Geom_LineSegment = Geom_LineSegment_new_double_double_double_double(float64(int32(10)), float64(int32(0)), float64(int32(20)), float64(int32(0)))
 	junit.TestCase_assertTrue_boolean((seg2.ProjectionFactor_Coordinate(Geom_Coordinate_new_double_double(float64(int32(11)), float64(int32(0)))) == float64(0.1)))
 }
@@ -89,7 +89,7 @@ func (this *Geom_LineSegmentTest) TestProjectPoint() {
 	this.checkProjectPoint_String_String_double_double(jlit_1821, jlit_1825, float64(int32(3)), float64(int32(0)))
 	this.checkProjectPoint_String_String_double_double(jlit_1821, jlit_1826, float64(int32(2)), float64(int32(0)))
 }
-func (this *Geom_LineSegmentTest) checkProjectPoint_String_String_double_double(wkt1 *java.String, wkt2 *java.String, x float64, y float64) {
+func (this *Geom_LineSegmentTest) checkProjectPoint_String_String_double_double(wkt1 *javaruntime.String, wkt2 *javaruntime.String, x float64, y float64) {
 	var seg1 *Geom_LineSegment = this.readLineSegment_String(wkt1)
 	var pt *Geom_Point = Geom_Point_downcast((*Geom_Geometry)(unsafe.Pointer(this.Read_String(wkt2))))
 	var p *Geom_Coordinate = pt.GetCoordinate_impl()
@@ -107,7 +107,7 @@ func (this *Geom_LineSegmentTest) TestProjectSegment() {
 	this.checkProjectSegment_String_String_String(jlit_1827, jlit_1840, jlit_1835)
 	this.checkProjectSegment_String_String_String(jlit_1827, jlit_1841, nil)
 }
-func (this *Geom_LineSegmentTest) checkProjectSegment_String_String_String(wkt1 *java.String, wkt2 *java.String, wktExpected *java.String) {
+func (this *Geom_LineSegmentTest) checkProjectSegment_String_String_String(wkt1 *javaruntime.String, wkt2 *javaruntime.String, wktExpected *javaruntime.String) {
 	var seg1 *Geom_LineSegment = this.readLineSegment_String(wkt1)
 	var seg2 *Geom_LineSegment = this.readLineSegment_String(wkt2)
 	var actual *Geom_LineSegment = seg1.Project_LineSegment(seg2)
@@ -119,7 +119,7 @@ func (this *Geom_LineSegmentTest) checkProjectSegment_String_String_String(wkt1 
 	}()
 	this.CheckEqual_LineSegment_LineSegment_double(expected, actual, float64(1.0e-4))
 }
-func (this *Geom_LineSegmentTest) readLineSegment_String(wkt *java.String) *Geom_LineSegment {
+func (this *Geom_LineSegmentTest) readLineSegment_String(wkt *javaruntime.String) *Geom_LineSegment {
 	var g *Geom_Geometry = this.Read_String(wkt)
 	var line *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(g)))
 	return Geom_LineSegment_new_Coordinate_Coordinate(line.GetCoordinateN_int(int32(0)), line.GetCoordinateN_int(int32(1)))
@@ -226,9 +226,9 @@ func (this *Geom_LineSegmentTest) CheckOrientationIndex_LineSegment_double_doubl
 func (this *Geom_LineSegmentTest) CheckOrientationIndex_LineSegment_double_double_double_double_int(seg *Geom_LineSegment, s0x float64, s0y float64, s1x float64, s1y float64, expectedOrient int32) {
 	var seg2 *Geom_LineSegment = Geom_LineSegment_new_double_double_double_double(s0x, s0y, s1x, s1y)
 	var orient int32 = seg.OrientationIndex_LineSegment(seg2)
-	var msg *java.String = jlit_141
+	var msg *javaruntime.String = jlit_141
 	if orient != expectedOrient {
-		msg = java.Concat(jlit_1842, java.StrOfObject(Geom_LineSegment_toAny((*Geom_LineSegment)(unsafe.Pointer(seg)))), jlit_261, java.StrOfObject(Geom_LineSegment_toAny((*Geom_LineSegment)(unsafe.Pointer(seg2)))))
+		msg = javaruntime.Concat(jlit_1842, javaruntime.StrOfObject(Geom_LineSegment_toAny((*Geom_LineSegment)(unsafe.Pointer(seg)))), jlit_261, javaruntime.StrOfObject(Geom_LineSegment_toAny((*Geom_LineSegment)(unsafe.Pointer(seg2)))))
 	}
 	junit.TestCase_assertEquals_String_int_int(msg, expectedOrient, orient)
 }

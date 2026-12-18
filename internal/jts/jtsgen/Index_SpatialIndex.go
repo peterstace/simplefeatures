@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.index.SpatialIndex
@@ -11,6 +11,6 @@ type Index_SpatialIndex interface {
 	JIface_Index_SpatialIndex()
 	Remove_Envelope_Object(a0 *Geom_Envelope, a1 any) bool
 	Query_Envelope_ItemVisitor(a0 *Geom_Envelope, a1 Index_ItemVisitor)
-	Query_Envelope(a0 *Geom_Envelope) java.List
+	Query_Envelope(a0 *Geom_Envelope) javaruntime.List
 	Insert_Envelope_Object(a0 *Geom_Envelope, a1 any)
 }

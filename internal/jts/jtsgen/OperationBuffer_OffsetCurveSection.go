@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -54,14 +54,14 @@ func (this *OperationBuffer_OffsetCurveSection) OperationBuffer_OffsetCurveSecti
 	this.location = loc
 	this.locLast = locLast
 }
-func OperationBuffer_OffsetCurveSection_toGeometry(sections java.List, geomFactory *Geom_GeometryFactory) *Geom_Geometry {
+func OperationBuffer_OffsetCurveSection_toGeometry(sections javaruntime.List, geomFactory *Geom_GeometryFactory) *Geom_Geometry {
 	if sections.Size() == int32(0) {
 		return (*Geom_Geometry)(unsafe.Pointer(geomFactory.CreateLineString()))
 	}
 	if sections.Size() == int32(1) {
 		return (*Geom_Geometry)(unsafe.Pointer(geomFactory.CreateLineString_CoordinateArr(OperationBuffer_OffsetCurveSection_fromAny(sections.Get_int(int32(0))).getCoordinates())))
 	}
-	java.Collections_sort_List(sections)
+	javaruntime.Collections_sort_List(sections)
 	var lines []*Geom_LineString = make([]*Geom_LineString, sections.Size())
 	{
 		var i int32 = int32(0)
@@ -71,14 +71,14 @@ func OperationBuffer_OffsetCurveSection_toGeometry(sections java.List, geomFacto
 	}
 	return (*Geom_Geometry)(unsafe.Pointer(geomFactory.CreateMultiLineString_LineStringArr(lines)))
 }
-func OperationBuffer_OffsetCurveSection_toLine(sections java.List, geomFactory *Geom_GeometryFactory) *Geom_Geometry {
+func OperationBuffer_OffsetCurveSection_toLine(sections javaruntime.List, geomFactory *Geom_GeometryFactory) *Geom_Geometry {
 	if sections.Size() == int32(0) {
 		return (*Geom_Geometry)(unsafe.Pointer(geomFactory.CreateLineString()))
 	}
 	if sections.Size() == int32(1) {
 		return (*Geom_Geometry)(unsafe.Pointer(geomFactory.CreateLineString_CoordinateArr(OperationBuffer_OffsetCurveSection_fromAny(sections.Get_int(int32(0))).getCoordinates())))
 	}
-	java.Collections_sort_List(sections)
+	javaruntime.Collections_sort_List(sections)
 	var pts *Geom_CoordinateList = Geom_CoordinateList_new()
 	var removeStartPt bool = false
 	{
@@ -124,12 +124,12 @@ func (this *OperationBuffer_OffsetCurveSection) getCoordinates() []*Geom_Coordin
 	return this.sectionPts
 }
 func (this *OperationBuffer_OffsetCurveSection) isEndInSameSegment_double(nextLoc float64) bool {
-	var segIndex int32 = java.F2I(this.locLast)
-	var nextIndex int32 = java.F2I(nextLoc)
+	var segIndex int32 = javaruntime.F2I(this.locLast)
+	var nextIndex int32 = javaruntime.F2I(nextLoc)
 	return (segIndex == nextIndex)
 }
 func (this *OperationBuffer_OffsetCurveSection) CompareTo_Object(jp_section any) int32 {
 	var section *OperationBuffer_OffsetCurveSection = OperationBuffer_OffsetCurveSection_fromAny(jp_section)
 	_ = section
-	return java.Double_compare(this.location, section.location)
+	return javaruntime.Double_compare(this.location, section.location)
 }

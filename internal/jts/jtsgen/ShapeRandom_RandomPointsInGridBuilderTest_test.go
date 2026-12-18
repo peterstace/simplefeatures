@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -47,18 +47,18 @@ func ShapeRandom_RandomPointsInGridBuilderTest_downcast(p *Testjts_GeometryTestC
 		return nil
 	}
 	if p.jkind_ < 311 || p.jkind_ > 311 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.shape.random.RandomPointsInGridBuilderTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.shape.random.RandomPointsInGridBuilderTest"))
 	}
 	return (*ShapeRandom_RandomPointsInGridBuilderTest)(unsafe.Pointer(p))
 }
-func ShapeRandom_RandomPointsInGridBuilderTest_new(name *java.String) *ShapeRandom_RandomPointsInGridBuilderTest {
+func ShapeRandom_RandomPointsInGridBuilderTest_new(name *javaruntime.String) *ShapeRandom_RandomPointsInGridBuilderTest {
 	this := &ShapeRandom_RandomPointsInGridBuilderTest{}
 	this.jkind_ = 311
 	this.JSetSelf(this)
 	this.ShapeRandom_RandomPointsInGridBuilderTest_init(name)
 	return this
 }
-func (this *ShapeRandom_RandomPointsInGridBuilderTest) ShapeRandom_RandomPointsInGridBuilderTest_init(name *java.String) {
+func (this *ShapeRandom_RandomPointsInGridBuilderTest) ShapeRandom_RandomPointsInGridBuilderTest_init(name *javaruntime.String) {
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *ShapeRandom_RandomPointsInGridBuilderTest) TestDefault() {
@@ -87,7 +87,7 @@ func (this *ShapeRandom_RandomPointsInGridBuilderTest) createGridPoints_long_int
 	var builder *ShapeRandom_RandomPointsInGridBuilder = ShapeRandom_RandomPointsInGridBuilder_new_GeometryFactory(this.GetGeometryFactory())
 	builder.SetExtent_Envelope(Geom_Envelope_new_double_double_double_double(float64(int32(0)), float64(int32(10)), float64(int32(0)), float64(int32(10))))
 	builder.SetNumPoints_int(numPts)
-	builder.SetRandom_Random(java.Random_new_long(seed))
+	builder.SetRandom_Random(javaruntime.Random_new_long(seed))
 	return builder.GetGeometry_impl()
 }
 func (this *ShapeRandom_RandomPointsInGridBuilderTest) createGridPointsInCircle_long_int(seed int64, numPts int32) *Geom_Geometry {
@@ -95,7 +95,7 @@ func (this *ShapeRandom_RandomPointsInGridBuilderTest) createGridPointsInCircle_
 	builder.SetExtent_Envelope(Geom_Envelope_new_double_double_double_double(float64(int32(0)), float64(int32(10)), float64(int32(0)), float64(int32(10))))
 	builder.SetNumPoints_int(numPts)
 	builder.SetConstrainedToCircle_boolean(true)
-	builder.SetRandom_Random(java.Random_new_long(seed))
+	builder.SetRandom_Random(javaruntime.Random_new_long(seed))
 	return builder.GetGeometry_impl()
 }
 func TestShapeRandom_RandomPointsInGridBuilderTest_testDefault(t *testing.T) {

@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -37,13 +37,13 @@ func Edgegraph_EdgeGraphTest_isInstance(o any) bool {
 	})
 	return ok
 }
-func Edgegraph_EdgeGraphTest_new(name *java.String) *Edgegraph_EdgeGraphTest {
+func Edgegraph_EdgeGraphTest_new(name *javaruntime.String) *Edgegraph_EdgeGraphTest {
 	this := &Edgegraph_EdgeGraphTest{}
 	this.JSetSelf(this)
 	this.Edgegraph_EdgeGraphTest_init(name)
 	return this
 }
-func (this *Edgegraph_EdgeGraphTest) Edgegraph_EdgeGraphTest_init(name *java.String) {
+func (this *Edgegraph_EdgeGraphTest) Edgegraph_EdgeGraphTest_init(name *javaruntime.String) {
 	this.TestCase.TestCase_init_String(name)
 }
 func (this *Edgegraph_EdgeGraphTest) TestNode() {
@@ -107,7 +107,7 @@ func (this *Edgegraph_EdgeGraphTest) checkEdgeRing_EdgeGraph_Coordinate_Coordina
 	var onext *Edgegraph_HalfEdge = e
 	var i int32 = int32(0)
 	for jfirst := true; jfirst || (unsafe.Pointer(onext) != unsafe.Pointer(e)); jfirst = false {
-		junit.TestCase_assertTrue_boolean(onext.Dest().Equals2D_Coordinate(dest[java.PostInc(&i)]))
+		junit.TestCase_assertTrue_boolean(onext.Dest().Equals2D_Coordinate(dest[javaruntime.PostInc(&i)]))
 		onext = onext.ONext()
 	}
 }
@@ -118,14 +118,14 @@ func (this *Edgegraph_EdgeGraphTest) checkEdge_EdgeGraph_Coordinate_Coordinate(g
 func (this *Edgegraph_EdgeGraphTest) checkNodeValid_EdgeGraph_Coordinate_Coordinate(graph *Edgegraph_EdgeGraph, p0 *Geom_Coordinate, p1 *Geom_Coordinate) {
 	var e *Edgegraph_HalfEdge = graph.FindEdge_Coordinate_Coordinate(p0, p1)
 	var isNodeValid bool = e.IsEdgesSorted()
-	junit.TestCase_assertTrue_String_boolean(java.Concat(jlit_1542, java.StrOfObject(Edgegraph_HalfEdge_toAny((*Edgegraph_HalfEdge)(unsafe.Pointer(e))))), isNodeValid)
+	junit.TestCase_assertTrue_String_boolean(javaruntime.Concat(jlit_1542, javaruntime.StrOfObject(Edgegraph_HalfEdge_toAny((*Edgegraph_HalfEdge)(unsafe.Pointer(e))))), isNodeValid)
 }
 func (this *Edgegraph_EdgeGraphTest) checkNodeValid_HalfEdge(e *Edgegraph_HalfEdge) {
 	var isNodeValid bool = e.IsEdgesSorted()
-	junit.TestCase_assertTrue_String_boolean(java.Concat(jlit_1542, java.StrOfObject(Edgegraph_HalfEdge_toAny((*Edgegraph_HalfEdge)(unsafe.Pointer(e))))), isNodeValid)
+	junit.TestCase_assertTrue_String_boolean(javaruntime.Concat(jlit_1542, javaruntime.StrOfObject(Edgegraph_HalfEdge_toAny((*Edgegraph_HalfEdge)(unsafe.Pointer(e))))), isNodeValid)
 }
 func (this *Edgegraph_EdgeGraphTest) checkNextPrev_EdgeGraph(graph *Edgegraph_EdgeGraph) {
-	var edges java.Collection = graph.GetVertexEdges()
+	var edges javaruntime.Collection = graph.GetVertexEdges()
 	for jt0 := edges.Iterator(); jt0.HasNext(); {
 		var e *Edgegraph_HalfEdge = Edgegraph_HalfEdge_fromAny(jt0.Next())
 		junit.TestCase_assertTrue_boolean((unsafe.Pointer(e.Next().Prev()) == unsafe.Pointer(e)))
@@ -144,12 +144,12 @@ func (this *Edgegraph_EdgeGraphTest) checkNextPrev_EdgeGraph_double_double_doubl
 func (this *Edgegraph_EdgeGraphTest) findEdge_EdgeGraph_double_double_double_double(graph *Edgegraph_EdgeGraph, x1 float64, y1 float64, x2 float64, y2 float64) *Edgegraph_HalfEdge {
 	return graph.FindEdge_Coordinate_Coordinate(Geom_Coordinate_new_double_double(x1, y1), Geom_Coordinate_new_double_double(x2, y2))
 }
-func (this *Edgegraph_EdgeGraphTest) build_String(wkt *java.String) *Edgegraph_EdgeGraph {
-	return this.build_StringArr([]*java.String{wkt})
+func (this *Edgegraph_EdgeGraphTest) build_String(wkt *javaruntime.String) *Edgegraph_EdgeGraph {
+	return this.build_StringArr([]*javaruntime.String{wkt})
 }
-func (this *Edgegraph_EdgeGraphTest) build_StringArr(wkt []*java.String) *Edgegraph_EdgeGraph {
-	var geoms java.List = TestjtsUtil_IOUtil_readWKT_StringArr(wkt)
-	return Edgegraph_EdgeGraphBuilder_build(java.AnyTo[java.Collection](geoms))
+func (this *Edgegraph_EdgeGraphTest) build_StringArr(wkt []*javaruntime.String) *Edgegraph_EdgeGraph {
+	var geoms javaruntime.List = TestjtsUtil_IOUtil_readWKT_StringArr(wkt)
+	return Edgegraph_EdgeGraphBuilder_build(javaruntime.AnyTo[javaruntime.Collection](geoms))
 }
 func (this *Edgegraph_EdgeGraphTest) addEdge_EdgeGraph_double_double_double_double(graph *Edgegraph_EdgeGraph, p0x float64, p0y float64, p1x float64, p1y float64) *Edgegraph_HalfEdge {
 	return graph.AddEdge_Coordinate_Coordinate(Geom_Coordinate_new_double_double(p0x, p0y), Geom_Coordinate_new_double_double(p1x, p1y))

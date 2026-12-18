@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -59,9 +59,9 @@ func (this *OperationBuffer_RightmostEdgeFinder) GetEdge() *Geomgraph_DirectedEd
 func (this *OperationBuffer_RightmostEdgeFinder) GetCoordinate() *Geom_Coordinate {
 	return this.minCoord
 }
-func (this *OperationBuffer_RightmostEdgeFinder) FindEdge_List(dirEdgeList java.List) {
+func (this *OperationBuffer_RightmostEdgeFinder) FindEdge_List(dirEdgeList javaruntime.List) {
 	{
-		var i java.Iterator = dirEdgeList.Iterator()
+		var i javaruntime.Iterator = dirEdgeList.Iterator()
 		for i.HasNext() {
 			var de *Geomgraph_DirectedEdge = Geomgraph_DirectedEdge_fromAny(i.Next())
 			if !de.IsForward() {

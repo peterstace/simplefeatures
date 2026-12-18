@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -47,24 +47,24 @@ func OperationOverlayng_OverlayNGFloatingNoderTest_downcast(p *Testjts_GeometryT
 		return nil
 	}
 	if p.jkind_ < 269 || p.jkind_ > 269 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.overlayng.OverlayNGFloatingNoderTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.overlayng.OverlayNGFloatingNoderTest"))
 	}
 	return (*OperationOverlayng_OverlayNGFloatingNoderTest)(unsafe.Pointer(p))
 }
-func OperationOverlayng_OverlayNGFloatingNoderTest_new(name *java.String) *OperationOverlayng_OverlayNGFloatingNoderTest {
+func OperationOverlayng_OverlayNGFloatingNoderTest_new(name *javaruntime.String) *OperationOverlayng_OverlayNGFloatingNoderTest {
 	this := &OperationOverlayng_OverlayNGFloatingNoderTest{}
 	this.jkind_ = 269
 	this.JSetSelf(this)
 	this.OperationOverlayng_OverlayNGFloatingNoderTest_init(name)
 	return this
 }
-func (this *OperationOverlayng_OverlayNGFloatingNoderTest) OperationOverlayng_OverlayNGFloatingNoderTest_init(name *java.String) {
+func (this *OperationOverlayng_OverlayNGFloatingNoderTest) OperationOverlayng_OverlayNGFloatingNoderTest_init(name *javaruntime.String) {
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func OperationOverlayng_OverlayNGFloatingNoderTest_intersectionAreaExpectError(a *Geom_Geometry, b *Geom_Geometry) float64 {
 	var jret float64
 	_ = jret
-	if jf := java.Try(func() int {
+	if jf := javaruntime.Try(func() int {
 		{
 			var result *Geom_Geometry = OperationOverlayng_OverlayNG_overlay_Geometry_Geometry_int(a, b, int32(1))
 			jret = result.GetArea()

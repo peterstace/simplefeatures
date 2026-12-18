@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -47,12 +47,12 @@ func ShapeFractal_KochSnowflakeBuilder_downcast(p *Shape_GeometricShapeBuilder) 
 		return nil
 	}
 	if p.jkind_ < 182 || p.jkind_ > 182 {
-		panic(java.ClassCastError(Shape_GeometricShapeBuilder_toAny(p), "org.locationtech.jts.shape.fractal.KochSnowflakeBuilder"))
+		panic(javaruntime.ClassCastError(Shape_GeometricShapeBuilder_toAny(p), "org.locationtech.jts.shape.fractal.KochSnowflakeBuilder"))
 	}
 	return (*ShapeFractal_KochSnowflakeBuilder)(unsafe.Pointer(p))
 }
 
-var ShapeFractal_KochSnowflakeBuilder_HEIGHT_FACTOR float64 = java.StaticInit(func() float64 { return java.Math_sin(float64(1.0471975511965976)) })
+var ShapeFractal_KochSnowflakeBuilder_HEIGHT_FACTOR float64 = javaruntime.StaticInit(func() float64 { return javaruntime.Math_sin(float64(1.0471975511965976)) })
 
 const ShapeFractal_KochSnowflakeBuilder_ONE_THIRD float64 = float64(0.3333333333333333)
 
@@ -72,8 +72,8 @@ func (this *ShapeFractal_KochSnowflakeBuilder) ShapeFractal_KochSnowflakeBuilder
 }
 func ShapeFractal_KochSnowflakeBuilder_recursionLevelForSize(numPts int32) int32 {
 	var pow4 float64 = float64((numPts / int32(3)))
-	var exp float64 = (java.Math_log(pow4) / java.Math_log(float64(int32(4))))
-	return java.F2I(exp)
+	var exp float64 = (javaruntime.Math_log(pow4) / javaruntime.Math_log(float64(int32(4))))
+	return javaruntime.F2I(exp)
 }
 func (this *ShapeFractal_KochSnowflakeBuilder) GetGeometry_impl() *Geom_Geometry {
 	var level int32 = ShapeFractal_KochSnowflakeBuilder_recursionLevelForSize(this.numPts)

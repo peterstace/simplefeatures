@@ -3,14 +3,14 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
 // org.locationtech.jts.noding.BoundarySegmentNoder
 type Noding_BoundarySegmentNoder struct {
 	jhash_  int32
-	segList java.List
+	segList javaruntime.List
 }
 
 func (this *Noding_BoundarySegmentNoder) JClass_Noding_BoundarySegmentNoder() *Noding_BoundarySegmentNoder {
@@ -46,13 +46,13 @@ func Noding_BoundarySegmentNoder_new() *Noding_BoundarySegmentNoder {
 func (this *Noding_BoundarySegmentNoder) Noding_BoundarySegmentNoder_init() {
 
 }
-func Noding_BoundarySegmentNoder_addSegments_Collection_HashSet(segStrings java.Collection, segSet *java.HashSet) {
+func Noding_BoundarySegmentNoder_addSegments_Collection_HashSet(segStrings javaruntime.Collection, segSet *javaruntime.HashSet) {
 	for jt0 := segStrings.Iterator(); jt0.HasNext(); {
-		var ss Noding_SegmentString = java.AnyTo[Noding_SegmentString](jt0.Next())
+		var ss Noding_SegmentString = javaruntime.AnyTo[Noding_SegmentString](jt0.Next())
 		Noding_BoundarySegmentNoder_addSegments_SegmentString_HashSet(ss, segSet)
 	}
 }
-func Noding_BoundarySegmentNoder_addSegments_SegmentString_HashSet(segString Noding_SegmentString, segSet *java.HashSet) {
+func Noding_BoundarySegmentNoder_addSegments_SegmentString_HashSet(segString Noding_SegmentString, segSet *javaruntime.HashSet) {
 	{
 		var i int32 = int32(0)
 		for ; i < (segString.Size() - int32(1)); i++ {
@@ -67,26 +67,26 @@ func Noding_BoundarySegmentNoder_addSegments_SegmentString_HashSet(segString Nod
 		}
 	}
 }
-func Noding_BoundarySegmentNoder_extractSegments(segSet *java.HashSet) java.List {
-	var segList java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+func Noding_BoundarySegmentNoder_extractSegments(segSet *javaruntime.HashSet) javaruntime.List {
+	var segList javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	for jt0 := segSet.Iterator(); jt0.HasNext(); {
 		var seg *Noding_BoundarySegmentNoder_Segment = Noding_BoundarySegmentNoder_Segment_fromAny(jt0.Next())
 		var ss Noding_SegmentString = seg.GetSegmentString()
 		var i int32 = seg.GetIndex()
 		var p0 *Geom_Coordinate = ss.GetCoordinate_int(i)
 		var p1 *Geom_Coordinate = ss.GetCoordinate_int((i + int32(1)))
-		var segStr Noding_SegmentString = java.AnyTo[Noding_SegmentString](Noding_BasicSegmentString_toAny((*Noding_BasicSegmentString)(unsafe.Pointer(Noding_BasicSegmentString_new([]*Geom_Coordinate{p0, p1}, ss.GetData())))))
+		var segStr Noding_SegmentString = javaruntime.AnyTo[Noding_SegmentString](Noding_BasicSegmentString_toAny((*Noding_BasicSegmentString)(unsafe.Pointer(Noding_BasicSegmentString_new([]*Geom_Coordinate{p0, p1}, ss.GetData())))))
 		segList.Add_Object(segStr)
 	}
 	return segList
 }
-func (this *Noding_BoundarySegmentNoder) ComputeNodes_Collection(segStrings java.Collection) {
-	var segSet *java.HashSet = java.HashSet_new()
+func (this *Noding_BoundarySegmentNoder) ComputeNodes_Collection(segStrings javaruntime.Collection) {
+	var segSet *javaruntime.HashSet = javaruntime.HashSet_new()
 	Noding_BoundarySegmentNoder_addSegments_Collection_HashSet(segStrings, segSet)
 	this.segList = Noding_BoundarySegmentNoder_extractSegments(segSet)
 }
-func (this *Noding_BoundarySegmentNoder) GetNodedSubstrings() java.Collection {
-	return java.AnyTo[java.Collection](this.segList)
+func (this *Noding_BoundarySegmentNoder) GetNodedSubstrings() javaruntime.Collection {
+	return javaruntime.AnyTo[javaruntime.Collection](this.segList)
 }
 func (this *Noding_BoundarySegmentNoder) JIface_Noding_Noder() {}
 
@@ -130,7 +130,7 @@ func Noding_BoundarySegmentNoder_Segment_downcast(p *Geom_LineSegment) *Noding_B
 		return nil
 	}
 	if p.jkind_ < 86 || p.jkind_ > 86 {
-		panic(java.ClassCastError(Geom_LineSegment_toAny(p), "org.locationtech.jts.noding.BoundarySegmentNoder$Segment"))
+		panic(javaruntime.ClassCastError(Geom_LineSegment_toAny(p), "org.locationtech.jts.noding.BoundarySegmentNoder$Segment"))
 	}
 	return (*Noding_BoundarySegmentNoder_Segment)(unsafe.Pointer(p))
 }

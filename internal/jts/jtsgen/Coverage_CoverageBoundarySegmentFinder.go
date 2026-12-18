@@ -3,14 +3,14 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
 // org.locationtech.jts.coverage.CoverageBoundarySegmentFinder
 type Coverage_CoverageBoundarySegmentFinder struct {
 	jhash_       int32
-	boundarySegs java.Set
+	boundarySegs javaruntime.Set
 }
 
 func (this *Coverage_CoverageBoundarySegmentFinder) JClass_Coverage_CoverageBoundarySegmentFinder() *Coverage_CoverageBoundarySegmentFinder {
@@ -38,25 +38,25 @@ func Coverage_CoverageBoundarySegmentFinder_isInstance(o any) bool {
 	})
 	return ok
 }
-func Coverage_CoverageBoundarySegmentFinder_new(segs java.Set) *Coverage_CoverageBoundarySegmentFinder {
+func Coverage_CoverageBoundarySegmentFinder_new(segs javaruntime.Set) *Coverage_CoverageBoundarySegmentFinder {
 	this := &Coverage_CoverageBoundarySegmentFinder{}
 	this.Coverage_CoverageBoundarySegmentFinder_init(segs)
 	return this
 }
-func (this *Coverage_CoverageBoundarySegmentFinder) Coverage_CoverageBoundarySegmentFinder_init(segs java.Set) {
+func (this *Coverage_CoverageBoundarySegmentFinder) Coverage_CoverageBoundarySegmentFinder_init(segs javaruntime.Set) {
 
 	this.boundarySegs = segs
 }
-func Coverage_CoverageBoundarySegmentFinder_findBoundarySegments(geoms []*Geom_Geometry) java.Set {
-	var segs java.Set = java.AnyTo[java.Set](java.Ref(java.HashSet_new()))
+func Coverage_CoverageBoundarySegmentFinder_findBoundarySegments(geoms []*Geom_Geometry) javaruntime.Set {
+	var segs javaruntime.Set = javaruntime.AnyTo[javaruntime.Set](javaruntime.Ref(javaruntime.HashSet_new()))
 	var finder *Coverage_CoverageBoundarySegmentFinder = Coverage_CoverageBoundarySegmentFinder_new(segs)
 	for _, jv := range geoms {
 		var geom *Geom_Geometry = jv
-		geom.Apply_CoordinateSequenceFilter(java.AnyTo[Geom_CoordinateSequenceFilter](java.Ref(finder)))
+		geom.Apply_CoordinateSequenceFilter(javaruntime.AnyTo[Geom_CoordinateSequenceFilter](javaruntime.Ref(finder)))
 	}
 	return segs
 }
-func Coverage_CoverageBoundarySegmentFinder_isBoundarySegment(boundarySegs java.Set, seq Geom_CoordinateSequence, i int32) bool {
+func Coverage_CoverageBoundarySegmentFinder_isBoundarySegment(boundarySegs javaruntime.Set, seq Geom_CoordinateSequence, i int32) bool {
 	var seg *Geom_LineSegment = Coverage_CoverageBoundarySegmentFinder_createSegment(seq, i)
 	return boundarySegs.Contains_Object(Geom_LineSegment_toAny((*Geom_LineSegment)(unsafe.Pointer(seg))))
 }

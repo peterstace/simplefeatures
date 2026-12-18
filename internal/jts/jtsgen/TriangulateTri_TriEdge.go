@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -72,6 +72,6 @@ func (this *TriangulateTri_TriEdge) Equals_Object(arg any) bool {
 	}
 	return false
 }
-func (this *TriangulateTri_TriEdge) ToString() *java.String {
+func (this *TriangulateTri_TriEdge) ToString() *javaruntime.String {
 	return Io_WKTWriter_toLineString_CoordinateArr([]*Geom_Coordinate{this.p0, this.p1})
 }

@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.operation.overlayng.OverlayNG
@@ -159,7 +159,7 @@ func OperationOverlayng_OverlayNG_union_Geometry_PrecisionModel_Noder(geom *Geom
 	var geomOv *Geom_Geometry = ov.GetResult()
 	return geomOv
 }
-func OperationOverlayng_OverlayNG_isEmpty(list java.List) bool {
+func OperationOverlayng_OverlayNG_isEmpty(list javaruntime.List) bool {
 	return ((list == nil) || (list.Size() == int32(0)))
 }
 func (this *OperationOverlayng_OverlayNG) SetStrictMode_boolean(isStrictMode bool) {
@@ -203,8 +203,8 @@ func (this *OperationOverlayng_OverlayNG) GetResult() *Geom_Geometry {
 	return result
 }
 func (this *OperationOverlayng_OverlayNG) computeEdgeOverlay() *Geom_Geometry {
-	var edges java.List = this.nodeEdges()
-	var graph *OperationOverlayng_OverlayGraph = this.buildGraph_Collection(java.AnyTo[java.Collection](edges))
+	var edges javaruntime.List = this.nodeEdges()
+	var graph *OperationOverlayng_OverlayGraph = this.buildGraph_Collection(javaruntime.AnyTo[javaruntime.Collection](edges))
 	if this.isOutputNodedEdges {
 		return OperationOverlayng_OverlayUtil_toLines(graph, this.isOutputEdges, this.geomFact)
 	}
@@ -216,12 +216,12 @@ func (this *OperationOverlayng_OverlayNG) computeEdgeOverlay() *Geom_Geometry {
 	if OperationOverlayng_OverlayUtil_isFloating(this.pm) {
 		var isAreaConsistent bool = OperationOverlayng_OverlayUtil_isResultAreaConsistent(this.inputGeom.GetGeometry_int(int32(0)), this.inputGeom.GetGeometry_int(int32(1)), this.opCode, result)
 		if !isAreaConsistent {
-			panic(java.Ref(Geom_TopologyException_new_String(jlit_339)))
+			panic(javaruntime.Ref(Geom_TopologyException_new_String(jlit_339)))
 		}
 	}
 	return result
 }
-func (this *OperationOverlayng_OverlayNG) nodeEdges() java.List {
+func (this *OperationOverlayng_OverlayNG) nodeEdges() javaruntime.List {
 	var nodingBuilder *OperationOverlayng_EdgeNodingBuilder = OperationOverlayng_EdgeNodingBuilder_new(this.pm, this.noder)
 	if this.isOptimized {
 		var clipEnv *Geom_Envelope = OperationOverlayng_OverlayUtil_clippingEnvelope(this.opCode, this.inputGeom, this.pm)
@@ -229,12 +229,12 @@ func (this *OperationOverlayng_OverlayNG) nodeEdges() java.List {
 			nodingBuilder.SetClipEnvelope_Envelope(clipEnv)
 		}
 	}
-	var mergedEdges java.List = nodingBuilder.Build_Geometry_Geometry(this.inputGeom.GetGeometry_int(int32(0)), this.inputGeom.GetGeometry_int(int32(1)))
+	var mergedEdges javaruntime.List = nodingBuilder.Build_Geometry_Geometry(this.inputGeom.GetGeometry_int(int32(0)), this.inputGeom.GetGeometry_int(int32(1)))
 	this.inputGeom.SetCollapsed_int_boolean(int32(0), (!nodingBuilder.HasEdgesFor_int(int32(0))))
 	this.inputGeom.SetCollapsed_int_boolean(int32(1), (!nodingBuilder.HasEdgesFor_int(int32(1))))
 	return mergedEdges
 }
-func (this *OperationOverlayng_OverlayNG) buildGraph_Collection(edges java.Collection) *OperationOverlayng_OverlayGraph {
+func (this *OperationOverlayng_OverlayNG) buildGraph_Collection(edges javaruntime.Collection) *OperationOverlayng_OverlayGraph {
 	var graph *OperationOverlayng_OverlayGraph = OperationOverlayng_OverlayGraph_new()
 	for jt0 := edges.Iterator(); jt0.HasNext(); {
 		var e *OperationOverlayng_Edge = OperationOverlayng_Edge_fromAny(jt0.Next())
@@ -250,12 +250,12 @@ func (this *OperationOverlayng_OverlayNG) labelGraph_OverlayGraph(graph *Operati
 }
 func (this *OperationOverlayng_OverlayNG) extractResult_int_OverlayGraph(opCode int32, graph *OperationOverlayng_OverlayGraph) *Geom_Geometry {
 	var isAllowMixedIntResult bool = (!this.isStrictMode)
-	var resultAreaEdges java.List = graph.GetResultAreaEdges()
+	var resultAreaEdges javaruntime.List = graph.GetResultAreaEdges()
 	var polyBuilder *OperationOverlayng_PolygonBuilder = OperationOverlayng_PolygonBuilder_new_List_GeometryFactory(resultAreaEdges, this.geomFact)
-	var resultPolyList java.List = polyBuilder.GetPolygons()
+	var resultPolyList javaruntime.List = polyBuilder.GetPolygons()
 	var hasResultAreaComponents bool = (resultPolyList.Size() > int32(0))
-	var resultLineList java.List = nil
-	var resultPointList java.List = nil
+	var resultLineList javaruntime.List = nil
+	var resultPointList javaruntime.List = nil
 	if !this.isAreaResultOnly {
 		var allowResultLines bool = ((((!hasResultAreaComponents) || isAllowMixedIntResult) || (opCode == int32(4))) || (opCode == int32(2)))
 		if allowResultLines {

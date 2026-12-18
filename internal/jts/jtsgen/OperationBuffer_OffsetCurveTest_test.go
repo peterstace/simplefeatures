@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -47,21 +47,21 @@ func OperationBuffer_OffsetCurveTest_downcast(p *Testjts_GeometryTestCase) *Oper
 		return nil
 	}
 	if p.jkind_ < 259 || p.jkind_ > 259 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.buffer.OffsetCurveTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.buffer.OffsetCurveTest"))
 	}
 	return (*OperationBuffer_OffsetCurveTest)(unsafe.Pointer(p))
 }
 
 const OperationBuffer_OffsetCurveTest_EQUALS_TOL float64 = float64(0.05)
 
-func OperationBuffer_OffsetCurveTest_new(name *java.String) *OperationBuffer_OffsetCurveTest {
+func OperationBuffer_OffsetCurveTest_new(name *javaruntime.String) *OperationBuffer_OffsetCurveTest {
 	this := &OperationBuffer_OffsetCurveTest{}
 	this.jkind_ = 259
 	this.JSetSelf(this)
 	this.OperationBuffer_OffsetCurveTest_init(name)
 	return this
 }
-func (this *OperationBuffer_OffsetCurveTest) OperationBuffer_OffsetCurveTest_init(name *java.String) {
+func (this *OperationBuffer_OffsetCurveTest) OperationBuffer_OffsetCurveTest_init(name *javaruntime.String) {
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *OperationBuffer_OffsetCurveTest) TestPoint() {
@@ -107,12 +107,12 @@ func (this *OperationBuffer_OffsetCurveTest) TestZigzagOneEndCurved1() {
 	this.checkOffsetCurve_String_double_String(jlit_3355, float64(int32(1)), jlit_3357)
 }
 func (this *OperationBuffer_OffsetCurveTest) TestAsymmetricU() {
-	var wkt *java.String = jlit_3358
+	var wkt *javaruntime.String = jlit_3358
 	this.checkOffsetCurve_String_double_String(wkt, float64(int32(1)), jlit_3359)
 	this.checkOffsetCurve_String_double_String(wkt, float64(int32(-1)), jlit_3360)
 }
 func (this *OperationBuffer_OffsetCurveTest) TestSymmetricU() {
-	var wkt *java.String = jlit_3361
+	var wkt *javaruntime.String = jlit_3361
 	this.checkOffsetCurve_String_double_String(wkt, float64(int32(1)), jlit_896)
 	this.checkOffsetCurve_String_double_String(wkt, float64(int32(-1)), jlit_3362)
 }
@@ -167,7 +167,7 @@ func (this *OperationBuffer_OffsetCurveTest) TestPolygonWithHole() {
 	this.checkOffsetCurve_String_double_String(jlit_3388, float64(int32(-10)), jlit_896)
 }
 func (this *OperationBuffer_OffsetCurveTest) TestJoined() {
-	var input *java.String = jlit_3390
+	var input *javaruntime.String = jlit_3390
 	this.checkOffsetCurveJoined_String_double_String(input, float64(int32(10)), jlit_3391)
 	this.checkOffsetCurveJoined_String_double_String(input, float64(int32(-10)), jlit_3392)
 }
@@ -211,13 +211,13 @@ func (this *OperationBuffer_OffsetCurveTest) TestPolygonJoinMitre() {
 func (this *OperationBuffer_OffsetCurveTest) TestSimplifyFactor() {
 	this.checkOffsetCurveSimplify_String_double_double_String_double(jlit_3415, float64(int32(-70)), float64(1.0e-4), jlit_3416, float64(1.0e-5))
 }
-func (this *OperationBuffer_OffsetCurveTest) checkOffsetCurve_String_double_String(wkt *java.String, distance float64, wktExpected *java.String) {
+func (this *OperationBuffer_OffsetCurveTest) checkOffsetCurve_String_double_String(wkt *javaruntime.String, distance float64, wktExpected *javaruntime.String) {
 	this.checkOffsetCurve_String_double_String_double(wkt, distance, wktExpected, float64(0.05))
 }
-func (this *OperationBuffer_OffsetCurveTest) checkOffsetCurve_String_double_int_int_double_String(wkt *java.String, distance float64, quadSegs int32, joinStyle int32, mitreLimit float64, wktExpected *java.String) {
+func (this *OperationBuffer_OffsetCurveTest) checkOffsetCurve_String_double_int_int_double_String(wkt *javaruntime.String, distance float64, quadSegs int32, joinStyle int32, mitreLimit float64, wktExpected *javaruntime.String) {
 	this.checkOffsetCurve_String_double_int_int_double_String_double(wkt, distance, quadSegs, joinStyle, mitreLimit, wktExpected, float64(0.05))
 }
-func (this *OperationBuffer_OffsetCurveTest) checkOffsetCurveJoined_String_double_String(wkt *java.String, distance float64, wktExpected *java.String) {
+func (this *OperationBuffer_OffsetCurveTest) checkOffsetCurveJoined_String_double_String(wkt *javaruntime.String, distance float64, wktExpected *javaruntime.String) {
 	var geom *Geom_Geometry = this.Read_String(wkt)
 	var result *Geom_Geometry = OperationBuffer_OffsetCurve_getCurveJoined(geom, distance)
 	if wktExpected == nil {
@@ -226,7 +226,7 @@ func (this *OperationBuffer_OffsetCurveTest) checkOffsetCurveJoined_String_doubl
 	var expected *Geom_Geometry = this.Read_String(wktExpected)
 	this.CheckEqual_Geometry_Geometry_double(expected, result, float64(0.05))
 }
-func (this *OperationBuffer_OffsetCurveTest) checkOffsetCurve_String_double_String_double(wkt *java.String, distance float64, wktExpected *java.String, tolerance float64) {
+func (this *OperationBuffer_OffsetCurveTest) checkOffsetCurve_String_double_String_double(wkt *javaruntime.String, distance float64, wktExpected *javaruntime.String, tolerance float64) {
 	var geom *Geom_Geometry = this.Read_String(wkt)
 	var result *Geom_Geometry = OperationBuffer_OffsetCurve_getCurve_Geometry_double(geom, distance)
 	if wktExpected == nil {
@@ -235,7 +235,7 @@ func (this *OperationBuffer_OffsetCurveTest) checkOffsetCurve_String_double_Stri
 	var expected *Geom_Geometry = this.Read_String(wktExpected)
 	this.CheckEqual_Geometry_Geometry_double(expected, result, tolerance)
 }
-func (this *OperationBuffer_OffsetCurveTest) checkOffsetCurve_String_double_int_int_double_String_double(wkt *java.String, distance float64, quadSegs int32, joinStyle int32, mitreLimit float64, wktExpected *java.String, tolerance float64) {
+func (this *OperationBuffer_OffsetCurveTest) checkOffsetCurve_String_double_int_int_double_String_double(wkt *javaruntime.String, distance float64, quadSegs int32, joinStyle int32, mitreLimit float64, wktExpected *javaruntime.String, tolerance float64) {
 	var geom *Geom_Geometry = this.Read_String(wkt)
 	var result *Geom_Geometry = OperationBuffer_OffsetCurve_getCurve_Geometry_double_int_int_double(geom, distance, quadSegs, joinStyle, mitreLimit)
 	if wktExpected == nil {
@@ -244,7 +244,7 @@ func (this *OperationBuffer_OffsetCurveTest) checkOffsetCurve_String_double_int_
 	var expected *Geom_Geometry = this.Read_String(wktExpected)
 	this.CheckEqual_Geometry_Geometry_double(expected, result, tolerance)
 }
-func (this *OperationBuffer_OffsetCurveTest) checkOffsetCurveSimplify_String_double_double_String_double(wkt *java.String, distance float64, simplifyFactor float64, wktExpected *java.String, tolerance float64) {
+func (this *OperationBuffer_OffsetCurveTest) checkOffsetCurveSimplify_String_double_double_String_double(wkt *javaruntime.String, distance float64, simplifyFactor float64, wktExpected *javaruntime.String, tolerance float64) {
 	var geom *Geom_Geometry = this.Read_String(wkt)
 	var params *OperationBuffer_BufferParameters = OperationBuffer_BufferParameters_new()
 	params.SetSimplifyFactor_double(simplifyFactor)

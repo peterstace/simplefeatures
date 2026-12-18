@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -50,7 +50,7 @@ func (this *Linearref_LocationIndexedLine) Linearref_LocationIndexedLine_init(li
 }
 func (this *Linearref_LocationIndexedLine) checkGeometryType() {
 	if !(Geom_LineString_isKind((*Geom_Geometry)(unsafe.Pointer(this.linearGeom))) || Geom_MultiLineString_isKind((*Geom_Geometry)(unsafe.Pointer(this.linearGeom)))) {
-		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_241)))
+		panic(javaruntime.Ref(javaruntime.IllegalArgumentException_new_String(jlit_241)))
 	}
 }
 func (this *Linearref_LocationIndexedLine) ExtractPoint_LinearLocation(index *Linearref_LinearLocation) *Geom_Coordinate {

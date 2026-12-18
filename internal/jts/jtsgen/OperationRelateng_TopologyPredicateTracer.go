@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.operation.relateng.TopologyPredicateTracer
@@ -45,7 +45,7 @@ func (this *OperationRelateng_TopologyPredicateTracer) OperationRelateng_Topolog
 
 }
 func OperationRelateng_TopologyPredicateTracer_trace(pred OperationRelateng_TopologyPredicate) OperationRelateng_TopologyPredicate {
-	return java.AnyTo[OperationRelateng_TopologyPredicate](java.Ref(OperationRelateng_TopologyPredicateTracer_PredicateTracer_new(pred)))
+	return javaruntime.AnyTo[OperationRelateng_TopologyPredicate](javaruntime.Ref(OperationRelateng_TopologyPredicateTracer_PredicateTracer_new(pred)))
 }
 
 // org.locationtech.jts.operation.relateng.TopologyPredicateTracer$PredicateTracer
@@ -90,7 +90,7 @@ func (this *OperationRelateng_TopologyPredicateTracer_PredicateTracer) Operation
 
 	this.pred = pred
 }
-func (this *OperationRelateng_TopologyPredicateTracer_PredicateTracer) Name() *java.String {
+func (this *OperationRelateng_TopologyPredicateTracer_PredicateTracer) Name() *javaruntime.String {
 	return this.pred.Name()
 }
 func (this *OperationRelateng_TopologyPredicateTracer_PredicateTracer) RequireSelfNoding() bool {
@@ -114,13 +114,13 @@ func (this *OperationRelateng_TopologyPredicateTracer_PredicateTracer) Init_Enve
 	this.checkValue_String(jlit_378)
 }
 func (this *OperationRelateng_TopologyPredicateTracer_PredicateTracer) UpdateDimension_int_int_int(locA int32, locB int32, dimension int32) {
-	var desc *java.String = java.Concat(jlit_160, java.StrOfChar(Geom_Location_toLocationSymbol(locA)), jlit_334, java.StrOfChar(Geom_Location_toLocationSymbol(locB)), jlit_379, java.StrOfInt(int32(dimension)))
-	var ind *java.String = jlit_141
+	var desc *javaruntime.String = javaruntime.Concat(jlit_160, javaruntime.StrOfChar(Geom_Location_toLocationSymbol(locA)), jlit_334, javaruntime.StrOfChar(Geom_Location_toLocationSymbol(locB)), jlit_379, javaruntime.StrOfInt(int32(dimension)))
+	var ind *javaruntime.String = jlit_141
 	var isChanged bool = this.isDimChanged_int_int_int(locA, locB, dimension)
 	if isChanged {
 		ind = jlit_380
 	}
-	java.System_out.Println_String(java.Concat(desc, ind))
+	javaruntime.System_out.Println_String(javaruntime.Concat(desc, ind))
 	this.pred.UpdateDimension_int_int_int(locA, locB, dimension)
 	if isChanged {
 		this.checkValue_String(jlit_381)
@@ -132,9 +132,9 @@ func (this *OperationRelateng_TopologyPredicateTracer_PredicateTracer) isDimChan
 	}
 	return false
 }
-func (this *OperationRelateng_TopologyPredicateTracer_PredicateTracer) checkValue_String(source *java.String) {
+func (this *OperationRelateng_TopologyPredicateTracer_PredicateTracer) checkValue_String(source *javaruntime.String) {
 	if this.pred.IsKnown() {
-		java.System_out.Println_String(java.Concat(this.Name(), jlit_382, java.StrOfBool(this.pred.Value()), jlit_383, source))
+		javaruntime.System_out.Println_String(javaruntime.Concat(this.Name(), jlit_382, javaruntime.StrOfBool(this.pred.Value()), jlit_383, source))
 	}
 }
 func (this *OperationRelateng_TopologyPredicateTracer_PredicateTracer) Finish() {
@@ -146,8 +146,8 @@ func (this *OperationRelateng_TopologyPredicateTracer_PredicateTracer) IsKnown()
 func (this *OperationRelateng_TopologyPredicateTracer_PredicateTracer) Value() bool {
 	return this.pred.Value()
 }
-func (this *OperationRelateng_TopologyPredicateTracer_PredicateTracer) ToString() *java.String {
-	return java.Object_ToString(this.pred)
+func (this *OperationRelateng_TopologyPredicateTracer_PredicateTracer) ToString() *javaruntime.String {
+	return javaruntime.Object_ToString(this.pred)
 }
 func (this *OperationRelateng_TopologyPredicateTracer_PredicateTracer) JIface_OperationRelateng_TopologyPredicate() {
 }

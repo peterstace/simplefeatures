@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -47,7 +47,7 @@ func (this *Geom_Quadrant) Geom_Quadrant_init() {
 }
 func Geom_Quadrant_quadrant_double_double(dx float64, dy float64) int32 {
 	if (dx == float64(0.0)) && (dy == float64(0.0)) {
-		panic(java.Ref(java.IllegalArgumentException_new_String(java.Concat(jlit_103, java.StrOfDouble(dx), jlit_47, java.StrOfDouble(dy), jlit_104))))
+		panic(javaruntime.Ref(javaruntime.IllegalArgumentException_new_String(javaruntime.Concat(jlit_103, javaruntime.StrOfDouble(dx), jlit_47, javaruntime.StrOfDouble(dy), jlit_104))))
 	}
 	if dx >= float64(0.0) {
 		if dy >= float64(0.0) {
@@ -66,7 +66,7 @@ func Geom_Quadrant_quadrant_double_double(dx float64, dy float64) int32 {
 }
 func Geom_Quadrant_quadrant_Coordinate_Coordinate(p0 *Geom_Coordinate, p1 *Geom_Coordinate) int32 {
 	if (p1.x == p0.x) && (p1.y == p0.y) {
-		panic(java.Ref(java.IllegalArgumentException_new_String(java.Concat(jlit_105, java.StrOfObject(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(p0))))))))
+		panic(javaruntime.Ref(javaruntime.IllegalArgumentException_new_String(javaruntime.Concat(jlit_105, javaruntime.StrOfObject(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(p0))))))))
 	}
 	if p1.x >= p0.x {
 		if p1.y >= p0.y {

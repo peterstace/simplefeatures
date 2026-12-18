@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -42,7 +42,7 @@ func Geomgraph_NodeFactory_downcast(p *Geomgraph_NodeFactory) *Geomgraph_NodeFac
 		return nil
 	}
 	if p.jkind_ < 107 || p.jkind_ > 110 {
-		panic(java.ClassCastError(Geomgraph_NodeFactory_toAny(p), "org.locationtech.jts.geomgraph.NodeFactory"))
+		panic(javaruntime.ClassCastError(Geomgraph_NodeFactory_toAny(p), "org.locationtech.jts.geomgraph.NodeFactory"))
 	}
 	return (*Geomgraph_NodeFactory)(unsafe.Pointer(p))
 }

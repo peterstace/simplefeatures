@@ -3,14 +3,14 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.noding.SegmentStringDissolver
 type Noding_SegmentStringDissolver struct {
 	jhash_ int32
 	merger Noding_SegmentStringDissolver_SegmentStringMerger
-	ocaMap java.Map
+	ocaMap javaruntime.Map
 }
 
 func (this *Noding_SegmentStringDissolver) JClass_Noding_SegmentStringDissolver() *Noding_SegmentStringDissolver {
@@ -44,7 +44,7 @@ func Noding_SegmentStringDissolver_new_SegmentStringMerger(merger Noding_Segment
 	return this
 }
 func (this *Noding_SegmentStringDissolver) Noding_SegmentStringDissolver_init_SegmentStringMerger(merger Noding_SegmentStringDissolver_SegmentStringMerger) {
-	this.ocaMap = java.AnyTo[java.Map](java.Ref(java.TreeMap_new()))
+	this.ocaMap = javaruntime.AnyTo[javaruntime.Map](javaruntime.Ref(javaruntime.TreeMap_new()))
 
 	this.merger = merger
 }
@@ -54,19 +54,19 @@ func Noding_SegmentStringDissolver_new() *Noding_SegmentStringDissolver {
 	return this
 }
 func (this *Noding_SegmentStringDissolver) Noding_SegmentStringDissolver_init() {
-	this.ocaMap = java.AnyTo[java.Map](java.Ref(java.TreeMap_new()))
+	this.ocaMap = javaruntime.AnyTo[javaruntime.Map](javaruntime.Ref(javaruntime.TreeMap_new()))
 	this.Noding_SegmentStringDissolver_init_SegmentStringMerger(nil)
 }
-func (this *Noding_SegmentStringDissolver) Dissolve_Collection(segStrings java.Collection) {
+func (this *Noding_SegmentStringDissolver) Dissolve_Collection(segStrings javaruntime.Collection) {
 	{
-		var i java.Iterator = segStrings.Iterator()
+		var i javaruntime.Iterator = segStrings.Iterator()
 		for i.HasNext() {
-			this.Dissolve_SegmentString(java.AnyTo[Noding_SegmentString](i.Next()))
+			this.Dissolve_SegmentString(javaruntime.AnyTo[Noding_SegmentString](i.Next()))
 		}
 	}
 }
 func (this *Noding_SegmentStringDissolver) add_OrientedCoordinateArray_SegmentString(oca *Noding_OrientedCoordinateArray, segString Noding_SegmentString) {
-	this.ocaMap.Put_Object_Object(java.Ref(oca), segString)
+	this.ocaMap.Put_Object_Object(javaruntime.Ref(oca), segString)
 }
 func (this *Noding_SegmentStringDissolver) Dissolve_SegmentString(segString Noding_SegmentString) {
 	var oca *Noding_OrientedCoordinateArray = Noding_OrientedCoordinateArray_new(segString.GetCoordinates())
@@ -81,10 +81,10 @@ func (this *Noding_SegmentStringDissolver) Dissolve_SegmentString(segString Nodi
 	}
 }
 func (this *Noding_SegmentStringDissolver) findMatching_OrientedCoordinateArray_SegmentString(oca *Noding_OrientedCoordinateArray, segString Noding_SegmentString) Noding_SegmentString {
-	var matchSS Noding_SegmentString = java.AnyTo[Noding_SegmentString](this.ocaMap.Get_Object(java.Ref(oca)))
+	var matchSS Noding_SegmentString = javaruntime.AnyTo[Noding_SegmentString](this.ocaMap.Get_Object(javaruntime.Ref(oca)))
 	return matchSS
 }
-func (this *Noding_SegmentStringDissolver) GetDissolved() java.Collection {
+func (this *Noding_SegmentStringDissolver) GetDissolved() javaruntime.Collection {
 	return this.ocaMap.Values()
 }
 

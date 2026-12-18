@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -40,7 +40,7 @@ func Geomgraph_Node_downcast(p *Geomgraph_GraphComponent) *Geomgraph_Node {
 		return nil
 	}
 	if p.jkind_ < 105 || p.jkind_ > 106 {
-		panic(java.ClassCastError(Geomgraph_GraphComponent_toAny(p), "org.locationtech.jts.geomgraph.Node"))
+		panic(javaruntime.ClassCastError(Geomgraph_GraphComponent_toAny(p), "org.locationtech.jts.geomgraph.Node"))
 	}
 	return (*Geomgraph_Node)(unsafe.Pointer(p))
 }
@@ -64,7 +64,7 @@ func (this *Geomgraph_Node) GetEdges() *Geomgraph_EdgeEndStar {
 }
 func (this *Geomgraph_Node) IsIncidentEdgeInResult() bool {
 	{
-		var it java.Iterator = this.GetEdges().GetEdges().Iterator()
+		var it javaruntime.Iterator = this.GetEdges().GetEdges().Iterator()
 		for it.HasNext() {
 			var de *Geomgraph_DirectedEdge = Geomgraph_DirectedEdge_fromAny(it.Next())
 			if de.GetEdge_impl().IsInResult() {
@@ -137,9 +137,9 @@ func (this *Geomgraph_Node) ComputeMergedLocation_Label_int(label2 *Geomgraph_La
 	}
 	return loc
 }
-func (this *Geomgraph_Node) Print_PrintStream(out *java.PrintStream) {
-	out.Println_String(java.Concat(jlit_162, java.StrOfObject(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(this.coord)))), jlit_163, java.StrOfObject(java.Ref(this.label.Load()))))
+func (this *Geomgraph_Node) Print_PrintStream(out *javaruntime.PrintStream) {
+	out.Println_String(javaruntime.Concat(jlit_162, javaruntime.StrOfObject(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(this.coord)))), jlit_163, javaruntime.StrOfObject(javaruntime.Ref(this.label.Load()))))
 }
-func (this *Geomgraph_Node) ToString_impl() *java.String {
-	return java.Concat(jlit_164, java.StrOfDouble(this.coord.x), jlit_47, java.StrOfDouble(this.coord.y), jlit_48)
+func (this *Geomgraph_Node) ToString_impl() *javaruntime.String {
+	return javaruntime.Concat(jlit_164, javaruntime.StrOfDouble(this.coord.x), jlit_47, javaruntime.StrOfDouble(this.coord.y), jlit_48)
 }

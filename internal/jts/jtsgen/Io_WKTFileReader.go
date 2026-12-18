@@ -3,15 +3,15 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
 // org.locationtech.jts.io.WKTFileReader
 type Io_WKTFileReader struct {
 	jhash_          int32
-	file            *java.File
-	reader          *java.Reader
+	file            *javaruntime.File
+	reader          *javaruntime.Reader
 	wktReader       *Io_WKTReader
 	count           int32
 	limit           int32
@@ -38,12 +38,12 @@ func Io_WKTFileReader_isInstance(o any) bool {
 	_, ok := o.(interface{ JClass_Io_WKTFileReader() *Io_WKTFileReader })
 	return ok
 }
-func Io_WKTFileReader_new_File_WKTReader(file *java.File, wktReader *Io_WKTReader) *Io_WKTFileReader {
+func Io_WKTFileReader_new_File_WKTReader(file *javaruntime.File, wktReader *Io_WKTReader) *Io_WKTFileReader {
 	this := &Io_WKTFileReader{}
 	this.Io_WKTFileReader_init_File_WKTReader(file, wktReader)
 	return this
 }
-func (this *Io_WKTFileReader) Io_WKTFileReader_init_File_WKTReader(file *java.File, wktReader *Io_WKTReader) {
+func (this *Io_WKTFileReader) Io_WKTFileReader_init_File_WKTReader(file *javaruntime.File, wktReader *Io_WKTReader) {
 	this.file = nil
 	this.count = int32(0)
 	this.limit = int32(-1)
@@ -53,25 +53,25 @@ func (this *Io_WKTFileReader) Io_WKTFileReader_init_File_WKTReader(file *java.Fi
 	this.file = file
 	this.wktReader = wktReader
 }
-func Io_WKTFileReader_new_String_WKTReader(filename *java.String, wktReader *Io_WKTReader) *Io_WKTFileReader {
+func Io_WKTFileReader_new_String_WKTReader(filename *javaruntime.String, wktReader *Io_WKTReader) *Io_WKTFileReader {
 	this := &Io_WKTFileReader{}
 	this.Io_WKTFileReader_init_String_WKTReader(filename, wktReader)
 	return this
 }
-func (this *Io_WKTFileReader) Io_WKTFileReader_init_String_WKTReader(filename *java.String, wktReader *Io_WKTReader) {
+func (this *Io_WKTFileReader) Io_WKTFileReader_init_String_WKTReader(filename *javaruntime.String, wktReader *Io_WKTReader) {
 	this.file = nil
 	this.count = int32(0)
 	this.limit = int32(-1)
 	this.offset = int32(0)
 	this.isStrictParsing = true
-	this.Io_WKTFileReader_init_File_WKTReader(java.File_new_String(filename), wktReader)
+	this.Io_WKTFileReader_init_File_WKTReader(javaruntime.File_new_String(filename), wktReader)
 }
-func Io_WKTFileReader_new_Reader_WKTReader(reader *java.Reader, wktReader *Io_WKTReader) *Io_WKTFileReader {
+func Io_WKTFileReader_new_Reader_WKTReader(reader *javaruntime.Reader, wktReader *Io_WKTReader) *Io_WKTFileReader {
 	this := &Io_WKTFileReader{}
 	this.Io_WKTFileReader_init_Reader_WKTReader(reader, wktReader)
 	return this
 }
-func (this *Io_WKTFileReader) Io_WKTFileReader_init_Reader_WKTReader(reader *java.Reader, wktReader *Io_WKTReader) {
+func (this *Io_WKTFileReader) Io_WKTFileReader_init_Reader_WKTReader(reader *javaruntime.Reader, wktReader *Io_WKTReader) {
 	this.file = nil
 	this.count = int32(0)
 	this.limit = int32(-1)
@@ -90,18 +90,18 @@ func (this *Io_WKTFileReader) SetStrictParsing_boolean(isStrict bool) {
 func (this *Io_WKTFileReader) SetOffset_int(offset int32) {
 	this.offset = offset
 }
-func (this *Io_WKTFileReader) Read() java.List {
-	var jret java.List
+func (this *Io_WKTFileReader) Read() javaruntime.List {
+	var jret javaruntime.List
 	_ = jret
-	var inputReader *java.Reader
+	var inputReader *javaruntime.Reader
 	if this.file != nil {
-		inputReader = (*java.Reader)(unsafe.Pointer(java.FileReader_new_File(this.file)))
+		inputReader = (*javaruntime.Reader)(unsafe.Pointer(javaruntime.FileReader_new_File(this.file)))
 	} else {
 		inputReader = this.reader
 	}
 	this.count = int32(0)
-	var bufferedReader *java.BufferedReader = java.BufferedReader_new_Reader(inputReader)
-	if jf := java.TryResource(func() int {
+	var bufferedReader *javaruntime.BufferedReader = javaruntime.BufferedReader_new_Reader(inputReader)
+	if jf := javaruntime.TryResource(func() int {
 		{
 			jret = this.read_BufferedReader(bufferedReader)
 			return 1
@@ -118,11 +118,11 @@ func (this *Io_WKTFileReader) Read() java.List {
 	}
 	panic("unreachable")
 }
-func (this *Io_WKTFileReader) read_BufferedReader(bufferedReader *java.BufferedReader) java.List {
-	var jret java.List
+func (this *Io_WKTFileReader) read_BufferedReader(bufferedReader *javaruntime.BufferedReader) javaruntime.List {
+	var jret javaruntime.List
 	_ = jret
-	var geoms java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
-	java.Try(func() int {
+	var geoms javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
+	javaruntime.Try(func() int {
 		{
 			this.read_BufferedReader_List(bufferedReader, geoms)
 		}
@@ -132,7 +132,7 @@ func (this *Io_WKTFileReader) read_BufferedReader(bufferedReader *java.BufferedR
 			var ex *Io_ParseException = Io_ParseException_fromAny(jex)
 			{
 				if this.isStrictParsing || (geoms.Size() == int32(0)) {
-					panic(java.Ref(ex))
+					panic(javaruntime.Ref(ex))
 				}
 			}
 			return 0, true
@@ -141,16 +141,16 @@ func (this *Io_WKTFileReader) read_BufferedReader(bufferedReader *java.BufferedR
 	}, nil)
 	return geoms
 }
-func (this *Io_WKTFileReader) read_BufferedReader_List(bufferedReader *java.BufferedReader, geoms java.List) {
+func (this *Io_WKTFileReader) read_BufferedReader_List(bufferedReader *javaruntime.BufferedReader, geoms javaruntime.List) {
 	for (!this.isAtEndOfFile_BufferedReader(bufferedReader)) && (!this.isAtLimit_List(geoms)) {
-		var g *Geom_Geometry = this.wktReader.Read_Reader((*java.Reader)(unsafe.Pointer(bufferedReader)))
+		var g *Geom_Geometry = this.wktReader.Read_Reader((*javaruntime.Reader)(unsafe.Pointer(bufferedReader)))
 		if this.count >= this.offset {
 			geoms.Add_Object(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(g))))
 		}
 		this.count++
 	}
 }
-func (this *Io_WKTFileReader) isAtLimit_List(geoms java.List) bool {
+func (this *Io_WKTFileReader) isAtLimit_List(geoms javaruntime.List) bool {
 	if this.limit < int32(0) {
 		return false
 	}
@@ -159,9 +159,9 @@ func (this *Io_WKTFileReader) isAtLimit_List(geoms java.List) bool {
 	}
 	return true
 }
-func (this *Io_WKTFileReader) isAtEndOfFile_BufferedReader(bufferedReader *java.BufferedReader) bool {
+func (this *Io_WKTFileReader) isAtEndOfFile_BufferedReader(bufferedReader *javaruntime.BufferedReader) bool {
 	var ch int32
-	for jfirst := true; jfirst || (java.Character_isWhitespace_int(ch)); jfirst = false {
+	for jfirst := true; jfirst || (javaruntime.Character_isWhitespace_int(ch)); jfirst = false {
 		bufferedReader.Mark_int(int32(1))
 		ch = bufferedReader.Read()
 		if ch < int32(0) {

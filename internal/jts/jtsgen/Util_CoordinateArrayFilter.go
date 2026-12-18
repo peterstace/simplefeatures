@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.util.CoordinateArrayFilter
@@ -53,6 +53,6 @@ func (this *Util_CoordinateArrayFilter) GetCoordinates() []*Geom_Coordinate {
 	return this.pts
 }
 func (this *Util_CoordinateArrayFilter) Filter_Coordinate(coord *Geom_Coordinate) {
-	this.pts[java.PostInc(&this.n)] = coord
+	this.pts[javaruntime.PostInc(&this.n)] = coord
 }
 func (this *Util_CoordinateArrayFilter) JIface_Geom_CoordinateFilter() {}

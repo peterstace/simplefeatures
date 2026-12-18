@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -46,7 +46,7 @@ func OperationBuffer_BufferNodeFactory_downcast(p *Geomgraph_NodeFactory) *Opera
 		return nil
 	}
 	if p.jkind_ < 108 || p.jkind_ > 108 {
-		panic(java.ClassCastError(Geomgraph_NodeFactory_toAny(p), "org.locationtech.jts.operation.buffer.BufferNodeFactory"))
+		panic(javaruntime.ClassCastError(Geomgraph_NodeFactory_toAny(p), "org.locationtech.jts.operation.buffer.BufferNodeFactory"))
 	}
 	return (*OperationBuffer_BufferNodeFactory)(unsafe.Pointer(p))
 }

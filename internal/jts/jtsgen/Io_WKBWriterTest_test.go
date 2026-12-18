@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -35,18 +35,18 @@ func Io_WKBWriterTest_downcast(p *Testjts_GeometryTestCase) *Io_WKBWriterTest {
 		return nil
 	}
 	if p.jkind_ < 247 || p.jkind_ > 247 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.io.WKBWriterTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.io.WKBWriterTest"))
 	}
 	return (*Io_WKBWriterTest)(unsafe.Pointer(p))
 }
-func Io_WKBWriterTest_new(name *java.String) *Io_WKBWriterTest {
+func Io_WKBWriterTest_new(name *javaruntime.String) *Io_WKBWriterTest {
 	this := &Io_WKBWriterTest{}
 	this.jkind_ = 247
 	this.JSetSelf(this)
 	this.Io_WKBWriterTest_init(name)
 	return this
 }
-func (this *Io_WKBWriterTest) Io_WKBWriterTest_init(name *java.String) {
+func (this *Io_WKBWriterTest) Io_WKBWriterTest_init(name *javaruntime.String) {
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *Io_WKBWriterTest) TestSRID() {
@@ -119,10 +119,10 @@ func (this *Io_WKBWriterTest) TestWkbLineStringZM() {
 	junit.TestCase_assertEquals_Object_Object(any(float64(7.0)), any(float64(lineZMRead.GetPointN_int(int32(1)).GetCoordinate_impl().GetZ())))
 	junit.TestCase_assertEquals_Object_Object(any(float64(8.0)), any(float64(lineZMRead.GetPointN_int(int32(1)).GetCoordinate_impl().GetM())))
 }
-func (this *Io_WKBWriterTest) CheckWKB_String_int_String(wkt *java.String, dimension int32, expectedWKBHex *java.String) {
+func (this *Io_WKBWriterTest) CheckWKB_String_int_String(wkt *javaruntime.String, dimension int32, expectedWKBHex *javaruntime.String) {
 	this.CheckWKB_String_int_int_int_String(wkt, dimension, int32(2), int32(-1), expectedWKBHex)
 }
-func (this *Io_WKBWriterTest) CheckWKB_String_int_int_int_String(wkt *java.String, dimension int32, byteOrder int32, srid int32, expectedWKBHex *java.String) {
+func (this *Io_WKBWriterTest) CheckWKB_String_int_int_int_String(wkt *javaruntime.String, dimension int32, byteOrder int32, srid int32, expectedWKBHex *javaruntime.String) {
 	var geom *Geom_Geometry = this.Read_String(wkt)
 	var includeSRID bool = false
 	if srid >= int32(0) {
@@ -131,7 +131,7 @@ func (this *Io_WKBWriterTest) CheckWKB_String_int_int_int_String(wkt *java.Strin
 	}
 	var wkbWriter *Io_WKBWriter = Io_WKBWriter_new_int_int_boolean(dimension, byteOrder, includeSRID)
 	var wkb []int8 = wkbWriter.Write_Geometry(geom)
-	var wkbHex *java.String = Io_WKBWriter_toHex(wkb)
+	var wkbHex *javaruntime.String = Io_WKBWriter_toHex(wkb)
 	junit.TestCase_assertEquals_String_String(expectedWKBHex, wkbHex)
 }
 func TestIo_WKBWriterTest_testGeometryCollection(t *testing.T) {

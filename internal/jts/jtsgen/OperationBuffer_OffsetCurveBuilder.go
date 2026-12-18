@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.operation.buffer.OffsetCurveBuilder
@@ -68,7 +68,7 @@ func (this *OperationBuffer_OffsetCurveBuilder) GetLineCurve_CoordinateArr_doubl
 	if this.IsLineOffsetEmpty_double(distance) {
 		return nil
 	}
-	var posDistance float64 = java.Math_abs_double(distance)
+	var posDistance float64 = javaruntime.Math_abs_double(distance)
 	var segGen *OperationBuffer_OffsetSegmentGenerator = this.getSegGen_double(posDistance)
 	if int32(len(inputPts)) <= int32(1) {
 		this.computePointCurve_Coordinate_OffsetSegmentGenerator(inputPts[int32(0)], segGen)
@@ -110,7 +110,7 @@ func (this *OperationBuffer_OffsetCurveBuilder) GetOffsetCurve_CoordinateArr_dou
 		return nil
 	}
 	var isRightSide bool = (distance < float64(0.0))
-	var posDistance float64 = java.Math_abs_double(distance)
+	var posDistance float64 = javaruntime.Math_abs_double(distance)
 	var segGen *OperationBuffer_OffsetSegmentGenerator = this.getSegGen_double(posDistance)
 	if int32(len(inputPts)) <= int32(1) {
 		this.computePointCurve_Coordinate_OffsetSegmentGenerator(inputPts[int32(0)], segGen)
@@ -196,7 +196,7 @@ func (this *OperationBuffer_OffsetCurveBuilder) computeSingleSidedBufferCurve_Co
 	segGen.CloseRing()
 }
 func (this *OperationBuffer_OffsetCurveBuilder) computeOffsetCurve_CoordinateArr_boolean_OffsetSegmentGenerator(inputPts []*Geom_Coordinate, isRightSide bool, segGen *OperationBuffer_OffsetSegmentGenerator) {
-	var distTol float64 = this.simplifyTolerance_double(java.Math_abs_double(this.distance))
+	var distTol float64 = this.simplifyTolerance_double(javaruntime.Math_abs_double(this.distance))
 	if isRightSide {
 		var simp2 []*Geom_Coordinate = OperationBuffer_BufferInputLineSimplifier_simplify(inputPts, (-(distTol)))
 		var n2 int32 = (int32(len(simp2)) - int32(1))

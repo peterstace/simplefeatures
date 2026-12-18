@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -49,7 +49,7 @@ func TriangulateQuadedge_Vertex_downcast(p *TriangulateQuadedge_Vertex) *Triangu
 		return nil
 	}
 	if p.jkind_ < 325 || p.jkind_ > 326 {
-		panic(java.ClassCastError(TriangulateQuadedge_Vertex_toAny(p), "org.locationtech.jts.triangulate.quadedge.Vertex"))
+		panic(javaruntime.ClassCastError(TriangulateQuadedge_Vertex_toAny(p), "org.locationtech.jts.triangulate.quadedge.Vertex"))
 	}
 	return (*TriangulateQuadedge_Vertex)(unsafe.Pointer(p))
 }
@@ -142,8 +142,8 @@ func (this *TriangulateQuadedge_Vertex) SetZ_double(_z float64) {
 func (this *TriangulateQuadedge_Vertex) GetCoordinate() *Geom_Coordinate {
 	return this.p
 }
-func (this *TriangulateQuadedge_Vertex) ToString() *java.String {
-	return java.Concat(jlit_428, java.StrOfDouble(this.p.x), jlit_2, java.StrOfDouble(this.p.y), jlit_48)
+func (this *TriangulateQuadedge_Vertex) ToString() *javaruntime.String {
+	return javaruntime.Concat(jlit_428, javaruntime.StrOfDouble(this.p.x), jlit_2, javaruntime.StrOfDouble(this.p.y), jlit_48)
 }
 func (this *TriangulateQuadedge_Vertex) Equals_Vertex(_x *TriangulateQuadedge_Vertex) bool {
 	if (this.p.x == _x.GetX()) && (this.p.y == _x.GetY()) {
@@ -227,7 +227,7 @@ func (this *TriangulateQuadedge_Vertex) bisector_Vertex_Vertex(a *TriangulateQua
 	return Algorithm_HCoordinate_new_HCoordinate_HCoordinate(l1, l2)
 }
 func (this *TriangulateQuadedge_Vertex) distance_Vertex_Vertex(v1 *TriangulateQuadedge_Vertex, v2 *TriangulateQuadedge_Vertex) float64 {
-	return java.Math_sqrt((java.Math_pow((v2.GetX()-v1.GetX()), float64(2.0)) + java.Math_pow((v2.GetY()-v1.GetY()), float64(2.0))))
+	return javaruntime.Math_sqrt((javaruntime.Math_pow((v2.GetX()-v1.GetX()), float64(2.0)) + javaruntime.Math_pow((v2.GetY()-v1.GetY()), float64(2.0))))
 }
 func (this *TriangulateQuadedge_Vertex) CircumRadiusRatio_Vertex_Vertex(b *TriangulateQuadedge_Vertex, c *TriangulateQuadedge_Vertex) float64 {
 	var x *TriangulateQuadedge_Vertex = this.CircleCenter_Vertex_Vertex(b, c)
@@ -257,7 +257,7 @@ func (this *TriangulateQuadedge_Vertex) CircleCenter_Vertex_Vertex(b *Triangulat
 	var cbc *Algorithm_HCoordinate = this.bisector_Vertex_Vertex(b, c)
 	var hcc *Algorithm_HCoordinate = Algorithm_HCoordinate_new_HCoordinate_HCoordinate(cab, cbc)
 	var cc *TriangulateQuadedge_Vertex = nil
-	java.Try(func() int {
+	javaruntime.Try(func() int {
 		{
 			cc = TriangulateQuadedge_Vertex_new_double_double(hcc.GetX(), hcc.GetY())
 		}

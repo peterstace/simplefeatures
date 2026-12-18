@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"sync"
 	"unsafe"
 )
@@ -15,7 +15,7 @@ type IndexStrtree_AbstractSTRtree struct {
 	jmon_          sync.Mutex
 	root           *IndexStrtree_AbstractNode
 	built          bool
-	itemBoundables *java.ArrayList
+	itemBoundables *javaruntime.ArrayList
 	nodeCapacity   int32
 }
 
@@ -49,7 +49,7 @@ func IndexStrtree_AbstractSTRtree_downcast(p *IndexStrtree_AbstractSTRtree) *Ind
 		return nil
 	}
 	if p.jkind_ < 132 || p.jkind_ > 136 {
-		panic(java.ClassCastError(IndexStrtree_AbstractSTRtree_toAny(p), "org.locationtech.jts.index.strtree.AbstractSTRtree"))
+		panic(javaruntime.ClassCastError(IndexStrtree_AbstractSTRtree_toAny(p), "org.locationtech.jts.index.strtree.AbstractSTRtree"))
 	}
 	return (*IndexStrtree_AbstractSTRtree)(unsafe.Pointer(p))
 }
@@ -78,27 +78,27 @@ const IndexStrtree_AbstractSTRtree_DEFAULT_NODE_CAPACITY int32 = int32(10)
 
 func (this *IndexStrtree_AbstractSTRtree) IndexStrtree_AbstractSTRtree_init() {
 	this.built = false
-	this.itemBoundables = java.ArrayList_new()
+	this.itemBoundables = javaruntime.ArrayList_new()
 	this.IndexStrtree_AbstractSTRtree_init_int(int32(10))
 }
 func (this *IndexStrtree_AbstractSTRtree) IndexStrtree_AbstractSTRtree_init_int(nodeCapacity int32) {
 	this.built = false
-	this.itemBoundables = java.ArrayList_new()
+	this.itemBoundables = javaruntime.ArrayList_new()
 
 	Util_Assert_isTrue_boolean_String((nodeCapacity > int32(1)), jlit_175)
 	this.nodeCapacity = nodeCapacity
 }
 func (this *IndexStrtree_AbstractSTRtree) IndexStrtree_AbstractSTRtree_init_int_AbstractNode(nodeCapacity int32, root *IndexStrtree_AbstractNode) {
 	this.built = false
-	this.itemBoundables = java.ArrayList_new()
+	this.itemBoundables = javaruntime.ArrayList_new()
 	this.IndexStrtree_AbstractSTRtree_init_int(nodeCapacity)
 	this.built = true
 	this.root = root
 	this.itemBoundables = nil
 }
-func (this *IndexStrtree_AbstractSTRtree) IndexStrtree_AbstractSTRtree_init_int_ArrayList(nodeCapacity int32, itemBoundables *java.ArrayList) {
+func (this *IndexStrtree_AbstractSTRtree) IndexStrtree_AbstractSTRtree_init_int_ArrayList(nodeCapacity int32, itemBoundables *javaruntime.ArrayList) {
 	this.built = false
-	this.itemBoundables = java.ArrayList_new()
+	this.itemBoundables = javaruntime.ArrayList_new()
 	this.IndexStrtree_AbstractSTRtree_init_int(nodeCapacity)
 	this.itemBoundables = itemBoundables
 }
@@ -125,35 +125,35 @@ func (this *IndexStrtree_AbstractSTRtree) Build() {
 		if this.itemBoundables.IsEmpty() {
 			return this.CreateNode_int(int32(0))
 		}
-		return this.createHigherLevels_List_int(java.AnyTo[java.List](java.Ref(this.itemBoundables)), int32(-1))
+		return this.createHigherLevels_List_int(javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(this.itemBoundables)), int32(-1))
 	}()
 	this.itemBoundables = nil
 	this.built = true
 }
-func (this *IndexStrtree_AbstractSTRtree) CreateParentBoundables_List_int_impl(childBoundables java.List, newLevel int32) java.List {
+func (this *IndexStrtree_AbstractSTRtree) CreateParentBoundables_List_int_impl(childBoundables javaruntime.List, newLevel int32) javaruntime.List {
 	Util_Assert_isTrue_boolean((!childBoundables.IsEmpty()))
-	var parentBoundables *java.ArrayList = java.ArrayList_new()
+	var parentBoundables *javaruntime.ArrayList = javaruntime.ArrayList_new()
 	parentBoundables.Add_Object(IndexStrtree_AbstractNode_toAny((*IndexStrtree_AbstractNode)(unsafe.Pointer(this.CreateNode_int(newLevel)))))
-	var sortedChildBoundables *java.ArrayList = java.ArrayList_new_Collection(java.AnyTo[java.Collection](childBoundables))
-	java.Collections_sort_List_Comparator(java.AnyTo[java.List](java.Ref(sortedChildBoundables)), this.GetComparator())
+	var sortedChildBoundables *javaruntime.ArrayList = javaruntime.ArrayList_new_Collection(javaruntime.AnyTo[javaruntime.Collection](childBoundables))
+	javaruntime.Collections_sort_List_Comparator(javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(sortedChildBoundables)), this.GetComparator())
 	{
-		var i java.Iterator = sortedChildBoundables.Iterator()
+		var i javaruntime.Iterator = sortedChildBoundables.Iterator()
 		for i.HasNext() {
-			var childBoundable IndexStrtree_Boundable = java.AnyTo[IndexStrtree_Boundable](i.Next())
-			if this.LastNode_List(java.AnyTo[java.List](java.Ref(parentBoundables))).GetChildBoundables().Size() == this.GetNodeCapacity() {
+			var childBoundable IndexStrtree_Boundable = javaruntime.AnyTo[IndexStrtree_Boundable](i.Next())
+			if this.LastNode_List(javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(parentBoundables))).GetChildBoundables().Size() == this.GetNodeCapacity() {
 				parentBoundables.Add_Object(IndexStrtree_AbstractNode_toAny((*IndexStrtree_AbstractNode)(unsafe.Pointer(this.CreateNode_int(newLevel)))))
 			}
-			this.LastNode_List(java.AnyTo[java.List](java.Ref(parentBoundables))).AddChildBoundable_Boundable(childBoundable)
+			this.LastNode_List(javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(parentBoundables))).AddChildBoundable_Boundable(childBoundable)
 		}
 	}
-	return java.AnyTo[java.List](java.Ref(parentBoundables))
+	return javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(parentBoundables))
 }
-func (this *IndexStrtree_AbstractSTRtree) LastNode_List(nodes java.List) *IndexStrtree_AbstractNode {
+func (this *IndexStrtree_AbstractSTRtree) LastNode_List(nodes javaruntime.List) *IndexStrtree_AbstractNode {
 	return IndexStrtree_AbstractNode_fromAny(nodes.Get_int((nodes.Size() - int32(1))))
 }
-func (this *IndexStrtree_AbstractSTRtree) createHigherLevels_List_int(boundablesOfALevel java.List, level int32) *IndexStrtree_AbstractNode {
+func (this *IndexStrtree_AbstractSTRtree) createHigherLevels_List_int(boundablesOfALevel javaruntime.List, level int32) *IndexStrtree_AbstractNode {
 	Util_Assert_isTrue_boolean((!boundablesOfALevel.IsEmpty()))
-	var parentBoundables java.List = this.CreateParentBoundables_List_int(boundablesOfALevel, (level + int32(1)))
+	var parentBoundables javaruntime.List = this.CreateParentBoundables_List_int(boundablesOfALevel, (level + int32(1)))
 	if parentBoundables.Size() == int32(1) {
 		return IndexStrtree_AbstractNode_fromAny(parentBoundables.Get_int(int32(0)))
 	}
@@ -182,9 +182,9 @@ func (this *IndexStrtree_AbstractSTRtree) Size_impl() int32 {
 func (this *IndexStrtree_AbstractSTRtree) Size_AbstractNode(node *IndexStrtree_AbstractNode) int32 {
 	var size int32 = int32(0)
 	{
-		var i java.Iterator = node.GetChildBoundables().Iterator()
+		var i javaruntime.Iterator = node.GetChildBoundables().Iterator()
 		for i.HasNext() {
-			var childBoundable IndexStrtree_Boundable = java.AnyTo[IndexStrtree_Boundable](i.Next())
+			var childBoundable IndexStrtree_Boundable = javaruntime.AnyTo[IndexStrtree_Boundable](i.Next())
 			if IndexStrtree_AbstractNode_isInstance(childBoundable) {
 				size = (size + this.Size_AbstractNode(IndexStrtree_AbstractNode_fromAny(childBoundable)))
 			} else {
@@ -206,9 +206,9 @@ func (this *IndexStrtree_AbstractSTRtree) Depth_impl() int32 {
 func (this *IndexStrtree_AbstractSTRtree) Depth_AbstractNode(node *IndexStrtree_AbstractNode) int32 {
 	var maxChildDepth int32 = int32(0)
 	{
-		var i java.Iterator = node.GetChildBoundables().Iterator()
+		var i javaruntime.Iterator = node.GetChildBoundables().Iterator()
 		for i.HasNext() {
-			var childBoundable IndexStrtree_Boundable = java.AnyTo[IndexStrtree_Boundable](i.Next())
+			var childBoundable IndexStrtree_Boundable = javaruntime.AnyTo[IndexStrtree_Boundable](i.Next())
 			if IndexStrtree_AbstractNode_isInstance(childBoundable) {
 				var childDepth int32 = this.Depth_AbstractNode(IndexStrtree_AbstractNode_fromAny(childBoundable))
 				if childDepth > maxChildDepth {
@@ -221,18 +221,18 @@ func (this *IndexStrtree_AbstractSTRtree) Depth_AbstractNode(node *IndexStrtree_
 }
 func (this *IndexStrtree_AbstractSTRtree) Insert_Object_Object(bounds any, item any) {
 	Util_Assert_isTrue_boolean_String((!this.built), jlit_176)
-	this.itemBoundables.Add_Object(java.Ref(IndexStrtree_ItemBoundable_new(bounds, item)))
+	this.itemBoundables.Add_Object(javaruntime.Ref(IndexStrtree_ItemBoundable_new(bounds, item)))
 }
-func (this *IndexStrtree_AbstractSTRtree) Query_Object(searchBounds any) java.List {
+func (this *IndexStrtree_AbstractSTRtree) Query_Object(searchBounds any) javaruntime.List {
 	this.Build()
-	var matches *java.ArrayList = java.ArrayList_new()
+	var matches *javaruntime.ArrayList = javaruntime.ArrayList_new()
 	if this.IsEmpty() {
-		return java.AnyTo[java.List](java.Ref(matches))
+		return javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(matches))
 	}
 	if this.GetIntersectsOp().Intersects_Object_Object(this.root.GetBounds(), searchBounds) {
-		this.queryInternal_Object_AbstractNode_List(searchBounds, this.root, java.AnyTo[java.List](java.Ref(matches)))
+		this.queryInternal_Object_AbstractNode_List(searchBounds, this.root, javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(matches)))
 	}
-	return java.AnyTo[java.List](java.Ref(matches))
+	return javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(matches))
 }
 func (this *IndexStrtree_AbstractSTRtree) Query_Object_ItemVisitor(searchBounds any, visitor Index_ItemVisitor) {
 	this.Build()
@@ -243,12 +243,12 @@ func (this *IndexStrtree_AbstractSTRtree) Query_Object_ItemVisitor(searchBounds 
 		this.queryInternal_Object_AbstractNode_ItemVisitor(searchBounds, this.root, visitor)
 	}
 }
-func (this *IndexStrtree_AbstractSTRtree) queryInternal_Object_AbstractNode_List(searchBounds any, node *IndexStrtree_AbstractNode, matches java.List) {
-	var childBoundables java.List = node.GetChildBoundables()
+func (this *IndexStrtree_AbstractSTRtree) queryInternal_Object_AbstractNode_List(searchBounds any, node *IndexStrtree_AbstractNode, matches javaruntime.List) {
+	var childBoundables javaruntime.List = node.GetChildBoundables()
 	{
 		var i int32 = int32(0)
 		for ; i < childBoundables.Size(); i++ {
-			var childBoundable IndexStrtree_Boundable = java.AnyTo[IndexStrtree_Boundable](childBoundables.Get_int(i))
+			var childBoundable IndexStrtree_Boundable = javaruntime.AnyTo[IndexStrtree_Boundable](childBoundables.Get_int(i))
 			if !this.GetIntersectsOp().Intersects_Object_Object(childBoundable.GetBounds(), searchBounds) {
 				continue
 			}
@@ -265,11 +265,11 @@ func (this *IndexStrtree_AbstractSTRtree) queryInternal_Object_AbstractNode_List
 	}
 }
 func (this *IndexStrtree_AbstractSTRtree) queryInternal_Object_AbstractNode_ItemVisitor(searchBounds any, node *IndexStrtree_AbstractNode, visitor Index_ItemVisitor) {
-	var childBoundables java.List = node.GetChildBoundables()
+	var childBoundables javaruntime.List = node.GetChildBoundables()
 	{
 		var i int32 = int32(0)
 		for ; i < childBoundables.Size(); i++ {
-			var childBoundable IndexStrtree_Boundable = java.AnyTo[IndexStrtree_Boundable](childBoundables.Get_int(i))
+			var childBoundable IndexStrtree_Boundable = javaruntime.AnyTo[IndexStrtree_Boundable](childBoundables.Get_int(i))
 			if !this.GetIntersectsOp().Intersects_Object_Object(childBoundable.GetBounds(), searchBounds) {
 				continue
 			}
@@ -285,22 +285,22 @@ func (this *IndexStrtree_AbstractSTRtree) queryInternal_Object_AbstractNode_Item
 		}
 	}
 }
-func (this *IndexStrtree_AbstractSTRtree) ItemsTree() java.List {
+func (this *IndexStrtree_AbstractSTRtree) ItemsTree() javaruntime.List {
 	this.Build()
-	var valuesTree java.List = this.itemsTree_AbstractNode(this.root)
+	var valuesTree javaruntime.List = this.itemsTree_AbstractNode(this.root)
 	if valuesTree == nil {
-		return java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+		return javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	}
 	return valuesTree
 }
-func (this *IndexStrtree_AbstractSTRtree) itemsTree_AbstractNode(node *IndexStrtree_AbstractNode) java.List {
-	var valuesTreeForNode java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+func (this *IndexStrtree_AbstractSTRtree) itemsTree_AbstractNode(node *IndexStrtree_AbstractNode) javaruntime.List {
+	var valuesTreeForNode javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	{
-		var i java.Iterator = node.GetChildBoundables().Iterator()
+		var i javaruntime.Iterator = node.GetChildBoundables().Iterator()
 		for i.HasNext() {
-			var childBoundable IndexStrtree_Boundable = java.AnyTo[IndexStrtree_Boundable](i.Next())
+			var childBoundable IndexStrtree_Boundable = javaruntime.AnyTo[IndexStrtree_Boundable](i.Next())
 			if IndexStrtree_AbstractNode_isInstance(childBoundable) {
-				var valuesTreeForChild java.List = this.itemsTree_AbstractNode(IndexStrtree_AbstractNode_fromAny(childBoundable))
+				var valuesTreeForChild javaruntime.List = this.itemsTree_AbstractNode(IndexStrtree_AbstractNode_fromAny(childBoundable))
 				if valuesTreeForChild != nil {
 					valuesTreeForNode.Add_Object(valuesTreeForChild)
 				}
@@ -328,11 +328,11 @@ func (this *IndexStrtree_AbstractSTRtree) Remove_Object_Object(searchBounds any,
 func (this *IndexStrtree_AbstractSTRtree) removeItem_AbstractNode_Object(node *IndexStrtree_AbstractNode, item any) bool {
 	var childToRemove IndexStrtree_Boundable = nil
 	{
-		var i java.Iterator = node.GetChildBoundables().Iterator()
+		var i javaruntime.Iterator = node.GetChildBoundables().Iterator()
 		for i.HasNext() {
-			var childBoundable IndexStrtree_Boundable = java.AnyTo[IndexStrtree_Boundable](i.Next())
+			var childBoundable IndexStrtree_Boundable = javaruntime.AnyTo[IndexStrtree_Boundable](i.Next())
 			if IndexStrtree_ItemBoundable_isInstance(childBoundable) {
-				if java.Same((IndexStrtree_ItemBoundable_fromAny(childBoundable)).GetItem(), item) {
+				if javaruntime.Same((IndexStrtree_ItemBoundable_fromAny(childBoundable)).GetItem(), item) {
 					childToRemove = childBoundable
 				}
 			}
@@ -351,9 +351,9 @@ func (this *IndexStrtree_AbstractSTRtree) remove_Object_AbstractNode_Object(sear
 	}
 	var childToPrune *IndexStrtree_AbstractNode = nil
 	{
-		var i java.Iterator = node.GetChildBoundables().Iterator()
+		var i javaruntime.Iterator = node.GetChildBoundables().Iterator()
 		for i.HasNext() {
-			var childBoundable IndexStrtree_Boundable = java.AnyTo[IndexStrtree_Boundable](i.Next())
+			var childBoundable IndexStrtree_Boundable = javaruntime.AnyTo[IndexStrtree_Boundable](i.Next())
 			if !this.GetIntersectsOp().Intersects_Object_Object(childBoundable.GetBounds(), searchBounds) {
 				continue
 			}
@@ -373,21 +373,21 @@ func (this *IndexStrtree_AbstractSTRtree) remove_Object_AbstractNode_Object(sear
 	}
 	return found
 }
-func (this *IndexStrtree_AbstractSTRtree) BoundablesAtLevel_int_impl(level int32) java.List {
-	var boundables *java.ArrayList = java.ArrayList_new()
-	this.boundablesAtLevel_int_AbstractNode_Collection(level, this.root, java.AnyTo[java.Collection](java.Ref(boundables)))
-	return java.AnyTo[java.List](java.Ref(boundables))
+func (this *IndexStrtree_AbstractSTRtree) BoundablesAtLevel_int_impl(level int32) javaruntime.List {
+	var boundables *javaruntime.ArrayList = javaruntime.ArrayList_new()
+	this.boundablesAtLevel_int_AbstractNode_Collection(level, this.root, javaruntime.AnyTo[javaruntime.Collection](javaruntime.Ref(boundables)))
+	return javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(boundables))
 }
-func (this *IndexStrtree_AbstractSTRtree) boundablesAtLevel_int_AbstractNode_Collection(level int32, top *IndexStrtree_AbstractNode, boundables java.Collection) {
+func (this *IndexStrtree_AbstractSTRtree) boundablesAtLevel_int_AbstractNode_Collection(level int32, top *IndexStrtree_AbstractNode, boundables javaruntime.Collection) {
 	Util_Assert_isTrue_boolean((level > int32(-2)))
 	if top.GetLevel() == level {
 		boundables.Add_Object(IndexStrtree_AbstractNode_toAny((*IndexStrtree_AbstractNode)(unsafe.Pointer(top))))
 		return
 	}
 	{
-		var i java.Iterator = top.GetChildBoundables().Iterator()
+		var i javaruntime.Iterator = top.GetChildBoundables().Iterator()
 		for i.HasNext() {
-			var boundable IndexStrtree_Boundable = java.AnyTo[IndexStrtree_Boundable](i.Next())
+			var boundable IndexStrtree_Boundable = javaruntime.AnyTo[IndexStrtree_Boundable](i.Next())
 			if IndexStrtree_AbstractNode_isInstance(boundable) {
 				this.boundablesAtLevel_int_AbstractNode_Collection(level, IndexStrtree_AbstractNode_fromAny(boundable), boundables)
 			} else {
@@ -400,10 +400,10 @@ func (this *IndexStrtree_AbstractSTRtree) boundablesAtLevel_int_AbstractNode_Col
 	}
 	return
 }
-func (this *IndexStrtree_AbstractSTRtree) GetItemBoundables() *java.ArrayList {
+func (this *IndexStrtree_AbstractSTRtree) GetItemBoundables() *javaruntime.ArrayList {
 	return this.itemBoundables
 }
-func (this *IndexStrtree_AbstractSTRtree) BoundablesAtLevel_int(a0 int32) java.List {
+func (this *IndexStrtree_AbstractSTRtree) BoundablesAtLevel_int(a0 int32) javaruntime.List {
 	switch this.jkind_ {
 	case 134:
 		return (*IndexStrtree_SIRtreeTest_TestTree)(unsafe.Pointer(this)).BoundablesAtLevel_int_impl(a0)
@@ -419,9 +419,9 @@ func (this *IndexStrtree_AbstractSTRtree) CreateNode_int(a0 int32) *IndexStrtree
 	case 135, 136:
 		return (*IndexStrtree_STRtree)(unsafe.Pointer(this)).CreateNode_int_impl(a0)
 	}
-	panic(java.AbstractMethodError("org.locationtech.jts.index.strtree.AbstractSTRtree.CreateNode_int"))
+	panic(javaruntime.AbstractMethodError("org.locationtech.jts.index.strtree.AbstractSTRtree.CreateNode_int"))
 }
-func (this *IndexStrtree_AbstractSTRtree) CreateParentBoundables_List_int(a0 java.List, a1 int32) java.List {
+func (this *IndexStrtree_AbstractSTRtree) CreateParentBoundables_List_int(a0 javaruntime.List, a1 int32) javaruntime.List {
 	switch this.jkind_ {
 	case 135:
 		return (*IndexStrtree_STRtree)(unsafe.Pointer(this)).CreateParentBoundables_List_int_impl(a0, a1)
@@ -437,14 +437,14 @@ func (this *IndexStrtree_AbstractSTRtree) Depth() int32 {
 	}
 	return this.Depth_impl()
 }
-func (this *IndexStrtree_AbstractSTRtree) GetComparator() java.Comparator {
+func (this *IndexStrtree_AbstractSTRtree) GetComparator() javaruntime.Comparator {
 	switch this.jkind_ {
 	case 133, 134:
 		return (*IndexStrtree_SIRtree)(unsafe.Pointer(this)).GetComparator_impl()
 	case 135, 136:
 		return (*IndexStrtree_STRtree)(unsafe.Pointer(this)).GetComparator_impl()
 	}
-	panic(java.AbstractMethodError("org.locationtech.jts.index.strtree.AbstractSTRtree.GetComparator"))
+	panic(javaruntime.AbstractMethodError("org.locationtech.jts.index.strtree.AbstractSTRtree.GetComparator"))
 }
 func (this *IndexStrtree_AbstractSTRtree) GetIntersectsOp() IndexStrtree_AbstractSTRtree_IntersectsOp {
 	switch this.jkind_ {
@@ -453,7 +453,7 @@ func (this *IndexStrtree_AbstractSTRtree) GetIntersectsOp() IndexStrtree_Abstrac
 	case 135, 136:
 		return (*IndexStrtree_STRtree)(unsafe.Pointer(this)).GetIntersectsOp_impl()
 	}
-	panic(java.AbstractMethodError("org.locationtech.jts.index.strtree.AbstractSTRtree.GetIntersectsOp"))
+	panic(javaruntime.AbstractMethodError("org.locationtech.jts.index.strtree.AbstractSTRtree.GetIntersectsOp"))
 }
 func (this *IndexStrtree_AbstractSTRtree) GetRoot() *IndexStrtree_AbstractNode {
 	switch this.jkind_ {

@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"math"
 	"testing"
@@ -48,18 +48,18 @@ func Algorithm_RobustLineIntersectorZTest_downcast(p *Testjts_GeometryTestCase) 
 		return nil
 	}
 	if p.jkind_ < 217 || p.jkind_ > 217 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.algorithm.RobustLineIntersectorZTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.algorithm.RobustLineIntersectorZTest"))
 	}
 	return (*Algorithm_RobustLineIntersectorZTest)(unsafe.Pointer(p))
 }
-func Algorithm_RobustLineIntersectorZTest_new(name *java.String) *Algorithm_RobustLineIntersectorZTest {
+func Algorithm_RobustLineIntersectorZTest_new(name *javaruntime.String) *Algorithm_RobustLineIntersectorZTest {
 	this := &Algorithm_RobustLineIntersectorZTest{}
 	this.jkind_ = 217
 	this.JSetSelf(this)
 	this.Algorithm_RobustLineIntersectorZTest_init(name)
 	return this
 }
-func (this *Algorithm_RobustLineIntersectorZTest) Algorithm_RobustLineIntersectorZTest_init(name *java.String) {
+func (this *Algorithm_RobustLineIntersectorZTest) Algorithm_RobustLineIntersectorZTest_init(name *javaruntime.String) {
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func Algorithm_RobustLineIntersectorZTest_pt_double_double_double(x float64, y float64, z float64) *Geom_Coordinate {

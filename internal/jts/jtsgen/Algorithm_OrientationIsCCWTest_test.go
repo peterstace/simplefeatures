@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -47,18 +47,18 @@ func Algorithm_OrientationIsCCWTest_downcast(p *Testjts_GeometryTestCase) *Algor
 		return nil
 	}
 	if p.jkind_ < 212 || p.jkind_ > 212 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.algorithm.OrientationIsCCWTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.algorithm.OrientationIsCCWTest"))
 	}
 	return (*Algorithm_OrientationIsCCWTest)(unsafe.Pointer(p))
 }
-func Algorithm_OrientationIsCCWTest_new(name *java.String) *Algorithm_OrientationIsCCWTest {
+func Algorithm_OrientationIsCCWTest_new(name *javaruntime.String) *Algorithm_OrientationIsCCWTest {
 	this := &Algorithm_OrientationIsCCWTest{}
 	this.jkind_ = 212
 	this.JSetSelf(this)
 	this.Algorithm_OrientationIsCCWTest_init(name)
 	return this
 }
-func (this *Algorithm_OrientationIsCCWTest) Algorithm_OrientationIsCCWTest_init(name *java.String) {
+func (this *Algorithm_OrientationIsCCWTest) Algorithm_OrientationIsCCWTest_init(name *javaruntime.String) {
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *Algorithm_OrientationIsCCWTest) TestTooFewPoints() {
@@ -112,24 +112,24 @@ func (this *Algorithm_OrientationIsCCWTest) TestMultipleTopFlatSegmentCollapseFl
 func (this *Algorithm_OrientationIsCCWTest) TestBowTieByArea() {
 	this.checkCCWArea_boolean_String(true, jlit_680)
 }
-func (this *Algorithm_OrientationIsCCWTest) checkCCW_boolean_String(expectedCCW bool, wkt *java.String) {
+func (this *Algorithm_OrientationIsCCWTest) checkCCW_boolean_String(expectedCCW bool, wkt *javaruntime.String) {
 	var pts2x []*Geom_Coordinate = this.getCoordinates_String(wkt)
 	junit.TestCase_assertEquals_String_boolean_boolean(jlit_681, expectedCCW, Algorithm_Orientation_isCCW_CoordinateArr(pts2x))
 	var seq2x Geom_CoordinateSequence = this.getCoordinateSequence_String(wkt)
 	junit.TestCase_assertEquals_String_boolean_boolean(jlit_682, expectedCCW, Algorithm_Orientation_isCCW_CoordinateSequence(seq2x))
 }
-func (this *Algorithm_OrientationIsCCWTest) checkCCWArea_boolean_String(expectedCCW bool, wkt *java.String) {
+func (this *Algorithm_OrientationIsCCWTest) checkCCWArea_boolean_String(expectedCCW bool, wkt *javaruntime.String) {
 	var pts []*Geom_Coordinate = this.getCoordinates_String(wkt)
 	junit.TestCase_assertEquals_String_boolean_boolean(jlit_681, expectedCCW, Algorithm_Orientation_isCCWArea(pts))
 }
-func (this *Algorithm_OrientationIsCCWTest) getCoordinates_String(wkt *java.String) []*Geom_Coordinate {
+func (this *Algorithm_OrientationIsCCWTest) getCoordinates_String(wkt *javaruntime.String) []*Geom_Coordinate {
 	var geom *Geom_Geometry = this.Read_String(wkt)
 	return geom.GetCoordinates()
 }
-func (this *Algorithm_OrientationIsCCWTest) getCoordinateSequence_String(wkt *java.String) Geom_CoordinateSequence {
+func (this *Algorithm_OrientationIsCCWTest) getCoordinateSequence_String(wkt *javaruntime.String) Geom_CoordinateSequence {
 	var geom *Geom_Geometry = this.Read_String(wkt)
 	if geom.GetGeometryType() != jlit_72 {
-		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_683)))
+		panic(javaruntime.Ref(javaruntime.IllegalArgumentException_new_String(jlit_683)))
 	}
 	var poly *Geom_Polygon = Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(geom)))
 	_ = poly

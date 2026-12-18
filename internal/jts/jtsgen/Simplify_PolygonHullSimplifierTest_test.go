@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -47,28 +47,28 @@ func Simplify_PolygonHullSimplifierTest_downcast(p *Testjts_GeometryTestCase) *S
 		return nil
 	}
 	if p.jkind_ < 314 || p.jkind_ > 314 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.simplify.PolygonHullSimplifierTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.simplify.PolygonHullSimplifierTest"))
 	}
 	return (*Simplify_PolygonHullSimplifierTest)(unsafe.Pointer(p))
 }
-func Simplify_PolygonHullSimplifierTest_new(name *java.String) *Simplify_PolygonHullSimplifierTest {
+func Simplify_PolygonHullSimplifierTest_new(name *javaruntime.String) *Simplify_PolygonHullSimplifierTest {
 	this := &Simplify_PolygonHullSimplifierTest{}
 	this.jkind_ = 314
 	this.JSetSelf(this)
 	this.Simplify_PolygonHullSimplifierTest_init(name)
 	return this
 }
-func (this *Simplify_PolygonHullSimplifierTest) Simplify_PolygonHullSimplifierTest_init(name *java.String) {
+func (this *Simplify_PolygonHullSimplifierTest) Simplify_PolygonHullSimplifierTest_init(name *javaruntime.String) {
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *Simplify_PolygonHullSimplifierTest) TestOuterSimple() {
-	var wkt *java.String = jlit_5075
+	var wkt *javaruntime.String = jlit_5075
 	this.checkHullOuter_String_double_String(wkt, float64(int32(0)), jlit_5076)
 	this.checkHullOuter_String_double_String(wkt, float64(0.8), jlit_5077)
 	this.checkHullOuter_String_double_String(wkt, float64(int32(1)), jlit_5075)
 }
 func (this *Simplify_PolygonHullSimplifierTest) TestOuterZGore() {
-	var wkt *java.String = jlit_5078
+	var wkt *javaruntime.String = jlit_5078
 	this.checkHullOuter_String_double_String(wkt, float64(0.5), jlit_5079)
 	this.checkHullOuter_String_double_String(wkt, float64(0.6), jlit_5080)
 	this.checkHullOuter_String_double_String(wkt, float64(0.7), jlit_5081)
@@ -92,7 +92,7 @@ func (this *Simplify_PolygonHullSimplifierTest) TestOuterMultiWithHoles() {
 	this.checkHullOuter_String_double_String(jlit_5091, float64(0.1), jlit_5092)
 }
 func (this *Simplify_PolygonHullSimplifierTest) TestByAreaOuterSimple() {
-	var wkt *java.String = jlit_5075
+	var wkt *javaruntime.String = jlit_5075
 	this.checkHullByAreaDelta_String_double_String(wkt, float64(int32(0)), jlit_5093)
 	this.checkHullByAreaDelta_String_double_String(wkt, float64(0.01), jlit_5093)
 	this.checkHullByAreaDelta_String_double_String(wkt, float64(0.1), jlit_5094)
@@ -102,20 +102,20 @@ func (this *Simplify_PolygonHullSimplifierTest) TestByAreaOuterSimple() {
 func (this *Simplify_PolygonHullSimplifierTest) TestGoreRemoval() {
 	this.checkHullByAreaDelta_String_double_String(jlit_5096, float64(0.01), jlit_5097)
 }
-func (this *Simplify_PolygonHullSimplifierTest) checkHullOuter_String_double_String(wkt *java.String, vertexNumFraction float64, wktExpected *java.String) {
+func (this *Simplify_PolygonHullSimplifierTest) checkHullOuter_String_double_String(wkt *javaruntime.String, vertexNumFraction float64, wktExpected *javaruntime.String) {
 	this.checkHull_String_boolean_double_String(wkt, true, vertexNumFraction, wktExpected)
 }
-func (this *Simplify_PolygonHullSimplifierTest) checkHullInner_String_double_String(wkt *java.String, vertexNumFraction float64, wktExpected *java.String) {
+func (this *Simplify_PolygonHullSimplifierTest) checkHullInner_String_double_String(wkt *javaruntime.String, vertexNumFraction float64, wktExpected *javaruntime.String) {
 	this.checkHull_String_boolean_double_String(wkt, false, vertexNumFraction, wktExpected)
 }
-func (this *Simplify_PolygonHullSimplifierTest) checkHull_String_boolean_double_String(wkt *java.String, isOuter bool, vertexNumFraction float64, wktExpected *java.String) {
+func (this *Simplify_PolygonHullSimplifierTest) checkHull_String_boolean_double_String(wkt *javaruntime.String, isOuter bool, vertexNumFraction float64, wktExpected *javaruntime.String) {
 	var geom *Geom_Geometry = this.Read_String(wkt)
 	var actual *Geom_Geometry = Simplify_PolygonHullSimplifier_hull(geom, isOuter, vertexNumFraction)
 	junit.TestCase_assertTrue_boolean(actual.IsValid())
 	var expected *Geom_Geometry = this.Read_String(wktExpected)
 	this.CheckEqual_Geometry_Geometry(expected, actual)
 }
-func (this *Simplify_PolygonHullSimplifierTest) checkHullByAreaDelta_String_double_String(wkt *java.String, areaDeltaRatio float64, wktExpected *java.String) {
+func (this *Simplify_PolygonHullSimplifierTest) checkHullByAreaDelta_String_double_String(wkt *javaruntime.String, areaDeltaRatio float64, wktExpected *javaruntime.String) {
 	var geom *Geom_Geometry = this.Read_String(wkt)
 	var actual *Geom_Geometry = Simplify_PolygonHullSimplifier_hullByAreaDelta(geom, true, areaDeltaRatio)
 	junit.TestCase_assertTrue_boolean(actual.IsValid())

@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -47,18 +47,18 @@ func Linearref_LengthLocationMapTest_downcast(p *Testjts_GeometryTestCase) *Line
 		return nil
 	}
 	if p.jkind_ < 251 || p.jkind_ > 251 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.linearref.LengthLocationMapTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.linearref.LengthLocationMapTest"))
 	}
 	return (*Linearref_LengthLocationMapTest)(unsafe.Pointer(p))
 }
-func Linearref_LengthLocationMapTest_new(name *java.String) *Linearref_LengthLocationMapTest {
+func Linearref_LengthLocationMapTest_new(name *javaruntime.String) *Linearref_LengthLocationMapTest {
 	this := &Linearref_LengthLocationMapTest{}
 	this.jkind_ = 251
 	this.JSetSelf(this)
 	this.Linearref_LengthLocationMapTest_init(name)
 	return this
 }
-func (this *Linearref_LengthLocationMapTest) Linearref_LengthLocationMapTest_init(name *java.String) {
+func (this *Linearref_LengthLocationMapTest) Linearref_LengthLocationMapTest_init(name *javaruntime.String) {
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *Linearref_LengthLocationMapTest) TestLengthAtPosition30() {
@@ -127,8 +127,8 @@ func (this *Linearref_LengthLocationMapTest) TestMultiLineHoleLengthAtPosition60
 func (this *Linearref_LengthLocationMapTest) TestMultiLineHoleLengthAtPositionMinus1() {
 	this.checkLlm_String_String_double(jlit_2778, jlit_2777, float64(int32(0)))
 }
-func (this *Linearref_LengthLocationMapTest) checkLlm_String_String_double(wkt0 *java.String, wkt1 *java.String, expectedDistance float64) {
-	var line Geom_Lineal = java.AnyTo[Geom_Lineal](Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(this.Read_String(wkt0)))))
+func (this *Linearref_LengthLocationMapTest) checkLlm_String_String_double(wkt0 *javaruntime.String, wkt1 *javaruntime.String, expectedDistance float64) {
+	var line Geom_Lineal = javaruntime.AnyTo[Geom_Lineal](Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(this.Read_String(wkt0)))))
 	var point *Geom_Point = Geom_Point_downcast((*Geom_Geometry)(unsafe.Pointer(this.Read_String(wkt1))))
 	if Geom_LineString_isInstance(line) {
 		this.checkLlm_LineString_Point_double(Geom_LineString_fromAny(line), point, expectedDistance)

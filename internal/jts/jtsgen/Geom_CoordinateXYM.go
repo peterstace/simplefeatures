@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"math"
 	"unsafe"
 )
@@ -39,7 +39,7 @@ func Geom_CoordinateXYM_downcast(p *Geom_Coordinate) *Geom_CoordinateXYM {
 		return nil
 	}
 	if p.jkind_ < 62 || p.jkind_ > 62 {
-		panic(java.ClassCastError(Geom_Coordinate_toAny(p), "org.locationtech.jts.geom.CoordinateXYM"))
+		panic(javaruntime.ClassCastError(Geom_Coordinate_toAny(p), "org.locationtech.jts.geom.CoordinateXYM"))
 	}
 	return (*Geom_CoordinateXYM)(unsafe.Pointer(p))
 }
@@ -106,7 +106,7 @@ func (this *Geom_CoordinateXYM) GetZ_impl() float64 {
 	return math.Float64frombits(0x7ff8000000000000)
 }
 func (this *Geom_CoordinateXYM) SetZ_double_impl(z float64) {
-	panic(java.Ref(java.IllegalArgumentException_new_String(jlit_60)))
+	panic(javaruntime.Ref(javaruntime.IllegalArgumentException_new_String(jlit_60)))
 }
 func (this *Geom_CoordinateXYM) SetCoordinate_Coordinate_impl(other *Geom_Coordinate) {
 	this.x = other.x
@@ -125,7 +125,7 @@ func (this *Geom_CoordinateXYM) GetOrdinate_int_impl(ordinateIndex int32) float6
 			return this.m
 		}
 	}
-	panic(java.Ref(java.IllegalArgumentException_new_String(java.Concat(jlit_54, java.StrOfInt(int32(ordinateIndex))))))
+	panic(javaruntime.Ref(javaruntime.IllegalArgumentException_new_String(javaruntime.Concat(jlit_54, javaruntime.StrOfInt(int32(ordinateIndex))))))
 }
 func (this *Geom_CoordinateXYM) SetOrdinate_int_double_impl(ordinateIndex int32, value float64) {
 	{
@@ -137,10 +137,10 @@ func (this *Geom_CoordinateXYM) SetOrdinate_int_double_impl(ordinateIndex int32,
 		case int32(2):
 			this.m = value
 		default:
-			panic(java.Ref(java.IllegalArgumentException_new_String(java.Concat(jlit_54, java.StrOfInt(int32(ordinateIndex))))))
+			panic(javaruntime.Ref(javaruntime.IllegalArgumentException_new_String(javaruntime.Concat(jlit_54, javaruntime.StrOfInt(int32(ordinateIndex))))))
 		}
 	}
 }
-func (this *Geom_CoordinateXYM) ToString_impl() *java.String {
-	return java.Concat(jlit_55, java.StrOfDouble(this.x), jlit_47, java.StrOfDouble(this.y), jlit_61, java.StrOfDouble(this.GetM_impl()), jlit_48)
+func (this *Geom_CoordinateXYM) ToString_impl() *javaruntime.String {
+	return javaruntime.Concat(jlit_55, javaruntime.StrOfDouble(this.x), jlit_47, javaruntime.StrOfDouble(this.y), jlit_61, javaruntime.StrOfDouble(this.GetM_impl()), jlit_48)
 }

@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 )
@@ -38,19 +38,19 @@ func Io_WKTReaderParseErrorTest_isInstance(o any) bool {
 	})
 	return ok
 }
-func Io_WKTReaderParseErrorTest_new(name *java.String) *Io_WKTReaderParseErrorTest {
+func Io_WKTReaderParseErrorTest_new(name *javaruntime.String) *Io_WKTReaderParseErrorTest {
 	this := &Io_WKTReaderParseErrorTest{}
 	this.JSetSelf(this)
 	this.Io_WKTReaderParseErrorTest_init(name)
 	return this
 }
-func (this *Io_WKTReaderParseErrorTest) Io_WKTReaderParseErrorTest_init(name *java.String) {
+func (this *Io_WKTReaderParseErrorTest) Io_WKTReaderParseErrorTest_init(name *javaruntime.String) {
 	this.fact = Geom_GeometryFactory_new()
 	this.rdr = Io_WKTReader_new_GeometryFactory(this.fact)
 	this.TestCase.TestCase_init_String(name)
 }
-func Io_WKTReaderParseErrorTest_nest(depth int32) *java.String {
-	var wkt *java.StringBuilder = java.StringBuilder_new()
+func Io_WKTReaderParseErrorTest_nest(depth int32) *javaruntime.String {
+	var wkt *javaruntime.StringBuilder = javaruntime.StringBuilder_new()
 	{
 		var i int32 = int32(0)
 		for ; i < depth; i++ {
@@ -151,7 +151,7 @@ func (this *Io_WKTReaderParseErrorTest) TestMissingComponents() {
 }
 func (this *Io_WKTReaderParseErrorTest) TestNestedGeometryCollection() {
 	junit.TestCase_assertEquals_int_int(int32(1), this.rdr.Read_String(Io_WKTReaderParseErrorTest_nest(Io_WKBReader_MAX_DEPTH)).GetNumPoints())
-	java.Try(func() int {
+	javaruntime.Try(func() int {
 		{
 			this.rdr.Read_String(Io_WKTReaderParseErrorTest_nest((Io_WKBReader_MAX_DEPTH + int32(1))))
 			junit.TestCase_fail()
@@ -161,7 +161,7 @@ func (this *Io_WKTReaderParseErrorTest) TestNestedGeometryCollection() {
 		if Io_ParseException_isInstance(jex) {
 			var e *Io_ParseException = Io_ParseException_fromAny(jex)
 			{
-				junit.TestCase_assertTrue_boolean(e.GetMessage().StartsWith_String(java.Concat(jlit_194, java.StrOfInt(int32(Io_WKBReader_MAX_DEPTH)))))
+				junit.TestCase_assertTrue_boolean(e.GetMessage().StartsWith_String(javaruntime.Concat(jlit_194, javaruntime.StrOfInt(int32(Io_WKBReader_MAX_DEPTH)))))
 			}
 			return 0, true
 		}
@@ -171,9 +171,9 @@ func (this *Io_WKTReaderParseErrorTest) TestNestedGeometryCollection() {
 func (this *Io_WKTReaderParseErrorTest) TestEmptyComponents() {
 	this.readWithInvalidException_String(jlit_2578)
 }
-func (this *Io_WKTReaderParseErrorTest) readWithParseException_String(wkt *java.String) {
+func (this *Io_WKTReaderParseErrorTest) readWithParseException_String(wkt *javaruntime.String) {
 	var threwParseEx bool = false
-	java.Try(func() int {
+	javaruntime.Try(func() int {
 		{
 			this.rdr.Read_String(wkt)
 		}
@@ -191,15 +191,15 @@ func (this *Io_WKTReaderParseErrorTest) readWithParseException_String(wkt *java.
 	}, nil)
 	junit.TestCase_assertTrue_boolean(threwParseEx)
 }
-func (this *Io_WKTReaderParseErrorTest) readWithInvalidException_String(wkt *java.String) {
-	if jf := java.Try(func() int {
+func (this *Io_WKTReaderParseErrorTest) readWithInvalidException_String(wkt *javaruntime.String) {
+	if jf := javaruntime.Try(func() int {
 		{
 			this.rdr.Read_String(wkt)
 		}
 		return 0
 	}, func(jex any) (int, bool) {
-		if java.IllegalArgumentException_isInstance(jex) {
-			var ex *java.IllegalArgumentException = java.IllegalArgumentException_fromAny(jex)
+		if javaruntime.IllegalArgumentException_isInstance(jex) {
+			var ex *javaruntime.IllegalArgumentException = javaruntime.IllegalArgumentException_fromAny(jex)
 			_ = ex
 			{
 				return 1, true

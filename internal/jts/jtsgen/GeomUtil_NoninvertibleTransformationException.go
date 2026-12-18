@@ -3,12 +3,12 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.geom.util.NoninvertibleTransformationException
 type GeomUtil_NoninvertibleTransformationException struct {
-	java.Exception
+	javaruntime.Exception
 }
 
 func (this *GeomUtil_NoninvertibleTransformationException) JClass_GeomUtil_NoninvertibleTransformationException() *GeomUtil_NoninvertibleTransformationException {
@@ -43,12 +43,12 @@ func GeomUtil_NoninvertibleTransformationException_new() *GeomUtil_Noninvertible
 func (this *GeomUtil_NoninvertibleTransformationException) GeomUtil_NoninvertibleTransformationException_init() {
 	this.Exception.Exception_init()
 }
-func GeomUtil_NoninvertibleTransformationException_new_String(msg *java.String) *GeomUtil_NoninvertibleTransformationException {
+func GeomUtil_NoninvertibleTransformationException_new_String(msg *javaruntime.String) *GeomUtil_NoninvertibleTransformationException {
 	this := &GeomUtil_NoninvertibleTransformationException{}
 	this.JSetSelf(this)
 	this.GeomUtil_NoninvertibleTransformationException_init_String(msg)
 	return this
 }
-func (this *GeomUtil_NoninvertibleTransformationException) GeomUtil_NoninvertibleTransformationException_init_String(msg *java.String) {
+func (this *GeomUtil_NoninvertibleTransformationException) GeomUtil_NoninvertibleTransformationException_init_String(msg *javaruntime.String) {
 	this.Exception.Exception_init_String(msg)
 }

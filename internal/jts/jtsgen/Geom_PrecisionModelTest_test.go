@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 )
@@ -36,17 +36,17 @@ func Geom_PrecisionModelTest_isInstance(o any) bool {
 	})
 	return ok
 }
-func Geom_PrecisionModelTest_new(name *java.String) *Geom_PrecisionModelTest {
+func Geom_PrecisionModelTest_new(name *javaruntime.String) *Geom_PrecisionModelTest {
 	this := &Geom_PrecisionModelTest{}
 	this.JSetSelf(this)
 	this.Geom_PrecisionModelTest_init(name)
 	return this
 }
-func (this *Geom_PrecisionModelTest) Geom_PrecisionModelTest_init(name *java.String) {
+func (this *Geom_PrecisionModelTest) Geom_PrecisionModelTest_init(name *javaruntime.String) {
 	this.TestCase.TestCase_init_String(name)
 }
 func Geom_PrecisionModelTest_suite() junit.Test {
-	panic(java.Unsupported("runtime junit.TestSuite_new_Class"))
+	panic(javaruntime.Unsupported("runtime junit.TestSuite_new_Class"))
 }
 func (this *Geom_PrecisionModelTest) TestParameterlessConstructor() {
 	var p *Geom_PrecisionModel = Geom_PrecisionModel_new()

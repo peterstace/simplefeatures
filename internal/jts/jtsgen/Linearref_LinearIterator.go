@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -71,8 +71,8 @@ func (this *Linearref_LinearIterator) Linearref_LinearIterator_init_Geometry_int
 	this.componentIndex = int32(0)
 	this.vertexIndex = int32(0)
 
-	if !(java.InstanceOf[Geom_Lineal](Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(linearGeom))))) {
-		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_238)))
+	if !(javaruntime.InstanceOf[Geom_Lineal](Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(linearGeom))))) {
+		panic(javaruntime.Ref(javaruntime.IllegalArgumentException_new_String(jlit_238)))
 	}
 	this.linearGeom = linearGeom
 	this.numLines = linearGeom.GetNumGeometries()

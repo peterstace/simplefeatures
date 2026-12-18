@@ -3,14 +3,14 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.operation.relateng.NodeSections
 type OperationRelateng_NodeSections struct {
 	jhash_   int32
 	nodePt   *Geom_Coordinate
-	sections java.List
+	sections javaruntime.List
 }
 
 func (this *OperationRelateng_NodeSections) JClass_OperationRelateng_NodeSections() *OperationRelateng_NodeSections {
@@ -44,11 +44,11 @@ func OperationRelateng_NodeSections_new(pt *Geom_Coordinate) *OperationRelateng_
 	return this
 }
 func (this *OperationRelateng_NodeSections) OperationRelateng_NodeSections_init(pt *Geom_Coordinate) {
-	this.sections = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	this.sections = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 
 	this.nodePt = pt
 }
-func OperationRelateng_NodeSections_hasMultiplePolygonSections(sections java.List, i int32) bool {
+func OperationRelateng_NodeSections_hasMultiplePolygonSections(sections javaruntime.List, i int32) bool {
 	if i >= (sections.Size() - int32(1)) {
 		return false
 	}
@@ -56,11 +56,11 @@ func OperationRelateng_NodeSections_hasMultiplePolygonSections(sections java.Lis
 	var nsNext *OperationRelateng_NodeSection = OperationRelateng_NodeSection_fromAny(sections.Get_int((i + int32(1))))
 	return ns.IsSamePolygon_NodeSection(nsNext)
 }
-func OperationRelateng_NodeSections_collectPolygonSections(sections java.List, i int32) java.List {
-	var polySections java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+func OperationRelateng_NodeSections_collectPolygonSections(sections javaruntime.List, i int32) javaruntime.List {
+	var polySections javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	var polySection *OperationRelateng_NodeSection = OperationRelateng_NodeSection_fromAny(sections.Get_int(i))
 	for (i < sections.Size()) && polySection.IsSamePolygon_NodeSection(OperationRelateng_NodeSection_fromAny(sections.Get_int(i))) {
-		polySections.Add_Object(java.Ref(OperationRelateng_NodeSection_fromAny(sections.Get_int(i))))
+		polySections.Add_Object(javaruntime.Ref(OperationRelateng_NodeSection_fromAny(sections.Get_int(i))))
 		i++
 	}
 	return polySections
@@ -69,7 +69,7 @@ func (this *OperationRelateng_NodeSections) GetCoordinate() *Geom_Coordinate {
 	return this.nodePt
 }
 func (this *OperationRelateng_NodeSections) AddNodeSection_NodeSection(e *OperationRelateng_NodeSection) {
-	this.sections.Add_Object(java.Ref(e))
+	this.sections.Add_Object(javaruntime.Ref(e))
 }
 func (this *OperationRelateng_NodeSections) HasInteractionAB() bool {
 	var isA bool = false
@@ -106,8 +106,8 @@ func (this *OperationRelateng_NodeSections) CreateNode() *OperationRelateng_Rela
 	for i < this.sections.Size() {
 		var ns *OperationRelateng_NodeSection = OperationRelateng_NodeSection_fromAny(this.sections.Get_int(i))
 		if ns.IsArea() && OperationRelateng_NodeSections_hasMultiplePolygonSections(this.sections, i) {
-			var polySections java.List = OperationRelateng_NodeSections_collectPolygonSections(this.sections, i)
-			var nsConvert java.List = OperationRelateng_PolygonNodeConverter_convert(polySections)
+			var polySections javaruntime.List = OperationRelateng_NodeSections_collectPolygonSections(this.sections, i)
+			var nsConvert javaruntime.List = OperationRelateng_PolygonNodeConverter_convert(polySections)
 			node.AddEdges_List(nsConvert)
 			i = (i + polySections.Size())
 		} else {

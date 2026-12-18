@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.geom.Dimension
@@ -69,11 +69,11 @@ func Geom_Dimension_toDimensionSymbol(dimensionValue int32) uint16 {
 			return uint16(50)
 		}
 	}
-	panic(java.Ref(java.IllegalArgumentException_new_String(java.Concat(jlit_62, java.StrOfInt(int32(dimensionValue))))))
+	panic(javaruntime.Ref(javaruntime.IllegalArgumentException_new_String(javaruntime.Concat(jlit_62, javaruntime.StrOfInt(int32(dimensionValue))))))
 }
 func Geom_Dimension_toDimensionValue(dimensionSymbol uint16) int32 {
 	{
-		switch java.Character_toUpperCase_char(dimensionSymbol) {
+		switch javaruntime.Character_toUpperCase_char(dimensionSymbol) {
 		case uint16(70):
 			return int32(-1)
 		case uint16(84):
@@ -88,5 +88,5 @@ func Geom_Dimension_toDimensionValue(dimensionSymbol uint16) int32 {
 			return int32(2)
 		}
 	}
-	panic(java.Ref(java.IllegalArgumentException_new_String(java.Concat(jlit_63, java.StrOfChar(dimensionSymbol)))))
+	panic(javaruntime.Ref(javaruntime.IllegalArgumentException_new_String(javaruntime.Concat(jlit_63, javaruntime.StrOfChar(dimensionSymbol)))))
 }

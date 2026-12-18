@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -55,7 +55,7 @@ func (this *Geom_GeometryCollectionDimension) Geom_GeometryCollectionDimension_i
 	this.init_GeometryCollection(coll)
 }
 func (this *Geom_GeometryCollectionDimension) init_GeometryCollection(coll *Geom_GeometryCollection) {
-	var geomi java.Iterator = java.AnyTo[java.Iterator](java.Ref(Geom_GeometryCollectionIterator_new((*Geom_Geometry)(unsafe.Pointer(coll)))))
+	var geomi javaruntime.Iterator = javaruntime.AnyTo[javaruntime.Iterator](javaruntime.Ref(Geom_GeometryCollectionIterator_new((*Geom_Geometry)(unsafe.Pointer(coll)))))
 	for geomi.HasNext() {
 		var elem *Geom_Geometry = Geom_Geometry_fromAny(geomi.Next())
 		if Geom_Point_isKind((*Geom_Geometry)(unsafe.Pointer(elem))) {

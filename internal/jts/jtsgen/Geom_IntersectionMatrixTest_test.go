@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 )
@@ -41,17 +41,17 @@ var Geom_IntersectionMatrixTest_A int32 = int32(2)
 var Geom_IntersectionMatrixTest_L int32 = int32(1)
 var Geom_IntersectionMatrixTest_P int32 = int32(0)
 
-func Geom_IntersectionMatrixTest_new(name *java.String) *Geom_IntersectionMatrixTest {
+func Geom_IntersectionMatrixTest_new(name *javaruntime.String) *Geom_IntersectionMatrixTest {
 	this := &Geom_IntersectionMatrixTest{}
 	this.JSetSelf(this)
 	this.Geom_IntersectionMatrixTest_init(name)
 	return this
 }
-func (this *Geom_IntersectionMatrixTest) Geom_IntersectionMatrixTest_init(name *java.String) {
+func (this *Geom_IntersectionMatrixTest) Geom_IntersectionMatrixTest_init(name *javaruntime.String) {
 	this.TestCase.TestCase_init_String(name)
 }
 func Geom_IntersectionMatrixTest_suite() junit.Test {
-	panic(java.Unsupported("runtime junit.TestSuite_new_Class"))
+	panic(javaruntime.Unsupported("runtime junit.TestSuite_new_Class"))
 }
 func (this *Geom_IntersectionMatrixTest) TestToString() {
 	var i *Geom_IntersectionMatrix = Geom_IntersectionMatrix_new()
@@ -64,7 +64,7 @@ func (this *Geom_IntersectionMatrixTest) TestTranspose() {
 	var x *Geom_IntersectionMatrix = Geom_IntersectionMatrix_new_String(jlit_1775)
 	var i *Geom_IntersectionMatrix = Geom_IntersectionMatrix_new_IntersectionMatrix(x)
 	var j *Geom_IntersectionMatrix = i.Transpose()
-	junit.TestCase_assertSame_Object_Object(java.Ref(i), java.Ref(j))
+	junit.TestCase_assertSame_Object_Object(javaruntime.Ref(i), javaruntime.Ref(j))
 	junit.TestCase_assertEquals_String_String(jlit_1776, i.ToString())
 	junit.TestCase_assertEquals_String_String(jlit_1775, x.ToString())
 }
@@ -72,7 +72,7 @@ func (this *Geom_IntersectionMatrixTest) TestTransposeString() {
 	this.checkTranspose_String_String(jlit_1777, jlit_1778)
 	this.checkTranspose_String_String(jlit_1775, jlit_1776)
 }
-func (this *Geom_IntersectionMatrixTest) checkTranspose_String_String(im *java.String, imTrans *java.String) {
+func (this *Geom_IntersectionMatrixTest) checkTranspose_String_String(im *javaruntime.String, imTrans *javaruntime.String) {
 	junit.TestCase_assertEquals_String_String(Geom_IntersectionMatrix_transpose(im), imTrans)
 	junit.TestCase_assertEquals_String_String(Geom_IntersectionMatrix_transpose(imTrans), im)
 }

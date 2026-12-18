@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -47,24 +47,24 @@ func OperationRelateng_RelateGeometryTest_downcast(p *Testjts_GeometryTestCase) 
 		return nil
 	}
 	if p.jkind_ < 294 || p.jkind_ > 294 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.relateng.RelateGeometryTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.relateng.RelateGeometryTest"))
 	}
 	return (*OperationRelateng_RelateGeometryTest)(unsafe.Pointer(p))
 }
-func OperationRelateng_RelateGeometryTest_new(name *java.String) *OperationRelateng_RelateGeometryTest {
+func OperationRelateng_RelateGeometryTest_new(name *javaruntime.String) *OperationRelateng_RelateGeometryTest {
 	this := &OperationRelateng_RelateGeometryTest{}
 	this.jkind_ = 294
 	this.JSetSelf(this)
 	this.OperationRelateng_RelateGeometryTest_init(name)
 	return this
 }
-func (this *OperationRelateng_RelateGeometryTest) OperationRelateng_RelateGeometryTest_init(name *java.String) {
+func (this *OperationRelateng_RelateGeometryTest) OperationRelateng_RelateGeometryTest_init(name *javaruntime.String) {
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *OperationRelateng_RelateGeometryTest) TestUniquePoints() {
 	var geom *Geom_Geometry = this.Read_String(jlit_4411)
 	var rgeom *OperationRelateng_RelateGeometry = OperationRelateng_RelateGeometry_new_Geometry(geom)
-	var pts java.Set = rgeom.GetUniquePoints()
+	var pts javaruntime.Set = rgeom.GetUniquePoints()
 	junit.TestCase_assertEquals_String_int_int(jlit_4412, int32(3), pts.Size())
 }
 func (this *OperationRelateng_RelateGeometryTest) TestBoundary() {
@@ -88,7 +88,7 @@ func (this *OperationRelateng_RelateGeometryTest) TestDimension() {
 	this.checkDimension_String_int_int(jlit_4414, int32(2), int32(2))
 	this.checkDimension_String_int_int(jlit_4419, int32(2), int32(1))
 }
-func (this *OperationRelateng_RelateGeometryTest) checkDimension_String_int_int(wkt *java.String, expectedDim int32, expectedDimReal int32) {
+func (this *OperationRelateng_RelateGeometryTest) checkDimension_String_int_int(wkt *javaruntime.String, expectedDim int32, expectedDimReal int32) {
 	var geom *Geom_Geometry = this.Read_String(wkt)
 	var rgeom *OperationRelateng_RelateGeometry = OperationRelateng_RelateGeometry_new_Geometry(geom)
 	junit.TestCase_assertEquals_int_int(expectedDim, rgeom.GetDimension())

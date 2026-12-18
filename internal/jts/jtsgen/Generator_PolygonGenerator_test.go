@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -49,7 +49,7 @@ func Generator_PolygonGenerator_downcast(p *Generator_GeometryGenerator) *Genera
 		return nil
 	}
 	if p.jkind_ < 21 || p.jkind_ > 21 {
-		panic(java.ClassCastError(Generator_GeometryGenerator_toAny(p), "org.locationtech.jts.generator.PolygonGenerator"))
+		panic(javaruntime.ClassCastError(Generator_GeometryGenerator_toAny(p), "org.locationtech.jts.generator.PolygonGenerator"))
 	}
 	return (*Generator_PolygonGenerator)(unsafe.Pointer(p))
 }
@@ -95,7 +95,7 @@ func Generator_PolygonGenerator_createArc_double_double_double_double_int_int_Ge
 	}()
 	degreesPerHole = ((int32(360) - (degreesPerGap * nholes)) / nholes)
 	if degreesPerHole < int32(2) {
-		panic(java.Ref(java.RuntimeException_new_String(jlit_1560)))
+		panic(javaruntime.Ref(javaruntime.RuntimeException_new_String(jlit_1560)))
 	}
 	var start int32 = (degreesPerGap / int32(2))
 	{
@@ -113,12 +113,12 @@ func Generator_PolygonGenerator_createTri(cx float64, cy float64, startAngle int
 	var fx2 float64
 	var fy1 float64
 	var fy2 float64
-	var angle float64 = java.Math_toRadians(float64(startAngle))
-	fx1 = float64(java.Math_sin(angle) * radius)
-	fy1 = float64(java.Math_cos(angle) * radius)
-	angle = java.Math_toRadians(float64(endAngle))
-	fx2 = float64(java.Math_sin(angle) * radius)
-	fy2 = float64(java.Math_cos(angle) * radius)
+	var angle float64 = javaruntime.Math_toRadians(float64(startAngle))
+	fx1 = float64(javaruntime.Math_sin(angle) * radius)
+	fy1 = float64(javaruntime.Math_cos(angle) * radius)
+	angle = javaruntime.Math_toRadians(float64(endAngle))
+	fx2 = float64(javaruntime.Math_sin(angle) * radius)
+	fy2 = float64(javaruntime.Math_cos(angle) * radius)
 	coords[int32(0)] = Geom_Coordinate_new_double_double(cx, cy)
 	gf.GetPrecisionModel().MakePrecise_Coordinate(coords[int32(0)])
 	coords[int32(1)] = Geom_Coordinate_new_double_double((cx + fx1), (cy + fy1))
@@ -135,9 +135,9 @@ func Generator_PolygonGenerator_createArc_double_double_double_int_GeometryFacto
 	{
 		var i int32 = int32(0)
 		for ; i < npoints; i++ {
-			var angle float64 = java.Math_toRadians(float64(theta * float64(i)))
-			var fx float64 = float64(java.Math_sin(angle) * radius)
-			var fy float64 = float64(java.Math_cos(angle) * radius)
+			var angle float64 = javaruntime.Math_toRadians(float64(theta * float64(i)))
+			var fx float64 = float64(javaruntime.Math_sin(angle) * radius)
+			var fy float64 = float64(javaruntime.Math_cos(angle) * radius)
 			coords[i] = Geom_Coordinate_new_double_double((cx + fx), (cy + fy))
 			gf.GetPrecisionModel().MakePrecise_Coordinate(coords[i])
 		}
@@ -152,7 +152,7 @@ func Generator_PolygonGenerator_createBox_double_double_double_double_int_int_Ge
 		return gf.CreatePolygon_LinearRing_LinearRingArr(outer, nil)
 	}
 	var inner []*Geom_LinearRing = make([]*Geom_LinearRing, nholes)
-	var nrow int32 = java.F2I(java.Math_sqrt(float64(nholes)))
+	var nrow int32 = javaruntime.F2I(javaruntime.Math_sqrt(float64(nholes)))
 	var ncol int32 = (nholes / nrow)
 	var ddx float64 = (dx / float64((ncol + int32(1))))
 	var ddy float64 = (dy / float64((nrow + int32(1))))
@@ -173,7 +173,7 @@ func Generator_PolygonGenerator_createBox_double_double_double_double_int_int_Ge
 							}
 							return pts
 						}()
-						inner[java.PostInc(&cindex)] = Generator_PolygonGenerator_createBox_double_double_double_double_int_GeometryFactory(((spx + x) + float64(float64(j)*(ddx+spx))), ddx, ((spy + y) + float64(float64(i)*(ddy+spy))), ddy, pts, gf)
+						inner[javaruntime.PostInc(&cindex)] = Generator_PolygonGenerator_createBox_double_double_double_double_int_GeometryFactory(((spx + x) + float64(float64(j)*(ddx+spx))), ddx, ((spy + y) + float64(float64(i)*(ddy+spy))), ddy, pts, gf)
 					}
 				}
 			}
@@ -192,7 +192,7 @@ func Generator_PolygonGenerator_createBox_double_double_double_double_int_Geomet
 		var i int32 = int32(0)
 		for ; i < int32(4); i++ {
 			var npts int32 = (ptsPerSide + (func() int32 {
-				if java.PostDec(&rPtsPerSide) > int32(0) {
+				if javaruntime.PostDec(&rPtsPerSide) > int32(0) {
 					return int32(1)
 				}
 				return int32(0)
@@ -208,7 +208,7 @@ func Generator_PolygonGenerator_createBox_double_double_double_double_int_Geomet
 					var j int32 = int32(0)
 					for ; j < npts; j++ {
 						coords[cindex] = Geom_Coordinate_new_double_double(tx, (sy + float64(float64((j+int32(1)))*cy)))
-						gf.GetPrecisionModel().MakePrecise_Coordinate(coords[java.PostInc(&cindex)])
+						gf.GetPrecisionModel().MakePrecise_Coordinate(coords[javaruntime.PostInc(&cindex)])
 					}
 				}
 			} else {
@@ -222,7 +222,7 @@ func Generator_PolygonGenerator_createBox_double_double_double_double_int_Geomet
 					var j int32 = int32(0)
 					for ; j < npts; j++ {
 						coords[cindex] = Geom_Coordinate_new_double_double((sx + float64(float64((j+int32(1)))*cx)), ty)
-						gf.GetPrecisionModel().MakePrecise_Coordinate(coords[java.PostInc(&cindex)])
+						gf.GetPrecisionModel().MakePrecise_Coordinate(coords[javaruntime.PostInc(&cindex)])
 					}
 				}
 			}
@@ -234,13 +234,13 @@ func Generator_PolygonGenerator_createBox_double_double_double_double_int_Geomet
 }
 func (this *Generator_PolygonGenerator) Create_impl() *Geom_Geometry {
 	if this.geometryFactory == nil {
-		panic(java.Ref(java.NullPointerException_new_String(jlit_1551)))
+		panic(javaruntime.Ref(javaruntime.NullPointerException_new_String(jlit_1551)))
 	}
 	if (this.boundingBox == nil) || this.boundingBox.IsNull() {
-		panic(java.Ref(java.NullPointerException_new_String(jlit_1552)))
+		panic(javaruntime.Ref(javaruntime.NullPointerException_new_String(jlit_1552)))
 	}
 	if this.numberPoints < int32(4) {
-		panic(java.Ref(java.IllegalStateException_new_String(jlit_1556)))
+		panic(javaruntime.Ref(javaruntime.IllegalStateException_new_String(jlit_1556)))
 	}
 	var x float64 = this.boundingBox.GetMinX()
 	var dx float64 = (this.boundingBox.GetMaxX() - x)
@@ -257,7 +257,7 @@ func (this *Generator_PolygonGenerator) Create_impl() *Geom_Geometry {
 				case int32(1):
 					p = Generator_PolygonGenerator_createArc_double_double_double_double_int_int_GeometryFactory(x, dx, y, dy, this.numberHoles, this.numberPoints, this.geometryFactory)
 				default:
-					panic(java.Ref(java.IllegalStateException_new_String(jlit_1557)))
+					panic(javaruntime.Ref(javaruntime.IllegalStateException_new_String(jlit_1557)))
 				}
 			}
 			var valid *OperationValid_IsValidOp = OperationValid_IsValidOp_new((*Geom_Geometry)(unsafe.Pointer(p)))

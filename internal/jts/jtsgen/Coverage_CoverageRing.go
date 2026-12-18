@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -43,7 +43,7 @@ func Coverage_CoverageRing_downcast(p *Noding_BasicSegmentString) *Coverage_Cove
 		return nil
 	}
 	if p.jkind_ < 141 || p.jkind_ > 141 {
-		panic(java.ClassCastError(Noding_BasicSegmentString_toAny(p), "org.locationtech.jts.coverage.CoverageRing"))
+		panic(javaruntime.ClassCastError(Noding_BasicSegmentString_toAny(p), "org.locationtech.jts.coverage.CoverageRing"))
 	}
 	return (*Coverage_CoverageRing)(unsafe.Pointer(p))
 }
@@ -59,19 +59,19 @@ func (this *Coverage_CoverageRing) Coverage_CoverageRing_init(pts []*Geom_Coordi
 	this.isInvalid = make([]bool, (this.Size() - int32(1)))
 	this.isMatched = make([]bool, (this.Size() - int32(1)))
 }
-func Coverage_CoverageRing_createRings_Geometry(geom *Geom_Geometry) java.List {
-	var polygons java.List = GeomUtil_PolygonExtracter_getPolygons_Geometry(geom)
+func Coverage_CoverageRing_createRings_Geometry(geom *Geom_Geometry) javaruntime.List {
+	var polygons javaruntime.List = GeomUtil_PolygonExtracter_getPolygons_Geometry(geom)
 	return Coverage_CoverageRing_createRings_List(polygons)
 }
-func Coverage_CoverageRing_createRings_List(polygons java.List) java.List {
-	var rings java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+func Coverage_CoverageRing_createRings_List(polygons javaruntime.List) javaruntime.List {
+	var rings javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	for jt0 := polygons.Iterator(); jt0.HasNext(); {
 		var poly *Geom_Polygon = Geom_Polygon_fromAny(jt0.Next())
 		Coverage_CoverageRing_createRings_Polygon_List(poly, rings)
 	}
 	return rings
 }
-func Coverage_CoverageRing_createRings_Polygon_List(poly *Geom_Polygon, rings java.List) {
+func Coverage_CoverageRing_createRings_Polygon_List(poly *Geom_Polygon, rings javaruntime.List) {
 	if poly.IsEmpty_impl() {
 		return
 	}
@@ -83,7 +83,7 @@ func Coverage_CoverageRing_createRings_Polygon_List(poly *Geom_Polygon, rings ja
 		}
 	}
 }
-func Coverage_CoverageRing_addRing(ring *Geom_LinearRing, isShell bool, rings java.List) {
+func Coverage_CoverageRing_addRing(ring *Geom_LinearRing, isShell bool, rings javaruntime.List) {
 	if ring.IsEmpty_impl() {
 		return
 	}
@@ -103,7 +103,7 @@ func Coverage_CoverageRing_createRing(ring *Geom_LinearRing, isShell bool) *Cove
 	}()
 	return Coverage_CoverageRing_new(pts, isInteriorOnRight)
 }
-func Coverage_CoverageRing_isKnown(rings java.List) bool {
+func Coverage_CoverageRing_isKnown(rings javaruntime.List) bool {
 	for jt0 := rings.Iterator(); jt0.HasNext(); {
 		var ring *Coverage_CoverageRing = Coverage_CoverageRing_fromAny(jt0.Next())
 		if !ring.IsKnown() {
@@ -200,7 +200,7 @@ func (this *Coverage_CoverageRing) Next_int(index int32) int32 {
 	}
 	return int32(0)
 }
-func (this *Coverage_CoverageRing) CreateInvalidLines_GeometryFactory_List(geomFactory *Geom_GeometryFactory, lines java.List) {
+func (this *Coverage_CoverageRing) CreateInvalidLines_GeometryFactory_List(geomFactory *Geom_GeometryFactory, lines javaruntime.List) {
 	if !this.HasInvalid() {
 		return
 	}
@@ -257,7 +257,7 @@ func (this *Coverage_CoverageRing) extractSection_int_int(startIndex int32, endI
 	{
 		var i int32 = startIndex
 		for ; i <= endIndex; i++ {
-			pts[java.PostInc(&ipts)] = this.GetCoordinate_int(i).Copy()
+			pts[javaruntime.PostInc(&ipts)] = this.GetCoordinate_int(i).Copy()
 		}
 	}
 	return pts

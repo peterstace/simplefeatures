@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -47,22 +47,22 @@ func GeomImpl_PackedCoordinateSequenceFloatTest_downcast(p *GeomImpl_CoordinateS
 		return nil
 	}
 	if p.jkind_ < 25 || p.jkind_ > 25 {
-		panic(java.ClassCastError(GeomImpl_CoordinateSequenceTestBase_toAny(p), "org.locationtech.jts.geom.impl.PackedCoordinateSequenceFloatTest"))
+		panic(javaruntime.ClassCastError(GeomImpl_CoordinateSequenceTestBase_toAny(p), "org.locationtech.jts.geom.impl.PackedCoordinateSequenceFloatTest"))
 	}
 	return (*GeomImpl_PackedCoordinateSequenceFloatTest)(unsafe.Pointer(p))
 }
-func GeomImpl_PackedCoordinateSequenceFloatTest_new(name *java.String) *GeomImpl_PackedCoordinateSequenceFloatTest {
+func GeomImpl_PackedCoordinateSequenceFloatTest_new(name *javaruntime.String) *GeomImpl_PackedCoordinateSequenceFloatTest {
 	this := &GeomImpl_PackedCoordinateSequenceFloatTest{}
 	this.jkind_ = 25
 	this.JSetSelf(this)
 	this.GeomImpl_PackedCoordinateSequenceFloatTest_init(name)
 	return this
 }
-func (this *GeomImpl_PackedCoordinateSequenceFloatTest) GeomImpl_PackedCoordinateSequenceFloatTest_init(name *java.String) {
+func (this *GeomImpl_PackedCoordinateSequenceFloatTest) GeomImpl_PackedCoordinateSequenceFloatTest_init(name *javaruntime.String) {
 	this.GeomImpl_CoordinateSequenceTestBase.GeomImpl_CoordinateSequenceTestBase_init(name)
 }
 func (this *GeomImpl_PackedCoordinateSequenceFloatTest) GetCSFactory_impl() Geom_CoordinateSequenceFactory {
-	return java.AnyTo[Geom_CoordinateSequenceFactory](java.Ref(GeomImpl_PackedCoordinateSequenceFactory_FLOAT_FACTORY))
+	return javaruntime.AnyTo[Geom_CoordinateSequenceFactory](javaruntime.Ref(GeomImpl_PackedCoordinateSequenceFactory_FLOAT_FACTORY))
 }
 func (this *GeomImpl_PackedCoordinateSequenceFloatTest) Test4dCoordinateSequence() {
 	var cs Geom_CoordinateSequence = GeomImpl_PackedCoordinateSequenceFactory_new_int(int32(1)).Create_floatArr_int([]float32{float32(0.0), float32(1.0), float32(2.0), float32(3.0), float32(4.0), float32(5.0), float32(6.0), float32(7.0)}, int32(4))

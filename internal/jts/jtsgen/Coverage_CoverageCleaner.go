@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -18,10 +18,10 @@ type Coverage_CoverageCleaner struct {
 	covIndex             *IndexStrtree_STRtree
 	resultants           []*Geom_Polygon
 	cleanCov             *Coverage_CleanCoverage
-	overlapParentMap     *java.HashMap
-	overlaps             java.List
-	gaps                 java.List
-	mergableGaps         java.List
+	overlapParentMap     *javaruntime.HashMap
+	overlaps             javaruntime.List
+	gaps                 javaruntime.List
+	mergableGaps         javaruntime.List
 }
 
 func (this *Coverage_CoverageCleaner) JClass_Coverage_CoverageCleaner() *Coverage_CoverageCleaner {
@@ -65,9 +65,9 @@ func (this *Coverage_CoverageCleaner) Coverage_CoverageCleaner_init(coverage []*
 	this.gapMaximumWidth = float64(0.0)
 	this.overlapMergeStrategy = int32(0)
 	this.resultants = nil
-	this.overlapParentMap = java.HashMap_new()
-	this.overlaps = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
-	this.gaps = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	this.overlapParentMap = javaruntime.HashMap_new()
+	this.overlaps = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
+	this.gaps = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 
 	this.coverage = coverage
 	this.geomFactory = coverage[int32(0)].GetFactory()
@@ -116,7 +116,7 @@ func Coverage_CoverageCleaner_polygonize(cleanEdges *Geom_Geometry) []*Geom_Poly
 	return Coverage_CoverageCleaner_toPolygonArray(polys)
 }
 func Coverage_CoverageCleaner_node(coverage []*Geom_Geometry, snapDistance float64) *Geom_Geometry {
-	var segs java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	var segs javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	for _, jv := range coverage {
 		var geom *Geom_Geometry = jv
 		if !Coverage_CoverageCleaner_isPolygonal(geom) {
@@ -127,17 +127,17 @@ func Coverage_CoverageCleaner_node(coverage []*Geom_Geometry, snapDistance float
 		}
 		Coverage_CoverageCleaner_extractNodedSegmentStrings(geom, segs)
 	}
-	var noder Noding_Noder = java.AnyTo[Noding_Noder](java.Ref(NodingSnap_SnappingNoder_new(snapDistance)))
-	noder.ComputeNodes_Collection(java.AnyTo[java.Collection](segs))
-	var nodedSegStrings java.Collection = noder.GetNodedSubstrings()
+	var noder Noding_Noder = javaruntime.AnyTo[Noding_Noder](javaruntime.Ref(NodingSnap_SnappingNoder_new(snapDistance)))
+	noder.ComputeNodes_Collection(javaruntime.AnyTo[javaruntime.Collection](segs))
+	var nodedSegStrings javaruntime.Collection = noder.GetNodedSubstrings()
 	return Noding_SegmentStringUtil_toGeometry(nodedSegStrings, coverage[int32(0)].GetFactory())
 }
 func Coverage_CoverageCleaner_isPolygonal(geom *Geom_Geometry) bool {
 	return (Geom_Polygon_isKind((*Geom_Geometry)(unsafe.Pointer(geom))) || Geom_MultiPolygon_isKind((*Geom_Geometry)(unsafe.Pointer(geom))))
 }
-func Coverage_CoverageCleaner_extractNodedSegmentStrings(geom *Geom_Geometry, segs java.List) {
-	var segsGeom java.List = Noding_SegmentStringUtil_extractNodedSegmentStrings(geom)
-	segs.AddAll_Collection(java.AnyTo[java.Collection](segsGeom))
+func Coverage_CoverageCleaner_extractNodedSegmentStrings(geom *Geom_Geometry, segs javaruntime.List) {
+	var segsGeom javaruntime.List = Noding_SegmentStringUtil_extractNodedSegmentStrings(geom)
+	segs.AddAll_Collection(javaruntime.AnyTo[javaruntime.Collection](segsGeom))
 }
 func Coverage_CoverageCleaner_toPolygonArray(geom *Geom_Geometry) []*Geom_Polygon {
 	var geoms []*Geom_Polygon = make([]*Geom_Polygon, geom.GetNumGeometries())
@@ -157,7 +157,7 @@ func (this *Coverage_CoverageCleaner) SetSnappingDistance_double(snappingDistanc
 }
 func (this *Coverage_CoverageCleaner) SetOverlapMergeStrategy_int(mergeStrategy int32) {
 	if (mergeStrategy < int32(0)) || (mergeStrategy > int32(3)) {
-		panic(java.Ref(java.IllegalArgumentException_new_String(java.Concat(jlit_40, java.StrOfInt(int32(mergeStrategy))))))
+		panic(javaruntime.Ref(javaruntime.IllegalArgumentException_new_String(javaruntime.Concat(jlit_40, javaruntime.StrOfInt(int32(mergeStrategy))))))
 	}
 	this.overlapMergeStrategy = mergeStrategy
 }
@@ -175,13 +175,13 @@ func (this *Coverage_CoverageCleaner) Clean() {
 func (this *Coverage_CoverageCleaner) GetResult() []*Geom_Geometry {
 	return this.cleanCov.ToCoverage_GeometryFactory(this.geomFactory)
 }
-func (this *Coverage_CoverageCleaner) GetOverlaps() java.List {
+func (this *Coverage_CoverageCleaner) GetOverlaps() javaruntime.List {
 	return this.overlaps
 }
-func (this *Coverage_CoverageCleaner) GetMergedGaps() java.List {
+func (this *Coverage_CoverageCleaner) GetMergedGaps() javaruntime.List {
 	return this.mergableGaps
 }
-func (this *Coverage_CoverageCleaner) mergeOverlaps_HashMap(overlapParentMap *java.HashMap) {
+func (this *Coverage_CoverageCleaner) mergeOverlaps_HashMap(overlapParentMap *javaruntime.HashMap) {
 	for jt0 := overlapParentMap.KeySet().Iterator(); jt0.HasNext(); {
 		var resIndex int32 = (jt0.Next()).(int32)
 		this.cleanCov.MergeOverlap_Polygon_MergeStrategy_IntArrayList(this.resultants[resIndex], this.mergeStrategy_int(this.overlapMergeStrategy), Util_IntArrayList_fromAny(overlapParentMap.Get_Object(any(int32(resIndex)))))
@@ -191,16 +191,16 @@ func (this *Coverage_CoverageCleaner) mergeStrategy_int(mergeStrategyId int32) C
 	{
 		switch mergeStrategyId {
 		case int32(0):
-			return java.AnyTo[Coverage_CleanCoverage_MergeStrategy](java.Ref(Coverage_CleanCoverage_MergeStrategy_BorderMergeStrategy_new()))
+			return javaruntime.AnyTo[Coverage_CleanCoverage_MergeStrategy](javaruntime.Ref(Coverage_CleanCoverage_MergeStrategy_BorderMergeStrategy_new()))
 		case int32(1):
-			return java.AnyTo[Coverage_CleanCoverage_MergeStrategy](java.Ref(Coverage_CleanCoverage_MergeStrategy_AreaMergeStrategy_new(true)))
+			return javaruntime.AnyTo[Coverage_CleanCoverage_MergeStrategy](javaruntime.Ref(Coverage_CleanCoverage_MergeStrategy_AreaMergeStrategy_new(true)))
 		case int32(2):
-			return java.AnyTo[Coverage_CleanCoverage_MergeStrategy](java.Ref(Coverage_CleanCoverage_MergeStrategy_AreaMergeStrategy_new(false)))
+			return javaruntime.AnyTo[Coverage_CleanCoverage_MergeStrategy](javaruntime.Ref(Coverage_CleanCoverage_MergeStrategy_AreaMergeStrategy_new(false)))
 		case int32(3):
-			return java.AnyTo[Coverage_CleanCoverage_MergeStrategy](java.Ref(Coverage_CleanCoverage_MergeStrategy_IndexMergeStrategy_new(false)))
+			return javaruntime.AnyTo[Coverage_CleanCoverage_MergeStrategy](javaruntime.Ref(Coverage_CleanCoverage_MergeStrategy_IndexMergeStrategy_new(false)))
 		}
 	}
-	panic(java.Ref(java.IllegalArgumentException_new_String(java.Concat(jlit_41, java.StrOfInt(int32(mergeStrategyId))))))
+	panic(javaruntime.Ref(javaruntime.IllegalArgumentException_new_String(javaruntime.Concat(jlit_41, javaruntime.StrOfInt(int32(mergeStrategyId))))))
 }
 func (this *Coverage_CoverageCleaner) computeResultants_double(tolerance float64) {
 	var nodedEdges *Geom_Geometry = Coverage_CoverageCleaner_node(this.coverage, tolerance)
@@ -233,7 +233,7 @@ func (this *Coverage_CoverageCleaner) classifyResultant_int_Polygon(resultIndex 
 	var intPt *Geom_Point = resPoly.GetInteriorPoint()
 	var parentIndex int32 = int32(-1)
 	var overlapIndexes *Util_IntArrayList = nil
-	var candidateParentIndex java.List = this.covIndex.Query_Envelope(intPt.GetEnvelopeInternal())
+	var candidateParentIndex javaruntime.List = this.covIndex.Query_Envelope(intPt.GetEnvelopeInternal())
 	for jt0 := candidateParentIndex.Iterator(); jt0.HasNext(); {
 		var i int32 = (jt0.Next()).(int32)
 		var parent *Geom_Geometry = this.coverage[i]
@@ -253,18 +253,18 @@ func (this *Coverage_CoverageCleaner) classifyResultant_int_Polygon(resultIndex 
 		this.gaps.Add_Object(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(resPoly))))
 	} else {
 		if overlapIndexes != nil {
-			this.overlapParentMap.Put_Object_Object(any(int32(resultIndex)), java.Ref(overlapIndexes))
+			this.overlapParentMap.Put_Object_Object(any(int32(resultIndex)), javaruntime.Ref(overlapIndexes))
 			this.overlaps.Add_Object(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(resPoly))))
 		} else {
 			this.cleanCov.Add_int_Polygon(parentIndex, resPoly)
 		}
 	}
 }
-func (this *Coverage_CoverageCleaner) findMergableGaps_List(gaps2 java.List) java.List {
-	return java.AnyTo[java.List](java.Collection_default_Stream(this.gaps).Filter_Predicate(java.PredicateFunc(func(jl0 any) bool {
+func (this *Coverage_CoverageCleaner) findMergableGaps_List(gaps2 javaruntime.List) javaruntime.List {
+	return javaruntime.AnyTo[javaruntime.List](javaruntime.Collection_default_Stream(this.gaps).Filter_Predicate(javaruntime.PredicateFunc(func(jl0 any) bool {
 		var gap *Geom_Polygon = Geom_Polygon_fromAny(jl0)
 		return this.isMergableGap_Polygon(gap)
-	})).Collect_Collector(java.Collectors_toList()))
+	})).Collect_Collector(javaruntime.Collectors_toList()))
 }
 func (this *Coverage_CoverageCleaner) isMergableGap_Polygon(gap *Geom_Polygon) bool {
 	if this.gapMaximumWidth <= float64(int32(0)) {

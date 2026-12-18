@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -76,7 +76,7 @@ func AlgorithmConstruct_ExactMaxInscribedCircle_computeRadius(polygon *Geom_Poly
 			return AlgorithmConstruct_ExactMaxInscribedCircle_computeConvexQuadrilateral(ring)
 		}
 	}
-	panic(java.Ref(java.IllegalArgumentException_new_String(jlit_22)))
+	panic(javaruntime.Ref(javaruntime.IllegalArgumentException_new_String(jlit_22)))
 }
 func AlgorithmConstruct_ExactMaxInscribedCircle_computeTriangle(ring []*Geom_Coordinate) []*Geom_Coordinate {
 	var center *Geom_Coordinate = Geom_Triangle_inCentre(ring[int32(0)], ring[int32(1)], ring[int32(2)])
@@ -160,7 +160,7 @@ func AlgorithmConstruct_ExactMaxInscribedCircle_computeConvexBisector(pts []*Geo
 	var pPrev *Geom_Coordinate = pts[iPrev]
 	var pNext *Geom_Coordinate = pts[iNext]
 	if AlgorithmConstruct_ExactMaxInscribedCircle_isConcave(pPrev, basePt, pNext) {
-		panic(java.Ref(java.IllegalStateException_new_String(jlit_23)))
+		panic(javaruntime.Ref(javaruntime.IllegalStateException_new_String(jlit_23)))
 	}
 	var bisectAng float64 = Algorithm_Angle_bisector(pPrev, basePt, pNext)
 	var endPt *Geom_Coordinate = Algorithm_Angle_project(basePt, bisectAng, len_)

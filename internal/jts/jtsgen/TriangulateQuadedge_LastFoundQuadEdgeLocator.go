@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.triangulate.quadedge.LastFoundQuadEdgeLocator
@@ -53,7 +53,7 @@ func (this *TriangulateQuadedge_LastFoundQuadEdgeLocator) init() {
 	this.lastEdge = this.findEdge()
 }
 func (this *TriangulateQuadedge_LastFoundQuadEdgeLocator) findEdge() *TriangulateQuadedge_QuadEdge {
-	var edges java.Collection = this.subdiv.GetEdges()
+	var edges javaruntime.Collection = this.subdiv.GetEdges()
 	return TriangulateQuadedge_QuadEdge_fromAny(edges.Iterator().Next())
 }
 func (this *TriangulateQuadedge_LastFoundQuadEdgeLocator) Locate_Vertex(v *TriangulateQuadedge_Vertex) *TriangulateQuadedge_QuadEdge {

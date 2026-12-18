@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 )
@@ -36,13 +36,13 @@ func ShapeFractal_MortonCodeTest_isInstance(o any) bool {
 	})
 	return ok
 }
-func ShapeFractal_MortonCodeTest_new(name *java.String) *ShapeFractal_MortonCodeTest {
+func ShapeFractal_MortonCodeTest_new(name *javaruntime.String) *ShapeFractal_MortonCodeTest {
 	this := &ShapeFractal_MortonCodeTest{}
 	this.JSetSelf(this)
 	this.ShapeFractal_MortonCodeTest_init(name)
 	return this
 }
-func (this *ShapeFractal_MortonCodeTest) ShapeFractal_MortonCodeTest_init(name *java.String) {
+func (this *ShapeFractal_MortonCodeTest) ShapeFractal_MortonCodeTest_init(name *javaruntime.String) {
 	this.TestCase.TestCase_init_String(name)
 }
 func (this *ShapeFractal_MortonCodeTest) TestSize() {
@@ -87,8 +87,8 @@ func (this *ShapeFractal_MortonCodeTest) TestDecodeEncode() {
 }
 func (this *ShapeFractal_MortonCodeTest) checkDecode_int_int_int(index int32, x int32, y int32) {
 	var p *Geom_Coordinate = ShapeFractal_MortonCode_decode(index)
-	junit.TestCase_assertEquals_int_int(java.F2I(p.GetX()), x)
-	junit.TestCase_assertEquals_int_int(java.F2I(p.GetY()), y)
+	junit.TestCase_assertEquals_int_int(javaruntime.F2I(p.GetX()), x)
+	junit.TestCase_assertEquals_int_int(javaruntime.F2I(p.GetY()), y)
 }
 func (this *ShapeFractal_MortonCodeTest) checkDecodeEncodeForLevel_int(level int32) {
 	var n int32 = ShapeFractal_MortonCode_size(level)
@@ -101,7 +101,7 @@ func (this *ShapeFractal_MortonCodeTest) checkDecodeEncodeForLevel_int(level int
 }
 func (this *ShapeFractal_MortonCodeTest) checkDecodeEncode_int_int(level int32, index int32) {
 	var p *Geom_Coordinate = ShapeFractal_MortonCode_decode(index)
-	var encode int32 = ShapeFractal_MortonCode_encode(java.F2I(p.GetX()), java.F2I(p.GetY()))
+	var encode int32 = ShapeFractal_MortonCode_encode(javaruntime.F2I(p.GetX()), javaruntime.F2I(p.GetY()))
 	junit.TestCase_assertEquals_int_int(index, encode)
 }
 func TestShapeFractal_MortonCodeTest_testDecode(t *testing.T) {

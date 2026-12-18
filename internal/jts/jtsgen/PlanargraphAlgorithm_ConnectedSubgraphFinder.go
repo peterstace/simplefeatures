@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -47,16 +47,16 @@ func (this *PlanargraphAlgorithm_ConnectedSubgraphFinder) PlanargraphAlgorithm_C
 
 	this.graph = graph
 }
-func (this *PlanargraphAlgorithm_ConnectedSubgraphFinder) GetConnectedSubgraphs() java.List {
-	var subgraphs java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+func (this *PlanargraphAlgorithm_ConnectedSubgraphFinder) GetConnectedSubgraphs() javaruntime.List {
+	var subgraphs javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	Planargraph_GraphComponent_setVisited(this.graph.NodeIterator(), false)
 	{
-		var i java.Iterator = this.graph.EdgeIterator()
+		var i javaruntime.Iterator = this.graph.EdgeIterator()
 		for i.HasNext() {
 			var e *Planargraph_Edge = Planargraph_Edge_fromAny(i.Next())
 			var node *Planargraph_Node = e.GetDirEdge_int(int32(0)).GetFromNode()
 			if !node.IsVisited() {
-				subgraphs.Add_Object(java.Ref(this.findSubgraph_Node(node)))
+				subgraphs.Add_Object(javaruntime.Ref(this.findSubgraph_Node(node)))
 			}
 		}
 	}
@@ -68,17 +68,17 @@ func (this *PlanargraphAlgorithm_ConnectedSubgraphFinder) findSubgraph_Node(node
 	return subgraph
 }
 func (this *PlanargraphAlgorithm_ConnectedSubgraphFinder) addReachable_Node_Subgraph(startNode *Planargraph_Node, subgraph *Planargraph_Subgraph) {
-	var nodeStack *java.Stack = java.Stack_new()
+	var nodeStack *javaruntime.Stack = javaruntime.Stack_new()
 	nodeStack.Add_Object(Planargraph_GraphComponent_toAny((*Planargraph_GraphComponent)(unsafe.Pointer(startNode))))
 	for !nodeStack.Empty() {
 		var node *Planargraph_Node = Planargraph_Node_fromAny(nodeStack.Pop())
 		this.addEdges_Node_Stack_Subgraph(node, nodeStack, subgraph)
 	}
 }
-func (this *PlanargraphAlgorithm_ConnectedSubgraphFinder) addEdges_Node_Stack_Subgraph(node *Planargraph_Node, nodeStack *java.Stack, subgraph *Planargraph_Subgraph) {
+func (this *PlanargraphAlgorithm_ConnectedSubgraphFinder) addEdges_Node_Stack_Subgraph(node *Planargraph_Node, nodeStack *javaruntime.Stack, subgraph *Planargraph_Subgraph) {
 	node.SetVisited_boolean(true)
 	{
-		var i java.Iterator = (node.GetOutEdges()).Iterator()
+		var i javaruntime.Iterator = (node.GetOutEdges()).Iterator()
 		for i.HasNext() {
 			var de *Planargraph_DirectedEdge = Planargraph_DirectedEdge_fromAny(i.Next())
 			subgraph.Add_Edge(de.GetEdge())

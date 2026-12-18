@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -18,7 +18,7 @@ type OperationBufferValidate_BufferDistanceValidator struct {
 	minDistanceFound float64
 	maxDistanceFound float64
 	isValid          bool
-	errMsg           *java.String
+	errMsg           *javaruntime.String
 	errorLocation    *Geom_Coordinate
 	errorIndicator   *Geom_Geometry
 }
@@ -71,7 +71,7 @@ func (this *OperationBufferValidate_BufferDistanceValidator) OperationBufferVali
 	this.result = result
 }
 func (this *OperationBufferValidate_BufferDistanceValidator) IsValid() bool {
-	var posDistance float64 = java.Math_abs_double(this.bufDistance)
+	var posDistance float64 = javaruntime.Math_abs_double(this.bufDistance)
 	var distDelta float64 = float64(float64(0.012) * posDistance)
 	this.minValidDistance = (posDistance - distDelta)
 	this.maxValidDistance = (posDistance + distDelta)
@@ -84,11 +84,11 @@ func (this *OperationBufferValidate_BufferDistanceValidator) IsValid() bool {
 		this.checkNegativeValid()
 	}
 	if OperationBufferValidate_BufferDistanceValidator_VERBOSE {
-		Util_Debug_println(java.Ref(java.Concat(jlit_282, java.StrOfDouble(this.minDistanceFound), jlit_283, java.StrOfDouble((float64(1.0) - (this.minDistanceFound / this.bufDistance))), jlit_284, java.StrOfDouble(this.maxDistanceFound), jlit_283, java.StrOfDouble(((this.maxDistanceFound / this.bufDistance) - float64(1.0))))))
+		Util_Debug_println(javaruntime.Ref(javaruntime.Concat(jlit_282, javaruntime.StrOfDouble(this.minDistanceFound), jlit_283, javaruntime.StrOfDouble((float64(1.0) - (this.minDistanceFound / this.bufDistance))), jlit_284, javaruntime.StrOfDouble(this.maxDistanceFound), jlit_283, javaruntime.StrOfDouble(((this.maxDistanceFound / this.bufDistance) - float64(1.0))))))
 	}
 	return this.isValid
 }
-func (this *OperationBufferValidate_BufferDistanceValidator) GetErrorMessage() *java.String {
+func (this *OperationBufferValidate_BufferDistanceValidator) GetErrorMessage() *javaruntime.String {
 	return this.errMsg
 }
 func (this *OperationBufferValidate_BufferDistanceValidator) GetErrorLocation() *Geom_Coordinate {
@@ -117,17 +117,17 @@ func (this *OperationBufferValidate_BufferDistanceValidator) checkNegativeValid(
 	this.checkMaximumDistance_Geometry_Geometry_double(inputCurve, this.result, this.maxValidDistance)
 }
 func (this *OperationBufferValidate_BufferDistanceValidator) getPolygonLines_Geometry(g *Geom_Geometry) *Geom_Geometry {
-	var lines java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
-	var lineExtracter *GeomUtil_LinearComponentExtracter = GeomUtil_LinearComponentExtracter_new_Collection(java.AnyTo[java.Collection](lines))
-	var polys java.List = GeomUtil_PolygonExtracter_getPolygons_Geometry(g)
+	var lines javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
+	var lineExtracter *GeomUtil_LinearComponentExtracter = GeomUtil_LinearComponentExtracter_new_Collection(javaruntime.AnyTo[javaruntime.Collection](lines))
+	var polys javaruntime.List = GeomUtil_PolygonExtracter_getPolygons_Geometry(g)
 	{
-		var i java.Iterator = polys.Iterator()
+		var i javaruntime.Iterator = polys.Iterator()
 		for i.HasNext() {
 			var poly *Geom_Polygon = Geom_Polygon_fromAny(i.Next())
-			poly.Apply_GeometryComponentFilter_impl(java.AnyTo[Geom_GeometryComponentFilter](java.Ref(lineExtracter)))
+			poly.Apply_GeometryComponentFilter_impl(javaruntime.AnyTo[Geom_GeometryComponentFilter](javaruntime.Ref(lineExtracter)))
 		}
 	}
-	return g.GetFactory().BuildGeometry_Collection(java.AnyTo[java.Collection](lines))
+	return g.GetFactory().BuildGeometry_Collection(javaruntime.AnyTo[javaruntime.Collection](lines))
 }
 func (this *OperationBufferValidate_BufferDistanceValidator) checkMinimumDistance_Geometry_Geometry_double(g1 *Geom_Geometry, g2 *Geom_Geometry, minDist float64) {
 	var distOp *OperationDistance_DistanceOp = OperationDistance_DistanceOp_new_Geometry_Geometry_double(g1, g2, minDist)
@@ -137,7 +137,7 @@ func (this *OperationBufferValidate_BufferDistanceValidator) checkMinimumDistanc
 		var pts []*Geom_Coordinate = distOp.NearestPoints()
 		this.errorLocation = distOp.NearestPoints()[int32(1)]
 		this.errorIndicator = (*Geom_Geometry)(unsafe.Pointer(g1.GetFactory().CreateLineString_CoordinateArr(pts)))
-		this.errMsg = java.Concat(jlit_285, java.StrOfDouble(this.minDistanceFound), jlit_286, Io_WKTWriter_toLineString_Coordinate_Coordinate(pts[int32(0)], pts[int32(1)]), jlit_104)
+		this.errMsg = javaruntime.Concat(jlit_285, javaruntime.StrOfDouble(this.minDistanceFound), jlit_286, Io_WKTWriter_toLineString_Coordinate_Coordinate(pts[int32(0)], pts[int32(1)]), jlit_104)
 	}
 }
 func (this *OperationBufferValidate_BufferDistanceValidator) checkMaximumDistance_Geometry_Geometry_double(input *Geom_Geometry, bufCurve *Geom_Geometry, maxDist float64) {
@@ -149,6 +149,6 @@ func (this *OperationBufferValidate_BufferDistanceValidator) checkMaximumDistanc
 		var pts []*Geom_Coordinate = haus.GetCoordinates()
 		this.errorLocation = pts[int32(1)]
 		this.errorIndicator = (*Geom_Geometry)(unsafe.Pointer(input.GetFactory().CreateLineString_CoordinateArr(pts)))
-		this.errMsg = java.Concat(jlit_287, java.StrOfDouble(this.maxDistanceFound), jlit_286, Io_WKTWriter_toLineString_Coordinate_Coordinate(pts[int32(0)], pts[int32(1)]), jlit_48)
+		this.errMsg = javaruntime.Concat(jlit_287, javaruntime.StrOfDouble(this.maxDistanceFound), jlit_286, Io_WKTWriter_toLineString_Coordinate_Coordinate(pts[int32(0)], pts[int32(1)]), jlit_48)
 	}
 }

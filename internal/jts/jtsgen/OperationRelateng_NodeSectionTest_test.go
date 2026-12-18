@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 )
@@ -36,13 +36,13 @@ func OperationRelateng_NodeSectionTest_isInstance(o any) bool {
 	})
 	return ok
 }
-func OperationRelateng_NodeSectionTest_new(name *java.String) *OperationRelateng_NodeSectionTest {
+func OperationRelateng_NodeSectionTest_new(name *javaruntime.String) *OperationRelateng_NodeSectionTest {
 	this := &OperationRelateng_NodeSectionTest{}
 	this.JSetSelf(this)
 	this.OperationRelateng_NodeSectionTest_init(name)
 	return this
 }
-func (this *OperationRelateng_NodeSectionTest) OperationRelateng_NodeSectionTest_init(name *java.String) {
+func (this *OperationRelateng_NodeSectionTest) OperationRelateng_NodeSectionTest_init(name *javaruntime.String) {
 	this.TestCase.TestCase_init_String(name)
 }
 func OperationRelateng_NodeSectionTest_section(id int32, v0 *Geom_Coordinate, v1 *Geom_Coordinate) *OperationRelateng_NodeSection {
@@ -52,16 +52,16 @@ func OperationRelateng_NodeSectionTest_section(id int32, v0 *Geom_Coordinate, v1
 func (this *OperationRelateng_NodeSectionTest) TestEqualsValuesConsistentWithCompareTo() {
 	var ns *OperationRelateng_NodeSection = OperationRelateng_NodeSectionTest_section(int32(1), Geom_Coordinate_new_double_double(float64(int32(0)), float64(int32(0))), Geom_Coordinate_new_double_double(float64(int32(10)), float64(int32(10))))
 	var nsSame *OperationRelateng_NodeSection = OperationRelateng_NodeSectionTest_section(int32(1), Geom_Coordinate_new_double_double(float64(int32(0)), float64(int32(0))), Geom_Coordinate_new_double_double(float64(int32(10)), float64(int32(10))))
-	junit.TestCase_assertTrue_boolean((ns.CompareTo_Object(java.Ref(nsSame)) == int32(0)))
-	junit.TestCase_assertEquals_Object_Object(java.Ref(ns), java.Ref(nsSame))
+	junit.TestCase_assertTrue_boolean((ns.CompareTo_Object(javaruntime.Ref(nsSame)) == int32(0)))
+	junit.TestCase_assertEquals_Object_Object(javaruntime.Ref(ns), javaruntime.Ref(nsSame))
 }
 func (this *OperationRelateng_NodeSectionTest) TestEqualsHashCodeContract() {
 	var ns *OperationRelateng_NodeSection = OperationRelateng_NodeSectionTest_section(int32(1), Geom_Coordinate_new_double_double(float64(int32(0)), float64(int32(0))), Geom_Coordinate_new_double_double(float64(int32(10)), float64(int32(10))))
 	var nsSame *OperationRelateng_NodeSection = OperationRelateng_NodeSectionTest_section(int32(1), Geom_Coordinate_new_double_double(float64(int32(0)), float64(int32(0))), Geom_Coordinate_new_double_double(float64(int32(10)), float64(int32(10))))
 	junit.TestCase_assertEquals_int_int(ns.HashCode(), nsSame.HashCode())
-	var set java.Set = java.AnyTo[java.Set](java.Ref(java.HashSet_new()))
-	set.Add_Object(java.Ref(ns))
-	set.Add_Object(java.Ref(nsSame))
+	var set javaruntime.Set = javaruntime.AnyTo[javaruntime.Set](javaruntime.Ref(javaruntime.HashSet_new()))
+	set.Add_Object(javaruntime.Ref(ns))
+	set.Add_Object(javaruntime.Ref(nsSame))
 	junit.TestCase_assertEquals_int_int(int32(1), set.Size())
 }
 func TestOperationRelateng_NodeSectionTest_testEqualsHashCodeContract(t *testing.T) {

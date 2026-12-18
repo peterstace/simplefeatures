@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 )
@@ -26,13 +26,13 @@ func Math_DDIOTest_isInstance(o any) bool {
 	_, ok := o.(interface{ JClass_Math_DDIOTest() *Math_DDIOTest })
 	return ok
 }
-func Math_DDIOTest_new(name *java.String) *Math_DDIOTest {
+func Math_DDIOTest_new(name *javaruntime.String) *Math_DDIOTest {
 	this := &Math_DDIOTest{}
 	this.JSetSelf(this)
 	this.Math_DDIOTest_init(name)
 	return this
 }
-func (this *Math_DDIOTest) Math_DDIOTest_init(name *java.String) {
+func (this *Math_DDIOTest) Math_DDIOTest_init(name *javaruntime.String) {
 	this.TestCase.TestCase_init_String(name)
 }
 func (this *Math_DDIOTest) TestWriteStandardNotation() {
@@ -50,11 +50,11 @@ func (this *Math_DDIOTest) TestWriteStandardNotation() {
 	this.checkStandardNotation_DD_String(Math_DD_valueOf_double(float64(int32(34))).Divide_DD(Math_DD_valueOf_double(float64(int32(100)))), jlit_2852)
 	this.checkStandardNotation_double_String(float64(int32(14)), jlit_2853)
 }
-func (this *Math_DDIOTest) checkStandardNotation_double_String(x float64, expectedStr *java.String) {
+func (this *Math_DDIOTest) checkStandardNotation_double_String(x float64, expectedStr *javaruntime.String) {
 	this.checkStandardNotation_DD_String(Math_DD_valueOf_double(x), expectedStr)
 }
-func (this *Math_DDIOTest) checkStandardNotation_DD_String(x *Math_DD, expectedStr *java.String) {
-	var xStr *java.String = x.ToStandardNotation()
+func (this *Math_DDIOTest) checkStandardNotation_DD_String(x *Math_DD, expectedStr *javaruntime.String) {
+	var xStr *javaruntime.String = x.ToStandardNotation()
 	junit.TestCase_assertEquals_String_String(expectedStr, xStr)
 }
 func (this *Math_DDIOTest) TestWriteSciNotation() {
@@ -64,11 +64,11 @@ func (this *Math_DDIOTest) TestWriteSciNotation() {
 	this.checkSciNotation_DD_String(Math_DD_valueOf_double(float64(int32(34))).Divide_DD(Math_DD_valueOf_double(float64(int32(100)))), jlit_2856)
 	this.checkSciNotation_double_String(float64(int32(14)), jlit_2857)
 }
-func (this *Math_DDIOTest) checkSciNotation_double_String(x float64, expectedStr *java.String) {
+func (this *Math_DDIOTest) checkSciNotation_double_String(x float64, expectedStr *javaruntime.String) {
 	this.checkSciNotation_DD_String(Math_DD_valueOf_double(x), expectedStr)
 }
-func (this *Math_DDIOTest) checkSciNotation_DD_String(x *Math_DD, expectedStr *java.String) {
-	var xStr *java.String = x.ToSciNotation()
+func (this *Math_DDIOTest) checkSciNotation_DD_String(x *Math_DD, expectedStr *javaruntime.String) {
+	var xStr *javaruntime.String = x.ToSciNotation()
 	junit.TestCase_assertEquals_String_String(xStr, expectedStr)
 }
 func (this *Math_DDIOTest) TestParseInt() {
@@ -104,10 +104,10 @@ func (this *Math_DDIOTest) TestParseSciNotation() {
 	this.checkParse_String_DD_double(jlit_2880, Math_DD_valueOf_double(float64(105.0)).Divide_DD(Math_DD_valueOf_double(float64(100.0))).Divide_DD(Math_DD_valueOf_double(float64(1.0e10))), float64(1.0e-32))
 	this.checkParse_String_DD_double(jlit_2881, Math_DD_valueOf_double(float64(105.0)).Divide_DD(Math_DD_valueOf_double(float64(100.0))).Divide_DD(Math_DD_valueOf_double(float64(1.0e10))).Negate(), float64(1.0e-32))
 }
-func (this *Math_DDIOTest) checkParse_String_double_double(str *java.String, expectedVal float64, errBound float64) {
+func (this *Math_DDIOTest) checkParse_String_double_double(str *javaruntime.String, expectedVal float64, errBound float64) {
 	this.checkParse_String_DD_double(str, Math_DD_new_double(expectedVal), errBound)
 }
-func (this *Math_DDIOTest) checkParse_String_DD_double(str *java.String, expectedVal *Math_DD, relErrBound float64) {
+func (this *Math_DDIOTest) checkParse_String_DD_double(str *javaruntime.String, expectedVal *Math_DD, relErrBound float64) {
 	var xdd *Math_DD = Math_DD_parse(str)
 	var err float64 = xdd.Subtract_DD(expectedVal).DoubleValue()
 	var xddd float64 = xdd.DoubleValue()
@@ -115,25 +115,25 @@ func (this *Math_DDIOTest) checkParse_String_DD_double(str *java.String, expecte
 		if xddd == float64(0.0) {
 			return err
 		}
-		return java.Math_abs_double((err / xddd))
+		return javaruntime.Math_abs_double((err / xddd))
 	}()
-	junit.TestCase_assertTrue_String_boolean(java.Concat(jlit_2882, str, jlit_2883, xdd.ToString(), jlit_2884, xdd.Dump(), jlit_2885, java.StrOfObject(java.Ref(expectedVal)), jlit_2886, java.StrOfDouble(err), jlit_2887, java.StrOfDouble(relErr)), (relErr <= relErrBound))
+	junit.TestCase_assertTrue_String_boolean(javaruntime.Concat(jlit_2882, str, jlit_2883, xdd.ToString(), jlit_2884, xdd.Dump(), jlit_2885, javaruntime.StrOfObject(javaruntime.Ref(expectedVal)), jlit_2886, javaruntime.StrOfDouble(err), jlit_2887, javaruntime.StrOfDouble(relErr)), (relErr <= relErrBound))
 }
 func (this *Math_DDIOTest) TestParseError() {
 	this.checkParseError_String(jlit_2888)
 	this.checkParseError_String(jlit_2889)
 	this.checkParseError_String(jlit_2890)
 }
-func (this *Math_DDIOTest) checkParseError_String(str *java.String) {
+func (this *Math_DDIOTest) checkParseError_String(str *javaruntime.String) {
 	var foundParseError bool = false
-	java.Try(func() int {
+	javaruntime.Try(func() int {
 		{
 			Math_DD_parse(str)
 		}
 		return 0
 	}, func(jex any) (int, bool) {
-		if java.NumberFormatException_isInstance(jex) {
-			var ex *java.NumberFormatException = java.NumberFormatException_fromAny(jex)
+		if javaruntime.NumberFormatException_isInstance(jex) {
+			var ex *javaruntime.NumberFormatException = javaruntime.NumberFormatException_fromAny(jex)
 			_ = ex
 			{
 				foundParseError = true
@@ -155,15 +155,15 @@ func (this *Math_DDIOTest) writeRepeatedSqrt_DD(xdd *Math_DD) {
 		count++
 		var x float64 = xdd.DoubleValue()
 		var xSqrt *Math_DD = xdd.Sqrt()
-		var s *java.String = xSqrt.ToString()
+		var s *javaruntime.String = xSqrt.ToString()
 		var xSqrt2 *Math_DD = Math_DD_parse(s)
 		var xx *Math_DD = xSqrt2.Multiply_DD(xSqrt2)
-		var err float64 = java.Math_abs_double((xx.DoubleValue() - x))
+		var err float64 = javaruntime.Math_abs_double((xx.DoubleValue() - x))
 		_ = err
 		xdd = xSqrt
 		var distFrom1DD *Math_DD = xSqrt.Subtract_DD(Math_DD_valueOf_double(float64(1.0)))
 		var distFrom1 float64 = distFrom1DD.DoubleValue()
-		if java.Math_abs_double(distFrom1) < float64(1.0e-40) {
+		if javaruntime.Math_abs_double(distFrom1) < float64(1.0e-40) {
 			break
 		}
 	}
@@ -174,7 +174,7 @@ func (this *Math_DDIOTest) TestWriteRepeatedSqr() {
 }
 func (this *Math_DDIOTest) writeRepeatedSqr_DD(xdd *Math_DD) {
 	if xdd.Ge_DD(Math_DD_valueOf_double(float64(int32(1)))) {
-		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_2891)))
+		panic(javaruntime.Ref(javaruntime.IllegalArgumentException_new_String(jlit_2891)))
 	}
 	var count int32 = int32(0)
 	for xdd.DoubleValue() > float64(1.0e-300) {
@@ -185,7 +185,7 @@ func (this *Math_DDIOTest) writeRepeatedSqr_DD(xdd *Math_DD) {
 		var x float64 = xdd.DoubleValue()
 		_ = x
 		var xSqr *Math_DD = xdd.Sqr()
-		var s *java.String = xSqr.ToString()
+		var s *javaruntime.String = xSqr.ToString()
 		var xSqr2 *Math_DD = Math_DD_parse(s)
 		_ = xSqr2
 		xdd = xSqr
@@ -202,12 +202,12 @@ func (this *Math_DDIOTest) TestWriteSquaresStress() {
 func (this *Math_DDIOTest) writeAndReadSqrt_double(x float64) {
 	var xdd *Math_DD = Math_DD_valueOf_double(x)
 	var xSqrt *Math_DD = xdd.Sqrt()
-	var s *java.String = xSqrt.ToString()
+	var s *javaruntime.String = xSqrt.ToString()
 	var xSqrt2 *Math_DD = Math_DD_parse(s)
 	var xx *Math_DD = xSqrt2.Multiply_DD(xSqrt2)
-	var xxStr *java.String = xx.ToString()
+	var xxStr *javaruntime.String = xx.ToString()
 	var xx2 *Math_DD = Math_DD_parse(xxStr)
-	var err float64 = java.Math_abs_double((xx2.DoubleValue() - x))
+	var err float64 = javaruntime.Math_abs_double((xx2.DoubleValue() - x))
 	junit.TestCase_assertTrue_boolean((err < float64(1.0e-10)))
 }
 func TestMath_DDIOTest_testParseError(t *testing.T) {

@@ -3,13 +3,13 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.noding.SimpleSegmentSetMutualIntersector
 type Noding_SimpleSegmentSetMutualIntersector struct {
 	jhash_         int32
-	baseSegStrings java.Collection
+	baseSegStrings javaruntime.Collection
 }
 
 func (this *Noding_SimpleSegmentSetMutualIntersector) JClass_Noding_SimpleSegmentSetMutualIntersector() *Noding_SimpleSegmentSetMutualIntersector {
@@ -37,24 +37,24 @@ func Noding_SimpleSegmentSetMutualIntersector_isInstance(o any) bool {
 	})
 	return ok
 }
-func Noding_SimpleSegmentSetMutualIntersector_new(segStrings java.Collection) *Noding_SimpleSegmentSetMutualIntersector {
+func Noding_SimpleSegmentSetMutualIntersector_new(segStrings javaruntime.Collection) *Noding_SimpleSegmentSetMutualIntersector {
 	this := &Noding_SimpleSegmentSetMutualIntersector{}
 	this.Noding_SimpleSegmentSetMutualIntersector_init(segStrings)
 	return this
 }
-func (this *Noding_SimpleSegmentSetMutualIntersector) Noding_SimpleSegmentSetMutualIntersector_init(segStrings java.Collection) {
+func (this *Noding_SimpleSegmentSetMutualIntersector) Noding_SimpleSegmentSetMutualIntersector_init(segStrings javaruntime.Collection) {
 
 	this.baseSegStrings = segStrings
 }
-func (this *Noding_SimpleSegmentSetMutualIntersector) Process_Collection_SegmentIntersector(segStrings java.Collection, segInt Noding_SegmentIntersector) {
+func (this *Noding_SimpleSegmentSetMutualIntersector) Process_Collection_SegmentIntersector(segStrings javaruntime.Collection, segInt Noding_SegmentIntersector) {
 	{
-		var i java.Iterator = this.baseSegStrings.Iterator()
+		var i javaruntime.Iterator = this.baseSegStrings.Iterator()
 		for i.HasNext() {
-			var baseSS Noding_SegmentString = java.AnyTo[Noding_SegmentString](i.Next())
+			var baseSS Noding_SegmentString = javaruntime.AnyTo[Noding_SegmentString](i.Next())
 			{
-				var j java.Iterator = segStrings.Iterator()
+				var j javaruntime.Iterator = segStrings.Iterator()
 				for j.HasNext() {
-					var ss Noding_SegmentString = java.AnyTo[Noding_SegmentString](j.Next())
+					var ss Noding_SegmentString = javaruntime.AnyTo[Noding_SegmentString](j.Next())
 					this.intersect_SegmentString_SegmentString_SegmentIntersector(baseSS, ss, segInt)
 					if segInt.IsDone() {
 						return

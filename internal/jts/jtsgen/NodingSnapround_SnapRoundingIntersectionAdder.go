@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -11,7 +11,7 @@ import (
 type NodingSnapround_SnapRoundingIntersectionAdder struct {
 	jhash_        int32
 	li            *Algorithm_LineIntersector
-	intersections java.List
+	intersections javaruntime.List
 	nearnessTol   float64
 }
 
@@ -51,9 +51,9 @@ func (this *NodingSnapround_SnapRoundingIntersectionAdder) NodingSnapround_SnapR
 
 	this.nearnessTol = nearnessTol
 	this.li = (*Algorithm_LineIntersector)(unsafe.Pointer(Algorithm_RobustLineIntersector_new()))
-	this.intersections = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	this.intersections = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 }
-func (this *NodingSnapround_SnapRoundingIntersectionAdder) GetIntersections() java.List {
+func (this *NodingSnapround_SnapRoundingIntersectionAdder) GetIntersections() javaruntime.List {
 	return this.intersections
 }
 func (this *NodingSnapround_SnapRoundingIntersectionAdder) ProcessIntersections_SegmentString_int_SegmentString_int(e0 Noding_SegmentString, segIndex0 int32, e1 Noding_SegmentString, segIndex1 int32) {

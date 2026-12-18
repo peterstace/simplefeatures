@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.algorithm.match.HausdorffSimilarityMeasure
@@ -53,7 +53,7 @@ func AlgorithmMatch_HausdorffSimilarityMeasure_diagonalSize(env *Geom_Envelope) 
 	}
 	var width float64 = env.GetWidth()
 	var hgt float64 = env.GetHeight()
-	return java.Math_sqrt((float64(width*width) + float64(hgt*hgt)))
+	return javaruntime.Math_sqrt((float64(width*width) + float64(hgt*hgt)))
 }
 func (this *AlgorithmMatch_HausdorffSimilarityMeasure) Measure_Geometry_Geometry(g1 *Geom_Geometry, g2 *Geom_Geometry) float64 {
 	var distance float64 = AlgorithmDistance_DiscreteHausdorffDistance_distance_Geometry_Geometry_double(g1, g2, float64(0.25))

@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -47,18 +47,18 @@ func TriangulatePolygon_PolygonHoleJoinerTest_downcast(p *Testjts_GeometryTestCa
 		return nil
 	}
 	if p.jkind_ < 318 || p.jkind_ > 318 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.triangulate.polygon.PolygonHoleJoinerTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.triangulate.polygon.PolygonHoleJoinerTest"))
 	}
 	return (*TriangulatePolygon_PolygonHoleJoinerTest)(unsafe.Pointer(p))
 }
-func TriangulatePolygon_PolygonHoleJoinerTest_new(name *java.String) *TriangulatePolygon_PolygonHoleJoinerTest {
+func TriangulatePolygon_PolygonHoleJoinerTest_new(name *javaruntime.String) *TriangulatePolygon_PolygonHoleJoinerTest {
 	this := &TriangulatePolygon_PolygonHoleJoinerTest{}
 	this.jkind_ = 318
 	this.JSetSelf(this)
 	this.TriangulatePolygon_PolygonHoleJoinerTest_init(name)
 	return this
 }
-func (this *TriangulatePolygon_PolygonHoleJoinerTest) TriangulatePolygon_PolygonHoleJoinerTest_init(name *java.String) {
+func (this *TriangulatePolygon_PolygonHoleJoinerTest) TriangulatePolygon_PolygonHoleJoinerTest_init(name *javaruntime.String) {
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *TriangulatePolygon_PolygonHoleJoinerTest) TestTouchingHoles() {
@@ -88,11 +88,11 @@ func (this *TriangulatePolygon_PolygonHoleJoinerTest) TestZeroLenCutDuplicateVer
 func (this *TriangulatePolygon_PolygonHoleJoinerTest) TestBugHoleJoinCrosses() {
 	this.checkJoin_String_String(jlit_5265, jlit_5266)
 }
-func (this *TriangulatePolygon_PolygonHoleJoinerTest) checkJoin_String_String(wkt *java.String, wktExpected *java.String) {
+func (this *TriangulatePolygon_PolygonHoleJoinerTest) checkJoin_String_String(wkt *javaruntime.String, wktExpected *javaruntime.String) {
 	var geom *Geom_Polygon = Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(this.Read_String(wkt))))
 	var actual *Geom_Geometry = (*Geom_Geometry)(unsafe.Pointer(TriangulatePolygon_PolygonHoleJoiner_joinAsPolygon(geom)))
 	if wktExpected == nil {
-		java.System_out.Println_String(java.Concat(jlit_5267, java.StrOfObject(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(actual))))))
+		javaruntime.System_out.Println_String(javaruntime.Concat(jlit_5267, javaruntime.StrOfObject(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(actual))))))
 		return
 	}
 	var expected *Geom_Geometry = this.Read_String(wktExpected)

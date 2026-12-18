@@ -3,14 +3,14 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
 // org.locationtech.jts.geom.util.ComponentCoordinateExtracter
 type GeomUtil_ComponentCoordinateExtracter struct {
 	jhash_ int32
-	coords java.List
+	coords javaruntime.List
 }
 
 func (this *GeomUtil_ComponentCoordinateExtracter) JClass_GeomUtil_ComponentCoordinateExtracter() *GeomUtil_ComponentCoordinateExtracter {
@@ -38,18 +38,18 @@ func GeomUtil_ComponentCoordinateExtracter_isInstance(o any) bool {
 	})
 	return ok
 }
-func GeomUtil_ComponentCoordinateExtracter_new(coords java.List) *GeomUtil_ComponentCoordinateExtracter {
+func GeomUtil_ComponentCoordinateExtracter_new(coords javaruntime.List) *GeomUtil_ComponentCoordinateExtracter {
 	this := &GeomUtil_ComponentCoordinateExtracter{}
 	this.GeomUtil_ComponentCoordinateExtracter_init(coords)
 	return this
 }
-func (this *GeomUtil_ComponentCoordinateExtracter) GeomUtil_ComponentCoordinateExtracter_init(coords java.List) {
+func (this *GeomUtil_ComponentCoordinateExtracter) GeomUtil_ComponentCoordinateExtracter_init(coords javaruntime.List) {
 
 	this.coords = coords
 }
-func GeomUtil_ComponentCoordinateExtracter_getCoordinates(geom *Geom_Geometry) java.List {
-	var coords java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
-	geom.Apply_GeometryComponentFilter(java.AnyTo[Geom_GeometryComponentFilter](java.Ref(GeomUtil_ComponentCoordinateExtracter_new(coords))))
+func GeomUtil_ComponentCoordinateExtracter_getCoordinates(geom *Geom_Geometry) javaruntime.List {
+	var coords javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
+	geom.Apply_GeometryComponentFilter(javaruntime.AnyTo[Geom_GeometryComponentFilter](javaruntime.Ref(GeomUtil_ComponentCoordinateExtracter_new(coords))))
 	return coords
 }
 func (this *GeomUtil_ComponentCoordinateExtracter) Filter_Geometry(geom *Geom_Geometry) {

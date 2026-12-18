@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"sync/atomic"
 	"unsafe"
 )
@@ -68,5 +68,5 @@ func (this *Coverage_CoveragePolygon) getLocator() AlgorithmLocate_PointOnGeomet
 	if this.locator.Load() == nil {
 		this.locator.Store(AlgorithmLocate_IndexedPointInAreaLocator_new((*Geom_Geometry)(unsafe.Pointer(this.polygon))))
 	}
-	return java.AnyTo[AlgorithmLocate_PointOnGeometryLocator](java.Ref(this.locator.Load()))
+	return javaruntime.AnyTo[AlgorithmLocate_PointOnGeometryLocator](javaruntime.Ref(this.locator.Load()))
 }

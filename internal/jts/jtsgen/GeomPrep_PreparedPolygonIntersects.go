@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -46,7 +46,7 @@ func GeomPrep_PreparedPolygonIntersects_downcast(p *GeomPrep_PreparedPolygonPred
 		return nil
 	}
 	if p.jkind_ < 39 || p.jkind_ > 39 {
-		panic(java.ClassCastError(GeomPrep_PreparedPolygonPredicate_toAny(p), "org.locationtech.jts.geom.prep.PreparedPolygonIntersects"))
+		panic(javaruntime.ClassCastError(GeomPrep_PreparedPolygonPredicate_toAny(p), "org.locationtech.jts.geom.prep.PreparedPolygonIntersects"))
 	}
 	return (*GeomPrep_PreparedPolygonIntersects)(unsafe.Pointer(p))
 }
@@ -71,9 +71,9 @@ func (this *GeomPrep_PreparedPolygonIntersects) Intersects_Geometry(geom *Geom_G
 	if geom.GetDimension() == int32(0) {
 		return false
 	}
-	var lineSegStr java.List = Noding_SegmentStringUtil_extractSegmentStrings(geom)
+	var lineSegStr javaruntime.List = Noding_SegmentStringUtil_extractSegmentStrings(geom)
 	if lineSegStr.Size() > int32(0) {
-		var segsIntersect bool = this.prepPoly.GetIntersectionFinder().Intersects_Collection(java.AnyTo[java.Collection](lineSegStr))
+		var segsIntersect bool = this.prepPoly.GetIntersectionFinder().Intersects_Collection(javaruntime.AnyTo[javaruntime.Collection](lineSegStr))
 		if segsIntersect {
 			return true
 		}

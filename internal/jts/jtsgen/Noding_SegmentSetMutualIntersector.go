@@ -3,11 +3,11 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.noding.SegmentSetMutualIntersector
 type Noding_SegmentSetMutualIntersector interface {
 	JIface_Noding_SegmentSetMutualIntersector()
-	Process_Collection_SegmentIntersector(a0 java.Collection, a1 Noding_SegmentIntersector)
+	Process_Collection_SegmentIntersector(a0 javaruntime.Collection, a1 Noding_SegmentIntersector)
 }

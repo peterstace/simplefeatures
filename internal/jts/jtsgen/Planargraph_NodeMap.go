@@ -3,14 +3,14 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
 // org.locationtech.jts.planargraph.NodeMap
 type Planargraph_NodeMap struct {
 	jhash_  int32
-	nodeMap java.Map
+	nodeMap javaruntime.Map
 }
 
 func (this *Planargraph_NodeMap) JClass_Planargraph_NodeMap() *Planargraph_NodeMap { return this }
@@ -40,7 +40,7 @@ func Planargraph_NodeMap_new() *Planargraph_NodeMap {
 	return this
 }
 func (this *Planargraph_NodeMap) Planargraph_NodeMap_init() {
-	this.nodeMap = java.AnyTo[java.Map](java.Ref(java.TreeMap_new()))
+	this.nodeMap = javaruntime.AnyTo[javaruntime.Map](javaruntime.Ref(javaruntime.TreeMap_new()))
 
 }
 func (this *Planargraph_NodeMap) Add_Node(n *Planargraph_Node) *Planargraph_Node {
@@ -53,9 +53,9 @@ func (this *Planargraph_NodeMap) Remove_Coordinate(pt *Geom_Coordinate) *Planarg
 func (this *Planargraph_NodeMap) Find_Coordinate(coord *Geom_Coordinate) *Planargraph_Node {
 	return Planargraph_Node_fromAny(this.nodeMap.Get_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(coord)))))
 }
-func (this *Planargraph_NodeMap) Iterator() java.Iterator {
+func (this *Planargraph_NodeMap) Iterator() javaruntime.Iterator {
 	return this.nodeMap.Values().Iterator()
 }
-func (this *Planargraph_NodeMap) Values() java.Collection {
+func (this *Planargraph_NodeMap) Values() javaruntime.Collection {
 	return this.nodeMap.Values()
 }

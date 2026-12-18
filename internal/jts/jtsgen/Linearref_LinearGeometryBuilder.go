@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"sync/atomic"
 	"unsafe"
 )
@@ -12,7 +12,7 @@ import (
 type Linearref_LinearGeometryBuilder struct {
 	jhash_             int32
 	geomFact           *Geom_GeometryFactory
-	lines              java.List
+	lines              javaruntime.List
 	coordList          atomic.Pointer[Geom_CoordinateList]
 	ignoreInvalidLines bool
 	fixInvalidLines    bool
@@ -50,7 +50,7 @@ func Linearref_LinearGeometryBuilder_new(geomFact *Geom_GeometryFactory) *Linear
 	return this
 }
 func (this *Linearref_LinearGeometryBuilder) Linearref_LinearGeometryBuilder_init(geomFact *Geom_GeometryFactory) {
-	this.lines = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	this.lines = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	this.coordList.Store(nil)
 	this.ignoreInvalidLines = false
 	this.fixInvalidLines = false
@@ -92,17 +92,17 @@ func (this *Linearref_LinearGeometryBuilder) EndLine() {
 	}
 	this.coordList.Store(nil)
 	var line *Geom_LineString = nil
-	java.Try(func() int {
+	javaruntime.Try(func() int {
 		{
 			line = this.geomFact.CreateLineString_CoordinateArr(pts)
 		}
 		return 0
 	}, func(jex any) (int, bool) {
-		if java.IllegalArgumentException_isInstance(jex) {
-			var ex *java.IllegalArgumentException = java.IllegalArgumentException_fromAny(jex)
+		if javaruntime.IllegalArgumentException_isInstance(jex) {
+			var ex *javaruntime.IllegalArgumentException = javaruntime.IllegalArgumentException_fromAny(jex)
 			{
 				if !this.ignoreInvalidLines {
-					panic(java.Ref(ex))
+					panic(javaruntime.Ref(ex))
 				}
 			}
 			return 0, true
@@ -122,5 +122,5 @@ func (this *Linearref_LinearGeometryBuilder) validCoordinateSequence_CoordinateA
 }
 func (this *Linearref_LinearGeometryBuilder) GetGeometry() *Geom_Geometry {
 	this.EndLine()
-	return this.geomFact.BuildGeometry_Collection(java.AnyTo[java.Collection](this.lines))
+	return this.geomFact.BuildGeometry_Collection(javaruntime.AnyTo[javaruntime.Collection](this.lines))
 }

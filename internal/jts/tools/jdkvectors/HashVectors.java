@@ -1,12 +1,12 @@
 /*
  * HashVectors prints test vectors for the Go implementation of
  * java.util.HashMap, LinkedHashMap, HashSet and LinkedHashSet in
- * internal/jts/java (hashmap.go and hashset.go). Regenerate the vectors from
- * the repository root with:
+ * internal/jts/javaruntime (hashmap.go and hashset.go). Regenerate the
+ * vectors from the repository root with:
  *
  *   java -XX:+UnlockExperimentalVMOptions -XX:hashCode=3 \
  *     --add-opens java.base/java.util=ALL-UNNAMED \
- *     internal/jts/tools/jdkvectors/HashVectors.java > internal/jts/java/testdata/hash.txt
+ *     internal/jts/tools/jdkvectors/HashVectors.java > internal/jts/javaruntime/testdata/hash.txt
  *
  * -XX:hashCode=3 makes identity hash codes come from a global counter, as in
  * the oracle. --add-opens lets the program read the collections' internal

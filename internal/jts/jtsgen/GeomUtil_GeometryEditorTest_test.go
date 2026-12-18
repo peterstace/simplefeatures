@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -47,23 +47,23 @@ func GeomUtil_GeometryEditorTest_downcast(p *Testjts_GeometryTestCase) *GeomUtil
 		return nil
 	}
 	if p.jkind_ < 228 || p.jkind_ > 228 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.geom.util.GeometryEditorTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.geom.util.GeometryEditorTest"))
 	}
 	return (*GeomUtil_GeometryEditorTest)(unsafe.Pointer(p))
 }
-func GeomUtil_GeometryEditorTest_new(name *java.String) *GeomUtil_GeometryEditorTest {
+func GeomUtil_GeometryEditorTest_new(name *javaruntime.String) *GeomUtil_GeometryEditorTest {
 	this := &GeomUtil_GeometryEditorTest{}
 	this.jkind_ = 228
 	this.JSetSelf(this)
 	this.GeomUtil_GeometryEditorTest_init(name)
 	return this
 }
-func (this *GeomUtil_GeometryEditorTest) GeomUtil_GeometryEditorTest_init(name *java.String) {
+func (this *GeomUtil_GeometryEditorTest) GeomUtil_GeometryEditorTest_init(name *javaruntime.String) {
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func GeomUtil_GeometryEditorTest_copy(g *Geom_Geometry) *Geom_Geometry {
 	var editor *GeomUtil_GeometryEditor = GeomUtil_GeometryEditor_new_GeometryFactory(g.GetFactory())
-	return editor.Edit_Geometry_GeometryEditorOperation(g, java.AnyTo[GeomUtil_GeometryEditor_GeometryEditorOperation](GeomUtil_GeometryEditor_CoordinateSequenceOperation_toAny((*GeomUtil_GeometryEditor_CoordinateSequenceOperation)(unsafe.Pointer(GeomUtil_GeometryEditorTest_CoordSeqCloneOp_new(g.GetFactory().GetCoordinateSequenceFactory()))))))
+	return editor.Edit_Geometry_GeometryEditorOperation(g, javaruntime.AnyTo[GeomUtil_GeometryEditor_GeometryEditorOperation](GeomUtil_GeometryEditor_CoordinateSequenceOperation_toAny((*GeomUtil_GeometryEditor_CoordinateSequenceOperation)(unsafe.Pointer(GeomUtil_GeometryEditorTest_CoordSeqCloneOp_new(g.GetFactory().GetCoordinateSequenceFactory()))))))
 }
 func (this *GeomUtil_GeometryEditorTest) TestCopy() {
 	this.checkCopy_String(jlit_1700)
@@ -83,7 +83,7 @@ func (this *GeomUtil_GeometryEditorTest) TestCopyEmpty() {
 	this.checkCopy_String(jlit_1052)
 	this.checkCopy_String(jlit_1412)
 }
-func (this *GeomUtil_GeometryEditorTest) checkCopy_String(wkt *java.String) {
+func (this *GeomUtil_GeometryEditorTest) checkCopy_String(wkt *javaruntime.String) {
 	var g *Geom_Geometry = this.Read_String(wkt)
 	var g2 *Geom_Geometry = GeomUtil_GeometryEditorTest_copy(g)
 	junit.TestCase_assertTrue_boolean(g.EqualsExact_Geometry(g2))

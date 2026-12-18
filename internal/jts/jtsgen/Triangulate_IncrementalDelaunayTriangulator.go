@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -62,9 +62,9 @@ func Triangulate_IncrementalDelaunayTriangulator_isConcaveAtOrigin(e *Triangulat
 func (this *Triangulate_IncrementalDelaunayTriangulator) ForceConvex_boolean(isForceConvex bool) {
 	this.isForceConvex = isForceConvex
 }
-func (this *Triangulate_IncrementalDelaunayTriangulator) InsertSites_Collection(vertices java.Collection) {
+func (this *Triangulate_IncrementalDelaunayTriangulator) InsertSites_Collection(vertices javaruntime.Collection) {
 	{
-		var i java.Iterator = vertices.Iterator()
+		var i javaruntime.Iterator = vertices.Iterator()
 		for i.HasNext() {
 			var v *TriangulateQuadedge_Vertex = TriangulateQuadedge_Vertex_fromAny(i.Next())
 			this.InsertSite_Vertex(v)

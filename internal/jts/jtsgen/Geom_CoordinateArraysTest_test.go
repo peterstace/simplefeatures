@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"math"
 	"testing"
@@ -48,31 +48,31 @@ func Geom_CoordinateArraysTest_downcast(p *Testjts_GeometryTestCase) *Geom_Coord
 		return nil
 	}
 	if p.jkind_ < 231 || p.jkind_ > 231 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.geom.CoordinateArraysTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.geom.CoordinateArraysTest"))
 	}
 	return (*Geom_CoordinateArraysTest)(unsafe.Pointer(p))
 }
 
-var Geom_CoordinateArraysTest_COORDS_1 []*Geom_Coordinate = java.StaticInit(func() []*Geom_Coordinate {
+var Geom_CoordinateArraysTest_COORDS_1 []*Geom_Coordinate = javaruntime.StaticInit(func() []*Geom_Coordinate {
 	return []*Geom_Coordinate{Geom_Coordinate_new_double_double(float64(int32(1)), float64(int32(1))), Geom_Coordinate_new_double_double(float64(int32(2)), float64(int32(2))), Geom_Coordinate_new_double_double(float64(int32(3)), float64(int32(3)))}
 })
 var Geom_CoordinateArraysTest_COORDS_EMPTY []*Geom_Coordinate = make([]*Geom_Coordinate, int32(0))
 
-func Geom_CoordinateArraysTest_new(name *java.String) *Geom_CoordinateArraysTest {
+func Geom_CoordinateArraysTest_new(name *javaruntime.String) *Geom_CoordinateArraysTest {
 	this := &Geom_CoordinateArraysTest{}
 	this.jkind_ = 231
 	this.JSetSelf(this)
 	this.Geom_CoordinateArraysTest_init(name)
 	return this
 }
-func (this *Geom_CoordinateArraysTest) Geom_CoordinateArraysTest_init(name *java.String) {
+func (this *Geom_CoordinateArraysTest) Geom_CoordinateArraysTest_init(name *javaruntime.String) {
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func Geom_CoordinateArraysTest_checkCoordinateAt(seq1 []*Geom_Coordinate, pos1 int32, seq2 []*Geom_Coordinate, pos2 int32) {
 	var c1 *Geom_Coordinate = seq1[pos1]
 	var c2 *Geom_Coordinate = seq2[pos2]
-	junit.TestCase_assertEquals_String_Object_Object(java.Concat(jlit_1573, java.StrOfInt(int32(pos2))), any(float64(c1.GetX())), any(float64(c2.GetX())))
-	junit.TestCase_assertEquals_String_Object_Object(java.Concat(jlit_1574, java.StrOfInt(int32(pos2))), any(float64(c1.GetY())), any(float64(c2.GetY())))
+	junit.TestCase_assertEquals_String_Object_Object(javaruntime.Concat(jlit_1573, javaruntime.StrOfInt(int32(pos2))), any(float64(c1.GetX())), any(float64(c2.GetX())))
+	junit.TestCase_assertEquals_String_Object_Object(javaruntime.Concat(jlit_1574, javaruntime.StrOfInt(int32(pos2))), any(float64(c1.GetY())), any(float64(c2.GetY())))
 }
 func Geom_CoordinateArraysTest_createCircle(center *Geom_Coordinate, radius float64) []*Geom_Coordinate {
 	var res []*Geom_Coordinate = Geom_CoordinateArraysTest_createCircularString(center, radius, float64(0.0), int32(49))
@@ -92,8 +92,8 @@ func Geom_CoordinateArraysTest_createCircularString(center *Geom_Coordinate, rad
 	{
 		var i int32 = int32(0)
 		for ; i < numPoints; i++ {
-			var dx float64 = float64(java.Math_cos(angle) * radius)
-			var dy float64 = float64(java.Math_sin(angle) * radius)
+			var dx float64 = float64(javaruntime.Math_cos(angle) * radius)
+			var dy float64 = float64(javaruntime.Math_sin(angle) * radius)
 			sequence[i] = (*Geom_Coordinate)(unsafe.Pointer(Geom_CoordinateXY_new_double_double(pm.MakePrecise_double((center.x + dx)), pm.MakePrecise_double((center.y + dy)))))
 			angle = (angle + float64(0.1308996938995747))
 			angle = math.Mod(angle, float64(6.283185307179586))
@@ -108,10 +108,10 @@ func (this *Geom_CoordinateArraysTest) TestPtNotInList2() {
 	junit.TestCase_assertTrue_boolean((Geom_CoordinateArrays_ptNotInList([]*Geom_Coordinate{Geom_Coordinate_new_double_double(float64(int32(1)), float64(int32(1))), Geom_Coordinate_new_double_double(float64(int32(2)), float64(int32(2))), Geom_Coordinate_new_double_double(float64(int32(3)), float64(int32(3)))}, []*Geom_Coordinate{Geom_Coordinate_new_double_double(float64(int32(1)), float64(int32(1))), Geom_Coordinate_new_double_double(float64(int32(2)), float64(int32(2))), Geom_Coordinate_new_double_double(float64(int32(3)), float64(int32(3)))}) == nil))
 }
 func (this *Geom_CoordinateArraysTest) TestEnvelope1() {
-	junit.TestCase_assertEquals_Object_Object(java.Ref(Geom_CoordinateArrays_envelope(Geom_CoordinateArraysTest_COORDS_1)), java.Ref(Geom_Envelope_new_double_double_double_double(float64(int32(1)), float64(int32(3)), float64(int32(1)), float64(int32(3)))))
+	junit.TestCase_assertEquals_Object_Object(javaruntime.Ref(Geom_CoordinateArrays_envelope(Geom_CoordinateArraysTest_COORDS_1)), javaruntime.Ref(Geom_Envelope_new_double_double_double_double(float64(int32(1)), float64(int32(3)), float64(int32(1)), float64(int32(3)))))
 }
 func (this *Geom_CoordinateArraysTest) TestEnvelopeEmpty() {
-	junit.TestCase_assertEquals_Object_Object(java.Ref(Geom_CoordinateArrays_envelope(Geom_CoordinateArraysTest_COORDS_EMPTY)), java.Ref(Geom_Envelope_new()))
+	junit.TestCase_assertEquals_Object_Object(javaruntime.Ref(Geom_CoordinateArrays_envelope(Geom_CoordinateArraysTest_COORDS_EMPTY)), javaruntime.Ref(Geom_Envelope_new()))
 }
 func (this *Geom_CoordinateArraysTest) TestIntersection_envelope1() {
 	junit.TestCase_assertTrue_boolean(Geom_CoordinateArrays_equals_CoordinateArr_CoordinateArr(Geom_CoordinateArrays_intersection(Geom_CoordinateArraysTest_COORDS_1, Geom_Envelope_new_double_double_double_double(float64(int32(1)), float64(int32(2)), float64(int32(1)), float64(int32(2)))), []*Geom_Coordinate{Geom_Coordinate_new_double_double(float64(int32(1)), float64(int32(1))), Geom_Coordinate_new_double_double(float64(int32(2)), float64(int32(2)))}))
@@ -190,9 +190,9 @@ func (this *Geom_CoordinateArraysTest) TestEnforceConsistency() {
 	junit.TestCase_assertEquals_int_int(int32(1), Geom_CoordinateArrays_measures(array))
 	Geom_CoordinateArrays_enforceConsistency_CoordinateArr(array2)
 	var fixed []*Geom_Coordinate = Geom_CoordinateArrays_enforceConsistency_CoordinateArr_int_int(array2, int32(2), int32(0))
-	junit.TestCase_assertSame_Object_Object(java.ArrRef(fixed), java.ArrRef(array2))
+	junit.TestCase_assertSame_Object_Object(javaruntime.ArrRef(fixed), javaruntime.ArrRef(array2))
 	fixed = Geom_CoordinateArrays_enforceConsistency_CoordinateArr_int_int(array, int32(3), int32(0))
-	junit.TestCase_assertTrue_boolean((!java.Same(java.ArrRef(fixed), java.ArrRef(array))))
+	junit.TestCase_assertTrue_boolean((!javaruntime.Same(javaruntime.ArrRef(fixed), javaruntime.ArrRef(array))))
 	junit.TestCase_assertTrue_boolean((unsafe.Pointer(array[int32(0)]) != unsafe.Pointer(fixed[int32(0)])))
 	junit.TestCase_assertTrue_boolean((unsafe.Pointer(array[int32(1)]) != unsafe.Pointer(fixed[int32(1)])))
 }
@@ -208,7 +208,7 @@ func (this *Geom_CoordinateArraysTest) TestRemoveInvalidStartPoint() {
 func (this *Geom_CoordinateArraysTest) TestRemoveInvalidPoints() {
 	this.checkRemoveInvalidPoints_String_String(jlit_1578, jlit_1028)
 }
-func (this *Geom_CoordinateArraysTest) checkOrient_String(wkt *java.String) {
+func (this *Geom_CoordinateArraysTest) checkOrient_String(wkt *javaruntime.String) {
 	var pts []*Geom_Coordinate = this.Read_String(wkt).GetCoordinates()
 	var ptsCW []*Geom_Coordinate = Geom_CoordinateArrays_orient(pts, true)
 	junit.TestCase_assertEquals_boolean_boolean(false, Algorithm_Orientation_isCCW_CoordinateArr(ptsCW))
@@ -216,12 +216,12 @@ func (this *Geom_CoordinateArraysTest) checkOrient_String(wkt *java.String) {
 	junit.TestCase_assertEquals_boolean_boolean(true, Algorithm_Orientation_isCCW_CoordinateArr(ptsCCW))
 	var isCCW bool = Algorithm_Orientation_isCCW_CoordinateArr(pts)
 	if isCCW {
-		junit.TestCase_assertTrue_boolean(java.Same(java.ArrRef(pts), java.ArrRef(ptsCCW)))
+		junit.TestCase_assertTrue_boolean(javaruntime.Same(javaruntime.ArrRef(pts), javaruntime.ArrRef(ptsCCW)))
 	} else {
-		junit.TestCase_assertTrue_boolean(java.Same(java.ArrRef(pts), java.ArrRef(ptsCW)))
+		junit.TestCase_assertTrue_boolean(javaruntime.Same(javaruntime.ArrRef(pts), javaruntime.ArrRef(ptsCW)))
 	}
 }
-func (this *Geom_CoordinateArraysTest) checkRemoveInvalidPoints_String_String(wkt *java.String, wktExpected *java.String) {
+func (this *Geom_CoordinateArraysTest) checkRemoveInvalidPoints_String_String(wkt *javaruntime.String, wktExpected *javaruntime.String) {
 	var pts []*Geom_Coordinate = this.Read_String(wkt).GetCoordinates()
 	junit.TestCase_assertTrue_boolean(Geom_CoordinateArrays_hasRepeatedOrInvalidPoints(pts))
 	var ptsFix []*Geom_Coordinate = Geom_CoordinateArrays_removeRepeatedOrInvalidPoints(pts)

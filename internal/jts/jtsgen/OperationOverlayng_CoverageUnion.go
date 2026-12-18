@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.operation.overlayng.CoverageUnion
@@ -47,11 +47,11 @@ func (this *OperationOverlayng_CoverageUnion) OperationOverlayng_CoverageUnion_i
 func OperationOverlayng_CoverageUnion_union(coverage *Geom_Geometry) *Geom_Geometry {
 	var jret *Geom_Geometry
 	_ = jret
-	var noder Noding_Noder = java.AnyTo[Noding_Noder](java.Ref(Noding_BoundaryChainNoder_new()))
+	var noder Noding_Noder = javaruntime.AnyTo[Noding_Noder](javaruntime.Ref(Noding_BoundaryChainNoder_new()))
 	if coverage.GetDimension() < int32(2) {
-		noder = java.AnyTo[Noding_Noder](java.Ref(Noding_SegmentExtractingNoder_new()))
+		noder = javaruntime.AnyTo[Noding_Noder](javaruntime.Ref(Noding_SegmentExtractingNoder_new()))
 	}
-	if jf := java.Try(func() int {
+	if jf := javaruntime.Try(func() int {
 		{
 			jret = OperationOverlayng_OverlayNG_union_Geometry_PrecisionModel_Noder(coverage, nil, noder)
 			return 1
@@ -62,7 +62,7 @@ func OperationOverlayng_CoverageUnion_union(coverage *Geom_Geometry) *Geom_Geome
 			var ex *Geom_TopologyException = Geom_TopologyException_fromAny(jex)
 			_ = ex
 			{
-				panic(java.Ref(Geom_TopologyException_new_String(jlit_312)))
+				panic(javaruntime.Ref(Geom_TopologyException_new_String(jlit_312)))
 			}
 			return 0, true
 		}

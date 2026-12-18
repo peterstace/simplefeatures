@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -46,7 +46,7 @@ func Dissolve_DissolveEdgeGraph_downcast(p *Edgegraph_EdgeGraph) *Dissolve_Disso
 		return nil
 	}
 	if p.jkind_ < 11 || p.jkind_ > 11 {
-		panic(java.ClassCastError(Edgegraph_EdgeGraph_toAny(p), "org.locationtech.jts.dissolve.DissolveEdgeGraph"))
+		panic(javaruntime.ClassCastError(Edgegraph_EdgeGraph_toAny(p), "org.locationtech.jts.dissolve.DissolveEdgeGraph"))
 	}
 	return (*Dissolve_DissolveEdgeGraph)(unsafe.Pointer(p))
 }

@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -46,7 +46,7 @@ func OperationRelate_RelateNodeFactory_downcast(p *Geomgraph_NodeFactory) *Opera
 		return nil
 	}
 	if p.jkind_ < 110 || p.jkind_ > 110 {
-		panic(java.ClassCastError(Geomgraph_NodeFactory_toAny(p), "org.locationtech.jts.operation.relate.RelateNodeFactory"))
+		panic(javaruntime.ClassCastError(Geomgraph_NodeFactory_toAny(p), "org.locationtech.jts.operation.relate.RelateNodeFactory"))
 	}
 	return (*OperationRelate_RelateNodeFactory)(unsafe.Pointer(p))
 }

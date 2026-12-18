@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.index.bintree.BinTreeCorrectTest
@@ -55,14 +55,14 @@ func (this *IndexBintree_BinTreeCorrectTest) IndexBintree_BinTreeCorrectTest_ini
 }
 func (this *IndexBintree_BinTreeCorrectTest) Run() {
 	this.Fill()
-	java.System_out.Println_String(java.Concat(jlit_2249, java.StrOfInt(int32(this.btree.Depth())), jlit_2250, java.StrOfInt(int32(this.btree.Size()))))
+	javaruntime.System_out.Println_String(javaruntime.Concat(jlit_2249, javaruntime.StrOfInt(int32(this.btree.Depth())), jlit_2250, javaruntime.StrOfInt(int32(this.btree.Size()))))
 	this.RunQueries()
 }
 func (this *IndexBintree_BinTreeCorrectTest) Fill() {
 	this.CreateGrid_int(int32(20000))
 }
 func (this *IndexBintree_BinTreeCorrectTest) CreateGrid_int(nGridCells int32) {
-	var gridSize int32 = java.F2I(java.Math_sqrt(float64(nGridCells)))
+	var gridSize int32 = javaruntime.F2I(javaruntime.Math_sqrt(float64(nGridCells)))
 	gridSize = (gridSize + int32(1))
 	var extent float64 = float64(2000.0)
 	var gridInc float64 = (extent / float64(gridSize))
@@ -72,14 +72,14 @@ func (this *IndexBintree_BinTreeCorrectTest) CreateGrid_int(nGridCells int32) {
 		for ; i < gridSize; i++ {
 			var x float64 = (float64(-1000.0) + float64(gridInc*float64(i)))
 			var interval *IndexBintree_Interval = IndexBintree_Interval_new_double_double(x, (x + cellSize))
-			this.btree.Insert_Interval_Object(interval, java.Ref(interval))
+			this.btree.Insert_Interval_Object(interval, javaruntime.Ref(interval))
 			this.intervalList.Add_Interval(interval)
 		}
 	}
 }
 func (this *IndexBintree_BinTreeCorrectTest) RunQueries() {
 	var nGridCells int32 = int32(100)
-	var cellSize int32 = java.F2I(java.Math_sqrt(float64(20000.0)))
+	var cellSize int32 = javaruntime.F2I(javaruntime.Math_sqrt(float64(20000.0)))
 	var extent float64 = float64(2000.0)
 	var queryCellSize float64 = (float64(float64(2.0)*extent) / float64(cellSize))
 	this.QueryGrid_int_double(nGridCells, queryCellSize)
@@ -87,7 +87,7 @@ func (this *IndexBintree_BinTreeCorrectTest) RunQueries() {
 func (this *IndexBintree_BinTreeCorrectTest) QueryGrid_int_double(nGridCells int32, cellSize float64) {
 	var sw *Util_Stopwatch = Util_Stopwatch_new()
 	sw.Start()
-	var gridSize int32 = java.F2I(java.Math_sqrt(float64(nGridCells)))
+	var gridSize int32 = javaruntime.F2I(javaruntime.Math_sqrt(float64(nGridCells)))
 	gridSize = (gridSize + int32(1))
 	var extent float64 = float64(2000.0)
 	var gridInc float64 = (extent / float64(gridSize))
@@ -99,29 +99,29 @@ func (this *IndexBintree_BinTreeCorrectTest) QueryGrid_int_double(nGridCells int
 			this.QueryTest_Interval(interval)
 		}
 	}
-	java.System_out.Println_String(java.Concat(jlit_2251, sw.GetTimeString()))
+	javaruntime.System_out.Println_String(javaruntime.Concat(jlit_2251, sw.GetTimeString()))
 }
 func (this *IndexBintree_BinTreeCorrectTest) QueryTime_Interval(interval *IndexBintree_Interval) {
-	var eList java.List = this.intervalList.Query_Interval(interval)
+	var eList javaruntime.List = this.intervalList.Query_Interval(interval)
 	_ = eList
 }
 func (this *IndexBintree_BinTreeCorrectTest) QueryTest_Interval(interval *IndexBintree_Interval) {
-	var candidateList java.List = this.btree.Query_Interval(interval)
-	var finalList java.List = this.getOverlapping_List_Interval(candidateList, interval)
-	var eList java.List = this.intervalList.Query_Interval(interval)
-	java.System_out.Println_int(finalList.Size())
+	var candidateList javaruntime.List = this.btree.Query_Interval(interval)
+	var finalList javaruntime.List = this.getOverlapping_List_Interval(candidateList, interval)
+	var eList javaruntime.List = this.intervalList.Query_Interval(interval)
+	javaruntime.System_out.Println_int(finalList.Size())
 	if finalList.Size() != eList.Size() {
-		panic(java.Ref(java.RuntimeException_new_String(jlit_2252)))
+		panic(javaruntime.Ref(javaruntime.RuntimeException_new_String(jlit_2252)))
 	}
 }
-func (this *IndexBintree_BinTreeCorrectTest) getOverlapping_List_Interval(items java.List, searchInterval *IndexBintree_Interval) java.List {
-	var result java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+func (this *IndexBintree_BinTreeCorrectTest) getOverlapping_List_Interval(items javaruntime.List, searchInterval *IndexBintree_Interval) javaruntime.List {
+	var result javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	{
 		var i int32 = int32(0)
 		for ; i < items.Size(); i++ {
 			var interval *IndexBintree_Interval = IndexBintree_Interval_fromAny(items.Get_int(i))
 			if interval.Overlaps_Interval(searchInterval) {
-				result.Add_Object(java.Ref(interval))
+				result.Add_Object(javaruntime.Ref(interval))
 			}
 		}
 	}

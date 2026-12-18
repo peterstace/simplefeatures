@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -45,30 +45,30 @@ func AlgorithmHull_HullTriangulation_new() *AlgorithmHull_HullTriangulation {
 func (this *AlgorithmHull_HullTriangulation) AlgorithmHull_HullTriangulation_init() {
 
 }
-func AlgorithmHull_HullTriangulation_createDelaunayTriangulation(geom *Geom_Geometry) java.List {
+func AlgorithmHull_HullTriangulation_createDelaunayTriangulation(geom *Geom_Geometry) javaruntime.List {
 	var dt *Triangulate_DelaunayTriangulationBuilder = Triangulate_DelaunayTriangulationBuilder_new()
 	dt.SetSites_Geometry(geom)
 	var subdiv *TriangulateQuadedge_QuadEdgeSubdivision = dt.GetSubdivision()
-	var triList java.List = AlgorithmHull_HullTriangulation_toTris(subdiv)
+	var triList javaruntime.List = AlgorithmHull_HullTriangulation_toTris(subdiv)
 	return triList
 }
-func AlgorithmHull_HullTriangulation_toTris(subdiv *TriangulateQuadedge_QuadEdgeSubdivision) java.List {
+func AlgorithmHull_HullTriangulation_toTris(subdiv *TriangulateQuadedge_QuadEdgeSubdivision) javaruntime.List {
 	var visitor *AlgorithmHull_HullTriangulation_HullTriVisitor = AlgorithmHull_HullTriangulation_HullTriVisitor_new()
-	subdiv.VisitTriangles_TriangleVisitor_boolean(java.AnyTo[TriangulateQuadedge_TriangleVisitor](java.Ref(visitor)), false)
-	var triList java.List = visitor.GetTriangles()
+	subdiv.VisitTriangles_TriangleVisitor_boolean(javaruntime.AnyTo[TriangulateQuadedge_TriangleVisitor](javaruntime.Ref(visitor)), false)
+	var triList javaruntime.List = visitor.GetTriangles()
 	TriangulateTri_TriangulationBuilder_build(triList)
 	return triList
 }
-func AlgorithmHull_HullTriangulation_union(triList java.List, geomFactory *Geom_GeometryFactory) *Geom_Geometry {
-	var polys java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+func AlgorithmHull_HullTriangulation_union(triList javaruntime.List, geomFactory *Geom_GeometryFactory) *Geom_Geometry {
+	var polys javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	for jt0 := triList.Iterator(); jt0.HasNext(); {
 		var tri *TriangulateTri_Tri = TriangulateTri_Tri_fromAny(jt0.Next())
 		var poly *Geom_Polygon = tri.ToPolygon_GeometryFactory(geomFactory)
 		polys.Add_Object(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(poly))))
 	}
-	return OperationOverlayng_CoverageUnion_union(geomFactory.BuildGeometry_Collection(java.AnyTo[java.Collection](polys)))
+	return OperationOverlayng_CoverageUnion_union(geomFactory.BuildGeometry_Collection(javaruntime.AnyTo[javaruntime.Collection](polys)))
 }
-func AlgorithmHull_HullTriangulation_traceBoundaryPolygon(triList java.List, geomFactory *Geom_GeometryFactory) *Geom_Geometry {
+func AlgorithmHull_HullTriangulation_traceBoundaryPolygon(triList javaruntime.List, geomFactory *Geom_GeometryFactory) *Geom_Geometry {
 	if triList.Size() == int32(1) {
 		var tri *TriangulateTri_Tri = (*TriangulateTri_Tri)(unsafe.Pointer(AlgorithmHull_HullTri_fromAny(triList.Get_int(int32(0)))))
 		return (*Geom_Geometry)(unsafe.Pointer(tri.ToPolygon_GeometryFactory(geomFactory)))
@@ -76,7 +76,7 @@ func AlgorithmHull_HullTriangulation_traceBoundaryPolygon(triList java.List, geo
 	var pts []*Geom_Coordinate = AlgorithmHull_HullTriangulation_traceBoundary(triList)
 	return (*Geom_Geometry)(unsafe.Pointer(geomFactory.CreatePolygon_CoordinateArr(pts)))
 }
-func AlgorithmHull_HullTriangulation_traceBoundary(triList java.List) []*Geom_Coordinate {
+func AlgorithmHull_HullTriangulation_traceBoundary(triList javaruntime.List) []*Geom_Coordinate {
 	var triStart *AlgorithmHull_HullTri = AlgorithmHull_HullTriangulation_findBorderTri(triList)
 	var coordList *Geom_CoordinateList = Geom_CoordinateList_new()
 	var tri *AlgorithmHull_HullTri = triStart
@@ -93,7 +93,7 @@ func AlgorithmHull_HullTriangulation_traceBoundary(triList java.List) []*Geom_Co
 	coordList.CloseRing()
 	return coordList.ToCoordinateArray()
 }
-func AlgorithmHull_HullTriangulation_findBorderTri(triList java.List) *AlgorithmHull_HullTri {
+func AlgorithmHull_HullTriangulation_findBorderTri(triList javaruntime.List) *AlgorithmHull_HullTri {
 	for jt0 := triList.Iterator(); jt0.HasNext(); {
 		var tri *AlgorithmHull_HullTri = AlgorithmHull_HullTri_fromAny(jt0.Next())
 		if tri.IsBorder() {
@@ -109,7 +109,7 @@ func AlgorithmHull_HullTriangulation_nextBorderTri(triStart *AlgorithmHull_HullT
 	for jfirst := true; jfirst || (!tri.IsBoundary_int(index)); jfirst = false {
 		var adjTri *AlgorithmHull_HullTri = AlgorithmHull_HullTri_downcast((*TriangulateTri_Tri)(unsafe.Pointer(tri.GetAdjacent_int(index))))
 		if unsafe.Pointer(adjTri) == unsafe.Pointer(tri) {
-			panic(java.Ref(java.IllegalStateException_new_String(jlit_37)))
+			panic(javaruntime.Ref(javaruntime.IllegalStateException_new_String(jlit_37)))
 		}
 		index = TriangulateTri_Tri_next(adjTri.GetIndex_Tri((*TriangulateTri_Tri)(unsafe.Pointer(tri))))
 		tri = adjTri
@@ -120,7 +120,7 @@ func AlgorithmHull_HullTriangulation_nextBorderTri(triStart *AlgorithmHull_HullT
 // org.locationtech.jts.algorithm.hull.HullTriangulation$HullTriVisitor
 type AlgorithmHull_HullTriangulation_HullTriVisitor struct {
 	jhash_  int32
-	triList java.List
+	triList javaruntime.List
 }
 
 func (this *AlgorithmHull_HullTriangulation_HullTriVisitor) JClass_AlgorithmHull_HullTriangulation_HullTriVisitor() *AlgorithmHull_HullTriangulation_HullTriVisitor {
@@ -156,7 +156,7 @@ func AlgorithmHull_HullTriangulation_HullTriVisitor_new() *AlgorithmHull_HullTri
 	return this
 }
 func (this *AlgorithmHull_HullTriangulation_HullTriVisitor) AlgorithmHull_HullTriangulation_HullTriVisitor_init() {
-	this.triList = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	this.triList = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 
 }
 func (this *AlgorithmHull_HullTriangulation_HullTriVisitor) Visit_QuadEdgeArr(triEdges []*TriangulateQuadedge_QuadEdge) {
@@ -171,7 +171,7 @@ func (this *AlgorithmHull_HullTriangulation_HullTriVisitor) Visit_QuadEdgeArr(tr
 	}
 	this.triList.Add_Object(TriangulateTri_Tri_toAny((*TriangulateTri_Tri)(unsafe.Pointer(tri))))
 }
-func (this *AlgorithmHull_HullTriangulation_HullTriVisitor) GetTriangles() java.List {
+func (this *AlgorithmHull_HullTriangulation_HullTriVisitor) GetTriangles() javaruntime.List {
 	return this.triList
 }
 func (this *AlgorithmHull_HullTriangulation_HullTriVisitor) JIface_TriangulateQuadedge_TriangleVisitor() {

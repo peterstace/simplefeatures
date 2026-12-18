@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -47,36 +47,36 @@ func AlgorithmHull_ConcaveHullOfPolygonsTest_downcast(p *Testjts_GeometryTestCas
 		return nil
 	}
 	if p.jkind_ < 194 || p.jkind_ > 194 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.algorithm.hull.ConcaveHullOfPolygonsTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.algorithm.hull.ConcaveHullOfPolygonsTest"))
 	}
 	return (*AlgorithmHull_ConcaveHullOfPolygonsTest)(unsafe.Pointer(p))
 }
-func AlgorithmHull_ConcaveHullOfPolygonsTest_new(name *java.String) *AlgorithmHull_ConcaveHullOfPolygonsTest {
+func AlgorithmHull_ConcaveHullOfPolygonsTest_new(name *javaruntime.String) *AlgorithmHull_ConcaveHullOfPolygonsTest {
 	this := &AlgorithmHull_ConcaveHullOfPolygonsTest{}
 	this.jkind_ = 194
 	this.JSetSelf(this)
 	this.AlgorithmHull_ConcaveHullOfPolygonsTest_init(name)
 	return this
 }
-func (this *AlgorithmHull_ConcaveHullOfPolygonsTest) AlgorithmHull_ConcaveHullOfPolygonsTest_init(name *java.String) {
+func (this *AlgorithmHull_ConcaveHullOfPolygonsTest) AlgorithmHull_ConcaveHullOfPolygonsTest_init(name *javaruntime.String) {
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *AlgorithmHull_ConcaveHullOfPolygonsTest) TestEmpty() {
-	var wkt *java.String = jlit_1052
+	var wkt *javaruntime.String = jlit_1052
 	this.checkHullTight_String_double_String(wkt, float64(int32(1000)), jlit_548)
 }
 func (this *AlgorithmHull_ConcaveHullOfPolygonsTest) TestPolygon() {
-	var wkt *java.String = jlit_1053
+	var wkt *javaruntime.String = jlit_1053
 	this.checkHullTight_String_double_String(wkt, float64(int32(1000)), jlit_1053)
 	this.checkHull_String_double_String(wkt, float64(int32(1000)), jlit_1054)
 }
 func (this *AlgorithmHull_ConcaveHullOfPolygonsTest) TestSimple() {
-	var wkt *java.String = jlit_1055
+	var wkt *javaruntime.String = jlit_1055
 	this.checkHullTight_String_double_String(wkt, float64(int32(1000)), jlit_1056)
 	this.checkHull_String_double_String(wkt, float64(int32(1000)), jlit_1057)
 }
 func (this *AlgorithmHull_ConcaveHullOfPolygonsTest) TestSimpleNeck() {
-	var wkt *java.String = jlit_1058
+	var wkt *javaruntime.String = jlit_1058
 	this.checkHullTight_String_double_String(wkt, float64(int32(0)), wkt)
 	this.checkHullTight_String_double_String(wkt, float64(int32(2)), jlit_1059)
 	this.checkHullTight_String_double_String(wkt, float64(int32(6)), jlit_1060)
@@ -85,7 +85,7 @@ func (this *AlgorithmHull_ConcaveHullOfPolygonsTest) TestPoly3Concave1() {
 	this.checkHullTight_String_double_String(jlit_1061, float64(int32(100)), jlit_1062)
 }
 func (this *AlgorithmHull_ConcaveHullOfPolygonsTest) TestPoly3Concave3() {
-	var wkt *java.String = jlit_1063
+	var wkt *javaruntime.String = jlit_1063
 	this.checkHullTight_String_double_String(wkt, float64(int32(0)), wkt)
 	this.checkHullTight_String_double_String(wkt, float64(int32(2)), jlit_1064)
 	this.checkHullTight_String_double_String(wkt, float64(int32(4)), jlit_1065)
@@ -96,7 +96,7 @@ func (this *AlgorithmHull_ConcaveHullOfPolygonsTest) TestPoly3Concave3() {
 	this.checkHullByLenRatio_String_double_String(wkt, float64(int32(1)), jlit_1069)
 }
 func (this *AlgorithmHull_ConcaveHullOfPolygonsTest) TestPoly3WithHullHole() {
-	var wkt *java.String = jlit_1070
+	var wkt *javaruntime.String = jlit_1070
 	this.checkHullWithHoles_String_double_String(wkt, float64(0.9), wkt)
 	this.checkHullWithHoles_String_double_String(wkt, float64(int32(1)), jlit_1071)
 	this.checkHullWithHoles_String_double_String(wkt, float64(2.5), jlit_1072)
@@ -109,25 +109,25 @@ func (this *AlgorithmHull_ConcaveHullOfPolygonsTest) TestPolygonHole() {
 func (this *AlgorithmHull_ConcaveHullOfPolygonsTest) TestPolygonNestedPoly() {
 	this.checkHullByLenRatio_String_double_String(jlit_1077, float64(0.9), jlit_1078)
 }
-func (this *AlgorithmHull_ConcaveHullOfPolygonsTest) checkHull_String_double_String(wkt *java.String, maxLen float64, wktExpected *java.String) {
+func (this *AlgorithmHull_ConcaveHullOfPolygonsTest) checkHull_String_double_String(wkt *javaruntime.String, maxLen float64, wktExpected *javaruntime.String) {
 	var geom *Geom_Geometry = this.Read_String(wkt)
 	var actual *Geom_Geometry = AlgorithmHull_ConcaveHullOfPolygons_concaveHullByLength_Geometry_double(geom, maxLen)
 	var expected *Geom_Geometry = this.Read_String(wktExpected)
 	this.CheckEqual_Geometry_Geometry(expected, actual)
 }
-func (this *AlgorithmHull_ConcaveHullOfPolygonsTest) checkHullByLenRatio_String_double_String(wkt *java.String, lenRatio float64, wktExpected *java.String) {
+func (this *AlgorithmHull_ConcaveHullOfPolygonsTest) checkHullByLenRatio_String_double_String(wkt *javaruntime.String, lenRatio float64, wktExpected *javaruntime.String) {
 	var geom *Geom_Geometry = this.Read_String(wkt)
 	var actual *Geom_Geometry = AlgorithmHull_ConcaveHullOfPolygons_concaveHullByLengthRatio_Geometry_double(geom, lenRatio)
 	var expected *Geom_Geometry = this.Read_String(wktExpected)
 	this.CheckEqual_Geometry_Geometry(expected, actual)
 }
-func (this *AlgorithmHull_ConcaveHullOfPolygonsTest) checkHullTight_String_double_String(wkt *java.String, maxLen float64, wktExpected *java.String) {
+func (this *AlgorithmHull_ConcaveHullOfPolygonsTest) checkHullTight_String_double_String(wkt *javaruntime.String, maxLen float64, wktExpected *javaruntime.String) {
 	var geom *Geom_Geometry = this.Read_String(wkt)
 	var actual *Geom_Geometry = AlgorithmHull_ConcaveHullOfPolygons_concaveHullByLength_Geometry_double_boolean_boolean(geom, maxLen, true, false)
 	var expected *Geom_Geometry = this.Read_String(wktExpected)
 	this.CheckEqual_Geometry_Geometry(expected, actual)
 }
-func (this *AlgorithmHull_ConcaveHullOfPolygonsTest) checkHullWithHoles_String_double_String(wkt *java.String, maxLen float64, wktExpected *java.String) {
+func (this *AlgorithmHull_ConcaveHullOfPolygonsTest) checkHullWithHoles_String_double_String(wkt *javaruntime.String, maxLen float64, wktExpected *javaruntime.String) {
 	var geom *Geom_Geometry = this.Read_String(wkt)
 	var actual *Geom_Geometry = AlgorithmHull_ConcaveHullOfPolygons_concaveHullByLength_Geometry_double_boolean_boolean(geom, maxLen, false, true)
 	var expected *Geom_Geometry = this.Read_String(wktExpected)

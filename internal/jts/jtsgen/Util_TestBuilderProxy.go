@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.util.TestBuilderProxy
@@ -33,10 +33,10 @@ func Util_TestBuilderProxy_isInstance(o any) bool {
 	return ok
 }
 
-var Util_TestBuilderProxy_CLASS_FUNCTIONS_UTIL *java.String = jlit_455
-var Util_TestBuilderProxy_tbClass *java.Class
-var Util_TestBuilderProxy_methodShowIndicator *java.Method
-var Util_TestBuilderProxy_methodShowIndicatorLine *java.Method
+var Util_TestBuilderProxy_CLASS_FUNCTIONS_UTIL *javaruntime.String = jlit_455
+var Util_TestBuilderProxy_tbClass *javaruntime.Class
+var Util_TestBuilderProxy_methodShowIndicator *javaruntime.Method
+var Util_TestBuilderProxy_methodShowIndicatorLine *javaruntime.Method
 
 func Util_TestBuilderProxy_new() *Util_TestBuilderProxy {
 	this := &Util_TestBuilderProxy{}
@@ -47,15 +47,15 @@ func (this *Util_TestBuilderProxy) Util_TestBuilderProxy_init() {
 
 }
 func Util_TestBuilderProxy_init() {
-	panic(java.Unsupported("runtime java.Class.GetClassLoader"))
+	panic(javaruntime.Unsupported("runtime javaruntime.Class.GetClassLoader"))
 }
 func Util_TestBuilderProxy_isActive() bool {
 	Util_TestBuilderProxy_init()
 	return (Util_TestBuilderProxy_tbClass != nil)
 }
 func Util_TestBuilderProxy_showIndicator_Geometry(geom *Geom_Geometry) {
-	panic(java.Unsupported("runtime java.Method.Invoke_Object_ObjectArr"))
+	panic(javaruntime.Unsupported("runtime javaruntime.Method.Invoke_Object_ObjectArr"))
 }
-func Util_TestBuilderProxy_showIndicator_Geometry_Color(geom *Geom_Geometry, lineClr *java.Color) {
-	panic(java.Unsupported("runtime java.Method.Invoke_Object_ObjectArr"))
+func Util_TestBuilderProxy_showIndicator_Geometry_Color(geom *Geom_Geometry, lineClr *javaruntime.Color) {
+	panic(javaruntime.Unsupported("runtime javaruntime.Method.Invoke_Object_ObjectArr"))
 }

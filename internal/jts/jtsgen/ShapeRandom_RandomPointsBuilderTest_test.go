@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -47,18 +47,18 @@ func ShapeRandom_RandomPointsBuilderTest_downcast(p *Testjts_GeometryTestCase) *
 		return nil
 	}
 	if p.jkind_ < 310 || p.jkind_ > 310 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.shape.random.RandomPointsBuilderTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.shape.random.RandomPointsBuilderTest"))
 	}
 	return (*ShapeRandom_RandomPointsBuilderTest)(unsafe.Pointer(p))
 }
-func ShapeRandom_RandomPointsBuilderTest_new(name *java.String) *ShapeRandom_RandomPointsBuilderTest {
+func ShapeRandom_RandomPointsBuilderTest_new(name *javaruntime.String) *ShapeRandom_RandomPointsBuilderTest {
 	this := &ShapeRandom_RandomPointsBuilderTest{}
 	this.jkind_ = 310
 	this.JSetSelf(this)
 	this.ShapeRandom_RandomPointsBuilderTest_init(name)
 	return this
 }
-func (this *ShapeRandom_RandomPointsBuilderTest) ShapeRandom_RandomPointsBuilderTest_init(name *java.String) {
+func (this *ShapeRandom_RandomPointsBuilderTest) ShapeRandom_RandomPointsBuilderTest_init(name *javaruntime.String) {
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *ShapeRandom_RandomPointsBuilderTest) TestDefault() {
@@ -88,14 +88,14 @@ func (this *ShapeRandom_RandomPointsBuilderTest) createPoints_long_int(seed int6
 	var builder *ShapeRandom_RandomPointsBuilder = ShapeRandom_RandomPointsBuilder_new_GeometryFactory(this.GetGeometryFactory())
 	builder.SetExtent_Envelope(Geom_Envelope_new_double_double_double_double(float64(int32(0)), float64(int32(10)), float64(int32(0)), float64(int32(10))))
 	builder.SetNumPoints_int(numPts)
-	builder.SetRandom_Random(java.Random_new_long(seed))
+	builder.SetRandom_Random(javaruntime.Random_new_long(seed))
 	return builder.GetGeometry_impl()
 }
 func (this *ShapeRandom_RandomPointsBuilderTest) createPointsInPolygon_Geometry_long_int(mask *Geom_Geometry, seed int64, numPts int32) *Geom_Geometry {
 	var builder *ShapeRandom_RandomPointsBuilder = ShapeRandom_RandomPointsBuilder_new_GeometryFactory(this.GetGeometryFactory())
 	builder.SetExtent_Geometry(mask)
 	builder.SetNumPoints_int(numPts)
-	builder.SetRandom_Random(java.Random_new_long(seed))
+	builder.SetRandom_Random(javaruntime.Random_new_long(seed))
 	return builder.GetGeometry_impl()
 }
 func TestShapeRandom_RandomPointsBuilderTest_testDefault(t *testing.T) {

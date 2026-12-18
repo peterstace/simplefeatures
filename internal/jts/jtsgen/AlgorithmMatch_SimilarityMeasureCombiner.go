@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.algorithm.match.SimilarityMeasureCombiner
@@ -45,5 +45,5 @@ func (this *AlgorithmMatch_SimilarityMeasureCombiner) AlgorithmMatch_SimilarityM
 
 }
 func AlgorithmMatch_SimilarityMeasureCombiner_combine(measure1 float64, measure2 float64) float64 {
-	return java.Math_min_double_double(measure1, measure2)
+	return javaruntime.Math_min_double_double(measure1, measure2)
 }

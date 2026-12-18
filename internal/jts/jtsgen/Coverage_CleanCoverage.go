@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -50,7 +50,7 @@ func (this *Coverage_CleanCoverage) Coverage_CleanCoverage_init(size int32) {
 }
 func Coverage_CleanCoverage_findMergeTarget(poly *Geom_Polygon, strat Coverage_CleanCoverage_MergeStrategy, parentIndexes *Util_IntArrayList, cov []*Coverage_CleanCoverage_CleanArea) int32 {
 	var indexesAsc []int32 = parentIndexes.ToArray()
-	java.Arrays_sort_intArr(indexesAsc)
+	javaruntime.Arrays_sort_intArr(indexesAsc)
 	{
 		var i int32 = int32(0)
 		for ; i < int32(len(indexesAsc)); i++ {
@@ -70,7 +70,7 @@ func (this *Coverage_CleanCoverage) MergeOverlap_Polygon_MergeStrategy_IntArrayL
 	var mergeTarget int32 = Coverage_CleanCoverage_findMergeTarget(overlap, mergeStrategy, parentIndexes, this.cov)
 	this.Add_int_Polygon(mergeTarget, overlap)
 }
-func (this *Coverage_CleanCoverage) MergeGaps_List(gaps java.List) {
+func (this *Coverage_CleanCoverage) MergeGaps_List(gaps javaruntime.List) {
 	this.createIndex()
 	for jt0 := gaps.Iterator(); jt0.HasNext(); {
 		var gap *Geom_Polygon = Geom_Polygon_fromAny(jt0.Next())
@@ -78,16 +78,16 @@ func (this *Coverage_CleanCoverage) MergeGaps_List(gaps java.List) {
 	}
 }
 func (this *Coverage_CleanCoverage) mergeGap_Polygon(gap *Geom_Polygon) {
-	var adjacents java.List = this.findAdjacentAreas_Geometry((*Geom_Geometry)(unsafe.Pointer(gap)))
+	var adjacents javaruntime.List = this.findAdjacentAreas_Geometry((*Geom_Geometry)(unsafe.Pointer(gap)))
 	if adjacents.Size() == int32(0) {
 		return
 	}
 	var mergeTarget *Coverage_CleanCoverage_CleanArea = this.findMaxBorderLength_Polygon_List(gap, adjacents)
-	this.covIndex.Remove_Envelope_Object(mergeTarget.GetEnvelope(), java.Ref(mergeTarget))
+	this.covIndex.Remove_Envelope_Object(mergeTarget.GetEnvelope(), javaruntime.Ref(mergeTarget))
 	mergeTarget.Add_Polygon(gap)
-	this.covIndex.Insert_Envelope_Object(mergeTarget.GetEnvelope(), java.Ref(mergeTarget))
+	this.covIndex.Insert_Envelope_Object(mergeTarget.GetEnvelope(), javaruntime.Ref(mergeTarget))
 }
-func (this *Coverage_CleanCoverage) findMaxBorderLength_Polygon_List(poly *Geom_Polygon, areas java.List) *Coverage_CleanCoverage_CleanArea {
+func (this *Coverage_CleanCoverage) findMaxBorderLength_Polygon_List(poly *Geom_Polygon, areas javaruntime.List) *Coverage_CleanCoverage_CleanArea {
 	var maxLen float64 = float64(int32(0))
 	var maxLenArea *Coverage_CleanCoverage_CleanArea = nil
 	for jt0 := areas.Iterator(); jt0.HasNext(); {
@@ -100,15 +100,15 @@ func (this *Coverage_CleanCoverage) findMaxBorderLength_Polygon_List(poly *Geom_
 	}
 	return maxLenArea
 }
-func (this *Coverage_CleanCoverage) findAdjacentAreas_Geometry(poly *Geom_Geometry) java.List {
-	var adjacents java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+func (this *Coverage_CleanCoverage) findAdjacentAreas_Geometry(poly *Geom_Geometry) javaruntime.List {
+	var adjacents javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	var rel *OperationRelateng_RelateNG = OperationRelateng_RelateNG_prepare_Geometry(poly)
 	var queryEnv *Geom_Envelope = poly.GetEnvelopeInternal()
-	var candidateAdjIndex java.List = this.covIndex.Query_Envelope(queryEnv)
+	var candidateAdjIndex javaruntime.List = this.covIndex.Query_Envelope(queryEnv)
 	for jt0 := candidateAdjIndex.Iterator(); jt0.HasNext(); {
 		var area *Coverage_CleanCoverage_CleanArea = Coverage_CleanCoverage_CleanArea_fromAny(jt0.Next())
 		if (area != nil) && area.IsAdjacent_RelateNG(rel) {
-			adjacents.Add_Object(java.Ref(area))
+			adjacents.Add_Object(javaruntime.Ref(area))
 		}
 	}
 	return adjacents
@@ -119,7 +119,7 @@ func (this *Coverage_CleanCoverage) createIndex() {
 		var i int32 = int32(0)
 		for ; i < int32(len(this.cov)); i++ {
 			if this.cov[i] != nil {
-				this.covIndex.Insert_Envelope_Object(this.cov[i].GetEnvelope(), java.Ref(this.cov[i]))
+				this.covIndex.Insert_Envelope_Object(this.cov[i].GetEnvelope(), javaruntime.Ref(this.cov[i]))
 			}
 		}
 	}
@@ -144,7 +144,7 @@ func (this *Coverage_CleanCoverage) ToCoverage_GeometryFactory(geomFactory *Geom
 // org.locationtech.jts.coverage.CleanCoverage$CleanArea
 type Coverage_CleanCoverage_CleanArea struct {
 	jhash_ int32
-	polys  java.List
+	polys  javaruntime.List
 }
 
 func (this *Coverage_CleanCoverage_CleanArea) JClass_Coverage_CleanCoverage_CleanArea() *Coverage_CleanCoverage_CleanArea {
@@ -178,7 +178,7 @@ func Coverage_CleanCoverage_CleanArea_new() *Coverage_CleanCoverage_CleanArea {
 	return this
 }
 func (this *Coverage_CleanCoverage_CleanArea) Coverage_CleanCoverage_CleanArea_init() {
-	this.polys = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	this.polys = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 
 }
 func (this *Coverage_CleanCoverage_CleanArea) Add_Polygon(poly *Geom_Polygon) {
@@ -221,7 +221,7 @@ func (this *Coverage_CleanCoverage_CleanArea) IsAdjacent_RelateNG(rel *Operation
 	return false
 }
 func (this *Coverage_CleanCoverage_CleanArea) Union() *Geom_Geometry {
-	var geoms []*Geom_Geometry = Geom_GeometryFactory_toGeometryArray(java.AnyTo[java.Collection](this.polys))
+	var geoms []*Geom_Geometry = Geom_GeometryFactory_toGeometryArray(javaruntime.AnyTo[javaruntime.Collection](this.polys))
 	return Coverage_CoverageUnion_union(geoms)
 }
 

@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // test.jts.WKTorBReader
@@ -43,11 +43,11 @@ func (this *Testjts_WKTorBReader) Testjts_WKTorBReader_init(geomFact *Geom_Geome
 
 	this.geomFactory = geomFact
 }
-func Testjts_WKTorBReader_read(geomStr *java.String, geomfact *Geom_GeometryFactory) *Geom_Geometry {
+func Testjts_WKTorBReader_read(geomStr *javaruntime.String, geomfact *Geom_GeometryFactory) *Geom_Geometry {
 	var jret *Geom_Geometry
 	_ = jret
 	var rdr *Testjts_WKTorBReader = Testjts_WKTorBReader_new(geomfact)
-	if jf := java.Try(func() int {
+	if jf := javaruntime.Try(func() int {
 		{
 			jret = rdr.Read_String(geomStr)
 			return 1
@@ -57,7 +57,7 @@ func Testjts_WKTorBReader_read(geomStr *java.String, geomfact *Geom_GeometryFact
 		if Io_ParseException_isInstance(jex) {
 			var ex *Io_ParseException = Io_ParseException_fromAny(jex)
 			{
-				panic(java.Ref(java.RuntimeException_new_String(ex.GetMessage())))
+				panic(javaruntime.Ref(javaruntime.RuntimeException_new_String(ex.GetMessage())))
 			}
 			return 0, true
 		}
@@ -69,10 +69,10 @@ func Testjts_WKTorBReader_read(geomStr *java.String, geomfact *Geom_GeometryFact
 	}
 	panic("unreachable")
 }
-func Testjts_WKTorBReader_isWKB(str *java.String) bool {
+func Testjts_WKTorBReader_isWKB(str *javaruntime.String) bool {
 	return Testjts_WKTorBReader_isHex(str, int32(6))
 }
-func Testjts_WKTorBReader_isHex(str *java.String, maxCharsToTest int32) bool {
+func Testjts_WKTorBReader_isHex(str *javaruntime.String, maxCharsToTest int32) bool {
 	{
 		var i int32 = int32(0)
 		for ; (i < maxCharsToTest) && (i < str.Length()); i++ {
@@ -85,25 +85,25 @@ func Testjts_WKTorBReader_isHex(str *java.String, maxCharsToTest int32) bool {
 	return true
 }
 func Testjts_WKTorBReader_isHexDigit(ch uint16) bool {
-	if java.Character_isDigit_char(ch) {
+	if javaruntime.Character_isDigit_char(ch) {
 		return true
 	}
-	var chLow uint16 = java.Character_toLowerCase_char(ch)
+	var chLow uint16 = javaruntime.Character_toLowerCase_char(ch)
 	if (int32(chLow) >= int32(uint16(97))) && (int32(chLow) <= int32(uint16(102))) {
 		return true
 	}
 	return false
 }
-func Testjts_WKTorBReader_readWKT(wkt *java.String, geomFact *Geom_GeometryFactory) *Geom_Geometry {
+func Testjts_WKTorBReader_readWKT(wkt *javaruntime.String, geomFact *Geom_GeometryFactory) *Geom_Geometry {
 	var rdr *Io_WKTReader = Io_WKTReader_new_GeometryFactory(geomFact)
 	return rdr.Read_String(wkt)
 }
-func Testjts_WKTorBReader_readWKBHex(wkb *java.String, geomFact *Geom_GeometryFactory) *Geom_Geometry {
+func Testjts_WKTorBReader_readWKBHex(wkb *javaruntime.String, geomFact *Geom_GeometryFactory) *Geom_Geometry {
 	var rdr *Io_WKBReader = Io_WKBReader_new_GeometryFactory(geomFact)
 	return rdr.Read_byteArr(Io_WKBReader_hexToBytes(wkb))
 }
-func (this *Testjts_WKTorBReader) Read_String(geomStr *java.String) *Geom_Geometry {
-	var trimStr *java.String = geomStr.Trim()
+func (this *Testjts_WKTorBReader) Read_String(geomStr *javaruntime.String) *Geom_Geometry {
+	var trimStr *javaruntime.String = geomStr.Trim()
 	if Testjts_WKTorBReader_isWKB(trimStr) {
 		return Testjts_WKTorBReader_readWKBHex(trimStr, this.geomFactory)
 	}

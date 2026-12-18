@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -47,18 +47,18 @@ func Shape_CubicBezierCurveTest_downcast(p *Testjts_GeometryTestCase) *Shape_Cub
 		return nil
 	}
 	if p.jkind_ < 312 || p.jkind_ > 312 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.shape.CubicBezierCurveTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.shape.CubicBezierCurveTest"))
 	}
 	return (*Shape_CubicBezierCurveTest)(unsafe.Pointer(p))
 }
-func Shape_CubicBezierCurveTest_new(name *java.String) *Shape_CubicBezierCurveTest {
+func Shape_CubicBezierCurveTest_new(name *javaruntime.String) *Shape_CubicBezierCurveTest {
 	this := &Shape_CubicBezierCurveTest{}
 	this.jkind_ = 312
 	this.JSetSelf(this)
 	this.Shape_CubicBezierCurveTest_init(name)
 	return this
 }
-func (this *Shape_CubicBezierCurveTest) Shape_CubicBezierCurveTest_init(name *java.String) {
+func (this *Shape_CubicBezierCurveTest) Shape_CubicBezierCurveTest_init(name *javaruntime.String) {
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *Shape_CubicBezierCurveTest) TestAlphaSquare() {
@@ -79,25 +79,25 @@ func (this *Shape_CubicBezierCurveTest) TestCtrlRightZigzag() {
 func (this *Shape_CubicBezierCurveTest) TestSingleSegment() {
 	this.checkCurve_String_double_String(jlit_1539, float64(int32(1)), jlit_1539)
 }
-func (this *Shape_CubicBezierCurveTest) checkCurve_String_double_String(wkt *java.String, alpha float64, wktExpected *java.String) {
+func (this *Shape_CubicBezierCurveTest) checkCurve_String_double_String(wkt *javaruntime.String, alpha float64, wktExpected *javaruntime.String) {
 	var geom *Geom_Geometry = this.Read_String(wkt)
 	var actual *Geom_Geometry = Shape_CubicBezierCurve_bezierCurve_Geometry_double(geom, alpha)
 	var expected *Geom_Geometry = this.Read_String(wktExpected)
 	this.CheckEqual_Geometry_Geometry_double(expected, actual, float64(0.5))
 }
-func (this *Shape_CubicBezierCurveTest) checkControl_String_double_String(wkt *java.String, alpha float64, wktExpected *java.String) {
+func (this *Shape_CubicBezierCurveTest) checkControl_String_double_String(wkt *javaruntime.String, alpha float64, wktExpected *javaruntime.String) {
 	var geom *Geom_Geometry = this.Read_String(wkt)
 	var actual *Geom_Geometry = Shape_CubicBezierCurve_controlPoints_Geometry_double(geom, alpha)
 	var expected *Geom_Geometry = this.Read_String(wktExpected)
 	this.CheckEqual_Geometry_Geometry_double(expected, actual, float64(0.5))
 }
-func (this *Shape_CubicBezierCurveTest) checkControl_String_double_double_String(wkt *java.String, alpha float64, skew float64, wktExpected *java.String) {
+func (this *Shape_CubicBezierCurveTest) checkControl_String_double_double_String(wkt *javaruntime.String, alpha float64, skew float64, wktExpected *javaruntime.String) {
 	var geom *Geom_Geometry = this.Read_String(wkt)
 	var actual *Geom_Geometry = Shape_CubicBezierCurve_controlPoints_Geometry_double_double(geom, alpha, skew)
 	var expected *Geom_Geometry = this.Read_String(wktExpected)
 	this.CheckEqual_Geometry_Geometry_double(expected, actual, float64(0.5))
 }
-func (this *Shape_CubicBezierCurveTest) checkCurve_String_String_String(wkt *java.String, wktCtrl *java.String, wktExpected *java.String) {
+func (this *Shape_CubicBezierCurveTest) checkCurve_String_String_String(wkt *javaruntime.String, wktCtrl *javaruntime.String, wktExpected *javaruntime.String) {
 	var geom *Geom_Geometry = this.Read_String(wkt)
 	var ctrl *Geom_Geometry = this.Read_String(wktCtrl)
 	var actual *Geom_Geometry = Shape_CubicBezierCurve_bezierCurve_Geometry_Geometry(geom, ctrl)

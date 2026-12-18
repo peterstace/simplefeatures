@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.index.strtree.EnvelopeDistance
@@ -45,10 +45,10 @@ func (this *IndexStrtree_EnvelopeDistance) IndexStrtree_EnvelopeDistance_init() 
 
 }
 func IndexStrtree_EnvelopeDistance_maximumDistance(env1 *Geom_Envelope, env2 *Geom_Envelope) float64 {
-	var minx float64 = java.Math_min_double_double(env1.GetMinX(), env2.GetMinX())
-	var miny float64 = java.Math_min_double_double(env1.GetMinY(), env2.GetMinY())
-	var maxx float64 = java.Math_max_double_double(env1.GetMaxX(), env2.GetMaxX())
-	var maxy float64 = java.Math_max_double_double(env1.GetMaxY(), env2.GetMaxY())
+	var minx float64 = javaruntime.Math_min_double_double(env1.GetMinX(), env2.GetMinX())
+	var miny float64 = javaruntime.Math_min_double_double(env1.GetMinY(), env2.GetMinY())
+	var maxx float64 = javaruntime.Math_max_double_double(env1.GetMaxX(), env2.GetMaxX())
+	var maxy float64 = javaruntime.Math_max_double_double(env1.GetMaxY(), env2.GetMaxY())
 	return IndexStrtree_EnvelopeDistance_distance(minx, miny, maxx, maxy)
 }
 func IndexStrtree_EnvelopeDistance_distance(x1 float64, y1 float64, x2 float64, y2 float64) float64 {
@@ -66,27 +66,27 @@ func IndexStrtree_EnvelopeDistance_minMaxDistance(a *Geom_Envelope, b *Geom_Enve
 	var bmaxx float64 = b.GetMaxX()
 	var bmaxy float64 = b.GetMaxY()
 	var dist float64 = IndexStrtree_EnvelopeDistance_maxDistance(aminx, aminy, aminx, amaxy, bminx, bminy, bminx, bmaxy)
-	dist = java.Math_min_double_double(dist, IndexStrtree_EnvelopeDistance_maxDistance(aminx, aminy, aminx, amaxy, bminx, bminy, bmaxx, bminy))
-	dist = java.Math_min_double_double(dist, IndexStrtree_EnvelopeDistance_maxDistance(aminx, aminy, aminx, amaxy, bmaxx, bmaxy, bminx, bmaxy))
-	dist = java.Math_min_double_double(dist, IndexStrtree_EnvelopeDistance_maxDistance(aminx, aminy, aminx, amaxy, bmaxx, bmaxy, bmaxx, bminy))
-	dist = java.Math_min_double_double(dist, IndexStrtree_EnvelopeDistance_maxDistance(aminx, aminy, amaxx, aminy, bminx, bminy, bminx, bmaxy))
-	dist = java.Math_min_double_double(dist, IndexStrtree_EnvelopeDistance_maxDistance(aminx, aminy, amaxx, aminy, bminx, bminy, bmaxx, bminy))
-	dist = java.Math_min_double_double(dist, IndexStrtree_EnvelopeDistance_maxDistance(aminx, aminy, amaxx, aminy, bmaxx, bmaxy, bminx, bmaxy))
-	dist = java.Math_min_double_double(dist, IndexStrtree_EnvelopeDistance_maxDistance(aminx, aminy, amaxx, aminy, bmaxx, bmaxy, bmaxx, bminy))
-	dist = java.Math_min_double_double(dist, IndexStrtree_EnvelopeDistance_maxDistance(amaxx, amaxy, aminx, amaxy, bminx, bminy, bminx, bmaxy))
-	dist = java.Math_min_double_double(dist, IndexStrtree_EnvelopeDistance_maxDistance(amaxx, amaxy, aminx, amaxy, bminx, bminy, bmaxx, bminy))
-	dist = java.Math_min_double_double(dist, IndexStrtree_EnvelopeDistance_maxDistance(amaxx, amaxy, aminx, amaxy, bmaxx, bmaxy, bminx, bmaxy))
-	dist = java.Math_min_double_double(dist, IndexStrtree_EnvelopeDistance_maxDistance(amaxx, amaxy, aminx, amaxy, bmaxx, bmaxy, bmaxx, bminy))
-	dist = java.Math_min_double_double(dist, IndexStrtree_EnvelopeDistance_maxDistance(amaxx, amaxy, amaxx, aminy, bminx, bminy, bminx, bmaxy))
-	dist = java.Math_min_double_double(dist, IndexStrtree_EnvelopeDistance_maxDistance(amaxx, amaxy, amaxx, aminy, bminx, bminy, bmaxx, bminy))
-	dist = java.Math_min_double_double(dist, IndexStrtree_EnvelopeDistance_maxDistance(amaxx, amaxy, amaxx, aminy, bmaxx, bmaxy, bminx, bmaxy))
-	dist = java.Math_min_double_double(dist, IndexStrtree_EnvelopeDistance_maxDistance(amaxx, amaxy, amaxx, aminy, bmaxx, bmaxy, bmaxx, bminy))
+	dist = javaruntime.Math_min_double_double(dist, IndexStrtree_EnvelopeDistance_maxDistance(aminx, aminy, aminx, amaxy, bminx, bminy, bmaxx, bminy))
+	dist = javaruntime.Math_min_double_double(dist, IndexStrtree_EnvelopeDistance_maxDistance(aminx, aminy, aminx, amaxy, bmaxx, bmaxy, bminx, bmaxy))
+	dist = javaruntime.Math_min_double_double(dist, IndexStrtree_EnvelopeDistance_maxDistance(aminx, aminy, aminx, amaxy, bmaxx, bmaxy, bmaxx, bminy))
+	dist = javaruntime.Math_min_double_double(dist, IndexStrtree_EnvelopeDistance_maxDistance(aminx, aminy, amaxx, aminy, bminx, bminy, bminx, bmaxy))
+	dist = javaruntime.Math_min_double_double(dist, IndexStrtree_EnvelopeDistance_maxDistance(aminx, aminy, amaxx, aminy, bminx, bminy, bmaxx, bminy))
+	dist = javaruntime.Math_min_double_double(dist, IndexStrtree_EnvelopeDistance_maxDistance(aminx, aminy, amaxx, aminy, bmaxx, bmaxy, bminx, bmaxy))
+	dist = javaruntime.Math_min_double_double(dist, IndexStrtree_EnvelopeDistance_maxDistance(aminx, aminy, amaxx, aminy, bmaxx, bmaxy, bmaxx, bminy))
+	dist = javaruntime.Math_min_double_double(dist, IndexStrtree_EnvelopeDistance_maxDistance(amaxx, amaxy, aminx, amaxy, bminx, bminy, bminx, bmaxy))
+	dist = javaruntime.Math_min_double_double(dist, IndexStrtree_EnvelopeDistance_maxDistance(amaxx, amaxy, aminx, amaxy, bminx, bminy, bmaxx, bminy))
+	dist = javaruntime.Math_min_double_double(dist, IndexStrtree_EnvelopeDistance_maxDistance(amaxx, amaxy, aminx, amaxy, bmaxx, bmaxy, bminx, bmaxy))
+	dist = javaruntime.Math_min_double_double(dist, IndexStrtree_EnvelopeDistance_maxDistance(amaxx, amaxy, aminx, amaxy, bmaxx, bmaxy, bmaxx, bminy))
+	dist = javaruntime.Math_min_double_double(dist, IndexStrtree_EnvelopeDistance_maxDistance(amaxx, amaxy, amaxx, aminy, bminx, bminy, bminx, bmaxy))
+	dist = javaruntime.Math_min_double_double(dist, IndexStrtree_EnvelopeDistance_maxDistance(amaxx, amaxy, amaxx, aminy, bminx, bminy, bmaxx, bminy))
+	dist = javaruntime.Math_min_double_double(dist, IndexStrtree_EnvelopeDistance_maxDistance(amaxx, amaxy, amaxx, aminy, bmaxx, bmaxy, bminx, bmaxy))
+	dist = javaruntime.Math_min_double_double(dist, IndexStrtree_EnvelopeDistance_maxDistance(amaxx, amaxy, amaxx, aminy, bmaxx, bmaxy, bmaxx, bminy))
 	return dist
 }
 func IndexStrtree_EnvelopeDistance_maxDistance(ax1 float64, ay1 float64, ax2 float64, ay2 float64, bx1 float64, by1 float64, bx2 float64, by2 float64) float64 {
 	var dist float64 = IndexStrtree_EnvelopeDistance_distance(ax1, ay1, bx1, by1)
-	dist = java.Math_max_double_double(dist, IndexStrtree_EnvelopeDistance_distance(ax1, ay1, bx2, by2))
-	dist = java.Math_max_double_double(dist, IndexStrtree_EnvelopeDistance_distance(ax2, ay2, bx1, by1))
-	dist = java.Math_max_double_double(dist, IndexStrtree_EnvelopeDistance_distance(ax2, ay2, bx2, by2))
+	dist = javaruntime.Math_max_double_double(dist, IndexStrtree_EnvelopeDistance_distance(ax1, ay1, bx2, by2))
+	dist = javaruntime.Math_max_double_double(dist, IndexStrtree_EnvelopeDistance_distance(ax2, ay2, bx1, by1))
+	dist = javaruntime.Math_max_double_double(dist, IndexStrtree_EnvelopeDistance_distance(ax2, ay2, bx2, by2))
 	return dist
 }

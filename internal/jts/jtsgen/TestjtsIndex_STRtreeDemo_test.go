@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -42,7 +42,7 @@ const TestjtsIndex_STRtreeDemo_MIN_ITEM_EXTENT float64 = float64(3.0)
 const TestjtsIndex_STRtreeDemo_ITEM_COUNT int32 = int32(20)
 const TestjtsIndex_STRtreeDemo_NODE_CAPACITY int32 = int32(4)
 
-var TestjtsIndex_STRtreeDemo_factory *Geom_GeometryFactory = java.StaticInit(func() *Geom_GeometryFactory { return Geom_GeometryFactory_new() })
+var TestjtsIndex_STRtreeDemo_factory *Geom_GeometryFactory = javaruntime.StaticInit(func() *Geom_GeometryFactory { return Geom_GeometryFactory_new() })
 
 func TestjtsIndex_STRtreeDemo_new() *TestjtsIndex_STRtreeDemo {
 	this := &TestjtsIndex_STRtreeDemo{}
@@ -52,22 +52,22 @@ func TestjtsIndex_STRtreeDemo_new() *TestjtsIndex_STRtreeDemo {
 func (this *TestjtsIndex_STRtreeDemo) TestjtsIndex_STRtreeDemo_init() {
 
 }
-func TestjtsIndex_STRtreeDemo_initTree(t_ *TestjtsIndex_STRtreeDemo_TestTree, sourceEnvelopes java.List) {
+func TestjtsIndex_STRtreeDemo_initTree(t_ *TestjtsIndex_STRtreeDemo_TestTree, sourceEnvelopes javaruntime.List) {
 	{
-		var i java.Iterator = sourceEnvelopes.Iterator()
+		var i javaruntime.Iterator = sourceEnvelopes.Iterator()
 		for i.HasNext() {
 			var sourceEnvelope *Geom_Envelope = Geom_Envelope_fromAny(i.Next())
-			t_.Insert_Envelope_Object(sourceEnvelope, java.Ref(sourceEnvelope))
+			t_.Insert_Envelope_Object(sourceEnvelope, javaruntime.Ref(sourceEnvelope))
 		}
 	}
 	t_.Build()
 }
-func TestjtsIndex_STRtreeDemo_printSourceData(sourceEnvelopes java.List, out *java.PrintStream) {
+func TestjtsIndex_STRtreeDemo_printSourceData(sourceEnvelopes javaruntime.List, out *javaruntime.PrintStream) {
 	out.Println_String(jlit_5332)
 	out.Print_String(jlit_5333)
 	var first bool = true
 	{
-		var i java.Iterator = sourceEnvelopes.Iterator()
+		var i javaruntime.Iterator = sourceEnvelopes.Iterator()
 		for i.HasNext() {
 			var e *Geom_Envelope = Geom_Envelope_fromAny(i.Next())
 			var g *Geom_Geometry = (*Geom_Geometry)(unsafe.Pointer(TestjtsIndex_STRtreeDemo_factory.CreatePolygon_LinearRing_LinearRingArr(TestjtsIndex_STRtreeDemo_factory.CreateLinearRing_CoordinateArr([]*Geom_Coordinate{Geom_Coordinate_new_double_double(e.GetMinX(), e.GetMinY()), Geom_Coordinate_new_double_double(e.GetMinX(), e.GetMaxY()), Geom_Coordinate_new_double_double(e.GetMaxX(), e.GetMaxY()), Geom_Coordinate_new_double_double(e.GetMaxX(), e.GetMinY()), Geom_Coordinate_new_double_double(e.GetMinX(), e.GetMinY())}), nil)))
@@ -81,41 +81,41 @@ func TestjtsIndex_STRtreeDemo_printSourceData(sourceEnvelopes java.List, out *ja
 	}
 	out.Println_String(jlit_5334)
 }
-func TestjtsIndex_STRtreeDemo_sourceData() java.List {
-	var envelopes *java.ArrayList = java.ArrayList_new()
+func TestjtsIndex_STRtreeDemo_sourceData() javaruntime.List {
+	var envelopes *javaruntime.ArrayList = javaruntime.ArrayList_new()
 	{
 		var i int32 = int32(0)
 		for ; i < int32(20); i++ {
-			envelopes.Add_Object(java.Ref(TestjtsIndex_STRtreeDemo_randomRectangle().GetEnvelopeInternal()))
+			envelopes.Add_Object(javaruntime.Ref(TestjtsIndex_STRtreeDemo_randomRectangle().GetEnvelopeInternal()))
 		}
 	}
-	return java.AnyTo[java.List](java.Ref(envelopes))
+	return javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(envelopes))
 }
 func TestjtsIndex_STRtreeDemo_randomRectangle() *Geom_Polygon {
-	var width float64 = (float64(3.0) + (float64(float64(12.0) * java.Math_random())))
-	var height float64 = (float64(3.0) + (float64(float64(12.0) * java.Math_random())))
-	var bottom float64 = float64(float64(100.0) * java.Math_random())
-	var left float64 = float64(float64(100.0) * java.Math_random())
+	var width float64 = (float64(3.0) + (float64(float64(12.0) * javaruntime.Math_random())))
+	var height float64 = (float64(3.0) + (float64(float64(12.0) * javaruntime.Math_random())))
+	var bottom float64 = float64(float64(100.0) * javaruntime.Math_random())
+	var left float64 = float64(float64(100.0) * javaruntime.Math_random())
 	var top float64 = (bottom + height)
 	var right float64 = (left + width)
 	return TestjtsIndex_STRtreeDemo_factory.CreatePolygon_LinearRing_LinearRingArr(TestjtsIndex_STRtreeDemo_factory.CreateLinearRing_CoordinateArr([]*Geom_Coordinate{Geom_Coordinate_new_double_double(left, bottom), Geom_Coordinate_new_double_double(right, bottom), Geom_Coordinate_new_double_double(right, top), Geom_Coordinate_new_double_double(left, top), Geom_Coordinate_new_double_double(left, bottom)}), nil)
 }
-func TestjtsIndex_STRtreeDemo_printLevels(t_ *TestjtsIndex_STRtreeDemo_TestTree, out *java.PrintStream) {
+func TestjtsIndex_STRtreeDemo_printLevels(t_ *TestjtsIndex_STRtreeDemo_TestTree, out *javaruntime.PrintStream) {
 	{
 		var i int32 = int32(0)
 		for ; i <= t_.GetRoot_impl().GetLevel(); i++ {
-			TestjtsIndex_STRtreeDemo_printBoundables(t_.BoundablesAtLevel_int_impl(i), java.Concat(jlit_5335, java.StrOfInt(int32(i))), out)
+			TestjtsIndex_STRtreeDemo_printBoundables(t_.BoundablesAtLevel_int_impl(i), javaruntime.Concat(jlit_5335, javaruntime.StrOfInt(int32(i))), out)
 		}
 	}
 }
-func TestjtsIndex_STRtreeDemo_printBoundables(boundables java.List, title *java.String, out *java.PrintStream) {
-	out.Println_String(java.Concat(jlit_5336, title, jlit_5337))
+func TestjtsIndex_STRtreeDemo_printBoundables(boundables javaruntime.List, title *javaruntime.String, out *javaruntime.PrintStream) {
+	out.Println_String(javaruntime.Concat(jlit_5336, title, jlit_5337))
 	out.Print_String(jlit_5333)
 	var first bool = true
 	{
-		var i java.Iterator = boundables.Iterator()
+		var i javaruntime.Iterator = boundables.Iterator()
 		for i.HasNext() {
-			var boundable IndexStrtree_Boundable = java.AnyTo[IndexStrtree_Boundable](i.Next())
+			var boundable IndexStrtree_Boundable = javaruntime.AnyTo[IndexStrtree_Boundable](i.Next())
 			if first {
 				first = false
 			} else {
@@ -126,8 +126,8 @@ func TestjtsIndex_STRtreeDemo_printBoundables(boundables java.List, title *java.
 	}
 	out.Println_String(jlit_5334)
 }
-func TestjtsIndex_STRtreeDemo_toString(b IndexStrtree_Boundable) *java.String {
-	return java.Concat(jlit_5338, java.StrOfDouble(TestjtsIndex_STRtreeDemo_envelope(b).GetMinX()), jlit_2, java.StrOfDouble(TestjtsIndex_STRtreeDemo_envelope(b).GetMinY()), jlit_47, java.StrOfDouble(TestjtsIndex_STRtreeDemo_envelope(b).GetMinX()), jlit_2, java.StrOfDouble(TestjtsIndex_STRtreeDemo_envelope(b).GetMaxY()), jlit_47, java.StrOfDouble(TestjtsIndex_STRtreeDemo_envelope(b).GetMaxX()), jlit_2, java.StrOfDouble(TestjtsIndex_STRtreeDemo_envelope(b).GetMaxY()), jlit_47, java.StrOfDouble(TestjtsIndex_STRtreeDemo_envelope(b).GetMaxX()), jlit_2, java.StrOfDouble(TestjtsIndex_STRtreeDemo_envelope(b).GetMinY()), jlit_59, java.StrOfDouble(TestjtsIndex_STRtreeDemo_envelope(b).GetMinX()), jlit_2, java.StrOfDouble(TestjtsIndex_STRtreeDemo_envelope(b).GetMinY()), jlit_5339)
+func TestjtsIndex_STRtreeDemo_toString(b IndexStrtree_Boundable) *javaruntime.String {
+	return javaruntime.Concat(jlit_5338, javaruntime.StrOfDouble(TestjtsIndex_STRtreeDemo_envelope(b).GetMinX()), jlit_2, javaruntime.StrOfDouble(TestjtsIndex_STRtreeDemo_envelope(b).GetMinY()), jlit_47, javaruntime.StrOfDouble(TestjtsIndex_STRtreeDemo_envelope(b).GetMinX()), jlit_2, javaruntime.StrOfDouble(TestjtsIndex_STRtreeDemo_envelope(b).GetMaxY()), jlit_47, javaruntime.StrOfDouble(TestjtsIndex_STRtreeDemo_envelope(b).GetMaxX()), jlit_2, javaruntime.StrOfDouble(TestjtsIndex_STRtreeDemo_envelope(b).GetMaxY()), jlit_47, javaruntime.StrOfDouble(TestjtsIndex_STRtreeDemo_envelope(b).GetMaxX()), jlit_2, javaruntime.StrOfDouble(TestjtsIndex_STRtreeDemo_envelope(b).GetMinY()), jlit_59, javaruntime.StrOfDouble(TestjtsIndex_STRtreeDemo_envelope(b).GetMinX()), jlit_2, javaruntime.StrOfDouble(TestjtsIndex_STRtreeDemo_envelope(b).GetMinY()), jlit_5339)
 }
 func TestjtsIndex_STRtreeDemo_envelope(b IndexStrtree_Boundable) *Geom_Envelope {
 	return Geom_Envelope_fromAny(b.GetBounds())

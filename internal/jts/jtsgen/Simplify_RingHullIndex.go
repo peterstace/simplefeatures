@@ -3,13 +3,13 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.simplify.RingHullIndex
 type Simplify_RingHullIndex struct {
 	jhash_ int32
-	hulls  java.List
+	hulls  javaruntime.List
 }
 
 func (this *Simplify_RingHullIndex) JClass_Simplify_RingHullIndex() *Simplify_RingHullIndex {
@@ -43,19 +43,19 @@ func Simplify_RingHullIndex_new() *Simplify_RingHullIndex {
 	return this
 }
 func (this *Simplify_RingHullIndex) Simplify_RingHullIndex_init() {
-	this.hulls = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	this.hulls = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 
 }
 func (this *Simplify_RingHullIndex) Add_RingHull(ringHull *Simplify_RingHull) {
-	this.hulls.Add_Object(java.Ref(ringHull))
+	this.hulls.Add_Object(javaruntime.Ref(ringHull))
 }
-func (this *Simplify_RingHullIndex) Query_Envelope(queryEnv *Geom_Envelope) java.List {
-	var result java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+func (this *Simplify_RingHullIndex) Query_Envelope(queryEnv *Geom_Envelope) javaruntime.List {
+	var result javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	for jt0 := this.hulls.Iterator(); jt0.HasNext(); {
 		var hull *Simplify_RingHull = Simplify_RingHull_fromAny(jt0.Next())
 		var envHull *Geom_Envelope = hull.GetEnvelope()
 		if queryEnv.Intersects_Envelope(envHull) {
-			result.Add_Object(java.Ref(hull))
+			result.Add_Object(javaruntime.Ref(hull))
 		}
 	}
 	return result

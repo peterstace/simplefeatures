@@ -3,15 +3,15 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.operation.overlayng.InputGeometry
 type OperationOverlayng_InputGeometry struct {
 	jhash_      int32
 	geom        []*Geom_Geometry
-	ptLocatorA  java.AtomicRef[AlgorithmLocate_PointOnGeometryLocator]
-	ptLocatorB  java.AtomicRef[AlgorithmLocate_PointOnGeometryLocator]
+	ptLocatorA  javaruntime.AtomicRef[AlgorithmLocate_PointOnGeometryLocator]
+	ptLocatorB  javaruntime.AtomicRef[AlgorithmLocate_PointOnGeometryLocator]
 	isCollapsed []bool
 }
 
@@ -106,12 +106,12 @@ func (this *OperationOverlayng_InputGeometry) LocatePointInArea_int_Coordinate(g
 func (this *OperationOverlayng_InputGeometry) getLocator_int(geomIndex int32) AlgorithmLocate_PointOnGeometryLocator {
 	if geomIndex == int32(0) {
 		if this.ptLocatorA.Load() == nil {
-			this.ptLocatorA.Store(java.AnyTo[AlgorithmLocate_PointOnGeometryLocator](java.Ref(AlgorithmLocate_IndexedPointInAreaLocator_new(this.GetGeometry_int(geomIndex)))))
+			this.ptLocatorA.Store(javaruntime.AnyTo[AlgorithmLocate_PointOnGeometryLocator](javaruntime.Ref(AlgorithmLocate_IndexedPointInAreaLocator_new(this.GetGeometry_int(geomIndex)))))
 		}
 		return this.ptLocatorA.Load()
 	} else {
 		if this.ptLocatorB.Load() == nil {
-			this.ptLocatorB.Store(java.AnyTo[AlgorithmLocate_PointOnGeometryLocator](java.Ref(AlgorithmLocate_IndexedPointInAreaLocator_new(this.GetGeometry_int(geomIndex)))))
+			this.ptLocatorB.Store(javaruntime.AnyTo[AlgorithmLocate_PointOnGeometryLocator](javaruntime.Ref(AlgorithmLocate_IndexedPointInAreaLocator_new(this.GetGeometry_int(geomIndex)))))
 		}
 		return this.ptLocatorB.Load()
 	}

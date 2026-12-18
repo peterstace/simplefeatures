@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.triangulate.Segment
@@ -118,6 +118,6 @@ func (this *Triangulate_Segment) EqualsTopo_Segment(s *Triangulate_Segment) bool
 func (this *Triangulate_Segment) Intersection_Segment(s *Triangulate_Segment) *Geom_Coordinate {
 	return this.ls.Intersection_LineSegment(s.GetLineSegment())
 }
-func (this *Triangulate_Segment) ToString() *java.String {
+func (this *Triangulate_Segment) ToString() *javaruntime.String {
 	return this.ls.ToString()
 }

@@ -3,13 +3,13 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.util.ObjectCounter
 type Util_ObjectCounter struct {
 	jhash_ int32
-	counts java.Map
+	counts javaruntime.Map
 }
 
 func (this *Util_ObjectCounter) JClass_Util_ObjectCounter() *Util_ObjectCounter { return this }
@@ -37,13 +37,13 @@ func Util_ObjectCounter_new() *Util_ObjectCounter {
 	return this
 }
 func (this *Util_ObjectCounter) Util_ObjectCounter_init() {
-	this.counts = java.AnyTo[java.Map](java.Ref(java.HashMap_new()))
+	this.counts = javaruntime.AnyTo[javaruntime.Map](javaruntime.Ref(javaruntime.HashMap_new()))
 
 }
 func (this *Util_ObjectCounter) Add_Object(o any) {
 	var counter *Util_ObjectCounter_Counter = Util_ObjectCounter_Counter_fromAny(this.counts.Get_Object(o))
 	if counter == nil {
-		this.counts.Put_Object_Object(o, java.Ref(Util_ObjectCounter_Counter_new_int(int32(1))))
+		this.counts.Put_Object_Object(o, javaruntime.Ref(Util_ObjectCounter_Counter_new_int(int32(1))))
 	} else {
 		counter.Increment()
 	}

@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"math"
 	"unsafe"
 )
@@ -11,11 +11,11 @@ import (
 // org.locationtech.jts.io.WKBWriter
 type Io_WKBWriter struct {
 	jhash_             int32
-	outputOrdinates    *java.EnumSet
+	outputOrdinates    *javaruntime.EnumSet
 	outputDimension    int32
 	byteOrder          int32
 	includeSRID        bool
-	byteArrayOS        *java.ByteArrayOutputStream
+	byteArrayOS        *javaruntime.ByteArrayOutputStream
 	byteArrayOutStream Io_OutStream
 	buf                []int8
 }
@@ -47,8 +47,8 @@ func Io_WKBWriter_new() *Io_WKBWriter {
 func (this *Io_WKBWriter) Io_WKBWriter_init() {
 	this.outputDimension = int32(2)
 	this.includeSRID = false
-	this.byteArrayOS = java.ByteArrayOutputStream_new()
-	this.byteArrayOutStream = java.AnyTo[Io_OutStream](java.Ref(Io_OutputStreamOutStream_new((*java.OutputStream)(unsafe.Pointer(this.byteArrayOS)))))
+	this.byteArrayOS = javaruntime.ByteArrayOutputStream_new()
+	this.byteArrayOutStream = javaruntime.AnyTo[Io_OutStream](javaruntime.Ref(Io_OutputStreamOutStream_new((*javaruntime.OutputStream)(unsafe.Pointer(this.byteArrayOS)))))
 	this.buf = make([]int8, int32(8))
 	this.Io_WKBWriter_init_int_int(int32(2), int32(1))
 }
@@ -60,8 +60,8 @@ func Io_WKBWriter_new_int(outputDimension int32) *Io_WKBWriter {
 func (this *Io_WKBWriter) Io_WKBWriter_init_int(outputDimension int32) {
 	this.outputDimension = int32(2)
 	this.includeSRID = false
-	this.byteArrayOS = java.ByteArrayOutputStream_new()
-	this.byteArrayOutStream = java.AnyTo[Io_OutStream](java.Ref(Io_OutputStreamOutStream_new((*java.OutputStream)(unsafe.Pointer(this.byteArrayOS)))))
+	this.byteArrayOS = javaruntime.ByteArrayOutputStream_new()
+	this.byteArrayOutStream = javaruntime.AnyTo[Io_OutStream](javaruntime.Ref(Io_OutputStreamOutStream_new((*javaruntime.OutputStream)(unsafe.Pointer(this.byteArrayOS)))))
 	this.buf = make([]int8, int32(8))
 	this.Io_WKBWriter_init_int_int(outputDimension, int32(1))
 }
@@ -73,8 +73,8 @@ func Io_WKBWriter_new_int_boolean(outputDimension int32, includeSRID bool) *Io_W
 func (this *Io_WKBWriter) Io_WKBWriter_init_int_boolean(outputDimension int32, includeSRID bool) {
 	this.outputDimension = int32(2)
 	this.includeSRID = false
-	this.byteArrayOS = java.ByteArrayOutputStream_new()
-	this.byteArrayOutStream = java.AnyTo[Io_OutStream](java.Ref(Io_OutputStreamOutStream_new((*java.OutputStream)(unsafe.Pointer(this.byteArrayOS)))))
+	this.byteArrayOS = javaruntime.ByteArrayOutputStream_new()
+	this.byteArrayOutStream = javaruntime.AnyTo[Io_OutStream](javaruntime.Ref(Io_OutputStreamOutStream_new((*javaruntime.OutputStream)(unsafe.Pointer(this.byteArrayOS)))))
 	this.buf = make([]int8, int32(8))
 	this.Io_WKBWriter_init_int_int_boolean(outputDimension, int32(1), includeSRID)
 }
@@ -86,8 +86,8 @@ func Io_WKBWriter_new_int_int(outputDimension int32, byteOrder int32) *Io_WKBWri
 func (this *Io_WKBWriter) Io_WKBWriter_init_int_int(outputDimension int32, byteOrder int32) {
 	this.outputDimension = int32(2)
 	this.includeSRID = false
-	this.byteArrayOS = java.ByteArrayOutputStream_new()
-	this.byteArrayOutStream = java.AnyTo[Io_OutStream](java.Ref(Io_OutputStreamOutStream_new((*java.OutputStream)(unsafe.Pointer(this.byteArrayOS)))))
+	this.byteArrayOS = javaruntime.ByteArrayOutputStream_new()
+	this.byteArrayOutStream = javaruntime.AnyTo[Io_OutStream](javaruntime.Ref(Io_OutputStreamOutStream_new((*javaruntime.OutputStream)(unsafe.Pointer(this.byteArrayOS)))))
 	this.buf = make([]int8, int32(8))
 	this.Io_WKBWriter_init_int_int_boolean(outputDimension, byteOrder, false)
 }
@@ -99,29 +99,29 @@ func Io_WKBWriter_new_int_int_boolean(outputDimension int32, byteOrder int32, in
 func (this *Io_WKBWriter) Io_WKBWriter_init_int_int_boolean(outputDimension int32, byteOrder int32, includeSRID bool) {
 	this.outputDimension = int32(2)
 	this.includeSRID = false
-	this.byteArrayOS = java.ByteArrayOutputStream_new()
-	this.byteArrayOutStream = java.AnyTo[Io_OutStream](java.Ref(Io_OutputStreamOutStream_new((*java.OutputStream)(unsafe.Pointer(this.byteArrayOS)))))
+	this.byteArrayOS = javaruntime.ByteArrayOutputStream_new()
+	this.byteArrayOutStream = javaruntime.AnyTo[Io_OutStream](javaruntime.Ref(Io_OutputStreamOutStream_new((*javaruntime.OutputStream)(unsafe.Pointer(this.byteArrayOS)))))
 	this.buf = make([]int8, int32(8))
 
 	this.outputDimension = outputDimension
 	this.byteOrder = byteOrder
 	this.includeSRID = includeSRID
 	if (outputDimension < int32(2)) || (outputDimension > int32(4)) {
-		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_200)))
+		panic(javaruntime.Ref(javaruntime.IllegalArgumentException_new_String(jlit_200)))
 	}
-	this.outputOrdinates = java.EnumSet_of_Enum_Enum((*java.Enum)(unsafe.Pointer(Io_Ordinate_X)), (*java.Enum)(unsafe.Pointer(Io_Ordinate_Y)))
+	this.outputOrdinates = javaruntime.EnumSet_of_Enum_Enum((*javaruntime.Enum)(unsafe.Pointer(Io_Ordinate_X)), (*javaruntime.Enum)(unsafe.Pointer(Io_Ordinate_Y)))
 	if outputDimension > int32(2) {
-		this.outputOrdinates.Add_Object(java.Ref(Io_Ordinate_Z))
+		this.outputOrdinates.Add_Object(javaruntime.Ref(Io_Ordinate_Z))
 	}
 	if outputDimension > int32(3) {
-		this.outputOrdinates.Add_Object(java.Ref(Io_Ordinate_M))
+		this.outputOrdinates.Add_Object(javaruntime.Ref(Io_Ordinate_M))
 	}
 }
-func Io_WKBWriter_bytesToHex(bytes []int8) *java.String {
+func Io_WKBWriter_bytesToHex(bytes []int8) *javaruntime.String {
 	return Io_WKBWriter_toHex(bytes)
 }
-func Io_WKBWriter_toHex(bytes []int8) *java.String {
-	var buf *java.StringBuffer = java.StringBuffer_new()
+func Io_WKBWriter_toHex(bytes []int8) *javaruntime.String {
+	var buf *javaruntime.StringBuffer = javaruntime.StringBuffer_new()
 	{
 		var i int32 = int32(0)
 		for ; i < int32(len(bytes)); i++ {
@@ -134,51 +134,51 @@ func Io_WKBWriter_toHex(bytes []int8) *java.String {
 }
 func Io_WKBWriter_toHexDigit(n int32) uint16 {
 	if (n < int32(0)) || (n > int32(15)) {
-		panic(java.Ref(java.IllegalArgumentException_new_String(java.Concat(jlit_201, java.StrOfInt(int32(n))))))
+		panic(javaruntime.Ref(javaruntime.IllegalArgumentException_new_String(javaruntime.Concat(jlit_201, javaruntime.StrOfInt(int32(n))))))
 	}
 	if n <= int32(9) {
 		return uint16((int32(uint16(48)) + n))
 	}
 	return uint16((int32(uint16(65)) + (n - int32(10))))
 }
-func (this *Io_WKBWriter) SetOutputOrdinates_EnumSet(outputOrdinates *java.EnumSet) {
-	this.outputOrdinates.Remove_Object(java.Ref(Io_Ordinate_Z))
-	this.outputOrdinates.Remove_Object(java.Ref(Io_Ordinate_M))
+func (this *Io_WKBWriter) SetOutputOrdinates_EnumSet(outputOrdinates *javaruntime.EnumSet) {
+	this.outputOrdinates.Remove_Object(javaruntime.Ref(Io_Ordinate_Z))
+	this.outputOrdinates.Remove_Object(javaruntime.Ref(Io_Ordinate_M))
 	if this.outputDimension == int32(3) {
-		if outputOrdinates.Contains_Object(java.Ref(Io_Ordinate_Z)) {
-			this.outputOrdinates.Add_Object(java.Ref(Io_Ordinate_Z))
+		if outputOrdinates.Contains_Object(javaruntime.Ref(Io_Ordinate_Z)) {
+			this.outputOrdinates.Add_Object(javaruntime.Ref(Io_Ordinate_Z))
 		} else {
-			if outputOrdinates.Contains_Object(java.Ref(Io_Ordinate_M)) {
-				this.outputOrdinates.Add_Object(java.Ref(Io_Ordinate_M))
+			if outputOrdinates.Contains_Object(javaruntime.Ref(Io_Ordinate_M)) {
+				this.outputOrdinates.Add_Object(javaruntime.Ref(Io_Ordinate_M))
 			}
 		}
 	}
 	if this.outputDimension == int32(4) {
-		if outputOrdinates.Contains_Object(java.Ref(Io_Ordinate_Z)) {
-			this.outputOrdinates.Add_Object(java.Ref(Io_Ordinate_Z))
+		if outputOrdinates.Contains_Object(javaruntime.Ref(Io_Ordinate_Z)) {
+			this.outputOrdinates.Add_Object(javaruntime.Ref(Io_Ordinate_Z))
 		}
-		if outputOrdinates.Contains_Object(java.Ref(Io_Ordinate_M)) {
-			this.outputOrdinates.Add_Object(java.Ref(Io_Ordinate_M))
+		if outputOrdinates.Contains_Object(javaruntime.Ref(Io_Ordinate_M)) {
+			this.outputOrdinates.Add_Object(javaruntime.Ref(Io_Ordinate_M))
 		}
 	}
 }
-func (this *Io_WKBWriter) GetOutputOrdinates() *java.EnumSet {
+func (this *Io_WKBWriter) GetOutputOrdinates() *javaruntime.EnumSet {
 	return this.outputOrdinates
 }
 func (this *Io_WKBWriter) Write_Geometry(geom *Geom_Geometry) []int8 {
 	var jret []int8
 	_ = jret
-	java.Try(func() int {
+	javaruntime.Try(func() int {
 		{
 			this.byteArrayOS.Reset()
 			this.Write_Geometry_OutStream(geom, this.byteArrayOutStream)
 		}
 		return 0
 	}, func(jex any) (int, bool) {
-		if java.IOException_isInstance(jex) {
-			var ex *java.IOException = java.IOException_fromAny(jex)
+		if javaruntime.IOException_isInstance(jex) {
+			var ex *javaruntime.IOException = javaruntime.IOException_fromAny(jex)
 			{
-				panic(java.Ref(java.RuntimeException_new_String(java.Concat(jlit_202, ex.GetMessage()))))
+				panic(javaruntime.Ref(javaruntime.RuntimeException_new_String(javaruntime.Concat(jlit_202, ex.GetMessage()))))
 			}
 			return 0, true
 		}
@@ -187,10 +187,10 @@ func (this *Io_WKBWriter) Write_Geometry(geom *Geom_Geometry) []int8 {
 	return this.byteArrayOS.ToByteArray()
 }
 func (this *Io_WKBWriter) Write_Geometry_OutStream(geom *Geom_Geometry, os Io_OutStream) {
-	var actualOutputOrdinates *java.EnumSet = this.outputOrdinates
+	var actualOutputOrdinates *javaruntime.EnumSet = this.outputOrdinates
 	if !geom.IsEmpty() {
 		var cof *Io_CheckOrdinatesFilter = Io_CheckOrdinatesFilter_new(this.outputOrdinates)
-		geom.Apply_CoordinateSequenceFilter(java.AnyTo[Geom_CoordinateSequenceFilter](java.Ref(cof)))
+		geom.Apply_CoordinateSequenceFilter(javaruntime.AnyTo[Geom_CoordinateSequenceFilter](javaruntime.Ref(cof)))
 		actualOutputOrdinates = cof.GetOutputOrdinates()
 	}
 	if Geom_Point_isKind((*Geom_Geometry)(unsafe.Pointer(geom))) {
@@ -223,7 +223,7 @@ func (this *Io_WKBWriter) Write_Geometry_OutStream(geom *Geom_Geometry, os Io_Ou
 		}
 	}
 }
-func (this *Io_WKBWriter) writePoint_Point_EnumSet_OutStream(pt *Geom_Point, outputOrdinates *java.EnumSet, os Io_OutStream) {
+func (this *Io_WKBWriter) writePoint_Point_EnumSet_OutStream(pt *Geom_Point, outputOrdinates *javaruntime.EnumSet, os Io_OutStream) {
 	this.writeByteOrder_OutStream(os)
 	this.writeGeometryType_int_EnumSet_Geometry_OutStream(int32(1), outputOrdinates, (*Geom_Geometry)(unsafe.Pointer(pt)), os)
 	if pt.GetCoordinateSequence().Size() == int32(0) {
@@ -232,12 +232,12 @@ func (this *Io_WKBWriter) writePoint_Point_EnumSet_OutStream(pt *Geom_Point, out
 		this.writeCoordinateSequence_CoordinateSequence_EnumSet_boolean_OutStream(pt.GetCoordinateSequence(), outputOrdinates, false, os)
 	}
 }
-func (this *Io_WKBWriter) writeLineString_LineString_EnumSet_OutStream(line *Geom_LineString, outputOrdinates *java.EnumSet, os Io_OutStream) {
+func (this *Io_WKBWriter) writeLineString_LineString_EnumSet_OutStream(line *Geom_LineString, outputOrdinates *javaruntime.EnumSet, os Io_OutStream) {
 	this.writeByteOrder_OutStream(os)
 	this.writeGeometryType_int_EnumSet_Geometry_OutStream(int32(2), outputOrdinates, (*Geom_Geometry)(unsafe.Pointer(line)), os)
 	this.writeCoordinateSequence_CoordinateSequence_EnumSet_boolean_OutStream(line.GetCoordinateSequence(), outputOrdinates, true, os)
 }
-func (this *Io_WKBWriter) writePolygon_Polygon_EnumSet_OutStream(poly *Geom_Polygon, outputOrdinates *java.EnumSet, os Io_OutStream) {
+func (this *Io_WKBWriter) writePolygon_Polygon_EnumSet_OutStream(poly *Geom_Polygon, outputOrdinates *javaruntime.EnumSet, os Io_OutStream) {
 	this.writeByteOrder_OutStream(os)
 	this.writeGeometryType_int_EnumSet_Geometry_OutStream(int32(3), outputOrdinates, (*Geom_Geometry)(unsafe.Pointer(poly)), os)
 	if poly.IsEmpty_impl() {
@@ -253,7 +253,7 @@ func (this *Io_WKBWriter) writePolygon_Polygon_EnumSet_OutStream(poly *Geom_Poly
 		}
 	}
 }
-func (this *Io_WKBWriter) writeGeometryCollection_int_GeometryCollection_EnumSet_OutStream(geometryType int32, gc *Geom_GeometryCollection, outputOrdinates *java.EnumSet, os Io_OutStream) {
+func (this *Io_WKBWriter) writeGeometryCollection_int_GeometryCollection_EnumSet_OutStream(geometryType int32, gc *Geom_GeometryCollection, outputOrdinates *javaruntime.EnumSet, os Io_OutStream) {
 	this.writeByteOrder_OutStream(os)
 	this.writeGeometryType_int_EnumSet_Geometry_OutStream(geometryType, outputOrdinates, (*Geom_Geometry)(unsafe.Pointer(gc)), os)
 	this.writeInt_int_OutStream(gc.GetNumGeometries_impl(), os)
@@ -275,12 +275,12 @@ func (this *Io_WKBWriter) writeByteOrder_OutStream(os Io_OutStream) {
 	}
 	os.Write_byteArr_int(this.buf, int32(1))
 }
-func (this *Io_WKBWriter) writeGeometryType_int_EnumSet_Geometry_OutStream(geometryType int32, outputOrdinates *java.EnumSet, g *Geom_Geometry, os Io_OutStream) {
+func (this *Io_WKBWriter) writeGeometryType_int_EnumSet_Geometry_OutStream(geometryType int32, outputOrdinates *javaruntime.EnumSet, g *Geom_Geometry, os Io_OutStream) {
 	var ordinals int32 = int32(0)
-	if outputOrdinates.Contains_Object(java.Ref(Io_Ordinate_Z)) {
+	if outputOrdinates.Contains_Object(javaruntime.Ref(Io_Ordinate_Z)) {
 		ordinals = (ordinals | int32(-2147483648))
 	}
-	if outputOrdinates.Contains_Object(java.Ref(Io_Ordinate_M)) {
+	if outputOrdinates.Contains_Object(javaruntime.Ref(Io_Ordinate_M)) {
 		ordinals = (ordinals | int32(1073741824))
 	}
 	var flag3D int32 = func() int32 {
@@ -305,12 +305,12 @@ func (this *Io_WKBWriter) writeInt_int_OutStream(intValue int32, os Io_OutStream
 	Io_ByteOrderValues_putInt(intValue, this.buf, this.byteOrder)
 	os.Write_byteArr_int(this.buf, int32(4))
 }
-func (this *Io_WKBWriter) writeCoordinateSequence_CoordinateSequence_EnumSet_boolean_OutStream(seq Geom_CoordinateSequence, outputOrdinates *java.EnumSet, writeSize bool, os Io_OutStream) {
+func (this *Io_WKBWriter) writeCoordinateSequence_CoordinateSequence_EnumSet_boolean_OutStream(seq Geom_CoordinateSequence, outputOrdinates *javaruntime.EnumSet, writeSize bool, os Io_OutStream) {
 	if writeSize {
 		this.writeInt_int_OutStream(seq.Size(), os)
 	}
-	var hasZ bool = outputOrdinates.Contains_Object(java.Ref(Io_Ordinate_Z))
-	var hasM bool = outputOrdinates.Contains_Object(java.Ref(Io_Ordinate_M))
+	var hasZ bool = outputOrdinates.Contains_Object(javaruntime.Ref(Io_Ordinate_Z))
+	var hasM bool = outputOrdinates.Contains_Object(javaruntime.Ref(Io_Ordinate_M))
 	{
 		var i int32 = int32(0)
 		for ; i < seq.Size(); i++ {
@@ -334,7 +334,7 @@ func (this *Io_WKBWriter) writeCoordinate_CoordinateSequence_boolean_boolean_int
 		os.Write_byteArr_int(this.buf, int32(8))
 	}
 }
-func (this *Io_WKBWriter) writeNaNs_EnumSet_OutStream(outputOrdinates *java.EnumSet, os Io_OutStream) {
+func (this *Io_WKBWriter) writeNaNs_EnumSet_OutStream(outputOrdinates *javaruntime.EnumSet, os Io_OutStream) {
 	var dims int32 = outputOrdinates.Size()
 	{
 		var i int32 = int32(0)

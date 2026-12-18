@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"sync"
 	"unsafe"
 )
@@ -48,7 +48,7 @@ func IndexStrtree_SIRtreeTest_TestTree_downcast(p *IndexStrtree_AbstractSTRtree)
 		return nil
 	}
 	if p.jkind_ < 134 || p.jkind_ > 134 {
-		panic(java.ClassCastError(IndexStrtree_AbstractSTRtree_toAny(p), "org.locationtech.jts.index.strtree.SIRtreeTest$TestTree"))
+		panic(javaruntime.ClassCastError(IndexStrtree_AbstractSTRtree_toAny(p), "org.locationtech.jts.index.strtree.SIRtreeTest$TestTree"))
 	}
 	return (*IndexStrtree_SIRtreeTest_TestTree)(unsafe.Pointer(p))
 }
@@ -64,6 +64,6 @@ func (this *IndexStrtree_SIRtreeTest_TestTree) IndexStrtree_SIRtreeTest_TestTree
 func (this *IndexStrtree_SIRtreeTest_TestTree) GetRoot_impl() *IndexStrtree_AbstractNode {
 	return this.IndexStrtree_SIRtree.GetRoot_impl()
 }
-func (this *IndexStrtree_SIRtreeTest_TestTree) BoundablesAtLevel_int_impl(level int32) java.List {
+func (this *IndexStrtree_SIRtreeTest_TestTree) BoundablesAtLevel_int_impl(level int32) javaruntime.List {
 	return this.IndexStrtree_SIRtree.BoundablesAtLevel_int_impl(level)
 }

@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.geom.util.AffineTransformationFactory
@@ -70,13 +70,13 @@ func GeomUtil_AffineTransformationFactory_createFromControlVectors_Coordinate_Co
 }
 func GeomUtil_AffineTransformationFactory_createFromControlVectors_CoordinateArr_CoordinateArr(src []*Geom_Coordinate, dest []*Geom_Coordinate) *GeomUtil_AffineTransformation {
 	if int32(len(src)) != int32(len(dest)) {
-		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_119)))
+		panic(javaruntime.Ref(javaruntime.IllegalArgumentException_new_String(jlit_119)))
 	}
 	if int32(len(src)) <= int32(0) {
-		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_120)))
+		panic(javaruntime.Ref(javaruntime.IllegalArgumentException_new_String(jlit_120)))
 	}
 	if int32(len(src)) > int32(3) {
-		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_121)))
+		panic(javaruntime.Ref(javaruntime.IllegalArgumentException_new_String(jlit_121)))
 	}
 	if int32(len(src)) == int32(1) {
 		return GeomUtil_AffineTransformationFactory_createFromControlVectors_Coordinate_Coordinate(src[int32(0)], dest[int32(0)])

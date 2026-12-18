@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.precision.EnhancedPrecisionOp
@@ -47,8 +47,8 @@ func (this *Precision_EnhancedPrecisionOp) Precision_EnhancedPrecisionOp_init() 
 func Precision_EnhancedPrecisionOp_intersection(geom0 *Geom_Geometry, geom1 *Geom_Geometry) *Geom_Geometry {
 	var jret *Geom_Geometry
 	_ = jret
-	var originalEx *java.RuntimeException
-	if jf := java.Try(func() int {
+	var originalEx *javaruntime.RuntimeException
+	if jf := javaruntime.Try(func() int {
 		{
 			var result *Geom_Geometry = geom0.Intersection_Geometry(geom1)
 			jret = result
@@ -56,8 +56,8 @@ func Precision_EnhancedPrecisionOp_intersection(geom0 *Geom_Geometry, geom1 *Geo
 		}
 		return 0
 	}, func(jex any) (int, bool) {
-		if java.RuntimeException_isInstance(jex) {
-			var ex *java.RuntimeException = java.RuntimeException_fromAny(jex)
+		if javaruntime.RuntimeException_isInstance(jex) {
+			var ex *javaruntime.RuntimeException = javaruntime.RuntimeException_fromAny(jex)
 			{
 				originalEx = ex
 			}
@@ -69,23 +69,23 @@ func Precision_EnhancedPrecisionOp_intersection(geom0 *Geom_Geometry, geom1 *Geo
 			return jret
 		}
 	}
-	if jf := java.Try(func() int {
+	if jf := javaruntime.Try(func() int {
 		{
 			var cbo *Precision_CommonBitsOp = Precision_CommonBitsOp_new_boolean(true)
 			var resultEP *Geom_Geometry = cbo.Intersection_Geometry_Geometry(geom0, geom1)
 			if !resultEP.IsValid() {
-				panic(java.Ref(originalEx))
+				panic(javaruntime.Ref(originalEx))
 			}
 			jret = resultEP
 			return 1
 		}
 		return 0
 	}, func(jex any) (int, bool) {
-		if java.RuntimeException_isInstance(jex) {
-			var ex2 *java.RuntimeException = java.RuntimeException_fromAny(jex)
+		if javaruntime.RuntimeException_isInstance(jex) {
+			var ex2 *javaruntime.RuntimeException = javaruntime.RuntimeException_fromAny(jex)
 			_ = ex2
 			{
-				panic(java.Ref(originalEx))
+				panic(javaruntime.Ref(originalEx))
 			}
 			return 0, true
 		}
@@ -100,8 +100,8 @@ func Precision_EnhancedPrecisionOp_intersection(geom0 *Geom_Geometry, geom1 *Geo
 func Precision_EnhancedPrecisionOp_union(geom0 *Geom_Geometry, geom1 *Geom_Geometry) *Geom_Geometry {
 	var jret *Geom_Geometry
 	_ = jret
-	var originalEx *java.RuntimeException
-	if jf := java.Try(func() int {
+	var originalEx *javaruntime.RuntimeException
+	if jf := javaruntime.Try(func() int {
 		{
 			var result *Geom_Geometry = geom0.Union_Geometry(geom1)
 			jret = result
@@ -109,8 +109,8 @@ func Precision_EnhancedPrecisionOp_union(geom0 *Geom_Geometry, geom1 *Geom_Geome
 		}
 		return 0
 	}, func(jex any) (int, bool) {
-		if java.RuntimeException_isInstance(jex) {
-			var ex *java.RuntimeException = java.RuntimeException_fromAny(jex)
+		if javaruntime.RuntimeException_isInstance(jex) {
+			var ex *javaruntime.RuntimeException = javaruntime.RuntimeException_fromAny(jex)
 			{
 				originalEx = ex
 			}
@@ -122,23 +122,23 @@ func Precision_EnhancedPrecisionOp_union(geom0 *Geom_Geometry, geom1 *Geom_Geome
 			return jret
 		}
 	}
-	if jf := java.Try(func() int {
+	if jf := javaruntime.Try(func() int {
 		{
 			var cbo *Precision_CommonBitsOp = Precision_CommonBitsOp_new_boolean(true)
 			var resultEP *Geom_Geometry = cbo.Union_Geometry_Geometry(geom0, geom1)
 			if !resultEP.IsValid() {
-				panic(java.Ref(originalEx))
+				panic(javaruntime.Ref(originalEx))
 			}
 			jret = resultEP
 			return 1
 		}
 		return 0
 	}, func(jex any) (int, bool) {
-		if java.RuntimeException_isInstance(jex) {
-			var ex2 *java.RuntimeException = java.RuntimeException_fromAny(jex)
+		if javaruntime.RuntimeException_isInstance(jex) {
+			var ex2 *javaruntime.RuntimeException = javaruntime.RuntimeException_fromAny(jex)
 			_ = ex2
 			{
-				panic(java.Ref(originalEx))
+				panic(javaruntime.Ref(originalEx))
 			}
 			return 0, true
 		}
@@ -153,8 +153,8 @@ func Precision_EnhancedPrecisionOp_union(geom0 *Geom_Geometry, geom1 *Geom_Geome
 func Precision_EnhancedPrecisionOp_difference(geom0 *Geom_Geometry, geom1 *Geom_Geometry) *Geom_Geometry {
 	var jret *Geom_Geometry
 	_ = jret
-	var originalEx *java.RuntimeException
-	if jf := java.Try(func() int {
+	var originalEx *javaruntime.RuntimeException
+	if jf := javaruntime.Try(func() int {
 		{
 			var result *Geom_Geometry = geom0.Difference_Geometry(geom1)
 			jret = result
@@ -162,8 +162,8 @@ func Precision_EnhancedPrecisionOp_difference(geom0 *Geom_Geometry, geom1 *Geom_
 		}
 		return 0
 	}, func(jex any) (int, bool) {
-		if java.RuntimeException_isInstance(jex) {
-			var ex *java.RuntimeException = java.RuntimeException_fromAny(jex)
+		if javaruntime.RuntimeException_isInstance(jex) {
+			var ex *javaruntime.RuntimeException = javaruntime.RuntimeException_fromAny(jex)
 			{
 				originalEx = ex
 			}
@@ -175,23 +175,23 @@ func Precision_EnhancedPrecisionOp_difference(geom0 *Geom_Geometry, geom1 *Geom_
 			return jret
 		}
 	}
-	if jf := java.Try(func() int {
+	if jf := javaruntime.Try(func() int {
 		{
 			var cbo *Precision_CommonBitsOp = Precision_CommonBitsOp_new_boolean(true)
 			var resultEP *Geom_Geometry = cbo.Difference_Geometry_Geometry(geom0, geom1)
 			if !resultEP.IsValid() {
-				panic(java.Ref(originalEx))
+				panic(javaruntime.Ref(originalEx))
 			}
 			jret = resultEP
 			return 1
 		}
 		return 0
 	}, func(jex any) (int, bool) {
-		if java.RuntimeException_isInstance(jex) {
-			var ex2 *java.RuntimeException = java.RuntimeException_fromAny(jex)
+		if javaruntime.RuntimeException_isInstance(jex) {
+			var ex2 *javaruntime.RuntimeException = javaruntime.RuntimeException_fromAny(jex)
 			_ = ex2
 			{
-				panic(java.Ref(originalEx))
+				panic(javaruntime.Ref(originalEx))
 			}
 			return 0, true
 		}
@@ -206,8 +206,8 @@ func Precision_EnhancedPrecisionOp_difference(geom0 *Geom_Geometry, geom1 *Geom_
 func Precision_EnhancedPrecisionOp_symDifference(geom0 *Geom_Geometry, geom1 *Geom_Geometry) *Geom_Geometry {
 	var jret *Geom_Geometry
 	_ = jret
-	var originalEx *java.RuntimeException
-	if jf := java.Try(func() int {
+	var originalEx *javaruntime.RuntimeException
+	if jf := javaruntime.Try(func() int {
 		{
 			var result *Geom_Geometry = geom0.SymDifference_Geometry(geom1)
 			jret = result
@@ -215,8 +215,8 @@ func Precision_EnhancedPrecisionOp_symDifference(geom0 *Geom_Geometry, geom1 *Ge
 		}
 		return 0
 	}, func(jex any) (int, bool) {
-		if java.RuntimeException_isInstance(jex) {
-			var ex *java.RuntimeException = java.RuntimeException_fromAny(jex)
+		if javaruntime.RuntimeException_isInstance(jex) {
+			var ex *javaruntime.RuntimeException = javaruntime.RuntimeException_fromAny(jex)
 			{
 				originalEx = ex
 			}
@@ -228,23 +228,23 @@ func Precision_EnhancedPrecisionOp_symDifference(geom0 *Geom_Geometry, geom1 *Ge
 			return jret
 		}
 	}
-	if jf := java.Try(func() int {
+	if jf := javaruntime.Try(func() int {
 		{
 			var cbo *Precision_CommonBitsOp = Precision_CommonBitsOp_new_boolean(true)
 			var resultEP *Geom_Geometry = cbo.SymDifference_Geometry_Geometry(geom0, geom1)
 			if !resultEP.IsValid() {
-				panic(java.Ref(originalEx))
+				panic(javaruntime.Ref(originalEx))
 			}
 			jret = resultEP
 			return 1
 		}
 		return 0
 	}, func(jex any) (int, bool) {
-		if java.RuntimeException_isInstance(jex) {
-			var ex2 *java.RuntimeException = java.RuntimeException_fromAny(jex)
+		if javaruntime.RuntimeException_isInstance(jex) {
+			var ex2 *javaruntime.RuntimeException = javaruntime.RuntimeException_fromAny(jex)
 			_ = ex2
 			{
-				panic(java.Ref(originalEx))
+				panic(javaruntime.Ref(originalEx))
 			}
 			return 0, true
 		}
@@ -259,8 +259,8 @@ func Precision_EnhancedPrecisionOp_symDifference(geom0 *Geom_Geometry, geom1 *Ge
 func Precision_EnhancedPrecisionOp_buffer(geom *Geom_Geometry, distance float64) *Geom_Geometry {
 	var jret *Geom_Geometry
 	_ = jret
-	var originalEx *java.RuntimeException
-	if jf := java.Try(func() int {
+	var originalEx *javaruntime.RuntimeException
+	if jf := javaruntime.Try(func() int {
 		{
 			var result *Geom_Geometry = geom.Buffer_double(distance)
 			jret = result
@@ -268,8 +268,8 @@ func Precision_EnhancedPrecisionOp_buffer(geom *Geom_Geometry, distance float64)
 		}
 		return 0
 	}, func(jex any) (int, bool) {
-		if java.RuntimeException_isInstance(jex) {
-			var ex *java.RuntimeException = java.RuntimeException_fromAny(jex)
+		if javaruntime.RuntimeException_isInstance(jex) {
+			var ex *javaruntime.RuntimeException = javaruntime.RuntimeException_fromAny(jex)
 			{
 				originalEx = ex
 			}
@@ -281,23 +281,23 @@ func Precision_EnhancedPrecisionOp_buffer(geom *Geom_Geometry, distance float64)
 			return jret
 		}
 	}
-	if jf := java.Try(func() int {
+	if jf := javaruntime.Try(func() int {
 		{
 			var cbo *Precision_CommonBitsOp = Precision_CommonBitsOp_new_boolean(true)
 			var resultEP *Geom_Geometry = cbo.Buffer_Geometry_double(geom, distance)
 			if !resultEP.IsValid() {
-				panic(java.Ref(originalEx))
+				panic(javaruntime.Ref(originalEx))
 			}
 			jret = resultEP
 			return 1
 		}
 		return 0
 	}, func(jex any) (int, bool) {
-		if java.RuntimeException_isInstance(jex) {
-			var ex2 *java.RuntimeException = java.RuntimeException_fromAny(jex)
+		if javaruntime.RuntimeException_isInstance(jex) {
+			var ex2 *javaruntime.RuntimeException = javaruntime.RuntimeException_fromAny(jex)
 			_ = ex2
 			{
-				panic(java.Ref(originalEx))
+				panic(javaruntime.Ref(originalEx))
 			}
 			return 0, true
 		}

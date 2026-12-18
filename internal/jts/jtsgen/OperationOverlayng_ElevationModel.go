@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"math"
 )
 
@@ -70,7 +70,7 @@ func (this *OperationOverlayng_ElevationModel) OperationOverlayng_ElevationModel
 	if this.cellSizeY <= float64(0.0) {
 		this.numCellY = int32(1)
 	}
-	this.cells = java.NewArray2[*OperationOverlayng_ElevationModel_ElevationCell](numCellX, numCellY)
+	this.cells = javaruntime.NewArray2[*OperationOverlayng_ElevationModel_ElevationCell](numCellX, numCellY)
 }
 func OperationOverlayng_ElevationModel_create(geom1 *Geom_Geometry, geom2 *Geom_Geometry) *OperationOverlayng_ElevationModel {
 	var extent *Geom_Envelope = geom1.GetEnvelopeInternal().Copy()
@@ -87,10 +87,10 @@ func OperationOverlayng_ElevationModel_create(geom1 *Geom_Geometry, geom2 *Geom_
 	return model
 }
 func (this *OperationOverlayng_ElevationModel) Add_Geometry(geom *Geom_Geometry) {
-	geom.Apply_CoordinateSequenceFilter(java.AnyTo[Geom_CoordinateSequenceFilter](java.Ref(OperationOverlayng_ElevationModel_1_new(this))))
+	geom.Apply_CoordinateSequenceFilter(javaruntime.AnyTo[Geom_CoordinateSequenceFilter](javaruntime.Ref(OperationOverlayng_ElevationModel_1_new(this))))
 }
 func (this *OperationOverlayng_ElevationModel) Add_double_double_double(x float64, y float64, z float64) {
-	if java.Double_isNaN(z) {
+	if javaruntime.Double_isNaN(z) {
 		return
 	}
 	this.hasZValue = true
@@ -139,17 +139,17 @@ func (this *OperationOverlayng_ElevationModel) PopulateZ_Geometry(geom *Geom_Geo
 	if !this.isInitialized {
 		this.init()
 	}
-	geom.Apply_CoordinateSequenceFilter(java.AnyTo[Geom_CoordinateSequenceFilter](java.Ref(OperationOverlayng_ElevationModel_2_new(this))))
+	geom.Apply_CoordinateSequenceFilter(javaruntime.AnyTo[Geom_CoordinateSequenceFilter](javaruntime.Ref(OperationOverlayng_ElevationModel_2_new(this))))
 }
 func (this *OperationOverlayng_ElevationModel) getCell_double_double_boolean(x float64, y float64, isCreateIfMissing bool) *OperationOverlayng_ElevationModel_ElevationCell {
 	var ix int32 = int32(0)
 	if this.numCellX > int32(1) {
-		ix = java.F2I(((x - this.extent.GetMinX()) / this.cellSizeX))
+		ix = javaruntime.F2I(((x - this.extent.GetMinX()) / this.cellSizeX))
 		ix = Math_MathUtil_clamp_int_int_int(ix, int32(0), (this.numCellX - int32(1)))
 	}
 	var iy int32 = int32(0)
 	if this.numCellY > int32(1) {
-		iy = java.F2I(((y - this.extent.GetMinY()) / this.cellSizeY))
+		iy = javaruntime.F2I(((y - this.extent.GetMinY()) / this.cellSizeY))
 		iy = Math_MathUtil_clamp_int_int_int(iy, int32(0), (this.numCellY - int32(1)))
 	}
 	var cell *OperationOverlayng_ElevationModel_ElevationCell = this.cells[ix][iy]
@@ -265,7 +265,7 @@ func (this *OperationOverlayng_ElevationModel_2) Filter_CoordinateSequence_int(s
 		this.isDone = true
 		return
 	}
-	if java.Double_isNaN(seq.GetZ_int(i)) {
+	if javaruntime.Double_isNaN(seq.GetZ_int(i)) {
 		var z float64 = this.outer_.GetZ_double_double(seq.GetOrdinate_int_int(i, int32(0)), seq.GetOrdinate_int_int(i, int32(1)))
 		seq.SetOrdinate_int_int_double(i, int32(2), z)
 	}

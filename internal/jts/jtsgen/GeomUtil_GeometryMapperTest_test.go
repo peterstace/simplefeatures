@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -47,26 +47,26 @@ func GeomUtil_GeometryMapperTest_downcast(p *Testjts_GeometryTestCase) *GeomUtil
 		return nil
 	}
 	if p.jkind_ < 230 || p.jkind_ > 230 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.geom.util.GeometryMapperTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.geom.util.GeometryMapperTest"))
 	}
 	return (*GeomUtil_GeometryMapperTest)(unsafe.Pointer(p))
 }
 
-var GeomUtil_GeometryMapperTest_KEEP_LINE GeomUtil_GeometryMapper_MapOp = java.StaticInit(func() GeomUtil_GeometryMapper_MapOp {
-	return java.AnyTo[GeomUtil_GeometryMapper_MapOp](java.Ref(GeomUtil_GeometryMapperTest_1_new()))
+var GeomUtil_GeometryMapperTest_KEEP_LINE GeomUtil_GeometryMapper_MapOp = javaruntime.StaticInit(func() GeomUtil_GeometryMapper_MapOp {
+	return javaruntime.AnyTo[GeomUtil_GeometryMapper_MapOp](javaruntime.Ref(GeomUtil_GeometryMapperTest_1_new()))
 })
-var GeomUtil_GeometryMapperTest_BOUNDARY GeomUtil_GeometryMapper_MapOp = java.StaticInit(func() GeomUtil_GeometryMapper_MapOp {
-	return java.AnyTo[GeomUtil_GeometryMapper_MapOp](java.Ref(GeomUtil_GeometryMapperTest_2_new()))
+var GeomUtil_GeometryMapperTest_BOUNDARY GeomUtil_GeometryMapper_MapOp = javaruntime.StaticInit(func() GeomUtil_GeometryMapper_MapOp {
+	return javaruntime.AnyTo[GeomUtil_GeometryMapper_MapOp](javaruntime.Ref(GeomUtil_GeometryMapperTest_2_new()))
 })
 
-func GeomUtil_GeometryMapperTest_new(name *java.String) *GeomUtil_GeometryMapperTest {
+func GeomUtil_GeometryMapperTest_new(name *javaruntime.String) *GeomUtil_GeometryMapperTest {
 	this := &GeomUtil_GeometryMapperTest{}
 	this.jkind_ = 230
 	this.JSetSelf(this)
 	this.GeomUtil_GeometryMapperTest_init(name)
 	return this
 }
-func (this *GeomUtil_GeometryMapperTest) GeomUtil_GeometryMapperTest_init(name *java.String) {
+func (this *GeomUtil_GeometryMapperTest) GeomUtil_GeometryMapperTest_init(name *javaruntime.String) {
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *GeomUtil_GeometryMapperTest) TestFlatMapInputEmpty() {
@@ -87,7 +87,7 @@ func (this *GeomUtil_GeometryMapperTest) TestFlatMapBoundary() {
 	this.checkFlatMap_String_int_MapOp_String(jlit_2234, int32(0), GeomUtil_GeometryMapperTest_BOUNDARY, jlit_2235)
 	this.checkFlatMap_String_int_MapOp_String(jlit_896, int32(0), GeomUtil_GeometryMapperTest_BOUNDARY, jlit_580)
 }
-func (this *GeomUtil_GeometryMapperTest) checkFlatMap_String_int_MapOp_String(wkt *java.String, dim int32, op GeomUtil_GeometryMapper_MapOp, wktExpected *java.String) {
+func (this *GeomUtil_GeometryMapperTest) checkFlatMap_String_int_MapOp_String(wkt *javaruntime.String, dim int32, op GeomUtil_GeometryMapper_MapOp, wktExpected *javaruntime.String) {
 	var geom *Geom_Geometry = this.Read_String(wkt)
 	var actual *Geom_Geometry = GeomUtil_GeometryMapper_flatMap_Geometry_int_MapOp(geom, dim, op)
 	var expected *Geom_Geometry = this.Read_String(wktExpected)

@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.JTSVersion
@@ -31,13 +31,13 @@ func Jts_JTSVersion_isInstance(o any) bool {
 	return ok
 }
 
-var Jts_JTSVersion_CURRENT_VERSION *Jts_JTSVersion = java.StaticInit(func() *Jts_JTSVersion { return Jts_JTSVersion_new() })
+var Jts_JTSVersion_CURRENT_VERSION *Jts_JTSVersion = javaruntime.StaticInit(func() *Jts_JTSVersion { return Jts_JTSVersion_new() })
 
 const Jts_JTSVersion_MAJOR int32 = int32(1)
 const Jts_JTSVersion_MINOR int32 = int32(21)
 const Jts_JTSVersion_PATCH int32 = int32(0)
 
-var Jts_JTSVersion_RELEASE_INFO *java.String = jlit_0
+var Jts_JTSVersion_RELEASE_INFO *javaruntime.String = jlit_0
 
 func Jts_JTSVersion_new() *Jts_JTSVersion {
 	this := &Jts_JTSVersion{}
@@ -47,8 +47,8 @@ func Jts_JTSVersion_new() *Jts_JTSVersion {
 func (this *Jts_JTSVersion) Jts_JTSVersion_init() {
 
 }
-func Jts_JTSVersion_main(args []*java.String) {
-	java.System_out.Println_Object(java.Ref(Jts_JTSVersion_CURRENT_VERSION))
+func Jts_JTSVersion_main(args []*javaruntime.String) {
+	javaruntime.System_out.Println_Object(javaruntime.Ref(Jts_JTSVersion_CURRENT_VERSION))
 }
 func (this *Jts_JTSVersion) GetMajor() int32 {
 	return int32(1)
@@ -59,10 +59,10 @@ func (this *Jts_JTSVersion) GetMinor() int32 {
 func (this *Jts_JTSVersion) GetPatch() int32 {
 	return int32(0)
 }
-func (this *Jts_JTSVersion) ToString() *java.String {
-	var ver *java.String = jlit_1
+func (this *Jts_JTSVersion) ToString() *javaruntime.String {
+	var ver *javaruntime.String = jlit_1
 	if (jlit_0 != nil) && (jlit_0.Length() > int32(0)) {
-		return java.Concat(ver, jlit_2, jlit_0)
+		return javaruntime.Concat(ver, jlit_2, jlit_0)
 	}
 	return ver
 }

@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -32,7 +32,7 @@ func Util_StringUtil_isInstance(o any) bool {
 	return ok
 }
 
-var Util_StringUtil_NEWLINE *java.String = java.StaticInit(func() *java.String { return java.System_getProperty_String(jlit_454) })
+var Util_StringUtil_NEWLINE *javaruntime.String = javaruntime.StaticInit(func() *javaruntime.String { return javaruntime.System_getProperty_String(jlit_454) })
 
 func Util_StringUtil_new() *Util_StringUtil {
 	this := &Util_StringUtil{}
@@ -42,52 +42,52 @@ func Util_StringUtil_new() *Util_StringUtil {
 func (this *Util_StringUtil) Util_StringUtil_init() {
 
 }
-func Util_StringUtil_split(s *java.String, separator *java.String) []*java.String {
+func Util_StringUtil_split(s *javaruntime.String, separator *javaruntime.String) []*javaruntime.String {
 	var separatorlen int32 = separator.Length()
-	var tokenList *java.ArrayList = java.ArrayList_new()
-	var tmpString *java.String = java.Concat(jlit_141, s)
+	var tokenList *javaruntime.ArrayList = javaruntime.ArrayList_new()
+	var tmpString *javaruntime.String = javaruntime.Concat(jlit_141, s)
 	var pos int32 = tmpString.IndexOf_String(separator)
 	for pos >= int32(0) {
-		var token *java.String = tmpString.Substring_int_int(int32(0), pos)
-		tokenList.Add_Object(java.Ref(token))
+		var token *javaruntime.String = tmpString.Substring_int_int(int32(0), pos)
+		tokenList.Add_Object(javaruntime.Ref(token))
 		tmpString = tmpString.Substring_int((pos + separatorlen))
 		pos = tmpString.IndexOf_String(separator)
 	}
 	if tmpString.Length() > int32(0) {
-		tokenList.Add_Object(java.Ref(tmpString))
+		tokenList.Add_Object(javaruntime.Ref(tmpString))
 	}
-	var res []*java.String = make([]*java.String, tokenList.Size())
+	var res []*javaruntime.String = make([]*javaruntime.String, tokenList.Size())
 	{
 		var i int32 = int32(0)
 		for ; i < int32(len(res)); i++ {
-			res[i] = java.AnyTo[*java.String](tokenList.Get_int(i))
+			res[i] = javaruntime.AnyTo[*javaruntime.String](tokenList.Get_int(i))
 		}
 	}
 	return res
 }
-func Util_StringUtil_getStackTrace_Throwable(t_ *java.Throwable) *java.String {
-	var os *java.ByteArrayOutputStream = java.ByteArrayOutputStream_new()
-	var ps *java.PrintStream = java.PrintStream_new_OutputStream((*java.OutputStream)(unsafe.Pointer(os)))
+func Util_StringUtil_getStackTrace_Throwable(t_ *javaruntime.Throwable) *javaruntime.String {
+	var os *javaruntime.ByteArrayOutputStream = javaruntime.ByteArrayOutputStream_new()
+	var ps *javaruntime.PrintStream = javaruntime.PrintStream_new_OutputStream((*javaruntime.OutputStream)(unsafe.Pointer(os)))
 	t_.PrintStackTrace_PrintStream(ps)
 	return os.ToString()
 }
-func Util_StringUtil_getStackTrace_Throwable_int(t_ *java.Throwable, depth int32) *java.String {
-	var jret *java.String
+func Util_StringUtil_getStackTrace_Throwable_int(t_ *javaruntime.Throwable, depth int32) *javaruntime.String {
+	var jret *javaruntime.String
 	_ = jret
-	var stackTrace *java.String = jlit_141
-	var stringReader *java.StringReader = java.StringReader_new(Util_StringUtil_getStackTrace_Throwable(t_))
-	var lineNumberReader *java.LineNumberReader = java.LineNumberReader_new_Reader((*java.Reader)(unsafe.Pointer(stringReader)))
+	var stackTrace *javaruntime.String = jlit_141
+	var stringReader *javaruntime.StringReader = javaruntime.StringReader_new(Util_StringUtil_getStackTrace_Throwable(t_))
+	var lineNumberReader *javaruntime.LineNumberReader = javaruntime.LineNumberReader_new_Reader((*javaruntime.Reader)(unsafe.Pointer(stringReader)))
 	{
 		var i int32 = int32(0)
 		for ; i < depth; i++ {
-			java.Try(func() int {
+			javaruntime.Try(func() int {
 				{
-					stackTrace = java.Concat(stackTrace, java.Concat(lineNumberReader.ReadLine(), Util_StringUtil_NEWLINE))
+					stackTrace = javaruntime.Concat(stackTrace, javaruntime.Concat(lineNumberReader.ReadLine(), Util_StringUtil_NEWLINE))
 				}
 				return 0
 			}, func(jex any) (int, bool) {
-				if java.IOException_isInstance(jex) {
-					var e *java.IOException = java.IOException_fromAny(jex)
+				if javaruntime.IOException_isInstance(jex) {
+					var e *javaruntime.IOException = javaruntime.IOException_fromAny(jex)
 					_ = e
 					{
 						Util_Assert_shouldNeverReachHere()
@@ -100,13 +100,13 @@ func Util_StringUtil_getStackTrace_Throwable_int(t_ *java.Throwable, depth int32
 	}
 	return stackTrace
 }
-func Util_StringUtil_toString(d float64) *java.String {
+func Util_StringUtil_toString(d float64) *javaruntime.String {
 	return Io_OrdinateFormat_DEFAULT.Format_double(d)
 }
-func Util_StringUtil_spaces(n int32) *java.String {
+func Util_StringUtil_spaces(n int32) *javaruntime.String {
 	return Util_StringUtil_chars(uint16(32), n)
 }
-func Util_StringUtil_chars(c uint16, n int32) *java.String {
+func Util_StringUtil_chars(c uint16, n int32) *javaruntime.String {
 	var ch []uint16 = make([]uint16, n)
 	{
 		var i int32 = int32(0)
@@ -114,5 +114,5 @@ func Util_StringUtil_chars(c uint16, n int32) *java.String {
 			ch[i] = c
 		}
 	}
-	return java.String_new_charArr(ch)
+	return javaruntime.String_new_charArr(ch)
 }

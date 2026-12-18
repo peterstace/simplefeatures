@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.simplify.VWLineSimplifier
@@ -165,7 +165,7 @@ func (this *Simplify_VWLineSimplifier_VWVertex) UpdateArea() {
 		this.area = Simplify_VWLineSimplifier_VWVertex_MAX_AREA
 		return
 	}
-	this.area = java.Math_abs_double(Geom_Triangle_area(this.prev.pt, this.pt, this.next.pt))
+	this.area = javaruntime.Math_abs_double(Geom_Triangle_area(this.prev.pt, this.pt, this.next.pt))
 }
 func (this *Simplify_VWLineSimplifier_VWVertex) GetArea() float64 {
 	return this.area

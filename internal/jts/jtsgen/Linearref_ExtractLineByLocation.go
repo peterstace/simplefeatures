@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -52,13 +52,13 @@ func Linearref_ExtractLineByLocation_extract(line *Geom_Geometry, start *Linearr
 	return ls.Extract_LinearLocation_LinearLocation(start, end)
 }
 func (this *Linearref_ExtractLineByLocation) Extract_LinearLocation_LinearLocation(start *Linearref_LinearLocation, end *Linearref_LinearLocation) *Geom_Geometry {
-	if end.CompareTo_Object(java.Ref(start)) < int32(0) {
+	if end.CompareTo_Object(javaruntime.Ref(start)) < int32(0) {
 		return this.reverse_Geometry(this.computeLinear_LinearLocation_LinearLocation(end, start))
 	}
 	return this.computeLinear_LinearLocation_LinearLocation(start, end)
 }
 func (this *Linearref_ExtractLineByLocation) reverse_Geometry(linear *Geom_Geometry) *Geom_Geometry {
-	if java.InstanceOf[Geom_Lineal](Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(linear)))) {
+	if javaruntime.InstanceOf[Geom_Lineal](Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(linear)))) {
 		return linear.Reverse()
 	}
 	Util_Assert_shouldNeverReachHere_String(jlit_236)

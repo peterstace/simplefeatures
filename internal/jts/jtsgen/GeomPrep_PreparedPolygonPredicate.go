@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -44,7 +44,7 @@ func GeomPrep_PreparedPolygonPredicate_downcast(p *GeomPrep_PreparedPolygonPredi
 		return nil
 	}
 	if p.jkind_ < 34 || p.jkind_ > 39 {
-		panic(java.ClassCastError(GeomPrep_PreparedPolygonPredicate_toAny(p), "org.locationtech.jts.geom.prep.PreparedPolygonPredicate"))
+		panic(javaruntime.ClassCastError(GeomPrep_PreparedPolygonPredicate_toAny(p), "org.locationtech.jts.geom.prep.PreparedPolygonPredicate"))
 	}
 	return (*GeomPrep_PreparedPolygonPredicate)(unsafe.Pointer(p))
 }
@@ -73,9 +73,9 @@ func (this *GeomPrep_PreparedPolygonPredicate) GeomPrep_PreparedPolygonPredicate
 	this.targetPointLocator = prepPoly.GetPointLocator()
 }
 func (this *GeomPrep_PreparedPolygonPredicate) IsAllTestComponentsInTarget_Geometry(testGeom *Geom_Geometry) bool {
-	var coords java.List = GeomUtil_ComponentCoordinateExtracter_getCoordinates(testGeom)
+	var coords javaruntime.List = GeomUtil_ComponentCoordinateExtracter_getCoordinates(testGeom)
 	{
-		var i java.Iterator = coords.Iterator()
+		var i javaruntime.Iterator = coords.Iterator()
 		for i.HasNext() {
 			var p *Geom_Coordinate = Geom_Coordinate_fromAny(i.Next())
 			var loc int32 = this.targetPointLocator.Locate_Coordinate(p)
@@ -87,9 +87,9 @@ func (this *GeomPrep_PreparedPolygonPredicate) IsAllTestComponentsInTarget_Geome
 	return true
 }
 func (this *GeomPrep_PreparedPolygonPredicate) IsAllTestComponentsInTargetInterior_Geometry(testGeom *Geom_Geometry) bool {
-	var coords java.List = GeomUtil_ComponentCoordinateExtracter_getCoordinates(testGeom)
+	var coords javaruntime.List = GeomUtil_ComponentCoordinateExtracter_getCoordinates(testGeom)
 	{
-		var i java.Iterator = coords.Iterator()
+		var i javaruntime.Iterator = coords.Iterator()
 		for i.HasNext() {
 			var p *Geom_Coordinate = Geom_Coordinate_fromAny(i.Next())
 			var loc int32 = this.targetPointLocator.Locate_Coordinate(p)
@@ -101,9 +101,9 @@ func (this *GeomPrep_PreparedPolygonPredicate) IsAllTestComponentsInTargetInteri
 	return true
 }
 func (this *GeomPrep_PreparedPolygonPredicate) IsAnyTestComponentInTarget_Geometry(testGeom *Geom_Geometry) bool {
-	var coords java.List = GeomUtil_ComponentCoordinateExtracter_getCoordinates(testGeom)
+	var coords javaruntime.List = GeomUtil_ComponentCoordinateExtracter_getCoordinates(testGeom)
 	{
-		var i java.Iterator = coords.Iterator()
+		var i javaruntime.Iterator = coords.Iterator()
 		for i.HasNext() {
 			var p *Geom_Coordinate = Geom_Coordinate_fromAny(i.Next())
 			var loc int32 = this.targetPointLocator.Locate_Coordinate(p)
@@ -142,10 +142,10 @@ func (this *GeomPrep_PreparedPolygonPredicate) IsAnyTestPointInTargetInterior_Ge
 	}
 	return false
 }
-func (this *GeomPrep_PreparedPolygonPredicate) IsAnyTargetComponentInAreaTest_Geometry_List(testGeom *Geom_Geometry, targetRepPts java.List) bool {
-	var piaLoc AlgorithmLocate_PointOnGeometryLocator = java.AnyTo[AlgorithmLocate_PointOnGeometryLocator](java.Ref(AlgorithmLocate_SimplePointInAreaLocator_new(testGeom)))
+func (this *GeomPrep_PreparedPolygonPredicate) IsAnyTargetComponentInAreaTest_Geometry_List(testGeom *Geom_Geometry, targetRepPts javaruntime.List) bool {
+	var piaLoc AlgorithmLocate_PointOnGeometryLocator = javaruntime.AnyTo[AlgorithmLocate_PointOnGeometryLocator](javaruntime.Ref(AlgorithmLocate_SimplePointInAreaLocator_new(testGeom)))
 	{
-		var i java.Iterator = targetRepPts.Iterator()
+		var i javaruntime.Iterator = targetRepPts.Iterator()
 		for i.HasNext() {
 			var p *Geom_Coordinate = Geom_Coordinate_fromAny(i.Next())
 			var loc int32 = piaLoc.Locate_Coordinate(p)

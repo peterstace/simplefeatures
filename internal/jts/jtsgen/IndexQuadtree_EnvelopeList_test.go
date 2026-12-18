@@ -3,13 +3,13 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.index.quadtree.EnvelopeList
 type IndexQuadtree_EnvelopeList struct {
 	jhash_  int32
-	envList java.List
+	envList javaruntime.List
 }
 
 func (this *IndexQuadtree_EnvelopeList) JClass_IndexQuadtree_EnvelopeList() *IndexQuadtree_EnvelopeList {
@@ -43,20 +43,20 @@ func IndexQuadtree_EnvelopeList_new() *IndexQuadtree_EnvelopeList {
 	return this
 }
 func (this *IndexQuadtree_EnvelopeList) IndexQuadtree_EnvelopeList_init() {
-	this.envList = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	this.envList = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 
 }
 func (this *IndexQuadtree_EnvelopeList) Add_Envelope(env *Geom_Envelope) {
-	this.envList.Add_Object(java.Ref(env))
+	this.envList.Add_Object(javaruntime.Ref(env))
 }
-func (this *IndexQuadtree_EnvelopeList) Query_Envelope(searchEnv *Geom_Envelope) java.List {
-	var result java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+func (this *IndexQuadtree_EnvelopeList) Query_Envelope(searchEnv *Geom_Envelope) javaruntime.List {
+	var result javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	{
-		var i java.Iterator = this.envList.Iterator()
+		var i javaruntime.Iterator = this.envList.Iterator()
 		for i.HasNext() {
 			var env *Geom_Envelope = Geom_Envelope_fromAny(i.Next())
 			if env.Intersects_Envelope(searchEnv) {
-				result.Add_Object(java.Ref(env))
+				result.Add_Object(javaruntime.Ref(env))
 			}
 		}
 	}

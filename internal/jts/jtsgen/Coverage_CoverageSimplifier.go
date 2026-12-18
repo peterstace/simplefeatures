@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.coverage.CoverageSimplifier
@@ -66,7 +66,7 @@ func Coverage_CoverageSimplifier_simplifyOuter(coverage []*Geom_Geometry, tolera
 	var simplifier *Coverage_CoverageSimplifier = Coverage_CoverageSimplifier_new(coverage)
 	return simplifier.Simplify_double_double(float64(int32(0)), tolerance)
 }
-func Coverage_CoverageSimplifier_createEdges(covEdges java.List, toleranceInner float64, toleranceOuter float64) []*Coverage_TPVWSimplifier_Edge {
+func Coverage_CoverageSimplifier_createEdges(covEdges javaruntime.List, toleranceInner float64, toleranceOuter float64) []*Coverage_TPVWSimplifier_Edge {
 	var edges []*Coverage_TPVWSimplifier_Edge = make([]*Coverage_TPVWSimplifier_Edge, covEdges.Size())
 	{
 		var i int32 = int32(0)
@@ -98,7 +98,7 @@ func (this *Coverage_CoverageSimplifier) SetRemovableRingSizeFactor_double(remov
 }
 func (this *Coverage_CoverageSimplifier) SetSmoothWeight_double(smoothWeight float64) {
 	if (smoothWeight < float64(0.0)) || (smoothWeight > float64(1.0)) {
-		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_43)))
+		panic(javaruntime.Ref(javaruntime.IllegalArgumentException_new_String(jlit_43)))
 	}
 	this.smoothWeight = smoothWeight
 }
@@ -110,17 +110,17 @@ func (this *Coverage_CoverageSimplifier) Simplify_double_double(toleranceInner f
 }
 func (this *Coverage_CoverageSimplifier) Simplify_doubleArr(tolerances []float64) []*Geom_Geometry {
 	if int32(len(tolerances)) != int32(len(this.coverage)) {
-		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_44)))
+		panic(javaruntime.Ref(javaruntime.IllegalArgumentException_new_String(jlit_44)))
 	}
 	return this.simplifyEdges_doubleArr(tolerances)
 }
 func (this *Coverage_CoverageSimplifier) simplifyEdges_doubleArr(tolerances []float64) []*Geom_Geometry {
 	var covRings *Coverage_CoverageRingEdges = Coverage_CoverageRingEdges_create(this.coverage)
-	var covEdges java.List = covRings.GetEdges()
+	var covEdges javaruntime.List = covRings.GetEdges()
 	var edges []*Coverage_TPVWSimplifier_Edge = this.createEdges_List_doubleArr(covEdges, tolerances)
 	return this.simplify_CoverageRingEdges_List_EdgeArr(covRings, covEdges, edges)
 }
-func (this *Coverage_CoverageSimplifier) createEdges_List_doubleArr(covEdges java.List, tolerances []float64) []*Coverage_TPVWSimplifier_Edge {
+func (this *Coverage_CoverageSimplifier) createEdges_List_doubleArr(covEdges javaruntime.List, tolerances []float64) []*Coverage_TPVWSimplifier_Edge {
 	var edges []*Coverage_TPVWSimplifier_Edge = make([]*Coverage_TPVWSimplifier_Edge, covEdges.Size())
 	{
 		var i int32 = int32(0)
@@ -146,18 +146,18 @@ func (this *Coverage_CoverageSimplifier) computeTolerance_CoverageEdge_doubleArr
 }
 func (this *Coverage_CoverageSimplifier) simplifyEdges_double_double(toleranceInner float64, toleranceOuter float64) []*Geom_Geometry {
 	var covRings *Coverage_CoverageRingEdges = Coverage_CoverageRingEdges_create(this.coverage)
-	var covEdges java.List = covRings.GetEdges()
+	var covEdges javaruntime.List = covRings.GetEdges()
 	var edges []*Coverage_TPVWSimplifier_Edge = Coverage_CoverageSimplifier_createEdges(covEdges, toleranceInner, toleranceOuter)
 	return this.simplify_CoverageRingEdges_List_EdgeArr(covRings, covEdges, edges)
 }
-func (this *Coverage_CoverageSimplifier) simplify_CoverageRingEdges_List_EdgeArr(covRings *Coverage_CoverageRingEdges, covEdges java.List, edges []*Coverage_TPVWSimplifier_Edge) []*Geom_Geometry {
+func (this *Coverage_CoverageSimplifier) simplify_CoverageRingEdges_List_EdgeArr(covRings *Coverage_CoverageRingEdges, covEdges javaruntime.List, edges []*Coverage_TPVWSimplifier_Edge) []*Geom_Geometry {
 	var cornerArea *Coverage_CornerArea = Coverage_CornerArea_new_double(this.smoothWeight)
 	Coverage_TPVWSimplifier_simplify(edges, cornerArea, this.removableSizeFactor)
 	this.setCoordinates_List_EdgeArr(covEdges, edges)
 	var result []*Geom_Geometry = covRings.BuildCoverage()
 	return result
 }
-func (this *Coverage_CoverageSimplifier) setCoordinates_List_EdgeArr(covEdges java.List, edges []*Coverage_TPVWSimplifier_Edge) {
+func (this *Coverage_CoverageSimplifier) setCoordinates_List_EdgeArr(covEdges javaruntime.List, edges []*Coverage_TPVWSimplifier_Edge) {
 	{
 		var i int32 = int32(0)
 		for ; i < covEdges.Size(); i++ {

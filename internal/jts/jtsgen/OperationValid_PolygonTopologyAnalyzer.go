@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -12,7 +12,7 @@ type OperationValid_PolygonTopologyAnalyzer struct {
 	jhash_              int32
 	isInvertedRingValid bool
 	intFinder           *OperationValid_PolygonIntersectionAnalyzer
-	polyRings           java.List
+	polyRings           javaruntime.List
 	disconnectionPt     *Geom_Coordinate
 }
 
@@ -78,7 +78,7 @@ func OperationValid_PolygonTopologyAnalyzer_findNonEqualVertex(ring *Geom_Linear
 func OperationValid_PolygonTopologyAnalyzer_isIncidentSegmentInRing(p0 *Geom_Coordinate, p1 *Geom_Coordinate, ringPts []*Geom_Coordinate) bool {
 	var index int32 = OperationValid_PolygonTopologyAnalyzer_intersectingSegIndex(ringPts, p0)
 	if index < int32(0) {
-		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_393)))
+		panic(javaruntime.Ref(javaruntime.IllegalArgumentException_new_String(jlit_393)))
 	}
 	var rPrev *Geom_Coordinate = OperationValid_PolygonTopologyAnalyzer_findRingVertexPrev(ringPts, index, p0)
 	var rNext *Geom_Coordinate = OperationValid_PolygonTopologyAnalyzer_findRingVertexNext(ringPts, index, p0)
@@ -141,8 +141,8 @@ func OperationValid_PolygonTopologyAnalyzer_findSelfIntersection(ring *Geom_Line
 	}
 	return nil
 }
-func OperationValid_PolygonTopologyAnalyzer_createSegmentStrings(geom *Geom_Geometry, isInvertedRingValid bool) java.List {
-	var segStrings java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+func OperationValid_PolygonTopologyAnalyzer_createSegmentStrings(geom *Geom_Geometry, isInvertedRingValid bool) javaruntime.List {
+	var segStrings javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	if Geom_LinearRing_isKind((*Geom_Geometry)(unsafe.Pointer(geom))) {
 		var ring *Geom_LinearRing = Geom_LinearRing_downcast((*Geom_Geometry)(unsafe.Pointer(geom)))
 		segStrings.Add_Object(OperationValid_PolygonTopologyAnalyzer_createSegString(ring, nil))
@@ -176,16 +176,16 @@ func OperationValid_PolygonTopologyAnalyzer_createSegmentStrings(geom *Geom_Geom
 	}
 	return segStrings
 }
-func OperationValid_PolygonTopologyAnalyzer_getPolygonRings(segStrings java.List) java.List {
-	var polyRings java.List = nil
+func OperationValid_PolygonTopologyAnalyzer_getPolygonRings(segStrings javaruntime.List) javaruntime.List {
+	var polyRings javaruntime.List = nil
 	for jt0 := segStrings.Iterator(); jt0.HasNext(); {
-		var ss Noding_SegmentString = java.AnyTo[Noding_SegmentString](jt0.Next())
+		var ss Noding_SegmentString = javaruntime.AnyTo[Noding_SegmentString](jt0.Next())
 		var polyRing *OperationValid_PolygonRing = OperationValid_PolygonRing_fromAny(ss.GetData())
 		if polyRing != nil {
 			if polyRings == nil {
-				polyRings = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+				polyRings = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 			}
-			polyRings.Add_Object(java.Ref(polyRing))
+			polyRings.Add_Object(javaruntime.Ref(polyRing))
 		}
 	}
 	return polyRings
@@ -195,7 +195,7 @@ func OperationValid_PolygonTopologyAnalyzer_createSegString(ring *Geom_LinearRin
 	if Geom_CoordinateArrays_hasRepeatedPoints(pts) {
 		pts = Geom_CoordinateArrays_removeRepeatedPoints(pts)
 	}
-	var ss Noding_SegmentString = java.AnyTo[Noding_SegmentString](Noding_BasicSegmentString_toAny((*Noding_BasicSegmentString)(unsafe.Pointer(Noding_BasicSegmentString_new(pts, java.Ref(polyRing))))))
+	var ss Noding_SegmentString = javaruntime.AnyTo[Noding_SegmentString](Noding_BasicSegmentString_toAny((*Noding_BasicSegmentString)(unsafe.Pointer(Noding_BasicSegmentString_new(pts, javaruntime.Ref(polyRing))))))
 	return ss
 }
 func (this *OperationValid_PolygonTopologyAnalyzer) HasInvalidIntersection() bool {
@@ -240,7 +240,7 @@ func (this *OperationValid_PolygonTopologyAnalyzer) analyze_Geometry(geom *Geom_
 	if geom.IsEmpty() {
 		return
 	}
-	var segStrings java.List = OperationValid_PolygonTopologyAnalyzer_createSegmentStrings(geom, this.isInvertedRingValid)
+	var segStrings javaruntime.List = OperationValid_PolygonTopologyAnalyzer_createSegmentStrings(geom, this.isInvertedRingValid)
 	this.polyRings = OperationValid_PolygonTopologyAnalyzer_getPolygonRings(segStrings)
 	this.intFinder = this.analyzeIntersections_List(segStrings)
 	if this.intFinder.HasDoubleTouch() {
@@ -248,10 +248,10 @@ func (this *OperationValid_PolygonTopologyAnalyzer) analyze_Geometry(geom *Geom_
 		return
 	}
 }
-func (this *OperationValid_PolygonTopologyAnalyzer) analyzeIntersections_List(segStrings java.List) *OperationValid_PolygonIntersectionAnalyzer {
+func (this *OperationValid_PolygonTopologyAnalyzer) analyzeIntersections_List(segStrings javaruntime.List) *OperationValid_PolygonIntersectionAnalyzer {
 	var segInt *OperationValid_PolygonIntersectionAnalyzer = OperationValid_PolygonIntersectionAnalyzer_new(this.isInvertedRingValid)
 	var noder *Noding_MCIndexNoder = Noding_MCIndexNoder_new()
-	noder.SetSegmentIntersector_SegmentIntersector(java.AnyTo[Noding_SegmentIntersector](java.Ref(segInt)))
-	noder.ComputeNodes_Collection_impl(java.AnyTo[java.Collection](segStrings))
+	noder.SetSegmentIntersector_SegmentIntersector(javaruntime.AnyTo[Noding_SegmentIntersector](javaruntime.Ref(segInt)))
+	noder.ComputeNodes_Collection_impl(javaruntime.AnyTo[javaruntime.Collection](segStrings))
 	return segInt
 }

@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 )
@@ -36,13 +36,13 @@ func IndexQuadtree_DoubleBitsTest_isInstance(o any) bool {
 	})
 	return ok
 }
-func IndexQuadtree_DoubleBitsTest_new(name *java.String) *IndexQuadtree_DoubleBitsTest {
+func IndexQuadtree_DoubleBitsTest_new(name *javaruntime.String) *IndexQuadtree_DoubleBitsTest {
 	this := &IndexQuadtree_DoubleBitsTest{}
 	this.JSetSelf(this)
 	this.IndexQuadtree_DoubleBitsTest_init(name)
 	return this
 }
-func (this *IndexQuadtree_DoubleBitsTest) IndexQuadtree_DoubleBitsTest_init(name *java.String) {
+func (this *IndexQuadtree_DoubleBitsTest) IndexQuadtree_DoubleBitsTest_init(name *javaruntime.String) {
 	this.TestCase.TestCase_init_String(name)
 }
 func (this *IndexQuadtree_DoubleBitsTest) TestExponent() {

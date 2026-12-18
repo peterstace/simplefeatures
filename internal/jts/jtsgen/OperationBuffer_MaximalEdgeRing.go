@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -46,7 +46,7 @@ func OperationBuffer_MaximalEdgeRing_downcast(p *Geomgraph_EdgeRing) *OperationB
 		return nil
 	}
 	if p.jkind_ < 99 || p.jkind_ > 99 {
-		panic(java.ClassCastError(Geomgraph_EdgeRing_toAny(p), "org.locationtech.jts.operation.buffer.MaximalEdgeRing"))
+		panic(javaruntime.ClassCastError(Geomgraph_EdgeRing_toAny(p), "org.locationtech.jts.operation.buffer.MaximalEdgeRing"))
 	}
 	return (*OperationBuffer_MaximalEdgeRing)(unsafe.Pointer(p))
 }
@@ -73,8 +73,8 @@ func (this *OperationBuffer_MaximalEdgeRing) LinkDirectedEdgesForMinimalEdgeRing
 		de = de.GetNext()
 	}
 }
-func (this *OperationBuffer_MaximalEdgeRing) BuildMinimalRings() java.List {
-	var minEdgeRings java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+func (this *OperationBuffer_MaximalEdgeRing) BuildMinimalRings() javaruntime.List {
+	var minEdgeRings javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	var de *Geomgraph_DirectedEdge = this.startDe
 	for jfirst := true; jfirst || (unsafe.Pointer(de) != unsafe.Pointer(this.startDe)); jfirst = false {
 		if de.GetMinEdgeRing() == nil {

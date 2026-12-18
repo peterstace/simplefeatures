@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 )
@@ -36,13 +36,13 @@ func IndexStrtree_EnvelopeDistanceTest_isInstance(o any) bool {
 	})
 	return ok
 }
-func IndexStrtree_EnvelopeDistanceTest_new(name *java.String) *IndexStrtree_EnvelopeDistanceTest {
+func IndexStrtree_EnvelopeDistanceTest_new(name *javaruntime.String) *IndexStrtree_EnvelopeDistanceTest {
 	this := &IndexStrtree_EnvelopeDistanceTest{}
 	this.JSetSelf(this)
 	this.IndexStrtree_EnvelopeDistanceTest_init(name)
 	return this
 }
-func (this *IndexStrtree_EnvelopeDistanceTest) IndexStrtree_EnvelopeDistanceTest_init(name *java.String) {
+func (this *IndexStrtree_EnvelopeDistanceTest) IndexStrtree_EnvelopeDistanceTest_init(name *javaruntime.String) {
 	this.TestCase.TestCase_init_String(name)
 }
 func (this *IndexStrtree_EnvelopeDistanceTest) TestDisjoint() {

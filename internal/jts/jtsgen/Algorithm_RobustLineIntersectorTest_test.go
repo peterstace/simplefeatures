@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -38,13 +38,13 @@ func Algorithm_RobustLineIntersectorTest_isInstance(o any) bool {
 	})
 	return ok
 }
-func Algorithm_RobustLineIntersectorTest_new(Name_ *java.String) *Algorithm_RobustLineIntersectorTest {
+func Algorithm_RobustLineIntersectorTest_new(Name_ *javaruntime.String) *Algorithm_RobustLineIntersectorTest {
 	this := &Algorithm_RobustLineIntersectorTest{}
 	this.JSetSelf(this)
 	this.Algorithm_RobustLineIntersectorTest_init(Name_)
 	return this
 }
-func (this *Algorithm_RobustLineIntersectorTest) Algorithm_RobustLineIntersectorTest_init(Name_ *java.String) {
+func (this *Algorithm_RobustLineIntersectorTest) Algorithm_RobustLineIntersectorTest_init(Name_ *javaruntime.String) {
 	this.i = Algorithm_RobustLineIntersector_new()
 	this.TestCase.TestCase_init_String(Name_)
 }

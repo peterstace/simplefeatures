@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -12,7 +12,7 @@ type Noding_IteratedNoder struct {
 	jhash_          int32
 	pm              *Geom_PrecisionModel
 	li              *Algorithm_LineIntersector
-	nodedSegStrings java.Collection
+	nodedSegStrings javaruntime.Collection
 	maxIter         int32
 }
 
@@ -55,10 +55,10 @@ func (this *Noding_IteratedNoder) Noding_IteratedNoder_init(pm *Geom_PrecisionMo
 func (this *Noding_IteratedNoder) SetMaximumIterations_int(maxIter int32) {
 	this.maxIter = maxIter
 }
-func (this *Noding_IteratedNoder) GetNodedSubstrings() java.Collection {
+func (this *Noding_IteratedNoder) GetNodedSubstrings() javaruntime.Collection {
 	return this.nodedSegStrings
 }
-func (this *Noding_IteratedNoder) ComputeNodes_Collection(segStrings java.Collection) {
+func (this *Noding_IteratedNoder) ComputeNodes_Collection(segStrings javaruntime.Collection) {
 	var numInteriorIntersections []int32 = make([]int32, int32(1))
 	this.nodedSegStrings = segStrings
 	var nodingIterationCount int32 = int32(0)
@@ -68,15 +68,15 @@ func (this *Noding_IteratedNoder) ComputeNodes_Collection(segStrings java.Collec
 		nodingIterationCount++
 		var nodesCreated int32 = numInteriorIntersections[int32(0)]
 		if ((lastNodesCreated > int32(0)) && (nodesCreated >= lastNodesCreated)) && (nodingIterationCount > this.maxIter) {
-			panic(java.Ref(Geom_TopologyException_new_String(java.Concat(jlit_262, java.StrOfInt(int32(nodingIterationCount)), jlit_263))))
+			panic(javaruntime.Ref(Geom_TopologyException_new_String(javaruntime.Concat(jlit_262, javaruntime.StrOfInt(int32(nodingIterationCount)), jlit_263))))
 		}
 		lastNodesCreated = nodesCreated
 	}
 }
-func (this *Noding_IteratedNoder) node_Collection_intArr(segStrings java.Collection, numInteriorIntersections []int32) {
+func (this *Noding_IteratedNoder) node_Collection_intArr(segStrings javaruntime.Collection, numInteriorIntersections []int32) {
 	var si *Noding_IntersectionAdder = Noding_IntersectionAdder_new(this.li)
 	var noder *Noding_MCIndexNoder = Noding_MCIndexNoder_new()
-	noder.SetSegmentIntersector_SegmentIntersector(java.AnyTo[Noding_SegmentIntersector](java.Ref(si)))
+	noder.SetSegmentIntersector_SegmentIntersector(javaruntime.AnyTo[Noding_SegmentIntersector](javaruntime.Ref(si)))
 	noder.ComputeNodes_Collection_impl(segStrings)
 	this.nodedSegStrings = noder.GetNodedSubstrings_impl()
 	numInteriorIntersections[int32(0)] = si.numInteriorIntersections

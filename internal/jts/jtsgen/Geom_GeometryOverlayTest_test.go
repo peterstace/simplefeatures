@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -47,18 +47,18 @@ func Geom_GeometryOverlayTest_downcast(p *Testjts_GeometryTestCase) *Geom_Geomet
 		return nil
 	}
 	if p.jkind_ < 239 || p.jkind_ > 239 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.geom.GeometryOverlayTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.geom.GeometryOverlayTest"))
 	}
 	return (*Geom_GeometryOverlayTest)(unsafe.Pointer(p))
 }
-func Geom_GeometryOverlayTest_new(name *java.String) *Geom_GeometryOverlayTest {
+func Geom_GeometryOverlayTest_new(name *javaruntime.String) *Geom_GeometryOverlayTest {
 	this := &Geom_GeometryOverlayTest{}
 	this.jkind_ = 239
 	this.JSetSelf(this)
 	this.Geom_GeometryOverlayTest_init(name)
 	return this
 }
-func (this *Geom_GeometryOverlayTest) Geom_GeometryOverlayTest_init(name *java.String) {
+func (this *Geom_GeometryOverlayTest) Geom_GeometryOverlayTest_init(name *javaruntime.String) {
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *Geom_GeometryOverlayTest) TestOverlayNGFixed() {
@@ -89,7 +89,7 @@ func (this *Geom_GeometryOverlayTest) TestOverlayNG() {
 	this.checkIntersectionSucceeds()
 }
 func (this *Geom_GeometryOverlayTest) checkIntersectionFails() {
-	java.Try(func() int {
+	javaruntime.Try(func() int {
 		{
 			this.tryIntersection()
 			junit.TestCase_fail_String(jlit_1763)
@@ -107,7 +107,7 @@ func (this *Geom_GeometryOverlayTest) checkIntersectionFails() {
 	}, nil)
 }
 func (this *Geom_GeometryOverlayTest) checkIntersectionSucceeds() {
-	java.Try(func() int {
+	javaruntime.Try(func() int {
 		{
 			this.tryIntersection()
 		}

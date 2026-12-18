@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -47,64 +47,64 @@ func NodingSnap_SnappingNoderTest_downcast(p *Testjts_GeometryTestCase) *NodingS
 		return nil
 	}
 	if p.jkind_ < 252 || p.jkind_ > 252 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.noding.snap.SnappingNoderTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.noding.snap.SnappingNoderTest"))
 	}
 	return (*NodingSnap_SnappingNoderTest)(unsafe.Pointer(p))
 }
-func NodingSnap_SnappingNoderTest_new(name *java.String) *NodingSnap_SnappingNoderTest {
+func NodingSnap_SnappingNoderTest_new(name *javaruntime.String) *NodingSnap_SnappingNoderTest {
 	this := &NodingSnap_SnappingNoderTest{}
 	this.jkind_ = 252
 	this.JSetSelf(this)
 	this.NodingSnap_SnappingNoderTest_init(name)
 	return this
 }
-func (this *NodingSnap_SnappingNoderTest) NodingSnap_SnappingNoderTest_init(name *java.String) {
+func (this *NodingSnap_SnappingNoderTest) NodingSnap_SnappingNoderTest_init(name *javaruntime.String) {
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *NodingSnap_SnappingNoderTest) TestOverlappingLinesWithNearVertex() {
-	var wkt1 *java.String = jlit_2940
-	var wkt2 *java.String = jlit_2941
-	var expected *java.String = jlit_2942
+	var wkt1 *javaruntime.String = jlit_2940
+	var wkt2 *javaruntime.String = jlit_2941
+	var expected *javaruntime.String = jlit_2942
 	this.CheckRounding_String_String_double_String(wkt1, wkt2, float64(int32(1)), expected)
 }
 func (this *NodingSnap_SnappingNoderTest) TestSnappedVertex() {
-	var wkt1 *java.String = jlit_2943
-	var wkt2 *java.String = jlit_2944
-	var expected *java.String = jlit_2945
+	var wkt1 *javaruntime.String = jlit_2943
+	var wkt2 *javaruntime.String = jlit_2944
+	var expected *javaruntime.String = jlit_2945
 	this.CheckRounding_String_String_double_String(wkt1, wkt2, float64(int32(1)), expected)
 }
 func (this *NodingSnap_SnappingNoderTest) TestSelfSnap() {
-	var wkt1 *java.String = jlit_2946
-	var expected *java.String = jlit_2947
+	var wkt1 *javaruntime.String = jlit_2946
+	var expected *javaruntime.String = jlit_2947
 	this.CheckRounding_String_String_double_String(wkt1, nil, float64(int32(1)), expected)
 }
 func (this *NodingSnap_SnappingNoderTest) TestLineCondensePoints() {
-	var wkt1 *java.String = jlit_2948
-	var expected *java.String = jlit_2949
+	var wkt1 *javaruntime.String = jlit_2948
+	var expected *javaruntime.String = jlit_2949
 	this.CheckRounding_String_String_double_String(wkt1, nil, float64(int32(1)), expected)
 }
 func (this *NodingSnap_SnappingNoderTest) TestLineDensePointsSelfSnap() {
-	var wkt1 *java.String = jlit_2950
-	var expected *java.String = jlit_2951
+	var wkt1 *javaruntime.String = jlit_2950
+	var expected *javaruntime.String = jlit_2951
 	this.CheckRounding_String_String_double_String(wkt1, nil, float64(int32(1)), expected)
 }
 func (this *NodingSnap_SnappingNoderTest) TestAlmostCoincidentEdge() {
-	var wkt1 *java.String = jlit_2952
-	var expected *java.String = jlit_2953
+	var wkt1 *javaruntime.String = jlit_2952
+	var expected *javaruntime.String = jlit_2953
 	this.CheckRounding_String_String_double_String(wkt1, nil, float64(int32(1)), expected)
 }
 func (this *NodingSnap_SnappingNoderTest) TestAlmostCoincidentLines() {
-	var wkt1 *java.String = jlit_2954
-	var expected *java.String = jlit_2955
+	var wkt1 *javaruntime.String = jlit_2954
+	var expected *javaruntime.String = jlit_2955
 	this.CheckRounding_String_String_double_String(wkt1, nil, float64(int32(1)), expected)
 }
-func (this *NodingSnap_SnappingNoderTest) CheckRounding_String_String_double_String(wkt1 *java.String, wkt2 *java.String, snapDist float64, expectedWKT *java.String) {
+func (this *NodingSnap_SnappingNoderTest) CheckRounding_String_String_double_String(wkt1 *javaruntime.String, wkt2 *javaruntime.String, snapDist float64, expectedWKT *javaruntime.String) {
 	var geom1 *Geom_Geometry = this.Read_String(wkt1)
 	var geom2 *Geom_Geometry = nil
 	if wkt2 != nil {
 		geom2 = this.Read_String(wkt2)
 	}
-	var noder Noding_Noder = java.AnyTo[Noding_Noder](java.Ref(NodingSnap_SnappingNoder_new(snapDist)))
+	var noder Noding_Noder = javaruntime.AnyTo[Noding_Noder](javaruntime.Ref(NodingSnap_SnappingNoder_new(snapDist)))
 	var result *Geom_Geometry = Noding_NodingTestUtil_nodeValidated(geom1, geom2, noder)
 	if expectedWKT == nil {
 		return

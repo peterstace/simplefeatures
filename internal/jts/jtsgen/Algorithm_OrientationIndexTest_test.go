@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 )
@@ -37,15 +37,15 @@ func Algorithm_OrientationIndexTest_isInstance(o any) bool {
 	return ok
 }
 
-var Algorithm_OrientationIndexTest_reader *Io_WKTReader = java.StaticInit(func() *Io_WKTReader { return Io_WKTReader_new() })
+var Algorithm_OrientationIndexTest_reader *Io_WKTReader = javaruntime.StaticInit(func() *Io_WKTReader { return Io_WKTReader_new() })
 
-func Algorithm_OrientationIndexTest_new(name *java.String) *Algorithm_OrientationIndexTest {
+func Algorithm_OrientationIndexTest_new(name *javaruntime.String) *Algorithm_OrientationIndexTest {
 	this := &Algorithm_OrientationIndexTest{}
 	this.JSetSelf(this)
 	this.Algorithm_OrientationIndexTest_init(name)
 	return this
 }
-func (this *Algorithm_OrientationIndexTest) Algorithm_OrientationIndexTest_init(name *java.String) {
+func (this *Algorithm_OrientationIndexTest) Algorithm_OrientationIndexTest_init(name *javaruntime.String) {
 	this.TestCase.TestCase_init_String(name)
 }
 func Algorithm_OrientationIndexTest_isAllOrientationsEqual_CoordinateArr(pts []*Geom_Coordinate) bool {
@@ -59,7 +59,7 @@ func Algorithm_OrientationIndexTest_isAllOrientationsEqual_double_double_double_
 	var pts []*Geom_Coordinate = []*Geom_Coordinate{Geom_Coordinate_new_double_double(p0x, p0y), Geom_Coordinate_new_double_double(p1x, p1y), Geom_Coordinate_new_double_double(p2x, p2y)}
 	return Algorithm_OrientationIndexTest_isAllOrientationsEqual_CoordinateArr(pts)
 }
-func Algorithm_OrientationIndexTest_getCoordinates(wkt *java.String) []*Geom_Coordinate {
+func Algorithm_OrientationIndexTest_getCoordinates(wkt *javaruntime.String) []*Geom_Coordinate {
 	var geom *Geom_Geometry = Algorithm_OrientationIndexTest_reader.Read_String(wkt)
 	return geom.GetCoordinates()
 }

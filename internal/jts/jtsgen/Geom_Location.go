@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.geom.Location
@@ -57,5 +57,5 @@ func Geom_Location_toLocationSymbol(locationValue int32) uint16 {
 			return uint16(45)
 		}
 	}
-	panic(java.Ref(java.IllegalArgumentException_new_String(java.Concat(jlit_91, java.StrOfInt(int32(locationValue))))))
+	panic(javaruntime.Ref(javaruntime.IllegalArgumentException_new_String(javaruntime.Concat(jlit_91, javaruntime.StrOfInt(int32(locationValue))))))
 }

@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.noding.IntersectionAdder
@@ -66,7 +66,7 @@ func (this *Noding_IntersectionAdder) Noding_IntersectionAdder_init(li *Algorith
 	this.li = li
 }
 func Noding_IntersectionAdder_isAdjacentSegments(i1 int32, i2 int32) bool {
-	return (java.Math_abs_int((i1 - i2)) == int32(1))
+	return (javaruntime.Math_abs_int((i1 - i2)) == int32(1))
 }
 func (this *Noding_IntersectionAdder) GetLineIntersector() *Algorithm_LineIntersector {
 	return this.li

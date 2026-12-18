@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 )
@@ -36,13 +36,13 @@ func Geom_CoordinateListTest_isInstance(o any) bool {
 	})
 	return ok
 }
-func Geom_CoordinateListTest_new(name *java.String) *Geom_CoordinateListTest {
+func Geom_CoordinateListTest_new(name *javaruntime.String) *Geom_CoordinateListTest {
 	this := &Geom_CoordinateListTest{}
 	this.JSetSelf(this)
 	this.Geom_CoordinateListTest_init(name)
 	return this
 }
-func (this *Geom_CoordinateListTest) Geom_CoordinateListTest_init(name *java.String) {
+func (this *Geom_CoordinateListTest) Geom_CoordinateListTest_init(name *javaruntime.String) {
 	this.TestCase.TestCase_init_String(name)
 }
 func (this *Geom_CoordinateListTest) TestForward() {

@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"sync/atomic"
 	"unsafe"
 )
@@ -11,7 +11,7 @@ import (
 // org.locationtech.jts.noding.SegmentNodeList
 type Noding_SegmentNodeList struct {
 	jhash_  int32
-	nodeMap java.Map
+	nodeMap javaruntime.Map
 	edge    *Noding_NodedSegmentString
 }
 
@@ -46,7 +46,7 @@ func Noding_SegmentNodeList_new(edge *Noding_NodedSegmentString) *Noding_Segment
 	return this
 }
 func (this *Noding_SegmentNodeList) Noding_SegmentNodeList_init(edge *Noding_NodedSegmentString) {
-	this.nodeMap = java.AnyTo[java.Map](java.Ref(java.TreeMap_new()))
+	this.nodeMap = javaruntime.AnyTo[javaruntime.Map](javaruntime.Ref(javaruntime.TreeMap_new()))
 
 	this.edge = edge
 }
@@ -58,15 +58,15 @@ func (this *Noding_SegmentNodeList) GetEdge() *Noding_NodedSegmentString {
 }
 func (this *Noding_SegmentNodeList) Add_Coordinate_int(intPt *Geom_Coordinate, segmentIndex int32) *Noding_SegmentNode {
 	var eiNew *Noding_SegmentNode = Noding_SegmentNode_new(this.edge, intPt, segmentIndex, this.edge.GetSegmentOctant_int(segmentIndex))
-	var ei *Noding_SegmentNode = Noding_SegmentNode_fromAny(this.nodeMap.Get_Object(java.Ref(eiNew)))
+	var ei *Noding_SegmentNode = Noding_SegmentNode_fromAny(this.nodeMap.Get_Object(javaruntime.Ref(eiNew)))
 	if ei != nil {
 		Util_Assert_isTrue_boolean_String(ei.coord.Equals2D_Coordinate(intPt), jlit_270)
 		return ei
 	}
-	this.nodeMap.Put_Object_Object(java.Ref(eiNew), java.Ref(eiNew))
+	this.nodeMap.Put_Object_Object(javaruntime.Ref(eiNew), javaruntime.Ref(eiNew))
 	return eiNew
 }
-func (this *Noding_SegmentNodeList) Iterator() java.Iterator {
+func (this *Noding_SegmentNodeList) Iterator() javaruntime.Iterator {
 	return this.nodeMap.Values().Iterator()
 }
 func (this *Noding_SegmentNodeList) addEndpoints() {
@@ -75,18 +75,18 @@ func (this *Noding_SegmentNodeList) addEndpoints() {
 	this.Add_Coordinate_int(this.edge.GetCoordinate_int(maxSegIndex), maxSegIndex)
 }
 func (this *Noding_SegmentNodeList) addCollapsedNodes() {
-	var collapsedVertexIndexes java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	var collapsedVertexIndexes javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	this.findCollapsesFromInsertedNodes_List(collapsedVertexIndexes)
 	this.findCollapsesFromExistingVertices_List(collapsedVertexIndexes)
 	{
-		var it java.Iterator = collapsedVertexIndexes.Iterator()
+		var it javaruntime.Iterator = collapsedVertexIndexes.Iterator()
 		for it.HasNext() {
-			var vertexIndex int32 = java.Integer_IntValue((it.Next()))
+			var vertexIndex int32 = javaruntime.Integer_IntValue((it.Next()))
 			this.Add_Coordinate_int(this.edge.GetCoordinate_int(vertexIndex), vertexIndex)
 		}
 	}
 }
-func (this *Noding_SegmentNodeList) findCollapsesFromExistingVertices_List(collapsedVertexIndexes java.List) {
+func (this *Noding_SegmentNodeList) findCollapsesFromExistingVertices_List(collapsedVertexIndexes javaruntime.List) {
 	{
 		var i int32 = int32(0)
 		for ; i < (this.edge.Size() - int32(2)); i++ {
@@ -100,9 +100,9 @@ func (this *Noding_SegmentNodeList) findCollapsesFromExistingVertices_List(colla
 		}
 	}
 }
-func (this *Noding_SegmentNodeList) findCollapsesFromInsertedNodes_List(collapsedVertexIndexes java.List) {
+func (this *Noding_SegmentNodeList) findCollapsesFromInsertedNodes_List(collapsedVertexIndexes javaruntime.List) {
 	var collapsedVertexIndex []int32 = make([]int32, int32(1))
-	var it java.Iterator = this.Iterator()
+	var it javaruntime.Iterator = this.Iterator()
 	var eiPrev *Noding_SegmentNode = Noding_SegmentNode_fromAny(it.Next())
 	for it.HasNext() {
 		var ei *Noding_SegmentNode = Noding_SegmentNode_fromAny(it.Next())
@@ -127,10 +127,10 @@ func (this *Noding_SegmentNodeList) findCollapseIndex_SegmentNode_SegmentNode_in
 	}
 	return false
 }
-func (this *Noding_SegmentNodeList) AddSplitEdges_Collection(edgeList java.Collection) {
+func (this *Noding_SegmentNodeList) AddSplitEdges_Collection(edgeList javaruntime.Collection) {
 	this.addEndpoints()
 	this.addCollapsedNodes()
-	var it java.Iterator = this.Iterator()
+	var it javaruntime.Iterator = this.Iterator()
 	var eiPrev *Noding_SegmentNode = Noding_SegmentNode_fromAny(it.Next())
 	for it.HasNext() {
 		var ei *Noding_SegmentNode = Noding_SegmentNode_fromAny(it.Next())
@@ -139,23 +139,23 @@ func (this *Noding_SegmentNodeList) AddSplitEdges_Collection(edgeList java.Colle
 		eiPrev = ei
 	}
 }
-func (this *Noding_SegmentNodeList) checkSplitEdgesCorrectness_List(splitEdges java.List) {
+func (this *Noding_SegmentNodeList) checkSplitEdgesCorrectness_List(splitEdges javaruntime.List) {
 	var edgePts []*Geom_Coordinate = this.edge.GetCoordinates()
-	var split0 Noding_SegmentString = java.AnyTo[Noding_SegmentString](splitEdges.Get_int(int32(0)))
+	var split0 Noding_SegmentString = javaruntime.AnyTo[Noding_SegmentString](splitEdges.Get_int(int32(0)))
 	var pt0 *Geom_Coordinate = split0.GetCoordinate_int(int32(0))
 	if !pt0.Equals2D_Coordinate(edgePts[int32(0)]) {
-		panic(java.Ref(java.RuntimeException_new_String(java.Concat(jlit_271, java.StrOfObject(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(pt0))))))))
+		panic(javaruntime.Ref(javaruntime.RuntimeException_new_String(javaruntime.Concat(jlit_271, javaruntime.StrOfObject(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(pt0))))))))
 	}
-	var splitn Noding_SegmentString = java.AnyTo[Noding_SegmentString](splitEdges.Get_int((splitEdges.Size() - int32(1))))
+	var splitn Noding_SegmentString = javaruntime.AnyTo[Noding_SegmentString](splitEdges.Get_int((splitEdges.Size() - int32(1))))
 	var splitnPts []*Geom_Coordinate = splitn.GetCoordinates()
 	var ptn *Geom_Coordinate = splitnPts[(int32(len(splitnPts)) - int32(1))]
 	if !ptn.Equals2D_Coordinate(edgePts[(int32(len(edgePts)) - int32(1))]) {
-		panic(java.Ref(java.RuntimeException_new_String(java.Concat(jlit_272, java.StrOfObject(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(ptn))))))))
+		panic(javaruntime.Ref(javaruntime.RuntimeException_new_String(javaruntime.Concat(jlit_272, javaruntime.StrOfObject(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(ptn))))))))
 	}
 }
 func (this *Noding_SegmentNodeList) createSplitEdge_SegmentNode_SegmentNode(ei0 *Noding_SegmentNode, ei1 *Noding_SegmentNode) Noding_SegmentString {
 	var pts []*Geom_Coordinate = this.createSplitEdgePts_SegmentNode_SegmentNode(ei0, ei1)
-	return java.AnyTo[Noding_SegmentString](java.Ref(Noding_NodedSegmentString_new_CoordinateArr_Object(pts, this.edge.GetData())))
+	return javaruntime.AnyTo[Noding_SegmentString](javaruntime.Ref(Noding_NodedSegmentString_new_CoordinateArr_Object(pts, this.edge.GetData())))
 }
 func (this *Noding_SegmentNodeList) createSplitEdgePts_SegmentNode_SegmentNode(ei0 *Noding_SegmentNode, ei1 *Noding_SegmentNode) []*Geom_Coordinate {
 	var npts int32 = ((ei1.segmentIndex - ei0.segmentIndex) + int32(2))
@@ -169,11 +169,11 @@ func (this *Noding_SegmentNodeList) createSplitEdgePts_SegmentNode_SegmentNode(e
 	}
 	var pts []*Geom_Coordinate = make([]*Geom_Coordinate, npts)
 	var ipt int32 = int32(0)
-	pts[java.PostInc(&ipt)] = ei0.coord.Copy()
+	pts[javaruntime.PostInc(&ipt)] = ei0.coord.Copy()
 	{
 		var i int32 = (ei0.segmentIndex + int32(1))
 		for ; i <= ei1.segmentIndex; i++ {
-			pts[java.PostInc(&ipt)] = this.edge.GetCoordinate_int(i)
+			pts[javaruntime.PostInc(&ipt)] = this.edge.GetCoordinate_int(i)
 		}
 	}
 	if useIntPt1 {
@@ -184,7 +184,7 @@ func (this *Noding_SegmentNodeList) createSplitEdgePts_SegmentNode_SegmentNode(e
 func (this *Noding_SegmentNodeList) GetSplitCoordinates() []*Geom_Coordinate {
 	var coordList *Geom_CoordinateList = Geom_CoordinateList_new()
 	this.addEndpoints()
-	var it java.Iterator = this.Iterator()
+	var it javaruntime.Iterator = this.Iterator()
 	var eiPrev *Noding_SegmentNode = Noding_SegmentNode_fromAny(it.Next())
 	for it.HasNext() {
 		var ei *Noding_SegmentNode = Noding_SegmentNode_fromAny(it.Next())
@@ -197,10 +197,10 @@ func (this *Noding_SegmentNodeList) addEdgeCoordinates_SegmentNode_SegmentNode_C
 	var pts []*Geom_Coordinate = this.createSplitEdgePts_SegmentNode_SegmentNode(ei0, ei1)
 	coordList.Add_CoordinateArr_boolean(pts, false)
 }
-func (this *Noding_SegmentNodeList) Print_PrintStream(out *java.PrintStream) {
+func (this *Noding_SegmentNodeList) Print_PrintStream(out *javaruntime.PrintStream) {
 	out.Println_String(jlit_154)
 	{
-		var it java.Iterator = this.Iterator()
+		var it javaruntime.Iterator = this.Iterator()
 		for it.HasNext() {
 			var ei *Noding_SegmentNode = Noding_SegmentNode_fromAny(it.Next())
 			ei.Print_PrintStream(out)
@@ -213,7 +213,7 @@ type Noding_NodeVertexIterator struct {
 	jhash_       int32
 	nodeList     *Noding_SegmentNodeList
 	edge         *Noding_NodedSegmentString
-	nodeIt       java.Iterator
+	nodeIt       javaruntime.Iterator
 	currNode     atomic.Pointer[Noding_SegmentNode]
 	nextNode     *Noding_SegmentNode
 	currSegIndex int32
@@ -272,7 +272,7 @@ func (this *Noding_NodeVertexIterator) Next() any {
 		this.currSegIndex = lazy_currNode.segmentIndex
 		this.readNextNode()
 		this.currNode.Store(lazy_currNode)
-		return java.Ref(lazy_currNode)
+		return javaruntime.Ref(lazy_currNode)
 	}
 	if this.nextNode == nil {
 		return nil
@@ -281,7 +281,7 @@ func (this *Noding_NodeVertexIterator) Next() any {
 		this.currNode.Store(this.nextNode)
 		this.currSegIndex = this.currNode.Load().segmentIndex
 		this.readNextNode()
-		return java.Ref(this.currNode.Load())
+		return javaruntime.Ref(this.currNode.Load())
 	}
 	if this.nextNode.segmentIndex > this.currNode.Load().segmentIndex {
 	}
@@ -295,5 +295,5 @@ func (this *Noding_NodeVertexIterator) readNextNode() {
 	}
 }
 func (this *Noding_NodeVertexIterator) Remove() {
-	panic(java.Ref(java.UnsupportedOperationException_new_String(java.ObjectImpl_GetClass(java.Ref(this)).GetName())))
+	panic(javaruntime.Ref(javaruntime.UnsupportedOperationException_new_String(javaruntime.ObjectImpl_GetClass(javaruntime.Ref(this)).GetName())))
 }

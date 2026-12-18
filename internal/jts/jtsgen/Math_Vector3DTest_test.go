@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 )
@@ -29,13 +29,13 @@ func Math_Vector3DTest_isInstance(o any) bool {
 
 const Math_Vector3DTest_TOLERANCE float64 = float64(1.0e-5)
 
-func Math_Vector3DTest_new(name *java.String) *Math_Vector3DTest {
+func Math_Vector3DTest_new(name *javaruntime.String) *Math_Vector3DTest {
 	this := &Math_Vector3DTest{}
 	this.JSetSelf(this)
 	this.Math_Vector3DTest_init(name)
 	return this
 }
-func (this *Math_Vector3DTest) Math_Vector3DTest_init(name *java.String) {
+func (this *Math_Vector3DTest) Math_Vector3DTest_init(name *javaruntime.String) {
 	this.TestCase.TestCase_init_String(name)
 }
 func Math_Vector3DTest_coord(x float64, y float64, z float64) *Geom_Coordinate {
@@ -47,10 +47,10 @@ func Math_Vector3DTest_create(x float64, y float64, z float64) *Math_Vector3D {
 func (this *Math_Vector3DTest) TestLength() {
 	junit.TestCase_assertEquals_double_double_double(float64(1.0), Math_Vector3DTest_create(float64(int32(0)), float64(int32(1)), float64(int32(0))).Length(), float64(1.0e-5))
 	junit.TestCase_assertEquals_double_double_double(float64(1.0), Math_Vector3DTest_create(float64(int32(0)), float64(int32(-1)), float64(int32(0))).Length(), float64(1.0e-5))
-	junit.TestCase_assertEquals_double_double_double(java.Math_sqrt(float64(2.0)), Math_Vector3DTest_create(float64(int32(1)), float64(int32(1)), float64(int32(0))).Length(), float64(1.0e-5))
+	junit.TestCase_assertEquals_double_double_double(javaruntime.Math_sqrt(float64(2.0)), Math_Vector3DTest_create(float64(int32(1)), float64(int32(1)), float64(int32(0))).Length(), float64(1.0e-5))
 	junit.TestCase_assertEquals_double_double_double(float64(int32(5)), Math_Vector3DTest_create(float64(int32(3)), float64(int32(4)), float64(int32(0))).Length(), float64(1.0e-5))
-	junit.TestCase_assertEquals_double_double_double(java.Math_sqrt(float64(int32(3))), Math_Vector3DTest_create(float64(int32(1)), float64(int32(1)), float64(int32(1))).Length(), float64(1.0e-5))
-	junit.TestCase_assertEquals_double_double_double(java.Math_sqrt(float64(int32(14))), Math_Vector3DTest_create(float64(int32(1)), float64(int32(2)), float64(int32(3))).Length(), float64(1.0e-5))
+	junit.TestCase_assertEquals_double_double_double(javaruntime.Math_sqrt(float64(int32(3))), Math_Vector3DTest_create(float64(int32(1)), float64(int32(1)), float64(int32(1))).Length(), float64(1.0e-5))
+	junit.TestCase_assertEquals_double_double_double(javaruntime.Math_sqrt(float64(int32(14))), Math_Vector3DTest_create(float64(int32(1)), float64(int32(2)), float64(int32(3))).Length(), float64(1.0e-5))
 }
 func (this *Math_Vector3DTest) TestAdd() {
 	this.AssertEquals_Vector3D_Vector3D(Math_Vector3DTest_create(float64(int32(5)), float64(int32(7)), float64(int32(9))), Math_Vector3DTest_create(float64(int32(1)), float64(int32(2)), float64(int32(3))).Add_Vector3D(Math_Vector3DTest_create(float64(int32(4)), float64(int32(5)), float64(int32(6)))))
@@ -75,9 +75,9 @@ func (this *Math_Vector3DTest) TestNormlize() {
 	this.AssertEquals_Vector3D_Vector3D(Math_Vector3DTest_create(float64(0.2672612419124244), float64(0.5345224838248488), float64(0.8017837257372732)), Math_Vector3DTest_create(float64(int32(1)), float64(int32(2)), float64(int32(3))).Normalize())
 }
 func (this *Math_Vector3DTest) AssertEquals_Vector3D_Vector3D(expected *Math_Vector3D, actual *Math_Vector3D) {
-	var isEqual bool = expected.Equals_Object(java.Ref(actual))
+	var isEqual bool = expected.Equals_Object(javaruntime.Ref(actual))
 	if !isEqual {
-		java.System_out.Println_String(java.Concat(jlit_221, java.StrOfObject(java.Ref(expected)), jlit_2905, java.StrOfObject(java.Ref(actual))))
+		javaruntime.System_out.Println_String(javaruntime.Concat(jlit_221, javaruntime.StrOfObject(javaruntime.Ref(expected)), jlit_2905, javaruntime.StrOfObject(javaruntime.Ref(actual))))
 	}
 	junit.TestCase_assertTrue_boolean(isEqual)
 }

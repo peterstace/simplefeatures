@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -41,49 +41,49 @@ func Noding_NodingTestUtil_new() *Noding_NodingTestUtil {
 func (this *Noding_NodingTestUtil) Noding_NodingTestUtil_init() {
 
 }
-func Noding_NodingTestUtil_toLines(nodedList java.Collection, geomFact *Geom_GeometryFactory) *Geom_Geometry {
+func Noding_NodingTestUtil_toLines(nodedList javaruntime.Collection, geomFact *Geom_GeometryFactory) *Geom_Geometry {
 	var lines []*Geom_LineString = make([]*Geom_LineString, nodedList.Size())
 	var i int32 = int32(0)
 	for jt0 := nodedList.Iterator(); jt0.HasNext(); {
 		var nss *Noding_NodedSegmentString = Noding_NodedSegmentString_fromAny(jt0.Next())
 		var pts []*Geom_Coordinate = nss.GetCoordinates()
 		var line *Geom_LineString = geomFact.CreateLineString_CoordinateArr(pts)
-		lines[java.PostInc(&i)] = line
+		lines[javaruntime.PostInc(&i)] = line
 	}
 	if int32(len(lines)) == int32(1) {
 		return (*Geom_Geometry)(unsafe.Pointer(lines[int32(0)]))
 	}
 	return (*Geom_Geometry)(unsafe.Pointer(geomFact.CreateMultiLineString_LineStringArr(lines)))
 }
-func Noding_NodingTestUtil_toSegmentStrings(lines java.List) java.List {
-	var nssList java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+func Noding_NodingTestUtil_toSegmentStrings(lines javaruntime.List) javaruntime.List {
+	var nssList javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	for jt0 := lines.Iterator(); jt0.HasNext(); {
 		var line *Geom_LineString = Geom_LineString_fromAny(jt0.Next())
 		var nss *Noding_NodedSegmentString = Noding_NodedSegmentString_new_CoordinateArr_Object(line.GetCoordinates_impl(), Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(line))))
-		nssList.Add_Object(java.Ref(nss))
+		nssList.Add_Object(javaruntime.Ref(nss))
 	}
 	return nssList
 }
-func Noding_NodingTestUtil_getNodedSubstrings(nss *Noding_NodedSegmentString) java.List {
-	var resultEdgelist java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
-	nss.GetNodeList().AddSplitEdges_Collection(java.AnyTo[java.Collection](resultEdgelist))
+func Noding_NodingTestUtil_getNodedSubstrings(nss *Noding_NodedSegmentString) javaruntime.List {
+	var resultEdgelist javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
+	nss.GetNodeList().AddSplitEdges_Collection(javaruntime.AnyTo[javaruntime.Collection](resultEdgelist))
 	return resultEdgelist
 }
 func Noding_NodingTestUtil_nodeValidated(geom1 *Geom_Geometry, geom2 *Geom_Geometry, noder Noding_Noder) *Geom_Geometry {
-	var lines java.List = GeomUtil_LineStringExtracter_getLines_Geometry(geom1)
+	var lines javaruntime.List = GeomUtil_LineStringExtracter_getLines_Geometry(geom1)
 	if geom2 != nil {
-		lines.AddAll_Collection(java.AnyTo[java.Collection](GeomUtil_LineStringExtracter_getLines_Geometry(geom2)))
+		lines.AddAll_Collection(javaruntime.AnyTo[javaruntime.Collection](GeomUtil_LineStringExtracter_getLines_Geometry(geom2)))
 	}
-	var ssList java.List = Noding_NodingTestUtil_toSegmentStrings(lines)
-	var noderValid Noding_Noder = java.AnyTo[Noding_Noder](java.Ref(Noding_ValidatingNoder_new(noder)))
-	noderValid.ComputeNodes_Collection(java.AnyTo[java.Collection](ssList))
-	var nodedList java.Collection = noder.GetNodedSubstrings()
+	var ssList javaruntime.List = Noding_NodingTestUtil_toSegmentStrings(lines)
+	var noderValid Noding_Noder = javaruntime.AnyTo[Noding_Noder](javaruntime.Ref(Noding_ValidatingNoder_new(noder)))
+	noderValid.ComputeNodes_Collection(javaruntime.AnyTo[javaruntime.Collection](ssList))
+	var nodedList javaruntime.Collection = noder.GetNodedSubstrings()
 	var result *Geom_Geometry = Noding_NodingTestUtil_toLines(nodedList, geom1.GetFactory())
 	return result
 }
 func (this *Noding_NodingTestUtil) CreateNSS_doubleArr(ords []float64) *Noding_NodedSegmentString {
 	if (int32(len(ords)) % int32(2)) != int32(0) {
-		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_2930)))
+		panic(javaruntime.Ref(javaruntime.IllegalArgumentException_new_String(jlit_2930)))
 	}
 	var pts []*Geom_Coordinate = make([]*Geom_Coordinate, (int32(len(ords)) / int32(2)))
 	{

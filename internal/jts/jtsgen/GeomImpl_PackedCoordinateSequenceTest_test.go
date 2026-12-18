@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -47,28 +47,28 @@ func GeomImpl_PackedCoordinateSequenceTest_downcast(p *GeomImpl_CoordinateSequen
 		return nil
 	}
 	if p.jkind_ < 26 || p.jkind_ > 26 {
-		panic(java.ClassCastError(GeomImpl_CoordinateSequenceTestBase_toAny(p), "org.locationtech.jts.geom.impl.PackedCoordinateSequenceTest"))
+		panic(javaruntime.ClassCastError(GeomImpl_CoordinateSequenceTestBase_toAny(p), "org.locationtech.jts.geom.impl.PackedCoordinateSequenceTest"))
 	}
 	return (*GeomImpl_PackedCoordinateSequenceTest)(unsafe.Pointer(p))
 }
-func GeomImpl_PackedCoordinateSequenceTest_new(name *java.String) *GeomImpl_PackedCoordinateSequenceTest {
+func GeomImpl_PackedCoordinateSequenceTest_new(name *javaruntime.String) *GeomImpl_PackedCoordinateSequenceTest {
 	this := &GeomImpl_PackedCoordinateSequenceTest{}
 	this.jkind_ = 26
 	this.JSetSelf(this)
 	this.GeomImpl_PackedCoordinateSequenceTest_init(name)
 	return this
 }
-func (this *GeomImpl_PackedCoordinateSequenceTest) GeomImpl_PackedCoordinateSequenceTest_init(name *java.String) {
+func (this *GeomImpl_PackedCoordinateSequenceTest) GeomImpl_PackedCoordinateSequenceTest_init(name *javaruntime.String) {
 	this.GeomImpl_CoordinateSequenceTestBase.GeomImpl_CoordinateSequenceTestBase_init(name)
 }
 func (this *GeomImpl_PackedCoordinateSequenceTest) GetCSFactory_impl() Geom_CoordinateSequenceFactory {
-	return java.AnyTo[Geom_CoordinateSequenceFactory](java.Ref(GeomImpl_PackedCoordinateSequenceFactory_new()))
+	return javaruntime.AnyTo[Geom_CoordinateSequenceFactory](javaruntime.Ref(GeomImpl_PackedCoordinateSequenceFactory_new()))
 }
 func (this *GeomImpl_PackedCoordinateSequenceTest) TestDouble() {
-	this.CheckAll_CoordinateSequenceFactory(java.AnyTo[Geom_CoordinateSequenceFactory](java.Ref(GeomImpl_PackedCoordinateSequenceFactory_DOUBLE_FACTORY)))
+	this.CheckAll_CoordinateSequenceFactory(javaruntime.AnyTo[Geom_CoordinateSequenceFactory](javaruntime.Ref(GeomImpl_PackedCoordinateSequenceFactory_DOUBLE_FACTORY)))
 }
 func (this *GeomImpl_PackedCoordinateSequenceTest) TestFloat() {
-	this.CheckAll_CoordinateSequenceFactory(java.AnyTo[Geom_CoordinateSequenceFactory](java.Ref(GeomImpl_PackedCoordinateSequenceFactory_FLOAT_FACTORY)))
+	this.CheckAll_CoordinateSequenceFactory(javaruntime.AnyTo[Geom_CoordinateSequenceFactory](javaruntime.Ref(GeomImpl_PackedCoordinateSequenceFactory_FLOAT_FACTORY)))
 }
 func (this *GeomImpl_PackedCoordinateSequenceTest) CheckAll_CoordinateSequenceFactory(factory Geom_CoordinateSequenceFactory) {
 	this.CheckDim2_int_CoordinateSequenceFactory(int32(1), factory)
@@ -107,7 +107,7 @@ func (this *GeomImpl_PackedCoordinateSequenceTest) CheckDim3_CoordinateSequenceF
 	junit.TestCase_assertTrue_String_boolean(jlit_2056, seq.HasZ())
 	junit.TestCase_assertTrue_String_boolean(jlit_2054, (!seq.HasM()))
 	var coord *Geom_Coordinate = seq.GetCoordinate_int(int32(4))
-	junit.TestCase_assertTrue_boolean((java.ObjectImpl_GetClass(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(coord)))) == java.ClassOf("org.locationtech.jts.geom.Coordinate")))
+	junit.TestCase_assertTrue_boolean((javaruntime.ObjectImpl_GetClass(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(coord)))) == javaruntime.ClassOf("org.locationtech.jts.geom.Coordinate")))
 	junit.TestCase_assertEquals_Object_Object(any(float64(4.0)), any(float64(coord.GetX())))
 	junit.TestCase_assertEquals_Object_Object(any(float64(4.0)), any(float64(coord.GetY())))
 	junit.TestCase_assertEquals_Object_Object(any(float64(4.0)), any(float64(coord.GetZ())))
@@ -183,7 +183,7 @@ func (this *GeomImpl_PackedCoordinateSequenceTest) CheckDim4_CoordinateSequenceF
 	junit.TestCase_assertTrue_boolean(this.IsEqual_CoordinateSequence_CoordinateArr(copy2, array))
 }
 func (this *GeomImpl_PackedCoordinateSequenceTest) XtestMixedFactoryWithXY() {
-	var factoryPacked *Geom_GeometryFactory = Geom_GeometryFactory_new_CoordinateSequenceFactory(java.AnyTo[Geom_CoordinateSequenceFactory](java.Ref(GeomImpl_PackedCoordinateSequenceFactory_new())))
+	var factoryPacked *Geom_GeometryFactory = Geom_GeometryFactory_new_CoordinateSequenceFactory(javaruntime.AnyTo[Geom_CoordinateSequenceFactory](javaruntime.Ref(GeomImpl_PackedCoordinateSequenceFactory_new())))
 	var polygonPacked *Geom_Polygon = factoryPacked.CreatePolygon_CoordinateArr([]*Geom_Coordinate{(*Geom_Coordinate)(unsafe.Pointer(Geom_CoordinateXY_new_double_double(float64(int32(0)), float64(int32(0))))), (*Geom_Coordinate)(unsafe.Pointer(Geom_CoordinateXY_new_double_double(float64(int32(10)), float64(int32(0))))), (*Geom_Coordinate)(unsafe.Pointer(Geom_CoordinateXY_new_double_double(float64(int32(10)), float64(int32(10))))), (*Geom_Coordinate)(unsafe.Pointer(Geom_CoordinateXY_new_double_double(float64(int32(0)), float64(int32(10))))), (*Geom_Coordinate)(unsafe.Pointer(Geom_CoordinateXY_new_double_double(float64(int32(0)), float64(int32(0)))))})
 	var factoryDefault *Geom_GeometryFactory = Geom_GeometryFactory_new()
 	var polygonArray *Geom_Polygon = factoryDefault.CreatePolygon_CoordinateArr([]*Geom_Coordinate{(*Geom_Coordinate)(unsafe.Pointer(Geom_CoordinateXY_new_double_double(float64(int32(5)), float64(int32(5))))), (*Geom_Coordinate)(unsafe.Pointer(Geom_CoordinateXY_new_double_double(float64(int32(15)), float64(int32(5))))), (*Geom_Coordinate)(unsafe.Pointer(Geom_CoordinateXY_new_double_double(float64(int32(15)), float64(int32(15))))), (*Geom_Coordinate)(unsafe.Pointer(Geom_CoordinateXY_new_double_double(float64(int32(5)), float64(int32(15))))), (*Geom_Coordinate)(unsafe.Pointer(Geom_CoordinateXY_new_double_double(float64(int32(5)), float64(int32(5)))))})
@@ -191,7 +191,7 @@ func (this *GeomImpl_PackedCoordinateSequenceTest) XtestMixedFactoryWithXY() {
 	polygonPacked.Intersection_Geometry((*Geom_Geometry)(unsafe.Pointer(polygonArray)))
 }
 func (this *GeomImpl_PackedCoordinateSequenceTest) CheckDimInvalid_CoordinateSequenceFactory(factory Geom_CoordinateSequenceFactory) {
-	java.Try(func() int {
+	javaruntime.Try(func() int {
 		{
 			var seq Geom_CoordinateSequence = factory.Create_int_int_int(int32(5), int32(2), int32(1))
 			_ = seq
@@ -199,8 +199,8 @@ func (this *GeomImpl_PackedCoordinateSequenceTest) CheckDimInvalid_CoordinateSeq
 		}
 		return 0
 	}, func(jex any) (int, bool) {
-		if java.IllegalArgumentException_isInstance(jex) {
-			var expected *java.IllegalArgumentException = java.IllegalArgumentException_fromAny(jex)
+		if javaruntime.IllegalArgumentException_isInstance(jex) {
+			var expected *javaruntime.IllegalArgumentException = javaruntime.IllegalArgumentException_fromAny(jex)
 			_ = expected
 			{
 			}

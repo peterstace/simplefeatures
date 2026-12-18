@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -47,18 +47,18 @@ func Algorithm_PolygonNodeTopologyTest_downcast(p *Testjts_GeometryTestCase) *Al
 		return nil
 	}
 	if p.jkind_ < 215 || p.jkind_ > 215 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.algorithm.PolygonNodeTopologyTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.algorithm.PolygonNodeTopologyTest"))
 	}
 	return (*Algorithm_PolygonNodeTopologyTest)(unsafe.Pointer(p))
 }
-func Algorithm_PolygonNodeTopologyTest_new(name *java.String) *Algorithm_PolygonNodeTopologyTest {
+func Algorithm_PolygonNodeTopologyTest_new(name *javaruntime.String) *Algorithm_PolygonNodeTopologyTest {
 	this := &Algorithm_PolygonNodeTopologyTest{}
 	this.jkind_ = 215
 	this.JSetSelf(this)
 	this.Algorithm_PolygonNodeTopologyTest_init(name)
 	return this
 }
-func (this *Algorithm_PolygonNodeTopologyTest) Algorithm_PolygonNodeTopologyTest_init(name *java.String) {
+func (this *Algorithm_PolygonNodeTopologyTest) Algorithm_PolygonNodeTopologyTest_init(name *javaruntime.String) {
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *Algorithm_PolygonNodeTopologyTest) TestNonCrossing() {
@@ -82,31 +82,31 @@ func (this *Algorithm_PolygonNodeTopologyTest) TestInteriorSegment() {
 func (this *Algorithm_PolygonNodeTopologyTest) TestExteriorSegment() {
 	this.checkExterior_String_String(jlit_727, jlit_728)
 }
-func (this *Algorithm_PolygonNodeTopologyTest) checkCrossing_String_String(wktA *java.String, wktB *java.String) {
+func (this *Algorithm_PolygonNodeTopologyTest) checkCrossing_String_String(wktA *javaruntime.String, wktB *javaruntime.String) {
 	this.checkCrossing_String_String_boolean(wktA, wktB, true)
 }
-func (this *Algorithm_PolygonNodeTopologyTest) checkNonCrossing_String_String(wktA *java.String, wktB *java.String) {
+func (this *Algorithm_PolygonNodeTopologyTest) checkNonCrossing_String_String(wktA *javaruntime.String, wktB *javaruntime.String) {
 	this.checkCrossing_String_String_boolean(wktA, wktB, false)
 }
-func (this *Algorithm_PolygonNodeTopologyTest) checkCrossing_String_String_boolean(wktA *java.String, wktB *java.String, isExpected bool) {
+func (this *Algorithm_PolygonNodeTopologyTest) checkCrossing_String_String_boolean(wktA *javaruntime.String, wktB *javaruntime.String, isExpected bool) {
 	var a []*Geom_Coordinate = this.readPts_String(wktA)
 	var b []*Geom_Coordinate = this.readPts_String(wktB)
 	var isCrossing bool = Algorithm_PolygonNodeTopology_isCrossing(a[int32(1)], a[int32(0)], a[int32(2)], b[int32(0)], b[int32(2)])
 	junit.TestCase_assertTrue_boolean((isCrossing == isExpected))
 }
-func (this *Algorithm_PolygonNodeTopologyTest) checkInterior_String_String(wktA *java.String, wktB *java.String) {
+func (this *Algorithm_PolygonNodeTopologyTest) checkInterior_String_String(wktA *javaruntime.String, wktB *javaruntime.String) {
 	this.checkInteriorSegment_String_String_boolean(wktA, wktB, true)
 }
-func (this *Algorithm_PolygonNodeTopologyTest) checkExterior_String_String(wktA *java.String, wktB *java.String) {
+func (this *Algorithm_PolygonNodeTopologyTest) checkExterior_String_String(wktA *javaruntime.String, wktB *javaruntime.String) {
 	this.checkInteriorSegment_String_String_boolean(wktA, wktB, false)
 }
-func (this *Algorithm_PolygonNodeTopologyTest) checkInteriorSegment_String_String_boolean(wktA *java.String, wktB *java.String, isExpected bool) {
+func (this *Algorithm_PolygonNodeTopologyTest) checkInteriorSegment_String_String_boolean(wktA *javaruntime.String, wktB *javaruntime.String, isExpected bool) {
 	var a []*Geom_Coordinate = this.readPts_String(wktA)
 	var b []*Geom_Coordinate = this.readPts_String(wktB)
 	var isInterior bool = Algorithm_PolygonNodeTopology_isInteriorSegment(a[int32(1)], a[int32(0)], a[int32(2)], b[int32(1)])
 	junit.TestCase_assertTrue_boolean((isInterior == isExpected))
 }
-func (this *Algorithm_PolygonNodeTopologyTest) readPts_String(wkt *java.String) []*Geom_Coordinate {
+func (this *Algorithm_PolygonNodeTopologyTest) readPts_String(wkt *javaruntime.String) []*Geom_Coordinate {
 	var line *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.Read_String(wkt))))
 	return line.GetCoordinates_impl()
 }

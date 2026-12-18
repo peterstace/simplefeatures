@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 )
@@ -36,13 +36,13 @@ func Algorithm_CGAlgorithmsDDTest_isInstance(o any) bool {
 	})
 	return ok
 }
-func Algorithm_CGAlgorithmsDDTest_new(name *java.String) *Algorithm_CGAlgorithmsDDTest {
+func Algorithm_CGAlgorithmsDDTest_new(name *javaruntime.String) *Algorithm_CGAlgorithmsDDTest {
 	this := &Algorithm_CGAlgorithmsDDTest{}
 	this.JSetSelf(this)
 	this.Algorithm_CGAlgorithmsDDTest_init(name)
 	return this
 }
-func (this *Algorithm_CGAlgorithmsDDTest) Algorithm_CGAlgorithmsDDTest_init(name *java.String) {
+func (this *Algorithm_CGAlgorithmsDDTest) Algorithm_CGAlgorithmsDDTest_init(name *javaruntime.String) {
 	this.TestCase.TestCase_init_String(name)
 }
 func (this *Algorithm_CGAlgorithmsDDTest) TestSignOfDet2x2() {

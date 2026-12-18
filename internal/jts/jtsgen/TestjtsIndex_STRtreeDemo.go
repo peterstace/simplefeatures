@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"sync"
 	"unsafe"
 )
@@ -48,7 +48,7 @@ func TestjtsIndex_STRtreeDemo_TestTree_downcast(p *IndexStrtree_AbstractSTRtree)
 		return nil
 	}
 	if p.jkind_ < 136 || p.jkind_ > 136 {
-		panic(java.ClassCastError(IndexStrtree_AbstractSTRtree_toAny(p), "test.jts.index.STRtreeDemo$TestTree"))
+		panic(javaruntime.ClassCastError(IndexStrtree_AbstractSTRtree_toAny(p), "test.jts.index.STRtreeDemo$TestTree"))
 	}
 	return (*TestjtsIndex_STRtreeDemo_TestTree)(unsafe.Pointer(p))
 }
@@ -61,18 +61,18 @@ func TestjtsIndex_STRtreeDemo_TestTree_new(nodeCapacity int32) *TestjtsIndex_STR
 func (this *TestjtsIndex_STRtreeDemo_TestTree) TestjtsIndex_STRtreeDemo_TestTree_init(nodeCapacity int32) {
 	this.IndexStrtree_STRtree.IndexStrtree_STRtree_init_int(nodeCapacity)
 }
-func (this *TestjtsIndex_STRtreeDemo_TestTree) BoundablesAtLevel_int_impl(level int32) java.List {
+func (this *TestjtsIndex_STRtreeDemo_TestTree) BoundablesAtLevel_int_impl(level int32) javaruntime.List {
 	return this.IndexStrtree_STRtree.BoundablesAtLevel_int_impl(level)
 }
 func (this *TestjtsIndex_STRtreeDemo_TestTree) GetRoot_impl() *IndexStrtree_AbstractNode {
 	return this.root
 }
-func (this *TestjtsIndex_STRtreeDemo_TestTree) CreateParentBoundables_List_int_impl(verticalSlice java.List, newLevel int32) java.List {
+func (this *TestjtsIndex_STRtreeDemo_TestTree) CreateParentBoundables_List_int_impl(verticalSlice javaruntime.List, newLevel int32) javaruntime.List {
 	return this.IndexStrtree_STRtree.CreateParentBoundables_List_int_impl(verticalSlice, newLevel)
 }
-func (this *TestjtsIndex_STRtreeDemo_TestTree) VerticalSlices_List_int_impl(childBoundables java.List, size int32) []java.List {
+func (this *TestjtsIndex_STRtreeDemo_TestTree) VerticalSlices_List_int_impl(childBoundables javaruntime.List, size int32) []javaruntime.List {
 	return this.IndexStrtree_STRtree.VerticalSlices_List_int_impl(childBoundables, size)
 }
-func (this *TestjtsIndex_STRtreeDemo_TestTree) CreateParentBoundablesFromVerticalSlice_List_int_impl(childBoundables java.List, newLevel int32) java.List {
+func (this *TestjtsIndex_STRtreeDemo_TestTree) CreateParentBoundablesFromVerticalSlice_List_int_impl(childBoundables javaruntime.List, newLevel int32) javaruntime.List {
 	return this.IndexStrtree_STRtree.CreateParentBoundablesFromVerticalSlice_List_int_impl(childBoundables, newLevel)
 }

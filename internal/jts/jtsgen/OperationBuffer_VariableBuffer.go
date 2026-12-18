@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -57,7 +57,7 @@ func (this *OperationBuffer_VariableBuffer) OperationBuffer_VariableBuffer_init(
 	this.distance = distance
 	this.geomFactory = line.GetFactory()
 	if int32(len(distance)) != this.line.GetNumPoints_impl() {
-		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_281)))
+		panic(javaruntime.Ref(javaruntime.IllegalArgumentException_new_String(jlit_281)))
 	}
 }
 func OperationBuffer_VariableBuffer_buffer_Geometry_double_double(line *Geom_Geometry, startDistance float64, endDistance float64) *Geom_Geometry {
@@ -75,8 +75,8 @@ func OperationBuffer_VariableBuffer_buffer_Geometry_doubleArr(line *Geom_Geometr
 	return vb.GetResult()
 }
 func OperationBuffer_VariableBuffer_interpolate_LineString_double_double(line *Geom_LineString, startValue float64, endValue float64) []float64 {
-	startValue = java.Math_abs_double(startValue)
-	endValue = java.Math_abs_double(endValue)
+	startValue = javaruntime.Math_abs_double(startValue)
+	endValue = javaruntime.Math_abs_double(endValue)
 	var values []float64 = make([]float64, line.GetNumPoints_impl())
 	values[int32(0)] = startValue
 	values[(int32(len(values)) - int32(1))] = endValue
@@ -96,9 +96,9 @@ func OperationBuffer_VariableBuffer_interpolate_LineString_double_double(line *G
 	return values
 }
 func OperationBuffer_VariableBuffer_interpolate_LineString_double_double_double(line *Geom_LineString, startValue float64, midValue float64, endValue float64) []float64 {
-	startValue = java.Math_abs_double(startValue)
-	midValue = java.Math_abs_double(midValue)
-	endValue = java.Math_abs_double(endValue)
+	startValue = javaruntime.Math_abs_double(startValue)
+	midValue = javaruntime.Math_abs_double(midValue)
+	endValue = javaruntime.Math_abs_double(endValue)
 	var values []float64 = make([]float64, line.GetNumPoints_impl())
 	values[int32(0)] = startValue
 	values[(int32(len(values)) - int32(1))] = endValue
@@ -165,24 +165,24 @@ func OperationBuffer_VariableBuffer_outerTangent(c1 *Geom_Coordinate, r1 float64
 	var y1 float64 = c1.GetY()
 	var x2 float64 = c2.GetX()
 	var y2 float64 = c2.GetY()
-	var a3 float64 = (-(java.Math_atan2((y2 - y1), (x2 - x1))))
+	var a3 float64 = (-(javaruntime.Math_atan2((y2 - y1), (x2 - x1))))
 	var dr float64 = (r2 - r1)
-	var d float64 = java.Math_sqrt((float64((x2-x1)*(x2-x1)) + float64((y2-y1)*(y2-y1))))
-	var a2 float64 = java.Math_asin((dr / d))
-	if java.Double_isNaN(a2) {
+	var d float64 = javaruntime.Math_sqrt((float64((x2-x1)*(x2-x1)) + float64((y2-y1)*(y2-y1))))
+	var a2 float64 = javaruntime.Math_asin((dr / d))
+	if javaruntime.Double_isNaN(a2) {
 		return nil
 	}
 	var a1 float64 = (a3 - a2)
 	var aa float64 = (float64(1.5707963267948966) - a1)
-	var x3 float64 = (x1 + float64(r1*java.Math_cos(aa)))
-	var y3 float64 = (y1 + float64(r1*java.Math_sin(aa)))
-	var x4 float64 = (x2 + float64(r2*java.Math_cos(aa)))
-	var y4 float64 = (y2 + float64(r2*java.Math_sin(aa)))
+	var x3 float64 = (x1 + float64(r1*javaruntime.Math_cos(aa)))
+	var y3 float64 = (y1 + float64(r1*javaruntime.Math_sin(aa)))
+	var x4 float64 = (x2 + float64(r2*javaruntime.Math_cos(aa)))
+	var y4 float64 = (y2 + float64(r2*javaruntime.Math_sin(aa)))
 	return Geom_LineSegment_new_double_double_double_double(x3, y3, x4, y4)
 }
 func OperationBuffer_VariableBuffer_projectPolar(p *Geom_Coordinate, r float64, ang float64) *Geom_Coordinate {
-	var x float64 = (p.GetX() + float64(r*OperationBuffer_VariableBuffer_snapTrig(java.Math_cos(ang))))
-	var y float64 = (p.GetY() + float64(r*OperationBuffer_VariableBuffer_snapTrig(java.Math_sin(ang))))
+	var x float64 = (p.GetX() + float64(r*OperationBuffer_VariableBuffer_snapTrig(javaruntime.Math_cos(ang))))
+	var y float64 = (p.GetY() + float64(r*OperationBuffer_VariableBuffer_snapTrig(javaruntime.Math_sin(ang))))
 	return Geom_Coordinate_new_double_double(x, y)
 }
 func OperationBuffer_VariableBuffer_snapTrig(x float64) float64 {
@@ -192,13 +192,13 @@ func OperationBuffer_VariableBuffer_snapTrig(x float64) float64 {
 	if x < float64(-0.999999) {
 		return float64(int32(-1))
 	}
-	if java.Math_abs_double(x) < float64(1.0e-6) {
+	if javaruntime.Math_abs_double(x) < float64(1.0e-6) {
 		return float64(int32(0))
 	}
 	return x
 }
 func (this *OperationBuffer_VariableBuffer) GetResult() *Geom_Geometry {
-	var parts java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	var parts javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	var pts []*Geom_Coordinate = this.line.GetCoordinates_impl()
 	{
 		var i int32 = int32(1)
@@ -213,7 +213,7 @@ func (this *OperationBuffer_VariableBuffer) GetResult() *Geom_Geometry {
 			}
 		}
 	}
-	var partsGeom *Geom_GeometryCollection = this.geomFactory.CreateGeometryCollection_GeometryArr(Geom_GeometryFactory_toGeometryArray(java.AnyTo[java.Collection](parts)))
+	var partsGeom *Geom_GeometryCollection = this.geomFactory.CreateGeometryCollection_GeometryArr(Geom_GeometryFactory_toGeometryArray(javaruntime.AnyTo[javaruntime.Collection](parts)))
 	var buffer *Geom_Geometry = partsGeom.Union()
 	if buffer.IsEmpty() {
 		return (*Geom_Geometry)(unsafe.Pointer(this.geomFactory.CreatePolygon()))
@@ -287,7 +287,7 @@ func (this *OperationBuffer_VariableBuffer) addCap_Coordinate_double_Coordinate_
 	}
 	var indexStart int32 = this.capAngleIndex_double(angStart)
 	var indexEnd int32 = this.capAngleIndex_double(angEnd)
-	var capSegLen float64 = float64(float64(r*float64(int32(2))) * java.Math_sin((float64(0.7853981633974483) / float64(this.quadrantSegs))))
+	var capSegLen float64 = float64(float64(r*float64(int32(2))) * javaruntime.Math_sin((float64(0.7853981633974483) / float64(this.quadrantSegs))))
 	var minSegLen float64 = (capSegLen / float64(int32(4)))
 	{
 		var i int32 = indexStart
@@ -322,6 +322,6 @@ func (this *OperationBuffer_VariableBuffer) capAngle_int(index int32) float64 {
 }
 func (this *OperationBuffer_VariableBuffer) capAngleIndex_double(ang float64) int32 {
 	var capSegAng float64 = (float64(1.5707963267948966) / float64(this.quadrantSegs))
-	var index int32 = java.F2I((ang / capSegAng))
+	var index int32 = javaruntime.F2I((ang / capSegAng))
 	return index
 }

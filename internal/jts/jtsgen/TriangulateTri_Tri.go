@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -48,7 +48,7 @@ func TriangulateTri_Tri_downcast(p *TriangulateTri_Tri) *TriangulateTri_Tri {
 		return nil
 	}
 	if p.jkind_ < 327 || p.jkind_ > 328 {
-		panic(java.ClassCastError(TriangulateTri_Tri_toAny(p), "org.locationtech.jts.triangulate.tri.Tri"))
+		panic(javaruntime.ClassCastError(TriangulateTri_Tri_toAny(p), "org.locationtech.jts.triangulate.tri.Tri"))
 	}
 	return (*TriangulateTri_Tri)(unsafe.Pointer(p))
 }
@@ -66,7 +66,7 @@ func TriangulateTri_Tri_toAny(p *TriangulateTri_Tri) any {
 	panic("jts: bad kind")
 }
 
-var TriangulateTri_Tri_INVALID_TRI_INDEX *java.String = jlit_429
+var TriangulateTri_Tri_INVALID_TRI_INDEX *javaruntime.String = jlit_429
 
 func TriangulateTri_Tri_new(p0 *Geom_Coordinate, p1 *Geom_Coordinate, p2 *Geom_Coordinate) *TriangulateTri_Tri {
 	this := &TriangulateTri_Tri{}
@@ -80,16 +80,16 @@ func (this *TriangulateTri_Tri) TriangulateTri_Tri_init(p0 *Geom_Coordinate, p1 
 	this.p1 = p1
 	this.p2 = p2
 }
-func TriangulateTri_Tri_toGeometry(tris java.Collection, geomFact *Geom_GeometryFactory) *Geom_Geometry {
+func TriangulateTri_Tri_toGeometry(tris javaruntime.Collection, geomFact *Geom_GeometryFactory) *Geom_Geometry {
 	var geoms []*Geom_Geometry = make([]*Geom_Geometry, tris.Size())
 	var i int32 = int32(0)
 	for jt0 := tris.Iterator(); jt0.HasNext(); {
 		var tri *TriangulateTri_Tri = TriangulateTri_Tri_fromAny(jt0.Next())
-		geoms[java.PostInc(&i)] = (*Geom_Geometry)(unsafe.Pointer(tri.ToPolygon_GeometryFactory(geomFact)))
+		geoms[javaruntime.PostInc(&i)] = (*Geom_Geometry)(unsafe.Pointer(tri.ToPolygon_GeometryFactory(geomFact)))
 	}
 	return (*Geom_Geometry)(unsafe.Pointer(geomFact.CreateGeometryCollection_GeometryArr(geoms)))
 }
-func TriangulateTri_Tri_area(triList java.List) float64 {
+func TriangulateTri_Tri_area(triList javaruntime.List) float64 {
 	var area float64 = float64(int32(0))
 	for jt0 := triList.Iterator(); jt0.HasNext(); {
 		var tri *TriangulateTri_Tri = TriangulateTri_Tri_fromAny(jt0.Next())
@@ -97,7 +97,7 @@ func TriangulateTri_Tri_area(triList java.List) float64 {
 	}
 	return area
 }
-func TriangulateTri_Tri_validate(triList java.List) {
+func TriangulateTri_Tri_validate(triList javaruntime.List) {
 	for jt0 := triList.Iterator(); jt0.HasNext(); {
 		var tri *TriangulateTri_Tri = TriangulateTri_Tri_fromAny(jt0.Next())
 		tri.Validate()
@@ -164,7 +164,7 @@ func (this *TriangulateTri_Tri) SetTri_int_Tri(edgeIndex int32, tri *Triangulate
 			return
 		}
 	}
-	panic(java.Ref(java.IllegalArgumentException_new_String(jlit_429)))
+	panic(javaruntime.Ref(javaruntime.IllegalArgumentException_new_String(jlit_429)))
 }
 func (this *TriangulateTri_Tri) setCoordinates_Coordinate_Coordinate_Coordinate(p0 *Geom_Coordinate, p1 *Geom_Coordinate, p2 *Geom_Coordinate) {
 	this.p0 = p0
@@ -215,7 +215,7 @@ func (this *TriangulateTri_Tri) replace_Tri_Tri(triOld *TriangulateTri_Tri, triN
 		}
 	}
 }
-func (this *TriangulateTri_Tri) Degree_int_List(index int32, triList java.List) int32 {
+func (this *TriangulateTri_Tri) Degree_int_List(index int32, triList javaruntime.List) int32 {
 	var v *Geom_Coordinate = this.GetCoordinate_int(index)
 	var degree int32 = int32(0)
 	for jt0 := triList.Iterator(); jt0.HasNext(); {
@@ -231,7 +231,7 @@ func (this *TriangulateTri_Tri) Degree_int_List(index int32, triList java.List) 
 	}
 	return degree
 }
-func (this *TriangulateTri_Tri) Remove_List(triList java.List) {
+func (this *TriangulateTri_Tri) Remove_List(triList javaruntime.List) {
 	this.Remove()
 	triList.Remove_Object(TriangulateTri_Tri_toAny((*TriangulateTri_Tri)(unsafe.Pointer(this))))
 }
@@ -258,7 +258,7 @@ func (this *TriangulateTri_Tri) getAdjacentTris_Tri_int_int(triAdj *TriangulateT
 }
 func (this *TriangulateTri_Tri) Validate() {
 	if int32(-1) != Algorithm_Orientation_index(this.p0, this.p1, this.p2) {
-		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_430)))
+		panic(javaruntime.Ref(javaruntime.IllegalArgumentException_new_String(jlit_430)))
 	}
 	this.ValidateAdjacent_int(int32(0))
 	this.ValidateAdjacent_int(int32(1))
@@ -304,7 +304,7 @@ func (this *TriangulateTri_Tri) GetCoordinate_int(index int32) *Geom_Coordinate 
 			return this.p2
 		}
 	}
-	panic(java.Ref(java.IllegalArgumentException_new_String(jlit_429)))
+	panic(javaruntime.Ref(javaruntime.IllegalArgumentException_new_String(jlit_429)))
 }
 func (this *TriangulateTri_Tri) GetIndex_Coordinate(p *Geom_Coordinate) int32 {
 	if this.p0.Equals2D_Coordinate(p) {
@@ -341,7 +341,7 @@ func (this *TriangulateTri_Tri) GetAdjacent_int(index int32) *TriangulateTri_Tri
 			return this.tri2
 		}
 	}
-	panic(java.Ref(java.IllegalArgumentException_new_String(jlit_429)))
+	panic(javaruntime.Ref(javaruntime.IllegalArgumentException_new_String(jlit_429)))
 }
 func (this *TriangulateTri_Tri) HasAdjacent() bool {
 	return ((this.HasAdjacent_int(int32(0)) || this.HasAdjacent_int(int32(1))) || this.HasAdjacent_int(int32(2)))
@@ -375,7 +375,7 @@ func (this *TriangulateTri_Tri) IsInteriorVertex_int(index int32) bool {
 		}
 		var adjIndex int32 = adj.GetIndex_Tri(curr)
 		if adjIndex < int32(0) {
-			panic(java.Ref(java.IllegalStateException_new_String(jlit_432)))
+			panic(javaruntime.Ref(javaruntime.IllegalStateException_new_String(jlit_432)))
 		}
 		curr = adj
 		currIndex = TriangulateTri_Tri_next(adjIndex)
@@ -407,6 +407,6 @@ func (this *TriangulateTri_Tri) GetLength_int(edgeIndex int32) float64 {
 func (this *TriangulateTri_Tri) ToPolygon_GeometryFactory(geomFact *Geom_GeometryFactory) *Geom_Polygon {
 	return geomFact.CreatePolygon_LinearRing_LinearRingArr(geomFact.CreateLinearRing_CoordinateArr([]*Geom_Coordinate{this.p0.Copy(), this.p1.Copy(), this.p2.Copy(), this.p0.Copy()}), nil)
 }
-func (this *TriangulateTri_Tri) ToString() *java.String {
-	return java.String_format_String_ObjectArr(jlit_433, []any{java.Ref(Io_WKTWriter_format_Coordinate(this.p0)), java.Ref(Io_WKTWriter_format_Coordinate(this.p1)), java.Ref(Io_WKTWriter_format_Coordinate(this.p2)), java.Ref(Io_WKTWriter_format_Coordinate(this.p0))})
+func (this *TriangulateTri_Tri) ToString() *javaruntime.String {
+	return javaruntime.String_format_String_ObjectArr(jlit_433, []any{javaruntime.Ref(Io_WKTWriter_format_Coordinate(this.p0)), javaruntime.Ref(Io_WKTWriter_format_Coordinate(this.p1)), javaruntime.Ref(Io_WKTWriter_format_Coordinate(this.p2)), javaruntime.Ref(Io_WKTWriter_format_Coordinate(this.p0))})
 }

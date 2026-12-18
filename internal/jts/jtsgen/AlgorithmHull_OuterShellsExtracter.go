@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -64,8 +64,8 @@ func AlgorithmHull_OuterShellsExtracter_extractShellRings(polygons *Geom_Geometr
 }
 func (this *AlgorithmHull_OuterShellsExtracter) extractShells() []*Geom_LinearRing {
 	var shells []*Geom_LinearRing = AlgorithmHull_OuterShellsExtracter_extractShellRings(this.polygons)
-	java.Arrays_sort_ObjectArr_Comparator(java.ArrRef(shells), java.AnyTo[java.Comparator](java.Ref(AlgorithmHull_OuterShellsExtracter_EnvelopeAreaComparator_new())))
-	var outerShells java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	javaruntime.Arrays_sort_ObjectArr_Comparator(javaruntime.ArrRef(shells), javaruntime.AnyTo[javaruntime.Comparator](javaruntime.Ref(AlgorithmHull_OuterShellsExtracter_EnvelopeAreaComparator_new())))
+	var outerShells javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	{
 		var i int32 = (int32(len(shells)) - int32(1))
 		for ; i >= int32(0); i-- {
@@ -75,9 +75,9 @@ func (this *AlgorithmHull_OuterShellsExtracter) extractShells() []*Geom_LinearRi
 			}
 		}
 	}
-	return Geom_GeometryFactory_toLinearRingArray(java.AnyTo[java.Collection](outerShells))
+	return Geom_GeometryFactory_toLinearRingArray(javaruntime.AnyTo[javaruntime.Collection](outerShells))
 }
-func (this *AlgorithmHull_OuterShellsExtracter) isOuter_LinearRing_List(shell *Geom_LinearRing, outerShells java.List) bool {
+func (this *AlgorithmHull_OuterShellsExtracter) isOuter_LinearRing_List(shell *Geom_LinearRing, outerShells javaruntime.List) bool {
 	for jt0 := outerShells.Iterator(); jt0.HasNext(); {
 		var outShell *Geom_LinearRing = Geom_LinearRing_fromAny(jt0.Next())
 		if this.covers_LinearRing_LinearRing(outShell, shell) {
@@ -147,5 +147,5 @@ func (this *AlgorithmHull_OuterShellsExtracter_EnvelopeAreaComparator) Compare_O
 	_ = o2
 	var a1 float64 = o1.GetEnvelopeInternal().GetArea()
 	var a2 float64 = o2.GetEnvelopeInternal().GetArea()
-	return java.Double_compare(a1, a2)
+	return javaruntime.Double_compare(a1, a2)
 }

@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"sync/atomic"
 	"unsafe"
 )
@@ -17,7 +17,7 @@ type OperationOverlayng_OverlayEdgeRing struct {
 	ringPts   []*Geom_Coordinate
 	locator   atomic.Pointer[AlgorithmLocate_IndexedPointInAreaLocator]
 	shell     *OperationOverlayng_OverlayEdgeRing
-	holes     java.List
+	holes     javaruntime.List
 }
 
 func (this *OperationOverlayng_OverlayEdgeRing) JClass_OperationOverlayng_OverlayEdgeRing() *OperationOverlayng_OverlayEdgeRing {
@@ -51,7 +51,7 @@ func OperationOverlayng_OverlayEdgeRing_new(start *OperationOverlayng_OverlayEdg
 	return this
 }
 func (this *OperationOverlayng_OverlayEdgeRing) OperationOverlayng_OverlayEdgeRing_init(start *OperationOverlayng_OverlayEdge, geometryFactory *Geom_GeometryFactory) {
-	this.holes = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	this.holes = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 
 	this.startEdge = start
 	this.ringPts = this.computeRingPts_OverlayEdge(start)
@@ -82,19 +82,19 @@ func (this *OperationOverlayng_OverlayEdgeRing) GetShell() *OperationOverlayng_O
 	return this
 }
 func (this *OperationOverlayng_OverlayEdgeRing) AddHole_OverlayEdgeRing(ring *OperationOverlayng_OverlayEdgeRing) {
-	this.holes.Add_Object(java.Ref(ring))
+	this.holes.Add_Object(javaruntime.Ref(ring))
 }
 func (this *OperationOverlayng_OverlayEdgeRing) computeRingPts_OverlayEdge(start *OperationOverlayng_OverlayEdge) []*Geom_Coordinate {
 	var edge *OperationOverlayng_OverlayEdge = start
 	var pts *Geom_CoordinateList = Geom_CoordinateList_new()
 	for jfirst := true; jfirst || (unsafe.Pointer(edge) != unsafe.Pointer(start)); jfirst = false {
 		if unsafe.Pointer(edge.GetEdgeRing()) == unsafe.Pointer(this) {
-			panic(java.Ref(Geom_TopologyException_new_String_Coordinate(java.Concat(jlit_332, java.StrOfObject(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(edge.GetCoordinate()))))), edge.GetCoordinate())))
+			panic(javaruntime.Ref(Geom_TopologyException_new_String_Coordinate(javaruntime.Concat(jlit_332, javaruntime.StrOfObject(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(edge.GetCoordinate()))))), edge.GetCoordinate())))
 		}
 		edge.AddCoordinates_CoordinateList(pts)
 		edge.SetEdgeRing_OverlayEdgeRing(this)
 		if edge.NextResult() == nil {
-			panic(java.Ref(Geom_TopologyException_new_String_Coordinate(jlit_333, edge.Dest())))
+			panic(javaruntime.Ref(Geom_TopologyException_new_String_Coordinate(jlit_333, edge.Dest())))
 		}
 		edge = edge.NextResult()
 	}
@@ -111,7 +111,7 @@ func (this *OperationOverlayng_OverlayEdgeRing) computeRing_CoordinateArr_Geomet
 func (this *OperationOverlayng_OverlayEdgeRing) getCoordinates() []*Geom_Coordinate {
 	return this.ringPts
 }
-func (this *OperationOverlayng_OverlayEdgeRing) FindEdgeRingContaining_List(erList java.List) *OperationOverlayng_OverlayEdgeRing {
+func (this *OperationOverlayng_OverlayEdgeRing) FindEdgeRingContaining_List(erList javaruntime.List) *OperationOverlayng_OverlayEdgeRing {
 	var minContainingRing *OperationOverlayng_OverlayEdgeRing = nil
 	for jt0 := erList.Iterator(); jt0.HasNext(); {
 		var edgeRing *OperationOverlayng_OverlayEdgeRing = OperationOverlayng_OverlayEdgeRing_fromAny(jt0.Next())
@@ -127,7 +127,7 @@ func (this *OperationOverlayng_OverlayEdgeRing) getLocator() AlgorithmLocate_Poi
 	if this.locator.Load() == nil {
 		this.locator.Store(AlgorithmLocate_IndexedPointInAreaLocator_new((*Geom_Geometry)(unsafe.Pointer(this.GetRing()))))
 	}
-	return java.AnyTo[AlgorithmLocate_PointOnGeometryLocator](java.Ref(this.locator.Load()))
+	return javaruntime.AnyTo[AlgorithmLocate_PointOnGeometryLocator](javaruntime.Ref(this.locator.Load()))
 }
 func (this *OperationOverlayng_OverlayEdgeRing) Locate_Coordinate(pt *Geom_Coordinate) int32 {
 	return this.getLocator().Locate_Coordinate(pt)

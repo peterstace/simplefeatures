@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -47,18 +47,18 @@ func OperationOverlayng_PrecisionReducerTest_downcast(p *Testjts_GeometryTestCas
 		return nil
 	}
 	if p.jkind_ < 283 || p.jkind_ > 283 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.overlayng.PrecisionReducerTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.overlayng.PrecisionReducerTest"))
 	}
 	return (*OperationOverlayng_PrecisionReducerTest)(unsafe.Pointer(p))
 }
-func OperationOverlayng_PrecisionReducerTest_new(name *java.String) *OperationOverlayng_PrecisionReducerTest {
+func OperationOverlayng_PrecisionReducerTest_new(name *javaruntime.String) *OperationOverlayng_PrecisionReducerTest {
 	this := &OperationOverlayng_PrecisionReducerTest{}
 	this.jkind_ = 283
 	this.JSetSelf(this)
 	this.OperationOverlayng_PrecisionReducerTest_init(name)
 	return this
 }
-func (this *OperationOverlayng_PrecisionReducerTest) OperationOverlayng_PrecisionReducerTest_init(name *java.String) {
+func (this *OperationOverlayng_PrecisionReducerTest) OperationOverlayng_PrecisionReducerTest_init(name *javaruntime.String) {
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *OperationOverlayng_PrecisionReducerTest) TestPolygonBoxEmpty() {
@@ -100,7 +100,7 @@ func (this *OperationOverlayng_PrecisionReducerTest) TestCollapsedLine() {
 func (this *OperationOverlayng_PrecisionReducerTest) TestCollapsedNodedLine() {
 	this.checkReduce_String_double_String(jlit_4194, float64(int32(1)), jlit_4195)
 }
-func (this *OperationOverlayng_PrecisionReducerTest) checkReduce_String_double_String(wkt *java.String, scaleFactor float64, wktExpected *java.String) {
+func (this *OperationOverlayng_PrecisionReducerTest) checkReduce_String_double_String(wkt *javaruntime.String, scaleFactor float64, wktExpected *javaruntime.String) {
 	var geom *Geom_Geometry = this.Read_String(wkt)
 	var expected *Geom_Geometry = this.Read_String(wktExpected)
 	var pm *Geom_PrecisionModel = Geom_PrecisionModel_new_double(scaleFactor)

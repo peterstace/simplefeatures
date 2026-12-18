@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.io.ByteOrderDataInStream
@@ -104,7 +104,7 @@ func (this *Io_ByteOrderDataInStream) ReadDouble() float64 {
 func (this *Io_ByteOrderDataInStream) read_byteArr(buf []int8) {
 	var num int32 = this.stream.Read_byteArr(buf)
 	if num < int32(len(buf)) {
-		panic(java.Ref(Io_ParseException_new_String(jlit_178)))
+		panic(javaruntime.Ref(Io_ParseException_new_String(jlit_178)))
 	}
 	this.bufLast = buf
 	this.count = (this.count + int64(num))

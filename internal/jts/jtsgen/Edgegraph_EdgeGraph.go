@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -11,7 +11,7 @@ import (
 type Edgegraph_EdgeGraph struct {
 	jkind_    int32
 	jhash_    int32
-	vertexMap java.Map
+	vertexMap javaruntime.Map
 }
 
 func (this *Edgegraph_EdgeGraph) JClass_Edgegraph_EdgeGraph() *Edgegraph_EdgeGraph { return this }
@@ -43,7 +43,7 @@ func Edgegraph_EdgeGraph_downcast(p *Edgegraph_EdgeGraph) *Edgegraph_EdgeGraph {
 		return nil
 	}
 	if p.jkind_ < 10 || p.jkind_ > 11 {
-		panic(java.ClassCastError(Edgegraph_EdgeGraph_toAny(p), "org.locationtech.jts.edgegraph.EdgeGraph"))
+		panic(javaruntime.ClassCastError(Edgegraph_EdgeGraph_toAny(p), "org.locationtech.jts.edgegraph.EdgeGraph"))
 	}
 	return (*Edgegraph_EdgeGraph)(unsafe.Pointer(p))
 }
@@ -67,7 +67,7 @@ func Edgegraph_EdgeGraph_new() *Edgegraph_EdgeGraph {
 	return this
 }
 func (this *Edgegraph_EdgeGraph) Edgegraph_EdgeGraph_init() {
-	this.vertexMap = java.AnyTo[java.Map](java.Ref(java.HashMap_new()))
+	this.vertexMap = javaruntime.AnyTo[javaruntime.Map](javaruntime.Ref(javaruntime.HashMap_new()))
 
 }
 func Edgegraph_EdgeGraph_isValidEdge(orig *Geom_Coordinate, dest *Geom_Coordinate) bool {
@@ -113,7 +113,7 @@ func (this *Edgegraph_EdgeGraph) insert_Coordinate_Coordinate_HalfEdge(orig *Geo
 	}
 	return e
 }
-func (this *Edgegraph_EdgeGraph) GetVertexEdges() java.Collection {
+func (this *Edgegraph_EdgeGraph) GetVertexEdges() javaruntime.Collection {
 	return this.vertexMap.Values()
 }
 func (this *Edgegraph_EdgeGraph) FindEdge_Coordinate_Coordinate(orig *Geom_Coordinate, dest *Geom_Coordinate) *Edgegraph_HalfEdge {

@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -47,22 +47,22 @@ func Simplify_VWSimplifierTest_downcast(p *Testjts_GeometryTestCase) *Simplify_V
 		return nil
 	}
 	if p.jkind_ < 316 || p.jkind_ > 316 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.simplify.VWSimplifierTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.simplify.VWSimplifierTest"))
 	}
 	return (*Simplify_VWSimplifierTest)(unsafe.Pointer(p))
 }
-func Simplify_VWSimplifierTest_new(name *java.String) *Simplify_VWSimplifierTest {
+func Simplify_VWSimplifierTest_new(name *javaruntime.String) *Simplify_VWSimplifierTest {
 	this := &Simplify_VWSimplifierTest{}
 	this.jkind_ = 316
 	this.JSetSelf(this)
 	this.Simplify_VWSimplifierTest_init(name)
 	return this
 }
-func (this *Simplify_VWSimplifierTest) Simplify_VWSimplifierTest_init(name *java.String) {
+func (this *Simplify_VWSimplifierTest) Simplify_VWSimplifierTest_init(name *javaruntime.String) {
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *Simplify_VWSimplifierTest) TestEmptyPolygon() {
-	var geomStr *java.String = jlit_5026
+	var geomStr *javaruntime.String = jlit_5026
 	Simplify_GeometryOperationValidator_new(Simplify_VWSimplifierResult_getResult(geomStr, float64(int32(1)))).SetExpectedResult_String(geomStr).Test()
 }
 func (this *Simplify_VWSimplifierTest) TestPolygonNoReduction() {
@@ -151,7 +151,7 @@ func Simplify_VWSimplifierResult_isInstance(o any) bool {
 	return ok
 }
 
-var Simplify_VWSimplifierResult_rdr *Io_WKTReader = java.StaticInit(func() *Io_WKTReader { return Io_WKTReader_new() })
+var Simplify_VWSimplifierResult_rdr *Io_WKTReader = javaruntime.StaticInit(func() *Io_WKTReader { return Io_WKTReader_new() })
 
 func Simplify_VWSimplifierResult_new() *Simplify_VWSimplifierResult {
 	this := &Simplify_VWSimplifierResult{}
@@ -161,7 +161,7 @@ func Simplify_VWSimplifierResult_new() *Simplify_VWSimplifierResult {
 func (this *Simplify_VWSimplifierResult) Simplify_VWSimplifierResult_init() {
 
 }
-func Simplify_VWSimplifierResult_getResult(wkt *java.String, tolerance float64) []*Geom_Geometry {
+func Simplify_VWSimplifierResult_getResult(wkt *javaruntime.String, tolerance float64) []*Geom_Geometry {
 	var ioGeom []*Geom_Geometry = make([]*Geom_Geometry, int32(2))
 	ioGeom[int32(0)] = Simplify_VWSimplifierResult_rdr.Read_String(wkt)
 	ioGeom[int32(1)] = Simplify_VWSimplifier_simplify(ioGeom[int32(0)], tolerance)

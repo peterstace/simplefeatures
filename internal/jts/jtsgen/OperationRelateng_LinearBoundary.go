@@ -3,14 +3,14 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
 // org.locationtech.jts.operation.relateng.LinearBoundary
 type OperationRelateng_LinearBoundary struct {
 	jhash_           int32
-	vertexDegree     java.Map
+	vertexDegree     javaruntime.Map
 	hasBoundary      bool
 	boundaryNodeRule Algorithm_BoundaryNodeRule
 }
@@ -40,20 +40,20 @@ func OperationRelateng_LinearBoundary_isInstance(o any) bool {
 	})
 	return ok
 }
-func OperationRelateng_LinearBoundary_new(lines java.List, bnRule Algorithm_BoundaryNodeRule) *OperationRelateng_LinearBoundary {
+func OperationRelateng_LinearBoundary_new(lines javaruntime.List, bnRule Algorithm_BoundaryNodeRule) *OperationRelateng_LinearBoundary {
 	this := &OperationRelateng_LinearBoundary{}
 	this.OperationRelateng_LinearBoundary_init(lines, bnRule)
 	return this
 }
-func (this *OperationRelateng_LinearBoundary) OperationRelateng_LinearBoundary_init(lines java.List, bnRule Algorithm_BoundaryNodeRule) {
-	this.vertexDegree = java.AnyTo[java.Map](java.Ref(java.HashMap_new()))
+func (this *OperationRelateng_LinearBoundary) OperationRelateng_LinearBoundary_init(lines javaruntime.List, bnRule Algorithm_BoundaryNodeRule) {
+	this.vertexDegree = javaruntime.AnyTo[javaruntime.Map](javaruntime.Ref(javaruntime.HashMap_new()))
 
 	this.boundaryNodeRule = bnRule
 	this.vertexDegree = OperationRelateng_LinearBoundary_computeBoundaryPoints(lines)
 	this.hasBoundary = this.checkBoundary_Map(this.vertexDegree)
 }
-func OperationRelateng_LinearBoundary_computeBoundaryPoints(lines java.List) java.Map {
-	var vertexDegree java.Map = java.AnyTo[java.Map](java.Ref(java.HashMap_new()))
+func OperationRelateng_LinearBoundary_computeBoundaryPoints(lines javaruntime.List) javaruntime.Map {
+	var vertexDegree javaruntime.Map = javaruntime.AnyTo[javaruntime.Map](javaruntime.Ref(javaruntime.HashMap_new()))
 	for jt0 := lines.Iterator(); jt0.HasNext(); {
 		var line *Geom_LineString = Geom_LineString_fromAny(jt0.Next())
 		if line.IsEmpty_impl() {
@@ -64,7 +64,7 @@ func OperationRelateng_LinearBoundary_computeBoundaryPoints(lines java.List) jav
 	}
 	return vertexDegree
 }
-func OperationRelateng_LinearBoundary_addEndpoint(p *Geom_Coordinate, degree java.Map) {
+func OperationRelateng_LinearBoundary_addEndpoint(p *Geom_Coordinate, degree javaruntime.Map) {
 	var dim int32 = int32(0)
 	if degree.ContainsKey_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(p)))) {
 		dim = (degree.Get_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(p))))).(int32)
@@ -72,7 +72,7 @@ func OperationRelateng_LinearBoundary_addEndpoint(p *Geom_Coordinate, degree jav
 	dim++
 	degree.Put_Object_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(p))), any(int32(dim)))
 }
-func (this *OperationRelateng_LinearBoundary) checkBoundary_Map(vertexDegree java.Map) bool {
+func (this *OperationRelateng_LinearBoundary) checkBoundary_Map(vertexDegree javaruntime.Map) bool {
 	for jt0 := vertexDegree.Values().Iterator(); jt0.HasNext(); {
 		var degree int32 = (jt0.Next()).(int32)
 		if this.boundaryNodeRule.IsInBoundary_int(degree) {

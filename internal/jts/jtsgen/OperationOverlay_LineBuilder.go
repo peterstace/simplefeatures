@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -13,8 +13,8 @@ type OperationOverlay_LineBuilder struct {
 	op              *OperationOverlay_OverlayOp
 	geometryFactory *Geom_GeometryFactory
 	ptLocator       *Algorithm_PointLocator
-	lineEdgesList   java.List
-	resultLineList  java.List
+	lineEdgesList   javaruntime.List
+	resultLineList  javaruntime.List
 }
 
 func (this *OperationOverlay_LineBuilder) JClass_OperationOverlay_LineBuilder() *OperationOverlay_LineBuilder {
@@ -48,14 +48,14 @@ func OperationOverlay_LineBuilder_new(op *OperationOverlay_OverlayOp, geometryFa
 	return this
 }
 func (this *OperationOverlay_LineBuilder) OperationOverlay_LineBuilder_init(op *OperationOverlay_OverlayOp, geometryFactory *Geom_GeometryFactory, ptLocator *Algorithm_PointLocator) {
-	this.lineEdgesList = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
-	this.resultLineList = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	this.lineEdgesList = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
+	this.resultLineList = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 
 	this.op = op
 	this.geometryFactory = geometryFactory
 	this.ptLocator = ptLocator
 }
-func (this *OperationOverlay_LineBuilder) Build_int(opCode int32) java.List {
+func (this *OperationOverlay_LineBuilder) Build_int(opCode int32) javaruntime.List {
 	this.findCoveredLineEdges()
 	this.collectLines_int(opCode)
 	this.buildLines_int(opCode)
@@ -63,14 +63,14 @@ func (this *OperationOverlay_LineBuilder) Build_int(opCode int32) java.List {
 }
 func (this *OperationOverlay_LineBuilder) findCoveredLineEdges() {
 	{
-		var nodeit java.Iterator = this.op.GetGraph().GetNodes().Iterator()
+		var nodeit javaruntime.Iterator = this.op.GetGraph().GetNodes().Iterator()
 		for nodeit.HasNext() {
 			var node *Geomgraph_Node = Geomgraph_Node_fromAny(nodeit.Next())
 			(Geomgraph_DirectedEdgeStar_downcast((*Geomgraph_EdgeEndStar)(unsafe.Pointer(node.GetEdges())))).FindCoveredLineEdges()
 		}
 	}
 	{
-		var it java.Iterator = this.op.GetGraph().GetEdgeEnds().Iterator()
+		var it javaruntime.Iterator = this.op.GetGraph().GetEdgeEnds().Iterator()
 		for it.HasNext() {
 			var de *Geomgraph_DirectedEdge = Geomgraph_DirectedEdge_fromAny(it.Next())
 			var e *Geomgraph_Edge = de.GetEdge_impl()
@@ -83,7 +83,7 @@ func (this *OperationOverlay_LineBuilder) findCoveredLineEdges() {
 }
 func (this *OperationOverlay_LineBuilder) collectLines_int(opCode int32) {
 	{
-		var it java.Iterator = this.op.GetGraph().GetEdgeEnds().Iterator()
+		var it javaruntime.Iterator = this.op.GetGraph().GetEdgeEnds().Iterator()
 		for it.HasNext() {
 			var de *Geomgraph_DirectedEdge = Geomgraph_DirectedEdge_fromAny(it.Next())
 			this.collectLineEdge_DirectedEdge_int_List(de, opCode, this.lineEdgesList)
@@ -91,7 +91,7 @@ func (this *OperationOverlay_LineBuilder) collectLines_int(opCode int32) {
 		}
 	}
 }
-func (this *OperationOverlay_LineBuilder) collectLineEdge_DirectedEdge_int_List(de *Geomgraph_DirectedEdge, opCode int32, edges java.List) {
+func (this *OperationOverlay_LineBuilder) collectLineEdge_DirectedEdge_int_List(de *Geomgraph_DirectedEdge, opCode int32, edges javaruntime.List) {
 	var label *Geomgraph_Label = de.GetLabel_impl()
 	var e *Geomgraph_Edge = de.GetEdge_impl()
 	if de.IsLineEdge() {
@@ -101,7 +101,7 @@ func (this *OperationOverlay_LineBuilder) collectLineEdge_DirectedEdge_int_List(
 		}
 	}
 }
-func (this *OperationOverlay_LineBuilder) collectBoundaryTouchEdge_DirectedEdge_int_List(de *Geomgraph_DirectedEdge, opCode int32, edges java.List) {
+func (this *OperationOverlay_LineBuilder) collectBoundaryTouchEdge_DirectedEdge_int_List(de *Geomgraph_DirectedEdge, opCode int32, edges javaruntime.List) {
 	var label *Geomgraph_Label = de.GetLabel_impl()
 	if de.IsLineEdge() {
 		return
@@ -123,7 +123,7 @@ func (this *OperationOverlay_LineBuilder) collectBoundaryTouchEdge_DirectedEdge_
 }
 func (this *OperationOverlay_LineBuilder) buildLines_int(opCode int32) {
 	{
-		var it java.Iterator = this.lineEdgesList.Iterator()
+		var it javaruntime.Iterator = this.lineEdgesList.Iterator()
 		for it.HasNext() {
 			var e *Geomgraph_Edge = Geomgraph_Edge_fromAny(it.Next())
 			var line *Geom_LineString = this.geometryFactory.CreateLineString_CoordinateArr(e.GetCoordinates())
@@ -132,9 +132,9 @@ func (this *OperationOverlay_LineBuilder) buildLines_int(opCode int32) {
 		}
 	}
 }
-func (this *OperationOverlay_LineBuilder) labelIsolatedLines_List(edgesList java.List) {
+func (this *OperationOverlay_LineBuilder) labelIsolatedLines_List(edgesList javaruntime.List) {
 	{
-		var it java.Iterator = edgesList.Iterator()
+		var it javaruntime.Iterator = edgesList.Iterator()
 		for it.HasNext() {
 			var e *Geomgraph_Edge = Geomgraph_Edge_fromAny(it.Next())
 			var label *Geomgraph_Label = e.GetLabel()

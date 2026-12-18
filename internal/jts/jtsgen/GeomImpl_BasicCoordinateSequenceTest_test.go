@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -37,13 +37,13 @@ func GeomImpl_BasicCoordinateSequenceTest_isInstance(o any) bool {
 	})
 	return ok
 }
-func GeomImpl_BasicCoordinateSequenceTest_new(name *java.String) *GeomImpl_BasicCoordinateSequenceTest {
+func GeomImpl_BasicCoordinateSequenceTest_new(name *javaruntime.String) *GeomImpl_BasicCoordinateSequenceTest {
 	this := &GeomImpl_BasicCoordinateSequenceTest{}
 	this.JSetSelf(this)
 	this.GeomImpl_BasicCoordinateSequenceTest_init(name)
 	return this
 }
-func (this *GeomImpl_BasicCoordinateSequenceTest) GeomImpl_BasicCoordinateSequenceTest_init(name *java.String) {
+func (this *GeomImpl_BasicCoordinateSequenceTest) GeomImpl_BasicCoordinateSequenceTest_init(name *javaruntime.String) {
 	this.TestCase.TestCase_init_String(name)
 }
 func (this *GeomImpl_BasicCoordinateSequenceTest) TestClone() {
@@ -68,7 +68,7 @@ func (this *GeomImpl_BasicCoordinateSequenceTest) TestLengthWithXYM() {
 	coords[int32(0)] = Geom_CoordinateXYM_new_double_double_double(float64(int32(1)), float64(int32(1)), float64(int32(1)))
 	coords[int32(1)] = Geom_CoordinateXYM_new_double_double_double(float64(int32(2)), float64(int32(1)), float64(int32(2)))
 	var factory *Geom_GeometryFactory = Geom_GeometryFactory_new()
-	var line *Geom_LineString = factory.CreateLineString_CoordinateArr(java.SliceCast[*Geom_Coordinate](coords))
+	var line *Geom_LineString = factory.CreateLineString_CoordinateArr(javaruntime.SliceCast[*Geom_Coordinate](coords))
 	var len_ float64 = line.GetLength_impl()
 	junit.TestCase_assertEquals_Object_Object(any(float64(1.0)), any(float64(len_)))
 }

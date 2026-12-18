@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -67,7 +67,7 @@ func Algorithm_InteriorPoint_getInteriorPoint(geom *Geom_Geometry) *Geom_Coordin
 }
 func Algorithm_InteriorPoint_dimensionNonEmpty(geom *Geom_Geometry) int32 {
 	var dimFilter *Algorithm_InteriorPoint_DimensionNonEmptyFilter = Algorithm_InteriorPoint_DimensionNonEmptyFilter_new()
-	geom.Apply_GeometryFilter(java.AnyTo[Geom_GeometryFilter](java.Ref(dimFilter)))
+	geom.Apply_GeometryFilter(javaruntime.AnyTo[Geom_GeometryFilter](javaruntime.Ref(dimFilter)))
 	return dimFilter.GetDimension()
 }
 

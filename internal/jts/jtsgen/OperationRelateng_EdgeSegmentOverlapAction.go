@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -47,7 +47,7 @@ func OperationRelateng_EdgeSegmentOverlapAction_downcast(p *IndexChain_MonotoneC
 		return nil
 	}
 	if p.jkind_ < 119 || p.jkind_ > 119 {
-		panic(java.ClassCastError(IndexChain_MonotoneChainOverlapAction_toAny(p), "org.locationtech.jts.operation.relateng.EdgeSegmentOverlapAction"))
+		panic(javaruntime.ClassCastError(IndexChain_MonotoneChainOverlapAction_toAny(p), "org.locationtech.jts.operation.relateng.EdgeSegmentOverlapAction"))
 	}
 	return (*OperationRelateng_EdgeSegmentOverlapAction)(unsafe.Pointer(p))
 }
@@ -63,7 +63,7 @@ func (this *OperationRelateng_EdgeSegmentOverlapAction) OperationRelateng_EdgeSe
 	this.si = si
 }
 func (this *OperationRelateng_EdgeSegmentOverlapAction) Overlap_MonotoneChain_int_MonotoneChain_int_impl(mc1 *IndexChain_MonotoneChain, start1 int32, mc2 *IndexChain_MonotoneChain, start2 int32) {
-	var ss1 Noding_SegmentString = java.AnyTo[Noding_SegmentString](mc1.GetContext())
-	var ss2 Noding_SegmentString = java.AnyTo[Noding_SegmentString](mc2.GetContext())
+	var ss1 Noding_SegmentString = javaruntime.AnyTo[Noding_SegmentString](mc1.GetContext())
+	var ss2 Noding_SegmentString = javaruntime.AnyTo[Noding_SegmentString](mc2.GetContext())
 	this.si.ProcessIntersections_SegmentString_int_SegmentString_int(ss1, start1, ss2, start2)
 }

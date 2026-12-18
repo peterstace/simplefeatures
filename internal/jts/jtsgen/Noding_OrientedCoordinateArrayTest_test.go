@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 )
@@ -36,13 +36,13 @@ func Noding_OrientedCoordinateArrayTest_isInstance(o any) bool {
 	})
 	return ok
 }
-func Noding_OrientedCoordinateArrayTest_new(name *java.String) *Noding_OrientedCoordinateArrayTest {
+func Noding_OrientedCoordinateArrayTest_new(name *javaruntime.String) *Noding_OrientedCoordinateArrayTest {
 	this := &Noding_OrientedCoordinateArrayTest{}
 	this.JSetSelf(this)
 	this.Noding_OrientedCoordinateArrayTest_init(name)
 	return this
 }
-func (this *Noding_OrientedCoordinateArrayTest) Noding_OrientedCoordinateArrayTest_init(name *java.String) {
+func (this *Noding_OrientedCoordinateArrayTest) Noding_OrientedCoordinateArrayTest_init(name *javaruntime.String) {
 	this.TestCase.TestCase_init_String(name)
 }
 func Noding_OrientedCoordinateArrayTest_coords(xy []float64) []*Geom_Coordinate {
@@ -69,28 +69,28 @@ func (this *Noding_OrientedCoordinateArrayTest) TestEqualsValuesConsistentWithCo
 	var pts []*Geom_Coordinate = Noding_OrientedCoordinateArrayTest_coords([]float64{float64(int32(0)), float64(int32(0)), float64(int32(1)), float64(int32(1)), float64(int32(2)), float64(int32(0))})
 	var a *Noding_OrientedCoordinateArray = Noding_OrientedCoordinateArray_new(pts)
 	var b *Noding_OrientedCoordinateArray = Noding_OrientedCoordinateArray_new(Noding_OrientedCoordinateArrayTest_coords([]float64{float64(int32(0)), float64(int32(0)), float64(int32(1)), float64(int32(1)), float64(int32(2)), float64(int32(0))}))
-	junit.TestCase_assertTrue_boolean((a.CompareTo_Object(java.Ref(b)) == int32(0)))
-	junit.TestCase_assertEquals_Object_Object(java.Ref(a), java.Ref(b))
+	junit.TestCase_assertTrue_boolean((a.CompareTo_Object(javaruntime.Ref(b)) == int32(0)))
+	junit.TestCase_assertEquals_Object_Object(javaruntime.Ref(a), javaruntime.Ref(b))
 }
 func (this *Noding_OrientedCoordinateArrayTest) TestEqualsHashCodeContract() {
 	var a *Noding_OrientedCoordinateArray = Noding_OrientedCoordinateArray_new(Noding_OrientedCoordinateArrayTest_coords([]float64{float64(int32(0)), float64(int32(0)), float64(int32(1)), float64(int32(1)), float64(int32(2)), float64(int32(0))}))
 	var b *Noding_OrientedCoordinateArray = Noding_OrientedCoordinateArray_new(Noding_OrientedCoordinateArrayTest_coords([]float64{float64(int32(0)), float64(int32(0)), float64(int32(1)), float64(int32(1)), float64(int32(2)), float64(int32(0))}))
 	junit.TestCase_assertEquals_int_int(a.HashCode(), b.HashCode())
-	var set java.Set = java.AnyTo[java.Set](java.Ref(java.HashSet_new()))
-	set.Add_Object(java.Ref(a))
-	set.Add_Object(java.Ref(b))
+	var set javaruntime.Set = javaruntime.AnyTo[javaruntime.Set](javaruntime.Ref(javaruntime.HashSet_new()))
+	set.Add_Object(javaruntime.Ref(a))
+	set.Add_Object(javaruntime.Ref(b))
 	junit.TestCase_assertEquals_int_int(int32(1), set.Size())
 }
 func (this *Noding_OrientedCoordinateArrayTest) TestEqualsHashCodeOrientationIndependent() {
 	var pts []*Geom_Coordinate = Noding_OrientedCoordinateArrayTest_coords([]float64{float64(int32(0)), float64(int32(0)), float64(int32(5)), float64(int32(1)), float64(int32(2)), float64(int32(7)), float64(int32(9)), float64(int32(3))})
 	var fwd *Noding_OrientedCoordinateArray = Noding_OrientedCoordinateArray_new(pts)
 	var rev *Noding_OrientedCoordinateArray = Noding_OrientedCoordinateArray_new(Noding_OrientedCoordinateArrayTest_reverse(pts))
-	junit.TestCase_assertTrue_boolean((fwd.CompareTo_Object(java.Ref(rev)) == int32(0)))
-	junit.TestCase_assertEquals_Object_Object(java.Ref(fwd), java.Ref(rev))
+	junit.TestCase_assertTrue_boolean((fwd.CompareTo_Object(javaruntime.Ref(rev)) == int32(0)))
+	junit.TestCase_assertEquals_Object_Object(javaruntime.Ref(fwd), javaruntime.Ref(rev))
 	junit.TestCase_assertEquals_int_int(fwd.HashCode(), rev.HashCode())
-	var set java.Set = java.AnyTo[java.Set](java.Ref(java.HashSet_new()))
-	set.Add_Object(java.Ref(fwd))
-	set.Add_Object(java.Ref(rev))
+	var set javaruntime.Set = javaruntime.AnyTo[javaruntime.Set](javaruntime.Ref(javaruntime.HashSet_new()))
+	set.Add_Object(javaruntime.Ref(fwd))
+	set.Add_Object(javaruntime.Ref(rev))
 	junit.TestCase_assertEquals_int_int(int32(1), set.Size())
 }
 func TestNoding_OrientedCoordinateArrayTest_testEqualsHashCodeContract(t *testing.T) {

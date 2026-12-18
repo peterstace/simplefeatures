@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -38,15 +38,15 @@ func OperationValid_ValidClosedRingTest_isInstance(o any) bool {
 	return ok
 }
 
-var OperationValid_ValidClosedRingTest_rdr *Io_WKTReader = java.StaticInit(func() *Io_WKTReader { return Io_WKTReader_new() })
+var OperationValid_ValidClosedRingTest_rdr *Io_WKTReader = javaruntime.StaticInit(func() *Io_WKTReader { return Io_WKTReader_new() })
 
-func OperationValid_ValidClosedRingTest_new(name *java.String) *OperationValid_ValidClosedRingTest {
+func OperationValid_ValidClosedRingTest_new(name *javaruntime.String) *OperationValid_ValidClosedRingTest {
 	this := &OperationValid_ValidClosedRingTest{}
 	this.JSetSelf(this)
 	this.OperationValid_ValidClosedRingTest_init(name)
 	return this
 }
-func (this *OperationValid_ValidClosedRingTest) OperationValid_ValidClosedRingTest_init(name *java.String) {
+func (this *OperationValid_ValidClosedRingTest) OperationValid_ValidClosedRingTest_init(name *javaruntime.String) {
 	this.TestCase.TestCase_init_String(name)
 }
 func (this *OperationValid_ValidClosedRingTest) TestBadLinearRing() {
@@ -83,18 +83,18 @@ func (this *OperationValid_ValidClosedRingTest) checkIsValid_Geometry_boolean(ge
 	var isValid bool = validator.IsValid()
 	junit.TestCase_assertTrue_boolean((isValid == expected))
 }
-func (this *OperationValid_ValidClosedRingTest) FromWKT_String(wkt *java.String) *Geom_Geometry {
+func (this *OperationValid_ValidClosedRingTest) FromWKT_String(wkt *javaruntime.String) *Geom_Geometry {
 	var jret *Geom_Geometry
 	_ = jret
 	var geom *Geom_Geometry = nil
-	java.Try(func() int {
+	javaruntime.Try(func() int {
 		{
 			geom = OperationValid_ValidClosedRingTest_rdr.Read_String(wkt)
 		}
 		return 0
 	}, func(jex any) (int, bool) {
-		if java.Exception_isInstance(jex) {
-			var ex *java.Exception = java.Exception_fromAny(jex)
+		if javaruntime.Exception_isInstance(jex) {
+			var ex *javaruntime.Exception = javaruntime.Exception_fromAny(jex)
 			{
 				ex.PrintStackTrace()
 			}

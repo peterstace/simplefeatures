@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.operation.relateng.RelateEdge
@@ -116,7 +116,7 @@ func OperationRelateng_RelateEdge_create(node *OperationRelateng_RelateNode, dir
 	}
 	return OperationRelateng_RelateEdge_new_RelateNode_Coordinate_boolean(node, dirPt, isA)
 }
-func OperationRelateng_RelateEdge_findKnownEdgeIndex(edges java.List, isA bool) int32 {
+func OperationRelateng_RelateEdge_findKnownEdgeIndex(edges javaruntime.List, isA bool) int32 {
 	{
 		var i int32 = int32(0)
 		for ; i < edges.Size(); i++ {
@@ -128,7 +128,7 @@ func OperationRelateng_RelateEdge_findKnownEdgeIndex(edges java.List, isA bool) 
 	}
 	return int32(-1)
 }
-func OperationRelateng_RelateEdge_setAreaInterior(edges java.List, isA bool) {
+func OperationRelateng_RelateEdge_setAreaInterior(edges javaruntime.List, isA bool) {
 	for jt0 := edges.Iterator(); jt0.HasNext(); {
 		var e *OperationRelateng_RelateEdge = OperationRelateng_RelateEdge_fromAny(jt0.Next())
 		e.SetAreaInterior_boolean(isA)
@@ -363,19 +363,19 @@ func (this *OperationRelateng_RelateEdge) SetAreaInterior_boolean(isA bool) {
 		this.bLocLine = int32(0)
 	}
 }
-func (this *OperationRelateng_RelateEdge) ToString() *java.String {
-	return java.Concat(Io_WKTWriter_toLineString_Coordinate_Coordinate(this.node.GetCoordinate(), this.dirPt), jlit_13, this.labelString())
+func (this *OperationRelateng_RelateEdge) ToString() *javaruntime.String {
+	return javaruntime.Concat(Io_WKTWriter_toLineString_Coordinate_Coordinate(this.node.GetCoordinate(), this.dirPt), jlit_13, this.labelString())
 }
-func (this *OperationRelateng_RelateEdge) labelString() *java.String {
-	var buf *java.StringBuilder = java.StringBuilder_new()
+func (this *OperationRelateng_RelateEdge) labelString() *javaruntime.String {
+	var buf *javaruntime.StringBuilder = javaruntime.StringBuilder_new()
 	buf.Append_String(jlit_160)
 	buf.Append_String(this.locationString_boolean(true))
 	buf.Append_String(jlit_334)
 	buf.Append_String(this.locationString_boolean(false))
 	return buf.ToString()
 }
-func (this *OperationRelateng_RelateEdge) locationString_boolean(isA bool) *java.String {
-	var buf *java.StringBuilder = java.StringBuilder_new()
+func (this *OperationRelateng_RelateEdge) locationString_boolean(isA bool) *javaruntime.String {
+	var buf *javaruntime.StringBuilder = javaruntime.StringBuilder_new()
 	buf.Append_char(Geom_Location_toLocationSymbol(this.Location_boolean_int(isA, int32(1))))
 	buf.Append_char(Geom_Location_toLocationSymbol(this.Location_boolean_int(isA, int32(0))))
 	buf.Append_char(Geom_Location_toLocationSymbol(this.Location_boolean_int(isA, int32(2))))

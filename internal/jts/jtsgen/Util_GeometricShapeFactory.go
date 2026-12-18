@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"sync/atomic"
 	"unsafe"
 )
@@ -54,7 +54,7 @@ func Util_GeometricShapeFactory_downcast(p *Util_GeometricShapeFactory) *Util_Ge
 		return nil
 	}
 	if p.jkind_ < 329 || p.jkind_ > 330 {
-		panic(java.ClassCastError(Util_GeometricShapeFactory_toAny(p), "org.locationtech.jts.util.GeometricShapeFactory"))
+		panic(javaruntime.ClassCastError(Util_GeometricShapeFactory_toAny(p), "org.locationtech.jts.util.GeometricShapeFactory"))
 	}
 	return (*Util_GeometricShapeFactory)(unsafe.Pointer(p))
 }
@@ -126,7 +126,7 @@ func (this *Util_GeometricShapeFactory) SetRotation_double(radians float64) {
 func (this *Util_GeometricShapeFactory) Rotate_Geometry(geom *Geom_Geometry) *Geom_Geometry {
 	if this.rotationAngle != float64(0.0) {
 		var trans *GeomUtil_AffineTransformation = GeomUtil_AffineTransformation_rotationInstance_double_double_double(this.rotationAngle, this.dim.GetCentre().x, this.dim.GetCentre().y)
-		geom.Apply_CoordinateSequenceFilter(java.AnyTo[Geom_CoordinateSequenceFilter](java.Ref(trans)))
+		geom.Apply_CoordinateSequenceFilter(javaruntime.AnyTo[Geom_CoordinateSequenceFilter](javaruntime.Ref(trans)))
 	}
 	return geom
 }
@@ -146,7 +146,7 @@ func (this *Util_GeometricShapeFactory) CreateRectangle() *Geom_Polygon {
 		for ; i < nSide; i++ {
 			var x float64 = (env.GetMinX() + float64(float64(i)*XsegLen))
 			var y float64 = env.GetMinY()
-			pts[java.PostInc(&ipt)] = this.Coord_double_double(x, y)
+			pts[javaruntime.PostInc(&ipt)] = this.Coord_double_double(x, y)
 		}
 	}
 	{
@@ -154,7 +154,7 @@ func (this *Util_GeometricShapeFactory) CreateRectangle() *Geom_Polygon {
 		for ; i < nSide; i++ {
 			var x float64 = env.GetMaxX()
 			var y float64 = (env.GetMinY() + float64(float64(i)*YsegLen))
-			pts[java.PostInc(&ipt)] = this.Coord_double_double(x, y)
+			pts[javaruntime.PostInc(&ipt)] = this.Coord_double_double(x, y)
 		}
 	}
 	{
@@ -162,7 +162,7 @@ func (this *Util_GeometricShapeFactory) CreateRectangle() *Geom_Polygon {
 		for ; i < nSide; i++ {
 			var x float64 = (env.GetMaxX() - float64(float64(i)*XsegLen))
 			var y float64 = env.GetMaxY()
-			pts[java.PostInc(&ipt)] = this.Coord_double_double(x, y)
+			pts[javaruntime.PostInc(&ipt)] = this.Coord_double_double(x, y)
 		}
 	}
 	{
@@ -170,10 +170,10 @@ func (this *Util_GeometricShapeFactory) CreateRectangle() *Geom_Polygon {
 		for ; i < nSide; i++ {
 			var x float64 = env.GetMinX()
 			var y float64 = (env.GetMaxY() - float64(float64(i)*YsegLen))
-			pts[java.PostInc(&ipt)] = this.Coord_double_double(x, y)
+			pts[javaruntime.PostInc(&ipt)] = this.Coord_double_double(x, y)
 		}
 	}
-	pts[java.PostInc(&ipt)] = Geom_Coordinate_new_Coordinate(pts[int32(0)])
+	pts[javaruntime.PostInc(&ipt)] = Geom_Coordinate_new_Coordinate(pts[int32(0)])
 	var ring *Geom_LinearRing = this.geomFact.CreateLinearRing_CoordinateArr(pts)
 	var poly *Geom_Polygon = this.geomFact.CreatePolygon_LinearRing(ring)
 	return Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(this.Rotate_Geometry((*Geom_Geometry)(unsafe.Pointer(poly))))))
@@ -195,7 +195,7 @@ func (this *Util_GeometricShapeFactory) CreateEllipse() *Geom_Polygon {
 			var ang float64 = float64(float64(i) * (float64(6.283185307179586) / float64(this.nPts)))
 			var x float64 = (float64(xRadius*Algorithm_Angle_cosSnap(ang)) + centreX)
 			var y float64 = (float64(yRadius*Algorithm_Angle_sinSnap(ang)) + centreY)
-			pts[java.PostInc(&iPt)] = this.Coord_double_double(x, y)
+			pts[javaruntime.PostInc(&iPt)] = this.Coord_double_double(x, y)
 		}
 	}
 	pts[iPt] = Geom_Coordinate_new_Coordinate(pts[int32(0)])
@@ -210,9 +210,9 @@ func (this *Util_GeometricShapeFactory) CreateSupercircle_double(power float64) 
 	var recipPow float64 = (float64(1.0) / power)
 	var radius float64 = (this.dim.GetMinSize() / float64(int32(2)))
 	var centre *Geom_Coordinate = this.dim.GetCentre()
-	var r4 float64 = java.Math_pow(radius, power)
+	var r4 float64 = javaruntime.Math_pow(radius, power)
 	var y0 float64 = radius
-	var xyInt float64 = java.Math_pow((r4 / float64(int32(2))), recipPow)
+	var xyInt float64 = javaruntime.Math_pow((r4 / float64(int32(2))), recipPow)
 	var nSegsInOct int32 = (this.nPts / int32(8))
 	var totPts int32 = ((nSegsInOct * int32(8)) + int32(1))
 	var pts []*Geom_Coordinate = make([]*Geom_Coordinate, totPts)
@@ -224,8 +224,8 @@ func (this *Util_GeometricShapeFactory) CreateSupercircle_double(power float64) 
 			var y float64 = y0
 			if i != int32(0) {
 				x = float64(xInc * float64(i))
-				var x4 float64 = java.Math_pow(x, power)
-				y = java.Math_pow((r4 - x4), recipPow)
+				var x4 float64 = javaruntime.Math_pow(x, power)
+				y = javaruntime.Math_pow((r4 - x4), recipPow)
 			}
 			pts[i] = this.CoordTrans_double_double_Coordinate(x, y, centre)
 			pts[((int32(2) * nSegsInOct) - i)] = this.CoordTrans_double_double_Coordinate(y, x, centre)
@@ -261,7 +261,7 @@ func (this *Util_GeometricShapeFactory) CreateArc_double_double(startAng float64
 			var ang float64 = (startAng + float64(float64(i)*angInc))
 			var x float64 = (float64(xRadius*Algorithm_Angle_cosSnap(ang)) + centreX)
 			var y float64 = (float64(yRadius*Algorithm_Angle_sinSnap(ang)) + centreY)
-			pts[java.PostInc(&iPt)] = this.Coord_double_double(x, y)
+			pts[javaruntime.PostInc(&iPt)] = this.Coord_double_double(x, y)
 		}
 	}
 	var line *Geom_LineString = this.geomFact.CreateLineString_CoordinateArr(pts)
@@ -280,17 +280,17 @@ func (this *Util_GeometricShapeFactory) CreateArcPolygon_double_double(startAng 
 	var angInc float64 = (angSize / float64((this.nPts - int32(1))))
 	var pts []*Geom_Coordinate = make([]*Geom_Coordinate, (this.nPts + int32(2)))
 	var iPt int32 = int32(0)
-	pts[java.PostInc(&iPt)] = this.Coord_double_double(centreX, centreY)
+	pts[javaruntime.PostInc(&iPt)] = this.Coord_double_double(centreX, centreY)
 	{
 		var i int32 = int32(0)
 		for ; i < this.nPts; i++ {
 			var ang float64 = (startAng + float64(angInc*float64(i)))
 			var x float64 = (float64(xRadius*Algorithm_Angle_cosSnap(ang)) + centreX)
 			var y float64 = (float64(yRadius*Algorithm_Angle_sinSnap(ang)) + centreY)
-			pts[java.PostInc(&iPt)] = this.Coord_double_double(x, y)
+			pts[javaruntime.PostInc(&iPt)] = this.Coord_double_double(x, y)
 		}
 	}
-	pts[java.PostInc(&iPt)] = this.Coord_double_double(centreX, centreY)
+	pts[javaruntime.PostInc(&iPt)] = this.Coord_double_double(centreX, centreY)
 	var ring *Geom_LinearRing = this.geomFact.CreateLinearRing_CoordinateArr(pts)
 	var poly *Geom_Polygon = this.geomFact.CreatePolygon_LinearRing(ring)
 	return Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(this.Rotate_Geometry((*Geom_Geometry)(unsafe.Pointer(poly))))))
@@ -366,7 +366,7 @@ func (this *Util_GeometricShapeFactory_Dimensions) SetSize_double(size float64) 
 	this.width = size
 }
 func (this *Util_GeometricShapeFactory_Dimensions) GetMinSize() float64 {
-	return java.Math_min_double_double(this.width, this.height)
+	return javaruntime.Math_min_double_double(this.width, this.height)
 }
 func (this *Util_GeometricShapeFactory_Dimensions) SetWidth_double(width float64) {
 	this.width = width

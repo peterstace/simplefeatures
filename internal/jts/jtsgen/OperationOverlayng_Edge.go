@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -145,29 +145,29 @@ func OperationOverlayng_Edge_isHoleMerged(geomIndex int32, edge1 *OperationOverl
 	var isShellMerged bool = (isShell1 || isShell2)
 	return (!isShellMerged)
 }
-func OperationOverlayng_Edge_toStringPts(pts []*Geom_Coordinate) *java.String {
+func OperationOverlayng_Edge_toStringPts(pts []*Geom_Coordinate) *javaruntime.String {
 	var orig *Geom_Coordinate = pts[int32(0)]
 	var dest *Geom_Coordinate = pts[(int32(len(pts)) - int32(1))]
-	var dirPtStr *java.String = func() *java.String {
+	var dirPtStr *javaruntime.String = func() *javaruntime.String {
 		if int32(len(pts)) > int32(2) {
-			return java.Concat(jlit_47, Io_WKTWriter_format_Coordinate(pts[int32(1)]))
+			return javaruntime.Concat(jlit_47, Io_WKTWriter_format_Coordinate(pts[int32(1)]))
 		}
 		return jlit_141
 	}()
-	var ptsStr *java.String = java.Concat(Io_WKTWriter_format_Coordinate(orig), dirPtStr, jlit_313, Io_WKTWriter_format_Coordinate(dest))
+	var ptsStr *javaruntime.String = javaruntime.Concat(Io_WKTWriter_format_Coordinate(orig), dirPtStr, jlit_313, Io_WKTWriter_format_Coordinate(dest))
 	return ptsStr
 }
-func OperationOverlayng_Edge_infoString(index int32, dim int32, isHole bool, depthDelta int32) *java.String {
-	return java.Concat((func() *java.String {
+func OperationOverlayng_Edge_infoString(index int32, dim int32, isHole bool, depthDelta int32) *javaruntime.String {
+	return javaruntime.Concat((func() *javaruntime.String {
 		if index == int32(0) {
 			return jlit_160
 		}
 		return jlit_314
-	}()), java.StrOfChar(OperationOverlayng_OverlayLabel_dimensionSymbol(dim)), OperationOverlayng_Edge_ringRoleSymbol(dim, isHole), java.Integer_toString_int(depthDelta))
+	}()), javaruntime.StrOfChar(OperationOverlayng_OverlayLabel_dimensionSymbol(dim)), OperationOverlayng_Edge_ringRoleSymbol(dim, isHole), javaruntime.Integer_toString_int(depthDelta))
 }
-func OperationOverlayng_Edge_ringRoleSymbol(dim int32, isHole bool) *java.String {
+func OperationOverlayng_Edge_ringRoleSymbol(dim int32, isHole bool) *javaruntime.String {
 	if OperationOverlayng_Edge_hasAreaParent(dim) {
-		return java.Concat(jlit_141, java.StrOfChar(OperationOverlayng_OverlayLabel_ringRoleSymbol(isHole)))
+		return javaruntime.Concat(jlit_141, javaruntime.StrOfChar(OperationOverlayng_OverlayLabel_ringRoleSymbol(isHole)))
 	}
 	return jlit_141
 }
@@ -186,7 +186,7 @@ func (this *OperationOverlayng_Edge) Size() int32 {
 func (this *OperationOverlayng_Edge) Direction() bool {
 	var pts []*Geom_Coordinate = this.GetCoordinates()
 	if int32(len(pts)) < int32(2) {
-		panic(java.Ref(java.IllegalStateException_new_String(jlit_315)))
+		panic(javaruntime.Ref(javaruntime.IllegalStateException_new_String(jlit_315)))
 	}
 	var p0 *Geom_Coordinate = pts[int32(0)]
 	var p1 *Geom_Coordinate = pts[int32(1)]
@@ -204,7 +204,7 @@ func (this *OperationOverlayng_Edge) Direction() bool {
 		}
 	}
 	if cmp == int32(0) {
-		panic(java.Ref(java.IllegalStateException_new_String(jlit_316)))
+		panic(javaruntime.Ref(javaruntime.IllegalStateException_new_String(jlit_316)))
 	}
 	return (cmp == int32(-1))
 }
@@ -259,12 +259,12 @@ func (this *OperationOverlayng_Edge) Merge_Edge(edge *OperationOverlayng_Edge) {
 	this.aDepthDelta = (this.aDepthDelta + (flipFactor * edge.aDepthDelta))
 	this.bDepthDelta = (this.bDepthDelta + (flipFactor * edge.bDepthDelta))
 }
-func (this *OperationOverlayng_Edge) ToString() *java.String {
-	var ptsStr *java.String = OperationOverlayng_Edge_toStringPts(this.pts)
-	var aInfo *java.String = OperationOverlayng_Edge_infoString(int32(0), this.aDim, this.aIsHole, this.aDepthDelta)
-	var bInfo *java.String = OperationOverlayng_Edge_infoString(int32(1), this.bDim, this.bIsHole, this.bDepthDelta)
-	return java.Concat(jlit_317, ptsStr, jlit_318, aInfo, jlit_127, bInfo)
+func (this *OperationOverlayng_Edge) ToString() *javaruntime.String {
+	var ptsStr *javaruntime.String = OperationOverlayng_Edge_toStringPts(this.pts)
+	var aInfo *javaruntime.String = OperationOverlayng_Edge_infoString(int32(0), this.aDim, this.aIsHole, this.aDepthDelta)
+	var bInfo *javaruntime.String = OperationOverlayng_Edge_infoString(int32(1), this.bDim, this.bIsHole, this.bDepthDelta)
+	return javaruntime.Concat(jlit_317, ptsStr, jlit_318, aInfo, jlit_127, bInfo)
 }
-func (this *OperationOverlayng_Edge) ToLineString() *java.String {
+func (this *OperationOverlayng_Edge) ToLineString() *javaruntime.String {
 	return Io_WKTWriter_toLineString_CoordinateArr(this.pts)
 }

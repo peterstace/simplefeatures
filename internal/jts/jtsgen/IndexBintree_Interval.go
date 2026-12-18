@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.index.bintree.Interval
@@ -105,6 +105,6 @@ func (this *IndexBintree_Interval) Contains_double_double(min_ float64, max_ flo
 func (this *IndexBintree_Interval) Contains_double(p float64) bool {
 	return ((p >= this.min) && (p <= this.max))
 }
-func (this *IndexBintree_Interval) ToString() *java.String {
-	return java.Concat(jlit_166, java.StrOfDouble(this.min), jlit_47, java.StrOfDouble(this.max), jlit_66)
+func (this *IndexBintree_Interval) ToString() *javaruntime.String {
+	return javaruntime.Concat(jlit_166, javaruntime.StrOfDouble(this.min), jlit_47, javaruntime.StrOfDouble(this.max), jlit_66)
 }

@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -83,7 +83,7 @@ func OperationOverlayng_MaximalEdgeRing_linkResultAreaMaxRingAtNode(nodeEdge *Op
 		currOut = currOut.ONextOE()
 	}
 	if state == int32(2) {
-		panic(java.Ref(Geom_TopologyException_new_String_Coordinate(jlit_323, nodeEdge.GetCoordinate())))
+		panic(javaruntime.Ref(Geom_TopologyException_new_String_Coordinate(jlit_323, nodeEdge.GetCoordinate())))
 	}
 }
 func OperationOverlayng_MaximalEdgeRing_linkMinRingEdgesAtNode(nodeEdge *OperationOverlayng_OverlayEdge, maxRing *OperationOverlayng_MaximalEdgeRing) {
@@ -102,7 +102,7 @@ func OperationOverlayng_MaximalEdgeRing_linkMinRingEdgesAtNode(nodeEdge *Operati
 		currOut = currOut.ONextOE()
 	}
 	if currMaxRingOut != nil {
-		panic(java.Ref(Geom_TopologyException_new_String_Coordinate(jlit_324, nodeEdge.GetCoordinate())))
+		panic(javaruntime.Ref(Geom_TopologyException_new_String_Coordinate(jlit_324, nodeEdge.GetCoordinate())))
 	}
 }
 func OperationOverlayng_MaximalEdgeRing_isAlreadyLinked(edge *OperationOverlayng_OverlayEdge, maxRing *OperationOverlayng_MaximalEdgeRing) bool {
@@ -127,26 +127,26 @@ func (this *OperationOverlayng_MaximalEdgeRing) attachEdges_OverlayEdge(startEdg
 	var edge *OperationOverlayng_OverlayEdge = startEdge
 	for jfirst := true; jfirst || (unsafe.Pointer(edge) != unsafe.Pointer(startEdge)); jfirst = false {
 		if edge == nil {
-			panic(java.Ref(Geom_TopologyException_new_String(jlit_325)))
+			panic(javaruntime.Ref(Geom_TopologyException_new_String(jlit_325)))
 		}
 		if unsafe.Pointer(edge.GetEdgeRingMax()) == unsafe.Pointer(this) {
-			panic(java.Ref(Geom_TopologyException_new_String_Coordinate(java.Concat(jlit_326, java.StrOfObject(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(edge.GetCoordinate()))))), edge.GetCoordinate())))
+			panic(javaruntime.Ref(Geom_TopologyException_new_String_Coordinate(javaruntime.Concat(jlit_326, javaruntime.StrOfObject(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(edge.GetCoordinate()))))), edge.GetCoordinate())))
 		}
 		if edge.NextResultMax() == nil {
-			panic(java.Ref(Geom_TopologyException_new_String_Coordinate(jlit_327, edge.Dest())))
+			panic(javaruntime.Ref(Geom_TopologyException_new_String_Coordinate(jlit_327, edge.Dest())))
 		}
 		edge.SetEdgeRingMax_MaximalEdgeRing(this)
 		edge = edge.NextResultMax()
 	}
 }
-func (this *OperationOverlayng_MaximalEdgeRing) BuildMinimalRings_GeometryFactory(geometryFactory *Geom_GeometryFactory) java.List {
+func (this *OperationOverlayng_MaximalEdgeRing) BuildMinimalRings_GeometryFactory(geometryFactory *Geom_GeometryFactory) javaruntime.List {
 	this.linkMinimalRings()
-	var minEdgeRings java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	var minEdgeRings javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	var e *OperationOverlayng_OverlayEdge = this.startEdge
 	for jfirst := true; jfirst || (unsafe.Pointer(e) != unsafe.Pointer(this.startEdge)); jfirst = false {
 		if e.GetEdgeRing() == nil {
 			var minEr *OperationOverlayng_OverlayEdgeRing = OperationOverlayng_OverlayEdgeRing_new(e, geometryFactory)
-			minEdgeRings.Add_Object(java.Ref(minEr))
+			minEdgeRings.Add_Object(javaruntime.Ref(minEr))
 		}
 		e = e.NextResultMax()
 	}
@@ -159,7 +159,7 @@ func (this *OperationOverlayng_MaximalEdgeRing) linkMinimalRings() {
 		e = e.NextResultMax()
 	}
 }
-func (this *OperationOverlayng_MaximalEdgeRing) ToString() *java.String {
+func (this *OperationOverlayng_MaximalEdgeRing) ToString() *javaruntime.String {
 	var pts []*Geom_Coordinate = this.getCoordinates()
 	return Io_WKTWriter_toLineString_CoordinateArr(pts)
 }

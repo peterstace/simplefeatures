@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -12,7 +12,7 @@ type OperationOverlay_PointBuilder struct {
 	jhash_          int32
 	op              *OperationOverlay_OverlayOp
 	geometryFactory *Geom_GeometryFactory
-	resultPointList java.List
+	resultPointList javaruntime.List
 }
 
 func (this *OperationOverlay_PointBuilder) JClass_OperationOverlay_PointBuilder() *OperationOverlay_PointBuilder {
@@ -46,18 +46,18 @@ func OperationOverlay_PointBuilder_new(op *OperationOverlay_OverlayOp, geometryF
 	return this
 }
 func (this *OperationOverlay_PointBuilder) OperationOverlay_PointBuilder_init(op *OperationOverlay_OverlayOp, geometryFactory *Geom_GeometryFactory, ptLocator *Algorithm_PointLocator) {
-	this.resultPointList = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	this.resultPointList = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 
 	this.op = op
 	this.geometryFactory = geometryFactory
 }
-func (this *OperationOverlay_PointBuilder) Build_int(opCode int32) java.List {
+func (this *OperationOverlay_PointBuilder) Build_int(opCode int32) javaruntime.List {
 	this.extractNonCoveredResultNodes_int(opCode)
 	return this.resultPointList
 }
 func (this *OperationOverlay_PointBuilder) extractNonCoveredResultNodes_int(opCode int32) {
 	{
-		var nodeit java.Iterator = this.op.GetGraph().GetNodes().Iterator()
+		var nodeit javaruntime.Iterator = this.op.GetGraph().GetNodes().Iterator()
 		for nodeit.HasNext() {
 			var n *Geomgraph_Node = Geomgraph_Node_fromAny(nodeit.Next())
 			if n.IsInResult() {

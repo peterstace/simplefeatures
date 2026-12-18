@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -47,18 +47,18 @@ func Geom_GeometryCompareToTest_downcast(p *Testjts_GeometryTestCase) *Geom_Geom
 		return nil
 	}
 	if p.jkind_ < 234 || p.jkind_ > 234 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.geom.GeometryCompareToTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.geom.GeometryCompareToTest"))
 	}
 	return (*Geom_GeometryCompareToTest)(unsafe.Pointer(p))
 }
-func Geom_GeometryCompareToTest_new(name *java.String) *Geom_GeometryCompareToTest {
+func Geom_GeometryCompareToTest_new(name *javaruntime.String) *Geom_GeometryCompareToTest {
 	this := &Geom_GeometryCompareToTest{}
 	this.jkind_ = 234
 	this.JSetSelf(this)
 	this.Geom_GeometryCompareToTest_init(name)
 	return this
 }
-func (this *Geom_GeometryCompareToTest) Geom_GeometryCompareToTest_init(name *java.String) {
+func (this *Geom_GeometryCompareToTest) Geom_GeometryCompareToTest_init(name *javaruntime.String) {
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *Geom_GeometryCompareToTest) TestPoints() {
@@ -87,7 +87,7 @@ func (this *Geom_GeometryCompareToTest) TestOrdering() {
 	this.checkCompareTo_int_String_String(int32(-1), Testjts_GeometryTestData_WKT_POLY, Testjts_GeometryTestData_WKT_MULTIPOLYGON)
 	this.checkCompareTo_int_String_String(int32(-1), Testjts_GeometryTestData_WKT_MULTIPOLYGON, Testjts_GeometryTestData_WKT_GC)
 }
-func (this *Geom_GeometryCompareToTest) checkCompareTo_int_String_String(compExpected int32, wkt1 *java.String, wkt2 *java.String) {
+func (this *Geom_GeometryCompareToTest) checkCompareTo_int_String_String(compExpected int32, wkt1 *javaruntime.String, wkt2 *javaruntime.String) {
 	var g1 *Geom_Geometry = this.Read_String(wkt1)
 	var g2 *Geom_Geometry = this.Read_String(wkt2)
 	var comp int32 = g1.CompareTo_Object(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(g2))))

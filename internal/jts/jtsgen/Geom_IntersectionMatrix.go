@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.geom.IntersectionMatrix
@@ -44,15 +44,15 @@ func Geom_IntersectionMatrix_new() *Geom_IntersectionMatrix {
 }
 func (this *Geom_IntersectionMatrix) Geom_IntersectionMatrix_init() {
 
-	this.matrix = java.NewArray2[int32](int32(3), int32(3))
+	this.matrix = javaruntime.NewArray2[int32](int32(3), int32(3))
 	this.SetAll_int(int32(-1))
 }
-func Geom_IntersectionMatrix_new_String(elements *java.String) *Geom_IntersectionMatrix {
+func Geom_IntersectionMatrix_new_String(elements *javaruntime.String) *Geom_IntersectionMatrix {
 	this := &Geom_IntersectionMatrix{}
 	this.Geom_IntersectionMatrix_init_String(elements)
 	return this
 }
-func (this *Geom_IntersectionMatrix) Geom_IntersectionMatrix_init_String(elements *java.String) {
+func (this *Geom_IntersectionMatrix) Geom_IntersectionMatrix_init_String(elements *javaruntime.String) {
 	this.Geom_IntersectionMatrix_init()
 	this.Set_String(elements)
 }
@@ -73,7 +73,7 @@ func (this *Geom_IntersectionMatrix) Geom_IntersectionMatrix_init_IntersectionMa
 	this.matrix[int32(2)][int32(1)] = other.matrix[int32(2)][int32(1)]
 	this.matrix[int32(2)][int32(2)] = other.matrix[int32(2)][int32(2)]
 }
-func Geom_IntersectionMatrix_transpose(im *java.String) *java.String {
+func Geom_IntersectionMatrix_transpose(im *javaruntime.String) *javaruntime.String {
 	var trans []uint16 = make([]uint16, int32(9))
 	trans[int32(0)] = im.CharAt_int(int32(0))
 	trans[int32(1)] = im.CharAt_int(int32(3))
@@ -84,7 +84,7 @@ func Geom_IntersectionMatrix_transpose(im *java.String) *java.String {
 	trans[int32(6)] = im.CharAt_int(int32(2))
 	trans[int32(7)] = im.CharAt_int(int32(5))
 	trans[int32(8)] = im.CharAt_int(int32(8))
-	return java.String_new_charArr(trans)
+	return javaruntime.String_new_charArr(trans)
 }
 func Geom_IntersectionMatrix_isTrue(actualDimensionValue int32) bool {
 	if (actualDimensionValue >= int32(0)) || (actualDimensionValue == int32(-2)) {
@@ -113,7 +113,7 @@ func Geom_IntersectionMatrix_matches_int_char(actualDimensionValue int32, requir
 	}
 	return false
 }
-func Geom_IntersectionMatrix_matches_String_String(actualDimensionSymbols *java.String, requiredDimensionSymbols *java.String) bool {
+func Geom_IntersectionMatrix_matches_String_String(actualDimensionSymbols *javaruntime.String, requiredDimensionSymbols *javaruntime.String) bool {
 	var m *Geom_IntersectionMatrix = Geom_IntersectionMatrix_new_String(actualDimensionSymbols)
 	return m.Matches_String(requiredDimensionSymbols)
 }
@@ -133,7 +133,7 @@ func (this *Geom_IntersectionMatrix) Add_IntersectionMatrix(im *Geom_Intersectio
 func (this *Geom_IntersectionMatrix) Set_int_int_int(row int32, column int32, dimensionValue int32) {
 	this.matrix[row][column] = dimensionValue
 }
-func (this *Geom_IntersectionMatrix) Set_String(dimensionSymbols *java.String) {
+func (this *Geom_IntersectionMatrix) Set_String(dimensionSymbols *javaruntime.String) {
 	{
 		var i int32 = int32(0)
 		for ; i < dimensionSymbols.Length(); i++ {
@@ -153,7 +153,7 @@ func (this *Geom_IntersectionMatrix) SetAtLeastIfValid_int_int_int(row int32, co
 		this.SetAtLeast_int_int_int(row, column, minimumDimensionValue)
 	}
 }
-func (this *Geom_IntersectionMatrix) SetAtLeast_String(minimumDimensionSymbols *java.String) {
+func (this *Geom_IntersectionMatrix) SetAtLeast_String(minimumDimensionSymbols *javaruntime.String) {
 	{
 		var i int32 = int32(0)
 		for ; i < minimumDimensionSymbols.Length(); i++ {
@@ -235,9 +235,9 @@ func (this *Geom_IntersectionMatrix) IsOverlaps_int_int(dimensionOfGeometryA int
 	}
 	return false
 }
-func (this *Geom_IntersectionMatrix) Matches_String(pattern *java.String) bool {
+func (this *Geom_IntersectionMatrix) Matches_String(pattern *javaruntime.String) bool {
 	if pattern.Length() != int32(9) {
-		panic(java.Ref(java.IllegalArgumentException_new_String(java.Concat(jlit_83, pattern))))
+		panic(javaruntime.Ref(javaruntime.IllegalArgumentException_new_String(javaruntime.Concat(jlit_83, pattern))))
 	}
 	{
 		var ai int32 = int32(0)
@@ -266,8 +266,8 @@ func (this *Geom_IntersectionMatrix) Transpose() *Geom_IntersectionMatrix {
 	this.matrix[int32(1)][int32(2)] = temp
 	return this
 }
-func (this *Geom_IntersectionMatrix) ToString() *java.String {
-	var builder *java.StringBuilder = java.StringBuilder_new_String(jlit_84)
+func (this *Geom_IntersectionMatrix) ToString() *javaruntime.String {
+	var builder *javaruntime.StringBuilder = javaruntime.StringBuilder_new_String(jlit_84)
 	{
 		var ai int32 = int32(0)
 		for ; ai < int32(3); ai++ {

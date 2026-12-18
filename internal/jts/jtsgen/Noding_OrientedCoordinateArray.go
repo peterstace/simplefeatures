@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -113,10 +113,10 @@ func (this *Noding_OrientedCoordinateArray) CompareTo_Object(o1 any) int32 {
 	return comp
 }
 func (this *Noding_OrientedCoordinateArray) Equals_Object(o any) bool {
-	if java.Same(java.Ref(this), o) {
+	if javaruntime.Same(javaruntime.Ref(this), o) {
 		return true
 	}
-	if (o == nil) || (java.ObjectImpl_GetClass(java.Ref(this)) != java.Object_GetClass(o)) {
+	if (o == nil) || (javaruntime.ObjectImpl_GetClass(javaruntime.Ref(this)) != javaruntime.Object_GetClass(o)) {
 		return false
 	}
 	return (this.CompareTo_Object(o) == int32(0))

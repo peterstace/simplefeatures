@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -43,7 +43,7 @@ func Edgegraph_HalfEdge_downcast(p *Edgegraph_HalfEdge) *Edgegraph_HalfEdge {
 		return nil
 	}
 	if p.jkind_ < 12 || p.jkind_ > 15 {
-		panic(java.ClassCastError(Edgegraph_HalfEdge_toAny(p), "org.locationtech.jts.edgegraph.HalfEdge"))
+		panic(javaruntime.ClassCastError(Edgegraph_HalfEdge_toAny(p), "org.locationtech.jts.edgegraph.HalfEdge"))
 	}
 	return (*Edgegraph_HalfEdge)(unsafe.Pointer(p))
 }
@@ -212,18 +212,18 @@ func (this *Edgegraph_HalfEdge) CompareAngularDirection_HalfEdge(e *Edgegraph_Ha
 	var dir2 *Geom_Coordinate = e.DirectionPt()
 	return Algorithm_Orientation_index(e.orig, dir2, dir1)
 }
-func (this *Edgegraph_HalfEdge) ToString_impl() *java.String {
-	return java.Concat(jlit_46, java.StrOfDouble(this.orig.x), jlit_2, java.StrOfDouble(this.orig.y), jlit_47, java.StrOfDouble(this.sym.orig.x), jlit_2, java.StrOfDouble(this.sym.orig.y), jlit_48)
+func (this *Edgegraph_HalfEdge) ToString_impl() *javaruntime.String {
+	return javaruntime.Concat(jlit_46, javaruntime.StrOfDouble(this.orig.x), jlit_2, javaruntime.StrOfDouble(this.orig.y), jlit_47, javaruntime.StrOfDouble(this.sym.orig.x), jlit_2, javaruntime.StrOfDouble(this.sym.orig.y), jlit_48)
 }
-func (this *Edgegraph_HalfEdge) ToStringNode() *java.String {
+func (this *Edgegraph_HalfEdge) ToStringNode() *javaruntime.String {
 	var orig *Geom_Coordinate = this.Orig()
 	var dest *Geom_Coordinate = this.Dest()
 	_ = dest
-	var sb *java.StringBuilder = java.StringBuilder_new()
-	sb.Append_String(java.Concat(jlit_49, Io_WKTWriter_format_Coordinate(orig), jlit_50))
+	var sb *javaruntime.StringBuilder = javaruntime.StringBuilder_new()
+	sb.Append_String(javaruntime.Concat(jlit_49, Io_WKTWriter_format_Coordinate(orig), jlit_50))
 	var e *Edgegraph_HalfEdge = this
 	for jfirst := true; jfirst || (unsafe.Pointer(e) != unsafe.Pointer(this)); jfirst = false {
-		sb.Append_String(java.Concat(jlit_51, java.StrOfObject(Edgegraph_HalfEdge_toAny((*Edgegraph_HalfEdge)(unsafe.Pointer(e))))))
+		sb.Append_String(javaruntime.Concat(jlit_51, javaruntime.StrOfObject(Edgegraph_HalfEdge_toAny((*Edgegraph_HalfEdge)(unsafe.Pointer(e))))))
 		sb.Append_String(jlit_52)
 		e = e.ONext()
 	}
@@ -255,7 +255,7 @@ func (this *Edgegraph_HalfEdge) DirectionPt() *Geom_Coordinate {
 	}
 	return this.DirectionPt_impl()
 }
-func (this *Edgegraph_HalfEdge) ToString() *java.String {
+func (this *Edgegraph_HalfEdge) ToString() *javaruntime.String {
 	switch this.jkind_ {
 	case 15:
 		return (*OperationOverlayng_OverlayEdge)(unsafe.Pointer(this)).ToString_impl()

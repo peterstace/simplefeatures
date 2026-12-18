@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -47,94 +47,94 @@ func OperationRelateng_RelateNGBoundaryNodeRuleTest_downcast(p *Testjts_Geometry
 		return nil
 	}
 	if p.jkind_ < 295 || p.jkind_ > 295 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.relateng.RelateNGBoundaryNodeRuleTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.relateng.RelateNGBoundaryNodeRuleTest"))
 	}
 	return (*OperationRelateng_RelateNGBoundaryNodeRuleTest)(unsafe.Pointer(p))
 }
-func OperationRelateng_RelateNGBoundaryNodeRuleTest_new(name *java.String) *OperationRelateng_RelateNGBoundaryNodeRuleTest {
+func OperationRelateng_RelateNGBoundaryNodeRuleTest_new(name *javaruntime.String) *OperationRelateng_RelateNGBoundaryNodeRuleTest {
 	this := &OperationRelateng_RelateNGBoundaryNodeRuleTest{}
 	this.jkind_ = 295
 	this.JSetSelf(this)
 	this.OperationRelateng_RelateNGBoundaryNodeRuleTest_init(name)
 	return this
 }
-func (this *OperationRelateng_RelateNGBoundaryNodeRuleTest) OperationRelateng_RelateNGBoundaryNodeRuleTest_init(name *java.String) {
+func (this *OperationRelateng_RelateNGBoundaryNodeRuleTest) OperationRelateng_RelateNGBoundaryNodeRuleTest_init(name *javaruntime.String) {
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *OperationRelateng_RelateNGBoundaryNodeRuleTest) TestMultiLineStringSelfIntTouchAtEndpoint() {
-	var a *java.String = jlit_4345
-	var b *java.String = jlit_4346
+	var a *javaruntime.String = jlit_4345
+	var b *javaruntime.String = jlit_4346
 	this.RunRelate_String_String_BoundaryNodeRule_String(a, b, Algorithm_BoundaryNodeRule_ENDPOINT_BOUNDARY_RULE, jlit_4347)
 }
 func (this *OperationRelateng_RelateNGBoundaryNodeRuleTest) TestLineStringSelfIntTouchAtEndpoint() {
-	var a *java.String = jlit_4348
-	var b *java.String = jlit_4346
+	var a *javaruntime.String = jlit_4348
+	var b *javaruntime.String = jlit_4346
 	this.RunRelate_String_String_BoundaryNodeRule_String(a, b, Algorithm_BoundaryNodeRule_OGC_SFS_BOUNDARY_RULE, jlit_4349)
 	this.RunRelate_String_String_BoundaryNodeRule_String(a, b, Algorithm_BoundaryNodeRule_ENDPOINT_BOUNDARY_RULE, jlit_4349)
 }
 func (this *OperationRelateng_RelateNGBoundaryNodeRuleTest) TestMultiLineStringTouchAtEndpoint() {
-	var a *java.String = jlit_3073
-	var b *java.String = jlit_4350
+	var a *javaruntime.String = jlit_3073
+	var b *javaruntime.String = jlit_4350
 	this.RunRelate_String_String_BoundaryNodeRule_String(a, b, Algorithm_BoundaryNodeRule_OGC_SFS_BOUNDARY_RULE, jlit_4349)
 	this.RunRelate_String_String_BoundaryNodeRule_String(a, b, Algorithm_BoundaryNodeRule_ENDPOINT_BOUNDARY_RULE, jlit_4347)
 	this.RunRelate_String_String_BoundaryNodeRule_String(a, b, Algorithm_BoundaryNodeRule_MONOVALENT_ENDPOINT_BOUNDARY_RULE, jlit_4349)
 	this.RunRelate_String_String_BoundaryNodeRule_String(a, b, Algorithm_BoundaryNodeRule_MULTIVALENT_ENDPOINT_BOUNDARY_RULE, jlit_4422)
 }
 func (this *OperationRelateng_RelateNGBoundaryNodeRuleTest) TestMultiLineStringClosedTouchAtEndpoint() {
-	var a *java.String = jlit_4423
-	var b *java.String = jlit_4350
+	var a *javaruntime.String = jlit_4423
+	var b *javaruntime.String = jlit_4350
 	this.RunRelate_String_String_BoundaryNodeRule_String(a, b, Algorithm_BoundaryNodeRule_OGC_SFS_BOUNDARY_RULE, jlit_4355)
 	this.RunRelate_String_String_BoundaryNodeRule_String(a, b, Algorithm_BoundaryNodeRule_ENDPOINT_BOUNDARY_RULE, jlit_4347)
 	this.RunRelate_String_String_BoundaryNodeRule_String(a, b, Algorithm_BoundaryNodeRule_MONOVALENT_ENDPOINT_BOUNDARY_RULE, jlit_4355)
 	this.RunRelate_String_String_BoundaryNodeRule_String(a, b, Algorithm_BoundaryNodeRule_MULTIVALENT_ENDPOINT_BOUNDARY_RULE, jlit_4424)
 }
 func (this *OperationRelateng_RelateNGBoundaryNodeRuleTest) TestLineRingTouchAtEndpoints() {
-	var a *java.String = jlit_4351
-	var b *java.String = jlit_4352
+	var a *javaruntime.String = jlit_4351
+	var b *javaruntime.String = jlit_4352
 	this.RunRelate_String_String_BoundaryNodeRule_String(a, b, Algorithm_BoundaryNodeRule_OGC_SFS_BOUNDARY_RULE, jlit_4355)
 	this.RunRelate_String_String_BoundaryNodeRule_String(a, b, Algorithm_BoundaryNodeRule_ENDPOINT_BOUNDARY_RULE, jlit_4425)
 	this.RunRelate_String_String_BoundaryNodeRule_String(a, b, Algorithm_BoundaryNodeRule_MONOVALENT_ENDPOINT_BOUNDARY_RULE, jlit_4355)
 	this.RunRelate_String_String_BoundaryNodeRule_String(a, b, Algorithm_BoundaryNodeRule_MULTIVALENT_ENDPOINT_BOUNDARY_RULE, jlit_4422)
 }
 func (this *OperationRelateng_RelateNGBoundaryNodeRuleTest) TestLineRingTouchAtEndpointAndInterior() {
-	var a *java.String = jlit_4351
-	var b *java.String = jlit_4354
+	var a *javaruntime.String = jlit_4351
+	var b *javaruntime.String = jlit_4354
 	this.RunRelate_String_String_BoundaryNodeRule_String(a, b, Algorithm_BoundaryNodeRule_OGC_SFS_BOUNDARY_RULE, jlit_4355)
 	this.RunRelate_String_String_BoundaryNodeRule_String(a, b, Algorithm_BoundaryNodeRule_ENDPOINT_BOUNDARY_RULE, jlit_4349)
 }
 func (this *OperationRelateng_RelateNGBoundaryNodeRuleTest) TestPolygonEmptyRing() {
-	var a *java.String = jlit_548
-	var b *java.String = jlit_4351
+	var a *javaruntime.String = jlit_548
+	var b *javaruntime.String = jlit_4351
 	this.RunRelate_String_String_BoundaryNodeRule_String(a, b, Algorithm_BoundaryNodeRule_OGC_SFS_BOUNDARY_RULE, jlit_4356)
 	this.RunRelate_String_String_BoundaryNodeRule_String(a, b, Algorithm_BoundaryNodeRule_ENDPOINT_BOUNDARY_RULE, jlit_4357)
 }
 func (this *OperationRelateng_RelateNGBoundaryNodeRuleTest) TestPolygonEmptyMultiLineStringClosed() {
-	var a *java.String = jlit_548
-	var b *java.String = jlit_3082
+	var a *javaruntime.String = jlit_548
+	var b *javaruntime.String = jlit_3082
 	this.RunRelate_String_String_BoundaryNodeRule_String(a, b, Algorithm_BoundaryNodeRule_OGC_SFS_BOUNDARY_RULE, jlit_4356)
 	this.RunRelate_String_String_BoundaryNodeRule_String(a, b, Algorithm_BoundaryNodeRule_ENDPOINT_BOUNDARY_RULE, jlit_4357)
 }
 func (this *OperationRelateng_RelateNGBoundaryNodeRuleTest) TestPolygonEqualRotated() {
-	var a *java.String = jlit_4426
-	var b *java.String = jlit_4427
+	var a *javaruntime.String = jlit_4426
+	var b *javaruntime.String = jlit_4427
 	this.RunRelate_String_String_BoundaryNodeRule_String(a, b, Algorithm_BoundaryNodeRule_OGC_SFS_BOUNDARY_RULE, jlit_1792)
 	this.RunRelate_String_String_BoundaryNodeRule_String(a, b, Algorithm_BoundaryNodeRule_ENDPOINT_BOUNDARY_RULE, jlit_1792)
 	this.RunRelate_String_String_BoundaryNodeRule_String(a, b, Algorithm_BoundaryNodeRule_MONOVALENT_ENDPOINT_BOUNDARY_RULE, jlit_1792)
 	this.RunRelate_String_String_BoundaryNodeRule_String(a, b, Algorithm_BoundaryNodeRule_MULTIVALENT_ENDPOINT_BOUNDARY_RULE, jlit_1792)
 }
 func (this *OperationRelateng_RelateNGBoundaryNodeRuleTest) TestLineStringInteriorTouchMultivalent() {
-	var a *java.String = jlit_548
-	var b *java.String = jlit_3082
+	var a *javaruntime.String = jlit_548
+	var b *javaruntime.String = jlit_3082
 	this.RunRelate_String_String_BoundaryNodeRule_String(a, b, Algorithm_BoundaryNodeRule_OGC_SFS_BOUNDARY_RULE, jlit_4356)
 	this.RunRelate_String_String_BoundaryNodeRule_String(a, b, Algorithm_BoundaryNodeRule_ENDPOINT_BOUNDARY_RULE, jlit_4357)
 }
-func (this *OperationRelateng_RelateNGBoundaryNodeRuleTest) RunRelate_String_String_BoundaryNodeRule_String(wkt1 *java.String, wkt2 *java.String, bnRule Algorithm_BoundaryNodeRule, expectedIM *java.String) {
+func (this *OperationRelateng_RelateNGBoundaryNodeRuleTest) RunRelate_String_String_BoundaryNodeRule_String(wkt1 *javaruntime.String, wkt2 *javaruntime.String, bnRule Algorithm_BoundaryNodeRule, expectedIM *javaruntime.String) {
 	var g1 *Geom_Geometry = this.Read_String(wkt1)
 	var g2 *Geom_Geometry = this.Read_String(wkt2)
 	var im *Geom_IntersectionMatrix = OperationRelateng_RelateNG_relate_Geometry_Geometry_BoundaryNodeRule(g1, g2, bnRule)
-	var imStr *java.String = im.ToString()
+	var imStr *javaruntime.String = im.ToString()
 	_ = imStr
-	junit.TestCase_assertTrue_String_boolean(java.Concat(jlit_221, expectedIM, jlit_4358, java.StrOfObject(java.Ref(im))), im.Matches_String(expectedIM))
+	junit.TestCase_assertTrue_String_boolean(javaruntime.Concat(jlit_221, expectedIM, jlit_4358, javaruntime.StrOfObject(javaruntime.Ref(im))), im.Matches_String(expectedIM))
 }
 func TestOperationRelateng_RelateNGBoundaryNodeRuleTest_testLineRingTouchAtEndpointAndInterior(t *testing.T) {
 	junit.Run(t, func() {

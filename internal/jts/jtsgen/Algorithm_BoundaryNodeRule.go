@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.algorithm.BoundaryNodeRule
@@ -12,17 +12,17 @@ type Algorithm_BoundaryNodeRule interface {
 	IsInBoundary_int(a0 int32) bool
 }
 
-var Algorithm_BoundaryNodeRule_MOD2_BOUNDARY_RULE Algorithm_BoundaryNodeRule = java.StaticInit(func() Algorithm_BoundaryNodeRule {
-	return java.AnyTo[Algorithm_BoundaryNodeRule](java.Ref(Algorithm_BoundaryNodeRule_Mod2BoundaryNodeRule_new()))
+var Algorithm_BoundaryNodeRule_MOD2_BOUNDARY_RULE Algorithm_BoundaryNodeRule = javaruntime.StaticInit(func() Algorithm_BoundaryNodeRule {
+	return javaruntime.AnyTo[Algorithm_BoundaryNodeRule](javaruntime.Ref(Algorithm_BoundaryNodeRule_Mod2BoundaryNodeRule_new()))
 })
-var Algorithm_BoundaryNodeRule_ENDPOINT_BOUNDARY_RULE Algorithm_BoundaryNodeRule = java.StaticInit(func() Algorithm_BoundaryNodeRule {
-	return java.AnyTo[Algorithm_BoundaryNodeRule](java.Ref(Algorithm_BoundaryNodeRule_EndPointBoundaryNodeRule_new()))
+var Algorithm_BoundaryNodeRule_ENDPOINT_BOUNDARY_RULE Algorithm_BoundaryNodeRule = javaruntime.StaticInit(func() Algorithm_BoundaryNodeRule {
+	return javaruntime.AnyTo[Algorithm_BoundaryNodeRule](javaruntime.Ref(Algorithm_BoundaryNodeRule_EndPointBoundaryNodeRule_new()))
 })
-var Algorithm_BoundaryNodeRule_MULTIVALENT_ENDPOINT_BOUNDARY_RULE Algorithm_BoundaryNodeRule = java.StaticInit(func() Algorithm_BoundaryNodeRule {
-	return java.AnyTo[Algorithm_BoundaryNodeRule](java.Ref(Algorithm_BoundaryNodeRule_MultiValentEndPointBoundaryNodeRule_new()))
+var Algorithm_BoundaryNodeRule_MULTIVALENT_ENDPOINT_BOUNDARY_RULE Algorithm_BoundaryNodeRule = javaruntime.StaticInit(func() Algorithm_BoundaryNodeRule {
+	return javaruntime.AnyTo[Algorithm_BoundaryNodeRule](javaruntime.Ref(Algorithm_BoundaryNodeRule_MultiValentEndPointBoundaryNodeRule_new()))
 })
-var Algorithm_BoundaryNodeRule_MONOVALENT_ENDPOINT_BOUNDARY_RULE Algorithm_BoundaryNodeRule = java.StaticInit(func() Algorithm_BoundaryNodeRule {
-	return java.AnyTo[Algorithm_BoundaryNodeRule](java.Ref(Algorithm_BoundaryNodeRule_MonoValentEndPointBoundaryNodeRule_new()))
+var Algorithm_BoundaryNodeRule_MONOVALENT_ENDPOINT_BOUNDARY_RULE Algorithm_BoundaryNodeRule = javaruntime.StaticInit(func() Algorithm_BoundaryNodeRule {
+	return javaruntime.AnyTo[Algorithm_BoundaryNodeRule](javaruntime.Ref(Algorithm_BoundaryNodeRule_MonoValentEndPointBoundaryNodeRule_new()))
 })
 var Algorithm_BoundaryNodeRule_OGC_SFS_BOUNDARY_RULE Algorithm_BoundaryNodeRule = Algorithm_BoundaryNodeRule_MOD2_BOUNDARY_RULE
 
@@ -69,7 +69,7 @@ func (this *Algorithm_BoundaryNodeRule_Mod2BoundaryNodeRule) Algorithm_BoundaryN
 func (this *Algorithm_BoundaryNodeRule_Mod2BoundaryNodeRule) IsInBoundary_int(boundaryCount int32) bool {
 	return ((boundaryCount % int32(2)) == int32(1))
 }
-func (this *Algorithm_BoundaryNodeRule_Mod2BoundaryNodeRule) ToString() *java.String {
+func (this *Algorithm_BoundaryNodeRule_Mod2BoundaryNodeRule) ToString() *javaruntime.String {
 	return jlit_3
 }
 func (this *Algorithm_BoundaryNodeRule_Mod2BoundaryNodeRule) JIface_Algorithm_BoundaryNodeRule() {}
@@ -117,7 +117,7 @@ func (this *Algorithm_BoundaryNodeRule_EndPointBoundaryNodeRule) Algorithm_Bound
 func (this *Algorithm_BoundaryNodeRule_EndPointBoundaryNodeRule) IsInBoundary_int(boundaryCount int32) bool {
 	return (boundaryCount > int32(0))
 }
-func (this *Algorithm_BoundaryNodeRule_EndPointBoundaryNodeRule) ToString() *java.String {
+func (this *Algorithm_BoundaryNodeRule_EndPointBoundaryNodeRule) ToString() *javaruntime.String {
 	return jlit_4
 }
 func (this *Algorithm_BoundaryNodeRule_EndPointBoundaryNodeRule) JIface_Algorithm_BoundaryNodeRule() {
@@ -166,7 +166,7 @@ func (this *Algorithm_BoundaryNodeRule_MultiValentEndPointBoundaryNodeRule) Algo
 func (this *Algorithm_BoundaryNodeRule_MultiValentEndPointBoundaryNodeRule) IsInBoundary_int(boundaryCount int32) bool {
 	return (boundaryCount > int32(1))
 }
-func (this *Algorithm_BoundaryNodeRule_MultiValentEndPointBoundaryNodeRule) ToString() *java.String {
+func (this *Algorithm_BoundaryNodeRule_MultiValentEndPointBoundaryNodeRule) ToString() *javaruntime.String {
 	return jlit_5
 }
 func (this *Algorithm_BoundaryNodeRule_MultiValentEndPointBoundaryNodeRule) JIface_Algorithm_BoundaryNodeRule() {
@@ -215,7 +215,7 @@ func (this *Algorithm_BoundaryNodeRule_MonoValentEndPointBoundaryNodeRule) Algor
 func (this *Algorithm_BoundaryNodeRule_MonoValentEndPointBoundaryNodeRule) IsInBoundary_int(boundaryCount int32) bool {
 	return (boundaryCount == int32(1))
 }
-func (this *Algorithm_BoundaryNodeRule_MonoValentEndPointBoundaryNodeRule) ToString() *java.String {
+func (this *Algorithm_BoundaryNodeRule_MonoValentEndPointBoundaryNodeRule) ToString() *javaruntime.String {
 	return jlit_6
 }
 func (this *Algorithm_BoundaryNodeRule_MonoValentEndPointBoundaryNodeRule) JIface_Algorithm_BoundaryNodeRule() {

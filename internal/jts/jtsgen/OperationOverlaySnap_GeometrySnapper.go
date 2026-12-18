@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -63,12 +63,12 @@ func OperationOverlaySnap_GeometrySnapper_computeOverlaySnapTolerance_Geometry(g
 }
 func OperationOverlaySnap_GeometrySnapper_computeSizeBasedSnapTolerance(g *Geom_Geometry) float64 {
 	var env *Geom_Envelope = g.GetEnvelopeInternal()
-	var minDimension float64 = java.Math_min_double_double(env.GetHeight(), env.GetWidth())
+	var minDimension float64 = javaruntime.Math_min_double_double(env.GetHeight(), env.GetWidth())
 	var snapTol float64 = float64(minDimension * float64(1.0e-9))
 	return snapTol
 }
 func OperationOverlaySnap_GeometrySnapper_computeOverlaySnapTolerance_Geometry_Geometry(g0 *Geom_Geometry, g1 *Geom_Geometry) float64 {
-	return java.Math_min_double_double(OperationOverlaySnap_GeometrySnapper_computeOverlaySnapTolerance_Geometry(g0), OperationOverlaySnap_GeometrySnapper_computeOverlaySnapTolerance_Geometry(g1))
+	return javaruntime.Math_min_double_double(OperationOverlaySnap_GeometrySnapper_computeOverlaySnapTolerance_Geometry(g0), OperationOverlaySnap_GeometrySnapper_computeOverlaySnapTolerance_Geometry(g1))
 }
 func OperationOverlaySnap_GeometrySnapper_snap(g0 *Geom_Geometry, g1 *Geom_Geometry, snapTolerance float64) []*Geom_Geometry {
 	var snapGeom []*Geom_Geometry = make([]*Geom_Geometry, int32(2))
@@ -92,13 +92,13 @@ func (this *OperationOverlaySnap_GeometrySnapper) SnapToSelf_double_boolean(snap
 	var snapTrans *OperationOverlaySnap_SnapTransformer = OperationOverlaySnap_SnapTransformer_new_double_CoordinateArr_boolean(snapTolerance, snapPts, true)
 	var snappedGeom *Geom_Geometry = snapTrans.Transform_Geometry(this.srcGeom)
 	var result *Geom_Geometry = snappedGeom
-	if cleanResult && java.InstanceOf[Geom_Polygonal](Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(result)))) {
+	if cleanResult && javaruntime.InstanceOf[Geom_Polygonal](Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(result)))) {
 		result = snappedGeom.Buffer_double(float64(int32(0)))
 	}
 	return result
 }
 func (this *OperationOverlaySnap_GeometrySnapper) extractTargetCoordinates_Geometry(g *Geom_Geometry) []*Geom_Coordinate {
-	var ptSet java.Set = java.AnyTo[java.Set](java.Ref(java.TreeSet_new()))
+	var ptSet javaruntime.Set = javaruntime.AnyTo[javaruntime.Set](javaruntime.Ref(javaruntime.TreeSet_new()))
 	var pts []*Geom_Coordinate = g.GetCoordinates()
 	{
 		var i int32 = int32(0)
@@ -106,7 +106,7 @@ func (this *OperationOverlaySnap_GeometrySnapper) extractTargetCoordinates_Geome
 			ptSet.Add_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(pts[i]))))
 		}
 	}
-	return java.AnyTo[[]*Geom_Coordinate](ptSet.ToArray_ObjectArr(java.ArrRef(make([]*Geom_Coordinate, int32(0)))))
+	return javaruntime.AnyTo[[]*Geom_Coordinate](ptSet.ToArray_ObjectArr(javaruntime.ArrRef(make([]*Geom_Coordinate, int32(0)))))
 }
 func (this *OperationOverlaySnap_GeometrySnapper) computeSnapTolerance_CoordinateArr(ringPts []*Geom_Coordinate) float64 {
 	var minSegLen float64 = this.computeMinimumSegmentLength_CoordinateArr(ringPts)
@@ -169,7 +169,7 @@ func OperationOverlaySnap_SnapTransformer_downcast(p *GeomUtil_GeometryTransform
 		return nil
 	}
 	if p.jkind_ < 50 || p.jkind_ > 50 {
-		panic(java.ClassCastError(GeomUtil_GeometryTransformer_toAny(p), "org.locationtech.jts.operation.overlay.snap.SnapTransformer"))
+		panic(javaruntime.ClassCastError(GeomUtil_GeometryTransformer_toAny(p), "org.locationtech.jts.operation.overlay.snap.SnapTransformer"))
 	}
 	return (*OperationOverlaySnap_SnapTransformer)(unsafe.Pointer(p))
 }

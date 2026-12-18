@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"math"
 )
 
@@ -77,11 +77,11 @@ func (this *Coverage_Corner) Next() *Geom_Coordinate {
 func (this *Coverage_Corner) CompareTo_Object(jp_o any) int32 {
 	var o *Coverage_Corner = Coverage_Corner_fromAny(jp_o)
 	_ = o
-	var comp int32 = java.Double_compare(this.area, o.area)
+	var comp int32 = javaruntime.Double_compare(this.area, o.area)
 	if comp != int32(0) {
 		return comp
 	}
-	return java.Integer_compare(this.index, o.index)
+	return javaruntime.Integer_compare(this.index, o.index)
 }
 func (this *Coverage_Corner) Envelope() *Geom_Envelope {
 	var pp *Geom_Coordinate = this.edge.GetCoordinate_int(this.prev)
@@ -129,6 +129,6 @@ func (this *Coverage_Corner) ToLineString() *Geom_LineString {
 	var pn *Geom_Coordinate = this.edge.GetCoordinate_int(this.next)
 	return (Geom_GeometryFactory_new()).CreateLineString_CoordinateArr([]*Geom_Coordinate{Coverage_Corner_safeCoord(pp), Coverage_Corner_safeCoord(p), Coverage_Corner_safeCoord(pn)})
 }
-func (this *Coverage_Corner) ToString() *java.String {
+func (this *Coverage_Corner) ToString() *javaruntime.String {
 	return this.ToLineString().ToString()
 }

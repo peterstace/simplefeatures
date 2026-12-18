@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"sync"
 	"sync/atomic"
 )
@@ -12,7 +12,7 @@ import (
 type IndexHprtree_HPRtree struct {
 	jhash_          int32
 	jmon_           sync.Mutex
-	itemsToLoad     java.List
+	itemsToLoad     javaruntime.List
 	nodeCapacity    int32
 	numItems        int32
 	totalExtent     *Geom_Envelope
@@ -57,7 +57,7 @@ func IndexHprtree_HPRtree_new() *IndexHprtree_HPRtree {
 	return this
 }
 func (this *IndexHprtree_HPRtree) IndexHprtree_HPRtree_init() {
-	this.itemsToLoad = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	this.itemsToLoad = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	this.numItems = int32(0)
 	this.totalExtent = Geom_Envelope_new()
 	this.isBuilt.Store(false)
@@ -69,7 +69,7 @@ func IndexHprtree_HPRtree_new_int(nodeCapacity int32) *IndexHprtree_HPRtree {
 	return this
 }
 func (this *IndexHprtree_HPRtree) IndexHprtree_HPRtree_init_int(nodeCapacity int32) {
-	this.itemsToLoad = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	this.itemsToLoad = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	this.numItems = int32(0)
 	this.totalExtent = Geom_Envelope_new()
 	this.isBuilt.Store(false)
@@ -118,20 +118,20 @@ func (this *IndexHprtree_HPRtree) Size() int32 {
 }
 func (this *IndexHprtree_HPRtree) Insert_Envelope_Object(itemEnv *Geom_Envelope, item any) {
 	if this.isBuilt.Load() {
-		panic(java.Ref(java.IllegalStateException_new_String(jlit_167)))
+		panic(javaruntime.Ref(javaruntime.IllegalStateException_new_String(jlit_167)))
 	}
 	this.numItems++
-	this.itemsToLoad.Add_Object(java.Ref(IndexHprtree_Item_new(itemEnv, item)))
+	this.itemsToLoad.Add_Object(javaruntime.Ref(IndexHprtree_Item_new(itemEnv, item)))
 	this.totalExtent.ExpandToInclude_Envelope(itemEnv)
 }
-func (this *IndexHprtree_HPRtree) Query_Envelope(searchEnv *Geom_Envelope) java.List {
+func (this *IndexHprtree_HPRtree) Query_Envelope(searchEnv *Geom_Envelope) javaruntime.List {
 	this.Build()
 	if !this.totalExtent.Intersects_Envelope(searchEnv) {
-		return java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+		return javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	}
 	var visitor *Index_ArrayListVisitor = Index_ArrayListVisitor_new()
-	this.Query_Envelope_ItemVisitor(searchEnv, java.AnyTo[Index_ItemVisitor](java.Ref(visitor)))
-	return java.AnyTo[java.List](java.Ref(visitor.GetItems()))
+	this.Query_Envelope_ItemVisitor(searchEnv, javaruntime.AnyTo[Index_ItemVisitor](javaruntime.Ref(visitor)))
+	return javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(visitor.GetItems()))
 }
 func (this *IndexHprtree_HPRtree) Query_Envelope_ItemVisitor(searchEnv *Geom_Envelope, visitor Index_ItemVisitor) {
 	this.Build()
@@ -207,7 +207,7 @@ func (this *IndexHprtree_HPRtree) Remove_Envelope_Object(itemEnv *Geom_Envelope,
 func (this *IndexHprtree_HPRtree) Build() {
 	if !this.isBuilt.Load() {
 		(&(this).jmon_).Lock()
-		java.Try(func() int {
+		javaruntime.Try(func() int {
 			{
 				if !this.isBuilt.Load() {
 					this.prepareIndex()
@@ -243,11 +243,11 @@ func (this *IndexHprtree_HPRtree) prepareItems() {
 	for jt0 := this.itemsToLoad.Iterator(); jt0.HasNext(); {
 		var item *IndexHprtree_Item = IndexHprtree_Item_fromAny(jt0.Next())
 		var envelope *Geom_Envelope = item.GetEnvelope()
-		this.itemBounds[java.PostInc(&boundsIndex)] = envelope.GetMinX()
-		this.itemBounds[java.PostInc(&boundsIndex)] = envelope.GetMinY()
-		this.itemBounds[java.PostInc(&boundsIndex)] = envelope.GetMaxX()
-		this.itemBounds[java.PostInc(&boundsIndex)] = envelope.GetMaxY()
-		this.itemValues[java.PostInc(&valueIndex)] = item.GetItem()
+		this.itemBounds[javaruntime.PostInc(&boundsIndex)] = envelope.GetMinX()
+		this.itemBounds[javaruntime.PostInc(&boundsIndex)] = envelope.GetMinY()
+		this.itemBounds[javaruntime.PostInc(&boundsIndex)] = envelope.GetMaxX()
+		this.itemBounds[javaruntime.PostInc(&boundsIndex)] = envelope.GetMaxY()
+		this.itemValues[javaruntime.PostInc(&valueIndex)] = item.GetItem()
 	}
 	this.itemsToLoad = nil
 }
@@ -329,7 +329,7 @@ func (this *IndexHprtree_HPRtree) sortItems() {
 	var pos int32 = int32(0)
 	for jt0 := this.itemsToLoad.Iterator(); jt0.HasNext(); {
 		var item *IndexHprtree_Item = IndexHprtree_Item_fromAny(jt0.Next())
-		hilbertValues[java.PostInc(&pos)] = encoder.Encode_Envelope(item.GetEnvelope())
+		hilbertValues[javaruntime.PostInc(&pos)] = encoder.Encode_Envelope(item.GetEnvelope())
 	}
 	this.quickSortItemsIntoNodes_intArr_int_int(hilbertValues, int32(0), (this.itemsToLoad.Size() - int32(1)))
 }
@@ -360,8 +360,8 @@ func (this *IndexHprtree_HPRtree) hoarePartition_intArr_int_int(values []int32, 
 }
 func (this *IndexHprtree_HPRtree) swapItems_intArr_int_int(values []int32, i int32, j int32) {
 	var tmpItemp *IndexHprtree_Item = IndexHprtree_Item_fromAny(this.itemsToLoad.Get_int(i))
-	this.itemsToLoad.Set_int_Object(i, java.Ref(IndexHprtree_Item_fromAny(this.itemsToLoad.Get_int(j))))
-	this.itemsToLoad.Set_int_Object(j, java.Ref(tmpItemp))
+	this.itemsToLoad.Set_int_Object(i, javaruntime.Ref(IndexHprtree_Item_fromAny(this.itemsToLoad.Get_int(j))))
+	this.itemsToLoad.Set_int_Object(j, javaruntime.Ref(tmpItemp))
 	var tmpValue int32 = values[i]
 	values[i] = values[j]
 	values[j] = tmpValue

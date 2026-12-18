@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -48,7 +48,7 @@ func GeomUtil_SineStarFactory_downcast(p *Util_GeometricShapeFactory) *GeomUtil_
 		return nil
 	}
 	if p.jkind_ < 330 || p.jkind_ > 330 {
-		panic(java.ClassCastError(Util_GeometricShapeFactory_toAny(p), "org.locationtech.jts.geom.util.SineStarFactory"))
+		panic(javaruntime.ClassCastError(Util_GeometricShapeFactory_toAny(p), "org.locationtech.jts.geom.util.SineStarFactory"))
 	}
 	return (*GeomUtil_SineStarFactory)(unsafe.Pointer(p))
 }
@@ -110,14 +110,14 @@ func (this *GeomUtil_SineStarFactory) CreateSineStar() *Geom_Geometry {
 		var i int32 = int32(0)
 		for ; i < this.nPts; i++ {
 			var ptArcFrac float64 = float64((float64(i) / float64(this.nPts)) * float64(this.numArms))
-			var armAngFrac float64 = (ptArcFrac - java.Math_floor(ptArcFrac))
+			var armAngFrac float64 = (ptArcFrac - javaruntime.Math_floor(ptArcFrac))
 			var armAng float64 = float64(float64(6.283185307179586) * armAngFrac)
-			var armLenFrac float64 = ((java.Math_cos(armAng) + float64(1.0)) / float64(2.0))
+			var armLenFrac float64 = ((javaruntime.Math_cos(armAng) + float64(1.0)) / float64(2.0))
 			var curveRadius float64 = (insideRadius + float64(armMaxLen*armLenFrac))
 			var ang float64 = float64(float64(i) * (float64(6.283185307179586) / float64(this.nPts)))
-			var x float64 = (float64(curveRadius*java.Math_cos(ang)) + centreX)
-			var y float64 = (float64(curveRadius*java.Math_sin(ang)) + centreY)
-			pts[java.PostInc(&iPt)] = this.Coord_double_double(x, y)
+			var x float64 = (float64(curveRadius*javaruntime.Math_cos(ang)) + centreX)
+			var y float64 = (float64(curveRadius*javaruntime.Math_sin(ang)) + centreY)
+			pts[javaruntime.PostInc(&iPt)] = this.Coord_double_double(x, y)
 		}
 	}
 	pts[iPt] = Geom_Coordinate_new_Coordinate(pts[int32(0)])

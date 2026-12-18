@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -62,14 +62,14 @@ func Densify_Densifier_densifyPoints(pts []*Geom_Coordinate, distanceTolerance f
 			if len_ <= distanceTolerance {
 				continue
 			}
-			var densifiedSegCount int32 = java.F2I(java.Math_ceil((len_ / distanceTolerance)))
+			var densifiedSegCount int32 = javaruntime.F2I(javaruntime.Math_ceil((len_ / distanceTolerance)))
 			var densifiedSegLen float64 = (len_ / float64(densifiedSegCount))
 			{
 				var j int32 = int32(1)
 				for ; j < densifiedSegCount; j++ {
 					var segFract float64 = ((float64(float64(j) * densifiedSegLen)) / len_)
 					var p *Geom_Coordinate = seg.PointAlong_double(segFract)
-					if (!java.Double_isNaN(seg.p0.z)) && (!java.Double_isNaN(seg.p1.z)) {
+					if (!javaruntime.Double_isNaN(seg.p0.z)) && (!javaruntime.Double_isNaN(seg.p1.z)) {
 						p.SetZ_double((seg.p0.z + float64(segFract*(seg.p1.z-seg.p0.z))))
 					}
 					precModel.MakePrecise_Coordinate(p)
@@ -85,7 +85,7 @@ func Densify_Densifier_densifyPoints(pts []*Geom_Coordinate, distanceTolerance f
 }
 func (this *Densify_Densifier) SetDistanceTolerance_double(distanceTolerance float64) {
 	if distanceTolerance <= float64(0.0) {
-		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_45)))
+		panic(javaruntime.Ref(javaruntime.IllegalArgumentException_new_String(jlit_45)))
 	}
 	this.distanceTolerance = distanceTolerance
 }
@@ -137,7 +137,7 @@ func Densify_Densifier_DensifyTransformer_downcast(p *GeomUtil_GeometryTransform
 		return nil
 	}
 	if p.jkind_ < 49 || p.jkind_ > 49 {
-		panic(java.ClassCastError(GeomUtil_GeometryTransformer_toAny(p), "org.locationtech.jts.densify.Densifier$DensifyTransformer"))
+		panic(javaruntime.ClassCastError(GeomUtil_GeometryTransformer_toAny(p), "org.locationtech.jts.densify.Densifier$DensifyTransformer"))
 	}
 	return (*Densify_Densifier_DensifyTransformer)(unsafe.Pointer(p))
 }

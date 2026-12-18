@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.index.bintree.Bintree
@@ -83,20 +83,20 @@ func (this *IndexBintree_Bintree) Remove_Interval_Object(itemInterval *IndexBint
 	var insertInterval *IndexBintree_Interval = IndexBintree_Bintree_ensureExtent(itemInterval, this.minExtent)
 	return this.root.Remove_Interval_Object(insertInterval, item)
 }
-func (this *IndexBintree_Bintree) Iterator() java.Iterator {
-	var foundItems java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+func (this *IndexBintree_Bintree) Iterator() javaruntime.Iterator {
+	var foundItems javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	this.root.AddAllItems_List(foundItems)
 	return foundItems.Iterator()
 }
-func (this *IndexBintree_Bintree) Query_double(x float64) java.List {
+func (this *IndexBintree_Bintree) Query_double(x float64) javaruntime.List {
 	return this.Query_Interval(IndexBintree_Interval_new_double_double(x, x))
 }
-func (this *IndexBintree_Bintree) Query_Interval(interval *IndexBintree_Interval) java.List {
-	var foundItems java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
-	this.Query_Interval_Collection(interval, java.AnyTo[java.Collection](foundItems))
+func (this *IndexBintree_Bintree) Query_Interval(interval *IndexBintree_Interval) javaruntime.List {
+	var foundItems javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
+	this.Query_Interval_Collection(interval, javaruntime.AnyTo[javaruntime.Collection](foundItems))
 	return foundItems
 }
-func (this *IndexBintree_Bintree) Query_Interval_Collection(interval *IndexBintree_Interval, foundItems java.Collection) {
+func (this *IndexBintree_Bintree) Query_Interval_Collection(interval *IndexBintree_Interval, foundItems javaruntime.Collection) {
 	this.root.AddAllItemsFromOverlapping_Interval_Collection(interval, foundItems)
 }
 func (this *IndexBintree_Bintree) collectStats_Interval(interval *IndexBintree_Interval) {

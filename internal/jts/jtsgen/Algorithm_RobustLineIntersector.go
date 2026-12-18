@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"math"
 	"unsafe"
 )
@@ -47,7 +47,7 @@ func Algorithm_RobustLineIntersector_downcast(p *Algorithm_LineIntersector) *Alg
 		return nil
 	}
 	if p.jkind_ < 9 || p.jkind_ > 9 {
-		panic(java.ClassCastError(Algorithm_LineIntersector_toAny(p), "org.locationtech.jts.algorithm.RobustLineIntersector"))
+		panic(javaruntime.ClassCastError(Algorithm_LineIntersector_toAny(p), "org.locationtech.jts.algorithm.RobustLineIntersector"))
 	}
 	return (*Algorithm_RobustLineIntersector)(unsafe.Pointer(p))
 }
@@ -65,7 +65,7 @@ func Algorithm_RobustLineIntersector_copyWithZInterpolate(p *Geom_Coordinate, p1
 }
 func Algorithm_RobustLineIntersector_copyWithZ(p *Geom_Coordinate, z float64) *Geom_Coordinate {
 	var pCopy *Geom_Coordinate = Algorithm_RobustLineIntersector_copy(p)
-	if (!java.Double_isNaN(z)) && Geom_Coordinates_hasZ(pCopy) {
+	if (!javaruntime.Double_isNaN(z)) && Geom_Coordinates_hasZ(pCopy) {
 		pCopy.SetZ_double(z)
 	}
 	return pCopy
@@ -95,14 +95,14 @@ func Algorithm_RobustLineIntersector_nearestEndpoint(p1 *Geom_Coordinate, p2 *Ge
 }
 func Algorithm_RobustLineIntersector_zGet(p *Geom_Coordinate, q *Geom_Coordinate) float64 {
 	var z float64 = p.GetZ()
-	if java.Double_isNaN(z) {
+	if javaruntime.Double_isNaN(z) {
 		z = q.GetZ()
 	}
 	return z
 }
 func Algorithm_RobustLineIntersector_zGetOrInterpolate(p *Geom_Coordinate, p1 *Geom_Coordinate, p2 *Geom_Coordinate) float64 {
 	var z float64 = p.GetZ()
-	if !java.Double_isNaN(z) {
+	if !javaruntime.Double_isNaN(z) {
 		return z
 	}
 	return Algorithm_RobustLineIntersector_zInterpolate_Coordinate_Coordinate_Coordinate(p, p1, p2)
@@ -110,10 +110,10 @@ func Algorithm_RobustLineIntersector_zGetOrInterpolate(p *Geom_Coordinate, p1 *G
 func Algorithm_RobustLineIntersector_zInterpolate_Coordinate_Coordinate_Coordinate(p *Geom_Coordinate, p1 *Geom_Coordinate, p2 *Geom_Coordinate) float64 {
 	var p1z float64 = p1.GetZ()
 	var p2z float64 = p2.GetZ()
-	if java.Double_isNaN(p1z) {
+	if javaruntime.Double_isNaN(p1z) {
 		return p2z
 	}
-	if java.Double_isNaN(p2z) {
+	if javaruntime.Double_isNaN(p2z) {
 		return p1z
 	}
 	if p.Equals2D_Coordinate(p1) {
@@ -132,7 +132,7 @@ func Algorithm_RobustLineIntersector_zInterpolate_Coordinate_Coordinate_Coordina
 	var xoff float64 = (p.x - p1.x)
 	var yoff float64 = (p.y - p1.y)
 	var plen float64 = (float64(xoff*xoff) + float64(yoff*yoff))
-	var frac float64 = java.Math_sqrt((plen / seglen))
+	var frac float64 = javaruntime.Math_sqrt((plen / seglen))
 	var zoff float64 = float64(dz * frac)
 	var zInterpolated float64 = (p1z + zoff)
 	return zInterpolated
@@ -140,10 +140,10 @@ func Algorithm_RobustLineIntersector_zInterpolate_Coordinate_Coordinate_Coordina
 func Algorithm_RobustLineIntersector_zInterpolate_Coordinate_Coordinate_Coordinate_Coordinate_Coordinate(p *Geom_Coordinate, p1 *Geom_Coordinate, p2 *Geom_Coordinate, q1 *Geom_Coordinate, q2 *Geom_Coordinate) float64 {
 	var zp float64 = Algorithm_RobustLineIntersector_zInterpolate_Coordinate_Coordinate_Coordinate(p, p1, p2)
 	var zq float64 = Algorithm_RobustLineIntersector_zInterpolate_Coordinate_Coordinate_Coordinate(p, q1, q2)
-	if java.Double_isNaN(zp) {
+	if javaruntime.Double_isNaN(zp) {
 		return zq
 	}
-	if java.Double_isNaN(zq) {
+	if javaruntime.Double_isNaN(zq) {
 		return zp
 	}
 	return ((zp + zq) / float64(2.0))

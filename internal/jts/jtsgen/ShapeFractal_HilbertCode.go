@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.shape.fractal.HilbertCode
@@ -49,14 +49,14 @@ func (this *ShapeFractal_HilbertCode) ShapeFractal_HilbertCode_init() {
 }
 func ShapeFractal_HilbertCode_size(level int32) int32 {
 	ShapeFractal_HilbertCode_checkLevel(level)
-	return java.F2I(java.Math_pow(float64(int32(2)), float64((int32(2) * level))))
+	return javaruntime.F2I(javaruntime.Math_pow(float64(int32(2)), float64((int32(2) * level))))
 }
 func ShapeFractal_HilbertCode_maxOrdinate(level int32) int32 {
 	ShapeFractal_HilbertCode_checkLevel(level)
-	return (java.F2I(java.Math_pow(float64(int32(2)), float64(level))) - int32(1))
+	return (javaruntime.F2I(javaruntime.Math_pow(float64(int32(2)), float64(level))) - int32(1))
 }
 func ShapeFractal_HilbertCode_level(numPoints int32) int32 {
-	var pow2 int32 = java.F2I((java.Math_log(float64(numPoints)) / java.Math_log(float64(int32(2)))))
+	var pow2 int32 = javaruntime.F2I((javaruntime.Math_log(float64(numPoints)) / javaruntime.Math_log(float64(int32(2)))))
 	var level int32 = (pow2 / int32(2))
 	var size int32 = ShapeFractal_HilbertCode_size(level)
 	if size < numPoints {
@@ -66,7 +66,7 @@ func ShapeFractal_HilbertCode_level(numPoints int32) int32 {
 }
 func ShapeFractal_HilbertCode_checkLevel(level int32) {
 	if level > int32(16) {
-		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_410)))
+		panic(javaruntime.Ref(javaruntime.IllegalArgumentException_new_String(jlit_410)))
 	}
 }
 func ShapeFractal_HilbertCode_encode(level int32, x int32, y int32) int32 {

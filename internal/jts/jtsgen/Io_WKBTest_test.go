@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"math"
 	"testing"
@@ -32,16 +32,16 @@ func Io_WKBTest_isInstance(o any) bool {
 	return ok
 }
 
-var Io_WKBTest_comp2 *Geom_CoordinateSequenceComparator = java.StaticInit(func() *Geom_CoordinateSequenceComparator { return Geom_CoordinateSequenceComparator_new_int(int32(2)) })
-var Io_WKBTest_comp3 *Geom_CoordinateSequenceComparator = java.StaticInit(func() *Geom_CoordinateSequenceComparator { return Geom_CoordinateSequenceComparator_new_int(int32(3)) })
+var Io_WKBTest_comp2 *Geom_CoordinateSequenceComparator = javaruntime.StaticInit(func() *Geom_CoordinateSequenceComparator { return Geom_CoordinateSequenceComparator_new_int(int32(2)) })
+var Io_WKBTest_comp3 *Geom_CoordinateSequenceComparator = javaruntime.StaticInit(func() *Geom_CoordinateSequenceComparator { return Geom_CoordinateSequenceComparator_new_int(int32(3)) })
 
-func Io_WKBTest_new(name *java.String) *Io_WKBTest {
+func Io_WKBTest_new(name *javaruntime.String) *Io_WKBTest {
 	this := &Io_WKBTest{}
 	this.JSetSelf(this)
 	this.Io_WKBTest_init(name)
 	return this
 }
-func (this *Io_WKBTest) Io_WKBTest_init(name *java.String) {
+func (this *Io_WKBTest) Io_WKBTest_init(name *javaruntime.String) {
 	this.geomFactory = Geom_GeometryFactory_new()
 	this.rdr = Io_WKTReader_new_GeometryFactory(this.geomFactory)
 	this.wkbReader = Io_WKBReader_new_GeometryFactory(this.geomFactory)
@@ -113,11 +113,11 @@ func (this *Io_WKBTest) TestGeometryCollectionEmpty() {
 	this.runWKBTest_String(jlit_1412)
 }
 func (this *Io_WKBTest) TestWriteAndReadM() {
-	var wkt *java.String = jlit_2447
+	var wkt *javaruntime.String = jlit_2447
 	var wktReader *Io_WKTReader = Io_WKTReader_new()
 	var geometryBefore *Geom_Geometry = wktReader.Read_String(wkt)
 	var wkbWriter *Io_WKBWriter = Io_WKBWriter_new_int(int32(3))
-	wkbWriter.SetOutputOrdinates_EnumSet(java.EnumSet_of_Enum_Enum_Enum((*java.Enum)(unsafe.Pointer(Io_Ordinate_X)), (*java.Enum)(unsafe.Pointer(Io_Ordinate_Y)), (*java.Enum)(unsafe.Pointer(Io_Ordinate_M))))
+	wkbWriter.SetOutputOrdinates_EnumSet(javaruntime.EnumSet_of_Enum_Enum_Enum((*javaruntime.Enum)(unsafe.Pointer(Io_Ordinate_X)), (*javaruntime.Enum)(unsafe.Pointer(Io_Ordinate_Y)), (*javaruntime.Enum)(unsafe.Pointer(Io_Ordinate_M))))
 	var write []int8 = wkbWriter.Write_Geometry(geometryBefore)
 	var wkbReader *Io_WKBReader = Io_WKBReader_new()
 	var geometryAfter *Geom_Geometry = wkbReader.Read_byteArr(write)
@@ -127,7 +127,7 @@ func (this *Io_WKBTest) TestWriteAndReadM() {
 	junit.TestCase_assertEquals_Object_Object(any(float64(1.0)), any(float64(geometryAfter.GetCoordinates()[int32(0)].GetM())))
 }
 func (this *Io_WKBTest) TestWriteAndReadZ() {
-	var wkt *java.String = jlit_2448
+	var wkt *javaruntime.String = jlit_2448
 	var wktReader *Io_WKTReader = Io_WKTReader_new()
 	var geometryBefore *Geom_Geometry = wktReader.Read_String(wkt)
 	var wkbWriter *Io_WKBWriter = Io_WKBWriter_new_int(int32(3))
@@ -139,18 +139,18 @@ func (this *Io_WKBTest) TestWriteAndReadZ() {
 	junit.TestCase_assertEquals_Object_Object(any(float64(1.0)), any(float64(geometryAfter.GetCoordinates()[int32(0)].GetZ())))
 	junit.TestCase_assertEquals_Object_Object(any(float64(math.Float64frombits(0x7ff8000000000000))), any(float64(geometryAfter.GetCoordinates()[int32(0)].GetM())))
 }
-func (this *Io_WKBTest) runWKBTest_String(wkt *java.String) {
+func (this *Io_WKBTest) runWKBTest_String(wkt *javaruntime.String) {
 	this.runWKBTestCoordinateArray_String(wkt)
 	this.runWKBTestPackedCoordinate_String(wkt)
 }
-func (this *Io_WKBTest) runWKBTestPackedCoordinate_String(wkt *java.String) {
-	var geomFactory *Geom_GeometryFactory = Geom_GeometryFactory_new_CoordinateSequenceFactory(java.AnyTo[Geom_CoordinateSequenceFactory](java.Ref(GeomImpl_PackedCoordinateSequenceFactory_new_int(int32(0)))))
+func (this *Io_WKBTest) runWKBTestPackedCoordinate_String(wkt *javaruntime.String) {
+	var geomFactory *Geom_GeometryFactory = Geom_GeometryFactory_new_CoordinateSequenceFactory(javaruntime.AnyTo[Geom_CoordinateSequenceFactory](javaruntime.Ref(GeomImpl_PackedCoordinateSequenceFactory_new_int(int32(0)))))
 	var rdr *Io_WKTReader = Io_WKTReader_new_GeometryFactory(geomFactory)
 	var g *Geom_Geometry = rdr.Read_String(wkt)
 	this.runWKBTest_Geometry_int_boolean(g, int32(2), true)
 	this.runWKBTest_Geometry_int_boolean(g, int32(2), false)
 }
-func (this *Io_WKBTest) runWKBTestCoordinateArray_String(wkt *java.String) {
+func (this *Io_WKBTest) runWKBTestCoordinateArray_String(wkt *javaruntime.String) {
 	var geomFactory *Geom_GeometryFactory = Geom_GeometryFactory_new()
 	var rdr *Io_WKTReader = Io_WKTReader_new_GeometryFactory(geomFactory)
 	var g *Geom_Geometry = rdr.Read_String(wkt)
@@ -171,7 +171,7 @@ func (this *Io_WKBTest) runWKBTest_Geometry_int_int_boolean(g *Geom_Geometry, di
 	this.RunGeometry_Geometry_int_int_boolean_int(g, dimension, byteOrder, toHex, int32(-1))
 }
 func (this *Io_WKBTest) setZ_Geometry(g *Geom_Geometry) {
-	g.Apply_CoordinateFilter(java.AnyTo[Geom_CoordinateFilter](java.Ref(Io_AverageZFilter_new())))
+	g.Apply_CoordinateFilter(javaruntime.AnyTo[Geom_CoordinateFilter](javaruntime.Ref(Io_AverageZFilter_new())))
 }
 func (this *Io_WKBTest) RunGeometry_Geometry_int_int_boolean_int(g *Geom_Geometry, dimension int32, byteOrder int32, toHex bool, srid int32) {
 	var includeSRID bool = false
@@ -181,7 +181,7 @@ func (this *Io_WKBTest) RunGeometry_Geometry_int_int_boolean_int(g *Geom_Geometr
 	}
 	var wkbWriter *Io_WKBWriter = Io_WKBWriter_new_int_int_boolean(dimension, byteOrder, includeSRID)
 	var wkb []int8 = wkbWriter.Write_Geometry(g)
-	var wkbHex *java.String = nil
+	var wkbHex *javaruntime.String = nil
 	if toHex {
 		wkbHex = Io_WKBWriter_toHex(wkb)
 	}

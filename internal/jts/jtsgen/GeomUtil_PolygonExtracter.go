@@ -3,14 +3,14 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
 // org.locationtech.jts.geom.util.PolygonExtracter
 type GeomUtil_PolygonExtracter struct {
 	jhash_ int32
-	comps  java.List
+	comps  javaruntime.List
 }
 
 func (this *GeomUtil_PolygonExtracter) JClass_GeomUtil_PolygonExtracter() *GeomUtil_PolygonExtracter {
@@ -38,27 +38,27 @@ func GeomUtil_PolygonExtracter_isInstance(o any) bool {
 	})
 	return ok
 }
-func GeomUtil_PolygonExtracter_new(comps java.List) *GeomUtil_PolygonExtracter {
+func GeomUtil_PolygonExtracter_new(comps javaruntime.List) *GeomUtil_PolygonExtracter {
 	this := &GeomUtil_PolygonExtracter{}
 	this.GeomUtil_PolygonExtracter_init(comps)
 	return this
 }
-func (this *GeomUtil_PolygonExtracter) GeomUtil_PolygonExtracter_init(comps java.List) {
+func (this *GeomUtil_PolygonExtracter) GeomUtil_PolygonExtracter_init(comps javaruntime.List) {
 
 	this.comps = comps
 }
-func GeomUtil_PolygonExtracter_getPolygons_Geometry_List(geom *Geom_Geometry, list java.List) java.List {
+func GeomUtil_PolygonExtracter_getPolygons_Geometry_List(geom *Geom_Geometry, list javaruntime.List) javaruntime.List {
 	if Geom_Polygon_isKind((*Geom_Geometry)(unsafe.Pointer(geom))) {
 		list.Add_Object(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(geom))))
 	} else {
 		if Geom_GeometryCollection_isKind((*Geom_Geometry)(unsafe.Pointer(geom))) {
-			geom.Apply_GeometryFilter(java.AnyTo[Geom_GeometryFilter](java.Ref(GeomUtil_PolygonExtracter_new(list))))
+			geom.Apply_GeometryFilter(javaruntime.AnyTo[Geom_GeometryFilter](javaruntime.Ref(GeomUtil_PolygonExtracter_new(list))))
 		}
 	}
 	return list
 }
-func GeomUtil_PolygonExtracter_getPolygons_Geometry(geom *Geom_Geometry) java.List {
-	return GeomUtil_PolygonExtracter_getPolygons_Geometry_List(geom, java.AnyTo[java.List](java.Ref(java.ArrayList_new())))
+func GeomUtil_PolygonExtracter_getPolygons_Geometry(geom *Geom_Geometry) javaruntime.List {
+	return GeomUtil_PolygonExtracter_getPolygons_Geometry_List(geom, javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new())))
 }
 func (this *GeomUtil_PolygonExtracter) Filter_Geometry(geom *Geom_Geometry) {
 	if Geom_Polygon_isKind((*Geom_Geometry)(unsafe.Pointer(geom))) {

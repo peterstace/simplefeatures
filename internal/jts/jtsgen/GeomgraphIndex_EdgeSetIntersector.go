@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -42,7 +42,7 @@ func GeomgraphIndex_EdgeSetIntersector_downcast(p *GeomgraphIndex_EdgeSetInterse
 		return nil
 	}
 	if p.jkind_ < 88 || p.jkind_ > 91 {
-		panic(java.ClassCastError(GeomgraphIndex_EdgeSetIntersector_toAny(p), "org.locationtech.jts.geomgraph.index.EdgeSetIntersector"))
+		panic(javaruntime.ClassCastError(GeomgraphIndex_EdgeSetIntersector_toAny(p), "org.locationtech.jts.geomgraph.index.EdgeSetIntersector"))
 	}
 	return (*GeomgraphIndex_EdgeSetIntersector)(unsafe.Pointer(p))
 }
@@ -66,7 +66,7 @@ func GeomgraphIndex_EdgeSetIntersector_toAny(p *GeomgraphIndex_EdgeSetIntersecto
 func (this *GeomgraphIndex_EdgeSetIntersector) GeomgraphIndex_EdgeSetIntersector_init() {
 
 }
-func (this *GeomgraphIndex_EdgeSetIntersector) ComputeIntersections_List_List_SegmentIntersector(a0 java.List, a1 java.List, a2 *GeomgraphIndex_SegmentIntersector) {
+func (this *GeomgraphIndex_EdgeSetIntersector) ComputeIntersections_List_List_SegmentIntersector(a0 javaruntime.List, a1 javaruntime.List, a2 *GeomgraphIndex_SegmentIntersector) {
 	switch this.jkind_ {
 	case 89:
 		(*GeomgraphIndex_SimpleEdgeSetIntersector)(unsafe.Pointer(this)).ComputeIntersections_List_List_SegmentIntersector_impl(a0, a1, a2)
@@ -78,9 +78,9 @@ func (this *GeomgraphIndex_EdgeSetIntersector) ComputeIntersections_List_List_Se
 		(*GeomgraphIndex_SimpleSweepLineIntersector)(unsafe.Pointer(this)).ComputeIntersections_List_List_SegmentIntersector_impl(a0, a1, a2)
 		return
 	}
-	panic(java.AbstractMethodError("org.locationtech.jts.geomgraph.index.EdgeSetIntersector.ComputeIntersections_List_List_SegmentIntersector"))
+	panic(javaruntime.AbstractMethodError("org.locationtech.jts.geomgraph.index.EdgeSetIntersector.ComputeIntersections_List_List_SegmentIntersector"))
 }
-func (this *GeomgraphIndex_EdgeSetIntersector) ComputeIntersections_List_SegmentIntersector_boolean(a0 java.List, a1 *GeomgraphIndex_SegmentIntersector, a2 bool) {
+func (this *GeomgraphIndex_EdgeSetIntersector) ComputeIntersections_List_SegmentIntersector_boolean(a0 javaruntime.List, a1 *GeomgraphIndex_SegmentIntersector, a2 bool) {
 	switch this.jkind_ {
 	case 89:
 		(*GeomgraphIndex_SimpleEdgeSetIntersector)(unsafe.Pointer(this)).ComputeIntersections_List_SegmentIntersector_boolean_impl(a0, a1, a2)
@@ -92,5 +92,5 @@ func (this *GeomgraphIndex_EdgeSetIntersector) ComputeIntersections_List_Segment
 		(*GeomgraphIndex_SimpleSweepLineIntersector)(unsafe.Pointer(this)).ComputeIntersections_List_SegmentIntersector_boolean_impl(a0, a1, a2)
 		return
 	}
-	panic(java.AbstractMethodError("org.locationtech.jts.geomgraph.index.EdgeSetIntersector.ComputeIntersections_List_SegmentIntersector_boolean"))
+	panic(javaruntime.AbstractMethodError("org.locationtech.jts.geomgraph.index.EdgeSetIntersector.ComputeIntersections_List_SegmentIntersector_boolean"))
 }

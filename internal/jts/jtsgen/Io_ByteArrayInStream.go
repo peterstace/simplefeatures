@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.io.ByteArrayInStream
@@ -51,7 +51,7 @@ func (this *Io_ByteArrayInStream) Read_byteArr(buf []int8) int32 {
 	var numToRead int32 = int32(len(buf))
 	if (this.position + numToRead) > int32(len(this.buffer)) {
 		numToRead = (int32(len(this.buffer)) - this.position)
-		java.System_arraycopy(java.ArrRef(this.buffer), this.position, java.ArrRef(buf), int32(0), numToRead)
+		javaruntime.System_arraycopy(javaruntime.ArrRef(this.buffer), this.position, javaruntime.ArrRef(buf), int32(0), numToRead)
 		{
 			var i int32 = numToRead
 			for ; i < int32(len(buf)); i++ {
@@ -59,7 +59,7 @@ func (this *Io_ByteArrayInStream) Read_byteArr(buf []int8) int32 {
 			}
 		}
 	} else {
-		java.System_arraycopy(java.ArrRef(this.buffer), this.position, java.ArrRef(buf), int32(0), numToRead)
+		javaruntime.System_arraycopy(javaruntime.ArrRef(this.buffer), this.position, javaruntime.ArrRef(buf), int32(0), numToRead)
 	}
 	this.position = (this.position + numToRead)
 	return numToRead

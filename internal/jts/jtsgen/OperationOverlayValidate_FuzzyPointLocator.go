@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -63,9 +63,9 @@ func (this *OperationOverlayValidate_FuzzyPointLocator) GetLocation_Coordinate(p
 }
 func (this *OperationOverlayValidate_FuzzyPointLocator) extractLinework_Geometry(g *Geom_Geometry) *Geom_MultiLineString {
 	var extracter *OperationOverlayValidate_PolygonalLineworkExtracter = OperationOverlayValidate_PolygonalLineworkExtracter_new()
-	g.Apply_GeometryFilter(java.AnyTo[Geom_GeometryFilter](java.Ref(extracter)))
-	var linework java.List = extracter.GetLinework()
-	var lines []*Geom_LineString = Geom_GeometryFactory_toLineStringArray(java.AnyTo[java.Collection](linework))
+	g.Apply_GeometryFilter(javaruntime.AnyTo[Geom_GeometryFilter](javaruntime.Ref(extracter)))
+	var linework javaruntime.List = extracter.GetLinework()
+	var lines []*Geom_LineString = Geom_GeometryFactory_toLineStringArray(javaruntime.AnyTo[javaruntime.Collection](linework))
 	return g.GetFactory().CreateMultiLineString_LineStringArr(lines)
 }
 func (this *OperationOverlayValidate_FuzzyPointLocator) isWithinToleranceOfBoundary_Coordinate(pt *Geom_Coordinate) bool {
@@ -93,7 +93,7 @@ func (this *OperationOverlayValidate_FuzzyPointLocator) isWithinToleranceOfBound
 // org.locationtech.jts.operation.overlay.validate.PolygonalLineworkExtracter
 type OperationOverlayValidate_PolygonalLineworkExtracter struct {
 	jhash_   int32
-	linework java.List
+	linework javaruntime.List
 }
 
 func (this *OperationOverlayValidate_PolygonalLineworkExtracter) JClass_OperationOverlayValidate_PolygonalLineworkExtracter() *OperationOverlayValidate_PolygonalLineworkExtracter {
@@ -130,7 +130,7 @@ func OperationOverlayValidate_PolygonalLineworkExtracter_new() *OperationOverlay
 }
 func (this *OperationOverlayValidate_PolygonalLineworkExtracter) OperationOverlayValidate_PolygonalLineworkExtracter_init() {
 
-	this.linework = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	this.linework = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 }
 func (this *OperationOverlayValidate_PolygonalLineworkExtracter) Filter_Geometry(g *Geom_Geometry) {
 	if Geom_Polygon_isKind((*Geom_Geometry)(unsafe.Pointer(g))) {
@@ -144,7 +144,7 @@ func (this *OperationOverlayValidate_PolygonalLineworkExtracter) Filter_Geometry
 		}
 	}
 }
-func (this *OperationOverlayValidate_PolygonalLineworkExtracter) GetLinework() java.List {
+func (this *OperationOverlayValidate_PolygonalLineworkExtracter) GetLinework() javaruntime.List {
 	return this.linework
 }
 func (this *OperationOverlayValidate_PolygonalLineworkExtracter) JIface_Geom_GeometryFilter() {}

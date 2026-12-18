@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -50,21 +50,21 @@ func Algorithm_MinimumBoundingCircleTest_downcast(p *Testjts_GeometryTestCase) *
 		return nil
 	}
 	if p.jkind_ < 210 || p.jkind_ > 210 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.algorithm.MinimumBoundingCircleTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.algorithm.MinimumBoundingCircleTest"))
 	}
 	return (*Algorithm_MinimumBoundingCircleTest)(unsafe.Pointer(p))
 }
 
 const Algorithm_MinimumBoundingCircleTest_TOLERANCE float64 = float64(1.0e-5)
 
-func Algorithm_MinimumBoundingCircleTest_new(name *java.String) *Algorithm_MinimumBoundingCircleTest {
+func Algorithm_MinimumBoundingCircleTest_new(name *javaruntime.String) *Algorithm_MinimumBoundingCircleTest {
 	this := &Algorithm_MinimumBoundingCircleTest{}
 	this.jkind_ = 210
 	this.JSetSelf(this)
 	this.Algorithm_MinimumBoundingCircleTest_init(name)
 	return this
 }
-func (this *Algorithm_MinimumBoundingCircleTest) Algorithm_MinimumBoundingCircleTest_init(name *java.String) {
+func (this *Algorithm_MinimumBoundingCircleTest) Algorithm_MinimumBoundingCircleTest_init(name *javaruntime.String) {
 	this.precisionModel = Geom_PrecisionModel_new_double(float64(int32(1)))
 	this.geometryFactory = Geom_GeometryFactory_new_PrecisionModel_int(this.precisionModel, int32(0))
 	this.reader = Io_WKTReader_new_GeometryFactory(this.geometryFactory)
@@ -102,16 +102,16 @@ func (this *Algorithm_MinimumBoundingCircleTest) TestMaxDiameterPolygon() {
 	this.doMaxDiameterTest_String_String(jlit_595, jlit_596)
 	this.doMaxDiameterTest_String_String(jlit_597, jlit_598)
 }
-func (this *Algorithm_MinimumBoundingCircleTest) doMaxDiameterTest_String_String(wkt *java.String, expectedWKT *java.String) {
+func (this *Algorithm_MinimumBoundingCircleTest) doMaxDiameterTest_String_String(wkt *javaruntime.String, expectedWKT *javaruntime.String) {
 	var mbc *Algorithm_MinimumBoundingCircle = Algorithm_MinimumBoundingCircle_new(this.Read_String(wkt))
 	var diamActual *Geom_Geometry = mbc.GetMaximumDiameter()
 	var expected *Geom_Geometry = this.Read_String(expectedWKT)
 	this.CheckEqual_Geometry_Geometry(expected, diamActual)
 }
-func (this *Algorithm_MinimumBoundingCircleTest) doMinimumBoundingCircleTest_String_String(wkt *java.String, expectedWKT *java.String) {
+func (this *Algorithm_MinimumBoundingCircleTest) doMinimumBoundingCircleTest_String_String(wkt *javaruntime.String, expectedWKT *javaruntime.String) {
 	this.doMinimumBoundingCircleTest_String_String_Coordinate_double(wkt, expectedWKT, nil, float64(int32(-1)))
 }
-func (this *Algorithm_MinimumBoundingCircleTest) doMinimumBoundingCircleTest_String_String_Coordinate_double(wkt *java.String, expectedWKT *java.String, expectedCentre *Geom_Coordinate, expectedRadius float64) {
+func (this *Algorithm_MinimumBoundingCircleTest) doMinimumBoundingCircleTest_String_String_Coordinate_double(wkt *javaruntime.String, expectedWKT *javaruntime.String, expectedCentre *Geom_Coordinate, expectedRadius float64) {
 	var mbc *Algorithm_MinimumBoundingCircle = Algorithm_MinimumBoundingCircle_new(this.Read_String(wkt))
 	var exPts []*Geom_Coordinate = mbc.GetExtremalPoints()
 	var actual *Geom_Geometry = (*Geom_Geometry)(unsafe.Pointer(this.geometryFactory.CreateMultiPointFromCoords_CoordinateArr(exPts)))
@@ -123,14 +123,14 @@ func (this *Algorithm_MinimumBoundingCircleTest) doMinimumBoundingCircleTest_Str
 		isEqual = true
 	}
 	if !isEqual {
-		java.System_out.Println_String(java.Concat(jlit_599, java.StrOfObject(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(actual)))), jlit_600, java.StrOfObject(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(expected))))))
+		javaruntime.System_out.Println_String(javaruntime.Concat(jlit_599, javaruntime.StrOfObject(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(actual)))), jlit_600, javaruntime.StrOfObject(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(expected))))))
 	}
 	junit.TestCase_assertTrue_boolean(isEqual)
 	if expectedCentre != nil {
 		junit.TestCase_assertTrue_boolean((expectedCentre.Distance_Coordinate(actualCentre) < float64(1.0e-5)))
 	}
 	if expectedRadius >= float64(int32(0)) {
-		junit.TestCase_assertTrue_boolean((java.Math_abs_double((expectedRadius - actualRadius)) < float64(1.0e-5)))
+		junit.TestCase_assertTrue_boolean((javaruntime.Math_abs_double((expectedRadius - actualRadius)) < float64(1.0e-5)))
 	}
 }
 func TestAlgorithm_MinimumBoundingCircleTest_testEmptyPoint(t *testing.T) {

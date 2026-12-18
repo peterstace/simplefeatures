@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -41,7 +41,7 @@ func IndexBintree_Node_downcast(p *IndexBintree_NodeBase) *IndexBintree_Node {
 		return nil
 	}
 	if p.jkind_ < 114 || p.jkind_ > 114 {
-		panic(java.ClassCastError(IndexBintree_NodeBase_toAny(p), "org.locationtech.jts.index.bintree.Node"))
+		panic(javaruntime.ClassCastError(IndexBintree_NodeBase_toAny(p), "org.locationtech.jts.index.bintree.Node"))
 	}
 	return (*IndexBintree_Node)(unsafe.Pointer(p))
 }

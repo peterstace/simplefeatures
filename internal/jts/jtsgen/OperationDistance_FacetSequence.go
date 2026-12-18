@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.operation.distance.FacetSequence
@@ -236,8 +236,8 @@ func (this *OperationDistance_FacetSequence) updateNearestLocationsPointLine_Coo
 	var segClosestPoint *Geom_Coordinate = seg.ClosestPoint_Coordinate(pt)
 	locs[int32(1)] = segClosestPoint.Copy()
 }
-func (this *OperationDistance_FacetSequence) ToString() *java.String {
-	var buf *java.StringBuffer = java.StringBuffer_new()
+func (this *OperationDistance_FacetSequence) ToString() *javaruntime.String {
+	var buf *javaruntime.StringBuffer = javaruntime.StringBuffer_new()
 	buf.Append_String(jlit_233)
 	var p *Geom_Coordinate = Geom_Coordinate_new()
 	{
@@ -247,7 +247,7 @@ func (this *OperationDistance_FacetSequence) ToString() *java.String {
 				buf.Append_String(jlit_47)
 			}
 			this.pts.GetCoordinate_int_Coordinate(i, p)
-			buf.Append_String(java.Concat(java.StrOfDouble(p.x), jlit_2, java.StrOfDouble(p.y)))
+			buf.Append_String(javaruntime.Concat(javaruntime.StrOfDouble(p.x), jlit_2, javaruntime.StrOfDouble(p.y)))
 		}
 	}
 	buf.Append_String(jlit_104)

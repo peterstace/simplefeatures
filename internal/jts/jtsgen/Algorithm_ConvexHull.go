@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -44,7 +44,7 @@ func Algorithm_ConvexHull_downcast(p *Algorithm_ConvexHull) *Algorithm_ConvexHul
 		return nil
 	}
 	if p.jkind_ < 5 || p.jkind_ > 6 {
-		panic(java.ClassCastError(Algorithm_ConvexHull_toAny(p), "org.locationtech.jts.algorithm.ConvexHull"))
+		panic(javaruntime.ClassCastError(Algorithm_ConvexHull_toAny(p), "org.locationtech.jts.algorithm.ConvexHull"))
 	}
 	return (*Algorithm_ConvexHull)(unsafe.Pointer(p))
 }
@@ -88,7 +88,7 @@ func Algorithm_ConvexHull_extractUnique_CoordinateArr(pts []*Geom_Coordinate) []
 	return Algorithm_ConvexHull_extractUnique_CoordinateArr_int(pts, int32(-1))
 }
 func Algorithm_ConvexHull_extractUnique_CoordinateArr_int(pts []*Geom_Coordinate, maxPts int32) []*Geom_Coordinate {
-	var uniquePts java.Set = java.AnyTo[java.Set](java.Ref(java.HashSet_new()))
+	var uniquePts javaruntime.Set = javaruntime.AnyTo[javaruntime.Set](javaruntime.Ref(javaruntime.HashSet_new()))
 	for _, jv := range pts {
 		var pt *Geom_Coordinate = jv
 		uniquePts.Add_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(pt))))
@@ -96,7 +96,7 @@ func Algorithm_ConvexHull_extractUnique_CoordinateArr_int(pts []*Geom_Coordinate
 			return nil
 		}
 	}
-	return Geom_CoordinateArrays_toCoordinateArray(java.AnyTo[java.Collection](uniquePts))
+	return Geom_CoordinateArrays_toCoordinateArray(javaruntime.AnyTo[javaruntime.Collection](uniquePts))
 }
 func (this *Algorithm_ConvexHull) GetConvexHull() *Geom_Geometry {
 	var fewPointsGeom *Geom_Geometry = this.createFewPointsResult()
@@ -110,7 +110,7 @@ func (this *Algorithm_ConvexHull) GetConvexHull() *Geom_Geometry {
 		reducedPts = Algorithm_ConvexHull_extractUnique_CoordinateArr(this.inputPts)
 	}
 	var sortedPts []*Geom_Coordinate = this.preSort_CoordinateArr(reducedPts)
-	var cHS *java.Stack = this.grahamScan_CoordinateArr(sortedPts)
+	var cHS *javaruntime.Stack = this.grahamScan_CoordinateArr(sortedPts)
 	var cH []*Geom_Coordinate = this.ToCoordinateArray_Stack(cHS)
 	return this.lineOrPolygon_CoordinateArr(cH)
 }
@@ -131,7 +131,7 @@ func (this *Algorithm_ConvexHull) createFewPointsResult() *Geom_Geometry {
 	}
 	panic("unreachable")
 }
-func (this *Algorithm_ConvexHull) ToCoordinateArray_Stack_impl(stack *java.Stack) []*Geom_Coordinate {
+func (this *Algorithm_ConvexHull) ToCoordinateArray_Stack_impl(stack *javaruntime.Stack) []*Geom_Coordinate {
 	var coordinates []*Geom_Coordinate = make([]*Geom_Coordinate, stack.Size())
 	{
 		var i int32 = int32(0)
@@ -145,9 +145,9 @@ func (this *Algorithm_ConvexHull) ToCoordinateArray_Stack_impl(stack *java.Stack
 func (this *Algorithm_ConvexHull) reduce_CoordinateArr(inputPts []*Geom_Coordinate) []*Geom_Coordinate {
 	var innerPolyPts []*Geom_Coordinate = this.computeInnerOctolateralRing_CoordinateArr(inputPts)
 	if innerPolyPts == nil {
-		return java.AnyTo[[]*Geom_Coordinate](java.CloneSlice(inputPts))
+		return javaruntime.AnyTo[[]*Geom_Coordinate](javaruntime.CloneSlice(inputPts))
 	}
-	var reducedSet java.Set = java.AnyTo[java.Set](java.Ref(java.HashSet_new()))
+	var reducedSet javaruntime.Set = javaruntime.AnyTo[javaruntime.Set](javaruntime.Ref(javaruntime.HashSet_new()))
 	{
 		var i int32 = int32(0)
 		for ; i < int32(len(innerPolyPts)); i++ {
@@ -162,7 +162,7 @@ func (this *Algorithm_ConvexHull) reduce_CoordinateArr(inputPts []*Geom_Coordina
 			}
 		}
 	}
-	var reducedPts []*Geom_Coordinate = Geom_CoordinateArrays_toCoordinateArray(java.AnyTo[java.Collection](reducedSet))
+	var reducedPts []*Geom_Coordinate = Geom_CoordinateArrays_toCoordinateArray(javaruntime.AnyTo[javaruntime.Collection](reducedSet))
 	if int32(len(reducedPts)) < int32(3) {
 		return this.padArray3_CoordinateArr(reducedPts)
 	}
@@ -194,12 +194,12 @@ func (this *Algorithm_ConvexHull) preSort_CoordinateArr(pts []*Geom_Coordinate) 
 			}
 		}
 	}
-	java.Arrays_sort_ObjectArr_int_int_Comparator(java.ArrRef(pts), int32(1), int32(len(pts)), java.AnyTo[java.Comparator](java.Ref(Algorithm_ConvexHull_RadialComparator_new(pts[int32(0)]))))
+	javaruntime.Arrays_sort_ObjectArr_int_int_Comparator(javaruntime.ArrRef(pts), int32(1), int32(len(pts)), javaruntime.AnyTo[javaruntime.Comparator](javaruntime.Ref(Algorithm_ConvexHull_RadialComparator_new(pts[int32(0)]))))
 	return pts
 }
-func (this *Algorithm_ConvexHull) grahamScan_CoordinateArr(c []*Geom_Coordinate) *java.Stack {
+func (this *Algorithm_ConvexHull) grahamScan_CoordinateArr(c []*Geom_Coordinate) *javaruntime.Stack {
 	var p *Geom_Coordinate
-	var ps *java.Stack = java.Stack_new()
+	var ps *javaruntime.Stack = javaruntime.Stack_new()
 	ps.Push_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(c[int32(0)]))))
 	ps.Push_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(c[int32(1)]))))
 	ps.Push_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(c[int32(2)]))))
@@ -299,7 +299,7 @@ func (this *Algorithm_ConvexHull) lineOrPolygon_CoordinateArr(coordinates []*Geo
 }
 func (this *Algorithm_ConvexHull) cleanRing_CoordinateArr(original []*Geom_Coordinate) []*Geom_Coordinate {
 	Util_Assert_equals_Object_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(original[int32(0)]))), Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(original[(int32(len(original))-int32(1))]))))
-	var cleanedRing java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	var cleanedRing javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	var previousDistinctCoordinate *Geom_Coordinate = nil
 	{
 		var i int32 = int32(0)
@@ -318,9 +318,9 @@ func (this *Algorithm_ConvexHull) cleanRing_CoordinateArr(original []*Geom_Coord
 	}
 	cleanedRing.Add_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(original[(int32(len(original)) - int32(1))]))))
 	var cleanedRingCoordinates []*Geom_Coordinate = make([]*Geom_Coordinate, cleanedRing.Size())
-	return java.AnyTo[[]*Geom_Coordinate](cleanedRing.ToArray_ObjectArr(java.ArrRef(cleanedRingCoordinates)))
+	return javaruntime.AnyTo[[]*Geom_Coordinate](cleanedRing.ToArray_ObjectArr(javaruntime.ArrRef(cleanedRingCoordinates)))
 }
-func (this *Algorithm_ConvexHull) ToCoordinateArray_Stack(a0 *java.Stack) []*Geom_Coordinate {
+func (this *Algorithm_ConvexHull) ToCoordinateArray_Stack(a0 *javaruntime.Stack) []*Geom_Coordinate {
 	switch this.jkind_ {
 	case 6:
 		return (*Algorithm_ConvexHullTest_ConvexHullEx)(unsafe.Pointer(this)).ToCoordinateArray_Stack_impl(a0)

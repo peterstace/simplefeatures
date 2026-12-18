@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 )
@@ -32,13 +32,13 @@ func Util_IntArrayListTest_isInstance(o any) bool {
 	_, ok := o.(interface{ JClass_Util_IntArrayListTest() *Util_IntArrayListTest })
 	return ok
 }
-func Util_IntArrayListTest_new(name *java.String) *Util_IntArrayListTest {
+func Util_IntArrayListTest_new(name *javaruntime.String) *Util_IntArrayListTest {
 	this := &Util_IntArrayListTest{}
 	this.JSetSelf(this)
 	this.Util_IntArrayListTest_init(name)
 	return this
 }
-func (this *Util_IntArrayListTest) Util_IntArrayListTest_init(name *java.String) {
+func (this *Util_IntArrayListTest) Util_IntArrayListTest_init(name *javaruntime.String) {
 	this.TestCase.TestCase_init_String(name)
 }
 func (this *Util_IntArrayListTest) TestEmpty() {

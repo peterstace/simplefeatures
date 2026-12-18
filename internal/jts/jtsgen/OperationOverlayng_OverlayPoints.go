@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -15,7 +15,7 @@ type OperationOverlayng_OverlayPoints struct {
 	geom1           *Geom_Geometry
 	pm              *Geom_PrecisionModel
 	geometryFactory *Geom_GeometryFactory
-	resultList      *java.ArrayList
+	resultList      *javaruntime.ArrayList
 }
 
 func (this *OperationOverlayng_OverlayPoints) JClass_OperationOverlayng_OverlayPoints() *OperationOverlayng_OverlayPoints {
@@ -70,9 +70,9 @@ func OperationOverlayng_OverlayPoints_roundCoord(pt *Geom_Point, pm *Geom_Precis
 	return p2
 }
 func (this *OperationOverlayng_OverlayPoints) GetResult() *Geom_Geometry {
-	var map0 java.Map = java.AnyTo[java.Map](java.Ref(this.buildPointMap_Geometry(this.geom0)))
-	var map1 java.Map = java.AnyTo[java.Map](java.Ref(this.buildPointMap_Geometry(this.geom1)))
-	this.resultList = java.ArrayList_new()
+	var map0 javaruntime.Map = javaruntime.AnyTo[javaruntime.Map](javaruntime.Ref(this.buildPointMap_Geometry(this.geom0)))
+	var map1 javaruntime.Map = javaruntime.AnyTo[javaruntime.Map](javaruntime.Ref(this.buildPointMap_Geometry(this.geom1)))
+	this.resultList = javaruntime.ArrayList_new()
 	{
 		switch this.opCode {
 		case int32(1):
@@ -89,31 +89,31 @@ func (this *OperationOverlayng_OverlayPoints) GetResult() *Geom_Geometry {
 	if this.resultList.IsEmpty() {
 		return OperationOverlayng_OverlayUtil_createEmptyResult(int32(0), this.geometryFactory)
 	}
-	return this.geometryFactory.BuildGeometry_Collection(java.AnyTo[java.Collection](java.Ref(this.resultList)))
+	return this.geometryFactory.BuildGeometry_Collection(javaruntime.AnyTo[javaruntime.Collection](javaruntime.Ref(this.resultList)))
 }
-func (this *OperationOverlayng_OverlayPoints) computeIntersection_Map_Map_ArrayList(map0 java.Map, map1 java.Map, resultList *java.ArrayList) {
+func (this *OperationOverlayng_OverlayPoints) computeIntersection_Map_Map_ArrayList(map0 javaruntime.Map, map1 javaruntime.Map, resultList *javaruntime.ArrayList) {
 	for jt0 := map0.EntrySet().Iterator(); jt0.HasNext(); {
-		var entry java.Map_Entry = java.AnyTo[java.Map_Entry](jt0.Next())
+		var entry javaruntime.Map_Entry = javaruntime.AnyTo[javaruntime.Map_Entry](jt0.Next())
 		if map1.ContainsKey_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(Geom_Coordinate_fromAny(entry.GetKey()))))) {
 			resultList.Add_Object(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(this.copyPoint_Point(Geom_Point_fromAny(entry.GetValue()))))))
 		}
 	}
 }
-func (this *OperationOverlayng_OverlayPoints) computeDifference_Map_Map_ArrayList(map0 java.Map, map1 java.Map, resultList *java.ArrayList) {
+func (this *OperationOverlayng_OverlayPoints) computeDifference_Map_Map_ArrayList(map0 javaruntime.Map, map1 javaruntime.Map, resultList *javaruntime.ArrayList) {
 	for jt0 := map0.EntrySet().Iterator(); jt0.HasNext(); {
-		var entry java.Map_Entry = java.AnyTo[java.Map_Entry](jt0.Next())
+		var entry javaruntime.Map_Entry = javaruntime.AnyTo[javaruntime.Map_Entry](jt0.Next())
 		if !map1.ContainsKey_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(Geom_Coordinate_fromAny(entry.GetKey()))))) {
 			resultList.Add_Object(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(this.copyPoint_Point(Geom_Point_fromAny(entry.GetValue()))))))
 		}
 	}
 }
-func (this *OperationOverlayng_OverlayPoints) computeUnion_Map_Map_ArrayList(map0 java.Map, map1 java.Map, resultList *java.ArrayList) {
+func (this *OperationOverlayng_OverlayPoints) computeUnion_Map_Map_ArrayList(map0 javaruntime.Map, map1 javaruntime.Map, resultList *javaruntime.ArrayList) {
 	for jt0 := map0.Values().Iterator(); jt0.HasNext(); {
 		var p *Geom_Point = Geom_Point_fromAny(jt0.Next())
 		resultList.Add_Object(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(this.copyPoint_Point(p)))))
 	}
 	for jt1 := map1.EntrySet().Iterator(); jt1.HasNext(); {
-		var entry java.Map_Entry = java.AnyTo[java.Map_Entry](jt1.Next())
+		var entry javaruntime.Map_Entry = javaruntime.AnyTo[javaruntime.Map_Entry](jt1.Next())
 		if !map0.ContainsKey_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(Geom_Coordinate_fromAny(entry.GetKey()))))) {
 			resultList.Add_Object(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(this.copyPoint_Point(Geom_Point_fromAny(entry.GetValue()))))))
 		}
@@ -129,9 +129,9 @@ func (this *OperationOverlayng_OverlayPoints) copyPoint_Point(pt *Geom_Point) *G
 	seq2.SetOrdinate_int_int_double(int32(0), int32(1), this.pm.MakePrecise_double(seq.GetY_int(int32(0))))
 	return this.geometryFactory.CreatePoint_CoordinateSequence(seq2)
 }
-func (this *OperationOverlayng_OverlayPoints) buildPointMap_Geometry(geoms *Geom_Geometry) *java.HashMap {
-	var map_ *java.HashMap = java.HashMap_new()
-	geoms.Apply_GeometryComponentFilter(java.AnyTo[Geom_GeometryComponentFilter](java.Ref(OperationOverlayng_OverlayPoints_1_new(this, map_))))
+func (this *OperationOverlayng_OverlayPoints) buildPointMap_Geometry(geoms *Geom_Geometry) *javaruntime.HashMap {
+	var map_ *javaruntime.HashMap = javaruntime.HashMap_new()
+	geoms.Apply_GeometryComponentFilter(javaruntime.AnyTo[Geom_GeometryComponentFilter](javaruntime.Ref(OperationOverlayng_OverlayPoints_1_new(this, map_))))
 	return map_
 }
 
@@ -139,7 +139,7 @@ func (this *OperationOverlayng_OverlayPoints) buildPointMap_Geometry(geoms *Geom
 type OperationOverlayng_OverlayPoints_1 struct {
 	jhash_  int32
 	outer_  *OperationOverlayng_OverlayPoints
-	cap_map *java.HashMap
+	cap_map *javaruntime.HashMap
 }
 
 func (this *OperationOverlayng_OverlayPoints_1) JClass_OperationOverlayng_OverlayPoints_1() *OperationOverlayng_OverlayPoints_1 {
@@ -167,7 +167,7 @@ func OperationOverlayng_OverlayPoints_1_isInstance(o any) bool {
 	})
 	return ok
 }
-func OperationOverlayng_OverlayPoints_1_new(outer_ *OperationOverlayng_OverlayPoints, cap_map *java.HashMap) *OperationOverlayng_OverlayPoints_1 {
+func OperationOverlayng_OverlayPoints_1_new(outer_ *OperationOverlayng_OverlayPoints, cap_map *javaruntime.HashMap) *OperationOverlayng_OverlayPoints_1 {
 	this := &OperationOverlayng_OverlayPoints_1{}
 	this.outer_ = outer_
 	this.cap_map = cap_map

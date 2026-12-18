@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -47,18 +47,18 @@ func OperationDistance_IndexedFacetDistanceTest_downcast(p *Testjts_GeometryTest
 		return nil
 	}
 	if p.jkind_ < 263 || p.jkind_ > 263 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.distance.IndexedFacetDistanceTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.distance.IndexedFacetDistanceTest"))
 	}
 	return (*OperationDistance_IndexedFacetDistanceTest)(unsafe.Pointer(p))
 }
-func OperationDistance_IndexedFacetDistanceTest_new(name *java.String) *OperationDistance_IndexedFacetDistanceTest {
+func OperationDistance_IndexedFacetDistanceTest_new(name *javaruntime.String) *OperationDistance_IndexedFacetDistanceTest {
 	this := &OperationDistance_IndexedFacetDistanceTest{}
 	this.jkind_ = 263
 	this.JSetSelf(this)
 	this.OperationDistance_IndexedFacetDistanceTest_init(name)
 	return this
 }
-func (this *OperationDistance_IndexedFacetDistanceTest) OperationDistance_IndexedFacetDistanceTest_init(name *java.String) {
+func (this *OperationDistance_IndexedFacetDistanceTest) OperationDistance_IndexedFacetDistanceTest_init(name *javaruntime.String) {
 	this.OperationDistance_BaseDistanceTest.OperationDistance_BaseDistanceTest_init(name)
 }
 func (this *OperationDistance_IndexedFacetDistanceTest) NearestPoints_Geometry_Geometry_impl(g1 *Geom_Geometry, g2 *Geom_Geometry) []*Geom_Coordinate {

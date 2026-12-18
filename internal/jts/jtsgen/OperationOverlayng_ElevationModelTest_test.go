@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"math"
 	"testing"
@@ -48,21 +48,21 @@ func OperationOverlayng_ElevationModelTest_downcast(p *Testjts_GeometryTestCase)
 		return nil
 	}
 	if p.jkind_ < 266 || p.jkind_ > 266 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.overlayng.ElevationModelTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.overlayng.ElevationModelTest"))
 	}
 	return (*OperationOverlayng_ElevationModelTest)(unsafe.Pointer(p))
 }
 
 const OperationOverlayng_ElevationModelTest_TOLERANCE float64 = float64(1.0e-5)
 
-func OperationOverlayng_ElevationModelTest_new(name *java.String) *OperationOverlayng_ElevationModelTest {
+func OperationOverlayng_ElevationModelTest_new(name *javaruntime.String) *OperationOverlayng_ElevationModelTest {
 	this := &OperationOverlayng_ElevationModelTest{}
 	this.jkind_ = 266
 	this.JSetSelf(this)
 	this.OperationOverlayng_ElevationModelTest_init(name)
 	return this
 }
-func (this *OperationOverlayng_ElevationModelTest) OperationOverlayng_ElevationModelTest_init(name *java.String) {
+func (this *OperationOverlayng_ElevationModelTest) OperationOverlayng_ElevationModelTest_init(name *javaruntime.String) {
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *OperationOverlayng_ElevationModelTest) TestBox() {
@@ -98,17 +98,17 @@ func (this *OperationOverlayng_ElevationModelTest) TestPoint() {
 func (this *OperationOverlayng_ElevationModelTest) TestMultiPointSame() {
 	this.checkElevation_String_doubleArr(jlit_3722, []float64{float64(int32(0)), float64(int32(9)), float64(int32(7)), float64(int32(5)), float64(int32(9)), float64(int32(7)), float64(int32(9)), float64(int32(9)), float64(int32(7)), float64(int32(0)), float64(int32(5)), float64(int32(7)), float64(int32(5)), float64(int32(5)), float64(int32(7)), float64(int32(9)), float64(int32(5)), float64(int32(7)), float64(int32(0)), float64(int32(0)), float64(int32(7)), float64(int32(5)), float64(int32(0)), float64(int32(7)), float64(int32(9)), float64(int32(0)), float64(int32(7))})
 }
-func (this *OperationOverlayng_ElevationModelTest) checkElevation_String_String_doubleArr(wkt1 *java.String, wkt2 *java.String, ords []float64) {
+func (this *OperationOverlayng_ElevationModelTest) checkElevation_String_String_doubleArr(wkt1 *javaruntime.String, wkt2 *javaruntime.String, ords []float64) {
 	this.checkElevation_Geometry_Geometry_doubleArr(this.Read_String(wkt1), this.Read_String(wkt2), ords)
 }
-func (this *OperationOverlayng_ElevationModelTest) checkElevation_String_doubleArr(wkt1 *java.String, ords []float64) {
+func (this *OperationOverlayng_ElevationModelTest) checkElevation_String_doubleArr(wkt1 *javaruntime.String, ords []float64) {
 	this.checkElevation_Geometry_Geometry_doubleArr(this.Read_String(wkt1), nil, ords)
 }
 func (this *OperationOverlayng_ElevationModelTest) checkElevation_Geometry_Geometry_doubleArr(geom1 *Geom_Geometry, geom2 *Geom_Geometry, ords []float64) {
 	var model *OperationOverlayng_ElevationModel = OperationOverlayng_ElevationModel_create(geom1, geom2)
 	var numPts int32 = (int32(len(ords)) / int32(3))
 	if (int32(3) * numPts) != int32(len(ords)) {
-		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_3723)))
+		panic(javaruntime.Ref(javaruntime.IllegalArgumentException_new_String(jlit_3723)))
 	}
 	{
 		var i int32 = int32(0)
@@ -117,12 +117,12 @@ func (this *OperationOverlayng_ElevationModelTest) checkElevation_Geometry_Geome
 			var y float64 = ords[((int32(3) * i) + int32(1))]
 			var expectedZ float64 = ords[((int32(3) * i) + int32(2))]
 			var actualZ float64 = model.GetZ_double_double(x, y)
-			var msg *java.String = java.Concat(jlit_3724, java.StrOfDouble(x), jlit_47, java.StrOfDouble(y), jlit_3725)
+			var msg *javaruntime.String = javaruntime.Concat(jlit_3724, javaruntime.StrOfDouble(x), jlit_47, javaruntime.StrOfDouble(y), jlit_3725)
 			junit.TestCase_assertEquals_String_double_double_double(msg, expectedZ, actualZ, float64(1.0e-5))
 		}
 	}
 }
-func (this *OperationOverlayng_ElevationModelTest) checkElevationPopulateZ_String_String_String(wkt *java.String, wktNoZ *java.String, wktZExpected *java.String) {
+func (this *OperationOverlayng_ElevationModelTest) checkElevationPopulateZ_String_String_String(wkt *javaruntime.String, wktNoZ *javaruntime.String, wktZExpected *javaruntime.String) {
 	var geom *Geom_Geometry = this.Read_String(wkt)
 	var model *OperationOverlayng_ElevationModel = OperationOverlayng_ElevationModel_create(geom, nil)
 	var geomNoZ *Geom_Geometry = this.Read_String(wktNoZ)

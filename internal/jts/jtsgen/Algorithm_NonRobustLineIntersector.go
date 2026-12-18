@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -46,7 +46,7 @@ func Algorithm_NonRobustLineIntersector_downcast(p *Algorithm_LineIntersector) *
 		return nil
 	}
 	if p.jkind_ < 8 || p.jkind_ > 8 {
-		panic(java.ClassCastError(Algorithm_LineIntersector_toAny(p), "org.locationtech.jts.algorithm.NonRobustLineIntersector"))
+		panic(javaruntime.ClassCastError(Algorithm_LineIntersector_toAny(p), "org.locationtech.jts.algorithm.NonRobustLineIntersector"))
 	}
 	return (*Algorithm_NonRobustLineIntersector)(unsafe.Pointer(p))
 }
@@ -182,8 +182,8 @@ func (this *Algorithm_NonRobustLineIntersector) computeCollinearIntersection_Coo
 }
 func (this *Algorithm_NonRobustLineIntersector) rParameter_Coordinate_Coordinate_Coordinate(p1 *Geom_Coordinate, p2 *Geom_Coordinate, p *Geom_Coordinate) float64 {
 	var r float64
-	var dx float64 = java.Math_abs_double((p2.x - p1.x))
-	var dy float64 = java.Math_abs_double((p2.y - p1.y))
+	var dx float64 = javaruntime.Math_abs_double((p2.x - p1.x))
+	var dy float64 = javaruntime.Math_abs_double((p2.y - p1.y))
 	if dx > dy {
 		r = ((p.x - p1.x) / (p2.x - p1.x))
 	} else {

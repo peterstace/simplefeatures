@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -78,7 +78,7 @@ func (this *Precision_MinimumClearance) compute() {
 		return
 	}
 	var geomTree *IndexStrtree_STRtree = OperationDistance_FacetSequenceTreeBuilder_build(this.inputGeom)
-	var nearest []any = geomTree.NearestNeighbour_ItemDistance(java.AnyTo[IndexStrtree_ItemDistance](java.Ref(Precision_MinimumClearance_MinClearanceDistance_new())))
+	var nearest []any = geomTree.NearestNeighbour_ItemDistance(javaruntime.AnyTo[IndexStrtree_ItemDistance](javaruntime.Ref(Precision_MinimumClearance_MinClearanceDistance_new())))
 	var mcd *Precision_MinimumClearance_MinClearanceDistance = Precision_MinimumClearance_MinClearanceDistance_new()
 	this.minClearance = mcd.Distance_FacetSequence_FacetSequence(OperationDistance_FacetSequence_fromAny(nearest[int32(0)]), OperationDistance_FacetSequence_fromAny(nearest[int32(1)]))
 	this.minClearancePts = mcd.GetCoordinates()

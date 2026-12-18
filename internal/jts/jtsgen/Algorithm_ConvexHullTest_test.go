@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -50,25 +50,25 @@ func Algorithm_ConvexHullTest_downcast(p *Testjts_GeometryTestCase) *Algorithm_C
 		return nil
 	}
 	if p.jkind_ < 205 || p.jkind_ > 205 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.algorithm.ConvexHullTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.algorithm.ConvexHullTest"))
 	}
 	return (*Algorithm_ConvexHullTest)(unsafe.Pointer(p))
 }
-func Algorithm_ConvexHullTest_new(name *java.String) *Algorithm_ConvexHullTest {
+func Algorithm_ConvexHullTest_new(name *javaruntime.String) *Algorithm_ConvexHullTest {
 	this := &Algorithm_ConvexHullTest{}
 	this.jkind_ = 205
 	this.JSetSelf(this)
 	this.Algorithm_ConvexHullTest_init(name)
 	return this
 }
-func (this *Algorithm_ConvexHullTest) Algorithm_ConvexHullTest_init(name *java.String) {
+func (this *Algorithm_ConvexHullTest) Algorithm_ConvexHullTest_init(name *javaruntime.String) {
 	this.precisionModel = Geom_PrecisionModel_new_double(float64(int32(1000)))
 	this.geometryFactory = Geom_GeometryFactory_new_PrecisionModel_int(this.precisionModel, int32(0))
 	this.reader = Io_WKTReader_new_GeometryFactory(this.geometryFactory)
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func Algorithm_ConvexHullTest_suite() junit.Test {
-	panic(java.Unsupported("runtime junit.TestSuite_new_Class"))
+	panic(javaruntime.Unsupported("runtime junit.TestSuite_new_Class"))
 }
 func (this *Algorithm_ConvexHullTest) TestManyIdenticalPoints() {
 	var pts []*Geom_Coordinate = make([]*Geom_Coordinate, int32(100))
@@ -134,20 +134,20 @@ func (this *Algorithm_ConvexHullTest) TestGEOSSortFailure() {
 	this.checkConvexHull_String_String(jlit_500, jlit_501)
 }
 func (this *Algorithm_ConvexHullTest) TestInputUnmodified() {
-	var line *java.String = jlit_502
+	var line *javaruntime.String = jlit_502
 	var geom *Geom_Geometry = this.Read_String(line)
 	var geomCopy *Geom_Geometry = geom.Copy()
 	geom.ConvexHull()
 	var isUnmodified bool = geomCopy.EqualsExact_Geometry(geom)
 	junit.TestCase_assertTrue_String_boolean(jlit_503, isUnmodified)
 }
-func (this *Algorithm_ConvexHullTest) checkConvexHull_String_String(wkt *java.String, wktExpected *java.String) {
+func (this *Algorithm_ConvexHullTest) checkConvexHull_String_String(wkt *javaruntime.String, wktExpected *javaruntime.String) {
 	var geom *Geom_Geometry = this.Read_String(wkt)
 	var actual *Geom_Geometry = geom.ConvexHull()
 	var expected *Geom_Geometry = this.Read_String(wktExpected)
 	this.CheckEqual_Geometry_Geometry(expected, actual)
 }
-func (this *Algorithm_ConvexHullTest) checkConvexHull_String_String_double(wkt *java.String, wktExpected *java.String, tolerance float64) {
+func (this *Algorithm_ConvexHullTest) checkConvexHull_String_String_double(wkt *javaruntime.String, wktExpected *javaruntime.String, tolerance float64) {
 	var geom *Geom_Geometry = this.Read_String(wkt)
 	var actual *Geom_Geometry = geom.ConvexHull()
 	var expected *Geom_Geometry = this.Read_String(wktExpected)
@@ -155,16 +155,16 @@ func (this *Algorithm_ConvexHullTest) checkConvexHull_String_String_double(wkt *
 }
 func (this *Algorithm_ConvexHullTest) TestToArray() {
 	var convexHull *Algorithm_ConvexHullTest_ConvexHullEx = Algorithm_ConvexHullTest_ConvexHullEx_new((*Geom_Geometry)(unsafe.Pointer(this.geometryFactory.CreateGeometryCollection_GeometryArr(nil))))
-	var stack *java.Stack = java.Stack_new()
+	var stack *javaruntime.Stack = javaruntime.Stack_new()
 	stack.Push_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(Geom_Coordinate_new_double_double(float64(int32(0)), float64(int32(0)))))))
 	stack.Push_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(Geom_Coordinate_new_double_double(float64(int32(1)), float64(int32(1)))))))
 	stack.Push_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(Geom_Coordinate_new_double_double(float64(int32(2)), float64(int32(2)))))))
-	var array1 []any = java.MapSlice(convexHull.ToCoordinateArray_Stack_impl(stack), func(x *Geom_Coordinate) any { return Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(x))) })
+	var array1 []any = javaruntime.MapSlice(convexHull.ToCoordinateArray_Stack_impl(stack), func(x *Geom_Coordinate) any { return Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(x))) })
 	junit.TestCase_assertEquals_int_int(int32(3), int32(len(array1)))
 	junit.TestCase_assertEquals_Object_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(Geom_Coordinate_new_double_double(float64(int32(0)), float64(int32(0)))))), array1[int32(0)])
 	junit.TestCase_assertEquals_Object_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(Geom_Coordinate_new_double_double(float64(int32(1)), float64(int32(1)))))), array1[int32(1)])
 	junit.TestCase_assertEquals_Object_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(Geom_Coordinate_new_double_double(float64(int32(2)), float64(int32(2)))))), array1[int32(2)])
-	junit.TestCase_assertTrue_boolean((!java.Object_Equals_Object(array1[int32(0)], array1[int32(1)])))
+	junit.TestCase_assertTrue_boolean((!javaruntime.Object_Equals_Object(array1[int32(0)], array1[int32(1)])))
 }
 func TestAlgorithm_ConvexHullTest_testAllIdenticalPoints(t *testing.T) {
 	junit.Run(t, func() {

@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 )
@@ -36,14 +36,14 @@ func Io_WKTReadWriteTest_isInstance(o any) bool {
 	_, ok := o.(interface{ JClass_Io_WKTReadWriteTest() *Io_WKTReadWriteTest })
 	return ok
 }
-func Io_WKTReadWriteTest_new(name *java.String) *Io_WKTReadWriteTest {
+func Io_WKTReadWriteTest_new(name *javaruntime.String) *Io_WKTReadWriteTest {
 	this := &Io_WKTReadWriteTest{}
 	this.JSetSelf(this)
 	this.Io_WKTReadWriteTest_init(name)
 	return this
 }
-func (this *Io_WKTReadWriteTest) Io_WKTReadWriteTest_init(name *java.String) {
-	this.csFactory = java.AnyTo[Geom_CoordinateSequenceFactory](java.Ref(GeomImpl_PackedCoordinateSequenceFactory_DOUBLE_FACTORY))
+func (this *Io_WKTReadWriteTest) Io_WKTReadWriteTest_init(name *javaruntime.String) {
+	this.csFactory = javaruntime.AnyTo[Geom_CoordinateSequenceFactory](javaruntime.Ref(GeomImpl_PackedCoordinateSequenceFactory_DOUBLE_FACTORY))
 	this.geometryFactory = Geom_GeometryFactory_new_CoordinateSequenceFactory(this.csFactory)
 	this.reader = Io_WKTReader_new_GeometryFactory(this.geometryFactory)
 	this.writer = Io_WKTWriter_new_int(int32(4))
@@ -52,7 +52,7 @@ func (this *Io_WKTReadWriteTest) Io_WKTReadWriteTest_init(name *java.String) {
 }
 func (this *Io_WKTReadWriteTest) TestReadNaN() {
 	this.checkReadWrite_String(jlit_2479)
-	var pt *java.String = jlit_582
+	var pt *javaruntime.String = jlit_582
 	_ = pt
 	junit.TestCase_assertEquals_String_String(jlit_582, this.readWrite_String(jlit_2480))
 	junit.TestCase_assertEquals_String_String(jlit_582, this.readWrite_String(jlit_2481))
@@ -102,15 +102,15 @@ func (this *Io_WKTReadWriteTest) TestReadGeometryCollectionEmptyWithElements() {
 	this.checkReadWrite_String(jlit_2490)
 	this.checkReadWrite_String(jlit_2491)
 }
-func (this *Io_WKTReadWriteTest) checkReadWrite_String(wkt *java.String) {
-	var wktResult *java.String = this.readWrite_String(wkt)
+func (this *Io_WKTReadWriteTest) checkReadWrite_String(wkt *javaruntime.String) {
+	var wktResult *javaruntime.String = this.readWrite_String(wkt)
 	junit.TestCase_assertEquals_String_String(wkt, wktResult)
 }
-func (this *Io_WKTReadWriteTest) readWrite_String(wkt *java.String) *java.String {
-	var jret *java.String
+func (this *Io_WKTReadWriteTest) readWrite_String(wkt *javaruntime.String) *javaruntime.String {
+	var jret *javaruntime.String
 	_ = jret
-	var wktResult *java.String = nil
-	if jf := java.Try(func() int {
+	var wktResult *javaruntime.String = nil
+	if jf := javaruntime.Try(func() int {
 		{
 			jret = this.writer.Write_Geometry(this.reader.Read_String(wkt))
 			return 1

@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -40,13 +40,13 @@ func Algorithm_IntersectionTest_isInstance(o any) bool {
 
 const Algorithm_IntersectionTest_MAX_ABS_ERROR float64 = float64(1.0e-5)
 
-func Algorithm_IntersectionTest_new(name *java.String) *Algorithm_IntersectionTest {
+func Algorithm_IntersectionTest_new(name *javaruntime.String) *Algorithm_IntersectionTest {
 	this := &Algorithm_IntersectionTest{}
 	this.JSetSelf(this)
 	this.Algorithm_IntersectionTest_init(name)
 	return this
 }
-func (this *Algorithm_IntersectionTest) Algorithm_IntersectionTest_init(name *java.String) {
+func (this *Algorithm_IntersectionTest) Algorithm_IntersectionTest_init(name *javaruntime.String) {
 	this.TestCase.TestCase_init_String(name)
 }
 func (this *Algorithm_IntersectionTest) TestSimple() {

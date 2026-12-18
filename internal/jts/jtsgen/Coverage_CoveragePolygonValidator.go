@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"sync/atomic"
 	"unsafe"
 )
@@ -15,7 +15,7 @@ type Coverage_CoveragePolygonValidator struct {
 	gapWidth       float64
 	geomFactory    *Geom_GeometryFactory
 	adjGeoms       []*Geom_Geometry
-	adjCovPolygons java.List
+	adjCovPolygons javaruntime.List
 }
 
 func (this *Coverage_CoveragePolygonValidator) JClass_Coverage_CoveragePolygonValidator() *Coverage_CoveragePolygonValidator {
@@ -67,16 +67,16 @@ func Coverage_CoveragePolygonValidator_validate_Geometry_GeometryArr_double(targ
 	v.SetGapWidth_double(gapWidth)
 	return v.Validate()
 }
-func Coverage_CoveragePolygonValidator_toCoveragePolygons(polygons java.List) java.List {
-	var covPolys java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+func Coverage_CoveragePolygonValidator_toCoveragePolygons(polygons javaruntime.List) javaruntime.List {
+	var covPolys javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	for jt0 := polygons.Iterator(); jt0.HasNext(); {
 		var poly *Geom_Polygon = Geom_Polygon_fromAny(jt0.Next())
-		covPolys.Add_Object(java.Ref(Coverage_CoveragePolygon_new(poly)))
+		covPolys.Add_Object(javaruntime.Ref(Coverage_CoveragePolygon_new(poly)))
 	}
 	return covPolys
 }
-func Coverage_CoveragePolygonValidator_extractPolygons(geoms []*Geom_Geometry) java.List {
-	var polygons java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+func Coverage_CoveragePolygonValidator_extractPolygons(geoms []*Geom_Geometry) javaruntime.List {
+	var polygons javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	for _, jv := range geoms {
 		var geom *Geom_Geometry = jv
 		GeomUtil_PolygonExtracter_getPolygons_Geometry_List(geom, polygons)
@@ -87,16 +87,16 @@ func (this *Coverage_CoveragePolygonValidator) SetGapWidth_double(gapWidth float
 	this.gapWidth = gapWidth
 }
 func (this *Coverage_CoveragePolygonValidator) Validate() *Geom_Geometry {
-	var adjPolygons java.List = Coverage_CoveragePolygonValidator_extractPolygons(this.adjGeoms)
+	var adjPolygons javaruntime.List = Coverage_CoveragePolygonValidator_extractPolygons(this.adjGeoms)
 	this.adjCovPolygons = Coverage_CoveragePolygonValidator_toCoveragePolygons(adjPolygons)
-	var targetRings java.List = Coverage_CoverageRing_createRings_Geometry(this.targetGeom)
-	var adjRings java.List = Coverage_CoverageRing_createRings_List(adjPolygons)
+	var targetRings javaruntime.List = Coverage_CoverageRing_createRings_Geometry(this.targetGeom)
+	var adjRings javaruntime.List = Coverage_CoverageRing_createRings_List(adjPolygons)
 	var targetEnv *Geom_Envelope = this.targetGeom.GetEnvelopeInternal().Copy()
 	targetEnv.ExpandBy_double(this.gapWidth)
 	this.checkTargetRings_List_List_Envelope(targetRings, adjRings, targetEnv)
 	return this.createInvalidLines_List(targetRings)
 }
-func (this *Coverage_CoveragePolygonValidator) checkTargetRings_List_List_Envelope(targetRings java.List, adjRings java.List, targetEnv *Geom_Envelope) {
+func (this *Coverage_CoveragePolygonValidator) checkTargetRings_List_List_Envelope(targetRings javaruntime.List, adjRings javaruntime.List, targetEnv *Geom_Envelope) {
 	this.markMatchedSegments_List_List_Envelope(targetRings, adjRings, targetEnv)
 	if Coverage_CoverageRing_isKnown(targetRings) {
 		return
@@ -107,12 +107,12 @@ func (this *Coverage_CoveragePolygonValidator) checkTargetRings_List_List_Envelo
 func (this *Coverage_CoveragePolygonValidator) createEmptyResult() *Geom_Geometry {
 	return (*Geom_Geometry)(unsafe.Pointer(this.geomFactory.CreateLineString()))
 }
-func (this *Coverage_CoveragePolygonValidator) markMatchedSegments_List_List_Envelope(targetRings java.List, adjRngs java.List, targetEnv *Geom_Envelope) {
-	var segmentMap java.Map = java.AnyTo[java.Map](java.Ref(java.HashMap_new()))
+func (this *Coverage_CoveragePolygonValidator) markMatchedSegments_List_List_Envelope(targetRings javaruntime.List, adjRngs javaruntime.List, targetEnv *Geom_Envelope) {
+	var segmentMap javaruntime.Map = javaruntime.AnyTo[javaruntime.Map](javaruntime.Ref(javaruntime.HashMap_new()))
 	this.markMatchedSegments_List_Envelope_Map(targetRings, targetEnv, segmentMap)
 	this.markMatchedSegments_List_Envelope_Map(adjRngs, targetEnv, segmentMap)
 }
-func (this *Coverage_CoveragePolygonValidator) markMatchedSegments_List_Envelope_Map(rings java.List, envLimit *Geom_Envelope, segmentMap java.Map) {
+func (this *Coverage_CoveragePolygonValidator) markMatchedSegments_List_Envelope_Map(rings javaruntime.List, envLimit *Geom_Envelope, segmentMap javaruntime.Map) {
 	for jt0 := rings.Iterator(); jt0.HasNext(); {
 		var ring *Coverage_CoverageRing = Coverage_CoverageRing_fromAny(jt0.Next())
 		{
@@ -134,12 +134,12 @@ func (this *Coverage_CoveragePolygonValidator) markMatchedSegments_List_Envelope
 		}
 	}
 }
-func (this *Coverage_CoveragePolygonValidator) markInvalidInteractingSegments_List_List_double(targetRings java.List, adjRings java.List, distanceTolerance float64) {
+func (this *Coverage_CoveragePolygonValidator) markInvalidInteractingSegments_List_List_double(targetRings javaruntime.List, adjRings javaruntime.List, distanceTolerance float64) {
 	var detector *Coverage_InvalidSegmentDetector = Coverage_InvalidSegmentDetector_new_double(distanceTolerance)
-	var segSetMutInt *Noding_MCIndexSegmentSetMutualIntersector = Noding_MCIndexSegmentSetMutualIntersector_new_Collection_double(java.AnyTo[java.Collection](targetRings), distanceTolerance)
-	segSetMutInt.Process_Collection_SegmentIntersector(java.AnyTo[java.Collection](adjRings), java.AnyTo[Noding_SegmentIntersector](java.Ref(detector)))
+	var segSetMutInt *Noding_MCIndexSegmentSetMutualIntersector = Noding_MCIndexSegmentSetMutualIntersector_new_Collection_double(javaruntime.AnyTo[javaruntime.Collection](targetRings), distanceTolerance)
+	segSetMutInt.Process_Collection_SegmentIntersector(javaruntime.AnyTo[javaruntime.Collection](adjRings), javaruntime.AnyTo[Noding_SegmentIntersector](javaruntime.Ref(detector)))
 }
-func (this *Coverage_CoveragePolygonValidator) markInvalidInteriorSegments_List_List(targetRings java.List, adjCovPolygons java.List) {
+func (this *Coverage_CoveragePolygonValidator) markInvalidInteriorSegments_List_List(targetRings javaruntime.List, adjCovPolygons javaruntime.List) {
 	for jt0 := targetRings.Iterator(); jt0.HasNext(); {
 		var ring *Coverage_CoverageRing = Coverage_CoverageRing_fromAny(jt0.Next())
 		var stride int32 = int32(1000)
@@ -155,7 +155,7 @@ func (this *Coverage_CoveragePolygonValidator) markInvalidInteriorSegments_List_
 		}
 	}
 }
-func (this *Coverage_CoveragePolygonValidator) markInvalidInteriorSection_CoverageRing_int_int_List(ring *Coverage_CoverageRing, iStart int32, iEnd int32, adjPolygons java.List) {
+func (this *Coverage_CoveragePolygonValidator) markInvalidInteriorSection_CoverageRing_int_int_List(ring *Coverage_CoverageRing, iStart int32, iEnd int32, adjPolygons javaruntime.List) {
 	var sectionEnv *Geom_Envelope = ring.GetEnvelope_int_int(iStart, iEnd)
 	for jt0 := adjPolygons.Iterator(); jt0.HasNext(); {
 		var adjPoly *Coverage_CoveragePolygon = Coverage_CoveragePolygon_fromAny(jt0.Next())
@@ -187,8 +187,8 @@ func (this *Coverage_CoveragePolygonValidator) markInvalidInteriorSegment_Covera
 		}
 	}
 }
-func (this *Coverage_CoveragePolygonValidator) createInvalidLines_List(rings java.List) *Geom_Geometry {
-	var lines java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+func (this *Coverage_CoveragePolygonValidator) createInvalidLines_List(rings javaruntime.List) *Geom_Geometry {
+	var lines javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	for jt0 := rings.Iterator(); jt0.HasNext(); {
 		var ring *Coverage_CoverageRing = Coverage_CoverageRing_fromAny(jt0.Next())
 		ring.CreateInvalidLines_GeometryFactory_List(this.geomFactory, lines)
@@ -200,7 +200,7 @@ func (this *Coverage_CoveragePolygonValidator) createInvalidLines_List(rings jav
 			return (*Geom_Geometry)(unsafe.Pointer(Geom_LineString_fromAny(lines.Get_int(int32(0)))))
 		}
 	}
-	return (*Geom_Geometry)(unsafe.Pointer(this.geomFactory.CreateMultiLineString_LineStringArr(Geom_GeometryFactory_toLineStringArray(java.AnyTo[java.Collection](lines)))))
+	return (*Geom_Geometry)(unsafe.Pointer(this.geomFactory.CreateMultiLineString_LineStringArr(Geom_GeometryFactory_toLineStringArray(javaruntime.AnyTo[javaruntime.Collection](lines)))))
 }
 
 // org.locationtech.jts.coverage.CoveragePolygonValidator$CoverageRingSegment
@@ -245,7 +245,7 @@ func Coverage_CoveragePolygonValidator_CoverageRingSegment_downcast(p *Geom_Line
 		return nil
 	}
 	if p.jkind_ < 84 || p.jkind_ > 84 {
-		panic(java.ClassCastError(Geom_LineSegment_toAny(p), "org.locationtech.jts.coverage.CoveragePolygonValidator$CoverageRingSegment"))
+		panic(javaruntime.ClassCastError(Geom_LineSegment_toAny(p), "org.locationtech.jts.coverage.CoveragePolygonValidator$CoverageRingSegment"))
 	}
 	return (*Coverage_CoveragePolygonValidator_CoverageRingSegment)(unsafe.Pointer(p))
 }

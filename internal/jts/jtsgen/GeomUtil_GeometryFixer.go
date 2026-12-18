@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -112,7 +112,7 @@ func (this *GeomUtil_GeometryFixer) GetResult() *Geom_Geometry {
 	if Geom_GeometryCollection_isKind((*Geom_Geometry)(unsafe.Pointer(this.geom))) {
 		return this.fixCollection_GeometryCollection(Geom_GeometryCollection_downcast((*Geom_Geometry)(unsafe.Pointer(this.geom))))
 	}
-	panic(java.Ref(java.UnsupportedOperationException_new_String(java.ObjectImpl_GetClass(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(this.geom)))).GetName())))
+	panic(javaruntime.Ref(javaruntime.UnsupportedOperationException_new_String(javaruntime.ObjectImpl_GetClass(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(this.geom)))).GetName())))
 }
 func (this *GeomUtil_GeometryFixer) fixPoint_Point(geom *Geom_Point) *Geom_Point {
 	var pt *Geom_Geometry = (*Geom_Geometry)(unsafe.Pointer(this.fixPointElement_Point(geom)))
@@ -128,7 +128,7 @@ func (this *GeomUtil_GeometryFixer) fixPointElement_Point(geom *Geom_Point) *Geo
 	return Geom_Point_downcast((*Geom_Geometry)(unsafe.Pointer(geom.Copy())))
 }
 func (this *GeomUtil_GeometryFixer) fixMultiPoint_MultiPoint(geom *Geom_MultiPoint) *Geom_Geometry {
-	var pts java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	var pts javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	{
 		var i int32 = int32(0)
 		for ; i < geom.GetNumGeometries_impl(); i++ {
@@ -145,7 +145,7 @@ func (this *GeomUtil_GeometryFixer) fixMultiPoint_MultiPoint(geom *Geom_MultiPoi
 	if (!this.isKeepMulti) && (pts.Size() == int32(1)) {
 		return (*Geom_Geometry)(unsafe.Pointer(Geom_Point_fromAny(pts.Get_int(int32(0)))))
 	}
-	return (*Geom_Geometry)(unsafe.Pointer(this.factory.CreateMultiPoint_PointArr(Geom_GeometryFactory_toPointArray(java.AnyTo[java.Collection](pts)))))
+	return (*Geom_Geometry)(unsafe.Pointer(this.factory.CreateMultiPoint_PointArr(Geom_GeometryFactory_toPointArray(javaruntime.AnyTo[javaruntime.Collection](pts)))))
 }
 func (this *GeomUtil_GeometryFixer) fixLinearRing_LinearRing(geom *Geom_LinearRing) *Geom_Geometry {
 	var fix *Geom_Geometry = this.fixLinearRingElement_LinearRing(geom)
@@ -199,7 +199,7 @@ func (this *GeomUtil_GeometryFixer) fixLineStringElement_LineString(geom *Geom_L
 	return (*Geom_Geometry)(unsafe.Pointer(this.factory.CreateLineString_CoordinateArr(ptsFix)))
 }
 func (this *GeomUtil_GeometryFixer) fixMultiLineString_MultiLineString(geom *Geom_MultiLineString) *Geom_Geometry {
-	var fixed java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	var fixed javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	var isMixed bool = false
 	{
 		var i int32 = int32(0)
@@ -224,9 +224,9 @@ func (this *GeomUtil_GeometryFixer) fixMultiLineString_MultiLineString(geom *Geo
 		}
 	}
 	if isMixed {
-		return (*Geom_Geometry)(unsafe.Pointer(this.factory.CreateGeometryCollection_GeometryArr(Geom_GeometryFactory_toGeometryArray(java.AnyTo[java.Collection](fixed)))))
+		return (*Geom_Geometry)(unsafe.Pointer(this.factory.CreateGeometryCollection_GeometryArr(Geom_GeometryFactory_toGeometryArray(javaruntime.AnyTo[javaruntime.Collection](fixed)))))
 	}
-	return (*Geom_Geometry)(unsafe.Pointer(this.factory.CreateMultiLineString_LineStringArr(Geom_GeometryFactory_toLineStringArray(java.AnyTo[java.Collection](fixed)))))
+	return (*Geom_Geometry)(unsafe.Pointer(this.factory.CreateMultiLineString_LineStringArr(Geom_GeometryFactory_toLineStringArray(javaruntime.AnyTo[javaruntime.Collection](fixed)))))
 }
 func (this *GeomUtil_GeometryFixer) fixPolygon_Polygon(geom *Geom_Polygon) *Geom_Geometry {
 	var fix *Geom_Geometry = this.fixPolygonElement_Polygon(geom)
@@ -247,9 +247,9 @@ func (this *GeomUtil_GeometryFixer) fixPolygonElement_Polygon(geom *Geom_Polygon
 	if geom.GetNumInteriorRing() == int32(0) {
 		return fixShell
 	}
-	var holesFixed java.List = this.fixHoles_Polygon(geom)
-	var holes java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
-	var shells java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	var holesFixed javaruntime.List = this.fixHoles_Polygon(geom)
+	var holes javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
+	var shells javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	this.classifyHoles_Geometry_List_List_List(fixShell, holesFixed, holes, shells)
 	var polyWithHoles *Geom_Geometry = this.difference_Geometry_List(fixShell, holes)
 	if shells.Size() == int32(0) {
@@ -259,8 +259,8 @@ func (this *GeomUtil_GeometryFixer) fixPolygonElement_Polygon(geom *Geom_Polygon
 	var result *Geom_Geometry = this.union_List(shells)
 	return result
 }
-func (this *GeomUtil_GeometryFixer) fixHoles_Polygon(geom *Geom_Polygon) java.List {
-	var holes java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+func (this *GeomUtil_GeometryFixer) fixHoles_Polygon(geom *Geom_Polygon) javaruntime.List {
+	var holes javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	{
 		var i int32 = int32(0)
 		for ; i < geom.GetNumInteriorRing(); i++ {
@@ -272,7 +272,7 @@ func (this *GeomUtil_GeometryFixer) fixHoles_Polygon(geom *Geom_Polygon) java.Li
 	}
 	return holes
 }
-func (this *GeomUtil_GeometryFixer) classifyHoles_Geometry_List_List_List(shell *Geom_Geometry, holesFixed java.List, holes java.List, shells java.List) {
+func (this *GeomUtil_GeometryFixer) classifyHoles_Geometry_List_List_List(shell *Geom_Geometry, holesFixed javaruntime.List, holes javaruntime.List, shells javaruntime.List) {
 	var shellPrep GeomPrep_PreparedGeometry = GeomPrep_PreparedGeometryFactory_prepare(shell)
 	for jt0 := holesFixed.Iterator(); jt0.HasNext(); {
 		var hole *Geom_Geometry = Geom_Geometry_fromAny(jt0.Next())
@@ -283,28 +283,28 @@ func (this *GeomUtil_GeometryFixer) classifyHoles_Geometry_List_List_List(shell 
 		}
 	}
 }
-func (this *GeomUtil_GeometryFixer) difference_Geometry_List(shell *Geom_Geometry, holes java.List) *Geom_Geometry {
+func (this *GeomUtil_GeometryFixer) difference_Geometry_List(shell *Geom_Geometry, holes javaruntime.List) *Geom_Geometry {
 	if (holes == nil) || (holes.Size() == int32(0)) {
 		return shell
 	}
 	var holesUnion *Geom_Geometry = this.union_List(holes)
 	return OperationOverlayng_OverlayNGRobust_overlay(shell, holesUnion, int32(3))
 }
-func (this *GeomUtil_GeometryFixer) union_List(polys java.List) *Geom_Geometry {
+func (this *GeomUtil_GeometryFixer) union_List(polys javaruntime.List) *Geom_Geometry {
 	if polys.Size() == int32(0) {
 		return (*Geom_Geometry)(unsafe.Pointer(this.factory.CreatePolygon()))
 	}
 	if polys.Size() == int32(1) {
 		return Geom_Geometry_fromAny(polys.Get_int(int32(0)))
 	}
-	return OperationOverlayng_OverlayNGRobust_union_Collection(java.AnyTo[java.Collection](polys))
+	return OperationOverlayng_OverlayNGRobust_union_Collection(javaruntime.AnyTo[javaruntime.Collection](polys))
 }
 func (this *GeomUtil_GeometryFixer) fixRing_LinearRing(ring *Geom_LinearRing) *Geom_Geometry {
 	var poly *Geom_Geometry = (*Geom_Geometry)(unsafe.Pointer(this.factory.CreatePolygon_LinearRing(ring)))
 	return OperationBuffer_BufferOp_bufferByZero(poly, true)
 }
 func (this *GeomUtil_GeometryFixer) fixMultiPolygon_MultiPolygon(geom *Geom_MultiPolygon) *Geom_Geometry {
-	var polys java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	var polys javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	{
 		var i int32 = int32(0)
 		for ; i < geom.GetNumGeometries_impl(); i++ {

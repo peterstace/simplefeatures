@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.operation.overlay.validate.OverlayResultValidator
@@ -14,7 +14,7 @@ type OperationOverlayValidate_OverlayResultValidator struct {
 	location                  []int32
 	invalidLocation           *Geom_Coordinate
 	boundaryDistanceTolerance float64
-	testCoords                java.List
+	testCoords                javaruntime.List
 }
 
 func (this *OperationOverlayValidate_OverlayResultValidator) JClass_OperationOverlayValidate_OverlayResultValidator() *OperationOverlayValidate_OverlayResultValidator {
@@ -56,7 +56,7 @@ func (this *OperationOverlayValidate_OverlayResultValidator) OperationOverlayVal
 	this.location = make([]int32, int32(3))
 	this.invalidLocation = nil
 	this.boundaryDistanceTolerance = float64(1.0e-6)
-	this.testCoords = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	this.testCoords = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 
 	this.boundaryDistanceTolerance = OperationOverlayValidate_OverlayResultValidator_computeBoundaryDistanceTolerance(a, b)
 	this.geom = []*Geom_Geometry{a, b, result}
@@ -67,7 +67,7 @@ func OperationOverlayValidate_OverlayResultValidator_isValid(a *Geom_Geometry, b
 	return validator.IsValid_int(overlayOp)
 }
 func OperationOverlayValidate_OverlayResultValidator_computeBoundaryDistanceTolerance(g0 *Geom_Geometry, g1 *Geom_Geometry) float64 {
-	return java.Math_min_double_double(OperationOverlaySnap_GeometrySnapper_computeSizeBasedSnapTolerance(g0), OperationOverlaySnap_GeometrySnapper_computeSizeBasedSnapTolerance(g1))
+	return javaruntime.Math_min_double_double(OperationOverlaySnap_GeometrySnapper_computeSizeBasedSnapTolerance(g0), OperationOverlaySnap_GeometrySnapper_computeSizeBasedSnapTolerance(g1))
 }
 func OperationOverlayValidate_OverlayResultValidator_hasLocation(location []int32, loc int32) bool {
 	{
@@ -91,7 +91,7 @@ func (this *OperationOverlayValidate_OverlayResultValidator) GetInvalidLocation(
 }
 func (this *OperationOverlayValidate_OverlayResultValidator) addTestPts_Geometry(g *Geom_Geometry) {
 	var ptGen *OperationOverlayValidate_OffsetPointGenerator = OperationOverlayValidate_OffsetPointGenerator_new(g)
-	this.testCoords.AddAll_Collection(java.AnyTo[java.Collection](ptGen.GetPoints_double(float64(float64(int32(5)) * this.boundaryDistanceTolerance))))
+	this.testCoords.AddAll_Collection(javaruntime.AnyTo[javaruntime.Collection](ptGen.GetPoints_double(float64(float64(int32(5)) * this.boundaryDistanceTolerance))))
 }
 func (this *OperationOverlayValidate_OverlayResultValidator) checkValid_int(overlayOp int32) bool {
 	{
@@ -125,10 +125,10 @@ func (this *OperationOverlayValidate_OverlayResultValidator) isValidResult_int_i
 	return isValid
 }
 func (this *OperationOverlayValidate_OverlayResultValidator) reportResult_int_intArr_boolean(overlayOp int32, location []int32, expectedInterior bool) {
-	Util_Debug_println(java.Ref(java.Concat(jlit_309, java.StrOfChar(Geom_Location_toLocationSymbol(location[int32(0)])), jlit_161, java.StrOfChar(Geom_Location_toLocationSymbol(location[int32(1)])), jlit_310, java.StrOfChar((func() uint16 {
+	Util_Debug_println(javaruntime.Ref(javaruntime.Concat(jlit_309, javaruntime.StrOfChar(Geom_Location_toLocationSymbol(location[int32(0)])), jlit_161, javaruntime.StrOfChar(Geom_Location_toLocationSymbol(location[int32(1)])), jlit_310, javaruntime.StrOfChar((func() uint16 {
 		if expectedInterior {
 			return uint16(105)
 		}
 		return uint16(101)
-	}())), jlit_311, java.StrOfChar(Geom_Location_toLocationSymbol(location[int32(2)])))))
+	}())), jlit_311, javaruntime.StrOfChar(Geom_Location_toLocationSymbol(location[int32(2)])))))
 }

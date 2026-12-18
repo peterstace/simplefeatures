@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"unsafe"
 )
@@ -13,7 +13,7 @@ type Simplify_GeometryOperationValidator struct {
 	jhash_                int32
 	ioGeometry            []*Geom_Geometry
 	expectedSameStructure bool
-	wktExpected           *java.String
+	wktExpected           *javaruntime.String
 }
 
 func (this *Simplify_GeometryOperationValidator) JClass_Simplify_GeometryOperationValidator() *Simplify_GeometryOperationValidator {
@@ -42,7 +42,7 @@ func Simplify_GeometryOperationValidator_isInstance(o any) bool {
 	return ok
 }
 
-var Simplify_GeometryOperationValidator_rdr *Io_WKTReader = java.StaticInit(func() *Io_WKTReader { return Io_WKTReader_new() })
+var Simplify_GeometryOperationValidator_rdr *Io_WKTReader = javaruntime.StaticInit(func() *Io_WKTReader { return Io_WKTReader_new() })
 
 func Simplify_GeometryOperationValidator_new(ioGeometry []*Geom_Geometry) *Simplify_GeometryOperationValidator {
 	this := &Simplify_GeometryOperationValidator{}
@@ -55,7 +55,7 @@ func (this *Simplify_GeometryOperationValidator) Simplify_GeometryOperationValid
 
 	this.ioGeometry = ioGeometry
 }
-func (this *Simplify_GeometryOperationValidator) SetExpectedResult_String(wktExpected *java.String) *Simplify_GeometryOperationValidator {
+func (this *Simplify_GeometryOperationValidator) SetExpectedResult_String(wktExpected *javaruntime.String) *Simplify_GeometryOperationValidator {
 	this.wktExpected = wktExpected
 	return this
 }
@@ -66,14 +66,14 @@ func (this *Simplify_GeometryOperationValidator) SetExpectedSameStructure() *Sim
 func (this *Simplify_GeometryOperationValidator) IsAllTestsPassed() bool {
 	var jret bool
 	_ = jret
-	if jf := java.Try(func() int {
+	if jf := javaruntime.Try(func() int {
 		{
 			this.Test()
 		}
 		return 0
 	}, func(jex any) (int, bool) {
-		if java.Throwable_isInstance(jex) {
-			var e *java.Throwable = java.Throwable_fromAny(jex)
+		if javaruntime.Throwable_isInstance(jex) {
+			var e *javaruntime.Throwable = javaruntime.Throwable_fromAny(jex)
 			_ = e
 			{
 				jret = false
@@ -106,13 +106,13 @@ func (this *Simplify_GeometryOperationValidator) TestValid() *Simplify_GeometryO
 	return this
 }
 func (this *Simplify_GeometryOperationValidator) TestEmpty_boolean(isEmpty bool) *Simplify_GeometryOperationValidator {
-	var failureCondition *java.String = func() *java.String {
+	var failureCondition *javaruntime.String = func() *javaruntime.String {
 		if isEmpty {
 			return jlit_5070
 		}
 		return jlit_5071
 	}()
-	junit.J4_Assert_assertTrue_String_boolean(java.Concat(jlit_5072, failureCondition), (this.ioGeometry[int32(1)].IsEmpty() == isEmpty))
+	junit.J4_Assert_assertTrue_String_boolean(javaruntime.Concat(jlit_5072, failureCondition), (this.ioGeometry[int32(1)].IsEmpty() == isEmpty))
 	return this
 }
 func (this *Simplify_GeometryOperationValidator) testExpectedResult() {
@@ -122,7 +122,7 @@ func (this *Simplify_GeometryOperationValidator) testExpectedResult() {
 	var expectedGeom *Geom_Geometry = Simplify_GeometryOperationValidator_rdr.Read_String(this.wktExpected)
 	var isEqual bool = expectedGeom.EqualsExact_Geometry(this.ioGeometry[int32(1)])
 	if !isEqual {
-		java.System_out.Println_String(java.Concat(jlit_5073, java.StrOfObject(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(this.ioGeometry[int32(1)]))))))
+		javaruntime.System_out.Println_String(javaruntime.Concat(jlit_5073, javaruntime.StrOfObject(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(this.ioGeometry[int32(1)]))))))
 	}
 	junit.J4_Assert_assertTrue_String_boolean(jlit_5074, isEqual)
 }

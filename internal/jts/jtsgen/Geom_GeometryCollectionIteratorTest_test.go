@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -47,18 +47,18 @@ func Geom_GeometryCollectionIteratorTest_downcast(p *Testjts_GeometryTestCase) *
 		return nil
 	}
 	if p.jkind_ < 233 || p.jkind_ > 233 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.geom.GeometryCollectionIteratorTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.geom.GeometryCollectionIteratorTest"))
 	}
 	return (*Geom_GeometryCollectionIteratorTest)(unsafe.Pointer(p))
 }
-func Geom_GeometryCollectionIteratorTest_new(name *java.String) *Geom_GeometryCollectionIteratorTest {
+func Geom_GeometryCollectionIteratorTest_new(name *javaruntime.String) *Geom_GeometryCollectionIteratorTest {
 	this := &Geom_GeometryCollectionIteratorTest{}
 	this.jkind_ = 233
 	this.JSetSelf(this)
 	this.Geom_GeometryCollectionIteratorTest_init(name)
 	return this
 }
-func (this *Geom_GeometryCollectionIteratorTest) Geom_GeometryCollectionIteratorTest_init(name *java.String) {
+func (this *Geom_GeometryCollectionIteratorTest) Geom_GeometryCollectionIteratorTest_init(name *javaruntime.String) {
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *Geom_GeometryCollectionIteratorTest) TestGeometryCollection() {

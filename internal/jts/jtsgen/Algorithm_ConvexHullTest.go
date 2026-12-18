@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -46,7 +46,7 @@ func Algorithm_ConvexHullTest_ConvexHullEx_downcast(p *Algorithm_ConvexHull) *Al
 		return nil
 	}
 	if p.jkind_ < 6 || p.jkind_ > 6 {
-		panic(java.ClassCastError(Algorithm_ConvexHull_toAny(p), "org.locationtech.jts.algorithm.ConvexHullTest$ConvexHullEx"))
+		panic(javaruntime.ClassCastError(Algorithm_ConvexHull_toAny(p), "org.locationtech.jts.algorithm.ConvexHullTest$ConvexHullEx"))
 	}
 	return (*Algorithm_ConvexHullTest_ConvexHullEx)(unsafe.Pointer(p))
 }
@@ -59,6 +59,6 @@ func Algorithm_ConvexHullTest_ConvexHullEx_new(geometry *Geom_Geometry) *Algorit
 func (this *Algorithm_ConvexHullTest_ConvexHullEx) Algorithm_ConvexHullTest_ConvexHullEx_init(geometry *Geom_Geometry) {
 	this.Algorithm_ConvexHull.Algorithm_ConvexHull_init_Geometry(geometry)
 }
-func (this *Algorithm_ConvexHullTest_ConvexHullEx) ToCoordinateArray_Stack_impl(stack *java.Stack) []*Geom_Coordinate {
+func (this *Algorithm_ConvexHullTest_ConvexHullEx) ToCoordinateArray_Stack_impl(stack *javaruntime.Stack) []*Geom_Coordinate {
 	return this.Algorithm_ConvexHull.ToCoordinateArray_Stack_impl(stack)
 }

@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -47,21 +47,21 @@ func AlgorithmDistance_DiscreteFrechetDistanceTest_downcast(p *Testjts_GeometryT
 		return nil
 	}
 	if p.jkind_ < 192 || p.jkind_ > 192 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.algorithm.distance.DiscreteFrechetDistanceTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.algorithm.distance.DiscreteFrechetDistanceTest"))
 	}
 	return (*AlgorithmDistance_DiscreteFrechetDistanceTest)(unsafe.Pointer(p))
 }
 
 const AlgorithmDistance_DiscreteFrechetDistanceTest_TOLERANCE float64 = float64(1.0e-5)
 
-func AlgorithmDistance_DiscreteFrechetDistanceTest_new(name *java.String) *AlgorithmDistance_DiscreteFrechetDistanceTest {
+func AlgorithmDistance_DiscreteFrechetDistanceTest_new(name *javaruntime.String) *AlgorithmDistance_DiscreteFrechetDistanceTest {
 	this := &AlgorithmDistance_DiscreteFrechetDistanceTest{}
 	this.jkind_ = 192
 	this.JSetSelf(this)
 	this.AlgorithmDistance_DiscreteFrechetDistanceTest_init(name)
 	return this
 }
-func (this *AlgorithmDistance_DiscreteFrechetDistanceTest) AlgorithmDistance_DiscreteFrechetDistanceTest_init(name *java.String) {
+func (this *AlgorithmDistance_DiscreteFrechetDistanceTest) AlgorithmDistance_DiscreteFrechetDistanceTest_init(name *javaruntime.String) {
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *AlgorithmDistance_DiscreteFrechetDistanceTest) TestLineSegments() {
@@ -88,7 +88,7 @@ func (this *AlgorithmDistance_DiscreteFrechetDistanceTest) TestAHasMoreThanTwice
 func (this *AlgorithmDistance_DiscreteFrechetDistanceTest) TestA_11_B_3() {
 	this.runTest_String_String_double(jlit_1032, jlit_1033, float64(141.4213562373095))
 }
-func (this *AlgorithmDistance_DiscreteFrechetDistanceTest) runTest_String_String_double(wkt1 *java.String, wkt2 *java.String, expectedDistance float64) {
+func (this *AlgorithmDistance_DiscreteFrechetDistanceTest) runTest_String_String_double(wkt1 *javaruntime.String, wkt2 *javaruntime.String, expectedDistance float64) {
 	var g1 *Geom_Geometry = this.Read_String(wkt1)
 	var g2 *Geom_Geometry = this.Read_String(wkt2)
 	AlgorithmDistance_DiscreteFrechetDistance_distance(g1, g2)

@@ -3,14 +3,14 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
 // org.locationtech.jts.noding.SimpleNoder
 type Noding_SimpleNoder struct {
 	Noding_SinglePassNoder
-	nodedSegStrings java.Collection
+	nodedSegStrings javaruntime.Collection
 }
 
 func (this *Noding_SimpleNoder) JClass_Noding_SimpleNoder() *Noding_SimpleNoder { return this }
@@ -39,7 +39,7 @@ func Noding_SimpleNoder_downcast(p *Noding_SinglePassNoder) *Noding_SimpleNoder 
 		return nil
 	}
 	if p.jkind_ < 145 || p.jkind_ > 145 {
-		panic(java.ClassCastError(Noding_SinglePassNoder_toAny(p), "org.locationtech.jts.noding.SimpleNoder"))
+		panic(javaruntime.ClassCastError(Noding_SinglePassNoder_toAny(p), "org.locationtech.jts.noding.SimpleNoder"))
 	}
 	return (*Noding_SimpleNoder)(unsafe.Pointer(p))
 }
@@ -52,19 +52,19 @@ func Noding_SimpleNoder_new() *Noding_SimpleNoder {
 func (this *Noding_SimpleNoder) Noding_SimpleNoder_init() {
 	this.Noding_SinglePassNoder.Noding_SinglePassNoder_init()
 }
-func (this *Noding_SimpleNoder) GetNodedSubstrings_impl() java.Collection {
-	return java.AnyTo[java.Collection](Noding_NodedSegmentString_getNodedSubstrings_Collection(this.nodedSegStrings))
+func (this *Noding_SimpleNoder) GetNodedSubstrings_impl() javaruntime.Collection {
+	return javaruntime.AnyTo[javaruntime.Collection](Noding_NodedSegmentString_getNodedSubstrings_Collection(this.nodedSegStrings))
 }
-func (this *Noding_SimpleNoder) ComputeNodes_Collection_impl(inputSegStrings java.Collection) {
+func (this *Noding_SimpleNoder) ComputeNodes_Collection_impl(inputSegStrings javaruntime.Collection) {
 	this.nodedSegStrings = inputSegStrings
 	{
-		var i0 java.Iterator = inputSegStrings.Iterator()
+		var i0 javaruntime.Iterator = inputSegStrings.Iterator()
 		for i0.HasNext() {
-			var edge0 Noding_SegmentString = java.AnyTo[Noding_SegmentString](i0.Next())
+			var edge0 Noding_SegmentString = javaruntime.AnyTo[Noding_SegmentString](i0.Next())
 			{
-				var i1 java.Iterator = inputSegStrings.Iterator()
+				var i1 javaruntime.Iterator = inputSegStrings.Iterator()
 				for i1.HasNext() {
-					var edge1 Noding_SegmentString = java.AnyTo[Noding_SegmentString](i1.Next())
+					var edge1 Noding_SegmentString = javaruntime.AnyTo[Noding_SegmentString](i1.Next())
 					this.computeIntersects_SegmentString_SegmentString(edge0, edge1)
 				}
 			}

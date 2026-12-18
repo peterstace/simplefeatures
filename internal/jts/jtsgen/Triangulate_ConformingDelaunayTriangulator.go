@@ -3,16 +3,16 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
 // org.locationtech.jts.triangulate.ConformingDelaunayTriangulator
 type Triangulate_ConformingDelaunayTriangulator struct {
 	jhash_          int32
-	initialVertices java.List
-	segVertices     java.List
-	segments        java.List
+	initialVertices javaruntime.List
+	segVertices     javaruntime.List
+	segments        javaruntime.List
 	subdiv          *TriangulateQuadedge_QuadEdgeSubdivision
 	incDel          *Triangulate_IncrementalDelaunayTriangulator
 	convexHull      *Geom_Geometry
@@ -52,27 +52,27 @@ func Triangulate_ConformingDelaunayTriangulator_isInstance(o any) bool {
 
 const Triangulate_ConformingDelaunayTriangulator_MAX_SPLIT_ITER int32 = int32(99)
 
-func Triangulate_ConformingDelaunayTriangulator_new(initialVertices java.Collection, tolerance float64) *Triangulate_ConformingDelaunayTriangulator {
+func Triangulate_ConformingDelaunayTriangulator_new(initialVertices javaruntime.Collection, tolerance float64) *Triangulate_ConformingDelaunayTriangulator {
 	this := &Triangulate_ConformingDelaunayTriangulator{}
 	this.Triangulate_ConformingDelaunayTriangulator_init(initialVertices, tolerance)
 	return this
 }
-func (this *Triangulate_ConformingDelaunayTriangulator) Triangulate_ConformingDelaunayTriangulator_init(initialVertices java.Collection, tolerance float64) {
-	this.segments = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+func (this *Triangulate_ConformingDelaunayTriangulator) Triangulate_ConformingDelaunayTriangulator_init(initialVertices javaruntime.Collection, tolerance float64) {
+	this.segments = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	this.subdiv = nil
-	this.splitFinder = java.AnyTo[Triangulate_ConstraintSplitPointFinder](java.Ref(Triangulate_NonEncroachingSplitPointFinder_new()))
+	this.splitFinder = javaruntime.AnyTo[Triangulate_ConstraintSplitPointFinder](javaruntime.Ref(Triangulate_NonEncroachingSplitPointFinder_new()))
 	this.kdt = nil
 	this.vertexFactory = nil
 	this.splitPt = nil
 
-	this.initialVertices = java.AnyTo[java.List](java.Ref(java.ArrayList_new_Collection(initialVertices)))
+	this.initialVertices = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new_Collection(initialVertices)))
 	this.tolerance = tolerance
 	this.kdt = IndexKdtree_KdTree_new_double(tolerance)
 }
-func Triangulate_ConformingDelaunayTriangulator_computeVertexEnvelope(vertices java.Collection) *Geom_Envelope {
+func Triangulate_ConformingDelaunayTriangulator_computeVertexEnvelope(vertices javaruntime.Collection) *Geom_Envelope {
 	var env *Geom_Envelope = Geom_Envelope_new()
 	{
-		var i java.Iterator = vertices.Iterator()
+		var i javaruntime.Iterator = vertices.Iterator()
 		for i.HasNext() {
 			var v *TriangulateQuadedge_Vertex = TriangulateQuadedge_Vertex_fromAny(i.Next())
 			env.ExpandToInclude_Coordinate(v.GetCoordinate())
@@ -80,7 +80,7 @@ func Triangulate_ConformingDelaunayTriangulator_computeVertexEnvelope(vertices j
 	}
 	return env
 }
-func (this *Triangulate_ConformingDelaunayTriangulator) SetConstraints_List_List(segments java.List, segVertices java.List) {
+func (this *Triangulate_ConformingDelaunayTriangulator) SetConstraints_List_List(segments javaruntime.List, segVertices javaruntime.List) {
 	this.segments = segments
 	this.segVertices = segVertices
 }
@@ -102,23 +102,23 @@ func (this *Triangulate_ConformingDelaunayTriangulator) GetSubdivision() *Triang
 func (this *Triangulate_ConformingDelaunayTriangulator) GetKDT() *IndexKdtree_KdTree {
 	return this.kdt
 }
-func (this *Triangulate_ConformingDelaunayTriangulator) GetInitialVertices() java.List {
+func (this *Triangulate_ConformingDelaunayTriangulator) GetInitialVertices() javaruntime.List {
 	return this.initialVertices
 }
-func (this *Triangulate_ConformingDelaunayTriangulator) GetConstraintSegments() java.Collection {
-	return java.AnyTo[java.Collection](this.segments)
+func (this *Triangulate_ConformingDelaunayTriangulator) GetConstraintSegments() javaruntime.Collection {
+	return javaruntime.AnyTo[javaruntime.Collection](this.segments)
 }
 func (this *Triangulate_ConformingDelaunayTriangulator) GetConvexHull() *Geom_Geometry {
 	return this.convexHull
 }
 func (this *Triangulate_ConformingDelaunayTriangulator) computeBoundingBox() {
-	var vertexEnv *Geom_Envelope = Triangulate_ConformingDelaunayTriangulator_computeVertexEnvelope(java.AnyTo[java.Collection](this.initialVertices))
-	var segEnv *Geom_Envelope = Triangulate_ConformingDelaunayTriangulator_computeVertexEnvelope(java.AnyTo[java.Collection](this.segVertices))
+	var vertexEnv *Geom_Envelope = Triangulate_ConformingDelaunayTriangulator_computeVertexEnvelope(javaruntime.AnyTo[javaruntime.Collection](this.initialVertices))
+	var segEnv *Geom_Envelope = Triangulate_ConformingDelaunayTriangulator_computeVertexEnvelope(javaruntime.AnyTo[javaruntime.Collection](this.segVertices))
 	var allPointsEnv *Geom_Envelope = Geom_Envelope_new_Envelope(vertexEnv)
 	allPointsEnv.ExpandToInclude_Envelope(segEnv)
 	var deltaX float64 = float64(allPointsEnv.GetWidth() * float64(0.2))
 	var deltaY float64 = float64(allPointsEnv.GetHeight() * float64(0.2))
-	var delta float64 = java.Math_max_double_double(deltaX, deltaY)
+	var delta float64 = javaruntime.Math_max_double_double(deltaX, deltaY)
 	this.computeAreaEnv = Geom_Envelope_new_Envelope(allPointsEnv)
 	this.computeAreaEnv.ExpandBy_double(delta)
 }
@@ -132,17 +132,17 @@ func (this *Triangulate_ConformingDelaunayTriangulator) getPointArray() []*Geom_
 	var pts []*Geom_Coordinate = make([]*Geom_Coordinate, (this.initialVertices.Size() + this.segVertices.Size()))
 	var index int32 = int32(0)
 	{
-		var i java.Iterator = this.initialVertices.Iterator()
+		var i javaruntime.Iterator = this.initialVertices.Iterator()
 		for i.HasNext() {
 			var v *TriangulateQuadedge_Vertex = TriangulateQuadedge_Vertex_fromAny(i.Next())
-			pts[java.PostInc(&index)] = v.GetCoordinate()
+			pts[javaruntime.PostInc(&index)] = v.GetCoordinate()
 		}
 	}
 	{
-		var i2 java.Iterator = this.segVertices.Iterator()
+		var i2 javaruntime.Iterator = this.segVertices.Iterator()
 		for i2.HasNext() {
 			var v *TriangulateQuadedge_Vertex = TriangulateQuadedge_Vertex_fromAny(i2.Next())
-			pts[java.PostInc(&index)] = v.GetCoordinate()
+			pts[javaruntime.PostInc(&index)] = v.GetCoordinate()
 		}
 	}
 	return pts
@@ -166,10 +166,10 @@ func (this *Triangulate_ConformingDelaunayTriangulator) createVertex_Coordinate_
 	v.SetOnConstraint_boolean(true)
 	return v
 }
-func (this *Triangulate_ConformingDelaunayTriangulator) insertSites_Collection(vertices java.Collection) {
-	Util_Debug_println(java.Ref(java.Concat(jlit_414, java.StrOfInt(int32(vertices.Size())))))
+func (this *Triangulate_ConformingDelaunayTriangulator) insertSites_Collection(vertices javaruntime.Collection) {
+	Util_Debug_println(javaruntime.Ref(javaruntime.Concat(jlit_414, javaruntime.StrOfInt(int32(vertices.Size())))))
 	{
-		var i java.Iterator = vertices.Iterator()
+		var i javaruntime.Iterator = vertices.Iterator()
 		for i.HasNext() {
 			var v *Triangulate_ConstraintVertex = Triangulate_ConstraintVertex_fromAny(i.Next())
 			this.insertSite_ConstraintVertex(v)
@@ -193,36 +193,36 @@ func (this *Triangulate_ConformingDelaunayTriangulator) InsertSite_Coordinate(p 
 func (this *Triangulate_ConformingDelaunayTriangulator) FormInitialDelaunay() {
 	this.computeBoundingBox()
 	this.subdiv = TriangulateQuadedge_QuadEdgeSubdivision_new(this.computeAreaEnv, this.tolerance)
-	this.subdiv.SetLocator_QuadEdgeLocator(java.AnyTo[TriangulateQuadedge_QuadEdgeLocator](java.Ref(TriangulateQuadedge_LastFoundQuadEdgeLocator_new(this.subdiv))))
+	this.subdiv.SetLocator_QuadEdgeLocator(javaruntime.AnyTo[TriangulateQuadedge_QuadEdgeLocator](javaruntime.Ref(TriangulateQuadedge_LastFoundQuadEdgeLocator_new(this.subdiv))))
 	this.incDel = Triangulate_IncrementalDelaunayTriangulator_new(this.subdiv)
-	this.insertSites_Collection(java.AnyTo[java.Collection](this.initialVertices))
+	this.insertSites_Collection(javaruntime.AnyTo[javaruntime.Collection](this.initialVertices))
 }
 func (this *Triangulate_ConformingDelaunayTriangulator) EnforceConstraints() {
 	this.addConstraintVertices()
 	var count int32 = int32(0)
 	var splits int32 = int32(0)
 	for jfirst := true; jfirst || ((splits > int32(0)) && (count < int32(99))); jfirst = false {
-		splits = this.enforceGabriel_Collection(java.AnyTo[java.Collection](this.segments))
+		splits = this.enforceGabriel_Collection(javaruntime.AnyTo[javaruntime.Collection](this.segments))
 		count++
-		Util_Debug_println(java.Ref(java.Concat(jlit_415, java.StrOfInt(int32(count)), jlit_416, java.StrOfInt(int32(splits)), jlit_417, java.StrOfInt(int32(this.segments.Size())))))
+		Util_Debug_println(javaruntime.Ref(javaruntime.Concat(jlit_415, javaruntime.StrOfInt(int32(count)), jlit_416, javaruntime.StrOfInt(int32(splits)), jlit_417, javaruntime.StrOfInt(int32(this.segments.Size())))))
 	}
 	if count == int32(99) {
-		Util_Debug_println(java.Ref(jlit_418))
+		Util_Debug_println(javaruntime.Ref(jlit_418))
 		if !Util_Debug_isDebugging() {
-			panic(java.Ref(Triangulate_ConstraintEnforcementException_new_String_Coordinate(jlit_419, this.splitPt)))
+			panic(javaruntime.Ref(Triangulate_ConstraintEnforcementException_new_String_Coordinate(jlit_419, this.splitPt)))
 		}
 	}
 }
 func (this *Triangulate_ConformingDelaunayTriangulator) addConstraintVertices() {
 	this.computeConvexHull()
-	this.insertSites_Collection(java.AnyTo[java.Collection](this.segVertices))
+	this.insertSites_Collection(javaruntime.AnyTo[javaruntime.Collection](this.segVertices))
 }
-func (this *Triangulate_ConformingDelaunayTriangulator) enforceGabriel_Collection(segsToInsert java.Collection) int32 {
-	var newSegments java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+func (this *Triangulate_ConformingDelaunayTriangulator) enforceGabriel_Collection(segsToInsert javaruntime.Collection) int32 {
+	var newSegments javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	var splits int32 = int32(0)
-	var segsToRemove java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	var segsToRemove javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	{
-		var i java.Iterator = segsToInsert.Iterator()
+		var i javaruntime.Iterator = segsToInsert.Iterator()
 		for i.HasNext() {
 			var seg *Triangulate_Segment = Triangulate_Segment_fromAny(i.Next())
 			var encroachPt *Geom_Coordinate = this.findNonGabrielPoint_Segment(seg)
@@ -233,18 +233,18 @@ func (this *Triangulate_ConformingDelaunayTriangulator) enforceGabriel_Collectio
 			var splitVertex *Triangulate_ConstraintVertex = this.createVertex_Coordinate_Segment(this.splitPt, seg)
 			var insertedVertex *Triangulate_ConstraintVertex = this.insertSite_ConstraintVertex(splitVertex)
 			if !insertedVertex.GetCoordinate().Equals2D_Coordinate(this.splitPt) {
-				Util_Debug_println(java.Ref(java.Concat(jlit_420, java.StrOfObject(TriangulateQuadedge_Vertex_toAny((*TriangulateQuadedge_Vertex)(unsafe.Pointer(insertedVertex)))))))
+				Util_Debug_println(javaruntime.Ref(javaruntime.Concat(jlit_420, javaruntime.StrOfObject(TriangulateQuadedge_Vertex_toAny((*TriangulateQuadedge_Vertex)(unsafe.Pointer(insertedVertex)))))))
 			}
 			var s1 *Triangulate_Segment = Triangulate_Segment_new_double_double_double_double_double_double_Object(seg.GetStartX(), seg.GetStartY(), seg.GetStartZ(), splitVertex.GetX(), splitVertex.GetY(), splitVertex.GetZ(), seg.GetData())
 			var s2 *Triangulate_Segment = Triangulate_Segment_new_double_double_double_double_double_double_Object(splitVertex.GetX(), splitVertex.GetY(), splitVertex.GetZ(), seg.GetEndX(), seg.GetEndY(), seg.GetEndZ(), seg.GetData())
-			newSegments.Add_Object(java.Ref(s1))
-			newSegments.Add_Object(java.Ref(s2))
-			segsToRemove.Add_Object(java.Ref(seg))
+			newSegments.Add_Object(javaruntime.Ref(s1))
+			newSegments.Add_Object(javaruntime.Ref(s2))
+			segsToRemove.Add_Object(javaruntime.Ref(seg))
 			splits = (splits + int32(1))
 		}
 	}
-	segsToInsert.RemoveAll_Collection(java.AnyTo[java.Collection](segsToRemove))
-	segsToInsert.AddAll_Collection(java.AnyTo[java.Collection](newSegments))
+	segsToInsert.RemoveAll_Collection(javaruntime.AnyTo[javaruntime.Collection](segsToRemove))
+	segsToInsert.AddAll_Collection(javaruntime.AnyTo[javaruntime.Collection](newSegments))
 	return splits
 }
 func (this *Triangulate_ConformingDelaunayTriangulator) findNonGabrielPoint_Segment(seg *Triangulate_Segment) *Geom_Coordinate {
@@ -254,11 +254,11 @@ func (this *Triangulate_ConformingDelaunayTriangulator) findNonGabrielPoint_Segm
 	var segRadius float64 = p.Distance_Coordinate(midPt)
 	var env *Geom_Envelope = Geom_Envelope_new_Coordinate(midPt)
 	env.ExpandBy_double(segRadius)
-	var result java.List = this.kdt.Query_Envelope(env)
+	var result javaruntime.List = this.kdt.Query_Envelope(env)
 	var closestNonGabriel *Geom_Coordinate = nil
 	var minDist float64 = float64(1.7976931348623157e308)
 	{
-		var i java.Iterator = result.Iterator()
+		var i javaruntime.Iterator = result.Iterator()
 		for i.HasNext() {
 			var nextNode *IndexKdtree_KdNode = IndexKdtree_KdNode_fromAny(i.Next())
 			var testPt *Geom_Coordinate = nextNode.GetCoordinate()

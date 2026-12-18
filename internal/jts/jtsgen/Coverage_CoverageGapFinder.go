@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -53,8 +53,8 @@ func Coverage_CoverageGapFinder_findGaps(coverage []*Geom_Geometry, gapWidth flo
 }
 func (this *Coverage_CoverageGapFinder) FindGaps_double(gapWidth float64) *Geom_Geometry {
 	var union *Geom_Geometry = Coverage_CoverageUnion_union(this.coverage)
-	var polygons java.List = GeomUtil_PolygonExtracter_getPolygons_Geometry(union)
-	var gapLines java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	var polygons javaruntime.List = GeomUtil_PolygonExtracter_getPolygons_Geometry(union)
+	var gapLines javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	for jt0 := polygons.Iterator(); jt0.HasNext(); {
 		var poly *Geom_Polygon = Geom_Polygon_fromAny(jt0.Next())
 		{
@@ -67,7 +67,7 @@ func (this *Coverage_CoverageGapFinder) FindGaps_double(gapWidth float64) *Geom_
 			}
 		}
 	}
-	return union.GetFactory().BuildGeometry_Collection(java.AnyTo[java.Collection](gapLines))
+	return union.GetFactory().BuildGeometry_Collection(javaruntime.AnyTo[javaruntime.Collection](gapLines))
 }
 func (this *Coverage_CoverageGapFinder) toPolygon_LinearRing(hole *Geom_LinearRing) *Geom_Polygon {
 	var pts []*Geom_Coordinate = Geom_CoordinateArrays_copyDeep_CoordinateArr(hole.GetCoordinates_impl())

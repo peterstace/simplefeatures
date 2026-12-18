@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 )
@@ -36,13 +36,13 @@ func NodingSnapround_HotPixelTest_isInstance(o any) bool {
 	})
 	return ok
 }
-func NodingSnapround_HotPixelTest_new(name *java.String) *NodingSnapround_HotPixelTest {
+func NodingSnapround_HotPixelTest_new(name *javaruntime.String) *NodingSnapround_HotPixelTest {
 	this := &NodingSnapround_HotPixelTest{}
 	this.JSetSelf(this)
 	this.NodingSnapround_HotPixelTest_init(name)
 	return this
 }
-func (this *NodingSnapround_HotPixelTest) NodingSnapround_HotPixelTest_init(name *java.String) {
+func (this *NodingSnapround_HotPixelTest) NodingSnapround_HotPixelTest_init(name *javaruntime.String) {
 	this.TestCase.TestCase_init_String(name)
 }
 func (this *NodingSnapround_HotPixelTest) TestBelow() {

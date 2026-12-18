@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"unsafe"
 )
@@ -40,22 +40,22 @@ func GeomPrep_PreparedPolygonIntersectsStressTest_isInstance(o any) bool {
 
 const GeomPrep_PreparedPolygonIntersectsStressTest_MAX_ITER int32 = int32(10000)
 
-var GeomPrep_PreparedPolygonIntersectsStressTest_pm *Geom_PrecisionModel = java.StaticInit(func() *Geom_PrecisionModel { return Geom_PrecisionModel_new() })
-var GeomPrep_PreparedPolygonIntersectsStressTest_fact *Geom_GeometryFactory = java.StaticInit(func() *Geom_GeometryFactory {
+var GeomPrep_PreparedPolygonIntersectsStressTest_pm *Geom_PrecisionModel = javaruntime.StaticInit(func() *Geom_PrecisionModel { return Geom_PrecisionModel_new() })
+var GeomPrep_PreparedPolygonIntersectsStressTest_fact *Geom_GeometryFactory = javaruntime.StaticInit(func() *Geom_GeometryFactory {
 	return Geom_GeometryFactory_new_PrecisionModel_int(GeomPrep_PreparedPolygonIntersectsStressTest_pm, int32(0))
 })
-var GeomPrep_PreparedPolygonIntersectsStressTest_wktRdr *Io_WKTReader = java.StaticInit(func() *Io_WKTReader {
+var GeomPrep_PreparedPolygonIntersectsStressTest_wktRdr *Io_WKTReader = javaruntime.StaticInit(func() *Io_WKTReader {
 	return Io_WKTReader_new_GeometryFactory(GeomPrep_PreparedPolygonIntersectsStressTest_fact)
 })
-var GeomPrep_PreparedPolygonIntersectsStressTest_wktWriter *Io_WKTWriter = java.StaticInit(func() *Io_WKTWriter { return Io_WKTWriter_new() })
+var GeomPrep_PreparedPolygonIntersectsStressTest_wktWriter *Io_WKTWriter = javaruntime.StaticInit(func() *Io_WKTWriter { return Io_WKTWriter_new() })
 
-func GeomPrep_PreparedPolygonIntersectsStressTest_new(name *java.String) *GeomPrep_PreparedPolygonIntersectsStressTest {
+func GeomPrep_PreparedPolygonIntersectsStressTest_new(name *javaruntime.String) *GeomPrep_PreparedPolygonIntersectsStressTest {
 	this := &GeomPrep_PreparedPolygonIntersectsStressTest{}
 	this.JSetSelf(this)
 	this.GeomPrep_PreparedPolygonIntersectsStressTest_init(name)
 	return this
 }
-func (this *GeomPrep_PreparedPolygonIntersectsStressTest) GeomPrep_PreparedPolygonIntersectsStressTest_init(name *java.String) {
+func (this *GeomPrep_PreparedPolygonIntersectsStressTest) GeomPrep_PreparedPolygonIntersectsStressTest_init(name *javaruntime.String) {
 	this.testFailed = false
 	this.TestCase.TestCase_init_String(name)
 }
@@ -86,8 +86,8 @@ func (this *GeomPrep_PreparedPolygonIntersectsStressTest) CreateSineStar_Coordin
 }
 func (this *GeomPrep_PreparedPolygonIntersectsStressTest) CreateTestLine_Envelope_double_int(env *Geom_Envelope, size float64, nPts int32) *Geom_LineString {
 	var width float64 = env.GetWidth()
-	var xOffset float64 = float64(width * java.Math_random())
-	var yOffset float64 = float64(env.GetHeight() * java.Math_random())
+	var xOffset float64 = float64(width * javaruntime.Math_random())
+	var yOffset float64 = float64(env.GetHeight() * javaruntime.Math_random())
 	var basePt *Geom_Coordinate = Geom_Coordinate_new_double_double((env.GetMinX() + xOffset), (env.GetMinY() + yOffset))
 	var line *Geom_LineString = this.CreateTestLine_Coordinate_double_int(basePt, size, nPts)
 	return line
@@ -114,8 +114,8 @@ func (this *GeomPrep_PreparedPolygonIntersectsStressTest) TestResultsEqual_Geome
 	var prepGeom GeomPrep_PreparedGeometry = pgFact.Create_Geometry(g)
 	var fastIntersects bool = prepGeom.Intersects_Geometry((*Geom_Geometry)(unsafe.Pointer(line)))
 	if slowIntersects != fastIntersects {
-		java.System_out.Println_Object(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(line))))
-		java.System_out.Println_String(java.Concat(jlit_2064, java.StrOfBool(slowIntersects), jlit_2065, java.StrOfBool(fastIntersects)))
-		panic(java.Ref(java.RuntimeException_new_String(jlit_2066)))
+		javaruntime.System_out.Println_Object(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(line))))
+		javaruntime.System_out.Println_String(javaruntime.Concat(jlit_2064, javaruntime.StrOfBool(slowIntersects), jlit_2065, javaruntime.StrOfBool(fastIntersects)))
+		panic(javaruntime.Ref(javaruntime.RuntimeException_new_String(jlit_2066)))
 	}
 }

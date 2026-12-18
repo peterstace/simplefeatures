@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -54,7 +54,7 @@ func GeomUtil_GeometryTransformer_downcast(p *GeomUtil_GeometryTransformer) *Geo
 		return nil
 	}
 	if p.jkind_ < 48 || p.jkind_ > 55 {
-		panic(java.ClassCastError(GeomUtil_GeometryTransformer_toAny(p), "org.locationtech.jts.geom.util.GeometryTransformer"))
+		panic(javaruntime.ClassCastError(GeomUtil_GeometryTransformer_toAny(p), "org.locationtech.jts.geom.util.GeometryTransformer"))
 	}
 	return (*GeomUtil_GeometryTransformer)(unsafe.Pointer(p))
 }
@@ -129,7 +129,7 @@ func (this *GeomUtil_GeometryTransformer) Transform_Geometry(inputGeom *Geom_Geo
 	if Geom_GeometryCollection_isKind((*Geom_Geometry)(unsafe.Pointer(inputGeom))) {
 		return this.TransformGeometryCollection_GeometryCollection_Geometry(Geom_GeometryCollection_downcast((*Geom_Geometry)(unsafe.Pointer(inputGeom))), nil)
 	}
-	panic(java.Ref(java.IllegalArgumentException_new_String(java.Concat(jlit_123, java.ObjectImpl_GetClass(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(inputGeom)))).GetName()))))
+	panic(javaruntime.Ref(javaruntime.IllegalArgumentException_new_String(javaruntime.Concat(jlit_123, javaruntime.ObjectImpl_GetClass(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(inputGeom)))).GetName()))))
 }
 func (this *GeomUtil_GeometryTransformer) CreateCoordinateSequence_CoordinateArr(coords []*Geom_Coordinate) Geom_CoordinateSequence {
 	return this.factory.GetCoordinateSequenceFactory().Create_CoordinateArr(coords)
@@ -144,7 +144,7 @@ func (this *GeomUtil_GeometryTransformer) TransformPoint_Point_Geometry(geom *Ge
 	return (*Geom_Geometry)(unsafe.Pointer(this.factory.CreatePoint_CoordinateSequence(this.TransformCoordinates_CoordinateSequence_Geometry(geom.GetCoordinateSequence(), (*Geom_Geometry)(unsafe.Pointer(geom))))))
 }
 func (this *GeomUtil_GeometryTransformer) TransformMultiPoint_MultiPoint_Geometry(geom *Geom_MultiPoint, parent *Geom_Geometry) *Geom_Geometry {
-	var transGeomList java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	var transGeomList javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	{
 		var i int32 = int32(0)
 		for ; i < geom.GetNumGeometries_impl(); i++ {
@@ -161,7 +161,7 @@ func (this *GeomUtil_GeometryTransformer) TransformMultiPoint_MultiPoint_Geometr
 	if transGeomList.IsEmpty() {
 		return (*Geom_Geometry)(unsafe.Pointer(this.factory.CreateMultiPoint()))
 	}
-	return this.factory.BuildGeometry_Collection(java.AnyTo[java.Collection](transGeomList))
+	return this.factory.BuildGeometry_Collection(javaruntime.AnyTo[javaruntime.Collection](transGeomList))
 }
 func (this *GeomUtil_GeometryTransformer) TransformLinearRing_LinearRing_Geometry_impl(geom *Geom_LinearRing, parent *Geom_Geometry) *Geom_Geometry {
 	var seq Geom_CoordinateSequence = this.TransformCoordinates_CoordinateSequence_Geometry(geom.GetCoordinateSequence(), (*Geom_Geometry)(unsafe.Pointer(geom)))
@@ -178,7 +178,7 @@ func (this *GeomUtil_GeometryTransformer) TransformLineString_LineString_Geometr
 	return (*Geom_Geometry)(unsafe.Pointer(this.factory.CreateLineString_CoordinateSequence(this.TransformCoordinates_CoordinateSequence_Geometry(geom.GetCoordinateSequence(), (*Geom_Geometry)(unsafe.Pointer(geom))))))
 }
 func (this *GeomUtil_GeometryTransformer) TransformMultiLineString_MultiLineString_Geometry(geom *Geom_MultiLineString, parent *Geom_Geometry) *Geom_Geometry {
-	var transGeomList java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	var transGeomList javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	{
 		var i int32 = int32(0)
 		for ; i < geom.GetNumGeometries_impl(); i++ {
@@ -195,7 +195,7 @@ func (this *GeomUtil_GeometryTransformer) TransformMultiLineString_MultiLineStri
 	if transGeomList.IsEmpty() {
 		return (*Geom_Geometry)(unsafe.Pointer(this.factory.CreateMultiLineString()))
 	}
-	return this.factory.BuildGeometry_Collection(java.AnyTo[java.Collection](transGeomList))
+	return this.factory.BuildGeometry_Collection(javaruntime.AnyTo[javaruntime.Collection](transGeomList))
 }
 func (this *GeomUtil_GeometryTransformer) TransformPolygon_Polygon_Geometry_impl(geom *Geom_Polygon, parent *Geom_Geometry) *Geom_Geometry {
 	var isAllValidLinearRings bool = true
@@ -207,7 +207,7 @@ func (this *GeomUtil_GeometryTransformer) TransformPolygon_Polygon_Geometry_impl
 	if shellIsNullOrEmpty || (!(Geom_LinearRing_isKind((*Geom_Geometry)(unsafe.Pointer(shell))))) {
 		isAllValidLinearRings = false
 	}
-	var holes *java.ArrayList = java.ArrayList_new()
+	var holes *javaruntime.ArrayList = javaruntime.ArrayList_new()
 	{
 		var i int32 = int32(0)
 		for ; i < geom.GetNumInteriorRing(); i++ {
@@ -222,19 +222,19 @@ func (this *GeomUtil_GeometryTransformer) TransformPolygon_Polygon_Geometry_impl
 		}
 	}
 	if isAllValidLinearRings {
-		return (*Geom_Geometry)(unsafe.Pointer(this.factory.CreatePolygon_LinearRing_LinearRingArr(Geom_LinearRing_downcast((*Geom_Geometry)(unsafe.Pointer(shell))), java.AnyTo[[]*Geom_LinearRing](holes.ToArray_ObjectArr(java.ArrRef([]*Geom_LinearRing{}))))))
+		return (*Geom_Geometry)(unsafe.Pointer(this.factory.CreatePolygon_LinearRing_LinearRingArr(Geom_LinearRing_downcast((*Geom_Geometry)(unsafe.Pointer(shell))), javaruntime.AnyTo[[]*Geom_LinearRing](holes.ToArray_ObjectArr(javaruntime.ArrRef([]*Geom_LinearRing{}))))))
 	} else {
-		var components java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+		var components javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 		if shell != nil {
 			components.Add_Object(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(shell))))
 		}
-		components.AddAll_Collection(java.AnyTo[java.Collection](java.Ref(holes)))
-		return this.factory.BuildGeometry_Collection(java.AnyTo[java.Collection](components))
+		components.AddAll_Collection(javaruntime.AnyTo[javaruntime.Collection](javaruntime.Ref(holes)))
+		return this.factory.BuildGeometry_Collection(javaruntime.AnyTo[javaruntime.Collection](components))
 	}
 	panic("unreachable")
 }
 func (this *GeomUtil_GeometryTransformer) TransformMultiPolygon_MultiPolygon_Geometry_impl(geom *Geom_MultiPolygon, parent *Geom_Geometry) *Geom_Geometry {
-	var transGeomList java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	var transGeomList javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	{
 		var i int32 = int32(0)
 		for ; i < geom.GetNumGeometries_impl(); i++ {
@@ -251,10 +251,10 @@ func (this *GeomUtil_GeometryTransformer) TransformMultiPolygon_MultiPolygon_Geo
 	if transGeomList.IsEmpty() {
 		return (*Geom_Geometry)(unsafe.Pointer(this.factory.CreateMultiPolygon()))
 	}
-	return this.factory.BuildGeometry_Collection(java.AnyTo[java.Collection](transGeomList))
+	return this.factory.BuildGeometry_Collection(javaruntime.AnyTo[javaruntime.Collection](transGeomList))
 }
 func (this *GeomUtil_GeometryTransformer) TransformGeometryCollection_GeometryCollection_Geometry(geom *Geom_GeometryCollection, parent *Geom_Geometry) *Geom_Geometry {
-	var transGeomList java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	var transGeomList javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	{
 		var i int32 = int32(0)
 		for ; i < geom.GetNumGeometries_impl(); i++ {
@@ -269,9 +269,9 @@ func (this *GeomUtil_GeometryTransformer) TransformGeometryCollection_GeometryCo
 		}
 	}
 	if this.preserveGeometryCollectionType {
-		return (*Geom_Geometry)(unsafe.Pointer(this.factory.CreateGeometryCollection_GeometryArr(Geom_GeometryFactory_toGeometryArray(java.AnyTo[java.Collection](transGeomList)))))
+		return (*Geom_Geometry)(unsafe.Pointer(this.factory.CreateGeometryCollection_GeometryArr(Geom_GeometryFactory_toGeometryArray(javaruntime.AnyTo[javaruntime.Collection](transGeomList)))))
 	}
-	return this.factory.BuildGeometry_Collection(java.AnyTo[java.Collection](transGeomList))
+	return this.factory.BuildGeometry_Collection(javaruntime.AnyTo[javaruntime.Collection](transGeomList))
 }
 func (this *GeomUtil_GeometryTransformer) TransformCoordinates_CoordinateSequence_Geometry(a0 Geom_CoordinateSequence, a1 *Geom_Geometry) Geom_CoordinateSequence {
 	switch this.jkind_ {

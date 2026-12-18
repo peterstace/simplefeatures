@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -64,7 +64,7 @@ func AlgorithmLocate_SimplePointInAreaLocator_locateInGeometry(p *Geom_Coordinat
 		return AlgorithmLocate_SimplePointInAreaLocator_locatePointInPolygon(p, Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(geom))))
 	}
 	if Geom_GeometryCollection_isKind((*Geom_Geometry)(unsafe.Pointer(geom))) {
-		var geomi java.Iterator = java.AnyTo[java.Iterator](java.Ref(Geom_GeometryCollectionIterator_new((*Geom_Geometry)(unsafe.Pointer(Geom_GeometryCollection_downcast((*Geom_Geometry)(unsafe.Pointer(geom))))))))
+		var geomi javaruntime.Iterator = javaruntime.AnyTo[javaruntime.Iterator](javaruntime.Ref(Geom_GeometryCollectionIterator_new((*Geom_Geometry)(unsafe.Pointer(Geom_GeometryCollection_downcast((*Geom_Geometry)(unsafe.Pointer(geom))))))))
 		for geomi.HasNext() {
 			var g2 *Geom_Geometry = Geom_Geometry_fromAny(geomi.Next())
 			if unsafe.Pointer(g2) != unsafe.Pointer(geom) {

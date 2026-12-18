@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 )
@@ -36,39 +36,39 @@ func IndexQuadtree_QuadtreeTest_isInstance(o any) bool {
 	})
 	return ok
 }
-func IndexQuadtree_QuadtreeTest_new(name *java.String) *IndexQuadtree_QuadtreeTest {
+func IndexQuadtree_QuadtreeTest_new(name *javaruntime.String) *IndexQuadtree_QuadtreeTest {
 	this := &IndexQuadtree_QuadtreeTest{}
 	this.JSetSelf(this)
 	this.IndexQuadtree_QuadtreeTest_init(name)
 	return this
 }
-func (this *IndexQuadtree_QuadtreeTest) IndexQuadtree_QuadtreeTest_init(name *java.String) {
+func (this *IndexQuadtree_QuadtreeTest) IndexQuadtree_QuadtreeTest_init(name *javaruntime.String) {
 	this.TestCase.TestCase_init_String(name)
 }
 func (this *IndexQuadtree_QuadtreeTest) TestSpatialIndex() {
 	var tester *Index_SpatialIndexTester = Index_SpatialIndexTester_new()
-	tester.SetSpatialIndex_SpatialIndex(java.AnyTo[Index_SpatialIndex](java.Ref(IndexQuadtree_Quadtree_new())))
+	tester.SetSpatialIndex_SpatialIndex(javaruntime.AnyTo[Index_SpatialIndex](javaruntime.Ref(IndexQuadtree_Quadtree_new())))
 	tester.Init()
 	tester.Run()
 	junit.TestCase_assertTrue_boolean(tester.IsSuccess())
 }
 func (this *IndexQuadtree_QuadtreeTest) TestSerialization() {
 	var tester *Index_SpatialIndexTester = Index_SpatialIndexTester_new()
-	tester.SetSpatialIndex_SpatialIndex(java.AnyTo[Index_SpatialIndex](java.Ref(IndexQuadtree_Quadtree_new())))
+	tester.SetSpatialIndex_SpatialIndex(javaruntime.AnyTo[Index_SpatialIndex](javaruntime.Ref(IndexQuadtree_Quadtree_new())))
 	tester.Init()
 	var tree *IndexQuadtree_Quadtree = IndexQuadtree_Quadtree_fromAny(tester.GetSpatialIndex())
-	var data []int8 = TestjtsUtil_SerializationUtil_serialize(java.Ref(tree))
+	var data []int8 = TestjtsUtil_SerializationUtil_serialize(javaruntime.Ref(tree))
 	tree = IndexQuadtree_Quadtree_fromAny(TestjtsUtil_SerializationUtil_deserialize(data))
-	tester.SetSpatialIndex_SpatialIndex(java.AnyTo[Index_SpatialIndex](java.Ref(tree)))
+	tester.SetSpatialIndex_SpatialIndex(javaruntime.AnyTo[Index_SpatialIndex](javaruntime.Ref(tree)))
 	tester.Run()
 	junit.TestCase_assertTrue_boolean(tester.IsSuccess())
 }
 func (this *IndexQuadtree_QuadtreeTest) TestNullQuery() {
 	var qt *IndexQuadtree_Quadtree = IndexQuadtree_Quadtree_new()
-	var result1 java.List = qt.Query_Envelope(nil)
+	var result1 javaruntime.List = qt.Query_Envelope(nil)
 	junit.TestCase_assertTrue_boolean((result1.Size() == int32(0)))
-	qt.Insert_Envelope_Object(Geom_Envelope_new_double_double_double_double(float64(int32(0)), float64(int32(10)), float64(int32(0)), float64(int32(10))), java.Ref(jlit_2294))
-	var result2 java.List = qt.Query_Envelope(nil)
+	qt.Insert_Envelope_Object(Geom_Envelope_new_double_double_double_double(float64(int32(0)), float64(int32(10)), float64(int32(0)), float64(int32(10))), javaruntime.Ref(jlit_2294))
+	var result2 javaruntime.List = qt.Query_Envelope(nil)
 	junit.TestCase_assertTrue_boolean((result2.Size() == int32(0)))
 }
 func TestIndexQuadtree_QuadtreeTest_testNullQuery(t *testing.T) {

@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -54,7 +54,7 @@ func (this *OperationBuffer_BufferInputLineSimplifierTest) TestBufferDoesNotCrea
 func (this *OperationBuffer_BufferInputLineSimplifierTest) TestBufferDoesNotCreateHoleWithSmallerSimplifyFactor() {
 	this.checkBuffer_String_double(jlit_3096, float64(0.001))
 }
-func (this *OperationBuffer_BufferInputLineSimplifierTest) checkBuffer_String_double(wkt *java.String, simplifyFactor float64) {
+func (this *OperationBuffer_BufferInputLineSimplifierTest) checkBuffer_String_double(wkt *javaruntime.String, simplifyFactor float64) {
 	var line *Geom_Geometry = this.reader.Read_String(wkt)
 	var parameters *OperationBuffer_BufferParameters = OperationBuffer_BufferParameters_new()
 	parameters.SetSimplifyFactor_double(simplifyFactor)

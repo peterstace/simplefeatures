@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -52,7 +52,7 @@ func OperationRelateng_RelateSegmentString_downcast(p *Noding_BasicSegmentString
 		return nil
 	}
 	if p.jkind_ < 142 || p.jkind_ > 142 {
-		panic(java.ClassCastError(Noding_BasicSegmentString_toAny(p), "org.locationtech.jts.operation.relateng.RelateSegmentString"))
+		panic(javaruntime.ClassCastError(Noding_BasicSegmentString_toAny(p), "org.locationtech.jts.operation.relateng.RelateSegmentString"))
 	}
 	return (*OperationRelateng_RelateSegmentString)(unsafe.Pointer(p))
 }

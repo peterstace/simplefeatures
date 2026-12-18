@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -47,18 +47,18 @@ func OperationOverlayng_OverlayNGStrictModeTest_downcast(p *Testjts_GeometryTest
 		return nil
 	}
 	if p.jkind_ < 275 || p.jkind_ > 275 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.overlayng.OverlayNGStrictModeTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.overlayng.OverlayNGStrictModeTest"))
 	}
 	return (*OperationOverlayng_OverlayNGStrictModeTest)(unsafe.Pointer(p))
 }
-func OperationOverlayng_OverlayNGStrictModeTest_new(name *java.String) *OperationOverlayng_OverlayNGStrictModeTest {
+func OperationOverlayng_OverlayNGStrictModeTest_new(name *javaruntime.String) *OperationOverlayng_OverlayNGStrictModeTest {
 	this := &OperationOverlayng_OverlayNGStrictModeTest{}
 	this.jkind_ = 275
 	this.JSetSelf(this)
 	this.OperationOverlayng_OverlayNGStrictModeTest_init(name)
 	return this
 }
-func (this *OperationOverlayng_OverlayNGStrictModeTest) OperationOverlayng_OverlayNGStrictModeTest_init(name *java.String) {
+func (this *OperationOverlayng_OverlayNGStrictModeTest) OperationOverlayng_OverlayNGStrictModeTest_init(name *javaruntime.String) {
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func OperationOverlayng_OverlayNGStrictModeTest_intersection_Geometry_Geometry(a *Geom_Geometry, b *Geom_Geometry) *Geom_Geometry {

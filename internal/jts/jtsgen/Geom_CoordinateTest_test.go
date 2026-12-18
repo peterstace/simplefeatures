@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"math"
 	"testing"
@@ -34,13 +34,13 @@ func Geom_CoordinateTest_isInstance(o any) bool {
 	_, ok := o.(interface{ JClass_Geom_CoordinateTest() *Geom_CoordinateTest })
 	return ok
 }
-func Geom_CoordinateTest_new(name *java.String) *Geom_CoordinateTest {
+func Geom_CoordinateTest_new(name *javaruntime.String) *Geom_CoordinateTest {
 	this := &Geom_CoordinateTest{}
 	this.JSetSelf(this)
 	this.Geom_CoordinateTest_init(name)
 	return this
 }
-func (this *Geom_CoordinateTest) Geom_CoordinateTest_init(name *java.String) {
+func (this *Geom_CoordinateTest) Geom_CoordinateTest_init(name *javaruntime.String) {
 	this.TestCase.TestCase_init_String(name)
 }
 func (this *Geom_CoordinateTest) TestConstructor3D() {
@@ -93,8 +93,8 @@ func (this *Geom_CoordinateTest) TestSetOrdinate() {
 }
 func (this *Geom_CoordinateTest) TestEquals() {
 	var c1 *Geom_Coordinate = Geom_Coordinate_new_double_double_double(float64(int32(1)), float64(int32(2)), float64(int32(3)))
-	var s *java.String = jlit_1624
-	junit.TestCase_assertTrue_boolean((!c1.Equals_Object(java.Ref(s))))
+	var s *javaruntime.String = jlit_1624
+	junit.TestCase_assertTrue_boolean((!c1.Equals_Object(javaruntime.Ref(s))))
 	var c2 *Geom_Coordinate = Geom_Coordinate_new_double_double_double(float64(int32(1)), float64(int32(2)), float64(int32(3)))
 	junit.TestCase_assertTrue_boolean(c1.Equals2D_Coordinate(c2))
 	var c3 *Geom_Coordinate = Geom_Coordinate_new_double_double_double(float64(int32(1)), float64(int32(22)), float64(int32(3)))
@@ -135,8 +135,8 @@ func (this *Geom_CoordinateTest) TestCompareTo() {
 	junit.TestCase_assertEquals_int_int(int32(0), highest.CompareTo_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(equalToHighest)))))
 }
 func (this *Geom_CoordinateTest) TestToString() {
-	var expectedResult *java.String = jlit_1625
-	var actualResult *java.String = Geom_Coordinate_new_double_double_double(float64(100.0), float64(200.0), float64(50.0)).ToString()
+	var expectedResult *javaruntime.String = jlit_1625
+	var actualResult *javaruntime.String = Geom_Coordinate_new_double_double_double(float64(100.0), float64(200.0), float64(50.0)).ToString()
 	junit.TestCase_assertEquals_String_String(expectedResult, actualResult)
 }
 func (this *Geom_CoordinateTest) TestClone() {
@@ -191,7 +191,7 @@ func (this *Geom_CoordinateTest) TestCoordinateXYZM() {
 	var coord *Geom_Coordinate = Geom_Coordinate_new_Coordinate(xyzm)
 	junit.TestCase_assertEquals_Object_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(xyzm))), Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(coord))))
 	junit.TestCase_assertTrue_boolean(xyzm.EqualInZ_Coordinate_double(coord, float64(1.0e-6)))
-	junit.TestCase_assertTrue_boolean(java.Double_isNaN(coord.GetM()))
+	junit.TestCase_assertTrue_boolean(javaruntime.Double_isNaN(coord.GetM()))
 	coord = Geom_Coordinate_new_double_double_double(float64(1.0), float64(1.0), float64(1.0))
 	xyzm = (*Geom_Coordinate)(unsafe.Pointer(Geom_CoordinateXYZM_new_Coordinate(coord)))
 	junit.TestCase_assertEquals_Object_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(xyzm))), Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(coord))))
@@ -209,15 +209,15 @@ func (this *Geom_CoordinateTest) doTestCoordinateHash_boolean_Coordinate_Coordin
 	junit.TestCase_assertEquals_boolean_boolean(equal, (a.HashCode() == b.HashCode()))
 }
 func (this *Geom_CoordinateTest) checkZUnsupported_Coordinate(coord *Geom_Coordinate) {
-	java.Try(func() int {
+	javaruntime.Try(func() int {
 		{
 			coord.SetZ_double(float64(0.0))
-			junit.TestCase_fail_String(java.Concat(java.ObjectImpl_GetClass(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(coord)))).GetSimpleName(), jlit_1626))
+			junit.TestCase_fail_String(javaruntime.Concat(javaruntime.ObjectImpl_GetClass(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(coord)))).GetSimpleName(), jlit_1626))
 		}
 		return 0
 	}, func(jex any) (int, bool) {
-		if java.IllegalArgumentException_isInstance(jex) {
-			var expected *java.IllegalArgumentException = java.IllegalArgumentException_fromAny(jex)
+		if javaruntime.IllegalArgumentException_isInstance(jex) {
+			var expected *javaruntime.IllegalArgumentException = javaruntime.IllegalArgumentException_fromAny(jex)
 			_ = expected
 			{
 			}
@@ -225,20 +225,20 @@ func (this *Geom_CoordinateTest) checkZUnsupported_Coordinate(coord *Geom_Coordi
 		}
 		return 0, false
 	}, nil)
-	junit.TestCase_assertTrue_boolean(java.Double_isNaN(coord.z))
+	junit.TestCase_assertTrue_boolean(javaruntime.Double_isNaN(coord.z))
 	coord.z = float64(0.0)
-	junit.TestCase_assertTrue_String_boolean(jlit_1627, java.Double_isNaN(coord.GetZ()))
+	junit.TestCase_assertTrue_String_boolean(jlit_1627, javaruntime.Double_isNaN(coord.GetZ()))
 }
 func (this *Geom_CoordinateTest) checkMUnsupported_Coordinate(coord *Geom_Coordinate) {
-	java.Try(func() int {
+	javaruntime.Try(func() int {
 		{
 			coord.SetM_double(float64(0.0))
-			junit.TestCase_fail_String(java.Concat(java.ObjectImpl_GetClass(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(coord)))).GetSimpleName(), jlit_1628))
+			junit.TestCase_fail_String(javaruntime.Concat(javaruntime.ObjectImpl_GetClass(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(coord)))).GetSimpleName(), jlit_1628))
 		}
 		return 0
 	}, func(jex any) (int, bool) {
-		if java.IllegalArgumentException_isInstance(jex) {
-			var expected *java.IllegalArgumentException = java.IllegalArgumentException_fromAny(jex)
+		if javaruntime.IllegalArgumentException_isInstance(jex) {
+			var expected *javaruntime.IllegalArgumentException = javaruntime.IllegalArgumentException_fromAny(jex)
 			_ = expected
 			{
 			}
@@ -246,7 +246,7 @@ func (this *Geom_CoordinateTest) checkMUnsupported_Coordinate(coord *Geom_Coordi
 		}
 		return 0, false
 	}, nil)
-	junit.TestCase_assertTrue_boolean(java.Double_isNaN(coord.GetM()))
+	junit.TestCase_assertTrue_boolean(javaruntime.Double_isNaN(coord.GetM()))
 }
 func TestGeom_CoordinateTest_testClone(t *testing.T) {
 	junit.Run(t, func() {

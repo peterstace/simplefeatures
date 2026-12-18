@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -38,7 +38,7 @@ func Triangulate_VoronoiChecker_isInstance(o any) bool {
 	return ok
 }
 
-var Triangulate_VoronoiChecker_INTERIOR_INTERSECTS *java.String = jlit_356
+var Triangulate_VoronoiChecker_INTERIOR_INTERSECTS *javaruntime.String = jlit_356
 
 func Triangulate_VoronoiChecker_new() *Triangulate_VoronoiChecker {
 	this := &Triangulate_VoronoiChecker{}

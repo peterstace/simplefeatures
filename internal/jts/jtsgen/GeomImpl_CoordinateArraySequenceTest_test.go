@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -47,22 +47,22 @@ func GeomImpl_CoordinateArraySequenceTest_downcast(p *GeomImpl_CoordinateSequenc
 		return nil
 	}
 	if p.jkind_ < 23 || p.jkind_ > 23 {
-		panic(java.ClassCastError(GeomImpl_CoordinateSequenceTestBase_toAny(p), "org.locationtech.jts.geom.impl.CoordinateArraySequenceTest"))
+		panic(javaruntime.ClassCastError(GeomImpl_CoordinateSequenceTestBase_toAny(p), "org.locationtech.jts.geom.impl.CoordinateArraySequenceTest"))
 	}
 	return (*GeomImpl_CoordinateArraySequenceTest)(unsafe.Pointer(p))
 }
-func GeomImpl_CoordinateArraySequenceTest_new(name *java.String) *GeomImpl_CoordinateArraySequenceTest {
+func GeomImpl_CoordinateArraySequenceTest_new(name *javaruntime.String) *GeomImpl_CoordinateArraySequenceTest {
 	this := &GeomImpl_CoordinateArraySequenceTest{}
 	this.jkind_ = 23
 	this.JSetSelf(this)
 	this.GeomImpl_CoordinateArraySequenceTest_init(name)
 	return this
 }
-func (this *GeomImpl_CoordinateArraySequenceTest) GeomImpl_CoordinateArraySequenceTest_init(name *java.String) {
+func (this *GeomImpl_CoordinateArraySequenceTest) GeomImpl_CoordinateArraySequenceTest_init(name *javaruntime.String) {
 	this.GeomImpl_CoordinateSequenceTestBase.GeomImpl_CoordinateSequenceTestBase_init(name)
 }
 func (this *GeomImpl_CoordinateArraySequenceTest) GetCSFactory_impl() Geom_CoordinateSequenceFactory {
-	return java.AnyTo[Geom_CoordinateSequenceFactory](java.Ref(GeomImpl_CoordinateArraySequenceFactory_instance()))
+	return javaruntime.AnyTo[Geom_CoordinateSequenceFactory](javaruntime.Ref(GeomImpl_CoordinateArraySequenceFactory_instance()))
 }
 func (this *GeomImpl_CoordinateArraySequenceTest) TestFactoryLimits() {
 	var factory *GeomImpl_CoordinateArraySequenceFactory = GeomImpl_CoordinateArraySequenceFactory_fromAny(this.GetCSFactory_impl())
@@ -98,7 +98,7 @@ func (this *GeomImpl_CoordinateArraySequenceTest) TestFactoryLimits() {
 	junit.TestCase_assertTrue_boolean(sequence.HasM())
 }
 func (this *GeomImpl_CoordinateArraySequenceTest) TestDimensionAndMeasure() {
-	var factory Geom_CoordinateSequenceFactory = java.AnyTo[Geom_CoordinateSequenceFactory](java.Ref(GeomImpl_CoordinateArraySequenceFactory_fromAny(this.GetCSFactory_impl())))
+	var factory Geom_CoordinateSequenceFactory = javaruntime.AnyTo[Geom_CoordinateSequenceFactory](javaruntime.Ref(GeomImpl_CoordinateArraySequenceFactory_fromAny(this.GetCSFactory_impl())))
 	var seq Geom_CoordinateSequence = factory.Create_int_int(int32(5), int32(2))
 	var copy_ Geom_CoordinateSequence
 	var coord *Geom_Coordinate
@@ -124,7 +124,7 @@ func (this *GeomImpl_CoordinateArraySequenceTest) TestDimensionAndMeasure() {
 	junit.TestCase_assertTrue_String_boolean(jlit_214, seq.HasZ())
 	junit.TestCase_assertTrue_String_boolean(jlit_213, (!seq.HasM()))
 	coord = seq.GetCoordinate_int(int32(4))
-	junit.TestCase_assertTrue_boolean((java.ObjectImpl_GetClass(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(coord)))) == java.ClassOf("org.locationtech.jts.geom.Coordinate")))
+	junit.TestCase_assertTrue_boolean((javaruntime.ObjectImpl_GetClass(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(coord)))) == javaruntime.ClassOf("org.locationtech.jts.geom.Coordinate")))
 	junit.TestCase_assertEquals_Object_Object(any(float64(4.0)), any(float64(coord.GetX())))
 	junit.TestCase_assertEquals_Object_Object(any(float64(4.0)), any(float64(coord.GetY())))
 	junit.TestCase_assertEquals_Object_Object(any(float64(4.0)), any(float64(coord.GetZ())))
@@ -175,7 +175,7 @@ func (this *GeomImpl_CoordinateArraySequenceTest) TestDimensionAndMeasure() {
 	junit.TestCase_assertEquals_int_int(int32(1), seq.GetMeasures())
 }
 func (this *GeomImpl_CoordinateArraySequenceTest) TestMixedCoordinates() {
-	var factory Geom_CoordinateSequenceFactory = java.AnyTo[Geom_CoordinateSequenceFactory](java.Ref(GeomImpl_CoordinateArraySequenceFactory_fromAny(this.GetCSFactory_impl())))
+	var factory Geom_CoordinateSequenceFactory = javaruntime.AnyTo[Geom_CoordinateSequenceFactory](javaruntime.Ref(GeomImpl_CoordinateArraySequenceFactory_fromAny(this.GetCSFactory_impl())))
 	var coord1 *Geom_Coordinate = Geom_Coordinate_new_double_double_double(float64(1.0), float64(1.0), float64(1.0))
 	var coord2 *Geom_CoordinateXY = Geom_CoordinateXY_new_double_double(float64(2.0), float64(2.0))
 	var coord3 *Geom_CoordinateXYM = Geom_CoordinateXYM_new_double_double_double(float64(3.0), float64(3.0), float64(3.0))

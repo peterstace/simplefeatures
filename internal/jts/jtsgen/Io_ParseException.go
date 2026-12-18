@@ -3,13 +3,13 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
 // org.locationtech.jts.io.ParseException
 type Io_ParseException struct {
-	java.Exception
+	javaruntime.Exception
 }
 
 func (this *Io_ParseException) JClass_Io_ParseException() *Io_ParseException { return this }
@@ -25,30 +25,30 @@ func Io_ParseException_isInstance(o any) bool {
 	_, ok := o.(interface{ JClass_Io_ParseException() *Io_ParseException })
 	return ok
 }
-func Io_ParseException_new_String(message *java.String) *Io_ParseException {
+func Io_ParseException_new_String(message *javaruntime.String) *Io_ParseException {
 	this := &Io_ParseException{}
 	this.JSetSelf(this)
 	this.Io_ParseException_init_String(message)
 	return this
 }
-func (this *Io_ParseException) Io_ParseException_init_String(message *java.String) {
+func (this *Io_ParseException) Io_ParseException_init_String(message *javaruntime.String) {
 	this.Exception.Exception_init_String(message)
 }
-func Io_ParseException_new_Exception(e *java.Exception) *Io_ParseException {
+func Io_ParseException_new_Exception(e *javaruntime.Exception) *Io_ParseException {
 	this := &Io_ParseException{}
 	this.JSetSelf(this)
 	this.Io_ParseException_init_Exception(e)
 	return this
 }
-func (this *Io_ParseException) Io_ParseException_init_Exception(e *java.Exception) {
-	this.Io_ParseException_init_String_Throwable(e.ToString(), (*java.Throwable)(unsafe.Pointer(e)))
+func (this *Io_ParseException) Io_ParseException_init_Exception(e *javaruntime.Exception) {
+	this.Io_ParseException_init_String_Throwable(e.ToString(), (*javaruntime.Throwable)(unsafe.Pointer(e)))
 }
-func Io_ParseException_new_String_Throwable(message *java.String, e *java.Throwable) *Io_ParseException {
+func Io_ParseException_new_String_Throwable(message *javaruntime.String, e *javaruntime.Throwable) *Io_ParseException {
 	this := &Io_ParseException{}
 	this.JSetSelf(this)
 	this.Io_ParseException_init_String_Throwable(message, e)
 	return this
 }
-func (this *Io_ParseException) Io_ParseException_init_String_Throwable(message *java.String, e *java.Throwable) {
+func (this *Io_ParseException) Io_ParseException_init_String_Throwable(message *javaruntime.String, e *javaruntime.Throwable) {
 	this.Exception.Exception_init_String_Throwable(message, e)
 }

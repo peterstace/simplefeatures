@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"math"
 	"testing"
@@ -33,13 +33,13 @@ func Io_OrdinateFormatTest_isInstance(o any) bool {
 	_, ok := o.(interface{ JClass_Io_OrdinateFormatTest() *Io_OrdinateFormatTest })
 	return ok
 }
-func Io_OrdinateFormatTest_new(name *java.String) *Io_OrdinateFormatTest {
+func Io_OrdinateFormatTest_new(name *javaruntime.String) *Io_OrdinateFormatTest {
 	this := &Io_OrdinateFormatTest{}
 	this.JSetSelf(this)
 	this.Io_OrdinateFormatTest_init(name)
 	return this
 }
-func (this *Io_OrdinateFormatTest) Io_OrdinateFormatTest_init(name *java.String) {
+func (this *Io_OrdinateFormatTest) Io_OrdinateFormatTest_init(name *javaruntime.String) {
 	this.TestCase.TestCase_init_String(name)
 }
 func (this *Io_OrdinateFormatTest) TestLargeNumber() {
@@ -78,23 +78,23 @@ func (this *Io_OrdinateFormatTest) TestInf() {
 	this.checkFormat_double_String(math.Inf(1), jlit_180)
 	this.checkFormat_double_String(math.Inf(-1), jlit_181)
 }
-func (this *Io_OrdinateFormatTest) checkFormat_double_String(d float64, expected *java.String) {
-	var actual *java.String = Io_OrdinateFormat_DEFAULT.Format_double(d)
+func (this *Io_OrdinateFormatTest) checkFormat_double_String(d float64, expected *javaruntime.String) {
+	var actual *javaruntime.String = Io_OrdinateFormat_DEFAULT.Format_double(d)
 	junit.TestCase_assertEquals_String_String(expected, actual)
 }
-func (this *Io_OrdinateFormatTest) checkFormat_double_int_String(d float64, maxFractionDigits int32, expected *java.String) {
+func (this *Io_OrdinateFormatTest) checkFormat_double_int_String(d float64, maxFractionDigits int32, expected *javaruntime.String) {
 	var format *Io_OrdinateFormat = Io_OrdinateFormat_create(maxFractionDigits)
-	var actual *java.String = format.Format_double(d)
+	var actual *javaruntime.String = format.Format_double(d)
 	junit.TestCase_assertEquals_String_String(expected, actual)
 }
-func (this *Io_OrdinateFormatTest) checkFormatAllLocales_double_int_String(d float64, maxFractionDigits int32, expected *java.String) {
+func (this *Io_OrdinateFormatTest) checkFormatAllLocales_double_int_String(d float64, maxFractionDigits int32, expected *javaruntime.String) {
 	var format *Io_OrdinateFormat = Io_OrdinateFormat_create(maxFractionDigits)
-	var actual *java.String = format.Format_double(d)
+	var actual *javaruntime.String = format.Format_double(d)
 	junit.TestCase_assertEquals_String_String(expected, actual)
 }
-func (this *Io_OrdinateFormatTest) checkFormatLocales_Locale_double_int_String(locale *java.Locale, d float64, maxFractionDigits int32, expected *java.String) {
+func (this *Io_OrdinateFormatTest) checkFormatLocales_Locale_double_int_String(locale *javaruntime.Locale, d float64, maxFractionDigits int32, expected *javaruntime.String) {
 	var format *Io_OrdinateFormat = Io_OrdinateFormat_create(maxFractionDigits)
-	var actual *java.String = format.Format_double(d)
+	var actual *javaruntime.String = format.Format_double(d)
 	junit.TestCase_assertEquals_String_String(expected, actual)
 }
 func TestIo_OrdinateFormatTest_testDecimalPoint(t *testing.T) {

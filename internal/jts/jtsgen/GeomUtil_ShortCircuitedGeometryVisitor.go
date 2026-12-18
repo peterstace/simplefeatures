@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -43,7 +43,7 @@ func GeomUtil_ShortCircuitedGeometryVisitor_downcast(p *GeomUtil_ShortCircuitedG
 		return nil
 	}
 	if p.jkind_ < 56 || p.jkind_ > 59 {
-		panic(java.ClassCastError(GeomUtil_ShortCircuitedGeometryVisitor_toAny(p), "org.locationtech.jts.geom.util.ShortCircuitedGeometryVisitor"))
+		panic(javaruntime.ClassCastError(GeomUtil_ShortCircuitedGeometryVisitor_toAny(p), "org.locationtech.jts.geom.util.ShortCircuitedGeometryVisitor"))
 	}
 	return (*GeomUtil_ShortCircuitedGeometryVisitor)(unsafe.Pointer(p))
 }
@@ -94,7 +94,7 @@ func (this *GeomUtil_ShortCircuitedGeometryVisitor) IsDone() bool {
 	case 59:
 		return (*OperationPredicate_RectangleIntersectsSegmentVisitor)(unsafe.Pointer(this)).IsDone_impl()
 	}
-	panic(java.AbstractMethodError("org.locationtech.jts.geom.util.ShortCircuitedGeometryVisitor.IsDone"))
+	panic(javaruntime.AbstractMethodError("org.locationtech.jts.geom.util.ShortCircuitedGeometryVisitor.IsDone"))
 }
 func (this *GeomUtil_ShortCircuitedGeometryVisitor) Visit_Geometry(a0 *Geom_Geometry) {
 	switch this.jkind_ {
@@ -108,5 +108,5 @@ func (this *GeomUtil_ShortCircuitedGeometryVisitor) Visit_Geometry(a0 *Geom_Geom
 		(*OperationPredicate_RectangleIntersectsSegmentVisitor)(unsafe.Pointer(this)).Visit_Geometry_impl(a0)
 		return
 	}
-	panic(java.AbstractMethodError("org.locationtech.jts.geom.util.ShortCircuitedGeometryVisitor.Visit_Geometry"))
+	panic(javaruntime.AbstractMethodError("org.locationtech.jts.geom.util.ShortCircuitedGeometryVisitor.Visit_Geometry"))
 }

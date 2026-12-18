@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -52,12 +52,12 @@ func (this *NodingSnapround_HotPixelIndex) NodingSnapround_HotPixelIndex_init(pm
 	this.scaleFactor = pm.GetScale()
 }
 func (this *NodingSnapround_HotPixelIndex) Add_CoordinateArr(pts []*Geom_Coordinate) {
-	var it java.Iterator = java.AnyTo[java.Iterator](java.Ref(NodingSnapround_HotPixelIndex_CoordinateShuffler_new(pts)))
+	var it javaruntime.Iterator = javaruntime.AnyTo[javaruntime.Iterator](javaruntime.Ref(NodingSnapround_HotPixelIndex_CoordinateShuffler_new(pts)))
 	for it.HasNext() {
 		this.Add_Coordinate(Geom_Coordinate_fromAny(it.Next()))
 	}
 }
-func (this *NodingSnapround_HotPixelIndex) AddNodes_List(pts java.List) {
+func (this *NodingSnapround_HotPixelIndex) AddNodes_List(pts javaruntime.List) {
 	for jt0 := pts.Iterator(); jt0.HasNext(); {
 		var pt *Geom_Coordinate = Geom_Coordinate_fromAny(jt0.Next())
 		var hp *NodingSnapround_HotPixel = this.Add_Coordinate(pt)
@@ -72,7 +72,7 @@ func (this *NodingSnapround_HotPixelIndex) Add_Coordinate(p *Geom_Coordinate) *N
 		return hp
 	}
 	hp = NodingSnapround_HotPixel_new(pRound, this.scaleFactor)
-	this.index.Insert_Coordinate_Object(hp.GetCoordinate(), java.Ref(hp))
+	this.index.Insert_Coordinate_Object(hp.GetCoordinate(), javaruntime.Ref(hp))
 	return hp
 }
 func (this *NodingSnapround_HotPixelIndex) find_Coordinate(pixelPt *Geom_Coordinate) *NodingSnapround_HotPixel {
@@ -96,7 +96,7 @@ func (this *NodingSnapround_HotPixelIndex) Query_Coordinate_Coordinate_KdNodeVis
 // org.locationtech.jts.noding.snapround.HotPixelIndex$CoordinateShuffler
 type NodingSnapround_HotPixelIndex_CoordinateShuffler struct {
 	jhash_      int32
-	rnd         *java.Random
+	rnd         *javaruntime.Random
 	coordinates []*Geom_Coordinate
 	indices     []int32
 	index       int32
@@ -135,7 +135,7 @@ func NodingSnapround_HotPixelIndex_CoordinateShuffler_new(pts []*Geom_Coordinate
 	return this
 }
 func (this *NodingSnapround_HotPixelIndex_CoordinateShuffler) NodingSnapround_HotPixelIndex_CoordinateShuffler_init(pts []*Geom_Coordinate) {
-	this.rnd = java.Random_new_long(int64(int32(13)))
+	this.rnd = javaruntime.Random_new_long(int64(int32(13)))
 
 	this.coordinates = pts
 	this.indices = make([]int32, int32(len(pts)))
@@ -153,9 +153,9 @@ func (this *NodingSnapround_HotPixelIndex_CoordinateShuffler) HasNext() bool {
 func (this *NodingSnapround_HotPixelIndex_CoordinateShuffler) Next() any {
 	var j int32 = this.rnd.NextInt_int((this.index + int32(1)))
 	var res *Geom_Coordinate = this.coordinates[this.indices[j]]
-	this.indices[j] = this.indices[java.PostDec(&this.index)]
+	this.indices[j] = this.indices[javaruntime.PostDec(&this.index)]
 	return Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(res)))
 }
 func (this *NodingSnapround_HotPixelIndex_CoordinateShuffler) Remove() {
-	java.Iterator_default_Remove(java.Ref(this))
+	javaruntime.Iterator_default_Remove(javaruntime.Ref(this))
 }

@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -13,7 +13,7 @@ type Operation_BoundaryOp struct {
 	geom        *Geom_Geometry
 	geomFact    *Geom_GeometryFactory
 	bnRule      Algorithm_BoundaryNodeRule
-	endpointMap java.Map
+	endpointMap javaruntime.Map
 }
 
 func (this *Operation_BoundaryOp) JClass_Operation_BoundaryOp() *Operation_BoundaryOp { return this }
@@ -105,8 +105,8 @@ func (this *Operation_BoundaryOp) boundaryMultiLineString_MultiLineString(mLine 
 	return (*Geom_Geometry)(unsafe.Pointer(this.geomFact.CreateMultiPointFromCoords_CoordinateArr(bdyPts)))
 }
 func (this *Operation_BoundaryOp) computeBoundaryCoordinates_MultiLineString(mLine *Geom_MultiLineString) []*Geom_Coordinate {
-	var bdyPts java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
-	this.endpointMap = java.AnyTo[java.Map](java.Ref(java.TreeMap_new()))
+	var bdyPts javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
+	this.endpointMap = javaruntime.AnyTo[javaruntime.Map](javaruntime.Ref(javaruntime.TreeMap_new()))
 	{
 		var i int32 = int32(0)
 		for ; i < mLine.GetNumGeometries_impl(); i++ {
@@ -119,9 +119,9 @@ func (this *Operation_BoundaryOp) computeBoundaryCoordinates_MultiLineString(mLi
 		}
 	}
 	{
-		var it java.Iterator = this.endpointMap.EntrySet().Iterator()
+		var it javaruntime.Iterator = this.endpointMap.EntrySet().Iterator()
 		for it.HasNext() {
-			var entry java.Map_Entry = java.AnyTo[java.Map_Entry](it.Next())
+			var entry javaruntime.Map_Entry = javaruntime.AnyTo[javaruntime.Map_Entry](it.Next())
 			var counter *Operation_Counter = Operation_Counter_fromAny(entry.GetValue())
 			var valence int32 = counter.count
 			if this.bnRule.IsInBoundary_int(valence) {
@@ -129,13 +129,13 @@ func (this *Operation_BoundaryOp) computeBoundaryCoordinates_MultiLineString(mLi
 			}
 		}
 	}
-	return Geom_CoordinateArrays_toCoordinateArray(java.AnyTo[java.Collection](bdyPts))
+	return Geom_CoordinateArrays_toCoordinateArray(javaruntime.AnyTo[javaruntime.Collection](bdyPts))
 }
 func (this *Operation_BoundaryOp) addEndpoint_Coordinate(pt *Geom_Coordinate) {
 	var counter *Operation_Counter = Operation_Counter_fromAny(this.endpointMap.Get_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(pt)))))
 	if counter == nil {
 		counter = Operation_Counter_new()
-		this.endpointMap.Put_Object_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(pt))), java.Ref(counter))
+		this.endpointMap.Put_Object_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(pt))), javaruntime.Ref(counter))
 	}
 	counter.count++
 }

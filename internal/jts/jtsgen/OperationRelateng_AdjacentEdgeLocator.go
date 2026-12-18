@@ -3,14 +3,14 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
 // org.locationtech.jts.operation.relateng.AdjacentEdgeLocator
 type OperationRelateng_AdjacentEdgeLocator struct {
 	jhash_   int32
-	ringList java.List
+	ringList javaruntime.List
 }
 
 func (this *OperationRelateng_AdjacentEdgeLocator) JClass_OperationRelateng_AdjacentEdgeLocator() *OperationRelateng_AdjacentEdgeLocator {
@@ -50,7 +50,7 @@ func (this *OperationRelateng_AdjacentEdgeLocator) OperationRelateng_AdjacentEdg
 func (this *OperationRelateng_AdjacentEdgeLocator) Locate_Coordinate(p *Geom_Coordinate) int32 {
 	var sections *OperationRelateng_NodeSections = OperationRelateng_NodeSections_new(p)
 	for jt0 := this.ringList.Iterator(); jt0.HasNext(); {
-		var ring []*Geom_Coordinate = java.AnyTo[[]*Geom_Coordinate](jt0.Next())
+		var ring []*Geom_Coordinate = javaruntime.AnyTo[[]*Geom_Coordinate](jt0.Next())
 		this.addSections_Coordinate_CoordinateArr_NodeSections(p, ring, sections)
 	}
 	var node *OperationRelateng_RelateNode = sections.CreateNode()
@@ -96,10 +96,10 @@ func (this *OperationRelateng_AdjacentEdgeLocator) init_Geometry(geom *Geom_Geom
 	if geom.IsEmpty() {
 		return
 	}
-	this.ringList = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	this.ringList = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	this.addRings_Geometry_List(geom, this.ringList)
 }
-func (this *OperationRelateng_AdjacentEdgeLocator) addRings_Geometry_List(geom *Geom_Geometry, ringList2 java.List) {
+func (this *OperationRelateng_AdjacentEdgeLocator) addRings_Geometry_List(geom *Geom_Geometry, ringList2 javaruntime.List) {
 	if Geom_Polygon_isKind((*Geom_Geometry)(unsafe.Pointer(geom))) {
 		var poly *Geom_Polygon = Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(geom)))
 		var shell *Geom_LinearRing = poly.GetExteriorRing()
@@ -131,5 +131,5 @@ func (this *OperationRelateng_AdjacentEdgeLocator) addRing_LinearRing_boolean(ri
 		pts = Geom_CoordinateArrays_removeRepeatedPoints(pts)
 	}
 	var ptsOrient []*Geom_Coordinate = OperationRelateng_RelateGeometry_orient(pts, requireCW)
-	this.ringList.Add_Object(java.ArrRef(ptsOrient))
+	this.ringList.Add_Object(javaruntime.ArrRef(ptsOrient))
 }

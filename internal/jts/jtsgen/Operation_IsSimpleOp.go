@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -87,7 +87,7 @@ func (this *Operation_IsSimpleOp) computeSimple_Geometry(geom *Geom_Geometry) bo
 	if Geom_MultiPoint_isKind((*Geom_Geometry)(unsafe.Pointer(geom))) {
 		return this.isSimpleMultiPoint_MultiPoint(Geom_MultiPoint_downcast((*Geom_Geometry)(unsafe.Pointer(geom))))
 	}
-	if java.InstanceOf[Geom_Polygonal](Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(geom)))) {
+	if javaruntime.InstanceOf[Geom_Polygonal](Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(geom)))) {
 		return this.isSimplePolygonal_Geometry(geom)
 	}
 	if Geom_GeometryCollection_isKind((*Geom_Geometry)(unsafe.Pointer(geom))) {
@@ -111,7 +111,7 @@ func (this *Operation_IsSimpleOp) isSimpleMultiPoint_MultiPoint(mp *Geom_MultiPo
 	if mp.IsEmpty_impl() {
 		return true
 	}
-	var points java.Set = java.AnyTo[java.Set](java.Ref(java.TreeSet_new()))
+	var points javaruntime.Set = javaruntime.AnyTo[javaruntime.Set](javaruntime.Ref(javaruntime.TreeSet_new()))
 	{
 		var i int32 = int32(0)
 		for ; i < mp.GetNumGeometries_impl(); i++ {
@@ -127,9 +127,9 @@ func (this *Operation_IsSimpleOp) isSimpleMultiPoint_MultiPoint(mp *Geom_MultiPo
 	return true
 }
 func (this *Operation_IsSimpleOp) isSimplePolygonal_Geometry(geom *Geom_Geometry) bool {
-	var rings java.List = GeomUtil_LinearComponentExtracter_getLines_Geometry(geom)
+	var rings javaruntime.List = GeomUtil_LinearComponentExtracter_getLines_Geometry(geom)
 	{
-		var i java.Iterator = rings.Iterator()
+		var i javaruntime.Iterator = rings.Iterator()
 		for i.HasNext() {
 			var ring *Geom_LinearRing = Geom_LinearRing_fromAny(i.Next())
 			if !this.isSimpleLinearGeometry_Geometry((*Geom_Geometry)(unsafe.Pointer(ring))) {
@@ -177,12 +177,12 @@ func (this *Operation_IsSimpleOp) isSimpleLinearGeometry_Geometry(geom *Geom_Geo
 }
 func (this *Operation_IsSimpleOp) hasNonEndpointIntersection_GeometryGraph(graph *Geomgraph_GeometryGraph) bool {
 	{
-		var i java.Iterator = graph.GetEdgeIterator()
+		var i javaruntime.Iterator = graph.GetEdgeIterator()
 		for i.HasNext() {
 			var e *Geomgraph_Edge = Geomgraph_Edge_fromAny(i.Next())
 			var maxSegmentIndex int32 = e.GetMaximumSegmentIndex()
 			{
-				var eiIt java.Iterator = e.GetEdgeIntersectionList().Iterator()
+				var eiIt javaruntime.Iterator = e.GetEdgeIntersectionList().Iterator()
 				for eiIt.HasNext() {
 					var ei *Geomgraph_EdgeIntersection = Geomgraph_EdgeIntersection_fromAny(eiIt.Next())
 					if !ei.IsEndPoint_int(maxSegmentIndex) {
@@ -196,9 +196,9 @@ func (this *Operation_IsSimpleOp) hasNonEndpointIntersection_GeometryGraph(graph
 	return false
 }
 func (this *Operation_IsSimpleOp) hasClosedEndpointIntersection_GeometryGraph(graph *Geomgraph_GeometryGraph) bool {
-	var endPoints java.Map = java.AnyTo[java.Map](java.Ref(java.TreeMap_new()))
+	var endPoints javaruntime.Map = javaruntime.AnyTo[javaruntime.Map](javaruntime.Ref(javaruntime.TreeMap_new()))
 	{
-		var i java.Iterator = graph.GetEdgeIterator()
+		var i javaruntime.Iterator = graph.GetEdgeIterator()
 		for i.HasNext() {
 			var e *Geomgraph_Edge = Geomgraph_Edge_fromAny(i.Next())
 			var isClosed bool = e.IsClosed()
@@ -209,7 +209,7 @@ func (this *Operation_IsSimpleOp) hasClosedEndpointIntersection_GeometryGraph(gr
 		}
 	}
 	{
-		var i java.Iterator = endPoints.Values().Iterator()
+		var i javaruntime.Iterator = endPoints.Values().Iterator()
 		for i.HasNext() {
 			var eiInfo *Operation_IsSimpleOp_EndpointInfo = Operation_IsSimpleOp_EndpointInfo_fromAny(i.Next())
 			if eiInfo.isClosed && (eiInfo.degree != int32(2)) {
@@ -220,11 +220,11 @@ func (this *Operation_IsSimpleOp) hasClosedEndpointIntersection_GeometryGraph(gr
 	}
 	return false
 }
-func (this *Operation_IsSimpleOp) addEndpoint_Map_Coordinate_boolean(endPoints java.Map, p *Geom_Coordinate, isClosed bool) {
+func (this *Operation_IsSimpleOp) addEndpoint_Map_Coordinate_boolean(endPoints javaruntime.Map, p *Geom_Coordinate, isClosed bool) {
 	var eiInfo *Operation_IsSimpleOp_EndpointInfo = Operation_IsSimpleOp_EndpointInfo_fromAny(endPoints.Get_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(p)))))
 	if eiInfo == nil {
 		eiInfo = Operation_IsSimpleOp_EndpointInfo_new(p)
-		endPoints.Put_Object_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(p))), java.Ref(eiInfo))
+		endPoints.Put_Object_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(p))), javaruntime.Ref(eiInfo))
 	}
 	eiInfo.AddEndpoint_boolean(isClosed)
 }
@@ -278,5 +278,5 @@ func (this *Operation_IsSimpleOp_EndpointInfo) GetCoordinate() *Geom_Coordinate 
 }
 func (this *Operation_IsSimpleOp_EndpointInfo) AddEndpoint_boolean(isClosed bool) {
 	this.degree++
-	this.isClosed = java.BoolOr(this.isClosed, isClosed)
+	this.isClosed = javaruntime.BoolOr(this.isClosed, isClosed)
 }

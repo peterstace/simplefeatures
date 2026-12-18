@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"unsafe"
 )
@@ -43,7 +43,7 @@ func Linearref_AbstractIndexedLineTest_downcast(p *Linearref_AbstractIndexedLine
 		return nil
 	}
 	if p.jkind_ < 137 || p.jkind_ > 139 {
-		panic(java.ClassCastError(Linearref_AbstractIndexedLineTest_toAny(p), "org.locationtech.jts.linearref.AbstractIndexedLineTest"))
+		panic(javaruntime.ClassCastError(Linearref_AbstractIndexedLineTest_toAny(p), "org.locationtech.jts.linearref.AbstractIndexedLineTest"))
 	}
 	return (*Linearref_AbstractIndexedLineTest)(unsafe.Pointer(p))
 }
@@ -65,7 +65,7 @@ func Linearref_AbstractIndexedLineTest_toAny(p *Linearref_AbstractIndexedLineTes
 
 const Linearref_AbstractIndexedLineTest_TOLERANCE_DIST float64 = float64(0.001)
 
-func (this *Linearref_AbstractIndexedLineTest) Linearref_AbstractIndexedLineTest_init(name *java.String) {
+func (this *Linearref_AbstractIndexedLineTest) Linearref_AbstractIndexedLineTest_init(name *javaruntime.String) {
 	this.reader = Io_WKTReader_new()
 	this.TestCase.TestCase_init_String(name)
 }
@@ -127,10 +127,10 @@ func (this *Linearref_AbstractIndexedLineTest) TestOffsetEndPoint() {
 	this.RunOffsetTest_String_String_double_String(jlit_2719, jlit_2717, float64(-1.0), jlit_2720)
 	this.RunOffsetTest_String_String_double_String(jlit_2719, jlit_2714, float64(1.0), jlit_2715)
 }
-func (this *Linearref_AbstractIndexedLineTest) Read_String(wkt *java.String) *Geom_Geometry {
+func (this *Linearref_AbstractIndexedLineTest) Read_String(wkt *javaruntime.String) *Geom_Geometry {
 	var jret *Geom_Geometry
 	_ = jret
-	if jf := java.Try(func() int {
+	if jf := javaruntime.Try(func() int {
 		{
 			jret = this.reader.Read_String(wkt)
 			return 1
@@ -140,7 +140,7 @@ func (this *Linearref_AbstractIndexedLineTest) Read_String(wkt *java.String) *Ge
 		if Io_ParseException_isInstance(jex) {
 			var ex *Io_ParseException = Io_ParseException_fromAny(jex)
 			{
-				panic(java.Ref(java.RuntimeException_new_Throwable((*java.Throwable)(unsafe.Pointer(ex)))))
+				panic(javaruntime.Ref(javaruntime.RuntimeException_new_Throwable((*javaruntime.Throwable)(unsafe.Pointer(ex)))))
 			}
 			return 0, true
 		}
@@ -152,28 +152,28 @@ func (this *Linearref_AbstractIndexedLineTest) Read_String(wkt *java.String) *Ge
 	}
 	panic("unreachable")
 }
-func (this *Linearref_AbstractIndexedLineTest) RunIndicesOfThenExtract_String_String(inputStr *java.String, subLineStr *java.String) {
+func (this *Linearref_AbstractIndexedLineTest) RunIndicesOfThenExtract_String_String(inputStr *javaruntime.String, subLineStr *javaruntime.String) {
 	var input *Geom_Geometry = this.Read_String(inputStr)
 	var subLine *Geom_Geometry = this.Read_String(subLineStr)
 	var result *Geom_Geometry = this.IndicesOfThenExtract_Geometry_Geometry(input, subLine)
 	this.CheckExpected_Geometry_String(result, subLineStr)
 }
-func (this *Linearref_AbstractIndexedLineTest) CheckExpected_Geometry_String(result *Geom_Geometry, expected *java.String) {
+func (this *Linearref_AbstractIndexedLineTest) CheckExpected_Geometry_String(result *Geom_Geometry, expected *javaruntime.String) {
 	var subLine *Geom_Geometry = this.Read_String(expected)
 	var isEqual bool = result.EqualsExact_Geometry_double(subLine, float64(1.0e-5))
 	if !isEqual {
-		java.System_out.Println_String(java.Concat(jlit_2721, java.StrOfObject(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(result))))))
+		javaruntime.System_out.Println_String(javaruntime.Concat(jlit_2721, javaruntime.StrOfObject(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(result))))))
 	}
 	junit.TestCase_assertTrue_boolean(isEqual)
 }
-func (this *Linearref_AbstractIndexedLineTest) RunIndexOfAfterTest_String_String(inputStr *java.String, testPtWKT *java.String) {
+func (this *Linearref_AbstractIndexedLineTest) RunIndexOfAfterTest_String_String(inputStr *javaruntime.String, testPtWKT *javaruntime.String) {
 	var input *Geom_Geometry = this.Read_String(inputStr)
 	var testPoint *Geom_Geometry = this.Read_String(testPtWKT)
 	var testPt *Geom_Coordinate = testPoint.GetCoordinate()
 	var resultOK bool = this.IndexOfAfterCheck_Geometry_Coordinate(input, testPt)
 	junit.TestCase_assertTrue_boolean(resultOK)
 }
-func (this *Linearref_AbstractIndexedLineTest) RunIndexOfAfterTest_String_String_String(inputStr *java.String, testPtWKT *java.String, afterPtWKT *java.String) {
+func (this *Linearref_AbstractIndexedLineTest) RunIndexOfAfterTest_String_String_String(inputStr *javaruntime.String, testPtWKT *javaruntime.String, afterPtWKT *javaruntime.String) {
 	var input *Geom_Geometry = this.Read_String(inputStr)
 	var testPoint *Geom_Geometry = this.Read_String(testPtWKT)
 	var testPt *Geom_Coordinate = testPoint.GetCoordinate()
@@ -182,7 +182,7 @@ func (this *Linearref_AbstractIndexedLineTest) RunIndexOfAfterTest_String_String
 	var resultOK bool = this.IndexOfAfterCheck_Geometry_Coordinate_Coordinate(input, testPt, afterPt)
 	junit.TestCase_assertTrue_boolean(resultOK)
 }
-func (this *Linearref_AbstractIndexedLineTest) RunOffsetTest_String_String_double_String(inputWKT *java.String, testPtWKT *java.String, offsetDistance float64, expectedPtWKT *java.String) {
+func (this *Linearref_AbstractIndexedLineTest) RunOffsetTest_String_String_double_String(inputWKT *javaruntime.String, testPtWKT *javaruntime.String, offsetDistance float64, expectedPtWKT *javaruntime.String) {
 	var input *Geom_Geometry = this.Read_String(inputWKT)
 	var testPoint *Geom_Geometry = this.Read_String(testPtWKT)
 	var expectedPoint *Geom_Geometry = this.Read_String(expectedPtWKT)
@@ -191,7 +191,7 @@ func (this *Linearref_AbstractIndexedLineTest) RunOffsetTest_String_String_doubl
 	var offsetPt *Geom_Coordinate = this.ExtractOffsetAt_Geometry_Coordinate_double(input, testPt, offsetDistance)
 	var isOk bool = (offsetPt.Distance_Coordinate(expectedPt) < float64(0.001))
 	if !isOk {
-		java.System_out.Println_String(java.Concat(jlit_2722, java.StrOfObject(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(expectedPoint)))), jlit_2723, java.StrOfObject(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(offsetPt))))))
+		javaruntime.System_out.Println_String(javaruntime.Concat(jlit_2722, javaruntime.StrOfObject(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(expectedPoint)))), jlit_2723, javaruntime.StrOfObject(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(offsetPt))))))
 	}
 	junit.TestCase_assertTrue_boolean(isOk)
 }
@@ -202,7 +202,7 @@ func (this *Linearref_AbstractIndexedLineTest) ExtractOffsetAt_Geometry_Coordina
 	case 139:
 		return (*Linearref_LocationIndexedLineTest)(unsafe.Pointer(this)).ExtractOffsetAt_Geometry_Coordinate_double_impl(a0, a1, a2)
 	}
-	panic(java.AbstractMethodError("org.locationtech.jts.linearref.AbstractIndexedLineTest.ExtractOffsetAt_Geometry_Coordinate_double"))
+	panic(javaruntime.AbstractMethodError("org.locationtech.jts.linearref.AbstractIndexedLineTest.ExtractOffsetAt_Geometry_Coordinate_double"))
 }
 func (this *Linearref_AbstractIndexedLineTest) IndexOfAfterCheck_Geometry_Coordinate(a0 *Geom_Geometry, a1 *Geom_Coordinate) bool {
 	switch this.jkind_ {
@@ -211,7 +211,7 @@ func (this *Linearref_AbstractIndexedLineTest) IndexOfAfterCheck_Geometry_Coordi
 	case 139:
 		return (*Linearref_LocationIndexedLineTest)(unsafe.Pointer(this)).IndexOfAfterCheck_Geometry_Coordinate_impl(a0, a1)
 	}
-	panic(java.AbstractMethodError("org.locationtech.jts.linearref.AbstractIndexedLineTest.IndexOfAfterCheck_Geometry_Coordinate"))
+	panic(javaruntime.AbstractMethodError("org.locationtech.jts.linearref.AbstractIndexedLineTest.IndexOfAfterCheck_Geometry_Coordinate"))
 }
 func (this *Linearref_AbstractIndexedLineTest) IndexOfAfterCheck_Geometry_Coordinate_Coordinate(a0 *Geom_Geometry, a1 *Geom_Coordinate, a2 *Geom_Coordinate) bool {
 	switch this.jkind_ {
@@ -220,7 +220,7 @@ func (this *Linearref_AbstractIndexedLineTest) IndexOfAfterCheck_Geometry_Coordi
 	case 139:
 		return (*Linearref_LocationIndexedLineTest)(unsafe.Pointer(this)).IndexOfAfterCheck_Geometry_Coordinate_Coordinate_impl(a0, a1, a2)
 	}
-	panic(java.AbstractMethodError("org.locationtech.jts.linearref.AbstractIndexedLineTest.IndexOfAfterCheck_Geometry_Coordinate_Coordinate"))
+	panic(javaruntime.AbstractMethodError("org.locationtech.jts.linearref.AbstractIndexedLineTest.IndexOfAfterCheck_Geometry_Coordinate_Coordinate"))
 }
 func (this *Linearref_AbstractIndexedLineTest) IndicesOfThenExtract_Geometry_Geometry(a0 *Geom_Geometry, a1 *Geom_Geometry) *Geom_Geometry {
 	switch this.jkind_ {
@@ -229,7 +229,7 @@ func (this *Linearref_AbstractIndexedLineTest) IndicesOfThenExtract_Geometry_Geo
 	case 139:
 		return (*Linearref_LocationIndexedLineTest)(unsafe.Pointer(this)).IndicesOfThenExtract_Geometry_Geometry_impl(a0, a1)
 	}
-	panic(java.AbstractMethodError("org.locationtech.jts.linearref.AbstractIndexedLineTest.IndicesOfThenExtract_Geometry_Geometry"))
+	panic(javaruntime.AbstractMethodError("org.locationtech.jts.linearref.AbstractIndexedLineTest.IndicesOfThenExtract_Geometry_Geometry"))
 }
 func (this *Linearref_AbstractIndexedLineTest) TestOffsetStartPointRepeatedPoint() {
 	switch this.jkind_ {

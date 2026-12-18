@@ -3,14 +3,14 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.index.SpatialIndexTester
 type Index_SpatialIndexTester struct {
 	jhash_     int32
 	index      Index_SpatialIndex
-	sourceData *java.ArrayList
+	sourceData *javaruntime.ArrayList
 	isSuccess  bool
 }
 
@@ -68,27 +68,27 @@ func (this *Index_SpatialIndexTester) GetSpatialIndex() Index_SpatialIndex {
 	return this.index
 }
 func (this *Index_SpatialIndexTester) Init() {
-	this.sourceData = java.ArrayList_new()
-	this.addSourceData_double_List(float64(int32(0)), java.AnyTo[java.List](java.Ref(this.sourceData)))
-	this.addSourceData_double_List(float64(5.03), java.AnyTo[java.List](java.Ref(this.sourceData)))
+	this.sourceData = javaruntime.ArrayList_new()
+	this.addSourceData_double_List(float64(int32(0)), javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(this.sourceData)))
+	this.addSourceData_double_List(float64(5.03), javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(this.sourceData)))
 	if Index_SpatialIndexTester_VERBOSE {
 	}
-	this.insert_List_SpatialIndex(java.AnyTo[java.List](java.Ref(this.sourceData)), this.index)
+	this.insert_List_SpatialIndex(javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(this.sourceData)), this.index)
 }
 func (this *Index_SpatialIndexTester) Run() {
-	this.doTest_SpatialIndex_double_List(this.index, float64(1.009), java.AnyTo[java.List](java.Ref(this.sourceData)))
-	this.doTest_SpatialIndex_double_List(this.index, float64(11.7), java.AnyTo[java.List](java.Ref(this.sourceData)))
+	this.doTest_SpatialIndex_double_List(this.index, float64(1.009), javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(this.sourceData)))
+	this.doTest_SpatialIndex_double_List(this.index, float64(11.7), javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(this.sourceData)))
 }
-func (this *Index_SpatialIndexTester) insert_List_SpatialIndex(sourceData java.List, index Index_SpatialIndex) {
+func (this *Index_SpatialIndexTester) insert_List_SpatialIndex(sourceData javaruntime.List, index Index_SpatialIndex) {
 	{
-		var i java.Iterator = sourceData.Iterator()
+		var i javaruntime.Iterator = sourceData.Iterator()
 		for i.HasNext() {
 			var envelope *Geom_Envelope = Geom_Envelope_fromAny(i.Next())
-			index.Insert_Envelope_Object(envelope, java.Ref(envelope))
+			index.Insert_Envelope_Object(envelope, javaruntime.Ref(envelope))
 		}
 	}
 }
-func (this *Index_SpatialIndexTester) addSourceData_double_List(offset float64, sourceData java.List) {
+func (this *Index_SpatialIndexTester) addSourceData_double_List(offset float64, sourceData javaruntime.List) {
 	{
 		var i int32 = int32(0)
 		for ; i < int32(10); i++ {
@@ -100,26 +100,26 @@ func (this *Index_SpatialIndexTester) addSourceData_double_List(offset float64, 
 					var miny float64 = ((float64(float64(j) * float64(20.31))) + offset)
 					var maxy float64 = (miny + float64(10.1))
 					var e *Geom_Envelope = Geom_Envelope_new_double_double_double_double(minx, maxx, miny, maxy)
-					sourceData.Add_Object(java.Ref(e))
+					sourceData.Add_Object(javaruntime.Ref(e))
 				}
 			}
 		}
 	}
 }
-func (this *Index_SpatialIndexTester) doTest_SpatialIndex_double_List(index Index_SpatialIndex, queryEnvelopeExtent float64, sourceData java.List) {
+func (this *Index_SpatialIndexTester) doTest_SpatialIndex_double_List(index Index_SpatialIndex, queryEnvelopeExtent float64, sourceData javaruntime.List) {
 	var extraMatchCount int32 = int32(0)
 	var expectedMatchCount int32 = int32(0)
 	var actualMatchCount int32 = int32(0)
 	var queryCount int32 = int32(0)
 	{
 		var x int32 = int32(0)
-		for ; float64(x) < float64(203.1); x = java.F2I((float64(x) + queryEnvelopeExtent)) {
+		for ; float64(x) < float64(203.1); x = javaruntime.F2I((float64(x) + queryEnvelopeExtent)) {
 			{
 				var y int32 = int32(0)
-				for ; float64(y) < float64(203.1); y = java.F2I((float64(y) + queryEnvelopeExtent)) {
+				for ; float64(y) < float64(203.1); y = javaruntime.F2I((float64(y) + queryEnvelopeExtent)) {
 					var queryEnvelope *Geom_Envelope = Geom_Envelope_new_double_double_double_double(float64(x), (float64(x) + queryEnvelopeExtent), float64(y), (float64(y) + queryEnvelopeExtent))
-					var expectedMatches java.List = this.intersectingEnvelopes_Envelope_List(queryEnvelope, sourceData)
-					var actualMatches java.List = index.Query_Envelope(queryEnvelope)
+					var expectedMatches javaruntime.List = this.intersectingEnvelopes_Envelope_List(queryEnvelope, sourceData)
+					var actualMatches javaruntime.List = index.Query_Envelope(queryEnvelope)
 					if expectedMatches.Size() > actualMatches.Size() {
 						this.isSuccess = false
 					}
@@ -135,17 +135,17 @@ func (this *Index_SpatialIndexTester) doTest_SpatialIndex_double_List(index Inde
 	if Index_SpatialIndexTester_VERBOSE {
 	}
 }
-func (this *Index_SpatialIndexTester) compare_List_List(expectedEnvelopes java.List, actualEnvelopes java.List) {
+func (this *Index_SpatialIndexTester) compare_List_List(expectedEnvelopes javaruntime.List, actualEnvelopes javaruntime.List) {
 	{
-		var i java.Iterator = expectedEnvelopes.Iterator()
+		var i javaruntime.Iterator = expectedEnvelopes.Iterator()
 		for i.HasNext() {
 			var expected *Geom_Envelope = Geom_Envelope_fromAny(i.Next())
 			var found bool = false
 			{
-				var j java.Iterator = actualEnvelopes.Iterator()
+				var j javaruntime.Iterator = actualEnvelopes.Iterator()
 				for j.HasNext() {
 					var actual *Geom_Envelope = Geom_Envelope_fromAny(j.Next())
-					if actual.Equals_Object(java.Ref(expected)) {
+					if actual.Equals_Object(javaruntime.Ref(expected)) {
 						found = true
 						break
 					}
@@ -157,16 +157,16 @@ func (this *Index_SpatialIndexTester) compare_List_List(expectedEnvelopes java.L
 		}
 	}
 }
-func (this *Index_SpatialIndexTester) intersectingEnvelopes_Envelope_List(queryEnvelope *Geom_Envelope, envelopes java.List) java.List {
-	var intersectingEnvelopes *java.ArrayList = java.ArrayList_new()
+func (this *Index_SpatialIndexTester) intersectingEnvelopes_Envelope_List(queryEnvelope *Geom_Envelope, envelopes javaruntime.List) javaruntime.List {
+	var intersectingEnvelopes *javaruntime.ArrayList = javaruntime.ArrayList_new()
 	{
-		var i java.Iterator = envelopes.Iterator()
+		var i javaruntime.Iterator = envelopes.Iterator()
 		for i.HasNext() {
 			var candidate *Geom_Envelope = Geom_Envelope_fromAny(i.Next())
 			if candidate.Intersects_Envelope(queryEnvelope) {
-				intersectingEnvelopes.Add_Object(java.Ref(candidate))
+				intersectingEnvelopes.Add_Object(javaruntime.Ref(candidate))
 			}
 		}
 	}
-	return java.AnyTo[java.List](java.Ref(intersectingEnvelopes))
+	return javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(intersectingEnvelopes))
 }

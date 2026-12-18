@@ -3,13 +3,13 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
 // org.locationtech.jts.triangulate.quadedge.LocateFailureException
 type TriangulateQuadedge_LocateFailureException struct {
-	java.RuntimeException
+	javaruntime.RuntimeException
 	seg *Geom_LineSegment
 }
 
@@ -36,23 +36,23 @@ func TriangulateQuadedge_LocateFailureException_isInstance(o any) bool {
 	})
 	return ok
 }
-func TriangulateQuadedge_LocateFailureException_new_String(msg *java.String) *TriangulateQuadedge_LocateFailureException {
+func TriangulateQuadedge_LocateFailureException_new_String(msg *javaruntime.String) *TriangulateQuadedge_LocateFailureException {
 	this := &TriangulateQuadedge_LocateFailureException{}
 	this.JSetSelf(this)
 	this.TriangulateQuadedge_LocateFailureException_init_String(msg)
 	return this
 }
-func (this *TriangulateQuadedge_LocateFailureException) TriangulateQuadedge_LocateFailureException_init_String(msg *java.String) {
+func (this *TriangulateQuadedge_LocateFailureException) TriangulateQuadedge_LocateFailureException_init_String(msg *javaruntime.String) {
 	this.seg = nil
 	this.RuntimeException.RuntimeException_init_String(msg)
 }
-func TriangulateQuadedge_LocateFailureException_new_String_LineSegment(msg *java.String, seg *Geom_LineSegment) *TriangulateQuadedge_LocateFailureException {
+func TriangulateQuadedge_LocateFailureException_new_String_LineSegment(msg *javaruntime.String, seg *Geom_LineSegment) *TriangulateQuadedge_LocateFailureException {
 	this := &TriangulateQuadedge_LocateFailureException{}
 	this.JSetSelf(this)
 	this.TriangulateQuadedge_LocateFailureException_init_String_LineSegment(msg, seg)
 	return this
 }
-func (this *TriangulateQuadedge_LocateFailureException) TriangulateQuadedge_LocateFailureException_init_String_LineSegment(msg *java.String, seg *Geom_LineSegment) {
+func (this *TriangulateQuadedge_LocateFailureException) TriangulateQuadedge_LocateFailureException_init_String_LineSegment(msg *javaruntime.String, seg *Geom_LineSegment) {
 	this.seg = nil
 	this.RuntimeException.RuntimeException_init_String(TriangulateQuadedge_LocateFailureException_msgWithSpatial(msg, seg))
 	this.seg = Geom_LineSegment_new_LineSegment(seg)
@@ -65,12 +65,12 @@ func TriangulateQuadedge_LocateFailureException_new_LineSegment(seg *Geom_LineSe
 }
 func (this *TriangulateQuadedge_LocateFailureException) TriangulateQuadedge_LocateFailureException_init_LineSegment(seg *Geom_LineSegment) {
 	this.seg = nil
-	this.RuntimeException.RuntimeException_init_String(java.Concat(jlit_425, java.StrOfObject(Geom_LineSegment_toAny((*Geom_LineSegment)(unsafe.Pointer(seg)))), jlit_426))
+	this.RuntimeException.RuntimeException_init_String(javaruntime.Concat(jlit_425, javaruntime.StrOfObject(Geom_LineSegment_toAny((*Geom_LineSegment)(unsafe.Pointer(seg)))), jlit_426))
 	this.seg = Geom_LineSegment_new_LineSegment(seg)
 }
-func TriangulateQuadedge_LocateFailureException_msgWithSpatial(msg *java.String, seg *Geom_LineSegment) *java.String {
+func TriangulateQuadedge_LocateFailureException_msgWithSpatial(msg *javaruntime.String, seg *Geom_LineSegment) *javaruntime.String {
 	if seg != nil {
-		return java.Concat(msg, jlit_106, java.StrOfObject(Geom_LineSegment_toAny((*Geom_LineSegment)(unsafe.Pointer(seg)))), jlit_107)
+		return javaruntime.Concat(msg, jlit_106, javaruntime.StrOfObject(Geom_LineSegment_toAny((*Geom_LineSegment)(unsafe.Pointer(seg)))), jlit_107)
 	}
 	return msg
 }

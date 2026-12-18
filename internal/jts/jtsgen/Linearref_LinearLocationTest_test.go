@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"math"
 	"testing"
@@ -39,52 +39,52 @@ func Linearref_LinearLocationTest_isInstance(o any) bool {
 	})
 	return ok
 }
-func Linearref_LinearLocationTest_new(name *java.String) *Linearref_LinearLocationTest {
+func Linearref_LinearLocationTest_new(name *javaruntime.String) *Linearref_LinearLocationTest {
 	this := &Linearref_LinearLocationTest{}
 	this.JSetSelf(this)
 	this.Linearref_LinearLocationTest_init(name)
 	return this
 }
-func (this *Linearref_LinearLocationTest) Linearref_LinearLocationTest_init(name *java.String) {
+func (this *Linearref_LinearLocationTest) Linearref_LinearLocationTest_init(name *javaruntime.String) {
 	this.reader = Io_WKTReader_new()
 	this.TestCase.TestCase_init_String(name)
 }
 func (this *Linearref_LinearLocationTest) TestEqualsValuesConsistentWithCompareTo() {
 	var loc *Linearref_LinearLocation = Linearref_LinearLocation_new_int_int_double(int32(1), int32(2), float64(0.5))
 	var locSame *Linearref_LinearLocation = Linearref_LinearLocation_new_int_int_double(int32(1), int32(2), float64(0.5))
-	junit.TestCase_assertTrue_boolean((loc.CompareTo_Object(java.Ref(locSame)) == int32(0)))
-	junit.TestCase_assertEquals_Object_Object(java.Ref(loc), java.Ref(locSame))
+	junit.TestCase_assertTrue_boolean((loc.CompareTo_Object(javaruntime.Ref(locSame)) == int32(0)))
+	junit.TestCase_assertEquals_Object_Object(javaruntime.Ref(loc), javaruntime.Ref(locSame))
 }
 func (this *Linearref_LinearLocationTest) TestEqualsHashCodeContract() {
 	var loc *Linearref_LinearLocation = Linearref_LinearLocation_new_int_int_double(int32(1), int32(2), float64(0.5))
 	var locSame *Linearref_LinearLocation = Linearref_LinearLocation_new_int_int_double(int32(1), int32(2), float64(0.5))
 	junit.TestCase_assertEquals_int_int(loc.HashCode(), locSame.HashCode())
-	var set java.Set = java.AnyTo[java.Set](java.Ref(java.HashSet_new()))
-	set.Add_Object(java.Ref(loc))
-	set.Add_Object(java.Ref(locSame))
+	var set javaruntime.Set = javaruntime.AnyTo[javaruntime.Set](javaruntime.Ref(javaruntime.HashSet_new()))
+	set.Add_Object(javaruntime.Ref(loc))
+	set.Add_Object(javaruntime.Ref(locSame))
 	junit.TestCase_assertEquals_int_int(int32(1), set.Size())
 }
 func (this *Linearref_LinearLocationTest) TestEqualsHashCodeConsistentWithNaN() {
 	var zero *Linearref_LinearLocation = Linearref_LinearLocation_new_int_int_double(int32(0), int32(0), float64(0.0))
 	var nan *Linearref_LinearLocation = Linearref_LinearLocation_new_int_int_double(int32(0), int32(0), math.Float64frombits(0x7ff8000000000000))
 	var half *Linearref_LinearLocation = Linearref_LinearLocation_new_int_int_double(int32(0), int32(0), float64(0.5))
-	junit.TestCase_assertFalse_boolean(zero.Equals_Object(java.Ref(nan)))
-	junit.TestCase_assertFalse_boolean(nan.Equals_Object(java.Ref(half)))
-	junit.TestCase_assertFalse_boolean(zero.Equals_Object(java.Ref(half)))
-	junit.TestCase_assertEquals_Object_Object(java.Ref(nan), java.Ref(Linearref_LinearLocation_new_int_int_double(int32(0), int32(0), math.Float64frombits(0x7ff8000000000000))))
+	junit.TestCase_assertFalse_boolean(zero.Equals_Object(javaruntime.Ref(nan)))
+	junit.TestCase_assertFalse_boolean(nan.Equals_Object(javaruntime.Ref(half)))
+	junit.TestCase_assertFalse_boolean(zero.Equals_Object(javaruntime.Ref(half)))
+	junit.TestCase_assertEquals_Object_Object(javaruntime.Ref(nan), javaruntime.Ref(Linearref_LinearLocation_new_int_int_double(int32(0), int32(0), math.Float64frombits(0x7ff8000000000000))))
 	junit.TestCase_assertEquals_int_int(nan.HashCode(), Linearref_LinearLocation_new_int_int_double(int32(0), int32(0), math.Float64frombits(0x7ff8000000000000)).HashCode())
 }
 func (this *Linearref_LinearLocationTest) TestZeroLengthLineString() {
 	var line *Geom_Geometry = this.reader.Read_String(jlit_2725)
 	var indexedLine *Linearref_LocationIndexedLine = Linearref_LocationIndexedLine_new(line)
 	var loc0 *Linearref_LinearLocation = indexedLine.IndexOf_Coordinate(Geom_Coordinate_new_double_double(float64(int32(11)), float64(int32(0))))
-	junit.TestCase_assertTrue_boolean((loc0.CompareTo_Object(java.Ref(Linearref_LinearLocation_new_int_double(int32(1), float64(0.0)))) == int32(0)))
+	junit.TestCase_assertTrue_boolean((loc0.CompareTo_Object(javaruntime.Ref(Linearref_LinearLocation_new_int_double(int32(1), float64(0.0)))) == int32(0)))
 }
 func (this *Linearref_LinearLocationTest) TestRepeatedCoordsLineString() {
 	var line *Geom_Geometry = this.reader.Read_String(jlit_2802)
 	var indexedLine *Linearref_LocationIndexedLine = Linearref_LocationIndexedLine_new(line)
 	var loc0 *Linearref_LinearLocation = indexedLine.IndexOf_Coordinate(Geom_Coordinate_new_double_double(float64(int32(11)), float64(int32(0))))
-	junit.TestCase_assertTrue_boolean((loc0.CompareTo_Object(java.Ref(Linearref_LinearLocation_new_int_double(int32(1), float64(0.1)))) == int32(0)))
+	junit.TestCase_assertTrue_boolean((loc0.CompareTo_Object(javaruntime.Ref(Linearref_LinearLocation_new_int_double(int32(1), float64(0.1)))) == int32(0)))
 }
 func (this *Linearref_LinearLocationTest) TestEndLocation() {
 	var line *Geom_Geometry = this.reader.Read_String(jlit_2803)

@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -116,7 +116,7 @@ func OperationPredicate_EnvelopeIntersectsVisitor_downcast(p *GeomUtil_ShortCirc
 		return nil
 	}
 	if p.jkind_ < 57 || p.jkind_ > 57 {
-		panic(java.ClassCastError(GeomUtil_ShortCircuitedGeometryVisitor_toAny(p), "org.locationtech.jts.operation.predicate.EnvelopeIntersectsVisitor"))
+		panic(javaruntime.ClassCastError(GeomUtil_ShortCircuitedGeometryVisitor_toAny(p), "org.locationtech.jts.operation.predicate.EnvelopeIntersectsVisitor"))
 	}
 	return (*OperationPredicate_EnvelopeIntersectsVisitor)(unsafe.Pointer(p))
 }
@@ -198,7 +198,7 @@ func OperationPredicate_GeometryContainsPointVisitor_downcast(p *GeomUtil_ShortC
 		return nil
 	}
 	if p.jkind_ < 58 || p.jkind_ > 58 {
-		panic(java.ClassCastError(GeomUtil_ShortCircuitedGeometryVisitor_toAny(p), "org.locationtech.jts.operation.predicate.GeometryContainsPointVisitor"))
+		panic(javaruntime.ClassCastError(GeomUtil_ShortCircuitedGeometryVisitor_toAny(p), "org.locationtech.jts.operation.predicate.GeometryContainsPointVisitor"))
 	}
 	return (*OperationPredicate_GeometryContainsPointVisitor)(unsafe.Pointer(p))
 }
@@ -286,7 +286,7 @@ func OperationPredicate_RectangleIntersectsSegmentVisitor_downcast(p *GeomUtil_S
 		return nil
 	}
 	if p.jkind_ < 59 || p.jkind_ > 59 {
-		panic(java.ClassCastError(GeomUtil_ShortCircuitedGeometryVisitor_toAny(p), "org.locationtech.jts.operation.predicate.RectangleIntersectsSegmentVisitor"))
+		panic(javaruntime.ClassCastError(GeomUtil_ShortCircuitedGeometryVisitor_toAny(p), "org.locationtech.jts.operation.predicate.RectangleIntersectsSegmentVisitor"))
 	}
 	return (*OperationPredicate_RectangleIntersectsSegmentVisitor)(unsafe.Pointer(p))
 }
@@ -310,12 +310,12 @@ func (this *OperationPredicate_RectangleIntersectsSegmentVisitor) Visit_Geometry
 	if !this.rectEnv.Intersects_Envelope(elementEnv) {
 		return
 	}
-	var lines java.List = GeomUtil_LinearComponentExtracter_getLines_Geometry(geom)
+	var lines javaruntime.List = GeomUtil_LinearComponentExtracter_getLines_Geometry(geom)
 	this.checkIntersectionWithLineStrings_List(lines)
 }
-func (this *OperationPredicate_RectangleIntersectsSegmentVisitor) checkIntersectionWithLineStrings_List(lines java.List) {
+func (this *OperationPredicate_RectangleIntersectsSegmentVisitor) checkIntersectionWithLineStrings_List(lines javaruntime.List) {
 	{
-		var i java.Iterator = lines.Iterator()
+		var i javaruntime.Iterator = lines.Iterator()
 		for i.HasNext() {
 			var testLine *Geom_LineString = Geom_LineString_fromAny(i.Next())
 			this.checkIntersectionWithSegments_LineString(testLine)

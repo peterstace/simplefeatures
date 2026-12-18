@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -90,7 +90,7 @@ func (this *Precision_GeometryPrecisionReducer) Reduce_Geometry(geom *Geom_Geome
 }
 func (this *Precision_GeometryPrecisionReducer) changePM_Geometry_PrecisionModel(geom *Geom_Geometry, newPM *Geom_PrecisionModel) *Geom_Geometry {
 	var geomEditor *GeomUtil_GeometryEditor = this.createEditor_GeometryFactory_PrecisionModel(geom.GetFactory(), newPM)
-	return geomEditor.Edit_Geometry_GeometryEditorOperation(geom, java.AnyTo[GeomUtil_GeometryEditor_GeometryEditorOperation](java.Ref(GeomUtil_GeometryEditor_NoOpGeometryOperation_new())))
+	return geomEditor.Edit_Geometry_GeometryEditorOperation(geom, javaruntime.AnyTo[GeomUtil_GeometryEditor_GeometryEditorOperation](javaruntime.Ref(GeomUtil_GeometryEditor_NoOpGeometryOperation_new())))
 }
 func (this *Precision_GeometryPrecisionReducer) createEditor_GeometryFactory_PrecisionModel(geomFactory *Geom_GeometryFactory, newPM *Geom_PrecisionModel) *GeomUtil_GeometryEditor {
 	if unsafe.Pointer(geomFactory.GetPrecisionModel()) == unsafe.Pointer(newPM) {

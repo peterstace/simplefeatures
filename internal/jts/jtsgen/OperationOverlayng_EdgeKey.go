@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.operation.overlayng.EdgeKey
@@ -53,7 +53,7 @@ func OperationOverlayng_EdgeKey_create(edge *OperationOverlayng_Edge) *Operation
 	return OperationOverlayng_EdgeKey_new(edge)
 }
 func OperationOverlayng_EdgeKey_hashCode(x float64) int32 {
-	var f int64 = java.Double_doubleToLongBits(x)
+	var f int64 = javaruntime.Double_doubleToLongBits(x)
 	return int32((f ^ (int64(uint64(f) >> (int32(32) & 63)))))
 }
 func (this *OperationOverlayng_EdgeKey) initPoints_Edge(edge *OperationOverlayng_Edge) {
@@ -115,9 +115,9 @@ func (this *OperationOverlayng_EdgeKey) HashCode() int32 {
 	result = ((int32(37) * result) + OperationOverlayng_EdgeKey_hashCode(this.p1y))
 	return result
 }
-func (this *OperationOverlayng_EdgeKey) ToString() *java.String {
-	return java.Concat(jlit_319, this.format_double_double(this.p0x, this.p0y), jlit_47, this.format_double_double(this.p1x, this.p1y), jlit_48)
+func (this *OperationOverlayng_EdgeKey) ToString() *javaruntime.String {
+	return javaruntime.Concat(jlit_319, this.format_double_double(this.p0x, this.p0y), jlit_47, this.format_double_double(this.p1x, this.p1y), jlit_48)
 }
-func (this *OperationOverlayng_EdgeKey) format_double_double(x float64, y float64) *java.String {
-	return java.Concat(Io_OrdinateFormat_DEFAULT.Format_double(x), jlit_2, Io_OrdinateFormat_DEFAULT.Format_double(y))
+func (this *OperationOverlayng_EdgeKey) format_double_double(x float64, y float64) *javaruntime.String {
+	return javaruntime.Concat(Io_OrdinateFormat_DEFAULT.Format_double(x), jlit_2, Io_OrdinateFormat_DEFAULT.Format_double(y))
 }

@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"sync"
 	"sync/atomic"
 	"unsafe"
@@ -14,7 +14,7 @@ type GeomPrep_PreparedPolygon struct {
 	GeomPrep_BasicPreparedGeometry
 	isRectangle  bool
 	segIntFinder atomic.Pointer[Noding_FastSegmentSetIntersectionFinder]
-	pia          java.AtomicRef[AlgorithmLocate_PointOnGeometryLocator]
+	pia          javaruntime.AtomicRef[AlgorithmLocate_PointOnGeometryLocator]
 }
 
 func (this *GeomPrep_PreparedPolygon) JClass_GeomPrep_PreparedPolygon() *GeomPrep_PreparedPolygon {
@@ -52,7 +52,7 @@ func GeomPrep_PreparedPolygon_downcast(p *GeomPrep_BasicPreparedGeometry) *GeomP
 		return nil
 	}
 	if p.jkind_ < 33 || p.jkind_ > 33 {
-		panic(java.ClassCastError(GeomPrep_BasicPreparedGeometry_toAny(p), "org.locationtech.jts.geom.prep.PreparedPolygon"))
+		panic(javaruntime.ClassCastError(GeomPrep_BasicPreparedGeometry_toAny(p), "org.locationtech.jts.geom.prep.PreparedPolygon"))
 	}
 	return (*GeomPrep_PreparedPolygon)(unsafe.Pointer(p))
 }
@@ -72,7 +72,7 @@ func (this *GeomPrep_PreparedPolygon) GetIntersectionFinder() *Noding_FastSegmen
 	this.jmon_.Lock()
 	defer this.jmon_.Unlock()
 	if this.segIntFinder.Load() == nil {
-		this.segIntFinder.Store(Noding_FastSegmentSetIntersectionFinder_new(java.AnyTo[java.Collection](Noding_SegmentStringUtil_extractSegmentStrings(this.GetGeometry()))))
+		this.segIntFinder.Store(Noding_FastSegmentSetIntersectionFinder_new(javaruntime.AnyTo[javaruntime.Collection](Noding_SegmentStringUtil_extractSegmentStrings(this.GetGeometry()))))
 	}
 	return this.segIntFinder.Load()
 }
@@ -80,7 +80,7 @@ func (this *GeomPrep_PreparedPolygon) GetPointLocator() AlgorithmLocate_PointOnG
 	this.jmon_.Lock()
 	defer this.jmon_.Unlock()
 	if this.pia.Load() == nil {
-		this.pia.Store(java.AnyTo[AlgorithmLocate_PointOnGeometryLocator](java.Ref(AlgorithmLocate_IndexedPointInAreaLocator_new(this.GetGeometry()))))
+		this.pia.Store(javaruntime.AnyTo[AlgorithmLocate_PointOnGeometryLocator](javaruntime.Ref(AlgorithmLocate_IndexedPointInAreaLocator_new(this.GetGeometry()))))
 	}
 	return this.pia.Load()
 }

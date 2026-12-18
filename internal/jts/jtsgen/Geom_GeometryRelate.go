@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.geom.GeometryRelate
@@ -33,15 +33,15 @@ func Geom_GeometryRelate_isInstance(o any) bool {
 	return ok
 }
 
-var Geom_GeometryRelate_RELATE_PROPERTY_NAME *java.String = jlit_82
-var Geom_GeometryRelate_RELATE_PROPERTY_VALUE_NG *java.String = jlit_80
-var Geom_GeometryRelate_RELATE_PROPERTY_VALUE_OLD *java.String = jlit_81
+var Geom_GeometryRelate_RELATE_PROPERTY_NAME *javaruntime.String = jlit_82
+var Geom_GeometryRelate_RELATE_PROPERTY_VALUE_NG *javaruntime.String = jlit_80
+var Geom_GeometryRelate_RELATE_PROPERTY_VALUE_OLD *javaruntime.String = jlit_81
 var Geom_GeometryRelate_RELATE_NG_DEFAULT bool = false
 var Geom_GeometryRelate_isRelateNG bool = Geom_GeometryRelate_RELATE_NG_DEFAULT
 
 func init() {
-	java.StaticInit(func() int {
-		Geom_GeometryRelate_setRelateImpl(java.System_getProperty_String(Geom_GeometryRelate_RELATE_PROPERTY_NAME))
+	javaruntime.StaticInit(func() int {
+		Geom_GeometryRelate_setRelateImpl(javaruntime.System_getProperty_String(Geom_GeometryRelate_RELATE_PROPERTY_NAME))
 		return 0
 	})
 }
@@ -53,7 +53,7 @@ func Geom_GeometryRelate_new() *Geom_GeometryRelate {
 func (this *Geom_GeometryRelate) Geom_GeometryRelate_init() {
 
 }
-func Geom_GeometryRelate_setRelateImpl(relateImplCode *java.String) {
+func Geom_GeometryRelate_setRelateImpl(relateImplCode *javaruntime.String) {
 	if relateImplCode == nil {
 		return
 	}
@@ -142,7 +142,7 @@ func Geom_GeometryRelate_equalsTopo(a *Geom_Geometry, b *Geom_Geometry) bool {
 	if Geom_GeometryRelate_isRelateNG {
 		return OperationRelateng_RelateNG_relate_Geometry_Geometry_TopologyPredicate(a, b, OperationRelateng_RelatePredicate_equalsTopo())
 	}
-	if !a.GetEnvelopeInternal().Equals_Object(java.Ref(b.GetEnvelopeInternal())) {
+	if !a.GetEnvelopeInternal().Equals_Object(javaruntime.Ref(b.GetEnvelopeInternal())) {
 		return false
 	}
 	return OperationRelate_RelateOp_relate_Geometry_Geometry(a, b).IsEquals_int_int(a.GetDimension(), b.GetDimension())
@@ -179,7 +179,7 @@ func Geom_GeometryRelate_relate_Geometry_Geometry(a *Geom_Geometry, b *Geom_Geom
 	Geom_Geometry_checkNotGeometryCollection(b)
 	return OperationRelate_RelateOp_relate_Geometry_Geometry(a, b)
 }
-func Geom_GeometryRelate_relate_Geometry_Geometry_String(a *Geom_Geometry, b *Geom_Geometry, intersectionPattern *java.String) bool {
+func Geom_GeometryRelate_relate_Geometry_Geometry_String(a *Geom_Geometry, b *Geom_Geometry, intersectionPattern *javaruntime.String) bool {
 	if Geom_GeometryRelate_isRelateNG {
 		return OperationRelateng_RelateNG_relate_Geometry_Geometry_String(a, b, intersectionPattern)
 	}

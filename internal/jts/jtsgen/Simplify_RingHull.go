@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"math"
 	"unsafe"
 )
@@ -17,7 +17,7 @@ type Simplify_RingHull struct {
 	vertexRing      *Simplify_LinkedRing
 	areaDelta       float64
 	vertexIndex     *Index_VertexSequencePackedRtree
-	cornerQueue     *java.PriorityQueue
+	cornerQueue     *javaruntime.PriorityQueue
 }
 
 func (this *Simplify_RingHull) JClass_Simplify_RingHull() *Simplify_RingHull { return this }
@@ -84,13 +84,13 @@ func (this *Simplify_RingHull) GetHull_RingHullIndex(hullIndex *Simplify_RingHul
 func (this *Simplify_RingHull) init_CoordinateArr_boolean(ring []*Geom_Coordinate, isOuter bool) {
 	var orientCW bool = isOuter
 	if orientCW == Algorithm_Orientation_isCCW_CoordinateArr(ring) {
-		ring = java.AnyTo[[]*Geom_Coordinate](java.CloneSlice(ring))
+		ring = javaruntime.AnyTo[[]*Geom_Coordinate](javaruntime.CloneSlice(ring))
 		Geom_CoordinateArrays_reverse(ring)
 	}
 	this.vertexRing = Simplify_LinkedRing_new(ring)
 	this.vertexIndex = Index_VertexSequencePackedRtree_new(ring)
 	this.vertexIndex.Remove_int((int32(len(ring)) - int32(1)))
-	this.cornerQueue = java.PriorityQueue_new()
+	this.cornerQueue = javaruntime.PriorityQueue_new()
 	{
 		var i int32 = int32(0)
 		for ; i < this.vertexRing.Size(); i++ {
@@ -98,12 +98,12 @@ func (this *Simplify_RingHull) init_CoordinateArr_boolean(ring []*Geom_Coordinat
 		}
 	}
 }
-func (this *Simplify_RingHull) addCorner_int_PriorityQueue(i int32, cornerQueue *java.PriorityQueue) {
+func (this *Simplify_RingHull) addCorner_int_PriorityQueue(i int32, cornerQueue *javaruntime.PriorityQueue) {
 	if Simplify_RingHull_isConvex(this.vertexRing, i) {
 		return
 	}
 	var corner *Simplify_RingHull_Corner = Simplify_RingHull_Corner_new(i, this.vertexRing.Prev_int(i), this.vertexRing.Next_int(i), Simplify_RingHull_area(this.vertexRing, i))
-	cornerQueue.Add_Object(java.Ref(corner))
+	cornerQueue.Add_Object(javaruntime.Ref(corner))
 }
 func (this *Simplify_RingHull) Compute_RingHullIndex(hullIndex *Simplify_RingHullIndex) {
 	for (!this.cornerQueue.IsEmpty()) && (this.vertexRing.Size() > int32(3)) {
@@ -128,7 +128,7 @@ func (this *Simplify_RingHull) isAtTarget_Corner(corner *Simplify_RingHull_Corne
 	}
 	return true
 }
-func (this *Simplify_RingHull) removeCorner_Corner_PriorityQueue(corner *Simplify_RingHull_Corner, cornerQueue *java.PriorityQueue) {
+func (this *Simplify_RingHull) removeCorner_Corner_PriorityQueue(corner *Simplify_RingHull_Corner, cornerQueue *javaruntime.PriorityQueue) {
 	var index int32 = corner.GetIndex()
 	var prev int32 = this.vertexRing.Prev_int(index)
 	var next int32 = this.vertexRing.Next_int(index)
@@ -180,7 +180,7 @@ func (this *Simplify_RingHull) getCoordinate_int(index int32) *Geom_Coordinate {
 func (this *Simplify_RingHull) query_Envelope(cornerEnv *Geom_Envelope) []int32 {
 	return this.vertexIndex.Query_Envelope(cornerEnv)
 }
-func (this *Simplify_RingHull) QueryHull_Envelope_List(queryEnv *Geom_Envelope, pts java.List) {
+func (this *Simplify_RingHull) QueryHull_Envelope_List(queryEnv *Geom_Envelope, pts javaruntime.List) {
 	var result []int32 = this.vertexIndex.Query_Envelope(queryEnv)
 	{
 		var i int32 = int32(0)
@@ -267,7 +267,7 @@ func (this *Simplify_RingHull_Corner) GetArea() float64 {
 func (this *Simplify_RingHull_Corner) CompareTo_Object(jp_o any) int32 {
 	var o *Simplify_RingHull_Corner = Simplify_RingHull_Corner_fromAny(jp_o)
 	_ = o
-	return java.Double_compare(this.area, o.area)
+	return javaruntime.Double_compare(this.area, o.area)
 }
 func (this *Simplify_RingHull_Corner) Envelope_LinkedRing(ring *Simplify_LinkedRing) *Geom_Envelope {
 	var pp *Geom_Coordinate = ring.GetCoordinate_int(this.prev)

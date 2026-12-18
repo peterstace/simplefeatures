@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -40,7 +40,7 @@ func Planargraph_Node_downcast(p *Planargraph_GraphComponent) *Planargraph_Node 
 		return nil
 	}
 	if p.jkind_ < 176 || p.jkind_ > 176 {
-		panic(java.ClassCastError(Planargraph_GraphComponent_toAny(p), "org.locationtech.jts.planargraph.Node"))
+		panic(javaruntime.ClassCastError(Planargraph_GraphComponent_toAny(p), "org.locationtech.jts.planargraph.Node"))
 	}
 	return (*Planargraph_Node)(unsafe.Pointer(p))
 }
@@ -64,12 +64,12 @@ func (this *Planargraph_Node) Planargraph_Node_init_Coordinate_DirectedEdgeStar(
 	this.pt = pt
 	this.deStar = deStar
 }
-func Planargraph_Node_getEdgesBetween(node0 *Planargraph_Node, node1 *Planargraph_Node) java.Collection {
-	var edges0 java.List = Planargraph_DirectedEdge_toEdges(java.AnyTo[java.Collection](node0.GetOutEdges().GetEdges()))
-	var commonEdges java.Set = java.AnyTo[java.Set](java.Ref(java.HashSet_new_Collection(java.AnyTo[java.Collection](edges0))))
-	var edges1 java.List = Planargraph_DirectedEdge_toEdges(java.AnyTo[java.Collection](node1.GetOutEdges().GetEdges()))
-	commonEdges.RetainAll_Collection(java.AnyTo[java.Collection](edges1))
-	return java.AnyTo[java.Collection](commonEdges)
+func Planargraph_Node_getEdgesBetween(node0 *Planargraph_Node, node1 *Planargraph_Node) javaruntime.Collection {
+	var edges0 javaruntime.List = Planargraph_DirectedEdge_toEdges(javaruntime.AnyTo[javaruntime.Collection](node0.GetOutEdges().GetEdges()))
+	var commonEdges javaruntime.Set = javaruntime.AnyTo[javaruntime.Set](javaruntime.Ref(javaruntime.HashSet_new_Collection(javaruntime.AnyTo[javaruntime.Collection](edges0))))
+	var edges1 javaruntime.List = Planargraph_DirectedEdge_toEdges(javaruntime.AnyTo[javaruntime.Collection](node1.GetOutEdges().GetEdges()))
+	commonEdges.RetainAll_Collection(javaruntime.AnyTo[javaruntime.Collection](edges1))
+	return javaruntime.AnyTo[javaruntime.Collection](commonEdges)
 }
 func (this *Planargraph_Node) GetCoordinate() *Geom_Coordinate {
 	return this.pt

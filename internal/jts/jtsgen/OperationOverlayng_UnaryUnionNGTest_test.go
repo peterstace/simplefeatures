@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -47,18 +47,18 @@ func OperationOverlayng_UnaryUnionNGTest_downcast(p *Testjts_GeometryTestCase) *
 		return nil
 	}
 	if p.jkind_ < 286 || p.jkind_ > 286 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.overlayng.UnaryUnionNGTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.overlayng.UnaryUnionNGTest"))
 	}
 	return (*OperationOverlayng_UnaryUnionNGTest)(unsafe.Pointer(p))
 }
-func OperationOverlayng_UnaryUnionNGTest_new(name *java.String) *OperationOverlayng_UnaryUnionNGTest {
+func OperationOverlayng_UnaryUnionNGTest_new(name *javaruntime.String) *OperationOverlayng_UnaryUnionNGTest {
 	this := &OperationOverlayng_UnaryUnionNGTest{}
 	this.jkind_ = 286
 	this.JSetSelf(this)
 	this.OperationOverlayng_UnaryUnionNGTest_init(name)
 	return this
 }
-func (this *OperationOverlayng_UnaryUnionNGTest) OperationOverlayng_UnaryUnionNGTest_init(name *java.String) {
+func (this *OperationOverlayng_UnaryUnionNGTest) OperationOverlayng_UnaryUnionNGTest_init(name *javaruntime.String) {
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *OperationOverlayng_UnaryUnionNGTest) TestMultiPolygonNarrowGap() {
@@ -71,27 +71,27 @@ func (this *OperationOverlayng_UnaryUnionNGTest) TestPolygonsOverlapping() {
 	this.checkUnaryUnion_String_double_String(jlit_3874, float64(int32(1)), jlit_3875)
 }
 func (this *OperationOverlayng_UnaryUnionNGTest) TestCollection() {
-	this.checkUnaryUnion_StringArr_double_String([]*java.String{jlit_670, jlit_3876, jlit_3877, jlit_3878}, float64(int32(1)), jlit_3879)
+	this.checkUnaryUnion_StringArr_double_String([]*javaruntime.String{jlit_670, jlit_3876, jlit_3877, jlit_3878}, float64(int32(1)), jlit_3879)
 }
 func (this *OperationOverlayng_UnaryUnionNGTest) TestCollectionEmpty() {
-	this.checkUnaryUnion_StringArr_double_String(make([]*java.String, int32(0)), float64(int32(1)), jlit_1412)
+	this.checkUnaryUnion_StringArr_double_String(make([]*javaruntime.String, int32(0)), float64(int32(1)), jlit_1412)
 }
-func (this *OperationOverlayng_UnaryUnionNGTest) checkUnaryUnion_String_double_String(wkt *java.String, scaleFactor float64, wktExpected *java.String) {
+func (this *OperationOverlayng_UnaryUnionNGTest) checkUnaryUnion_String_double_String(wkt *javaruntime.String, scaleFactor float64, wktExpected *javaruntime.String) {
 	var geom *Geom_Geometry = this.Read_String(wkt)
 	var expected *Geom_Geometry = this.Read_String(wktExpected)
 	var pm *Geom_PrecisionModel = Geom_PrecisionModel_new_double(scaleFactor)
 	var result *Geom_Geometry = OperationOverlayng_UnaryUnionNG_union_Geometry_PrecisionModel(geom, pm)
 	this.CheckEqual_Geometry_Geometry(expected, result)
 }
-func (this *OperationOverlayng_UnaryUnionNGTest) checkUnaryUnion_StringArr_double_String(wkt []*java.String, scaleFactor float64, wktExpected *java.String) {
-	var geoms java.List = this.ReadList_StringArr(wkt)
+func (this *OperationOverlayng_UnaryUnionNGTest) checkUnaryUnion_StringArr_double_String(wkt []*javaruntime.String, scaleFactor float64, wktExpected *javaruntime.String) {
+	var geoms javaruntime.List = this.ReadList_StringArr(wkt)
 	var expected *Geom_Geometry = this.Read_String(wktExpected)
 	var pm *Geom_PrecisionModel = Geom_PrecisionModel_new_double(scaleFactor)
 	var result *Geom_Geometry
 	if geoms.IsEmpty() {
-		result = OperationOverlayng_UnaryUnionNG_union_Collection_GeometryFactory_PrecisionModel(java.AnyTo[java.Collection](geoms), this.GetGeometryFactory(), pm)
+		result = OperationOverlayng_UnaryUnionNG_union_Collection_GeometryFactory_PrecisionModel(javaruntime.AnyTo[javaruntime.Collection](geoms), this.GetGeometryFactory(), pm)
 	} else {
-		result = OperationOverlayng_UnaryUnionNG_union_Collection_PrecisionModel(java.AnyTo[java.Collection](geoms), pm)
+		result = OperationOverlayng_UnaryUnionNG_union_Collection_PrecisionModel(javaruntime.AnyTo[javaruntime.Collection](geoms), pm)
 	}
 	this.CheckEqual_Geometry_Geometry(expected, result)
 }

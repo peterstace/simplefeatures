@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -47,65 +47,65 @@ func OperationValid_IsSimpleTest_downcast(p *Testjts_GeometryTestCase) *Operatio
 		return nil
 	}
 	if p.jkind_ < 303 || p.jkind_ > 303 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.valid.IsSimpleTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.valid.IsSimpleTest"))
 	}
 	return (*OperationValid_IsSimpleTest)(unsafe.Pointer(p))
 }
 
 const OperationValid_IsSimpleTest_TOLERANCE float64 = float64(5.0e-5)
 
-func OperationValid_IsSimpleTest_new(name *java.String) *OperationValid_IsSimpleTest {
+func OperationValid_IsSimpleTest_new(name *javaruntime.String) *OperationValid_IsSimpleTest {
 	this := &OperationValid_IsSimpleTest{}
 	this.jkind_ = 303
 	this.JSetSelf(this)
 	this.OperationValid_IsSimpleTest_init(name)
 	return this
 }
-func (this *OperationValid_IsSimpleTest) OperationValid_IsSimpleTest_init(name *java.String) {
+func (this *OperationValid_IsSimpleTest) OperationValid_IsSimpleTest_init(name *javaruntime.String) {
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *OperationValid_IsSimpleTest) Test2TouchAtEndpoint() {
-	var a *java.String = jlit_4780
+	var a *javaruntime.String = jlit_4780
 	this.checkIsSimple_String_BoundaryNodeRule_boolean_Coordinate(a, Algorithm_BoundaryNodeRule_MOD2_BOUNDARY_RULE, true, Geom_Coordinate_new_double_double(float64(int32(2)), float64(int32(1))))
 	this.checkIsSimple_String_BoundaryNodeRule_boolean_Coordinate(a, Algorithm_BoundaryNodeRule_ENDPOINT_BOUNDARY_RULE, true, Geom_Coordinate_new_double_double(float64(int32(2)), float64(int32(1))))
 }
 func (this *OperationValid_IsSimpleTest) Test3TouchAtEndpoint() {
-	var a *java.String = jlit_4781
+	var a *javaruntime.String = jlit_4781
 	this.checkIsSimple_String_BoundaryNodeRule_boolean_Coordinate(a, Algorithm_BoundaryNodeRule_MOD2_BOUNDARY_RULE, true, Geom_Coordinate_new_double_double(float64(int32(2)), float64(int32(1))))
 	this.checkIsSimple_String_BoundaryNodeRule_boolean_Coordinate(a, Algorithm_BoundaryNodeRule_ENDPOINT_BOUNDARY_RULE, true, Geom_Coordinate_new_double_double(float64(int32(2)), float64(int32(1))))
 }
 func (this *OperationValid_IsSimpleTest) TestCross() {
-	var a *java.String = jlit_4782
+	var a *javaruntime.String = jlit_4782
 	this.checkIsSimple_String_BoundaryNodeRule_boolean_Coordinate(a, Algorithm_BoundaryNodeRule_MOD2_BOUNDARY_RULE, false, Geom_Coordinate_new_double_double(float64(int32(70)), float64(int32(70))))
 	this.checkIsSimple_String_BoundaryNodeRule_boolean_Coordinate(a, Algorithm_BoundaryNodeRule_ENDPOINT_BOUNDARY_RULE, false, Geom_Coordinate_new_double_double(float64(int32(70)), float64(int32(70))))
 }
 func (this *OperationValid_IsSimpleTest) TestMultiLineStringWithRingTouchAtEndpoint() {
-	var a *java.String = jlit_3079
+	var a *javaruntime.String = jlit_3079
 	this.checkIsSimple_String_BoundaryNodeRule_boolean_Coordinate(a, Algorithm_BoundaryNodeRule_MOD2_BOUNDARY_RULE, false, Geom_Coordinate_new_double_double(float64(int32(100)), float64(int32(100))))
 	this.checkIsSimple_String_BoundaryNodeRule_boolean(a, Algorithm_BoundaryNodeRule_ENDPOINT_BOUNDARY_RULE, true)
 }
 func (this *OperationValid_IsSimpleTest) TestRing() {
-	var a *java.String = jlit_3081
+	var a *javaruntime.String = jlit_3081
 	this.checkIsSimple_String_BoundaryNodeRule_boolean(a, Algorithm_BoundaryNodeRule_MOD2_BOUNDARY_RULE, true)
 	this.checkIsSimple_String_BoundaryNodeRule_boolean(a, Algorithm_BoundaryNodeRule_ENDPOINT_BOUNDARY_RULE, true)
 }
 func (this *OperationValid_IsSimpleTest) TestLineRepeatedStart() {
-	var a *java.String = jlit_4783
+	var a *javaruntime.String = jlit_4783
 	this.checkIsSimple_String_BoundaryNodeRule_boolean(a, Algorithm_BoundaryNodeRule_MOD2_BOUNDARY_RULE, true)
 	this.checkIsSimple_String_BoundaryNodeRule_boolean(a, Algorithm_BoundaryNodeRule_ENDPOINT_BOUNDARY_RULE, true)
 }
 func (this *OperationValid_IsSimpleTest) TestLineRepeatedEnd() {
-	var a *java.String = jlit_4784
+	var a *javaruntime.String = jlit_4784
 	this.checkIsSimple_String_BoundaryNodeRule_boolean(a, Algorithm_BoundaryNodeRule_MOD2_BOUNDARY_RULE, true)
 	this.checkIsSimple_String_BoundaryNodeRule_boolean(a, Algorithm_BoundaryNodeRule_ENDPOINT_BOUNDARY_RULE, true)
 }
 func (this *OperationValid_IsSimpleTest) TestLineRepeatedBothEnds() {
-	var a *java.String = jlit_4785
+	var a *javaruntime.String = jlit_4785
 	this.checkIsSimple_String_BoundaryNodeRule_boolean(a, Algorithm_BoundaryNodeRule_MOD2_BOUNDARY_RULE, true)
 	this.checkIsSimple_String_BoundaryNodeRule_boolean(a, Algorithm_BoundaryNodeRule_ENDPOINT_BOUNDARY_RULE, true)
 }
 func (this *OperationValid_IsSimpleTest) TestLineRepeatedAll() {
-	var a *java.String = jlit_4786
+	var a *javaruntime.String = jlit_4786
 	this.checkIsSimple_String_BoundaryNodeRule_boolean(a, Algorithm_BoundaryNodeRule_MOD2_BOUNDARY_RULE, true)
 	this.checkIsSimple_String_BoundaryNodeRule_boolean(a, Algorithm_BoundaryNodeRule_ENDPOINT_BOUNDARY_RULE, true)
 }
@@ -115,7 +115,7 @@ func (this *OperationValid_IsSimpleTest) TestPolygonRepeatedInteriorVertex() {
 	junit.TestCase_assertTrue_boolean(polygon.Reverse().IsSimple())
 }
 func (this *OperationValid_IsSimpleTest) TestLineSelfTouchesAtRepeatedVertex() {
-	var line *java.String = jlit_4788
+	var line *javaruntime.String = jlit_4788
 	this.checkIsSimple_String_BoundaryNodeRule_boolean_Coordinate(line, Algorithm_BoundaryNodeRule_MOD2_BOUNDARY_RULE, false, Geom_Coordinate_new_double_double(float64(int32(1)), float64(int32(1))))
 }
 func (this *OperationValid_IsSimpleTest) TestLinesAll() {
@@ -128,23 +128,23 @@ func (this *OperationValid_IsSimpleTest) TestMultiPointAll() {
 	this.checkIsSimpleAll_String_BoundaryNodeRule_String(jlit_4793, Algorithm_BoundaryNodeRule_MOD2_BOUNDARY_RULE, jlit_4794)
 }
 func (this *OperationValid_IsSimpleTest) TestMultiPointWithEmptyElements() {
-	var wkt *java.String = jlit_4795
+	var wkt *javaruntime.String = jlit_4795
 	var g *Geom_Geometry = this.Read_String(wkt)
 	junit.TestCase_assertTrue_boolean(g.IsSimple())
 	junit.TestCase_assertTrue_boolean(OperationValid_IsSimpleOp_isSimple(g))
 	this.checkIsSimple_String_BoundaryNodeRule_boolean(wkt, Algorithm_BoundaryNodeRule_MOD2_BOUNDARY_RULE, true)
 	this.checkIsSimpleAll_String_BoundaryNodeRule_String(wkt, Algorithm_BoundaryNodeRule_MOD2_BOUNDARY_RULE, jlit_581)
-	var wktRepeated *java.String = jlit_4796
+	var wktRepeated *javaruntime.String = jlit_4796
 	this.checkIsSimple_String_BoundaryNodeRule_boolean_Coordinate(wktRepeated, Algorithm_BoundaryNodeRule_MOD2_BOUNDARY_RULE, false, Geom_Coordinate_new_double_double(float64(int32(1)), float64(int32(2))))
 	this.checkIsSimpleAll_String_BoundaryNodeRule_String(wktRepeated, Algorithm_BoundaryNodeRule_MOD2_BOUNDARY_RULE, jlit_4797)
 }
 func (this *OperationValid_IsSimpleTest) TestGeometryCollectionAll() {
 	this.checkIsSimpleAll_String_BoundaryNodeRule_String(jlit_4798, Algorithm_BoundaryNodeRule_MOD2_BOUNDARY_RULE, jlit_4799)
 }
-func (this *OperationValid_IsSimpleTest) checkIsSimple_String_BoundaryNodeRule_boolean(wkt *java.String, bnRule Algorithm_BoundaryNodeRule, expectedResult bool) {
+func (this *OperationValid_IsSimpleTest) checkIsSimple_String_BoundaryNodeRule_boolean(wkt *javaruntime.String, bnRule Algorithm_BoundaryNodeRule, expectedResult bool) {
 	this.checkIsSimple_String_BoundaryNodeRule_boolean_Coordinate(wkt, bnRule, expectedResult, nil)
 }
-func (this *OperationValid_IsSimpleTest) checkIsSimple_String_BoundaryNodeRule_boolean_Coordinate(wkt *java.String, bnRule Algorithm_BoundaryNodeRule, expectedResult bool, expectedLocation *Geom_Coordinate) {
+func (this *OperationValid_IsSimpleTest) checkIsSimple_String_BoundaryNodeRule_boolean_Coordinate(wkt *javaruntime.String, bnRule Algorithm_BoundaryNodeRule, expectedResult bool, expectedLocation *Geom_Coordinate) {
 	var g *Geom_Geometry = this.Read_String(wkt)
 	var op *OperationValid_IsSimpleOp = OperationValid_IsSimpleOp_new_Geometry_BoundaryNodeRule(g, bnRule)
 	var isSimple bool = op.IsSimple()
@@ -155,13 +155,13 @@ func (this *OperationValid_IsSimpleTest) checkIsSimple_String_BoundaryNodeRule_b
 		junit.TestCase_assertTrue_boolean((expectedLocation.Distance_Coordinate(nonSimpleLoc) < float64(5.0e-5)))
 	}
 }
-func (this *OperationValid_IsSimpleTest) checkIsSimpleAll_String_BoundaryNodeRule_String(wkt *java.String, bnRule Algorithm_BoundaryNodeRule, wktExpectedPts *java.String) {
+func (this *OperationValid_IsSimpleTest) checkIsSimpleAll_String_BoundaryNodeRule_String(wkt *javaruntime.String, bnRule Algorithm_BoundaryNodeRule, wktExpectedPts *javaruntime.String) {
 	var g *Geom_Geometry = this.Read_String(wkt)
 	var op *OperationValid_IsSimpleOp = OperationValid_IsSimpleOp_new_Geometry_BoundaryNodeRule(g, bnRule)
 	op.SetFindAllLocations_boolean(true)
 	op.IsSimple()
-	var nonSimpleCoords java.List = op.GetNonSimpleLocations()
-	var nsPts *Geom_Geometry = (*Geom_Geometry)(unsafe.Pointer(g.GetFactory().CreateMultiPointFromCoords_CoordinateArr(Geom_CoordinateArrays_toCoordinateArray(java.AnyTo[java.Collection](nonSimpleCoords)))))
+	var nonSimpleCoords javaruntime.List = op.GetNonSimpleLocations()
+	var nsPts *Geom_Geometry = (*Geom_Geometry)(unsafe.Pointer(g.GetFactory().CreateMultiPointFromCoords_CoordinateArr(Geom_CoordinateArrays_toCoordinateArray(javaruntime.AnyTo[javaruntime.Collection](nonSimpleCoords)))))
 	var expectedPts *Geom_Geometry = this.Read_String(wktExpectedPts)
 	this.CheckEqual_Geometry_Geometry(expectedPts, nsPts)
 }

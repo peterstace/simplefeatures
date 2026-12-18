@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"math"
 	"unsafe"
 )
@@ -45,7 +45,7 @@ func IndexIntervalrtree_IntervalRTreeNode_downcast(p *IndexIntervalrtree_Interva
 		return nil
 	}
 	if p.jkind_ < 123 || p.jkind_ > 125 {
-		panic(java.ClassCastError(IndexIntervalrtree_IntervalRTreeNode_toAny(p), "org.locationtech.jts.index.intervalrtree.IntervalRTreeNode"))
+		panic(javaruntime.ClassCastError(IndexIntervalrtree_IntervalRTreeNode_toAny(p), "org.locationtech.jts.index.intervalrtree.IntervalRTreeNode"))
 	}
 	return (*IndexIntervalrtree_IntervalRTreeNode)(unsafe.Pointer(p))
 }
@@ -81,7 +81,7 @@ func (this *IndexIntervalrtree_IntervalRTreeNode) Intersects_double_double(query
 	}
 	return true
 }
-func (this *IndexIntervalrtree_IntervalRTreeNode) ToString() *java.String {
+func (this *IndexIntervalrtree_IntervalRTreeNode) ToString() *javaruntime.String {
 	return Io_WKTWriter_toLineString_Coordinate_Coordinate(Geom_Coordinate_new_double_double(this.min, float64(int32(0))), Geom_Coordinate_new_double_double(this.max, float64(int32(0))))
 }
 func (this *IndexIntervalrtree_IntervalRTreeNode) Query_double_double_ItemVisitor(a0 float64, a1 float64, a2 Index_ItemVisitor) {
@@ -93,7 +93,7 @@ func (this *IndexIntervalrtree_IntervalRTreeNode) Query_double_double_ItemVisito
 		(*IndexIntervalrtree_IntervalRTreeLeafNode)(unsafe.Pointer(this)).Query_double_double_ItemVisitor_impl(a0, a1, a2)
 		return
 	}
-	panic(java.AbstractMethodError("org.locationtech.jts.index.intervalrtree.IntervalRTreeNode.Query_double_double_ItemVisitor"))
+	panic(javaruntime.AbstractMethodError("org.locationtech.jts.index.intervalrtree.IntervalRTreeNode.Query_double_double_ItemVisitor"))
 }
 
 // org.locationtech.jts.index.intervalrtree.IntervalRTreeNode$NodeComparator

@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.index.hprtree.Item
@@ -48,6 +48,6 @@ func (this *IndexHprtree_Item) GetEnvelope() *Geom_Envelope {
 func (this *IndexHprtree_Item) GetItem() any {
 	return this.item
 }
-func (this *IndexHprtree_Item) ToString() *java.String {
-	return java.Concat(jlit_168, this.env.ToString())
+func (this *IndexHprtree_Item) ToString() *javaruntime.String {
+	return javaruntime.Concat(jlit_168, this.env.ToString())
 }

@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -30,13 +30,13 @@ func Geom_EnvelopeTest_isInstance(o any) bool {
 	_, ok := o.(interface{ JClass_Geom_EnvelopeTest() *Geom_EnvelopeTest })
 	return ok
 }
-func Geom_EnvelopeTest_new(name *java.String) *Geom_EnvelopeTest {
+func Geom_EnvelopeTest_new(name *javaruntime.String) *Geom_EnvelopeTest {
 	this := &Geom_EnvelopeTest{}
 	this.JSetSelf(this)
 	this.Geom_EnvelopeTest_init(name)
 	return this
 }
-func (this *Geom_EnvelopeTest) Geom_EnvelopeTest_init(name *java.String) {
+func (this *Geom_EnvelopeTest) Geom_EnvelopeTest_init(name *javaruntime.String) {
 	this.precisionModel = Geom_PrecisionModel_new_double(float64(int32(1)))
 	this.geometryFactory = Geom_GeometryFactory_new_PrecisionModel_int(this.precisionModel, int32(0))
 	this.reader = Io_WKTReader_new_GeometryFactory(this.geometryFactory)
@@ -100,10 +100,10 @@ func (this *Geom_EnvelopeTest) TestContainsEmpty() {
 	junit.TestCase_assertTrue_boolean((!Geom_Envelope_new_double_double_double_double(float64(int32(100)), float64(int32(101)), float64(int32(100)), float64(int32(101))).Contains_Envelope(Geom_Envelope_new())))
 }
 func (this *Geom_EnvelopeTest) TestExpandToIncludeEmpty() {
-	junit.TestCase_assertEquals_Object_Object(java.Ref(Geom_Envelope_new_double_double_double_double(float64(int32(-5)), float64(int32(5)), float64(int32(-5)), float64(int32(5)))), java.Ref(this.expandToInclude_Envelope_Envelope(Geom_Envelope_new_double_double_double_double(float64(int32(-5)), float64(int32(5)), float64(int32(-5)), float64(int32(5))), Geom_Envelope_new())))
-	junit.TestCase_assertEquals_Object_Object(java.Ref(Geom_Envelope_new_double_double_double_double(float64(int32(-5)), float64(int32(5)), float64(int32(-5)), float64(int32(5)))), java.Ref(this.expandToInclude_Envelope_Envelope(Geom_Envelope_new(), Geom_Envelope_new_double_double_double_double(float64(int32(-5)), float64(int32(5)), float64(int32(-5)), float64(int32(5))))))
-	junit.TestCase_assertEquals_Object_Object(java.Ref(Geom_Envelope_new_double_double_double_double(float64(int32(100)), float64(int32(101)), float64(int32(100)), float64(int32(101)))), java.Ref(this.expandToInclude_Envelope_Envelope(Geom_Envelope_new(), Geom_Envelope_new_double_double_double_double(float64(int32(100)), float64(int32(101)), float64(int32(100)), float64(int32(101))))))
-	junit.TestCase_assertEquals_Object_Object(java.Ref(Geom_Envelope_new_double_double_double_double(float64(int32(100)), float64(int32(101)), float64(int32(100)), float64(int32(101)))), java.Ref(this.expandToInclude_Envelope_Envelope(Geom_Envelope_new_double_double_double_double(float64(int32(100)), float64(int32(101)), float64(int32(100)), float64(int32(101))), Geom_Envelope_new())))
+	junit.TestCase_assertEquals_Object_Object(javaruntime.Ref(Geom_Envelope_new_double_double_double_double(float64(int32(-5)), float64(int32(5)), float64(int32(-5)), float64(int32(5)))), javaruntime.Ref(this.expandToInclude_Envelope_Envelope(Geom_Envelope_new_double_double_double_double(float64(int32(-5)), float64(int32(5)), float64(int32(-5)), float64(int32(5))), Geom_Envelope_new())))
+	junit.TestCase_assertEquals_Object_Object(javaruntime.Ref(Geom_Envelope_new_double_double_double_double(float64(int32(-5)), float64(int32(5)), float64(int32(-5)), float64(int32(5)))), javaruntime.Ref(this.expandToInclude_Envelope_Envelope(Geom_Envelope_new(), Geom_Envelope_new_double_double_double_double(float64(int32(-5)), float64(int32(5)), float64(int32(-5)), float64(int32(5))))))
+	junit.TestCase_assertEquals_Object_Object(javaruntime.Ref(Geom_Envelope_new_double_double_double_double(float64(int32(100)), float64(int32(101)), float64(int32(100)), float64(int32(101)))), javaruntime.Ref(this.expandToInclude_Envelope_Envelope(Geom_Envelope_new(), Geom_Envelope_new_double_double_double_double(float64(int32(100)), float64(int32(101)), float64(int32(100)), float64(int32(101))))))
+	junit.TestCase_assertEquals_Object_Object(javaruntime.Ref(Geom_Envelope_new_double_double_double_double(float64(int32(100)), float64(int32(101)), float64(int32(100)), float64(int32(101)))), javaruntime.Ref(this.expandToInclude_Envelope_Envelope(Geom_Envelope_new_double_double_double_double(float64(int32(100)), float64(int32(101)), float64(int32(100)), float64(int32(101))), Geom_Envelope_new())))
 }
 func (this *Geom_EnvelopeTest) expandToInclude_Envelope_Envelope(a *Geom_Envelope, b *Geom_Envelope) *Geom_Envelope {
 	a.ExpandToInclude_Envelope(b)
@@ -112,10 +112,10 @@ func (this *Geom_EnvelopeTest) expandToInclude_Envelope_Envelope(a *Geom_Envelop
 func (this *Geom_EnvelopeTest) TestEmpty() {
 	junit.TestCase_assertEquals_double_double_double(float64(int32(0)), Geom_Envelope_new().GetHeight(), float64(int32(0)))
 	junit.TestCase_assertEquals_double_double_double(float64(int32(0)), Geom_Envelope_new().GetWidth(), float64(int32(0)))
-	junit.TestCase_assertEquals_Object_Object(java.Ref(Geom_Envelope_new()), java.Ref(Geom_Envelope_new()))
+	junit.TestCase_assertEquals_Object_Object(javaruntime.Ref(Geom_Envelope_new()), javaruntime.Ref(Geom_Envelope_new()))
 	var e *Geom_Envelope = Geom_Envelope_new_double_double_double_double(float64(int32(100)), float64(int32(101)), float64(int32(100)), float64(int32(101)))
 	e.Init_Envelope(Geom_Envelope_new())
-	junit.TestCase_assertEquals_Object_Object(java.Ref(Geom_Envelope_new()), java.Ref(e))
+	junit.TestCase_assertEquals_Object_Object(javaruntime.Ref(Geom_Envelope_new()), javaruntime.Ref(e))
 }
 func (this *Geom_EnvelopeTest) TestAsGeometry() {
 	junit.TestCase_assertTrue_boolean(this.geometryFactory.CreatePoint_Coordinate(nil).GetEnvelope().IsEmpty())
@@ -149,22 +149,22 @@ func (this *Geom_EnvelopeTest) TestSetToNull() {
 func (this *Geom_EnvelopeTest) TestEquals() {
 	var e1 *Geom_Envelope = Geom_Envelope_new_double_double_double_double(float64(int32(1)), float64(int32(2)), float64(int32(3)), float64(int32(4)))
 	var e2 *Geom_Envelope = Geom_Envelope_new_double_double_double_double(float64(int32(1)), float64(int32(2)), float64(int32(3)), float64(int32(4)))
-	junit.TestCase_assertEquals_Object_Object(java.Ref(e1), java.Ref(e2))
+	junit.TestCase_assertEquals_Object_Object(javaruntime.Ref(e1), javaruntime.Ref(e2))
 	junit.TestCase_assertEquals_int_int(e1.HashCode(), e2.HashCode())
 	var e3 *Geom_Envelope = Geom_Envelope_new_double_double_double_double(float64(int32(1)), float64(int32(2)), float64(int32(3)), float64(int32(5)))
-	junit.TestCase_assertTrue_boolean((!e1.Equals_Object(java.Ref(e3))))
+	junit.TestCase_assertTrue_boolean((!e1.Equals_Object(javaruntime.Ref(e3))))
 	junit.TestCase_assertTrue_boolean((e1.HashCode() != e3.HashCode()))
 	e1.SetToNull()
-	junit.TestCase_assertTrue_boolean((!e1.Equals_Object(java.Ref(e2))))
+	junit.TestCase_assertTrue_boolean((!e1.Equals_Object(javaruntime.Ref(e2))))
 	junit.TestCase_assertTrue_boolean((e1.HashCode() != e2.HashCode()))
 	e2.SetToNull()
-	junit.TestCase_assertEquals_Object_Object(java.Ref(e1), java.Ref(e2))
+	junit.TestCase_assertEquals_Object_Object(javaruntime.Ref(e1), javaruntime.Ref(e2))
 	junit.TestCase_assertEquals_int_int(e1.HashCode(), e2.HashCode())
 }
 func (this *Geom_EnvelopeTest) TestEquals2() {
-	junit.TestCase_assertTrue_boolean(Geom_Envelope_new().Equals_Object(java.Ref(Geom_Envelope_new())))
-	junit.TestCase_assertTrue_boolean(Geom_Envelope_new_double_double_double_double(float64(int32(1)), float64(int32(2)), float64(int32(1)), float64(int32(2))).Equals_Object(java.Ref(Geom_Envelope_new_double_double_double_double(float64(int32(1)), float64(int32(2)), float64(int32(1)), float64(int32(2))))))
-	junit.TestCase_assertTrue_boolean((!Geom_Envelope_new_double_double_double_double(float64(int32(1)), float64(int32(2)), float64(1.5), float64(int32(2))).Equals_Object(java.Ref(Geom_Envelope_new_double_double_double_double(float64(int32(1)), float64(int32(2)), float64(int32(1)), float64(int32(2)))))))
+	junit.TestCase_assertTrue_boolean(Geom_Envelope_new().Equals_Object(javaruntime.Ref(Geom_Envelope_new())))
+	junit.TestCase_assertTrue_boolean(Geom_Envelope_new_double_double_double_double(float64(int32(1)), float64(int32(2)), float64(int32(1)), float64(int32(2))).Equals_Object(javaruntime.Ref(Geom_Envelope_new_double_double_double_double(float64(int32(1)), float64(int32(2)), float64(int32(1)), float64(int32(2))))))
+	junit.TestCase_assertTrue_boolean((!Geom_Envelope_new_double_double_double_double(float64(int32(1)), float64(int32(2)), float64(1.5), float64(int32(2))).Equals_Object(javaruntime.Ref(Geom_Envelope_new_double_double_double_double(float64(int32(1)), float64(int32(2)), float64(int32(1)), float64(int32(2)))))))
 }
 func (this *Geom_EnvelopeTest) TestCopyConstructor() {
 	var e1 *Geom_Envelope = Geom_Envelope_new_double_double_double_double(float64(int32(1)), float64(int32(2)), float64(int32(3)), float64(int32(4)))
@@ -190,7 +190,7 @@ func (this *Geom_EnvelopeTest) TestGeometryFactoryCreateEnvelope() {
 	this.CheckExpectedEnvelopeGeometry_String(jlit_1650)
 	this.CheckExpectedEnvelopeGeometry_String(jlit_1651)
 	this.CheckExpectedEnvelopeGeometry_String(jlit_488)
-	var poly10 *java.String = jlit_1652
+	var poly10 *javaruntime.String = jlit_1652
 	this.CheckExpectedEnvelopeGeometry_String(poly10)
 	this.CheckExpectedEnvelopeGeometry_String_String(jlit_1653, poly10)
 	this.CheckExpectedEnvelopeGeometry_String_String(jlit_1654, poly10)
@@ -225,10 +225,10 @@ func (this *Geom_EnvelopeTest) checkIntersects_double_double_double_double_doubl
 	junit.TestCase_assertEquals_boolean_boolean(expected, Geom_Envelope_intersects_Coordinate_Coordinate_Coordinate_Coordinate(a1, a2, b1, b2))
 	junit.TestCase_assertEquals_boolean_boolean(expected, a.Intersects_Coordinate_Coordinate(b1, b2))
 }
-func (this *Geom_EnvelopeTest) CheckExpectedEnvelopeGeometry_String(wktInput *java.String) {
+func (this *Geom_EnvelopeTest) CheckExpectedEnvelopeGeometry_String(wktInput *javaruntime.String) {
 	this.CheckExpectedEnvelopeGeometry_String_String(wktInput, wktInput)
 }
-func (this *Geom_EnvelopeTest) CheckExpectedEnvelopeGeometry_String_String(wktInput *java.String, wktEnvGeomExpected *java.String) {
+func (this *Geom_EnvelopeTest) CheckExpectedEnvelopeGeometry_String_String(wktInput *javaruntime.String, wktEnvGeomExpected *javaruntime.String) {
 	var input *Geom_Geometry = this.reader.Read_String(wktInput)
 	var envGeomExpected *Geom_Geometry = this.reader.Read_String(wktEnvGeomExpected)
 	var env *Geom_Envelope = input.GetEnvelopeInternal()
@@ -245,8 +245,8 @@ func (this *Geom_EnvelopeTest) TestCompareTo() {
 	this.CheckCompareTo_int_Envelope_Envelope(int32(1), Geom_Envelope_new_double_double_double_double(float64(int32(2)), float64(int32(3)), float64(int32(1)), float64(int32(3))), Geom_Envelope_new_double_double_double_double(float64(int32(1)), float64(int32(3)), float64(int32(1)), float64(int32(2))))
 }
 func (this *Geom_EnvelopeTest) CheckCompareTo_int_Envelope_Envelope(expected int32, env1 *Geom_Envelope, env2 *Geom_Envelope) {
-	junit.TestCase_assertTrue_boolean((expected == env1.CompareTo_Object(java.Ref(env2))))
-	junit.TestCase_assertTrue_boolean(((-(expected)) == env2.CompareTo_Object(java.Ref(env1))))
+	junit.TestCase_assertTrue_boolean((expected == env1.CompareTo_Object(javaruntime.Ref(env2))))
+	junit.TestCase_assertTrue_boolean(((-(expected)) == env2.CompareTo_Object(javaruntime.Ref(env1))))
 }
 func TestGeom_EnvelopeTest_testAsGeometry(t *testing.T) {
 	junit.Run(t, func() {

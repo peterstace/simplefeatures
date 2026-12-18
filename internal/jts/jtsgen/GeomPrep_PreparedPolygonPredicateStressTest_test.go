@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"unsafe"
 )
@@ -37,13 +37,13 @@ func GeomPrep_PreparedPolygonPredicateStressTest_isInstance(o any) bool {
 	})
 	return ok
 }
-func GeomPrep_PreparedPolygonPredicateStressTest_new(name *java.String) *GeomPrep_PreparedPolygonPredicateStressTest {
+func GeomPrep_PreparedPolygonPredicateStressTest_new(name *javaruntime.String) *GeomPrep_PreparedPolygonPredicateStressTest {
 	this := &GeomPrep_PreparedPolygonPredicateStressTest{}
 	this.JSetSelf(this)
 	this.GeomPrep_PreparedPolygonPredicateStressTest_init(name)
 	return this
 }
-func (this *GeomPrep_PreparedPolygonPredicateStressTest) GeomPrep_PreparedPolygonPredicateStressTest_init(name *java.String) {
+func (this *GeomPrep_PreparedPolygonPredicateStressTest) GeomPrep_PreparedPolygonPredicateStressTest_init(name *javaruntime.String) {
 	this.testFailed = false
 	this.TestCase.TestCase_init_String(name)
 }
@@ -112,7 +112,7 @@ func GeomPrep_PreparedPolygonPredicateStressTest_PredicateStressTester_downcast(
 		return nil
 	}
 	if p.jkind_ < 41 || p.jkind_ > 41 {
-		panic(java.ClassCastError(GeomPrep_StressTestHarness_toAny(p), "org.locationtech.jts.geom.prep.PreparedPolygonPredicateStressTest$PredicateStressTester"))
+		panic(javaruntime.ClassCastError(GeomPrep_StressTestHarness_toAny(p), "org.locationtech.jts.geom.prep.PreparedPolygonPredicateStressTest$PredicateStressTester"))
 	}
 	return (*GeomPrep_PreparedPolygonPredicateStressTest_PredicateStressTester)(unsafe.Pointer(p))
 }

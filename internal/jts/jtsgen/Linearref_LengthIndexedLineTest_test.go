@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -47,18 +47,18 @@ func Linearref_LengthIndexedLineTest_downcast(p *Linearref_AbstractIndexedLineTe
 		return nil
 	}
 	if p.jkind_ < 138 || p.jkind_ > 138 {
-		panic(java.ClassCastError(Linearref_AbstractIndexedLineTest_toAny(p), "org.locationtech.jts.linearref.LengthIndexedLineTest"))
+		panic(javaruntime.ClassCastError(Linearref_AbstractIndexedLineTest_toAny(p), "org.locationtech.jts.linearref.LengthIndexedLineTest"))
 	}
 	return (*Linearref_LengthIndexedLineTest)(unsafe.Pointer(p))
 }
-func Linearref_LengthIndexedLineTest_new(name *java.String) *Linearref_LengthIndexedLineTest {
+func Linearref_LengthIndexedLineTest_new(name *javaruntime.String) *Linearref_LengthIndexedLineTest {
 	this := &Linearref_LengthIndexedLineTest{}
 	this.jkind_ = 138
 	this.JSetSelf(this)
 	this.Linearref_LengthIndexedLineTest_init(name)
 	return this
 }
-func (this *Linearref_LengthIndexedLineTest) Linearref_LengthIndexedLineTest_init(name *java.String) {
+func (this *Linearref_LengthIndexedLineTest) Linearref_LengthIndexedLineTest_init(name *javaruntime.String) {
 	this.Linearref_AbstractIndexedLineTest.Linearref_AbstractIndexedLineTest_init(name)
 }
 func (this *Linearref_LengthIndexedLineTest) TestExtractLineBothIndicesAtEndpointXXX() {
@@ -133,12 +133,12 @@ func (this *Linearref_LengthIndexedLineTest) TestComputeZNaN() {
 	var indexedLine *Linearref_LengthIndexedLine = Linearref_LengthIndexedLine_new(linearGeom)
 	var projIndex float64 = indexedLine.Project_Coordinate(Geom_Coordinate_new_double_double(float64(int32(5)), float64(int32(5))))
 	var projPt *Geom_Coordinate = indexedLine.ExtractPoint_double(projIndex)
-	junit.TestCase_assertTrue_boolean(java.Double_isNaN(projPt.GetZ()))
+	junit.TestCase_assertTrue_boolean(javaruntime.Double_isNaN(projPt.GetZ()))
 }
 func (this *Linearref_LengthIndexedLineTest) TestExtractLineIndexAtEndpointOfTouchingLines() {
 	this.RunIndicesOfThenExtract_String_String(jlit_2738, jlit_2739)
 }
-func (this *Linearref_LengthIndexedLineTest) checkExtractLine_String_double_double_String(wkt *java.String, start float64, end float64, expected *java.String) {
+func (this *Linearref_LengthIndexedLineTest) checkExtractLine_String_double_double_String(wkt *javaruntime.String, start float64, end float64, expected *javaruntime.String) {
 	var linearGeom *Geom_Geometry = this.Read_String(wkt)
 	var indexedLine *Linearref_LengthIndexedLine = Linearref_LengthIndexedLine_new(linearGeom)
 	var result *Geom_Geometry = indexedLine.ExtractLine_double_double(start, end)

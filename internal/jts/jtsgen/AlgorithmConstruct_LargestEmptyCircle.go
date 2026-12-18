@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -77,13 +77,13 @@ func (this *AlgorithmConstruct_LargestEmptyCircle) AlgorithmConstruct_LargestEmp
 	this.radiusPoint = nil
 
 	if (obstacles == nil) || obstacles.IsEmpty() {
-		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_24)))
+		panic(javaruntime.Ref(javaruntime.IllegalArgumentException_new_String(jlit_24)))
 	}
-	if (boundary != nil) && (!(java.InstanceOf[Geom_Polygonal](Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(boundary)))))) {
-		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_25)))
+	if (boundary != nil) && (!(javaruntime.InstanceOf[Geom_Polygonal](Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(boundary)))))) {
+		panic(javaruntime.Ref(javaruntime.IllegalArgumentException_new_String(jlit_25)))
 	}
 	if tolerance < float64(int32(0)) {
-		panic(java.Ref(java.IllegalArgumentException_new_String(java.Concat(jlit_26, java.StrOfDouble(tolerance)))))
+		panic(javaruntime.Ref(javaruntime.IllegalArgumentException_new_String(javaruntime.Concat(jlit_26, javaruntime.StrOfDouble(tolerance)))))
 	}
 	this.obstacles = obstacles
 	this.boundary = boundary
@@ -162,7 +162,7 @@ func (this *AlgorithmConstruct_LargestEmptyCircle) compute() {
 		this.radiusPoint = this.factory.CreatePoint_Coordinate(pt)
 		return
 	}
-	var cellQueue *java.PriorityQueue = java.PriorityQueue_new()
+	var cellQueue *javaruntime.PriorityQueue = javaruntime.PriorityQueue_new()
 	this.createInitialGrid_Envelope_PriorityQueue(this.gridEnv, cellQueue)
 	this.farthestCell = this.createCentroidCell_Geometry(this.obstacles)
 	var maxIter int64 = AlgorithmConstruct_MaximumInscribedCircle_computeMaximumIterations(this.bounds, this.tolerance)
@@ -175,10 +175,10 @@ func (this *AlgorithmConstruct_LargestEmptyCircle) compute() {
 		}
 		if this.mayContainCircleCenter_Cell(cell) {
 			var h2 float64 = (cell.GetHSide() / float64(int32(2)))
-			cellQueue.Add_Object(java.Ref(this.createCell_double_double_double((cell.GetX() - h2), (cell.GetY() - h2), h2)))
-			cellQueue.Add_Object(java.Ref(this.createCell_double_double_double((cell.GetX() + h2), (cell.GetY() - h2), h2)))
-			cellQueue.Add_Object(java.Ref(this.createCell_double_double_double((cell.GetX() - h2), (cell.GetY() + h2), h2)))
-			cellQueue.Add_Object(java.Ref(this.createCell_double_double_double((cell.GetX() + h2), (cell.GetY() + h2), h2)))
+			cellQueue.Add_Object(javaruntime.Ref(this.createCell_double_double_double((cell.GetX() - h2), (cell.GetY() - h2), h2)))
+			cellQueue.Add_Object(javaruntime.Ref(this.createCell_double_double_double((cell.GetX() + h2), (cell.GetY() - h2), h2)))
+			cellQueue.Add_Object(javaruntime.Ref(this.createCell_double_double_double((cell.GetX() - h2), (cell.GetY() + h2), h2)))
+			cellQueue.Add_Object(javaruntime.Ref(this.createCell_double_double_double((cell.GetX() + h2), (cell.GetY() + h2), h2)))
 		}
 	}
 	this.centerCell = this.farthestCell
@@ -205,14 +205,14 @@ func (this *AlgorithmConstruct_LargestEmptyCircle) mayContainCircleCenter_Cell(c
 	var potentialIncrease float64 = (cell.GetMaxDistance() - this.farthestCell.GetDistance())
 	return (potentialIncrease > requiredTol)
 }
-func (this *AlgorithmConstruct_LargestEmptyCircle) createInitialGrid_Envelope_PriorityQueue(env *Geom_Envelope, cellQueue *java.PriorityQueue) {
-	var cellSize float64 = java.Math_max_double_double(env.GetWidth(), env.GetHeight())
+func (this *AlgorithmConstruct_LargestEmptyCircle) createInitialGrid_Envelope_PriorityQueue(env *Geom_Envelope, cellQueue *javaruntime.PriorityQueue) {
+	var cellSize float64 = javaruntime.Math_max_double_double(env.GetWidth(), env.GetHeight())
 	var hSide float64 = (cellSize / float64(2.0))
 	if cellSize == float64(int32(0)) {
 		return
 	}
 	var centre *Geom_Coordinate = env.Centre()
-	cellQueue.Add_Object(java.Ref(this.createCell_double_double_double(centre.x, centre.y, hSide)))
+	cellQueue.Add_Object(javaruntime.Ref(this.createCell_double_double_double(centre.x, centre.y, hSide)))
 }
 func (this *AlgorithmConstruct_LargestEmptyCircle) createCell_double_double_double(x float64, y float64, h float64) *AlgorithmConstruct_LargestEmptyCircle_Cell {
 	return AlgorithmConstruct_LargestEmptyCircle_Cell_new(x, y, h, this.distanceToConstraints_double_double(x, y))
@@ -300,5 +300,5 @@ func (this *AlgorithmConstruct_LargestEmptyCircle_Cell) GetY() float64 {
 func (this *AlgorithmConstruct_LargestEmptyCircle_Cell) CompareTo_Object(jp_o any) int32 {
 	var o *AlgorithmConstruct_LargestEmptyCircle_Cell = AlgorithmConstruct_LargestEmptyCircle_Cell_fromAny(jp_o)
 	_ = o
-	return (-(java.Double_compare(this.maxDist, o.maxDist)))
+	return (-(javaruntime.Double_compare(this.maxDist, o.maxDist)))
 }

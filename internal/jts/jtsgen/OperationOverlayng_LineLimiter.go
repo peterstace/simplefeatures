@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"sync/atomic"
 )
 
@@ -13,7 +13,7 @@ type OperationOverlayng_LineLimiter struct {
 	limitEnv    *Geom_Envelope
 	ptList      atomic.Pointer[Geom_CoordinateList]
 	lastOutside *Geom_Coordinate
-	sections    java.List
+	sections    javaruntime.List
 }
 
 func (this *OperationOverlayng_LineLimiter) JClass_OperationOverlayng_LineLimiter() *OperationOverlayng_LineLimiter {
@@ -52,10 +52,10 @@ func (this *OperationOverlayng_LineLimiter) OperationOverlayng_LineLimiter_init(
 
 	this.limitEnv = env
 }
-func (this *OperationOverlayng_LineLimiter) Limit_CoordinateArr(pts []*Geom_Coordinate) java.List {
+func (this *OperationOverlayng_LineLimiter) Limit_CoordinateArr(pts []*Geom_Coordinate) javaruntime.List {
 	this.lastOutside = nil
 	this.ptList.Store(nil)
-	this.sections = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	this.sections = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	{
 		var i int32 = int32(0)
 		for ; i < int32(len(pts)); i++ {
@@ -117,6 +117,6 @@ func (this *OperationOverlayng_LineLimiter) finishSection() {
 		this.lastOutside = nil
 	}
 	var section []*Geom_Coordinate = this.ptList.Load().ToCoordinateArray()
-	this.sections.Add_Object(java.ArrRef(section))
+	this.sections.Add_Object(javaruntime.ArrRef(section))
 	this.ptList.Store(nil)
 }

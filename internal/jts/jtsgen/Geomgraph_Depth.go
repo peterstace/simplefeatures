@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.geomgraph.Depth
@@ -40,7 +40,7 @@ func Geomgraph_Depth_new() *Geomgraph_Depth {
 	return this
 }
 func (this *Geomgraph_Depth) Geomgraph_Depth_init() {
-	this.depth = java.NewArray2[int32](int32(2), int32(3))
+	this.depth = javaruntime.NewArray2[int32](int32(2), int32(3))
 
 	{
 		var i int32 = int32(0)
@@ -151,6 +151,6 @@ func (this *Geomgraph_Depth) Normalize() {
 		}
 	}
 }
-func (this *Geomgraph_Depth) ToString() *java.String {
-	return java.Concat(jlit_124, java.StrOfInt(int32(this.depth[int32(0)][int32(1)])), jlit_59, java.StrOfInt(int32(this.depth[int32(0)][int32(2)])), jlit_125, java.StrOfInt(int32(this.depth[int32(1)][int32(1)])), jlit_59, java.StrOfInt(int32(this.depth[int32(1)][int32(2)])))
+func (this *Geomgraph_Depth) ToString() *javaruntime.String {
+	return javaruntime.Concat(jlit_124, javaruntime.StrOfInt(int32(this.depth[int32(0)][int32(1)])), jlit_59, javaruntime.StrOfInt(int32(this.depth[int32(0)][int32(2)])), jlit_125, javaruntime.StrOfInt(int32(this.depth[int32(1)][int32(1)])), jlit_59, javaruntime.StrOfInt(int32(this.depth[int32(1)][int32(2)])))
 }

@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.operation.distance3d.AxisPlaneCoordinateSequence
@@ -56,13 +56,13 @@ func (this *OperationDistance3d_AxisPlaneCoordinateSequence) OperationDistance3d
 	this.indexMap = indexMap
 }
 func OperationDistance3d_AxisPlaneCoordinateSequence_projectToXY(seq Geom_CoordinateSequence) Geom_CoordinateSequence {
-	return java.AnyTo[Geom_CoordinateSequence](java.Ref(OperationDistance3d_AxisPlaneCoordinateSequence_new(seq, OperationDistance3d_AxisPlaneCoordinateSequence_XY_INDEX)))
+	return javaruntime.AnyTo[Geom_CoordinateSequence](javaruntime.Ref(OperationDistance3d_AxisPlaneCoordinateSequence_new(seq, OperationDistance3d_AxisPlaneCoordinateSequence_XY_INDEX)))
 }
 func OperationDistance3d_AxisPlaneCoordinateSequence_projectToXZ(seq Geom_CoordinateSequence) Geom_CoordinateSequence {
-	return java.AnyTo[Geom_CoordinateSequence](java.Ref(OperationDistance3d_AxisPlaneCoordinateSequence_new(seq, OperationDistance3d_AxisPlaneCoordinateSequence_XZ_INDEX)))
+	return javaruntime.AnyTo[Geom_CoordinateSequence](javaruntime.Ref(OperationDistance3d_AxisPlaneCoordinateSequence_new(seq, OperationDistance3d_AxisPlaneCoordinateSequence_XZ_INDEX)))
 }
 func OperationDistance3d_AxisPlaneCoordinateSequence_projectToYZ(seq Geom_CoordinateSequence) Geom_CoordinateSequence {
-	return java.AnyTo[Geom_CoordinateSequence](java.Ref(OperationDistance3d_AxisPlaneCoordinateSequence_new(seq, OperationDistance3d_AxisPlaneCoordinateSequence_YZ_INDEX)))
+	return javaruntime.AnyTo[Geom_CoordinateSequence](javaruntime.Ref(OperationDistance3d_AxisPlaneCoordinateSequence_new(seq, OperationDistance3d_AxisPlaneCoordinateSequence_YZ_INDEX)))
 }
 func (this *OperationDistance3d_AxisPlaneCoordinateSequence) GetDimension() int32 {
 	return int32(2)
@@ -97,33 +97,33 @@ func (this *OperationDistance3d_AxisPlaneCoordinateSequence) Size() int32 {
 	return this.seq.Size()
 }
 func (this *OperationDistance3d_AxisPlaneCoordinateSequence) SetOrdinate_int_int_double(index int32, ordinateIndex int32, value float64) {
-	panic(java.Ref(java.UnsupportedOperationException_new()))
+	panic(javaruntime.Ref(javaruntime.UnsupportedOperationException_new()))
 }
 func (this *OperationDistance3d_AxisPlaneCoordinateSequence) ToCoordinateArray() []*Geom_Coordinate {
-	panic(java.Ref(java.UnsupportedOperationException_new()))
+	panic(javaruntime.Ref(javaruntime.UnsupportedOperationException_new()))
 }
 func (this *OperationDistance3d_AxisPlaneCoordinateSequence) ExpandEnvelope_Envelope(env *Geom_Envelope) *Geom_Envelope {
-	panic(java.Ref(java.UnsupportedOperationException_new()))
+	panic(javaruntime.Ref(javaruntime.UnsupportedOperationException_new()))
 }
 func (this *OperationDistance3d_AxisPlaneCoordinateSequence) Clone() any {
-	panic(java.Ref(java.UnsupportedOperationException_new()))
+	panic(javaruntime.Ref(javaruntime.UnsupportedOperationException_new()))
 }
 func (this *OperationDistance3d_AxisPlaneCoordinateSequence) Copy() Geom_CoordinateSequence {
-	panic(java.Ref(java.UnsupportedOperationException_new()))
+	panic(javaruntime.Ref(javaruntime.UnsupportedOperationException_new()))
 }
 func (this *OperationDistance3d_AxisPlaneCoordinateSequence) CreateCoordinate() *Geom_Coordinate {
-	return Geom_CoordinateSequence_default_CreateCoordinate(java.AnyTo[Geom_CoordinateSequence](java.Ref(this)))
+	return Geom_CoordinateSequence_default_CreateCoordinate(javaruntime.AnyTo[Geom_CoordinateSequence](javaruntime.Ref(this)))
 }
 func (this *OperationDistance3d_AxisPlaneCoordinateSequence) GetM_int(a0 int32) float64 {
-	return Geom_CoordinateSequence_default_GetM_int(java.AnyTo[Geom_CoordinateSequence](java.Ref(this)), a0)
+	return Geom_CoordinateSequence_default_GetM_int(javaruntime.AnyTo[Geom_CoordinateSequence](javaruntime.Ref(this)), a0)
 }
 func (this *OperationDistance3d_AxisPlaneCoordinateSequence) GetMeasures() int32 {
-	return Geom_CoordinateSequence_default_GetMeasures(java.AnyTo[Geom_CoordinateSequence](java.Ref(this)))
+	return Geom_CoordinateSequence_default_GetMeasures(javaruntime.AnyTo[Geom_CoordinateSequence](javaruntime.Ref(this)))
 }
 func (this *OperationDistance3d_AxisPlaneCoordinateSequence) HasM() bool {
-	return Geom_CoordinateSequence_default_HasM(java.AnyTo[Geom_CoordinateSequence](java.Ref(this)))
+	return Geom_CoordinateSequence_default_HasM(javaruntime.AnyTo[Geom_CoordinateSequence](javaruntime.Ref(this)))
 }
 func (this *OperationDistance3d_AxisPlaneCoordinateSequence) HasZ() bool {
-	return Geom_CoordinateSequence_default_HasZ(java.AnyTo[Geom_CoordinateSequence](java.Ref(this)))
+	return Geom_CoordinateSequence_default_HasZ(javaruntime.AnyTo[Geom_CoordinateSequence](javaruntime.Ref(this)))
 }
 func (this *OperationDistance3d_AxisPlaneCoordinateSequence) JIface_Geom_CoordinateSequence() {}

@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -48,18 +48,18 @@ func Algorithm_InteriorPointTest_downcast(p *Testjts_GeometryTestCase) *Algorith
 		return nil
 	}
 	if p.jkind_ < 207 || p.jkind_ > 207 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.algorithm.InteriorPointTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.algorithm.InteriorPointTest"))
 	}
 	return (*Algorithm_InteriorPointTest)(unsafe.Pointer(p))
 }
-func Algorithm_InteriorPointTest_new(name *java.String) *Algorithm_InteriorPointTest {
+func Algorithm_InteriorPointTest_new(name *javaruntime.String) *Algorithm_InteriorPointTest {
 	this := &Algorithm_InteriorPointTest{}
 	this.jkind_ = 207
 	this.JSetSelf(this)
 	this.Algorithm_InteriorPointTest_init(name)
 	return this
 }
-func (this *Algorithm_InteriorPointTest) Algorithm_InteriorPointTest_init(name *java.String) {
+func (this *Algorithm_InteriorPointTest) Algorithm_InteriorPointTest_init(name *javaruntime.String) {
 	this.rdr = Io_WKTReader_new()
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
@@ -72,26 +72,26 @@ func (this *Algorithm_InteriorPointTest) TestMultiLineWithEmpty() {
 func (this *Algorithm_InteriorPointTest) TestAll() {
 	this.CheckInteriorPointFile_String(Testjts_TestFiles_getResourceFilePath(jlit_525))
 }
-func (this *Algorithm_InteriorPointTest) CheckInteriorPointFile_String(file *java.String) {
-	var fileRdr *Io_WKTFileReader = Io_WKTFileReader_new_Reader_WKTReader((*java.Reader)(unsafe.Pointer(java.FileReader_new_String(file))), this.rdr)
+func (this *Algorithm_InteriorPointTest) CheckInteriorPointFile_String(file *javaruntime.String) {
+	var fileRdr *Io_WKTFileReader = Io_WKTFileReader_new_Reader_WKTReader((*javaruntime.Reader)(unsafe.Pointer(javaruntime.FileReader_new_String(file))), this.rdr)
 	this.checkInteriorPointFile_WKTFileReader(fileRdr)
 }
-func (this *Algorithm_InteriorPointTest) CheckInteriorPointResource_String(resource *java.String) {
-	panic(java.Unsupported("runtime java.Class.GetResourceAsStream_String"))
+func (this *Algorithm_InteriorPointTest) CheckInteriorPointResource_String(resource *javaruntime.String) {
+	panic(javaruntime.Unsupported("runtime javaruntime.Class.GetResourceAsStream_String"))
 }
 func (this *Algorithm_InteriorPointTest) checkInteriorPointFile_WKTFileReader(fileRdr *Io_WKTFileReader) {
-	var polys java.List = fileRdr.Read()
+	var polys javaruntime.List = fileRdr.Read()
 	this.CheckInteriorPoint_List(polys)
 }
-func (this *Algorithm_InteriorPointTest) CheckInteriorPoint_List(geoms java.List) {
+func (this *Algorithm_InteriorPointTest) CheckInteriorPoint_List(geoms javaruntime.List) {
 	var sw *Util_Stopwatch = Util_Stopwatch_new()
 	_ = sw
 	{
-		var i java.Iterator = geoms.Iterator()
+		var i javaruntime.Iterator = geoms.Iterator()
 		for i.HasNext() {
 			var g *Geom_Geometry = Geom_Geometry_fromAny(i.Next())
 			this.checkInteriorPoint_Geometry(g)
-			java.System_out.Print_String(jlit_254)
+			javaruntime.System_out.Print_String(jlit_254)
 		}
 	}
 }

@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -57,7 +57,7 @@ func Simplify_DouglasPeuckerSimplifier_simplify(geom *Geom_Geometry, distanceTol
 }
 func (this *Simplify_DouglasPeuckerSimplifier) SetDistanceTolerance_double(distanceTolerance float64) {
 	if distanceTolerance < float64(0.0) {
-		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_30)))
+		panic(javaruntime.Ref(javaruntime.IllegalArgumentException_new_String(jlit_30)))
 	}
 	this.distanceTolerance = distanceTolerance
 }
@@ -112,7 +112,7 @@ func Simplify_DouglasPeuckerSimplifier_DPTransformer_downcast(p *GeomUtil_Geomet
 		return nil
 	}
 	if p.jkind_ < 53 || p.jkind_ > 53 {
-		panic(java.ClassCastError(GeomUtil_GeometryTransformer_toAny(p), "org.locationtech.jts.simplify.DouglasPeuckerSimplifier$DPTransformer"))
+		panic(javaruntime.ClassCastError(GeomUtil_GeometryTransformer_toAny(p), "org.locationtech.jts.simplify.DouglasPeuckerSimplifier$DPTransformer"))
 	}
 	return (*Simplify_DouglasPeuckerSimplifier_DPTransformer)(unsafe.Pointer(p))
 }

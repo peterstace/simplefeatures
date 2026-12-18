@@ -83,7 +83,7 @@ final class Translator {
                     return new Repr(Kind.JCLASS, "*" + ci.goName, ci, null);
                 }
                 if (full.equals("java.lang.String")) {
-                    return new Repr(Kind.STRING, "*java.String", null, null);
+                    return new Repr(Kind.STRING, "*javaruntime.String", null, null);
                 }
                 if (ANY_TYPES.contains(full)) {
                     return new Repr(Kind.ANY, "any", null, null);
@@ -149,7 +149,7 @@ final class Translator {
             return "atomic.Pointer[" + r.go.substring(1) + "]";
         }
         if (r.kind != Kind.PRIM) {
-            return "java.AtomicRef[" + r.go + "]";
+            return "javaruntime.AtomicRef[" + r.go + "]";
         }
         throw new Unsupported("atomic field of type " + v.type);
     }
@@ -223,9 +223,9 @@ final class Translator {
         if (isFloating(from) && isIntegral(to)) {
             String wide = f == TypeTag.FLOAT ? "float64(" + e + ")" : e;
             if (t == TypeTag.LONG) {
-                return "java.F2L(" + wide + ")";
+                return "javaruntime.F2L(" + wide + ")";
             }
-            String i = "java.F2I(" + wide + ")";
+            String i = "javaruntime.F2I(" + wide + ")";
             return t == TypeTag.INT ? i : goType(to) + "(" + i + ")";
         }
         return goType(to) + "(" + e + ")";
@@ -257,7 +257,7 @@ final class Translator {
                 if (f.kind == Kind.JIFACE && t.kind == Kind.JIFACE && isSubInterface(f.info.sym, t.info.sym)) {
                     return e;
                 }
-                return "java.AnyTo[" + t.go + "](" + toAny(e, f) + ")";
+                return "javaruntime.AnyTo[" + t.go + "](" + toAny(e, f) + ")";
             }
             case STRING:
             case RTCLASS: {
@@ -272,23 +272,23 @@ final class Translator {
                         return "(" + t.go + ")(unsafe.Pointer(" + e + "))";
                     }
                 }
-                return "java.AnyTo[" + t.go + "](" + toAny(e, f) + ")";
+                return "javaruntime.AnyTo[" + t.go + "](" + toAny(e, f) + ")";
             }
             case ARRAY: {
                 if (f.kind == Kind.ARRAY) {
                     Repr fe = repr(f.elem);
                     Repr te = repr(t.elem);
                     if (fe.kind == Kind.JCLASS && te.kind == Kind.JCLASS) {
-                        return "java.SliceCast[" + te.go + "](" + e + ")";
+                        return "javaruntime.SliceCast[" + te.go + "](" + e + ")";
                     }
-                    return "java.MapSlice(" + e + ", func(x " + fe.go + ") " + te.go + " { return "
+                    return "javaruntime.MapSlice(" + e + ", func(x " + fe.go + ") " + te.go + " { return "
                             + conv("x", f.elem, t.elem) + " })";
                 }
                 if (t.go.equals("[]any")) {
                     // A Java Object[] may hold an array of any element type.
-                    return "java.ObjArr(" + toAny(e, f) + ")";
+                    return "javaruntime.ObjArr(" + toAny(e, f) + ")";
                 }
-                return "java.AnyTo[" + t.go + "](" + toAny(e, f) + ")";
+                return "javaruntime.AnyTo[" + t.go + "](" + toAny(e, f) + ")";
             }
             default:
                 throw new Unsupported("conversion to " + to);
@@ -304,9 +304,9 @@ final class Translator {
             case ANY, JIFACE, RTIFACE -> e;
             case JCLASS -> f.info.polymorphic()
                     ? f.info.root.goName + "_toAny(" + upcast(e, f.info.root) + ")"
-                    : "java.Ref(" + e + ")";
-            case STRING, RTCLASS -> "java.Ref(" + e + ")";
-            case ARRAY -> "java.ArrRef(" + e + ")";
+                    : "javaruntime.Ref(" + e + ")";
+            case STRING, RTCLASS -> "javaruntime.Ref(" + e + ")";
+            case ARRAY -> "javaruntime.ArrRef(" + e + ")";
             default -> throw new Unsupported("toAny " + f.kind);
         };
     }

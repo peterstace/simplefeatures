@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -117,7 +117,7 @@ func Algorithm_MinimumDiameter_computeC(a float64, b float64, p *Geom_Coordinate
 func Algorithm_MinimumDiameter_computeSegmentForLine(a float64, b float64, c float64) *Geom_LineSegment {
 	var p0 *Geom_Coordinate
 	var p1 *Geom_Coordinate
-	if java.Math_abs_double(b) > java.Math_abs_double(a) {
+	if javaruntime.Math_abs_double(b) > javaruntime.Math_abs_double(a) {
 		p0 = Geom_Coordinate_new_double_double(float64(0.0), (c / b))
 		p1 = Geom_Coordinate_new_double_double(float64(1.0), ((c / b) - (a / b)))
 	} else {

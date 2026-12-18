@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -11,9 +11,9 @@ import (
 type Geomgraph_PlanarGraph struct {
 	jkind_      int32
 	jhash_      int32
-	edges       java.List
+	edges       javaruntime.List
 	nodes       *Geomgraph_NodeMap
-	edgeEndList java.List
+	edgeEndList javaruntime.List
 }
 
 func (this *Geomgraph_PlanarGraph) JClass_Geomgraph_PlanarGraph() *Geomgraph_PlanarGraph { return this }
@@ -45,7 +45,7 @@ func Geomgraph_PlanarGraph_downcast(p *Geomgraph_PlanarGraph) *Geomgraph_PlanarG
 		return nil
 	}
 	if p.jkind_ < 111 || p.jkind_ > 112 {
-		panic(java.ClassCastError(Geomgraph_PlanarGraph_toAny(p), "org.locationtech.jts.geomgraph.PlanarGraph"))
+		panic(javaruntime.ClassCastError(Geomgraph_PlanarGraph_toAny(p), "org.locationtech.jts.geomgraph.PlanarGraph"))
 	}
 	return (*Geomgraph_PlanarGraph)(unsafe.Pointer(p))
 }
@@ -69,8 +69,8 @@ func Geomgraph_PlanarGraph_new_NodeFactory(nodeFact *Geomgraph_NodeFactory) *Geo
 	return this
 }
 func (this *Geomgraph_PlanarGraph) Geomgraph_PlanarGraph_init_NodeFactory(nodeFact *Geomgraph_NodeFactory) {
-	this.edges = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
-	this.edgeEndList = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	this.edges = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
+	this.edgeEndList = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 
 	this.nodes = Geomgraph_NodeMap_new(nodeFact)
 }
@@ -81,25 +81,25 @@ func Geomgraph_PlanarGraph_new() *Geomgraph_PlanarGraph {
 	return this
 }
 func (this *Geomgraph_PlanarGraph) Geomgraph_PlanarGraph_init() {
-	this.edges = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
-	this.edgeEndList = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	this.edges = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
+	this.edgeEndList = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 
 	this.nodes = Geomgraph_NodeMap_new(Geomgraph_NodeFactory_new())
 }
-func Geomgraph_PlanarGraph_linkResultDirectedEdges(nodes java.Collection) {
+func Geomgraph_PlanarGraph_linkResultDirectedEdges(nodes javaruntime.Collection) {
 	{
-		var nodeit java.Iterator = nodes.Iterator()
+		var nodeit javaruntime.Iterator = nodes.Iterator()
 		for nodeit.HasNext() {
 			var node *Geomgraph_Node = Geomgraph_Node_fromAny(nodeit.Next())
 			(Geomgraph_DirectedEdgeStar_downcast((*Geomgraph_EdgeEndStar)(unsafe.Pointer(node.GetEdges())))).LinkResultDirectedEdges()
 		}
 	}
 }
-func (this *Geomgraph_PlanarGraph) GetEdgeIterator() java.Iterator {
+func (this *Geomgraph_PlanarGraph) GetEdgeIterator() javaruntime.Iterator {
 	return this.edges.Iterator()
 }
-func (this *Geomgraph_PlanarGraph) GetEdgeEnds() java.Collection {
-	return java.AnyTo[java.Collection](this.edgeEndList)
+func (this *Geomgraph_PlanarGraph) GetEdgeEnds() javaruntime.Collection {
+	return javaruntime.AnyTo[javaruntime.Collection](this.edgeEndList)
 }
 func (this *Geomgraph_PlanarGraph) IsBoundaryNode_int_Coordinate(geomIndex int32, coord *Geom_Coordinate) bool {
 	var node *Geomgraph_Node = this.nodes.Find_Coordinate(coord)
@@ -119,10 +119,10 @@ func (this *Geomgraph_PlanarGraph) Add_EdgeEnd(e *Geomgraph_EdgeEnd) {
 	this.nodes.Add_EdgeEnd(e)
 	this.edgeEndList.Add_Object(Geomgraph_EdgeEnd_toAny((*Geomgraph_EdgeEnd)(unsafe.Pointer(e))))
 }
-func (this *Geomgraph_PlanarGraph) GetNodeIterator() java.Iterator {
+func (this *Geomgraph_PlanarGraph) GetNodeIterator() javaruntime.Iterator {
 	return this.nodes.Iterator()
 }
-func (this *Geomgraph_PlanarGraph) GetNodes() java.Collection {
+func (this *Geomgraph_PlanarGraph) GetNodes() javaruntime.Collection {
 	return this.nodes.Values()
 }
 func (this *Geomgraph_PlanarGraph) AddNode_Node(node *Geomgraph_Node) *Geomgraph_Node {
@@ -134,9 +134,9 @@ func (this *Geomgraph_PlanarGraph) AddNode_Coordinate(coord *Geom_Coordinate) *G
 func (this *Geomgraph_PlanarGraph) Find_Coordinate(coord *Geom_Coordinate) *Geomgraph_Node {
 	return this.nodes.Find_Coordinate(coord)
 }
-func (this *Geomgraph_PlanarGraph) AddEdges_List(edgesToAdd java.List) {
+func (this *Geomgraph_PlanarGraph) AddEdges_List(edgesToAdd javaruntime.List) {
 	{
-		var it java.Iterator = edgesToAdd.Iterator()
+		var it javaruntime.Iterator = edgesToAdd.Iterator()
 		for it.HasNext() {
 			var e *Geomgraph_Edge = Geomgraph_Edge_fromAny(it.Next())
 			this.edges.Add_Object(Geomgraph_GraphComponent_toAny((*Geomgraph_GraphComponent)(unsafe.Pointer(e))))
@@ -151,7 +151,7 @@ func (this *Geomgraph_PlanarGraph) AddEdges_List(edgesToAdd java.List) {
 }
 func (this *Geomgraph_PlanarGraph) LinkResultDirectedEdges() {
 	{
-		var nodeit java.Iterator = this.nodes.Iterator()
+		var nodeit javaruntime.Iterator = this.nodes.Iterator()
 		for nodeit.HasNext() {
 			var node *Geomgraph_Node = Geomgraph_Node_fromAny(nodeit.Next())
 			(Geomgraph_DirectedEdgeStar_downcast((*Geomgraph_EdgeEndStar)(unsafe.Pointer(node.GetEdges())))).LinkResultDirectedEdges()
@@ -160,7 +160,7 @@ func (this *Geomgraph_PlanarGraph) LinkResultDirectedEdges() {
 }
 func (this *Geomgraph_PlanarGraph) LinkAllDirectedEdges() {
 	{
-		var nodeit java.Iterator = this.nodes.Iterator()
+		var nodeit javaruntime.Iterator = this.nodes.Iterator()
 		for nodeit.HasNext() {
 			var node *Geomgraph_Node = Geomgraph_Node_fromAny(nodeit.Next())
 			(Geomgraph_DirectedEdgeStar_downcast((*Geomgraph_EdgeEndStar)(unsafe.Pointer(node.GetEdges())))).LinkAllDirectedEdges()
@@ -169,7 +169,7 @@ func (this *Geomgraph_PlanarGraph) LinkAllDirectedEdges() {
 }
 func (this *Geomgraph_PlanarGraph) FindEdgeEnd_Edge(e *Geomgraph_Edge) *Geomgraph_EdgeEnd {
 	{
-		var i java.Iterator = this.GetEdgeEnds().Iterator()
+		var i javaruntime.Iterator = this.GetEdgeEnds().Iterator()
 		for i.HasNext() {
 			var ee *Geomgraph_EdgeEnd = Geomgraph_EdgeEnd_fromAny(i.Next())
 			if unsafe.Pointer(ee.GetEdge()) == unsafe.Pointer(e) {
@@ -217,12 +217,12 @@ func (this *Geomgraph_PlanarGraph) matchInSameDirection_Coordinate_Coordinate_Co
 	}
 	return false
 }
-func (this *Geomgraph_PlanarGraph) PrintEdges_PrintStream(out *java.PrintStream) {
+func (this *Geomgraph_PlanarGraph) PrintEdges_PrintStream(out *javaruntime.PrintStream) {
 	out.Println_String(jlit_165)
 	{
 		var i int32 = int32(0)
 		for ; i < this.edges.Size(); i++ {
-			out.Println_String(java.Concat(jlit_138, java.StrOfInt(int32(i)), jlit_144))
+			out.Println_String(javaruntime.Concat(jlit_138, javaruntime.StrOfInt(int32(i)), jlit_144))
 			var e *Geomgraph_Edge = Geomgraph_Edge_fromAny(this.edges.Get_int(i))
 			e.Print_PrintStream(out)
 			e.eiList.Print_PrintStream(out)

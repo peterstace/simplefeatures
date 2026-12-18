@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 )
@@ -36,13 +36,13 @@ func ShapeFractal_HilbertCodeTest_isInstance(o any) bool {
 	})
 	return ok
 }
-func ShapeFractal_HilbertCodeTest_new(name *java.String) *ShapeFractal_HilbertCodeTest {
+func ShapeFractal_HilbertCodeTest_new(name *javaruntime.String) *ShapeFractal_HilbertCodeTest {
 	this := &ShapeFractal_HilbertCodeTest{}
 	this.JSetSelf(this)
 	this.ShapeFractal_HilbertCodeTest_init(name)
 	return this
 }
-func (this *ShapeFractal_HilbertCodeTest) ShapeFractal_HilbertCodeTest_init(name *java.String) {
+func (this *ShapeFractal_HilbertCodeTest) ShapeFractal_HilbertCodeTest_init(name *javaruntime.String) {
 	this.TestCase.TestCase_init_String(name)
 }
 func (this *ShapeFractal_HilbertCodeTest) TestSize() {
@@ -89,8 +89,8 @@ func (this *ShapeFractal_HilbertCodeTest) TestDecodeEncode() {
 }
 func (this *ShapeFractal_HilbertCodeTest) checkDecode_int_int_int_int(order int32, index int32, x int32, y int32) {
 	var p *Geom_Coordinate = ShapeFractal_HilbertCode_decode(order, index)
-	junit.TestCase_assertEquals_int_int(java.F2I(p.GetX()), x)
-	junit.TestCase_assertEquals_int_int(java.F2I(p.GetY()), y)
+	junit.TestCase_assertEquals_int_int(javaruntime.F2I(p.GetX()), x)
+	junit.TestCase_assertEquals_int_int(javaruntime.F2I(p.GetY()), y)
 }
 func (this *ShapeFractal_HilbertCodeTest) checkDecodeEncodeForLevel_int(level int32) {
 	var n int32 = ShapeFractal_HilbertCode_size(level)
@@ -103,7 +103,7 @@ func (this *ShapeFractal_HilbertCodeTest) checkDecodeEncodeForLevel_int(level in
 }
 func (this *ShapeFractal_HilbertCodeTest) checkDecodeEncode_int_int(level int32, index int32) {
 	var p *Geom_Coordinate = ShapeFractal_HilbertCode_decode(level, index)
-	var encode int32 = ShapeFractal_HilbertCode_encode(level, java.F2I(p.GetX()), java.F2I(p.GetY()))
+	var encode int32 = ShapeFractal_HilbertCode_encode(level, javaruntime.F2I(p.GetX()), javaruntime.F2I(p.GetY()))
 	junit.TestCase_assertEquals_int_int(index, encode)
 }
 func TestShapeFractal_HilbertCodeTest_testDecode(t *testing.T) {

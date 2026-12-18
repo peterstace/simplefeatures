@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -64,7 +64,7 @@ func (this *Geom_SegmentDensifier) Densify_double(segLength float64) *Geom_Geome
 }
 func (this *Geom_SegmentDensifier) densify_Coordinate_Coordinate_double(p0 *Geom_Coordinate, p1 *Geom_Coordinate, segLength float64) {
 	var origLen float64 = p1.Distance_Coordinate(p0)
-	var nPtsToAdd int32 = java.F2I(java.Math_floor((origLen / segLength)))
+	var nPtsToAdd int32 = javaruntime.F2I(javaruntime.Math_floor((origLen / segLength)))
 	var delx float64 = (p1.x - p0.x)
 	var dely float64 = (p1.y - p0.y)
 	var segLenFrac float64 = (segLength / origLen)

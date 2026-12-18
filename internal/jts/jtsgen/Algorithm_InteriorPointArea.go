@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -191,7 +191,7 @@ func (this *Algorithm_InteriorPointArea_InteriorPointPolygon) Process() {
 		return
 	}
 	this.interiorPoint = Geom_Coordinate_new_Coordinate(this.polygon.GetCoordinate_impl())
-	var crossings java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	var crossings javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	this.scanRing_LinearRing_List(this.polygon.GetExteriorRing(), crossings)
 	{
 		var i int32 = int32(0)
@@ -201,7 +201,7 @@ func (this *Algorithm_InteriorPointArea_InteriorPointPolygon) Process() {
 	}
 	this.findBestMidpoint_List(crossings)
 }
-func (this *Algorithm_InteriorPointArea_InteriorPointPolygon) scanRing_LinearRing_List(ring *Geom_LinearRing, crossings java.List) {
+func (this *Algorithm_InteriorPointArea_InteriorPointPolygon) scanRing_LinearRing_List(ring *Geom_LinearRing, crossings javaruntime.List) {
 	if !Algorithm_InteriorPointArea_InteriorPointPolygon_intersectsHorizontalLine_Envelope_double(ring.GetEnvelopeInternal(), this.interiorPointY) {
 		return
 	}
@@ -215,7 +215,7 @@ func (this *Algorithm_InteriorPointArea_InteriorPointPolygon) scanRing_LinearRin
 		}
 	}
 }
-func (this *Algorithm_InteriorPointArea_InteriorPointPolygon) addEdgeCrossing_Coordinate_Coordinate_double_List(p0 *Geom_Coordinate, p1 *Geom_Coordinate, scanY float64, crossings java.List) {
+func (this *Algorithm_InteriorPointArea_InteriorPointPolygon) addEdgeCrossing_Coordinate_Coordinate_double_List(p0 *Geom_Coordinate, p1 *Geom_Coordinate, scanY float64, crossings javaruntime.List) {
 	if !Algorithm_InteriorPointArea_InteriorPointPolygon_intersectsHorizontalLine_Coordinate_Coordinate_double(p0, p1, scanY) {
 		return
 	}
@@ -225,12 +225,12 @@ func (this *Algorithm_InteriorPointArea_InteriorPointPolygon) addEdgeCrossing_Co
 	var xInt float64 = Algorithm_InteriorPointArea_InteriorPointPolygon_intersection(p0, p1, scanY)
 	crossings.Add_Object(any(float64(xInt)))
 }
-func (this *Algorithm_InteriorPointArea_InteriorPointPolygon) findBestMidpoint_List(crossings java.List) {
+func (this *Algorithm_InteriorPointArea_InteriorPointPolygon) findBestMidpoint_List(crossings javaruntime.List) {
 	if crossings.Size() == int32(0) {
 		return
 	}
 	Util_Assert_isTrue_boolean_String((int32(0) == (crossings.Size() % int32(2))), jlit_10)
-	crossings.Sort_Comparator(java.ComparatorFunc(func(jl0 any, jl1 any) int32 { return java.Double_compare((jl0).(float64), (jl1).(float64)) }))
+	crossings.Sort_Comparator(javaruntime.ComparatorFunc(func(jl0 any, jl1 any) int32 { return javaruntime.Double_compare((jl0).(float64), (jl1).(float64)) }))
 	{
 		var i int32 = int32(0)
 		for ; i < crossings.Size(); i = (i + int32(2)) {

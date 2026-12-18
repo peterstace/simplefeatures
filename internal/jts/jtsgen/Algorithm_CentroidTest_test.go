@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 )
@@ -39,13 +39,13 @@ func Algorithm_CentroidTest_isInstance(o any) bool {
 
 const Algorithm_CentroidTest_TOLERANCE float64 = float64(1.0e-10)
 
-func Algorithm_CentroidTest_new(name *java.String) *Algorithm_CentroidTest {
+func Algorithm_CentroidTest_new(name *javaruntime.String) *Algorithm_CentroidTest {
 	this := &Algorithm_CentroidTest{}
 	this.JSetSelf(this)
 	this.Algorithm_CentroidTest_init(name)
 	return this
 }
-func (this *Algorithm_CentroidTest) Algorithm_CentroidTest_init(name *java.String) {
+func (this *Algorithm_CentroidTest) Algorithm_CentroidTest_init(name *javaruntime.String) {
 	this.TestCase.TestCase_init_String(name)
 }
 func Algorithm_CentroidTest_areaWeightedCentroid(g *Geom_Geometry) *Geom_Coordinate {

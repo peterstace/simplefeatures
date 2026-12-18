@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -274,19 +274,19 @@ func (this *Linearref_LinearLocation) CompareTo_Object(o any) int32 {
 	if this.segmentIndex > other.segmentIndex {
 		return int32(1)
 	}
-	return java.Double_compare(this.segmentFraction, other.segmentFraction)
+	return javaruntime.Double_compare(this.segmentFraction, other.segmentFraction)
 }
 func (this *Linearref_LinearLocation) Equals_Object(o any) bool {
-	if java.Same(java.Ref(this), o) {
+	if javaruntime.Same(javaruntime.Ref(this), o) {
 		return true
 	}
-	if (o == nil) || (java.ObjectImpl_GetClass(java.Ref(this)) != java.Object_GetClass(o)) {
+	if (o == nil) || (javaruntime.ObjectImpl_GetClass(javaruntime.Ref(this)) != javaruntime.Object_GetClass(o)) {
 		return false
 	}
 	return (this.CompareTo_Object(o) == int32(0))
 }
 func (this *Linearref_LinearLocation) HashCode() int32 {
-	return java.Objects_hash([]any{any(int32(this.componentIndex)), any(int32(this.segmentIndex)), any(float64(this.segmentFraction))})
+	return javaruntime.Objects_hash([]any{any(int32(this.componentIndex)), any(int32(this.segmentIndex)), any(float64(this.segmentFraction))})
 }
 func (this *Linearref_LinearLocation) CompareLocationValues_int_int_double(componentIndex1 int32, segmentIndex1 int32, segmentFraction1 float64) int32 {
 	if this.componentIndex < componentIndex1 {
@@ -338,11 +338,11 @@ func (this *Linearref_LinearLocation) ToLowest_Geometry(linearGeom *Geom_Geometr
 	return Linearref_LinearLocation_new_int_int_double_boolean(this.componentIndex, (nseg - int32(1)), float64(1.0), false)
 }
 func (this *Linearref_LinearLocation) Clone() any {
-	return java.Ref(this.Copy())
+	return javaruntime.Ref(this.Copy())
 }
 func (this *Linearref_LinearLocation) Copy() *Linearref_LinearLocation {
 	return Linearref_LinearLocation_new_int_int_double(this.componentIndex, this.segmentIndex, this.segmentFraction)
 }
-func (this *Linearref_LinearLocation) ToString() *java.String {
-	return java.Concat(jlit_239, java.StrOfInt(int32(this.componentIndex)), jlit_47, java.StrOfInt(int32(this.segmentIndex)), jlit_47, java.StrOfDouble(this.segmentFraction), jlit_66)
+func (this *Linearref_LinearLocation) ToString() *javaruntime.String {
+	return javaruntime.Concat(jlit_239, javaruntime.StrOfInt(int32(this.componentIndex)), jlit_47, javaruntime.StrOfInt(int32(this.segmentIndex)), jlit_47, javaruntime.StrOfDouble(this.segmentFraction), jlit_66)
 }

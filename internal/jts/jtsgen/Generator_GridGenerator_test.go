@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -49,7 +49,7 @@ func Generator_GridGenerator_downcast(p *Generator_GeometryGenerator) *Generator
 		return nil
 	}
 	if p.jkind_ < 17 || p.jkind_ > 17 {
-		panic(java.ClassCastError(Generator_GeometryGenerator_toAny(p), "org.locationtech.jts.generator.GridGenerator"))
+		panic(javaruntime.ClassCastError(Generator_GeometryGenerator_toAny(p), "org.locationtech.jts.generator.GridGenerator"))
 	}
 	return (*Generator_GridGenerator)(unsafe.Pointer(p))
 }
@@ -71,13 +71,13 @@ func (this *Generator_GridGenerator) Create_impl() *Geom_Geometry {
 }
 func (this *Generator_GridGenerator) CreateEnv() *Geom_Envelope {
 	if !this.CanCreate() {
-		panic(java.Ref(java.NoSuchElementException_new_String(jlit_1550)))
+		panic(javaruntime.Ref(javaruntime.NoSuchElementException_new_String(jlit_1550)))
 	}
 	if this.geometryFactory == nil {
-		panic(java.Ref(java.NullPointerException_new_String(jlit_1551)))
+		panic(javaruntime.Ref(javaruntime.NullPointerException_new_String(jlit_1551)))
 	}
 	if (this.boundingBox == nil) || this.boundingBox.IsNull() {
-		panic(java.Ref(java.NullPointerException_new_String(jlit_1552)))
+		panic(javaruntime.Ref(javaruntime.NullPointerException_new_String(jlit_1552)))
 	}
 	var x float64 = this.boundingBox.GetMinX()
 	var dx float64 = (this.boundingBox.GetMaxX() - x)
@@ -115,7 +115,7 @@ func (this *Generator_GridGenerator) Reset() {
 }
 func (this *Generator_GridGenerator) SetDimensions_int_impl(dimensions int32) {
 	if dimensions != int32(2) {
-		panic(java.Ref(java.IllegalStateException_new_String(jlit_1553)))
+		panic(javaruntime.Ref(javaruntime.IllegalStateException_new_String(jlit_1553)))
 	}
 }
 func (this *Generator_GridGenerator) GetNumberColumns() int32 {
@@ -123,7 +123,7 @@ func (this *Generator_GridGenerator) GetNumberColumns() int32 {
 }
 func (this *Generator_GridGenerator) SetNumberColumns_int(numberColumns int32) {
 	if numberColumns <= int32(0) {
-		panic(java.Ref(java.IndexOutOfBoundsException_new_String(jlit_1554)))
+		panic(javaruntime.Ref(javaruntime.IndexOutOfBoundsException_new_String(jlit_1554)))
 	}
 	this.numberColumns = numberColumns
 }
@@ -132,7 +132,7 @@ func (this *Generator_GridGenerator) GetNumberRows() int32 {
 }
 func (this *Generator_GridGenerator) SetNumberRows_int(numberRows int32) {
 	if numberRows <= int32(0) {
-		panic(java.Ref(java.IndexOutOfBoundsException_new_String(jlit_1554)))
+		panic(javaruntime.Ref(javaruntime.IndexOutOfBoundsException_new_String(jlit_1554)))
 	}
 	this.numberRows = numberRows
 }

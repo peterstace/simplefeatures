@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.util.Assert
@@ -41,23 +41,23 @@ func (this *Util_Assert) Util_Assert_init() {
 func Util_Assert_isTrue_boolean(assertion bool) {
 	Util_Assert_isTrue_boolean_String(assertion, nil)
 }
-func Util_Assert_isTrue_boolean_String(assertion bool, message *java.String) {
+func Util_Assert_isTrue_boolean_String(assertion bool, message *javaruntime.String) {
 	if !assertion {
 		if message == nil {
-			panic(java.Ref(Util_AssertionFailedException_new()))
+			panic(javaruntime.Ref(Util_AssertionFailedException_new()))
 		} else {
-			panic(java.Ref(Util_AssertionFailedException_new_String(message)))
+			panic(javaruntime.Ref(Util_AssertionFailedException_new_String(message)))
 		}
 	}
 }
 func Util_Assert_equals_Object_Object(expectedValue any, actualValue any) {
 	Util_Assert_equals_Object_Object_String(expectedValue, actualValue, nil)
 }
-func Util_Assert_equals_Object_Object_String(expectedValue any, actualValue any, message *java.String) {
-	if !java.Object_Equals_Object(actualValue, expectedValue) {
-		panic(java.Ref(Util_AssertionFailedException_new_String(java.Concat(jlit_221, java.StrOfObject(expectedValue), jlit_434, java.StrOfObject(actualValue), (func() *java.String {
+func Util_Assert_equals_Object_Object_String(expectedValue any, actualValue any, message *javaruntime.String) {
+	if !javaruntime.Object_Equals_Object(actualValue, expectedValue) {
+		panic(javaruntime.Ref(Util_AssertionFailedException_new_String(javaruntime.Concat(jlit_221, javaruntime.StrOfObject(expectedValue), jlit_434, javaruntime.StrOfObject(actualValue), (func() *javaruntime.String {
 			if message != nil {
-				return java.Concat(jlit_139, message)
+				return javaruntime.Concat(jlit_139, message)
 			}
 			return jlit_141
 		}())))))
@@ -66,10 +66,10 @@ func Util_Assert_equals_Object_Object_String(expectedValue any, actualValue any,
 func Util_Assert_shouldNeverReachHere() {
 	Util_Assert_shouldNeverReachHere_String(nil)
 }
-func Util_Assert_shouldNeverReachHere_String(message *java.String) {
-	panic(java.Ref(Util_AssertionFailedException_new_String(java.Concat(jlit_435, (func() *java.String {
+func Util_Assert_shouldNeverReachHere_String(message *javaruntime.String) {
+	panic(javaruntime.Ref(Util_AssertionFailedException_new_String(javaruntime.Concat(jlit_435, (func() *javaruntime.String {
 		if message != nil {
-			return java.Concat(jlit_139, message)
+			return javaruntime.Concat(jlit_139, message)
 		}
 		return jlit_141
 	}())))))

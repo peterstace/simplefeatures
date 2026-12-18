@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"math"
 	"unsafe"
 )
@@ -38,7 +38,7 @@ func Geom_Coordinate_downcast(p *Geom_Coordinate) *Geom_Coordinate {
 		return nil
 	}
 	if p.jkind_ < 60 || p.jkind_ > 63 {
-		panic(java.ClassCastError(Geom_Coordinate_toAny(p), "org.locationtech.jts.geom.Coordinate"))
+		panic(javaruntime.ClassCastError(Geom_Coordinate_toAny(p), "org.locationtech.jts.geom.Coordinate"))
 	}
 	return (*Geom_Coordinate)(unsafe.Pointer(p))
 }
@@ -109,7 +109,7 @@ func (this *Geom_Coordinate) Geom_Coordinate_init_double_double(x float64, y flo
 	this.Geom_Coordinate_init_double_double_double(x, y, math.Float64frombits(0x7ff8000000000000))
 }
 func Geom_Coordinate_hashCode(x float64) int32 {
-	var f int64 = java.Double_doubleToLongBits(x)
+	var f int64 = javaruntime.Double_doubleToLongBits(x)
 	return int32((f ^ (int64(uint64(f) >> (int32(32) & 63)))))
 }
 func (this *Geom_Coordinate) SetCoordinate_Coordinate_impl(other *Geom_Coordinate) {
@@ -139,7 +139,7 @@ func (this *Geom_Coordinate) GetM_impl() float64 {
 	return math.Float64frombits(0x7ff8000000000000)
 }
 func (this *Geom_Coordinate) SetM_double_impl(m float64) {
-	panic(java.Ref(java.IllegalArgumentException_new_String(jlit_53)))
+	panic(javaruntime.Ref(javaruntime.IllegalArgumentException_new_String(jlit_53)))
 }
 func (this *Geom_Coordinate) GetOrdinate_int_impl(ordinateIndex int32) float64 {
 	{
@@ -152,7 +152,7 @@ func (this *Geom_Coordinate) GetOrdinate_int_impl(ordinateIndex int32) float64 {
 			return this.GetZ()
 		}
 	}
-	panic(java.Ref(java.IllegalArgumentException_new_String(java.Concat(jlit_54, java.StrOfInt(int32(ordinateIndex))))))
+	panic(javaruntime.Ref(javaruntime.IllegalArgumentException_new_String(javaruntime.Concat(jlit_54, javaruntime.StrOfInt(int32(ordinateIndex))))))
 }
 func (this *Geom_Coordinate) SetOrdinate_int_double_impl(ordinateIndex int32, value float64) {
 	{
@@ -164,15 +164,15 @@ func (this *Geom_Coordinate) SetOrdinate_int_double_impl(ordinateIndex int32, va
 		case int32(2):
 			this.SetZ_double(value)
 		default:
-			panic(java.Ref(java.IllegalArgumentException_new_String(java.Concat(jlit_54, java.StrOfInt(int32(ordinateIndex))))))
+			panic(javaruntime.Ref(javaruntime.IllegalArgumentException_new_String(javaruntime.Concat(jlit_54, javaruntime.StrOfInt(int32(ordinateIndex))))))
 		}
 	}
 }
 func (this *Geom_Coordinate) IsValid() bool {
-	if !java.Double_isFinite(this.x) {
+	if !javaruntime.Double_isFinite(this.x) {
 		return false
 	}
-	if !java.Double_isFinite(this.y) {
+	if !javaruntime.Double_isFinite(this.y) {
 		return false
 	}
 	return true
@@ -196,7 +196,7 @@ func (this *Geom_Coordinate) Equals2D_Coordinate_double(c *Geom_Coordinate, tole
 	return true
 }
 func (this *Geom_Coordinate) Equals3D_Coordinate(other *Geom_Coordinate) bool {
-	return (((this.x == other.x) && (this.y == other.y)) && ((this.GetZ() == other.GetZ()) || (java.Double_isNaN(this.GetZ()) && java.Double_isNaN(other.GetZ()))))
+	return (((this.x == other.x) && (this.y == other.y)) && ((this.GetZ() == other.GetZ()) || (javaruntime.Double_isNaN(this.GetZ()) && javaruntime.Double_isNaN(other.GetZ()))))
 }
 func (this *Geom_Coordinate) EqualInZ_Coordinate_double(c *Geom_Coordinate, tolerance float64) bool {
 	return Util_NumberUtil_equalsWithTolerance(this.GetZ(), c.GetZ(), tolerance)
@@ -225,22 +225,22 @@ func (this *Geom_Coordinate) CompareTo_Object(jp_o any) int32 {
 	}
 	return int32(0)
 }
-func (this *Geom_Coordinate) ToString_impl() *java.String {
-	return java.Concat(jlit_55, java.StrOfDouble(this.x), jlit_47, java.StrOfDouble(this.y), jlit_47, java.StrOfDouble(this.GetZ()), jlit_48)
+func (this *Geom_Coordinate) ToString_impl() *javaruntime.String {
+	return javaruntime.Concat(jlit_55, javaruntime.StrOfDouble(this.x), jlit_47, javaruntime.StrOfDouble(this.y), jlit_47, javaruntime.StrOfDouble(this.GetZ()), jlit_48)
 }
 func (this *Geom_Coordinate) Clone() any {
 	var jret any
 	_ = jret
-	if jf := java.Try(func() int {
+	if jf := javaruntime.Try(func() int {
 		{
-			var coord *Geom_Coordinate = Geom_Coordinate_fromAny(java.ObjectImpl_Clone(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(this)))))
+			var coord *Geom_Coordinate = Geom_Coordinate_fromAny(javaruntime.ObjectImpl_Clone(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(this)))))
 			jret = Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(coord)))
 			return 1
 		}
 		return 0
 	}, func(jex any) (int, bool) {
-		if java.CloneNotSupportedException_isInstance(jex) {
-			var e *java.CloneNotSupportedException = java.CloneNotSupportedException_fromAny(jex)
+		if javaruntime.CloneNotSupportedException_isInstance(jex) {
+			var e *javaruntime.CloneNotSupportedException = javaruntime.CloneNotSupportedException_fromAny(jex)
 			_ = e
 			{
 				Util_Assert_shouldNeverReachHere_String(jlit_56)
@@ -277,7 +277,7 @@ func (this *Geom_Coordinate) Distance3D_Coordinate(c *Geom_Coordinate) float64 {
 	var dx float64 = (this.x - c.x)
 	var dy float64 = (this.y - c.y)
 	var dz float64 = (this.GetZ() - c.GetZ())
-	return java.Math_sqrt(((float64(dx*dx) + float64(dy*dy)) + float64(dz*dz)))
+	return javaruntime.Math_sqrt(((float64(dx*dx) + float64(dy*dy)) + float64(dz*dz)))
 }
 func (this *Geom_Coordinate) HashCode() int32 {
 	var result int32 = int32(17)
@@ -386,7 +386,7 @@ func (this *Geom_Coordinate) SetZ_double(a0 float64) {
 	}
 	this.SetZ_double_impl(a0)
 }
-func (this *Geom_Coordinate) ToString() *java.String {
+func (this *Geom_Coordinate) ToString() *javaruntime.String {
 	switch this.jkind_ {
 	case 61:
 		return (*Geom_CoordinateXY)(unsafe.Pointer(this)).ToString_impl()
@@ -447,7 +447,7 @@ func (this *Geom_Coordinate_DimensionalComparator) Geom_Coordinate_DimensionalCo
 	this.dimensionsToTest = int32(2)
 
 	if (dimensionsToTest != int32(2)) && (dimensionsToTest != int32(3)) {
-		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_57)))
+		panic(javaruntime.Ref(javaruntime.IllegalArgumentException_new_String(jlit_57)))
 	}
 	this.dimensionsToTest = dimensionsToTest
 }
@@ -458,13 +458,13 @@ func Geom_Coordinate_DimensionalComparator_compare(a float64, b float64) int32 {
 	if a > b {
 		return int32(1)
 	}
-	if java.Double_isNaN(a) {
-		if java.Double_isNaN(b) {
+	if javaruntime.Double_isNaN(a) {
+		if javaruntime.Double_isNaN(b) {
 			return int32(0)
 		}
 		return int32(-1)
 	}
-	if java.Double_isNaN(b) {
+	if javaruntime.Double_isNaN(b) {
 		return int32(1)
 	}
 	return int32(0)

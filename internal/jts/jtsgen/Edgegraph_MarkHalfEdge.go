@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -47,7 +47,7 @@ func Edgegraph_MarkHalfEdge_downcast(p *Edgegraph_HalfEdge) *Edgegraph_MarkHalfE
 		return nil
 	}
 	if p.jkind_ < 13 || p.jkind_ > 14 {
-		panic(java.ClassCastError(Edgegraph_HalfEdge_toAny(p), "org.locationtech.jts.edgegraph.MarkHalfEdge"))
+		panic(javaruntime.ClassCastError(Edgegraph_HalfEdge_toAny(p), "org.locationtech.jts.edgegraph.MarkHalfEdge"))
 	}
 	return (*Edgegraph_MarkHalfEdge)(unsafe.Pointer(p))
 }

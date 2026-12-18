@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -47,22 +47,22 @@ func OperationPredicate_RectangleIntersectsTest_downcast(p *Testjts_GeometryTest
 		return nil
 	}
 	if p.jkind_ < 288 || p.jkind_ > 288 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.predicate.RectangleIntersectsTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.predicate.RectangleIntersectsTest"))
 	}
 	return (*OperationPredicate_RectangleIntersectsTest)(unsafe.Pointer(p))
 }
-func OperationPredicate_RectangleIntersectsTest_new(name *java.String) *OperationPredicate_RectangleIntersectsTest {
+func OperationPredicate_RectangleIntersectsTest_new(name *javaruntime.String) *OperationPredicate_RectangleIntersectsTest {
 	this := &OperationPredicate_RectangleIntersectsTest{}
 	this.jkind_ = 288
 	this.JSetSelf(this)
 	this.OperationPredicate_RectangleIntersectsTest_init(name)
 	return this
 }
-func (this *OperationPredicate_RectangleIntersectsTest) OperationPredicate_RectangleIntersectsTest_init(name *java.String) {
+func (this *OperationPredicate_RectangleIntersectsTest) OperationPredicate_RectangleIntersectsTest_init(name *javaruntime.String) {
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *OperationPredicate_RectangleIntersectsTest) TestXYZM() {
-	var geomFact *Geom_GeometryFactory = Geom_GeometryFactory_new_CoordinateSequenceFactory(java.AnyTo[Geom_CoordinateSequenceFactory](java.Ref(GeomImpl_PackedCoordinateSequenceFactory_DOUBLE_FACTORY)))
+	var geomFact *Geom_GeometryFactory = Geom_GeometryFactory_new_CoordinateSequenceFactory(javaruntime.AnyTo[Geom_CoordinateSequenceFactory](javaruntime.Ref(GeomImpl_PackedCoordinateSequenceFactory_DOUBLE_FACTORY)))
 	var rdr *Io_WKTReader = Io_WKTReader_new_GeometryFactory(geomFact)
 	var rect *Geom_Polygon = Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(rdr.Read_String(jlit_1774))))
 	var line *Geom_Geometry = rdr.Read_String(jlit_4338)

@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.noding.snap.SnappingNoder
@@ -11,7 +11,7 @@ type NodingSnap_SnappingNoder struct {
 	jhash_        int32
 	snapIndex     *NodingSnap_SnappingPointIndex
 	snapTolerance float64
-	nodedResult   java.List
+	nodedResult   javaruntime.List
 }
 
 func (this *NodingSnap_SnappingNoder) JClass_NodingSnap_SnappingNoder() *NodingSnap_SnappingNoder {
@@ -49,27 +49,27 @@ func (this *NodingSnap_SnappingNoder) NodingSnap_SnappingNoder_init(snapToleranc
 	this.snapTolerance = snapTolerance
 	this.snapIndex = NodingSnap_SnappingPointIndex_new(snapTolerance)
 }
-func (this *NodingSnap_SnappingNoder) GetNodedSubstrings() java.Collection {
-	return java.AnyTo[java.Collection](this.nodedResult)
+func (this *NodingSnap_SnappingNoder) GetNodedSubstrings() javaruntime.Collection {
+	return javaruntime.AnyTo[javaruntime.Collection](this.nodedResult)
 }
-func (this *NodingSnap_SnappingNoder) ComputeNodes_Collection(inputSegStrings java.Collection) {
-	var snappedSS java.List = this.snapVertices_Collection(inputSegStrings)
-	this.nodedResult = java.AnyTo[java.List](this.snapIntersections_List(snappedSS))
+func (this *NodingSnap_SnappingNoder) ComputeNodes_Collection(inputSegStrings javaruntime.Collection) {
+	var snappedSS javaruntime.List = this.snapVertices_Collection(inputSegStrings)
+	this.nodedResult = javaruntime.AnyTo[javaruntime.List](this.snapIntersections_List(snappedSS))
 }
-func (this *NodingSnap_SnappingNoder) snapVertices_Collection(segStrings java.Collection) java.List {
+func (this *NodingSnap_SnappingNoder) snapVertices_Collection(segStrings javaruntime.Collection) javaruntime.List {
 	this.seedSnapIndex_Collection(segStrings)
-	var nodedStrings java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	var nodedStrings javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	for jt0 := segStrings.Iterator(); jt0.HasNext(); {
-		var ss Noding_SegmentString = java.AnyTo[Noding_SegmentString](jt0.Next())
-		nodedStrings.Add_Object(java.Ref(this.snapVertices_SegmentString(ss)))
+		var ss Noding_SegmentString = javaruntime.AnyTo[Noding_SegmentString](jt0.Next())
+		nodedStrings.Add_Object(javaruntime.Ref(this.snapVertices_SegmentString(ss)))
 	}
 	return nodedStrings
 }
-func (this *NodingSnap_SnappingNoder) seedSnapIndex_Collection(segStrings java.Collection) {
+func (this *NodingSnap_SnappingNoder) seedSnapIndex_Collection(segStrings javaruntime.Collection) {
 	var SEED_SIZE_FACTOR int32 = int32(100)
 	_ = SEED_SIZE_FACTOR
 	for jt0 := segStrings.Iterator(); jt0.HasNext(); {
-		var ss Noding_SegmentString = java.AnyTo[Noding_SegmentString](jt0.Next())
+		var ss Noding_SegmentString = javaruntime.AnyTo[Noding_SegmentString](jt0.Next())
 		var pts []*Geom_Coordinate = ss.GetCoordinates()
 		var numPtsToLoad int32 = (int32(len(pts)) / int32(100))
 		var rand float64 = float64(0.0)
@@ -77,7 +77,7 @@ func (this *NodingSnap_SnappingNoder) seedSnapIndex_Collection(segStrings java.C
 			var i int32 = int32(0)
 			for ; i < numPtsToLoad; i++ {
 				rand = Math_MathUtil_quasirandom_double(rand)
-				var index int32 = java.F2I((float64(float64(int32(len(pts))) * rand)))
+				var index int32 = javaruntime.F2I((float64(float64(int32(len(pts))) * rand)))
 				this.snapIndex.Snap_Coordinate(pts[index])
 			}
 		}
@@ -98,10 +98,10 @@ func (this *NodingSnap_SnappingNoder) snap_CoordinateArr(coords []*Geom_Coordina
 	}
 	return snapCoords.ToCoordinateArray()
 }
-func (this *NodingSnap_SnappingNoder) snapIntersections_List(inputSS java.List) java.Collection {
+func (this *NodingSnap_SnappingNoder) snapIntersections_List(inputSS javaruntime.List) javaruntime.Collection {
 	var intAdder *NodingSnap_SnappingIntersectionAdder = NodingSnap_SnappingIntersectionAdder_new(this.snapTolerance, this.snapIndex)
-	var noder *Noding_MCIndexNoder = Noding_MCIndexNoder_new_SegmentIntersector_double(java.AnyTo[Noding_SegmentIntersector](java.Ref(intAdder)), float64(float64(int32(2))*this.snapTolerance))
-	noder.ComputeNodes_Collection_impl(java.AnyTo[java.Collection](inputSS))
+	var noder *Noding_MCIndexNoder = Noding_MCIndexNoder_new_SegmentIntersector_double(javaruntime.AnyTo[Noding_SegmentIntersector](javaruntime.Ref(intAdder)), float64(float64(int32(2))*this.snapTolerance))
+	noder.ComputeNodes_Collection_impl(javaruntime.AnyTo[javaruntime.Collection](inputSS))
 	return noder.GetNodedSubstrings_impl()
 }
 func (this *NodingSnap_SnappingNoder) JIface_Noding_Noder() {}

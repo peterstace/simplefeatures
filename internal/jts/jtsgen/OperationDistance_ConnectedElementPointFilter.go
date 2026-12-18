@@ -3,14 +3,14 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
 // org.locationtech.jts.operation.distance.ConnectedElementPointFilter
 type OperationDistance_ConnectedElementPointFilter struct {
 	jhash_ int32
-	pts    java.List
+	pts    javaruntime.List
 }
 
 func (this *OperationDistance_ConnectedElementPointFilter) JClass_OperationDistance_ConnectedElementPointFilter() *OperationDistance_ConnectedElementPointFilter {
@@ -40,18 +40,18 @@ func OperationDistance_ConnectedElementPointFilter_isInstance(o any) bool {
 	})
 	return ok
 }
-func OperationDistance_ConnectedElementPointFilter_new(pts java.List) *OperationDistance_ConnectedElementPointFilter {
+func OperationDistance_ConnectedElementPointFilter_new(pts javaruntime.List) *OperationDistance_ConnectedElementPointFilter {
 	this := &OperationDistance_ConnectedElementPointFilter{}
 	this.OperationDistance_ConnectedElementPointFilter_init(pts)
 	return this
 }
-func (this *OperationDistance_ConnectedElementPointFilter) OperationDistance_ConnectedElementPointFilter_init(pts java.List) {
+func (this *OperationDistance_ConnectedElementPointFilter) OperationDistance_ConnectedElementPointFilter_init(pts javaruntime.List) {
 
 	this.pts = pts
 }
-func OperationDistance_ConnectedElementPointFilter_getCoordinates(geom *Geom_Geometry) java.List {
-	var pts java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
-	geom.Apply_GeometryFilter(java.AnyTo[Geom_GeometryFilter](java.Ref(OperationDistance_ConnectedElementPointFilter_new(pts))))
+func OperationDistance_ConnectedElementPointFilter_getCoordinates(geom *Geom_Geometry) javaruntime.List {
+	var pts javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
+	geom.Apply_GeometryFilter(javaruntime.AnyTo[Geom_GeometryFilter](javaruntime.Ref(OperationDistance_ConnectedElementPointFilter_new(pts))))
 	return pts
 }
 func (this *OperationDistance_ConnectedElementPointFilter) Filter_Geometry(geom *Geom_Geometry) {

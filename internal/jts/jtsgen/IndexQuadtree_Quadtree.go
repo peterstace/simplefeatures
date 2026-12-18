@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.index.quadtree.Quadtree
@@ -96,16 +96,16 @@ func (this *IndexQuadtree_Quadtree) Remove_Envelope_Object(itemEnv *Geom_Envelop
 	var posEnv *Geom_Envelope = IndexQuadtree_Quadtree_ensureExtent(itemEnv, this.minExtent)
 	return this.root.Remove_Envelope_Object(posEnv, item)
 }
-func (this *IndexQuadtree_Quadtree) Query_Envelope(searchEnv *Geom_Envelope) java.List {
+func (this *IndexQuadtree_Quadtree) Query_Envelope(searchEnv *Geom_Envelope) javaruntime.List {
 	var visitor *Index_ArrayListVisitor = Index_ArrayListVisitor_new()
-	this.Query_Envelope_ItemVisitor(searchEnv, java.AnyTo[Index_ItemVisitor](java.Ref(visitor)))
-	return java.AnyTo[java.List](java.Ref(visitor.GetItems()))
+	this.Query_Envelope_ItemVisitor(searchEnv, javaruntime.AnyTo[Index_ItemVisitor](javaruntime.Ref(visitor)))
+	return javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(visitor.GetItems()))
 }
 func (this *IndexQuadtree_Quadtree) Query_Envelope_ItemVisitor(searchEnv *Geom_Envelope, visitor Index_ItemVisitor) {
 	this.root.Visit_Envelope_ItemVisitor(searchEnv, visitor)
 }
-func (this *IndexQuadtree_Quadtree) QueryAll() java.List {
-	var foundItems java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+func (this *IndexQuadtree_Quadtree) QueryAll() javaruntime.List {
+	var foundItems javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	this.root.AddAllItems_List(foundItems)
 	return foundItems
 }

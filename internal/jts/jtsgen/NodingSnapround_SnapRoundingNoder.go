@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.noding.snapround.SnapRoundingNoder
@@ -11,7 +11,7 @@ type NodingSnapround_SnapRoundingNoder struct {
 	jhash_        int32
 	pm            *Geom_PrecisionModel
 	pixelIndex    *NodingSnapround_HotPixelIndex
-	snappedResult java.List
+	snappedResult javaruntime.List
 }
 
 func (this *NodingSnapround_SnapRoundingNoder) JClass_NodingSnapround_SnapRoundingNoder() *NodingSnapround_SnapRoundingNoder {
@@ -52,30 +52,30 @@ func (this *NodingSnapround_SnapRoundingNoder) NodingSnapround_SnapRoundingNoder
 	this.pm = pm
 	this.pixelIndex = NodingSnapround_HotPixelIndex_new(pm)
 }
-func (this *NodingSnapround_SnapRoundingNoder) GetNodedSubstrings() java.Collection {
-	return java.AnyTo[java.Collection](Noding_NodedSegmentString_getNodedSubstrings_Collection(java.AnyTo[java.Collection](this.snappedResult)))
+func (this *NodingSnapround_SnapRoundingNoder) GetNodedSubstrings() javaruntime.Collection {
+	return javaruntime.AnyTo[javaruntime.Collection](Noding_NodedSegmentString_getNodedSubstrings_Collection(javaruntime.AnyTo[javaruntime.Collection](this.snappedResult)))
 }
-func (this *NodingSnapround_SnapRoundingNoder) ComputeNodes_Collection(inputSegmentStrings java.Collection) {
+func (this *NodingSnapround_SnapRoundingNoder) ComputeNodes_Collection(inputSegmentStrings javaruntime.Collection) {
 	this.snappedResult = this.snapRound_Collection(inputSegmentStrings)
 }
-func (this *NodingSnapround_SnapRoundingNoder) snapRound_Collection(segStrings java.Collection) java.List {
+func (this *NodingSnapround_SnapRoundingNoder) snapRound_Collection(segStrings javaruntime.Collection) javaruntime.List {
 	this.addIntersectionPixels_Collection(segStrings)
 	this.addVertexPixels_Collection(segStrings)
-	var snapped java.List = this.computeSnaps_Collection(segStrings)
+	var snapped javaruntime.List = this.computeSnaps_Collection(segStrings)
 	return snapped
 }
-func (this *NodingSnapround_SnapRoundingNoder) addIntersectionPixels_Collection(segStrings java.Collection) {
+func (this *NodingSnapround_SnapRoundingNoder) addIntersectionPixels_Collection(segStrings javaruntime.Collection) {
 	var snapGridSize float64 = (float64(1.0) / this.pm.GetScale())
 	var nearnessTol float64 = (snapGridSize / float64(int32(100)))
 	var intAdder *NodingSnapround_SnapRoundingIntersectionAdder = NodingSnapround_SnapRoundingIntersectionAdder_new(nearnessTol)
-	var noder *Noding_MCIndexNoder = Noding_MCIndexNoder_new_SegmentIntersector_double(java.AnyTo[Noding_SegmentIntersector](java.Ref(intAdder)), nearnessTol)
+	var noder *Noding_MCIndexNoder = Noding_MCIndexNoder_new_SegmentIntersector_double(javaruntime.AnyTo[Noding_SegmentIntersector](javaruntime.Ref(intAdder)), nearnessTol)
 	noder.ComputeNodes_Collection_impl(segStrings)
-	var intPts java.List = intAdder.GetIntersections()
+	var intPts javaruntime.List = intAdder.GetIntersections()
 	this.pixelIndex.AddNodes_List(intPts)
 }
-func (this *NodingSnapround_SnapRoundingNoder) addVertexPixels_Collection(segStrings java.Collection) {
+func (this *NodingSnapround_SnapRoundingNoder) addVertexPixels_Collection(segStrings javaruntime.Collection) {
 	for jt0 := segStrings.Iterator(); jt0.HasNext(); {
-		var nss Noding_SegmentString = java.AnyTo[Noding_SegmentString](jt0.Next())
+		var nss Noding_SegmentString = javaruntime.AnyTo[Noding_SegmentString](jt0.Next())
 		var pts []*Geom_Coordinate = nss.GetCoordinates()
 		this.pixelIndex.Add_CoordinateArr(pts)
 	}
@@ -95,13 +95,13 @@ func (this *NodingSnapround_SnapRoundingNoder) round_CoordinateArr(pts []*Geom_C
 	}
 	return roundPts.ToCoordinateArray()
 }
-func (this *NodingSnapround_SnapRoundingNoder) computeSnaps_Collection(segStrings java.Collection) java.List {
-	var snapped java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+func (this *NodingSnapround_SnapRoundingNoder) computeSnaps_Collection(segStrings javaruntime.Collection) javaruntime.List {
+	var snapped javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	for jt0 := segStrings.Iterator(); jt0.HasNext(); {
 		var ss *Noding_NodedSegmentString = Noding_NodedSegmentString_fromAny(jt0.Next())
 		var snappedSS *Noding_NodedSegmentString = this.computeSegmentSnaps_NodedSegmentString(ss)
 		if snappedSS != nil {
-			snapped.Add_Object(java.Ref(snappedSS))
+			snapped.Add_Object(javaruntime.Ref(snappedSS))
 		}
 	}
 	for jt1 := snapped.Iterator(); jt1.HasNext(); {
@@ -135,7 +135,7 @@ func (this *NodingSnapround_SnapRoundingNoder) computeSegmentSnaps_NodedSegmentS
 	return snapSS
 }
 func (this *NodingSnapround_SnapRoundingNoder) snapSegment_Coordinate_Coordinate_NodedSegmentString_int(p0 *Geom_Coordinate, p1 *Geom_Coordinate, ss *Noding_NodedSegmentString, segIndex int32) {
-	this.pixelIndex.Query_Coordinate_Coordinate_KdNodeVisitor(p0, p1, java.AnyTo[IndexKdtree_KdNodeVisitor](java.Ref(NodingSnapround_SnapRoundingNoder_1_new(this, p0, p1, ss, segIndex))))
+	this.pixelIndex.Query_Coordinate_Coordinate_KdNodeVisitor(p0, p1, javaruntime.AnyTo[IndexKdtree_KdNodeVisitor](javaruntime.Ref(NodingSnapround_SnapRoundingNoder_1_new(this, p0, p1, ss, segIndex))))
 }
 func (this *NodingSnapround_SnapRoundingNoder) addVertexNodeSnaps_NodedSegmentString(ss *Noding_NodedSegmentString) {
 	var pts []*Geom_Coordinate = ss.GetCoordinates()
@@ -148,7 +148,7 @@ func (this *NodingSnapround_SnapRoundingNoder) addVertexNodeSnaps_NodedSegmentSt
 	}
 }
 func (this *NodingSnapround_SnapRoundingNoder) snapVertexNode_Coordinate_NodedSegmentString_int(p0 *Geom_Coordinate, ss *Noding_NodedSegmentString, segIndex int32) {
-	this.pixelIndex.Query_Coordinate_Coordinate_KdNodeVisitor(p0, p0, java.AnyTo[IndexKdtree_KdNodeVisitor](java.Ref(NodingSnapround_SnapRoundingNoder_2_new(this, p0, ss, segIndex))))
+	this.pixelIndex.Query_Coordinate_Coordinate_KdNodeVisitor(p0, p0, javaruntime.AnyTo[IndexKdtree_KdNodeVisitor](javaruntime.Ref(NodingSnapround_SnapRoundingNoder_2_new(this, p0, ss, segIndex))))
 }
 func (this *NodingSnapround_SnapRoundingNoder) JIface_Noding_Noder() {}
 

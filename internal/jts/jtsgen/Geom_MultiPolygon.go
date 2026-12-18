@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -33,7 +33,7 @@ func Geom_MultiPolygon_downcast(p *Geom_Geometry) *Geom_MultiPolygon {
 		return nil
 	}
 	if p.jkind_ < 68 || p.jkind_ > 68 {
-		panic(java.ClassCastError(Geom_Geometry_toAny(p), "org.locationtech.jts.geom.MultiPolygon"))
+		panic(javaruntime.ClassCastError(Geom_Geometry_toAny(p), "org.locationtech.jts.geom.MultiPolygon"))
 	}
 	return (*Geom_MultiPolygon)(unsafe.Pointer(p))
 }
@@ -56,7 +56,7 @@ func Geom_MultiPolygon_new_PolygonArr_GeometryFactory(polygons []*Geom_Polygon, 
 	return this
 }
 func (this *Geom_MultiPolygon) Geom_MultiPolygon_init_PolygonArr_GeometryFactory(polygons []*Geom_Polygon, factory *Geom_GeometryFactory) {
-	this.Geom_GeometryCollection.Geom_GeometryCollection_init_GeometryArr_GeometryFactory(java.SliceCast[*Geom_Geometry](polygons), factory)
+	this.Geom_GeometryCollection.Geom_GeometryCollection_init_GeometryArr_GeometryFactory(javaruntime.SliceCast[*Geom_Geometry](polygons), factory)
 }
 func (this *Geom_MultiPolygon) GetDimension_impl() int32 {
 	return int32(2)
@@ -67,14 +67,14 @@ func (this *Geom_MultiPolygon) HasDimension_int_impl(dim int32) bool {
 func (this *Geom_MultiPolygon) GetBoundaryDimension_impl() int32 {
 	return int32(1)
 }
-func (this *Geom_MultiPolygon) GetGeometryType_impl() *java.String {
+func (this *Geom_MultiPolygon) GetGeometryType_impl() *javaruntime.String {
 	return jlit_73
 }
 func (this *Geom_MultiPolygon) GetBoundary_impl() *Geom_Geometry {
 	if this.IsEmpty_impl() {
 		return (*Geom_Geometry)(unsafe.Pointer(this.GetFactory().CreateMultiLineString()))
 	}
-	var allRings *java.ArrayList = java.ArrayList_new()
+	var allRings *javaruntime.ArrayList = javaruntime.ArrayList_new()
 	{
 		var i int32 = int32(0)
 		for ; i < int32(len(this.geometries)); i++ {
@@ -89,7 +89,7 @@ func (this *Geom_MultiPolygon) GetBoundary_impl() *Geom_Geometry {
 		}
 	}
 	var allRingsArray []*Geom_LineString = make([]*Geom_LineString, allRings.Size())
-	return (*Geom_Geometry)(unsafe.Pointer(this.GetFactory().CreateMultiLineString_LineStringArr(java.AnyTo[[]*Geom_LineString](allRings.ToArray_ObjectArr(java.ArrRef(allRingsArray))))))
+	return (*Geom_Geometry)(unsafe.Pointer(this.GetFactory().CreateMultiLineString_LineStringArr(javaruntime.AnyTo[[]*Geom_LineString](allRings.ToArray_ObjectArr(javaruntime.ArrRef(allRingsArray))))))
 }
 func (this *Geom_MultiPolygon) EqualsExact_Geometry_double_impl(other *Geom_Geometry, tolerance float64) bool {
 	if !this.IsEquivalentClass_Geometry_impl(other) {

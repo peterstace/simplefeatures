@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -11,8 +11,8 @@ import (
 type Planargraph_PlanarGraph struct {
 	jkind_   int32
 	jhash_   int32
-	edges    java.Set
-	dirEdges java.Set
+	edges    javaruntime.Set
+	dirEdges javaruntime.Set
 	nodeMap  *Planargraph_NodeMap
 }
 
@@ -45,7 +45,7 @@ func Planargraph_PlanarGraph_downcast(p *Planargraph_PlanarGraph) *Planargraph_P
 		return nil
 	}
 	if p.jkind_ < 177 || p.jkind_ > 179 {
-		panic(java.ClassCastError(Planargraph_PlanarGraph_toAny(p), "org.locationtech.jts.planargraph.PlanarGraph"))
+		panic(javaruntime.ClassCastError(Planargraph_PlanarGraph_toAny(p), "org.locationtech.jts.planargraph.PlanarGraph"))
 	}
 	return (*Planargraph_PlanarGraph)(unsafe.Pointer(p))
 }
@@ -63,8 +63,8 @@ func Planargraph_PlanarGraph_toAny(p *Planargraph_PlanarGraph) any {
 	panic("jts: bad kind")
 }
 func (this *Planargraph_PlanarGraph) Planargraph_PlanarGraph_init() {
-	this.edges = java.AnyTo[java.Set](java.Ref(java.HashSet_new()))
-	this.dirEdges = java.AnyTo[java.Set](java.Ref(java.HashSet_new()))
+	this.edges = javaruntime.AnyTo[javaruntime.Set](javaruntime.Ref(javaruntime.HashSet_new()))
+	this.dirEdges = javaruntime.AnyTo[javaruntime.Set](javaruntime.Ref(javaruntime.HashSet_new()))
 	this.nodeMap = Planargraph_NodeMap_new()
 
 }
@@ -82,7 +82,7 @@ func (this *Planargraph_PlanarGraph) Add_Edge(edge *Planargraph_Edge) {
 func (this *Planargraph_PlanarGraph) Add_DirectedEdge(dirEdge *Planargraph_DirectedEdge) {
 	this.dirEdges.Add_Object(Planargraph_GraphComponent_toAny((*Planargraph_GraphComponent)(unsafe.Pointer(dirEdge))))
 }
-func (this *Planargraph_PlanarGraph) NodeIterator() java.Iterator {
+func (this *Planargraph_PlanarGraph) NodeIterator() javaruntime.Iterator {
 	return this.nodeMap.Iterator()
 }
 func (this *Planargraph_PlanarGraph) Contains_Edge(e *Planargraph_Edge) bool {
@@ -91,17 +91,17 @@ func (this *Planargraph_PlanarGraph) Contains_Edge(e *Planargraph_Edge) bool {
 func (this *Planargraph_PlanarGraph) Contains_DirectedEdge(de *Planargraph_DirectedEdge) bool {
 	return this.dirEdges.Contains_Object(Planargraph_GraphComponent_toAny((*Planargraph_GraphComponent)(unsafe.Pointer(de))))
 }
-func (this *Planargraph_PlanarGraph) GetNodes() java.Collection {
+func (this *Planargraph_PlanarGraph) GetNodes() javaruntime.Collection {
 	return this.nodeMap.Values()
 }
-func (this *Planargraph_PlanarGraph) DirEdgeIterator() java.Iterator {
+func (this *Planargraph_PlanarGraph) DirEdgeIterator() javaruntime.Iterator {
 	return this.dirEdges.Iterator()
 }
-func (this *Planargraph_PlanarGraph) EdgeIterator() java.Iterator {
+func (this *Planargraph_PlanarGraph) EdgeIterator() javaruntime.Iterator {
 	return this.edges.Iterator()
 }
-func (this *Planargraph_PlanarGraph) GetEdges() java.Collection {
-	return java.AnyTo[java.Collection](this.edges)
+func (this *Planargraph_PlanarGraph) GetEdges() javaruntime.Collection {
+	return javaruntime.AnyTo[javaruntime.Collection](this.edges)
 }
 func (this *Planargraph_PlanarGraph) Remove_Edge(edge *Planargraph_Edge) {
 	this.Remove_DirectedEdge(edge.GetDirEdge_int(int32(0)))
@@ -119,9 +119,9 @@ func (this *Planargraph_PlanarGraph) Remove_DirectedEdge(de *Planargraph_Directe
 	this.dirEdges.Remove_Object(Planargraph_GraphComponent_toAny((*Planargraph_GraphComponent)(unsafe.Pointer(de))))
 }
 func (this *Planargraph_PlanarGraph) Remove_Node(node *Planargraph_Node) {
-	var outEdges java.List = node.GetOutEdges().GetEdges()
+	var outEdges javaruntime.List = node.GetOutEdges().GetEdges()
 	{
-		var i java.Iterator = outEdges.Iterator()
+		var i javaruntime.Iterator = outEdges.Iterator()
 		for i.HasNext() {
 			var de *Planargraph_DirectedEdge = Planargraph_DirectedEdge_fromAny(i.Next())
 			var sym *Planargraph_DirectedEdge = de.GetSym()
@@ -138,10 +138,10 @@ func (this *Planargraph_PlanarGraph) Remove_Node(node *Planargraph_Node) {
 	this.nodeMap.Remove_Coordinate(node.GetCoordinate())
 	node.Remove()
 }
-func (this *Planargraph_PlanarGraph) FindNodesOfDegree_int(degree int32) java.List {
-	var nodesFound java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+func (this *Planargraph_PlanarGraph) FindNodesOfDegree_int(degree int32) javaruntime.List {
+	var nodesFound javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	{
-		var i java.Iterator = this.NodeIterator()
+		var i javaruntime.Iterator = this.NodeIterator()
 		for i.HasNext() {
 			var node *Planargraph_Node = Planargraph_Node_fromAny(i.Next())
 			if node.GetDegree() == degree {

@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -12,7 +12,7 @@ type OperationOverlayng_OverlayLabeller struct {
 	jhash_        int32
 	graph         *OperationOverlayng_OverlayGraph
 	inputGeometry *OperationOverlayng_InputGeometry
-	edges         java.Collection
+	edges         javaruntime.Collection
 }
 
 func (this *OperationOverlayng_OverlayLabeller) JClass_OperationOverlayng_OverlayLabeller() *OperationOverlayng_OverlayLabeller {
@@ -63,7 +63,7 @@ func OperationOverlayng_OverlayLabeller_findPropagationStartEdge(nodeEdge *Opera
 	}
 	return nil
 }
-func OperationOverlayng_OverlayLabeller_propagateLinearLocationAtNode(eNode *OperationOverlayng_OverlayEdge, geomIndex int32, isInputLine bool, edgeStack java.Deque) {
+func OperationOverlayng_OverlayLabeller_propagateLinearLocationAtNode(eNode *OperationOverlayng_OverlayEdge, geomIndex int32, isInputLine bool, edgeStack javaruntime.Deque) {
 	var lineLoc int32 = eNode.GetLabel().GetLineLocation_int(geomIndex)
 	if isInputLine && (lineLoc != int32(2)) {
 		return
@@ -78,8 +78,8 @@ func OperationOverlayng_OverlayLabeller_propagateLinearLocationAtNode(eNode *Ope
 		e = e.ONextOE()
 	}
 }
-func OperationOverlayng_OverlayLabeller_findLinearEdgesWithLocation(edges java.Collection, geomIndex int32) java.List {
-	var linearEdges java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+func OperationOverlayng_OverlayLabeller_findLinearEdgesWithLocation(edges javaruntime.Collection, geomIndex int32) javaruntime.List {
+	var linearEdges javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	for jt0 := edges.Iterator(); jt0.HasNext(); {
 		var edge *OperationOverlayng_OverlayEdge = OperationOverlayng_OverlayEdge_fromAny(jt0.Next())
 		var lbl *OperationOverlayng_OverlayLabel = edge.GetLabel()
@@ -89,13 +89,13 @@ func OperationOverlayng_OverlayLabeller_findLinearEdgesWithLocation(edges java.C
 	}
 	return linearEdges
 }
-func OperationOverlayng_OverlayLabeller_toString(nodeEdge *OperationOverlayng_OverlayEdge) *java.String {
+func OperationOverlayng_OverlayLabeller_toString(nodeEdge *OperationOverlayng_OverlayEdge) *javaruntime.String {
 	var orig *Geom_Coordinate = nodeEdge.Orig()
-	var sb *java.StringBuilder = java.StringBuilder_new()
-	sb.Append_String(java.Concat(jlit_49, Io_WKTWriter_format_Coordinate(orig), jlit_50))
+	var sb *javaruntime.StringBuilder = javaruntime.StringBuilder_new()
+	sb.Append_String(javaruntime.Concat(jlit_49, Io_WKTWriter_format_Coordinate(orig), jlit_50))
 	var e *OperationOverlayng_OverlayEdge = nodeEdge
 	for jfirst := true; jfirst || (unsafe.Pointer(e) != unsafe.Pointer(nodeEdge)); jfirst = false {
-		sb.Append_String(java.Concat(jlit_51, java.StrOfObject(Edgegraph_HalfEdge_toAny((*Edgegraph_HalfEdge)(unsafe.Pointer(e))))))
+		sb.Append_String(javaruntime.Concat(jlit_51, javaruntime.StrOfObject(Edgegraph_HalfEdge_toAny((*Edgegraph_HalfEdge)(unsafe.Pointer(e))))))
 		if e.IsResultLinked() {
 			sb.Append_String(jlit_335)
 			sb.Append_Object(Edgegraph_HalfEdge_toAny((*Edgegraph_HalfEdge)(unsafe.Pointer(e.NextResult()))))
@@ -106,14 +106,14 @@ func OperationOverlayng_OverlayLabeller_toString(nodeEdge *OperationOverlayng_Ov
 	return sb.ToString()
 }
 func (this *OperationOverlayng_OverlayLabeller) ComputeLabelling() {
-	var nodes java.Collection = this.graph.GetNodeEdges()
+	var nodes javaruntime.Collection = this.graph.GetNodeEdges()
 	this.labelAreaNodeEdges_Collection(nodes)
 	this.labelConnectedLinearEdges()
 	this.labelCollapsedEdges()
 	this.labelConnectedLinearEdges()
 	this.labelDisconnectedEdges()
 }
-func (this *OperationOverlayng_OverlayLabeller) labelAreaNodeEdges_Collection(nodes java.Collection) {
+func (this *OperationOverlayng_OverlayLabeller) labelAreaNodeEdges_Collection(nodes javaruntime.Collection) {
 	for jt0 := nodes.Iterator(); jt0.HasNext(); {
 		var nodeEdge *OperationOverlayng_OverlayEdge = OperationOverlayng_OverlayEdge_fromAny(jt0.Next())
 		this.PropagateAreaLocations_OverlayEdge_int(nodeEdge, int32(0))
@@ -143,11 +143,11 @@ func (this *OperationOverlayng_OverlayLabeller) PropagateAreaLocations_OverlayEd
 			Util_Assert_isTrue_boolean(label.HasSides_int(geomIndex))
 			var locRight int32 = e.GetLocation_int_int(geomIndex, int32(2))
 			if locRight != currLoc {
-				panic(java.Ref(Geom_TopologyException_new_String_Coordinate(java.Concat(jlit_336, java.StrOfInt(int32(geomIndex))), e.GetCoordinate())))
+				panic(javaruntime.Ref(Geom_TopologyException_new_String_Coordinate(javaruntime.Concat(jlit_336, javaruntime.StrOfInt(int32(geomIndex))), e.GetCoordinate())))
 			}
 			var locLeft int32 = e.GetLocation_int_int(geomIndex, int32(1))
 			if locLeft == int32(-1) {
-				Util_Assert_shouldNeverReachHere_String(java.Concat(jlit_337, java.StrOfObject(Edgegraph_HalfEdge_toAny((*Edgegraph_HalfEdge)(unsafe.Pointer(e))))))
+				Util_Assert_shouldNeverReachHere_String(javaruntime.Concat(jlit_337, javaruntime.StrOfObject(Edgegraph_HalfEdge_toAny((*Edgegraph_HalfEdge)(unsafe.Pointer(e))))))
 			}
 			currLoc = locLeft
 		}
@@ -179,11 +179,11 @@ func (this *OperationOverlayng_OverlayLabeller) labelConnectedLinearEdges() {
 	}
 }
 func (this *OperationOverlayng_OverlayLabeller) propagateLinearLocations_int(geomIndex int32) {
-	var linearEdges java.List = OperationOverlayng_OverlayLabeller_findLinearEdgesWithLocation(this.edges, geomIndex)
+	var linearEdges javaruntime.List = OperationOverlayng_OverlayLabeller_findLinearEdgesWithLocation(this.edges, geomIndex)
 	if linearEdges.Size() <= int32(0) {
 		return
 	}
-	var edgeStack java.Deque = java.AnyTo[java.Deque](java.Ref(java.ArrayDeque_new_Collection(java.AnyTo[java.Collection](linearEdges))))
+	var edgeStack javaruntime.Deque = javaruntime.AnyTo[javaruntime.Deque](javaruntime.Ref(javaruntime.ArrayDeque_new_Collection(javaruntime.AnyTo[javaruntime.Collection](linearEdges))))
 	var isInputLine bool = this.inputGeometry.IsLine_int(geomIndex)
 	for !edgeStack.IsEmpty() {
 		var lineEdge *OperationOverlayng_OverlayEdge = OperationOverlayng_OverlayEdge_fromAny(edgeStack.RemoveFirst())

@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -47,24 +47,24 @@ func TriangulateTri_TriTest_downcast(p *Testjts_GeometryTestCase) *TriangulateTr
 		return nil
 	}
 	if p.jkind_ < 320 || p.jkind_ > 320 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.triangulate.tri.TriTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.triangulate.tri.TriTest"))
 	}
 	return (*TriangulateTri_TriTest)(unsafe.Pointer(p))
 }
 
-var TriangulateTri_TriTest_triCentre *TriangulateTri_Tri = java.StaticInit(func() *TriangulateTri_Tri { return TriangulateTri_TriTest_createSimpleTriangulation() })
+var TriangulateTri_TriTest_triCentre *TriangulateTri_Tri = javaruntime.StaticInit(func() *TriangulateTri_Tri { return TriangulateTri_TriTest_createSimpleTriangulation() })
 var TriangulateTri_TriTest_tri0 *TriangulateTri_Tri
 var TriangulateTri_TriTest_tri1 *TriangulateTri_Tri
 var TriangulateTri_TriTest_tri2 *TriangulateTri_Tri
 
-func TriangulateTri_TriTest_new(name *java.String) *TriangulateTri_TriTest {
+func TriangulateTri_TriTest_new(name *javaruntime.String) *TriangulateTri_TriTest {
 	this := &TriangulateTri_TriTest{}
 	this.jkind_ = 320
 	this.JSetSelf(this)
 	this.TriangulateTri_TriTest_init(name)
 	return this
 }
-func (this *TriangulateTri_TriTest) TriangulateTri_TriTest_init(name *java.String) {
+func (this *TriangulateTri_TriTest) TriangulateTri_TriTest_init(name *javaruntime.String) {
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func TriangulateTri_TriTest_tri(x0 float64, y0 float64, x1 float64, y1 float64, x2 float64, y2 float64) *TriangulateTri_Tri {
@@ -81,7 +81,7 @@ func TriangulateTri_TriTest_createSimpleTriangulation() *TriangulateTri_Tri {
 	return tri
 }
 func TriangulateTri_TriTest_build(tri []*TriangulateTri_Tri) {
-	var triList java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	var triList javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	{
 		var i int32 = int32(0)
 		for ; i < int32(len(tri)); i++ {

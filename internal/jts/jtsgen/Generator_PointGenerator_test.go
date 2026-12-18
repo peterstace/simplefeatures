@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -46,7 +46,7 @@ func Generator_PointGenerator_downcast(p *Generator_GeometryGenerator) *Generato
 		return nil
 	}
 	if p.jkind_ < 20 || p.jkind_ > 20 {
-		panic(java.ClassCastError(Generator_GeometryGenerator_toAny(p), "org.locationtech.jts.generator.PointGenerator"))
+		panic(javaruntime.ClassCastError(Generator_GeometryGenerator_toAny(p), "org.locationtech.jts.generator.PointGenerator"))
 	}
 	return (*Generator_PointGenerator)(unsafe.Pointer(p))
 }
@@ -61,10 +61,10 @@ func (this *Generator_PointGenerator) Generator_PointGenerator_init() {
 }
 func (this *Generator_PointGenerator) Create_impl() *Geom_Geometry {
 	if this.geometryFactory == nil {
-		panic(java.Ref(java.NullPointerException_new_String(jlit_1551)))
+		panic(javaruntime.Ref(javaruntime.NullPointerException_new_String(jlit_1551)))
 	}
 	if (this.boundingBox == nil) || this.boundingBox.IsNull() {
-		panic(java.Ref(java.NullPointerException_new_String(jlit_1552)))
+		panic(javaruntime.Ref(javaruntime.NullPointerException_new_String(jlit_1552)))
 	}
 	var p *Geom_Point = this.geometryFactory.ToGeometry_Envelope(this.boundingBox).GetCentroid()
 	this.geometryFactory.GetPrecisionModel().MakePrecise_Coordinate(p.GetCoordinate_impl())

@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -38,21 +38,21 @@ func Geom_TriangleTest_downcast(p *Testjts_GeometryTestCase) *Geom_TriangleTest 
 		return nil
 	}
 	if p.jkind_ < 245 || p.jkind_ > 245 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.geom.TriangleTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.geom.TriangleTest"))
 	}
 	return (*Geom_TriangleTest)(unsafe.Pointer(p))
 }
 
 const Geom_TriangleTest_TOLERANCE float64 = float64(1.0e-5)
 
-func Geom_TriangleTest_new(name *java.String) *Geom_TriangleTest {
+func Geom_TriangleTest_new(name *javaruntime.String) *Geom_TriangleTest {
 	this := &Geom_TriangleTest{}
 	this.jkind_ = 245
 	this.JSetSelf(this)
 	this.Geom_TriangleTest_init(name)
 	return this
 }
-func (this *Geom_TriangleTest) Geom_TriangleTest_init(name *java.String) {
+func (this *Geom_TriangleTest) Geom_TriangleTest_init(name *javaruntime.String) {
 	this.precisionModel = Geom_PrecisionModel_new()
 	this.geometryFactory = Geom_GeometryFactory_new_PrecisionModel_int(this.precisionModel, int32(0))
 	this.reader = Io_WKTReader_new_GeometryFactory(this.geometryFactory)
@@ -63,7 +63,7 @@ func (this *Geom_TriangleTest) TestInterpolateZ() {
 	this.CheckInterpolateZ_String_Coordinate_double(jlit_2002, Geom_Coordinate_new_double_double(float64(1.2), float64(1.2)), float64(int32(2)))
 	this.CheckInterpolateZ_String_Coordinate_double(jlit_2002, Geom_Coordinate_new_double_double(float64(int32(0)), float64(int32(0))), float64(int32(-10)))
 }
-func (this *Geom_TriangleTest) CheckInterpolateZ_String_Coordinate_double(wkt *java.String, p *Geom_Coordinate, expectedValue float64) {
+func (this *Geom_TriangleTest) CheckInterpolateZ_String_Coordinate_double(wkt *javaruntime.String, p *Geom_Coordinate, expectedValue float64) {
 	var g *Geom_Geometry = this.reader.Read_String(wkt)
 	var pt []*Geom_Coordinate = g.GetCoordinates()
 	var t_ *Geom_Triangle = Geom_Triangle_new(pt[int32(0)], pt[int32(1)], pt[int32(2)])
@@ -74,7 +74,7 @@ func (this *Geom_TriangleTest) TestArea3D() {
 	this.CheckArea3D_String_double(jlit_2003, float64(7071.067811865475))
 	this.CheckArea3D_String_double(jlit_2004, float64(7071.067811865475))
 }
-func (this *Geom_TriangleTest) CheckArea3D_String_double(wkt *java.String, expectedValue float64) {
+func (this *Geom_TriangleTest) CheckArea3D_String_double(wkt *javaruntime.String, expectedValue float64) {
 	var g *Geom_Geometry = this.reader.Read_String(wkt)
 	var pt []*Geom_Coordinate = g.GetCoordinates()
 	var t_ *Geom_Triangle = Geom_Triangle_new(pt[int32(0)], pt[int32(1)], pt[int32(2)])
@@ -87,21 +87,21 @@ func (this *Geom_TriangleTest) TestArea() {
 	this.CheckArea_String_double(jlit_2007, float64(int32(0)))
 	this.CheckArea_String_double(jlit_2008, float64(int32(0)))
 }
-func (this *Geom_TriangleTest) CheckArea_String_double(wkt *java.String, expectedValue float64) {
+func (this *Geom_TriangleTest) CheckArea_String_double(wkt *javaruntime.String, expectedValue float64) {
 	var g *Geom_Geometry = this.reader.Read_String(wkt)
 	var pt []*Geom_Coordinate = g.GetCoordinates()
 	var t_ *Geom_Triangle = Geom_Triangle_new(pt[int32(0)], pt[int32(1)], pt[int32(2)])
 	var signedArea float64 = t_.SignedArea()
 	junit.TestCase_assertEquals_double_double_double(expectedValue, signedArea, float64(1.0e-5))
 	var area float64 = t_.Area()
-	junit.TestCase_assertEquals_double_double_double(java.Math_abs_double(expectedValue), area, float64(1.0e-5))
+	junit.TestCase_assertEquals_double_double_double(javaruntime.Math_abs_double(expectedValue), area, float64(1.0e-5))
 }
 func (this *Geom_TriangleTest) TestAcute() {
 	this.CheckAcute_String_boolean(jlit_2005, false)
 	this.CheckAcute_String_boolean(jlit_2006, false)
 	this.CheckAcute_String_boolean(jlit_2009, true)
 }
-func (this *Geom_TriangleTest) CheckAcute_String_boolean(wkt *java.String, expectedValue bool) {
+func (this *Geom_TriangleTest) CheckAcute_String_boolean(wkt *javaruntime.String, expectedValue bool) {
 	var g *Geom_Geometry = this.reader.Read_String(wkt)
 	var pt []*Geom_Coordinate = g.GetCoordinates()
 	var t_ *Geom_Triangle = Geom_Triangle_new(pt[int32(0)], pt[int32(1)], pt[int32(2)])
@@ -129,7 +129,7 @@ func (this *Geom_TriangleTest) TestInCentre() {
 	this.CheckInCentre_String_Coordinate(jlit_2009, Geom_Coordinate_new_double_double(float64(14.999999999999998), float64(13.090169943749475)))
 	this.CheckInCentre_String_Coordinate(jlit_2010, Geom_Coordinate_new_double_double(float64(19.63104841334295), float64(11.56290400148567)))
 }
-func (this *Geom_TriangleTest) CheckCentroid_String_Coordinate(wkt *java.String, expectedValue *Geom_Coordinate) {
+func (this *Geom_TriangleTest) CheckCentroid_String_Coordinate(wkt *javaruntime.String, expectedValue *Geom_Coordinate) {
 	var g *Geom_Geometry = this.reader.Read_String(wkt)
 	var pt []*Geom_Coordinate = g.GetCoordinates()
 	var centroid *Geom_Coordinate = Geom_Triangle_centroid(pt[int32(0)], pt[int32(1)], pt[int32(2)])
@@ -138,7 +138,7 @@ func (this *Geom_TriangleTest) CheckCentroid_String_Coordinate(wkt *java.String,
 	centroid = t_.Centroid()
 	junit.TestCase_assertEquals_String_String(expectedValue.ToString(), centroid.ToString())
 }
-func (this *Geom_TriangleTest) CheckInCentre_String_Coordinate(wkt *java.String, expectedValue *Geom_Coordinate) {
+func (this *Geom_TriangleTest) CheckInCentre_String_Coordinate(wkt *javaruntime.String, expectedValue *Geom_Coordinate) {
 	var tolerance float64 = float64(1.0e-5)
 	var g *Geom_Geometry = this.reader.Read_String(wkt)
 	var pt []*Geom_Coordinate = g.GetCoordinates()
@@ -156,7 +156,7 @@ func (this *Geom_TriangleTest) checkEquidistantToEdges_Coordinate_CoordinateArr_
 	junit.TestCase_assertEquals_double_double_double(radius0, radius1, tolerance)
 	junit.TestCase_assertEquals_double_double_double(radius0, radius2, tolerance)
 }
-func (this *Geom_TriangleTest) CheckCircumCentre_String_Coordinate(wkt *java.String, expectedValue *Geom_Coordinate) {
+func (this *Geom_TriangleTest) CheckCircumCentre_String_Coordinate(wkt *javaruntime.String, expectedValue *Geom_Coordinate) {
 	var g *Geom_Geometry = this.reader.Read_String(wkt)
 	var pt []*Geom_Coordinate = g.GetCoordinates()
 	var circumcentre *Geom_Coordinate = Geom_Triangle_circumcentre(pt[int32(0)], pt[int32(1)], pt[int32(2)])
@@ -165,7 +165,7 @@ func (this *Geom_TriangleTest) CheckCircumCentre_String_Coordinate(wkt *java.Str
 	circumcentre = t_.Circumcentre()
 	junit.TestCase_assertEquals_String_String(expectedValue.ToString(), circumcentre.ToString())
 }
-func (this *Geom_TriangleTest) CheckCircumradius_String(wkt *java.String) {
+func (this *Geom_TriangleTest) CheckCircumradius_String(wkt *javaruntime.String) {
 	var g *Geom_Geometry = this.reader.Read_String(wkt)
 	var pt []*Geom_Coordinate = g.GetCoordinates()
 	var circumcentre *Geom_Coordinate = Geom_Triangle_circumcentre(pt[int32(0)], pt[int32(1)], pt[int32(2)])
@@ -182,7 +182,7 @@ func (this *Geom_TriangleTest) TestLongestSideLength() {
 	this.CheckLongestSideLength_String_double(jlit_2012, float64(14.142135623730951))
 	this.CheckLongestSideLength_String_double(jlit_2013, float64(11.180339887498949))
 }
-func (this *Geom_TriangleTest) CheckLongestSideLength_String_double(wkt *java.String, expectedValue float64) {
+func (this *Geom_TriangleTest) CheckLongestSideLength_String_double(wkt *javaruntime.String, expectedValue float64) {
 	var g *Geom_Geometry = this.reader.Read_String(wkt)
 	var pt []*Geom_Coordinate = g.GetCoordinates()
 	var length float64 = Geom_Triangle_longestSideLength(pt[int32(0)], pt[int32(1)], pt[int32(2)])
@@ -195,7 +195,7 @@ func (this *Geom_TriangleTest) TestIsCCW() {
 	this.CheckIsCCW_String_boolean(jlit_2014, false)
 	this.CheckIsCCW_String_boolean(jlit_2015, true)
 }
-func (this *Geom_TriangleTest) CheckIsCCW_String_boolean(wkt *java.String, expectedValue bool) {
+func (this *Geom_TriangleTest) CheckIsCCW_String_boolean(wkt *javaruntime.String, expectedValue bool) {
 	var pt []*Geom_Coordinate = this.Read_String(wkt).GetCoordinates()
 	var actual bool = Geom_Triangle_isCCW(pt[int32(0)], pt[int32(1)], pt[int32(2)])
 	junit.TestCase_assertEquals_boolean_boolean(expectedValue, actual)
@@ -206,7 +206,7 @@ func (this *Geom_TriangleTest) TestIntersects() {
 	this.CheckIntersects_String_String_boolean(jlit_2014, jlit_2018, true)
 	this.CheckIntersects_String_String_boolean(jlit_2019, jlit_2020, true)
 }
-func (this *Geom_TriangleTest) CheckIntersects_String_String_boolean(wktTri *java.String, wktPt *java.String, expectedValue bool) {
+func (this *Geom_TriangleTest) CheckIntersects_String_String_boolean(wktTri *javaruntime.String, wktPt *javaruntime.String, expectedValue bool) {
 	var tri []*Geom_Coordinate = this.Read_String(wktTri).GetCoordinates()
 	var pt *Geom_Coordinate = this.Read_String(wktPt).GetCoordinate()
 	var actual bool = Geom_Triangle_intersects(tri[int32(0)], tri[int32(1)], tri[int32(2)], pt)

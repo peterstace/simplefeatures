@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -51,23 +51,23 @@ func (this *OperationDistance_FacetSequenceTreeBuilder) OperationDistance_FacetS
 }
 func OperationDistance_FacetSequenceTreeBuilder_build(g *Geom_Geometry) *IndexStrtree_STRtree {
 	var tree *IndexStrtree_STRtree = IndexStrtree_STRtree_new_int(int32(4))
-	var sections java.List = OperationDistance_FacetSequenceTreeBuilder_computeFacetSequences(g)
+	var sections javaruntime.List = OperationDistance_FacetSequenceTreeBuilder_computeFacetSequences(g)
 	{
-		var i java.Iterator = sections.Iterator()
+		var i javaruntime.Iterator = sections.Iterator()
 		for i.HasNext() {
 			var section *OperationDistance_FacetSequence = OperationDistance_FacetSequence_fromAny(i.Next())
-			tree.Insert_Envelope_Object(section.GetEnvelope(), java.Ref(section))
+			tree.Insert_Envelope_Object(section.GetEnvelope(), javaruntime.Ref(section))
 		}
 	}
 	tree.Build()
 	return tree
 }
-func OperationDistance_FacetSequenceTreeBuilder_computeFacetSequences(g *Geom_Geometry) java.List {
-	var sections java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
-	g.Apply_GeometryComponentFilter(java.AnyTo[Geom_GeometryComponentFilter](java.Ref(OperationDistance_FacetSequenceTreeBuilder_1_new(sections))))
+func OperationDistance_FacetSequenceTreeBuilder_computeFacetSequences(g *Geom_Geometry) javaruntime.List {
+	var sections javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
+	g.Apply_GeometryComponentFilter(javaruntime.AnyTo[Geom_GeometryComponentFilter](javaruntime.Ref(OperationDistance_FacetSequenceTreeBuilder_1_new(sections))))
 	return sections
 }
-func OperationDistance_FacetSequenceTreeBuilder_addFacetSequences(pts Geom_CoordinateSequence, sections java.List) {
+func OperationDistance_FacetSequenceTreeBuilder_addFacetSequences(pts Geom_CoordinateSequence, sections javaruntime.List) {
 	var i int32 = int32(0)
 	var size int32 = pts.Size()
 	for i <= (size - int32(1)) {
@@ -76,7 +76,7 @@ func OperationDistance_FacetSequenceTreeBuilder_addFacetSequences(pts Geom_Coord
 			end = size
 		}
 		var sect *OperationDistance_FacetSequence = OperationDistance_FacetSequence_new_CoordinateSequence_int_int(pts, i, end)
-		sections.Add_Object(java.Ref(sect))
+		sections.Add_Object(javaruntime.Ref(sect))
 		i = (i + int32(6))
 	}
 }
@@ -84,7 +84,7 @@ func OperationDistance_FacetSequenceTreeBuilder_addFacetSequences(pts Geom_Coord
 // org.locationtech.jts.operation.distance.FacetSequenceTreeBuilder$1
 type OperationDistance_FacetSequenceTreeBuilder_1 struct {
 	jhash_       int32
-	cap_sections java.List
+	cap_sections javaruntime.List
 }
 
 func (this *OperationDistance_FacetSequenceTreeBuilder_1) JClass_OperationDistance_FacetSequenceTreeBuilder_1() *OperationDistance_FacetSequenceTreeBuilder_1 {
@@ -112,7 +112,7 @@ func OperationDistance_FacetSequenceTreeBuilder_1_isInstance(o any) bool {
 	})
 	return ok
 }
-func OperationDistance_FacetSequenceTreeBuilder_1_new(cap_sections java.List) *OperationDistance_FacetSequenceTreeBuilder_1 {
+func OperationDistance_FacetSequenceTreeBuilder_1_new(cap_sections javaruntime.List) *OperationDistance_FacetSequenceTreeBuilder_1 {
 	this := &OperationDistance_FacetSequenceTreeBuilder_1{}
 	this.cap_sections = cap_sections
 	this.OperationDistance_FacetSequenceTreeBuilder_1_init()

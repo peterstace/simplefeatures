@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -47,18 +47,18 @@ func Algorithm_PointLocationOn4DLineTest_downcast(p *Testjts_GeometryTestCase) *
 		return nil
 	}
 	if p.jkind_ < 213 || p.jkind_ > 213 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.algorithm.PointLocationOn4DLineTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.algorithm.PointLocationOn4DLineTest"))
 	}
 	return (*Algorithm_PointLocationOn4DLineTest)(unsafe.Pointer(p))
 }
-func Algorithm_PointLocationOn4DLineTest_new(name *java.String) *Algorithm_PointLocationOn4DLineTest {
+func Algorithm_PointLocationOn4DLineTest_new(name *javaruntime.String) *Algorithm_PointLocationOn4DLineTest {
 	this := &Algorithm_PointLocationOn4DLineTest{}
 	this.jkind_ = 213
 	this.JSetSelf(this)
 	this.Algorithm_PointLocationOn4DLineTest_init(name)
 	return this
 }
-func (this *Algorithm_PointLocationOn4DLineTest) Algorithm_PointLocationOn4DLineTest_init(name *java.String) {
+func (this *Algorithm_PointLocationOn4DLineTest) Algorithm_PointLocationOn4DLineTest_init(name *javaruntime.String) {
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *Algorithm_PointLocationOn4DLineTest) TestOnVertex() {
@@ -71,7 +71,7 @@ func (this *Algorithm_PointLocationOn4DLineTest) TestOnSegment() {
 func (this *Algorithm_PointLocationOn4DLineTest) TestNotOnLine() {
 	this.CheckOnLine_double_double_String_boolean(float64(int32(0)), float64(int32(100)), jlit_701, false)
 }
-func (this *Algorithm_PointLocationOn4DLineTest) CheckOnLine_double_double_String_boolean(x float64, y float64, wktLine *java.String, expected bool) {
+func (this *Algorithm_PointLocationOn4DLineTest) CheckOnLine_double_double_String_boolean(x float64, y float64, wktLine *javaruntime.String, expected bool) {
 	var line *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.Read_String(wktLine))))
 	junit.TestCase_assertTrue_boolean((expected == Algorithm_PointLocation_isOnLine_Coordinate_CoordinateArr(Geom_Coordinate_new_double_double(x, y), line.GetCoordinates_impl())))
 	junit.TestCase_assertTrue_boolean((expected == Algorithm_PointLocation_isOnLine_Coordinate_CoordinateSequence(Geom_Coordinate_new_double_double(x, y), line.GetCoordinateSequence())))

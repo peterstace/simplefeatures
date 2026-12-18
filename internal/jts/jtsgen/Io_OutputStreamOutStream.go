@@ -3,13 +3,13 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.io.OutputStreamOutStream
 type Io_OutputStreamOutStream struct {
 	jhash_ int32
-	os     *java.OutputStream
+	os     *javaruntime.OutputStream
 }
 
 func (this *Io_OutputStreamOutStream) JClass_Io_OutputStreamOutStream() *Io_OutputStreamOutStream {
@@ -37,12 +37,12 @@ func Io_OutputStreamOutStream_isInstance(o any) bool {
 	})
 	return ok
 }
-func Io_OutputStreamOutStream_new(os *java.OutputStream) *Io_OutputStreamOutStream {
+func Io_OutputStreamOutStream_new(os *javaruntime.OutputStream) *Io_OutputStreamOutStream {
 	this := &Io_OutputStreamOutStream{}
 	this.Io_OutputStreamOutStream_init(os)
 	return this
 }
-func (this *Io_OutputStreamOutStream) Io_OutputStreamOutStream_init(os *java.OutputStream) {
+func (this *Io_OutputStreamOutStream) Io_OutputStreamOutStream_init(os *javaruntime.OutputStream) {
 
 	this.os = os
 }

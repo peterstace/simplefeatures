@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 )
@@ -30,18 +30,18 @@ func Math_DDComputeTest_isInstance(o any) bool {
 	_, ok := o.(interface{ JClass_Math_DDComputeTest() *Math_DDComputeTest })
 	return ok
 }
-func Math_DDComputeTest_new(name *java.String) *Math_DDComputeTest {
+func Math_DDComputeTest_new(name *javaruntime.String) *Math_DDComputeTest {
 	this := &Math_DDComputeTest{}
 	this.JSetSelf(this)
 	this.Math_DDComputeTest_init(name)
 	return this
 }
-func (this *Math_DDComputeTest) Math_DDComputeTest_init(name *java.String) {
+func (this *Math_DDComputeTest) Math_DDComputeTest_init(name *javaruntime.String) {
 	this.TestCase.TestCase_init_String(name)
 }
 func (this *Math_DDComputeTest) TestEByTaylorSeries() {
 	var testE *Math_DD = this.computeEByTaylorSeries()
-	var err float64 = java.Math_abs_double(testE.Subtract_DD(Math_DD_E).DoubleValue())
+	var err float64 = javaruntime.Math_abs_double(testE.Subtract_DD(Math_DD_E).DoubleValue())
 	junit.TestCase_assertTrue_boolean((err < float64(7.888609052210112e-31)))
 }
 func (this *Math_DDComputeTest) computeEByTaylorSeries() *Math_DD {
@@ -59,7 +59,7 @@ func (this *Math_DDComputeTest) computeEByTaylorSeries() *Math_DD {
 }
 func (this *Math_DDComputeTest) TestPiByMachin() {
 	var testE *Math_DD = this.computePiByMachin()
-	var err float64 = java.Math_abs_double(testE.Subtract_DD(Math_DD_PI).DoubleValue())
+	var err float64 = javaruntime.Math_abs_double(testE.Subtract_DD(Math_DD_PI).DoubleValue())
 	junit.TestCase_assertTrue_boolean((err < float64(9.86076131526264e-32)))
 }
 func (this *Math_DDComputeTest) computePiByMachin() *Math_DD {

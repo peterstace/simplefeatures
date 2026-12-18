@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.math.MathUtil
@@ -31,8 +31,8 @@ func Math_MathUtil_isInstance(o any) bool {
 	return ok
 }
 
-var Math_MathUtil_LOG_10 float64 = java.StaticInit(func() float64 { return java.Math_log(float64(int32(10))) })
-var Math_MathUtil_PHI_INV float64 = java.StaticInit(func() float64 { return ((java.Math_sqrt(float64(int32(5))) - float64(1.0)) / float64(2.0)) })
+var Math_MathUtil_LOG_10 float64 = javaruntime.StaticInit(func() float64 { return javaruntime.Math_log(float64(int32(10))) })
+var Math_MathUtil_PHI_INV float64 = javaruntime.StaticInit(func() float64 { return ((javaruntime.Math_sqrt(float64(int32(5))) - float64(1.0)) / float64(2.0)) })
 
 func Math_MathUtil_new() *Math_MathUtil {
 	this := &Math_MathUtil{}
@@ -76,14 +76,14 @@ func Math_MathUtil_ceil(num int32, denom int32) int32 {
 	}()
 }
 func Math_MathUtil_hypot(x float64, y float64) float64 {
-	return java.Math_sqrt((float64(x*x) + float64(y*y)))
+	return javaruntime.Math_sqrt((float64(x*x) + float64(y*y)))
 }
 func Math_MathUtil_log10(x float64) float64 {
-	var ln float64 = java.Math_log(x)
-	if java.Double_isInfinite(ln) {
+	var ln float64 = javaruntime.Math_log(x)
+	if javaruntime.Double_isInfinite(ln) {
 		return ln
 	}
-	if java.Double_isNaN(ln) {
+	if javaruntime.Double_isNaN(ln) {
 		return ln
 	}
 	return (ln / Math_MathUtil_LOG_10)
@@ -141,10 +141,10 @@ func Math_MathUtil_quasirandom_double_double(curr float64, alpha float64) float6
 	if next < float64(int32(1)) {
 		return next
 	}
-	return (next - java.Math_floor(next))
+	return (next - javaruntime.Math_floor(next))
 }
 func Math_MathUtil_shuffle(n int32) []int32 {
-	var rnd *java.Random = java.Random_new_long(int64(int32(13)))
+	var rnd *javaruntime.Random = javaruntime.Random_new_long(int64(int32(13)))
 	var ints []int32 = make([]int32, n)
 	{
 		var i int32 = int32(0)

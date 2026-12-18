@@ -1,11 +1,11 @@
 // IoVectors prints test vectors for the io area of the Go runtime package
-// internal/jts/java: StreamTokenizer, the Reader and Writer classes, the byte
-// streams, PrintStream, UTF-8 coding, java.util.Random and
+// internal/jts/javaruntime: StreamTokenizer, the Reader and Writer classes,
+// the byte streams, PrintStream, UTF-8 coding, java.util.Random and
 // System.arraycopy.
 //
 // Regenerate the vectors (from the repository root) with:
 //
-//	java internal/jts/tools/jdkvectors/IoVectors.java internal/jts/java/testdata
+//	java internal/jts/tools/jdkvectors/IoVectors.java internal/jts/javaruntime/testdata
 //
 // Strings are written in double quotes with every character outside printable
 // ASCII, and every double quote and backslash, escaped as a backslash, "u"

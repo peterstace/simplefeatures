@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -45,18 +45,18 @@ func OperationOverlayng_OverlayNGSnappingTestOne_downcast(p *Testjts_GeometryTes
 		return nil
 	}
 	if p.jkind_ < 274 || p.jkind_ > 274 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.overlayng.OverlayNGSnappingTestOne"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.overlayng.OverlayNGSnappingTestOne"))
 	}
 	return (*OperationOverlayng_OverlayNGSnappingTestOne)(unsafe.Pointer(p))
 }
-func OperationOverlayng_OverlayNGSnappingTestOne_new(name *java.String) *OperationOverlayng_OverlayNGSnappingTestOne {
+func OperationOverlayng_OverlayNGSnappingTestOne_new(name *javaruntime.String) *OperationOverlayng_OverlayNGSnappingTestOne {
 	this := &OperationOverlayng_OverlayNGSnappingTestOne{}
 	this.jkind_ = 274
 	this.JSetSelf(this)
 	this.OperationOverlayng_OverlayNGSnappingTestOne_init(name)
 	return this
 }
-func (this *OperationOverlayng_OverlayNGSnappingTestOne) OperationOverlayng_OverlayNGSnappingTestOne_init(name *java.String) {
+func (this *OperationOverlayng_OverlayNGSnappingTestOne) OperationOverlayng_OverlayNGSnappingTestOne_init(name *javaruntime.String) {
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func OperationOverlayng_OverlayNGSnappingTestOne_union(a *Geom_Geometry, b *Geom_Geometry, tolerance float64) *Geom_Geometry {
@@ -65,7 +65,7 @@ func OperationOverlayng_OverlayNGSnappingTestOne_union(a *Geom_Geometry, b *Geom
 }
 func OperationOverlayng_OverlayNGSnappingTestOne_getNoder(tolerance float64) Noding_Noder {
 	var snapNoder *NodingSnap_SnappingNoder = NodingSnap_SnappingNoder_new(tolerance)
-	return java.AnyTo[Noding_Noder](java.Ref(Noding_ValidatingNoder_new(java.AnyTo[Noding_Noder](java.Ref(snapNoder)))))
+	return javaruntime.AnyTo[Noding_Noder](javaruntime.Ref(Noding_ValidatingNoder_new(javaruntime.AnyTo[Noding_Noder](javaruntime.Ref(snapNoder)))))
 }
 func (this *OperationOverlayng_OverlayNGSnappingTestOne) TestRectanglesOneAjarUnion() {
 	var a *Geom_Geometry = this.Read_String(jlit_3885)

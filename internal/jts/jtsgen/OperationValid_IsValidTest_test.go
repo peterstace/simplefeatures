@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"math"
 	"testing"
@@ -52,18 +52,18 @@ func OperationValid_IsValidTest_downcast(p *Testjts_GeometryTestCase) *Operation
 		return nil
 	}
 	if p.jkind_ < 304 || p.jkind_ > 304 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.valid.IsValidTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.valid.IsValidTest"))
 	}
 	return (*OperationValid_IsValidTest)(unsafe.Pointer(p))
 }
-func OperationValid_IsValidTest_new(name *java.String) *OperationValid_IsValidTest {
+func OperationValid_IsValidTest_new(name *javaruntime.String) *OperationValid_IsValidTest {
 	this := &OperationValid_IsValidTest{}
 	this.jkind_ = 304
 	this.JSetSelf(this)
 	this.OperationValid_IsValidTest_init(name)
 	return this
 }
-func (this *OperationValid_IsValidTest) OperationValid_IsValidTest_init(name *java.String) {
+func (this *OperationValid_IsValidTest) OperationValid_IsValidTest_init(name *javaruntime.String) {
 	this.precisionModel = Geom_PrecisionModel_new()
 	this.geometryFactory = Geom_GeometryFactory_new_PrecisionModel_int(this.precisionModel, int32(0))
 	this.shapeFactory = Util_GeometricShapeFactory_new_GeometryFactory(this.geometryFactory)
@@ -79,7 +79,7 @@ func (this *OperationValid_IsValidTest) TestInvalidCoordinate() {
 	var err *OperationValid_TopologyValidationError = isValidOp.GetValidationError()
 	var errCoord *Geom_Coordinate = err.GetCoordinate()
 	junit.TestCase_assertEquals_int_int(int32(10), err.GetErrorType())
-	junit.TestCase_assertTrue_boolean(java.Double_isNaN(errCoord.y))
+	junit.TestCase_assertTrue_boolean(javaruntime.Double_isNaN(errCoord.y))
 	junit.TestCase_assertEquals_boolean_boolean(false, valid)
 }
 func (this *OperationValid_IsValidTest) TestZeroAreaPolygon() {
@@ -169,10 +169,10 @@ func (this *OperationValid_IsValidTest) TestPolygonHoleOutsideShellInConcavity()
 func (this *OperationValid_IsValidTest) TestPolygonHoleOutsideShellInConcavityTouch() {
 	this.checkInvalid_int_String(int32(2), jlit_4840)
 }
-func (this *OperationValid_IsValidTest) checkValid_String(wkt *java.String) {
+func (this *OperationValid_IsValidTest) checkValid_String(wkt *javaruntime.String) {
 	this.checkValid_boolean_String(true, wkt)
 }
-func (this *OperationValid_IsValidTest) checkValid_boolean_String(isExpectedValid bool, wkt *java.String) {
+func (this *OperationValid_IsValidTest) checkValid_boolean_String(isExpectedValid bool, wkt *javaruntime.String) {
 	var geom *Geom_Geometry = this.Read_String(wkt)
 	var isValid bool = geom.IsValid()
 	junit.TestCase_assertEquals_boolean_boolean(isExpectedValid, isValid)
@@ -181,10 +181,10 @@ func (this *OperationValid_IsValidTest) checkValid_boolean_String(isExpectedVali
 		junit.TestCase_assertEquals_boolean_boolean(isExpectedValid, withExtraHoles.IsValid())
 	}
 }
-func (this *OperationValid_IsValidTest) checkInvalid_String(wkt *java.String) {
+func (this *OperationValid_IsValidTest) checkInvalid_String(wkt *javaruntime.String) {
 	this.checkValid_boolean_String(false, wkt)
 }
-func (this *OperationValid_IsValidTest) checkInvalid_int_String(exepctedErrType int32, wkt *java.String) {
+func (this *OperationValid_IsValidTest) checkInvalid_int_String(exepctedErrType int32, wkt *javaruntime.String) {
 	var geom *Geom_Geometry = this.Read_String(wkt)
 	var validOp *OperationValid_IsValidOp = OperationValid_IsValidOp_new(geom)
 	var err *OperationValid_TopologyValidationError = validOp.GetValidationError()
@@ -201,7 +201,7 @@ func (this *OperationValid_IsValidTest) withExtraHoles_Geometry(geom *Geom_Geome
 	var poly *Geom_Polygon = Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(geom)))
 	var center *Geom_Point = poly.GetInteriorPoint()
 	var size float64 = (center.Distance_Geometry(poly.GetBoundary_impl()) / float64(1000000.0))
-	var holes java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	var holes javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	{
 		var i int32 = int32(0)
 		for ; i < poly.GetNumInteriorRing(); i++ {
@@ -216,7 +216,7 @@ func (this *OperationValid_IsValidTest) withExtraHoles_Geometry(geom *Geom_Geome
 			holes.Add_Object(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(this.shapeFactory.CreateCircle().GetExteriorRing()))))
 		}
 	}
-	return (*Geom_Geometry)(unsafe.Pointer(this.geometryFactory.CreatePolygon_LinearRing_LinearRingArr(poly.GetExteriorRing(), Geom_GeometryFactory_toLinearRingArray(java.AnyTo[java.Collection](holes)))))
+	return (*Geom_Geometry)(unsafe.Pointer(this.geometryFactory.CreatePolygon_LinearRing_LinearRingArr(poly.GetExteriorRing(), Geom_GeometryFactory_toLinearRingArray(javaruntime.AnyTo[javaruntime.Collection](holes)))))
 }
 func TestOperationValid_IsValidTest_testInvalidCoordinate(t *testing.T) {
 	junit.Run(t, func() {

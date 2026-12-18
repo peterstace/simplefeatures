@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -46,7 +46,7 @@ func (this *GeomUtil_GeometryMapper) GeomUtil_GeometryMapper_init() {
 
 }
 func GeomUtil_GeometryMapper_map_Geometry_MapOp(geom *Geom_Geometry, op GeomUtil_GeometryMapper_MapOp) *Geom_Geometry {
-	var mapped java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	var mapped javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	{
 		var i int32 = int32(0)
 		for ; i < geom.GetNumGeometries(); i++ {
@@ -56,12 +56,12 @@ func GeomUtil_GeometryMapper_map_Geometry_MapOp(geom *Geom_Geometry, op GeomUtil
 			}
 		}
 	}
-	return geom.GetFactory().BuildGeometry_Collection(java.AnyTo[java.Collection](mapped))
+	return geom.GetFactory().BuildGeometry_Collection(javaruntime.AnyTo[javaruntime.Collection](mapped))
 }
-func GeomUtil_GeometryMapper_map_Collection_MapOp(geoms java.Collection, op GeomUtil_GeometryMapper_MapOp) java.Collection {
-	var mapped java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+func GeomUtil_GeometryMapper_map_Collection_MapOp(geoms javaruntime.Collection, op GeomUtil_GeometryMapper_MapOp) javaruntime.Collection {
+	var mapped javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	{
-		var i java.Iterator = geoms.Iterator()
+		var i javaruntime.Iterator = geoms.Iterator()
 		for i.HasNext() {
 			var g *Geom_Geometry = Geom_Geometry_fromAny(i.Next())
 			var gr *Geom_Geometry = op.Map_Geometry(g)
@@ -70,10 +70,10 @@ func GeomUtil_GeometryMapper_map_Collection_MapOp(geoms java.Collection, op Geom
 			}
 		}
 	}
-	return java.AnyTo[java.Collection](mapped)
+	return javaruntime.AnyTo[javaruntime.Collection](mapped)
 }
 func GeomUtil_GeometryMapper_flatMap_Geometry_int_MapOp(geom *Geom_Geometry, emptyDim int32, op GeomUtil_GeometryMapper_MapOp) *Geom_Geometry {
-	var mapped java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	var mapped javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	GeomUtil_GeometryMapper_flatMap_Geometry_MapOp_List(geom, op, mapped)
 	if mapped.Size() == int32(0) {
 		return geom.GetFactory().CreateEmpty_int(emptyDim)
@@ -81,9 +81,9 @@ func GeomUtil_GeometryMapper_flatMap_Geometry_int_MapOp(geom *Geom_Geometry, emp
 	if mapped.Size() == int32(1) {
 		return Geom_Geometry_fromAny(mapped.Get_int(int32(0)))
 	}
-	return geom.GetFactory().BuildGeometry_Collection(java.AnyTo[java.Collection](mapped))
+	return geom.GetFactory().BuildGeometry_Collection(javaruntime.AnyTo[javaruntime.Collection](mapped))
 }
-func GeomUtil_GeometryMapper_flatMap_Geometry_MapOp_List(geom *Geom_Geometry, op GeomUtil_GeometryMapper_MapOp, mapped java.List) {
+func GeomUtil_GeometryMapper_flatMap_Geometry_MapOp_List(geom *Geom_Geometry, op GeomUtil_GeometryMapper_MapOp, mapped javaruntime.List) {
 	{
 		var i int32 = int32(0)
 		for ; i < geom.GetNumGeometries(); i++ {
@@ -99,7 +99,7 @@ func GeomUtil_GeometryMapper_flatMap_Geometry_MapOp_List(geom *Geom_Geometry, op
 		}
 	}
 }
-func GeomUtil_GeometryMapper_addFlat(geom *Geom_Geometry, geomList java.List) {
+func GeomUtil_GeometryMapper_addFlat(geom *Geom_Geometry, geomList javaruntime.List) {
 	if geom.IsEmpty() {
 		return
 	}

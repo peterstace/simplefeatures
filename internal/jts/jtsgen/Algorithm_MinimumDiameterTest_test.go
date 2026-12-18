@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 )
@@ -39,13 +39,13 @@ func Algorithm_MinimumDiameterTest_isInstance(o any) bool {
 	})
 	return ok
 }
-func Algorithm_MinimumDiameterTest_new(name *java.String) *Algorithm_MinimumDiameterTest {
+func Algorithm_MinimumDiameterTest_new(name *javaruntime.String) *Algorithm_MinimumDiameterTest {
 	this := &Algorithm_MinimumDiameterTest{}
 	this.JSetSelf(this)
 	this.Algorithm_MinimumDiameterTest_init(name)
 	return this
 }
-func (this *Algorithm_MinimumDiameterTest) Algorithm_MinimumDiameterTest_init(name *java.String) {
+func (this *Algorithm_MinimumDiameterTest) Algorithm_MinimumDiameterTest_init(name *javaruntime.String) {
 	this.precisionModel = Geom_PrecisionModel_new_double(float64(int32(1)))
 	this.geometryFactory = Geom_GeometryFactory_new_PrecisionModel_int(this.precisionModel, int32(0))
 	this.reader = Io_WKTReader_new_GeometryFactory(this.geometryFactory)
@@ -69,7 +69,7 @@ func (this *Algorithm_MinimumDiameterTest) TestMinimumDiameter5() {
 func (this *Algorithm_MinimumDiameterTest) TestMinimumDiameter6() {
 	this.doMinimumDiameterTest_boolean_String_Coordinate_Coordinate(false, jlit_636, Geom_Coordinate_new_double_double(float64(64.46262341325811), float64(196.41184767277855)), Geom_Coordinate_new_double_double(float64(int32(95)), float64(int32(35))))
 }
-func (this *Algorithm_MinimumDiameterTest) doMinimumDiameterTest_boolean_String_Coordinate_Coordinate(convex bool, wkt *java.String, c0 *Geom_Coordinate, c1 *Geom_Coordinate) {
+func (this *Algorithm_MinimumDiameterTest) doMinimumDiameterTest_boolean_String_Coordinate_Coordinate(convex bool, wkt *javaruntime.String, c0 *Geom_Coordinate, c1 *Geom_Coordinate) {
 	var minimumDiameter []*Geom_Coordinate = Algorithm_MinimumDiameter_new_Geometry_boolean(Io_WKTReader_new().Read_String(wkt), convex).GetDiameter().GetCoordinates_impl()
 	var tolerance float64 = float64(1.0e-10)
 	junit.TestCase_assertEquals_double_double_double(c0.x, minimumDiameter[int32(0)].x, tolerance)

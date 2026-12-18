@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -188,7 +188,7 @@ func (this *Coverage_TPVWSimplifier_Edge) Simplify_CornerArea_EdgeIndex(cornerAr
 		}
 		return int32(2)
 	}()
-	var cornerQueue *java.PriorityQueue = this.createQueue_double_CornerArea(areaTolerance, cornerArea)
+	var cornerQueue *javaruntime.PriorityQueue = this.createQueue_double_CornerArea(areaTolerance, cornerArea)
 	for (!cornerQueue.IsEmpty()) && (this.Size() > minEdgeSize) {
 		var corner *Coverage_Corner = Coverage_Corner_fromAny(cornerQueue.Poll())
 		if corner.IsRemoved() {
@@ -202,8 +202,8 @@ func (this *Coverage_TPVWSimplifier_Edge) Simplify_CornerArea_EdgeIndex(cornerAr
 		}
 	}
 }
-func (this *Coverage_TPVWSimplifier_Edge) createQueue_double_CornerArea(areaTolerance float64, cornerArea *Coverage_CornerArea) *java.PriorityQueue {
-	var cornerQueue *java.PriorityQueue = java.PriorityQueue_new()
+func (this *Coverage_TPVWSimplifier_Edge) createQueue_double_CornerArea(areaTolerance float64, cornerArea *Coverage_CornerArea) *javaruntime.PriorityQueue {
+	var cornerQueue *javaruntime.PriorityQueue = javaruntime.PriorityQueue_new()
 	var minIndex int32 = func() int32 {
 		if this.linkedLine.IsRing() && this.isFreeRing {
 			return int32(0)
@@ -219,12 +219,12 @@ func (this *Coverage_TPVWSimplifier_Edge) createQueue_double_CornerArea(areaTole
 	}
 	return cornerQueue
 }
-func (this *Coverage_TPVWSimplifier_Edge) addCorner_int_double_CornerArea_PriorityQueue(i int32, areaTolerance float64, cornerArea *Coverage_CornerArea, cornerQueue *java.PriorityQueue) {
+func (this *Coverage_TPVWSimplifier_Edge) addCorner_int_double_CornerArea_PriorityQueue(i int32, areaTolerance float64, cornerArea *Coverage_CornerArea, cornerQueue *javaruntime.PriorityQueue) {
 	if this.isFreeRing || ((i != int32(0)) && (i != (this.nPts - int32(1)))) {
 		var area float64 = this.area_int_CornerArea(i, cornerArea)
 		if area <= areaTolerance {
 			var corner *Coverage_Corner = Coverage_Corner_new(this.linkedLine, i, area)
-			cornerQueue.Add_Object(java.Ref(corner))
+			cornerQueue.Add_Object(javaruntime.Ref(corner))
 		}
 	}
 }
@@ -276,7 +276,7 @@ func (this *Coverage_TPVWSimplifier_Edge) query_Envelope(cornerEnv *Geom_Envelop
 	}
 	return this.vertexIndex.Query_Envelope(cornerEnv)
 }
-func (this *Coverage_TPVWSimplifier_Edge) removeCorner_Corner_double_CornerArea_PriorityQueue(corner *Coverage_Corner, areaTolerance float64, cornerArea *Coverage_CornerArea, cornerQueue *java.PriorityQueue) {
+func (this *Coverage_TPVWSimplifier_Edge) removeCorner_Corner_double_CornerArea_PriorityQueue(corner *Coverage_Corner, areaTolerance float64, cornerArea *Coverage_CornerArea, cornerQueue *javaruntime.PriorityQueue) {
 	var index int32 = corner.GetIndex()
 	var prev int32 = this.linkedLine.Prev_int(index)
 	var next int32 = this.linkedLine.Next_int(index)
@@ -285,7 +285,7 @@ func (this *Coverage_TPVWSimplifier_Edge) removeCorner_Corner_double_CornerArea_
 	this.addCorner_int_double_CornerArea_PriorityQueue(prev, areaTolerance, cornerArea, cornerQueue)
 	this.addCorner_int_double_CornerArea_PriorityQueue(next, areaTolerance, cornerArea, cornerQueue)
 }
-func (this *Coverage_TPVWSimplifier_Edge) ToString() *java.String {
+func (this *Coverage_TPVWSimplifier_Edge) ToString() *javaruntime.String {
 	return this.linkedLine.ToString()
 }
 
@@ -330,8 +330,8 @@ func (this *Coverage_TPVWSimplifier_EdgeIndex) Coverage_TPVWSimplifier_EdgeIndex
 
 }
 func (this *Coverage_TPVWSimplifier_EdgeIndex) Add_Edge(edge *Coverage_TPVWSimplifier_Edge) {
-	this.index.Insert_Envelope_Object(edge.GetEnvelope(), java.Ref(edge))
+	this.index.Insert_Envelope_Object(edge.GetEnvelope(), javaruntime.Ref(edge))
 }
-func (this *Coverage_TPVWSimplifier_EdgeIndex) Query_Envelope(queryEnv *Geom_Envelope) java.List {
+func (this *Coverage_TPVWSimplifier_EdgeIndex) Query_Envelope(queryEnv *Geom_Envelope) javaruntime.List {
 	return this.index.Query_Envelope(queryEnv)
 }

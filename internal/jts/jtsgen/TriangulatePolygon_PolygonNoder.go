@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -11,7 +11,7 @@ import (
 type TriangulatePolygon_PolygonNoder struct {
 	jhash_         int32
 	isHoleTouching []bool
-	nodedRings     java.List
+	nodedRings     javaruntime.List
 }
 
 func (this *TriangulatePolygon_PolygonNoder) JClass_TriangulatePolygon_PolygonNoder() *TriangulatePolygon_PolygonNoder {
@@ -49,13 +49,13 @@ func (this *TriangulatePolygon_PolygonNoder) TriangulatePolygon_PolygonNoder_ini
 	this.nodedRings = TriangulatePolygon_PolygonNoder_createNodedSegmentStrings(shellRing, holeRings)
 	this.isHoleTouching = make([]bool, int32(len(holeRings)))
 }
-func TriangulatePolygon_PolygonNoder_createNodedSegmentStrings(shellRing []*Geom_Coordinate, holeRings [][]*Geom_Coordinate) java.List {
-	var segStr java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
-	segStr.Add_Object(java.Ref(TriangulatePolygon_PolygonNoder_createNodedSegString(shellRing, int32(-1))))
+func TriangulatePolygon_PolygonNoder_createNodedSegmentStrings(shellRing []*Geom_Coordinate, holeRings [][]*Geom_Coordinate) javaruntime.List {
+	var segStr javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
+	segStr.Add_Object(javaruntime.Ref(TriangulatePolygon_PolygonNoder_createNodedSegString(shellRing, int32(-1))))
 	{
 		var i int32 = int32(0)
 		for ; i < int32(len(holeRings)); i++ {
-			segStr.Add_Object(java.Ref(TriangulatePolygon_PolygonNoder_createNodedSegString(holeRings[i], i)))
+			segStr.Add_Object(javaruntime.Ref(TriangulatePolygon_PolygonNoder_createNodedSegString(holeRings[i], i)))
 		}
 	}
 	return segStr
@@ -64,9 +64,9 @@ func TriangulatePolygon_PolygonNoder_createNodedSegString(ringPts []*Geom_Coordi
 	return Noding_NodedSegmentString_new_CoordinateArr_Object(ringPts, any(int32(i)))
 }
 func (this *TriangulatePolygon_PolygonNoder) Node() {
-	var nodeAdder Noding_SegmentIntersector = java.AnyTo[Noding_SegmentIntersector](java.Ref(TriangulatePolygon_PolygonNoder_NodeAdder_new(this.isHoleTouching)))
+	var nodeAdder Noding_SegmentIntersector = javaruntime.AnyTo[Noding_SegmentIntersector](javaruntime.Ref(TriangulatePolygon_PolygonNoder_NodeAdder_new(this.isHoleTouching)))
 	var noder *Noding_MCIndexNoder = Noding_MCIndexNoder_new_SegmentIntersector(nodeAdder)
-	noder.ComputeNodes_Collection_impl(java.AnyTo[java.Collection](this.nodedRings))
+	noder.ComputeNodes_Collection_impl(javaruntime.AnyTo[javaruntime.Collection](this.nodedRings))
 }
 func (this *TriangulatePolygon_PolygonNoder) IsShellNoded() bool {
 	return Noding_NodedSegmentString_fromAny(this.nodedRings.Get_int(int32(0))).HasNodes()

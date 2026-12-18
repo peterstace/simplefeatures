@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"math"
 	"unsafe"
 )
@@ -47,7 +47,7 @@ func Geom_OctagonalEnvelope_isInstance(o any) bool {
 	return ok
 }
 
-var Geom_OctagonalEnvelope_SQRT2 float64 = java.StaticInit(func() float64 { return java.Math_sqrt(float64(2.0)) })
+var Geom_OctagonalEnvelope_SQRT2 float64 = javaruntime.StaticInit(func() float64 { return javaruntime.Math_sqrt(float64(2.0)) })
 
 func Geom_OctagonalEnvelope_new() *Geom_OctagonalEnvelope {
 	this := &Geom_OctagonalEnvelope{}
@@ -143,13 +143,13 @@ func (this *Geom_OctagonalEnvelope) GetMaxB() float64 {
 	return this.maxB
 }
 func (this *Geom_OctagonalEnvelope) IsNull() bool {
-	return java.Double_isNaN(this.minX)
+	return javaruntime.Double_isNaN(this.minX)
 }
 func (this *Geom_OctagonalEnvelope) SetToNull() {
 	this.minX = math.Float64frombits(0x7ff8000000000000)
 }
 func (this *Geom_OctagonalEnvelope) ExpandToInclude_Geometry(g *Geom_Geometry) {
-	g.Apply_GeometryComponentFilter(java.AnyTo[Geom_GeometryComponentFilter](java.Ref(Geom_OctagonalEnvelope_BoundingOctagonComponentFilter_new(this))))
+	g.Apply_GeometryComponentFilter(javaruntime.AnyTo[Geom_GeometryComponentFilter](javaruntime.Ref(Geom_OctagonalEnvelope_BoundingOctagonComponentFilter_new(this))))
 }
 func (this *Geom_OctagonalEnvelope) ExpandToInclude_CoordinateSequence(seq Geom_CoordinateSequence) *Geom_OctagonalEnvelope {
 	{

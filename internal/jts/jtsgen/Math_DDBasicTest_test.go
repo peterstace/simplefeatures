@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"math"
 	"testing"
@@ -27,29 +27,29 @@ func Math_DDBasicTest_isInstance(o any) bool {
 	_, ok := o.(interface{ JClass_Math_DDBasicTest() *Math_DDBasicTest })
 	return ok
 }
-func Math_DDBasicTest_new(name *java.String) *Math_DDBasicTest {
+func Math_DDBasicTest_new(name *javaruntime.String) *Math_DDBasicTest {
 	this := &Math_DDBasicTest{}
 	this.JSetSelf(this)
 	this.Math_DDBasicTest_init(name)
 	return this
 }
-func (this *Math_DDBasicTest) Math_DDBasicTest_init(name *java.String) {
+func (this *Math_DDBasicTest) Math_DDBasicTest_init(name *javaruntime.String) {
 	this.TestCase.TestCase_init_String(name)
 }
 func (this *Math_DDBasicTest) TestEqualsHashCodeContract() {
 	var a *Math_DD = Math_DD_new_double_double(float64(1.5), float64(1.0e-20))
 	var b *Math_DD = Math_DD_new_double_double(float64(1.5), float64(1.0e-20))
-	junit.TestCase_assertTrue_boolean(a.Equals_Object(java.Ref(b)))
+	junit.TestCase_assertTrue_boolean(a.Equals_Object(javaruntime.Ref(b)))
 	junit.TestCase_assertEquals_int_int(a.HashCode(), b.HashCode())
-	var set java.Set = java.AnyTo[java.Set](java.Ref(java.HashSet_new()))
-	set.Add_Object(java.Ref(a))
-	set.Add_Object(java.Ref(b))
+	var set javaruntime.Set = javaruntime.AnyTo[javaruntime.Set](javaruntime.Ref(javaruntime.HashSet_new()))
+	set.Add_Object(javaruntime.Ref(a))
+	set.Add_Object(javaruntime.Ref(b))
 	junit.TestCase_assertEquals_int_int(int32(1), set.Size())
 }
 func (this *Math_DDBasicTest) TestEqualsHashCodeSignedZero() {
 	var posZero *Math_DD = Math_DD_new_double_double(float64(0.0), float64(0.0))
 	var negZero *Math_DD = Math_DD_new_double_double(math.Copysign(0, -1), float64(0.0))
-	junit.TestCase_assertTrue_boolean(posZero.Equals_Object(java.Ref(negZero)))
+	junit.TestCase_assertTrue_boolean(posZero.Equals_Object(javaruntime.Ref(negZero)))
 	junit.TestCase_assertEquals_int_int(posZero.HashCode(), negZero.HashCode())
 }
 func (this *Math_DDBasicTest) TestNaN() {
@@ -89,7 +89,7 @@ func (this *Math_DDBasicTest) TestTrunc() {
 }
 func (this *Math_DDBasicTest) checkTrunc_DD_DD(x *Math_DD, expected *Math_DD) {
 	var trunc *Math_DD = x.Trunc()
-	var isEqual bool = trunc.Equals_Object(java.Ref(expected))
+	var isEqual bool = trunc.Equals_Object(javaruntime.Ref(expected))
 	junit.TestCase_assertTrue_boolean(isEqual)
 }
 func (this *Math_DDBasicTest) TestPow() {
@@ -151,11 +151,11 @@ func (this *Math_DDBasicTest) checkDivideMultiply_DD_DD_double(a *Math_DD, b *Ma
 func (this *Math_DDBasicTest) delta_DD_DD(x *Math_DD, y *Math_DD) *Math_DD {
 	return x.Subtract_DD(y).Abs()
 }
-func (this *Math_DDBasicTest) checkErrorBound_String_DD_DD_double(tag *java.String, x *Math_DD, y *Math_DD, errBound float64) {
+func (this *Math_DDBasicTest) checkErrorBound_String_DD_DD_double(tag *javaruntime.String, x *Math_DD, y *Math_DD, errBound float64) {
 	var err *Math_DD = x.Subtract_DD(y).Abs()
 	var isWithinEps bool = (err.DoubleValue() <= errBound)
 	if !isWithinEps {
-		java.System_out.Println_String(java.Concat(jlit_2824, tag, jlit_2825, java.StrOfObject(java.Ref(x)), jlit_2826, java.StrOfObject(java.Ref(y)), jlit_2827, java.StrOfObject(java.Ref(err))))
+		javaruntime.System_out.Println_String(javaruntime.Concat(jlit_2824, tag, jlit_2825, javaruntime.StrOfObject(javaruntime.Ref(x)), jlit_2826, javaruntime.StrOfObject(javaruntime.Ref(y)), jlit_2827, javaruntime.StrOfObject(javaruntime.Ref(err))))
 	}
 	junit.TestCase_assertTrue_boolean(isWithinEps)
 }
@@ -171,7 +171,7 @@ func (this *Math_DDBasicTest) CheckBinomialSquare_double_double(a float64, b flo
 	var diff *Math_DD = abSq.Subtract_DD(a2dd)
 	var delta *Math_DD = diff.Subtract_DD(sum)
 	this.PrintBinomialSquareDouble_double_double(a, b)
-	var isSame bool = diff.Equals_Object(java.Ref(sum))
+	var isSame bool = diff.Equals_Object(javaruntime.Ref(sum))
 	junit.TestCase_assertTrue_boolean(isSame)
 	var isDeltaZero bool = delta.IsZero()
 	junit.TestCase_assertTrue_boolean(isDeltaZero)
@@ -205,7 +205,7 @@ func (this *Math_DDBasicTest) CheckBinomial2_double_double(a float64, b float64)
 	var b2dd *Math_DD = bdd.Multiply_DD(bdd)
 	var diff *Math_DD = abProd.Subtract_DD(a2dd).Negate()
 	var delta *Math_DD = diff.Subtract_DD(b2dd)
-	var isSame bool = diff.Equals_Object(java.Ref(b2dd))
+	var isSame bool = diff.Equals_Object(javaruntime.Ref(b2dd))
 	junit.TestCase_assertTrue_boolean(isSame)
 	var isDeltaZero bool = delta.IsZero()
 	junit.TestCase_assertTrue_boolean(isDeltaZero)
@@ -223,7 +223,7 @@ func (this *Math_DDBasicTest) checkPow_double_int_double(x float64, exp int32, e
 	var err float64 = pow.Subtract_DD(pow2).DoubleValue()
 	var isOK bool = (err < errBound)
 	if !isOK {
-		java.System_out.Println_String(java.Concat(jlit_2828, java.StrOfObject(java.Ref(pow2))))
+		javaruntime.System_out.Println_String(javaruntime.Concat(jlit_2828, javaruntime.StrOfObject(javaruntime.Ref(pow2))))
 	}
 	junit.TestCase_assertTrue_boolean((err <= errBound))
 }
@@ -231,7 +231,7 @@ func (this *Math_DDBasicTest) slowPow_DD_int(x *Math_DD, exp int32) *Math_DD {
 	if exp == int32(0) {
 		return Math_DD_valueOf_double(float64(1.0))
 	}
-	var n int32 = java.Math_abs_int(exp)
+	var n int32 = javaruntime.Math_abs_int(exp)
 	var pow *Math_DD = Math_DD_new_DD(x)
 	{
 		var i int32 = int32(1)

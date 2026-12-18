@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.operation.relateng.IntersectionMatrixPattern
@@ -37,9 +37,9 @@ func OperationRelateng_IntersectionMatrixPattern_isInstance(o any) bool {
 	return ok
 }
 
-var OperationRelateng_IntersectionMatrixPattern_ADJACENT *java.String = jlit_39
-var OperationRelateng_IntersectionMatrixPattern_CONTAINS_PROPERLY *java.String = jlit_111
-var OperationRelateng_IntersectionMatrixPattern_INTERIOR_INTERSECTS *java.String = jlit_356
+var OperationRelateng_IntersectionMatrixPattern_ADJACENT *javaruntime.String = jlit_39
+var OperationRelateng_IntersectionMatrixPattern_CONTAINS_PROPERLY *javaruntime.String = jlit_111
+var OperationRelateng_IntersectionMatrixPattern_INTERIOR_INTERSECTS *javaruntime.String = jlit_356
 
 func OperationRelateng_IntersectionMatrixPattern_new() *OperationRelateng_IntersectionMatrixPattern {
 	this := &OperationRelateng_IntersectionMatrixPattern{}

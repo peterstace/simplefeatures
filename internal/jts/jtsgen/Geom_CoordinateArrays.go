@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -51,7 +51,7 @@ func Geom_CoordinateArrays_dimension(pts []*Geom_Coordinate) int32 {
 	var dimension int32 = int32(0)
 	for _, jv := range pts {
 		var coordinate *Geom_Coordinate = jv
-		dimension = java.Math_max_int_int(dimension, Geom_Coordinates_dimension(coordinate))
+		dimension = javaruntime.Math_max_int_int(dimension, Geom_Coordinates_dimension(coordinate))
 	}
 	return dimension
 }
@@ -62,7 +62,7 @@ func Geom_CoordinateArrays_measures(pts []*Geom_Coordinate) int32 {
 	var measures int32 = int32(0)
 	for _, jv := range pts {
 		var coordinate *Geom_Coordinate = jv
-		measures = java.Math_max_int_int(measures, Geom_Coordinates_measures(coordinate))
+		measures = javaruntime.Math_max_int_int(measures, Geom_Coordinates_measures(coordinate))
 	}
 	return measures
 }
@@ -87,20 +87,20 @@ func Geom_CoordinateArrays_enforceConsistency_CoordinateArr(array []*Geom_Coordi
 				}
 				if (d != maxDimension) || (m != maxMeasures) {
 					isConsistent = false
-					maxDimension = java.Math_max_int_int(maxDimension, d)
-					maxMeasures = java.Math_max_int_int(maxMeasures, m)
+					maxDimension = javaruntime.Math_max_int_int(maxDimension, d)
+					maxMeasures = javaruntime.Math_max_int_int(maxMeasures, m)
 				}
 			}
 		}
 	}
 	if !isConsistent {
 		var sample *Geom_Coordinate = Geom_Coordinates_create_int_int(maxDimension, maxMeasures)
-		var type_ *java.Class = java.ObjectImpl_GetClass(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(sample))))
+		var type_ *javaruntime.Class = javaruntime.ObjectImpl_GetClass(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(sample))))
 		{
 			var i int32 = int32(0)
 			for ; i < int32(len(array)); i++ {
 				var coordinate *Geom_Coordinate = array[i]
-				if (coordinate != nil) && (!java.ObjectImpl_GetClass(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(coordinate)))).Equals_Object(java.Ref(type_))) {
+				if (coordinate != nil) && (!javaruntime.ObjectImpl_GetClass(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(coordinate)))).Equals_Object(javaruntime.Ref(type_))) {
 					var duplicate *Geom_Coordinate = Geom_Coordinates_create_int_int(maxDimension, maxMeasures)
 					duplicate.SetCoordinate_Coordinate(coordinate)
 					array[i] = duplicate
@@ -111,13 +111,13 @@ func Geom_CoordinateArrays_enforceConsistency_CoordinateArr(array []*Geom_Coordi
 }
 func Geom_CoordinateArrays_enforceConsistency_CoordinateArr_int_int(array []*Geom_Coordinate, dimension int32, measures int32) []*Geom_Coordinate {
 	var sample *Geom_Coordinate = Geom_Coordinates_create_int_int(dimension, measures)
-	var type_ *java.Class = java.ObjectImpl_GetClass(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(sample))))
+	var type_ *javaruntime.Class = javaruntime.ObjectImpl_GetClass(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(sample))))
 	var isConsistent bool = true
 	{
 		var i int32 = int32(0)
 		for ; i < int32(len(array)); i++ {
 			var coordinate *Geom_Coordinate = array[i]
-			if (coordinate != nil) && (!java.ObjectImpl_GetClass(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(coordinate)))).Equals_Object(java.Ref(type_))) {
+			if (coordinate != nil) && (!javaruntime.ObjectImpl_GetClass(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(coordinate)))).Equals_Object(javaruntime.Ref(type_))) {
 				isConsistent = false
 				break
 			}
@@ -126,13 +126,13 @@ func Geom_CoordinateArrays_enforceConsistency_CoordinateArr_int_int(array []*Geo
 	if isConsistent {
 		return array
 	} else {
-		var coordinateType *java.Class = java.ObjectImpl_GetClass(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(sample))))
+		var coordinateType *javaruntime.Class = javaruntime.ObjectImpl_GetClass(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(sample))))
 		var copy_ []*Geom_Coordinate = func() []*Geom_Coordinate { _ = coordinateType; return make([]*Geom_Coordinate, int32(len(array))) }()
 		{
 			var i int32 = int32(0)
 			for ; i < int32(len(copy_)); i++ {
 				var coordinate *Geom_Coordinate = array[i]
-				if (coordinate != nil) && (!java.ObjectImpl_GetClass(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(coordinate)))).Equals_Object(java.Ref(type_))) {
+				if (coordinate != nil) && (!javaruntime.ObjectImpl_GetClass(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(coordinate)))).Equals_Object(javaruntime.Ref(type_))) {
 					var duplicate *Geom_Coordinate = Geom_Coordinates_create_int_int(dimension, measures)
 					duplicate.SetCoordinate_Coordinate(coordinate)
 					copy_[i] = duplicate
@@ -169,7 +169,7 @@ func Geom_CoordinateArrays_ptNotInList(testPts []*Geom_Coordinate, pts []*Geom_C
 func Geom_CoordinateArrays_orient(pts []*Geom_Coordinate, orientCW bool) []*Geom_Coordinate {
 	var isFlipped bool = (orientCW == Algorithm_Orientation_isCCW_CoordinateArr(pts))
 	if isFlipped {
-		pts = java.AnyTo[[]*Geom_Coordinate](java.CloneSlice(pts))
+		pts = javaruntime.AnyTo[[]*Geom_Coordinate](javaruntime.CloneSlice(pts))
 		Geom_CoordinateArrays_reverse(pts)
 	}
 	return pts
@@ -235,8 +235,8 @@ func Geom_CoordinateArrays_copyDeep_CoordinateArr_int_CoordinateArr_int_int(src 
 		}
 	}
 }
-func Geom_CoordinateArrays_toCoordinateArray(coordList java.Collection) []*Geom_Coordinate {
-	return java.AnyTo[[]*Geom_Coordinate](coordList.ToArray_ObjectArr(java.ArrRef(Geom_CoordinateArrays_coordArrayType)))
+func Geom_CoordinateArrays_toCoordinateArray(coordList javaruntime.Collection) []*Geom_Coordinate {
+	return javaruntime.AnyTo[[]*Geom_Coordinate](coordList.ToArray_ObjectArr(javaruntime.ArrRef(Geom_CoordinateArrays_coordArrayType)))
 }
 func Geom_CoordinateArrays_hasRepeatedPoints(coord []*Geom_Coordinate) bool {
 	{
@@ -313,7 +313,7 @@ func Geom_CoordinateArrays_removeNull(coord []*Geom_Coordinate) []*Geom_Coordina
 		var i int32 = int32(0)
 		for ; i < int32(len(coord)); i++ {
 			if coord[i] != nil {
-				newCoord[java.PostInc(&j)] = coord[i]
+				newCoord[javaruntime.PostInc(&j)] = coord[i]
 			}
 		}
 	}
@@ -335,7 +335,7 @@ func Geom_CoordinateArrays_reverse(coord []*Geom_Coordinate) {
 	}
 }
 func Geom_CoordinateArrays_equals_CoordinateArr_CoordinateArr(coord1 []*Geom_Coordinate, coord2 []*Geom_Coordinate) bool {
-	if java.Same(java.ArrRef(coord1), java.ArrRef(coord2)) {
+	if javaruntime.Same(javaruntime.ArrRef(coord1), javaruntime.ArrRef(coord2)) {
 		return true
 	}
 	if (coord1 == nil) || (coord2 == nil) {
@@ -354,8 +354,8 @@ func Geom_CoordinateArrays_equals_CoordinateArr_CoordinateArr(coord1 []*Geom_Coo
 	}
 	return true
 }
-func Geom_CoordinateArrays_equals_CoordinateArr_CoordinateArr_Comparator(coord1 []*Geom_Coordinate, coord2 []*Geom_Coordinate, coordinateComparator java.Comparator) bool {
-	if java.Same(java.ArrRef(coord1), java.ArrRef(coord2)) {
+func Geom_CoordinateArrays_equals_CoordinateArr_CoordinateArr_Comparator(coord1 []*Geom_Coordinate, coord2 []*Geom_Coordinate, coordinateComparator javaruntime.Comparator) bool {
+	if javaruntime.Same(javaruntime.ArrRef(coord1), javaruntime.ArrRef(coord2)) {
 		return true
 	}
 	if (coord1 == nil) || (coord2 == nil) {
@@ -400,8 +400,8 @@ func Geom_CoordinateArrays_scroll_CoordinateArr_int_boolean(coordinates []*Geom_
 	}
 	var newCoordinates []*Geom_Coordinate = make([]*Geom_Coordinate, int32(len(coordinates)))
 	if !ensureRing {
-		java.System_arraycopy(java.ArrRef(coordinates), i, java.ArrRef(newCoordinates), int32(0), (int32(len(coordinates)) - i))
-		java.System_arraycopy(java.ArrRef(coordinates), int32(0), java.ArrRef(newCoordinates), (int32(len(coordinates)) - i), i)
+		javaruntime.System_arraycopy(javaruntime.ArrRef(coordinates), i, javaruntime.ArrRef(newCoordinates), int32(0), (int32(len(coordinates)) - i))
+		javaruntime.System_arraycopy(javaruntime.ArrRef(coordinates), int32(0), javaruntime.ArrRef(newCoordinates), (int32(len(coordinates)) - i), i)
 	} else {
 		var last int32 = (int32(len(coordinates)) - int32(1))
 		var j int32
@@ -413,7 +413,7 @@ func Geom_CoordinateArrays_scroll_CoordinateArr_int_boolean(coordinates []*Geom_
 		}
 		newCoordinates[j] = newCoordinates[int32(0)].Copy()
 	}
-	java.System_arraycopy(java.ArrRef(newCoordinates), int32(0), java.ArrRef(coordinates), int32(0), int32(len(coordinates)))
+	javaruntime.System_arraycopy(javaruntime.ArrRef(newCoordinates), int32(0), javaruntime.ArrRef(coordinates), int32(0), int32(len(coordinates)))
 }
 func Geom_CoordinateArrays_indexOf(coordinate *Geom_Coordinate, coordinates []*Geom_Coordinate) int32 {
 	{
@@ -447,7 +447,7 @@ func Geom_CoordinateArrays_extract(pts []*Geom_Coordinate, start int32, end int3
 	{
 		var i int32 = start
 		for ; i <= end; i++ {
-			extractPts[java.PostInc(&iPts)] = pts[i]
+			extractPts[javaruntime.PostInc(&iPts)] = pts[i]
 		}
 	}
 	return extractPts
@@ -514,8 +514,8 @@ func (this *Geom_CoordinateArrays_ForwardComparator) Geom_CoordinateArrays_Forwa
 
 }
 func (this *Geom_CoordinateArrays_ForwardComparator) Compare_Object_Object(o1 any, o2 any) int32 {
-	var pts1 []*Geom_Coordinate = java.AnyTo[[]*Geom_Coordinate](o1)
-	var pts2 []*Geom_Coordinate = java.AnyTo[[]*Geom_Coordinate](o2)
+	var pts1 []*Geom_Coordinate = javaruntime.AnyTo[[]*Geom_Coordinate](o1)
+	var pts2 []*Geom_Coordinate = javaruntime.AnyTo[[]*Geom_Coordinate](o2)
 	return Geom_CoordinateArrays_compare(pts1, pts2)
 }
 
@@ -560,8 +560,8 @@ func (this *Geom_CoordinateArrays_BidirectionalComparator) Geom_CoordinateArrays
 
 }
 func (this *Geom_CoordinateArrays_BidirectionalComparator) Compare_Object_Object(o1 any, o2 any) int32 {
-	var pts1 []*Geom_Coordinate = java.AnyTo[[]*Geom_Coordinate](o1)
-	var pts2 []*Geom_Coordinate = java.AnyTo[[]*Geom_Coordinate](o2)
+	var pts1 []*Geom_Coordinate = javaruntime.AnyTo[[]*Geom_Coordinate](o1)
+	var pts2 []*Geom_Coordinate = javaruntime.AnyTo[[]*Geom_Coordinate](o2)
 	if int32(len(pts1)) < int32(len(pts2)) {
 		return int32(-1)
 	}
@@ -579,8 +579,8 @@ func (this *Geom_CoordinateArrays_BidirectionalComparator) Compare_Object_Object
 	return forwardComp
 }
 func (this *Geom_CoordinateArrays_BidirectionalComparator) OLDcompare_Object_Object(o1 any, o2 any) int32 {
-	var pts1 []*Geom_Coordinate = java.AnyTo[[]*Geom_Coordinate](o1)
-	var pts2 []*Geom_Coordinate = java.AnyTo[[]*Geom_Coordinate](o2)
+	var pts1 []*Geom_Coordinate = javaruntime.AnyTo[[]*Geom_Coordinate](o1)
+	var pts2 []*Geom_Coordinate = javaruntime.AnyTo[[]*Geom_Coordinate](o2)
 	if int32(len(pts1)) < int32(len(pts2)) {
 		return int32(-1)
 	}

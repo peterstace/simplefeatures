@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -45,18 +45,18 @@ func OperationOverlayng_OverlayNGTestCase_downcast(p *Testjts_GeometryTestCase) 
 		return nil
 	}
 	if p.jkind_ < 276 || p.jkind_ > 280 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.overlayng.OverlayNGTestCase"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.overlayng.OverlayNGTestCase"))
 	}
 	return (*OperationOverlayng_OverlayNGTestCase)(unsafe.Pointer(p))
 }
-func OperationOverlayng_OverlayNGTestCase_new(name *java.String) *OperationOverlayng_OverlayNGTestCase {
+func OperationOverlayng_OverlayNGTestCase_new(name *javaruntime.String) *OperationOverlayng_OverlayNGTestCase {
 	this := &OperationOverlayng_OverlayNGTestCase{}
 	this.jkind_ = 276
 	this.JSetSelf(this)
 	this.OperationOverlayng_OverlayNGTestCase_init(name)
 	return this
 }
-func (this *OperationOverlayng_OverlayNGTestCase) OperationOverlayng_OverlayNGTestCase_init(name *java.String) {
+func (this *OperationOverlayng_OverlayNGTestCase) OperationOverlayng_OverlayNGTestCase_init(name *javaruntime.String) {
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func OperationOverlayng_OverlayNGTestCase_difference_Geometry_Geometry(a *Geom_Geometry, b *Geom_Geometry) *Geom_Geometry {
@@ -91,13 +91,13 @@ func OperationOverlayng_OverlayNGTestCase_union_Geometry_Geometry_double(a *Geom
 	var pm *Geom_PrecisionModel = Geom_PrecisionModel_new_double(scaleFactor)
 	return OperationOverlayng_OverlayNG_overlay_Geometry_Geometry_int_PrecisionModel(a, b, int32(2), pm)
 }
-func (this *OperationOverlayng_OverlayNGTestCase) CheckIntersection_String_String_String(wktA *java.String, wktB *java.String, wktExpected *java.String) {
+func (this *OperationOverlayng_OverlayNGTestCase) CheckIntersection_String_String_String(wktA *javaruntime.String, wktB *javaruntime.String, wktExpected *javaruntime.String) {
 	this.CheckOverlay_String_String_int_String(wktA, wktB, int32(1), wktExpected)
 }
-func (this *OperationOverlayng_OverlayNGTestCase) CheckUnion_String_String_String(wktA *java.String, wktB *java.String, wktExpected *java.String) {
+func (this *OperationOverlayng_OverlayNGTestCase) CheckUnion_String_String_String(wktA *javaruntime.String, wktB *javaruntime.String, wktExpected *javaruntime.String) {
 	this.CheckOverlay_String_String_int_String(wktA, wktB, int32(2), wktExpected)
 }
-func (this *OperationOverlayng_OverlayNGTestCase) CheckOverlay_String_String_int_String(wktA *java.String, wktB *java.String, overlayOp int32, wktExpected *java.String) {
+func (this *OperationOverlayng_OverlayNGTestCase) CheckOverlay_String_String_int_String(wktA *javaruntime.String, wktB *javaruntime.String, overlayOp int32, wktExpected *javaruntime.String) {
 	var a *Geom_Geometry = this.Read_String(wktA)
 	var b *Geom_Geometry = this.Read_String(wktB)
 	var pm *Geom_PrecisionModel = Geom_PrecisionModel_new()

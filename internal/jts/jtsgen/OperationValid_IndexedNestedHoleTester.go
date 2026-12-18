@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -51,7 +51,7 @@ func (this *OperationValid_IndexedNestedHoleTester) OperationValid_IndexedNested
 	this.loadIndex()
 }
 func (this *OperationValid_IndexedNestedHoleTester) loadIndex() {
-	this.index = java.AnyTo[Index_SpatialIndex](IndexStrtree_AbstractSTRtree_toAny((*IndexStrtree_AbstractSTRtree)(unsafe.Pointer(IndexStrtree_STRtree_new()))))
+	this.index = javaruntime.AnyTo[Index_SpatialIndex](IndexStrtree_AbstractSTRtree_toAny((*IndexStrtree_AbstractSTRtree)(unsafe.Pointer(IndexStrtree_STRtree_new()))))
 	{
 		var i int32 = int32(0)
 		for ; i < this.polygon.GetNumInteriorRing(); i++ {
@@ -69,7 +69,7 @@ func (this *OperationValid_IndexedNestedHoleTester) IsNested() bool {
 		var i int32 = int32(0)
 		for ; i < this.polygon.GetNumInteriorRing(); i++ {
 			var hole *Geom_LinearRing = this.polygon.GetInteriorRingN_int(i)
-			var results java.List = this.index.Query_Envelope(hole.GetEnvelopeInternal())
+			var results javaruntime.List = this.index.Query_Envelope(hole.GetEnvelopeInternal())
 			for jt0 := results.Iterator(); jt0.HasNext(); {
 				var testHole *Geom_LinearRing = Geom_LinearRing_fromAny(jt0.Next())
 				if unsafe.Pointer(hole) == unsafe.Pointer(testHole) {

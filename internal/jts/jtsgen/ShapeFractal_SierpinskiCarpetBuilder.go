@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -46,7 +46,7 @@ func ShapeFractal_SierpinskiCarpetBuilder_downcast(p *Shape_GeometricShapeBuilde
 		return nil
 	}
 	if p.jkind_ < 184 || p.jkind_ > 184 {
-		panic(java.ClassCastError(Shape_GeometricShapeBuilder_toAny(p), "org.locationtech.jts.shape.fractal.SierpinskiCarpetBuilder"))
+		panic(javaruntime.ClassCastError(Shape_GeometricShapeBuilder_toAny(p), "org.locationtech.jts.shape.fractal.SierpinskiCarpetBuilder"))
 	}
 	return (*ShapeFractal_SierpinskiCarpetBuilder)(unsafe.Pointer(p))
 }
@@ -61,8 +61,8 @@ func (this *ShapeFractal_SierpinskiCarpetBuilder) ShapeFractal_SierpinskiCarpetB
 }
 func ShapeFractal_SierpinskiCarpetBuilder_recursionLevelForSize(numPts int32) int32 {
 	var pow4 float64 = float64((numPts / int32(3)))
-	var exp float64 = (java.Math_log(pow4) / java.Math_log(float64(int32(4))))
-	return java.F2I(exp)
+	var exp float64 = (javaruntime.Math_log(pow4) / javaruntime.Math_log(float64(int32(4))))
+	return javaruntime.F2I(exp)
 }
 func (this *ShapeFractal_SierpinskiCarpetBuilder) GetGeometry_impl() *Geom_Geometry {
 	var level int32 = ShapeFractal_SierpinskiCarpetBuilder_recursionLevelForSize(this.numPts)
@@ -73,11 +73,11 @@ func (this *ShapeFractal_SierpinskiCarpetBuilder) GetGeometry_impl() *Geom_Geome
 	return (*Geom_Geometry)(unsafe.Pointer(this.geomFactory.CreatePolygon_LinearRing_LinearRingArr(shell, holes)))
 }
 func (this *ShapeFractal_SierpinskiCarpetBuilder) getHoles_int_double_double_double(n int32, originX float64, originY float64, width float64) []*Geom_LinearRing {
-	var holeList java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	var holeList javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	this.addHoles_int_double_double_double_List(n, originX, originY, width, holeList)
-	return Geom_GeometryFactory_toLinearRingArray(java.AnyTo[java.Collection](holeList))
+	return Geom_GeometryFactory_toLinearRingArray(javaruntime.AnyTo[javaruntime.Collection](holeList))
 }
-func (this *ShapeFractal_SierpinskiCarpetBuilder) addHoles_int_double_double_double_List(n int32, originX float64, originY float64, width float64, holeList java.List) {
+func (this *ShapeFractal_SierpinskiCarpetBuilder) addHoles_int_double_double_double_List(n int32, originX float64, originY float64, width float64, holeList javaruntime.List) {
 	if n < int32(0) {
 		return
 	}

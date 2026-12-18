@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -20,7 +20,7 @@ type GeomgraphIndex_SegmentIntersector struct {
 	isSelfIntersection      bool
 	numIntersections        int32
 	numTests                int32
-	bdyNodes                []java.Collection
+	bdyNodes                []javaruntime.Collection
 }
 
 func (this *GeomgraphIndex_SegmentIntersector) JClass_GeomgraphIndex_SegmentIntersector() *GeomgraphIndex_SegmentIntersector {
@@ -66,10 +66,10 @@ func (this *GeomgraphIndex_SegmentIntersector) GeomgraphIndex_SegmentIntersector
 	this.recordIsolated = recordIsolated
 }
 func GeomgraphIndex_SegmentIntersector_isAdjacentSegments(i1 int32, i2 int32) bool {
-	return (java.Math_abs_int((i1 - i2)) == int32(1))
+	return (javaruntime.Math_abs_int((i1 - i2)) == int32(1))
 }
-func (this *GeomgraphIndex_SegmentIntersector) SetBoundaryNodes_Collection_Collection(bdyNodes0 java.Collection, bdyNodes1 java.Collection) {
-	this.bdyNodes = make([]java.Collection, int32(2))
+func (this *GeomgraphIndex_SegmentIntersector) SetBoundaryNodes_Collection_Collection(bdyNodes0 javaruntime.Collection, bdyNodes1 javaruntime.Collection) {
+	this.bdyNodes = make([]javaruntime.Collection, int32(2))
 	this.bdyNodes[int32(0)] = bdyNodes0
 	this.bdyNodes[int32(1)] = bdyNodes1
 }
@@ -138,7 +138,7 @@ func (this *GeomgraphIndex_SegmentIntersector) AddIntersections_Edge_int_Edge_in
 		}
 	}
 }
-func (this *GeomgraphIndex_SegmentIntersector) isBoundaryPoint_LineIntersector_CollectionArr(li *Algorithm_LineIntersector, bdyNodes []java.Collection) bool {
+func (this *GeomgraphIndex_SegmentIntersector) isBoundaryPoint_LineIntersector_CollectionArr(li *Algorithm_LineIntersector, bdyNodes []javaruntime.Collection) bool {
 	if bdyNodes == nil {
 		return false
 	}
@@ -150,9 +150,9 @@ func (this *GeomgraphIndex_SegmentIntersector) isBoundaryPoint_LineIntersector_C
 	}
 	return false
 }
-func (this *GeomgraphIndex_SegmentIntersector) isBoundaryPointInternal_LineIntersector_Collection(li *Algorithm_LineIntersector, bdyNodes java.Collection) bool {
+func (this *GeomgraphIndex_SegmentIntersector) isBoundaryPointInternal_LineIntersector_Collection(li *Algorithm_LineIntersector, bdyNodes javaruntime.Collection) bool {
 	{
-		var i java.Iterator = bdyNodes.Iterator()
+		var i javaruntime.Iterator = bdyNodes.Iterator()
 		for i.HasNext() {
 			var node *Geomgraph_Node = Geomgraph_Node_fromAny(i.Next())
 			var pt *Geom_Coordinate = node.GetCoordinate_impl()

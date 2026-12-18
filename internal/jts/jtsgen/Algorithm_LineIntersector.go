@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -14,7 +14,7 @@ type Algorithm_LineIntersector struct {
 	result         int32
 	inputLines     [][]*Geom_Coordinate
 	intPt          []*Geom_Coordinate
-	intLineIndex   java.AtomicRef[[][]int32]
+	intLineIndex   javaruntime.AtomicRef[[][]int32]
 	isProper       bool
 	pa             *Geom_Coordinate
 	pb             *Geom_Coordinate
@@ -50,7 +50,7 @@ func Algorithm_LineIntersector_downcast(p *Algorithm_LineIntersector) *Algorithm
 		return nil
 	}
 	if p.jkind_ < 7 || p.jkind_ > 9 {
-		panic(java.ClassCastError(Algorithm_LineIntersector_toAny(p), "org.locationtech.jts.algorithm.LineIntersector"))
+		panic(javaruntime.ClassCastError(Algorithm_LineIntersector_toAny(p), "org.locationtech.jts.algorithm.LineIntersector"))
 	}
 	return (*Algorithm_LineIntersector)(unsafe.Pointer(p))
 }
@@ -76,7 +76,7 @@ const Algorithm_LineIntersector_POINT_INTERSECTION int32 = int32(1)
 const Algorithm_LineIntersector_COLLINEAR_INTERSECTION int32 = int32(2)
 
 func (this *Algorithm_LineIntersector) Algorithm_LineIntersector_init() {
-	this.inputLines = java.NewArray2[*Geom_Coordinate](int32(2), int32(2))
+	this.inputLines = javaruntime.NewArray2[*Geom_Coordinate](int32(2), int32(2))
 	this.intPt = make([]*Geom_Coordinate, int32(2))
 	this.precisionModel = nil
 
@@ -87,8 +87,8 @@ func (this *Algorithm_LineIntersector) Algorithm_LineIntersector_init() {
 	this.result = int32(0)
 }
 func Algorithm_LineIntersector_computeEdgeDistance(p *Geom_Coordinate, p0 *Geom_Coordinate, p1 *Geom_Coordinate) float64 {
-	var dx float64 = java.Math_abs_double((p1.x - p0.x))
-	var dy float64 = java.Math_abs_double((p1.y - p0.y))
+	var dx float64 = javaruntime.Math_abs_double((p1.x - p0.x))
+	var dy float64 = javaruntime.Math_abs_double((p1.y - p0.y))
 	var dist float64 = float64(-1.0)
 	if p.Equals_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(p0)))) {
 		dist = float64(0.0)
@@ -100,15 +100,15 @@ func Algorithm_LineIntersector_computeEdgeDistance(p *Geom_Coordinate, p0 *Geom_
 				dist = dy
 			}
 		} else {
-			var pdx float64 = java.Math_abs_double((p.x - p0.x))
-			var pdy float64 = java.Math_abs_double((p.y - p0.y))
+			var pdx float64 = javaruntime.Math_abs_double((p.x - p0.x))
+			var pdy float64 = javaruntime.Math_abs_double((p.y - p0.y))
 			if dx > dy {
 				dist = pdx
 			} else {
 				dist = pdy
 			}
 			if (dist == float64(0.0)) && (!p.Equals_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(p0))))) {
-				dist = java.Math_max_double_double(pdx, pdy)
+				dist = javaruntime.Math_max_double_double(pdx, pdy)
 			}
 		}
 	}
@@ -141,11 +141,11 @@ func (this *Algorithm_LineIntersector) ComputeIntersection_Coordinate_Coordinate
 	this.inputLines[int32(1)][int32(1)] = p4
 	this.result = this.ComputeIntersect_Coordinate_Coordinate_Coordinate_Coordinate(p1, p2, p3, p4)
 }
-func (this *Algorithm_LineIntersector) ToString() *java.String {
-	return java.Concat(Io_WKTWriter_toLineString_Coordinate_Coordinate(this.inputLines[int32(0)][int32(0)], this.inputLines[int32(0)][int32(1)]), jlit_13, Io_WKTWriter_toLineString_Coordinate_Coordinate(this.inputLines[int32(1)][int32(0)], this.inputLines[int32(1)][int32(1)]), this.getTopologySummary())
+func (this *Algorithm_LineIntersector) ToString() *javaruntime.String {
+	return javaruntime.Concat(Io_WKTWriter_toLineString_Coordinate_Coordinate(this.inputLines[int32(0)][int32(0)], this.inputLines[int32(0)][int32(1)]), jlit_13, Io_WKTWriter_toLineString_Coordinate_Coordinate(this.inputLines[int32(1)][int32(0)], this.inputLines[int32(1)][int32(1)]), this.getTopologySummary())
 }
-func (this *Algorithm_LineIntersector) getTopologySummary() *java.String {
-	var catBuilder *java.StringBuilder = java.StringBuilder_new()
+func (this *Algorithm_LineIntersector) getTopologySummary() *javaruntime.String {
+	var catBuilder *javaruntime.StringBuilder = javaruntime.StringBuilder_new()
 	if this.IsEndPoint() {
 		catBuilder.Append_String(jlit_14)
 	}
@@ -171,7 +171,7 @@ func (this *Algorithm_LineIntersector) GetIntersection_int(intIndex int32) *Geom
 }
 func (this *Algorithm_LineIntersector) ComputeIntLineIndex() {
 	if this.intLineIndex.Load() == nil {
-		this.intLineIndex.Store(java.NewArray2[int32](int32(2), int32(2)))
+		this.intLineIndex.Store(javaruntime.NewArray2[int32](int32(2), int32(2)))
 		this.ComputeIntLineIndex_int(int32(0))
 		this.ComputeIntLineIndex_int(int32(1))
 	}
@@ -240,7 +240,7 @@ func (this *Algorithm_LineIntersector) ComputeIntersect_Coordinate_Coordinate_Co
 	case 9:
 		return (*Algorithm_RobustLineIntersector)(unsafe.Pointer(this)).ComputeIntersect_Coordinate_Coordinate_Coordinate_Coordinate_impl(a0, a1, a2, a3)
 	}
-	panic(java.AbstractMethodError("org.locationtech.jts.algorithm.LineIntersector.ComputeIntersect_Coordinate_Coordinate_Coordinate_Coordinate"))
+	panic(javaruntime.AbstractMethodError("org.locationtech.jts.algorithm.LineIntersector.ComputeIntersect_Coordinate_Coordinate_Coordinate_Coordinate"))
 }
 func (this *Algorithm_LineIntersector) ComputeIntersection_Coordinate_Coordinate_Coordinate(a0 *Geom_Coordinate, a1 *Geom_Coordinate, a2 *Geom_Coordinate) {
 	switch this.jkind_ {
@@ -251,5 +251,5 @@ func (this *Algorithm_LineIntersector) ComputeIntersection_Coordinate_Coordinate
 		(*Algorithm_RobustLineIntersector)(unsafe.Pointer(this)).ComputeIntersection_Coordinate_Coordinate_Coordinate_impl(a0, a1, a2)
 		return
 	}
-	panic(java.AbstractMethodError("org.locationtech.jts.algorithm.LineIntersector.ComputeIntersection_Coordinate_Coordinate_Coordinate"))
+	panic(javaruntime.AbstractMethodError("org.locationtech.jts.algorithm.LineIntersector.ComputeIntersection_Coordinate_Coordinate_Coordinate"))
 }

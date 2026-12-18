@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -34,20 +34,20 @@ func Geom_PointImplTest_isInstance(o any) bool {
 	_, ok := o.(interface{ JClass_Geom_PointImplTest() *Geom_PointImplTest })
 	return ok
 }
-func Geom_PointImplTest_new(name *java.String) *Geom_PointImplTest {
+func Geom_PointImplTest_new(name *javaruntime.String) *Geom_PointImplTest {
 	this := &Geom_PointImplTest{}
 	this.JSetSelf(this)
 	this.Geom_PointImplTest_init(name)
 	return this
 }
-func (this *Geom_PointImplTest) Geom_PointImplTest_init(name *java.String) {
+func (this *Geom_PointImplTest) Geom_PointImplTest_init(name *javaruntime.String) {
 	this.precisionModel = Geom_PrecisionModel_new_double(float64(int32(1000)))
 	this.geometryFactory = Geom_GeometryFactory_new_PrecisionModel_int(this.precisionModel, int32(0))
 	this.reader = Io_WKTReader_new_GeometryFactory(this.geometryFactory)
 	this.TestCase.TestCase_init_String(name)
 }
 func Geom_PointImplTest_suite() junit.Test {
-	panic(java.Unsupported("runtime junit.TestSuite_new_Class"))
+	panic(javaruntime.Unsupported("runtime junit.TestSuite_new_Class"))
 }
 func (this *Geom_PointImplTest) TestEquals1() {
 	var p1 *Geom_Point = Geom_Point_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1968))))

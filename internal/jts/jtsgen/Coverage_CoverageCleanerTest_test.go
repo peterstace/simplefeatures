@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -12,8 +12,8 @@ import (
 // org.locationtech.jts.coverage.CoverageCleanerTest
 type Coverage_CoverageCleanerTest struct {
 	Testjts_GeometryTestCase
-	covWithGaps    *java.String
-	covWithOverlap *java.String
+	covWithGaps    *javaruntime.String
+	covWithOverlap *javaruntime.String
 }
 
 func (this *Coverage_CoverageCleanerTest) JClass_Coverage_CoverageCleanerTest() *Coverage_CoverageCleanerTest {
@@ -49,18 +49,18 @@ func Coverage_CoverageCleanerTest_downcast(p *Testjts_GeometryTestCase) *Coverag
 		return nil
 	}
 	if p.jkind_ < 218 || p.jkind_ > 218 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.coverage.CoverageCleanerTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.coverage.CoverageCleanerTest"))
 	}
 	return (*Coverage_CoverageCleanerTest)(unsafe.Pointer(p))
 }
-func Coverage_CoverageCleanerTest_new(name *java.String) *Coverage_CoverageCleanerTest {
+func Coverage_CoverageCleanerTest_new(name *javaruntime.String) *Coverage_CoverageCleanerTest {
 	this := &Coverage_CoverageCleanerTest{}
 	this.jkind_ = 218
 	this.JSetSelf(this)
 	this.Coverage_CoverageCleanerTest_init(name)
 	return this
 }
-func (this *Coverage_CoverageCleanerTest) Coverage_CoverageCleanerTest_init(name *java.String) {
+func (this *Coverage_CoverageCleanerTest) Coverage_CoverageCleanerTest_init(name *javaruntime.String) {
 	this.covWithGaps = jlit_1150
 	this.covWithOverlap = jlit_1151
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
@@ -69,19 +69,19 @@ func (this *Coverage_CoverageCleanerTest) TestCoverageWithEmpty() {
 	this.checkClean_String_String(jlit_1152, jlit_1153)
 }
 func (this *Coverage_CoverageCleanerTest) TestSingleNearMatch() {
-	this.checkCleanSnap_GeometryArr_double(this.ReadArray_StringArr([]*java.String{jlit_1154, jlit_1155}), float64(0.1))
+	this.checkCleanSnap_GeometryArr_double(this.ReadArray_StringArr([]*javaruntime.String{jlit_1154, jlit_1155}), float64(0.1))
 }
 func (this *Coverage_CoverageCleanerTest) TestManyNearMatches() {
-	this.checkCleanSnap_GeometryArr_double(this.ReadArray_StringArr([]*java.String{jlit_1156, jlit_1157}), float64(0.1))
+	this.checkCleanSnap_GeometryArr_double(this.ReadArray_StringArr([]*javaruntime.String{jlit_1156, jlit_1157}), float64(0.1))
 }
 func (this *Coverage_CoverageCleanerTest) TestPolygonSnappedPreserved() {
-	this.checkCleanSnap_GeometryArr_double_GeometryArr(this.ReadArray_StringArr([]*java.String{jlit_1158}), float64(0.1), this.ReadArray_StringArr([]*java.String{jlit_1159}))
+	this.checkCleanSnap_GeometryArr_double_GeometryArr(this.ReadArray_StringArr([]*javaruntime.String{jlit_1158}), float64(0.1), this.ReadArray_StringArr([]*javaruntime.String{jlit_1159}))
 }
 func (this *Coverage_CoverageCleanerTest) TestPolygonsSnappedPreserved() {
-	this.checkCleanSnap_GeometryArr_double_GeometryArr(this.ReadArray_StringArr([]*java.String{jlit_1160, jlit_1161}), float64(0.02), this.ReadArray_StringArr([]*java.String{jlit_1162, jlit_1161}))
+	this.checkCleanSnap_GeometryArr_double_GeometryArr(this.ReadArray_StringArr([]*javaruntime.String{jlit_1160, jlit_1161}), float64(0.02), this.ReadArray_StringArr([]*javaruntime.String{jlit_1162, jlit_1161}))
 }
 func (this *Coverage_CoverageCleanerTest) TestPolygonsSnappedCollapse() {
-	this.checkCleanSnap_GeometryArr_double_GeometryArr(this.ReadArray_StringArr([]*java.String{jlit_1163, jlit_1164, jlit_1165}), float64(int32(1)), this.ReadArray_StringArr([]*java.String{jlit_1166, jlit_1167, jlit_548}))
+	this.checkCleanSnap_GeometryArr_double_GeometryArr(this.ReadArray_StringArr([]*javaruntime.String{jlit_1163, jlit_1164, jlit_1165}), float64(int32(1)), this.ReadArray_StringArr([]*javaruntime.String{jlit_1166, jlit_1167, jlit_548}))
 }
 func (this *Coverage_CoverageCleanerTest) TestMergeGapToLongestBorder() {
 	this.checkCleanGapWidth_String_double_String(jlit_1168, float64(int32(1)), jlit_1169)
@@ -105,7 +105,7 @@ func (this *Coverage_CoverageCleanerTest) TestMergeOverlapMinId() {
 	this.checkCleanOverlapMerge_String_int_String(this.covWithOverlap, int32(3), jlit_1173)
 }
 func (this *Coverage_CoverageCleanerTest) TestMergeOverlap2() {
-	this.checkCleanSnap_GeometryArr_double_GeometryArr(this.ReadArray_StringArr([]*java.String{jlit_1175, jlit_1176, jlit_1177}), float64(0.1), this.ReadArray_StringArr([]*java.String{jlit_1178, jlit_1179, jlit_1180}))
+	this.checkCleanSnap_GeometryArr_double_GeometryArr(this.ReadArray_StringArr([]*javaruntime.String{jlit_1175, jlit_1176, jlit_1177}), float64(0.1), this.ReadArray_StringArr([]*javaruntime.String{jlit_1178, jlit_1179, jlit_1180}))
 }
 func (this *Coverage_CoverageCleanerTest) TestMergeOverlap() {
 	this.checkCleanOverlapMerge_String_int_String(jlit_1181, int32(0), jlit_1182)
@@ -119,37 +119,37 @@ func (this *Coverage_CoverageCleanerTest) TestCoveredItem() {
 func (this *Coverage_CoverageCleanerTest) TestCoveredItemMultiPolygon() {
 	this.checkClean_String_String(jlit_1187, jlit_1188)
 }
-func (this *Coverage_CoverageCleanerTest) checkClean_String_String(wkt *java.String, wktExpected *java.String) {
+func (this *Coverage_CoverageCleanerTest) checkClean_String_String(wkt *javaruntime.String, wktExpected *javaruntime.String) {
 	var geom *Geom_Geometry = this.Read_String(wkt)
 	var cov []*Geom_Geometry = this.toArray_Geometry(geom)
 	var actual []*Geom_Geometry = Coverage_CoverageCleaner_cleanGapWidth(cov, float64(int32(0)))
 	var covExpected []*Geom_Geometry = this.toArray_Geometry(this.Read_String(wktExpected))
 	this.CheckEqual_GeometryArr_GeometryArr(covExpected, actual)
 }
-func (this *Coverage_CoverageCleanerTest) checkCleanGapWidth_String_double_String(wkt *java.String, gapWidth float64, wktExpected *java.String) {
+func (this *Coverage_CoverageCleanerTest) checkCleanGapWidth_String_double_String(wkt *javaruntime.String, gapWidth float64, wktExpected *javaruntime.String) {
 	var geom *Geom_Geometry = this.Read_String(wkt)
 	var cov []*Geom_Geometry = this.toArray_Geometry(geom)
 	var actual []*Geom_Geometry = Coverage_CoverageCleaner_cleanGapWidth(cov, gapWidth)
 	var covExpected []*Geom_Geometry = this.toArray_Geometry(this.Read_String(wktExpected))
 	this.CheckEqual_GeometryArr_GeometryArr(covExpected, actual)
 }
-func (this *Coverage_CoverageCleanerTest) checkCleanOverlapMerge_String_int_String(wkt *java.String, mergeStrategy int32, wktExpected *java.String) {
+func (this *Coverage_CoverageCleanerTest) checkCleanOverlapMerge_String_int_String(wkt *javaruntime.String, mergeStrategy int32, wktExpected *javaruntime.String) {
 	var geom *Geom_Geometry = this.Read_String(wkt)
 	var cov []*Geom_Geometry = this.toArray_Geometry(geom)
 	var actual []*Geom_Geometry = Coverage_CoverageCleaner_cleanOverlapGap(cov, mergeStrategy, float64(int32(0)))
 	var covExpected []*Geom_Geometry = this.toArray_Geometry(this.Read_String(wktExpected))
-	java.Try(func() int {
+	javaruntime.Try(func() int {
 		{
 			this.CheckEqual_GeometryArr_GeometryArr(covExpected, actual)
 		}
 		return 0
 	}, func(jex any) (int, bool) {
-		if java.Throwable_isInstance(jex) {
-			var ex *java.Throwable = java.Throwable_fromAny(jex)
+		if javaruntime.Throwable_isInstance(jex) {
+			var ex *javaruntime.Throwable = javaruntime.Throwable_fromAny(jex)
 			{
 				var actualGeom *Geom_Geometry = this.toGeometryCollection_GeometryArr(actual)
-				java.System_out.Println_Object(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(actualGeom))))
-				panic(java.Ref(ex))
+				javaruntime.System_out.Println_Object(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(actualGeom))))
+				panic(javaruntime.Ref(ex))
 			}
 			return 0, true
 		}
@@ -160,7 +160,7 @@ func (this *Coverage_CoverageCleanerTest) toGeometryCollection_GeometryArr(actua
 	return (*Geom_Geometry)(unsafe.Pointer((Geom_GeometryFactory_new().CreateGeometryCollection_GeometryArr(actual))))
 }
 func (this *Coverage_CoverageCleanerTest) toArray_Geometry(geom *Geom_Geometry) []*Geom_Geometry {
-	return Geom_GeometryFactory_toGeometryArray(java.AnyTo[java.Collection](GeomUtil_PolygonalExtracter_getPolygonals_Geometry(geom)))
+	return Geom_GeometryFactory_toGeometryArray(javaruntime.AnyTo[javaruntime.Collection](GeomUtil_PolygonalExtracter_getPolygonals_Geometry(geom)))
 }
 func (this *Coverage_CoverageCleanerTest) checkCleanSnap_GeometryArr_double(cov []*Geom_Geometry, snapDist float64) {
 	var covClean []*Geom_Geometry = Coverage_CoverageCleaner_clean_GeometryArr_double_double(cov, snapDist, float64(int32(0)))
@@ -171,8 +171,8 @@ func (this *Coverage_CoverageCleanerTest) checkCleanSnap_GeometryArr_double_Geom
 	this.checkValidCoverage_GeometryArr_double(actual, snapDist)
 	this.CheckEqual_GeometryArr_GeometryArr(expected, actual)
 }
-func (this *Coverage_CoverageCleanerTest) CheckCleanSnap_String_double(wkt *java.String, snapDist float64) {
-	var cov []*Geom_Geometry = this.ReadArray_StringArr([]*java.String{wkt})
+func (this *Coverage_CoverageCleanerTest) CheckCleanSnap_String_double(wkt *javaruntime.String, snapDist float64) {
+	var cov []*Geom_Geometry = this.ReadArray_StringArr([]*javaruntime.String{wkt})
 	this.checkCleanSnap_GeometryArr_double(cov, snapDist)
 }
 func (this *Coverage_CoverageCleanerTest) checkValidCoverage_GeometryArr_double(coverage []*Geom_Geometry, tolerance float64) {

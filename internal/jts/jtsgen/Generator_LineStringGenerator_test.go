@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -48,7 +48,7 @@ func Generator_LineStringGenerator_downcast(p *Generator_GeometryGenerator) *Gen
 		return nil
 	}
 	if p.jkind_ < 18 || p.jkind_ > 18 {
-		panic(java.ClassCastError(Generator_GeometryGenerator_toAny(p), "org.locationtech.jts.generator.LineStringGenerator"))
+		panic(javaruntime.ClassCastError(Generator_GeometryGenerator_toAny(p), "org.locationtech.jts.generator.LineStringGenerator"))
 	}
 	return (*Generator_LineStringGenerator)(unsafe.Pointer(p))
 }
@@ -70,14 +70,14 @@ func (this *Generator_LineStringGenerator) Generator_LineStringGenerator_init() 
 	this.Generator_GeometryGenerator.Generator_GeometryGenerator_init()
 }
 func Generator_LineStringGenerator_fillVert(x float64, dx float64, y float64, dy float64, coords []*Geom_Coordinate, gf *Geom_GeometryFactory) {
-	var fx float64 = (x + float64(java.Math_random()*dx))
+	var fx float64 = (x + float64(javaruntime.Math_random()*dx))
 	var ry float64 = dy
 	coords[int32(0)] = Geom_Coordinate_new_double_double(fx, y)
 	gf.GetPrecisionModel().MakePrecise_Coordinate(coords[int32(0)])
 	{
 		var i int32 = int32(1)
 		for ; i < (int32(len(coords)) - int32(1)); i++ {
-			ry = (ry - float64(java.Math_random()*ry))
+			ry = (ry - float64(javaruntime.Math_random()*ry))
 			coords[i] = Geom_Coordinate_new_double_double(fx, ((y + dy) - ry))
 			gf.GetPrecisionModel().MakePrecise_Coordinate(coords[i])
 		}
@@ -86,14 +86,14 @@ func Generator_LineStringGenerator_fillVert(x float64, dx float64, y float64, dy
 	gf.GetPrecisionModel().MakePrecise_Coordinate(coords[(int32(len(coords)) - int32(1))])
 }
 func Generator_LineStringGenerator_fillHorz(x float64, dx float64, y float64, dy float64, coords []*Geom_Coordinate, gf *Geom_GeometryFactory) {
-	var fy float64 = (y + float64(java.Math_random()*dy))
+	var fy float64 = (y + float64(javaruntime.Math_random()*dy))
 	var rx float64 = dx
 	coords[int32(0)] = Geom_Coordinate_new_double_double(x, fy)
 	gf.GetPrecisionModel().MakePrecise_Coordinate(coords[int32(0)])
 	{
 		var i int32 = int32(1)
 		for ; i < (int32(len(coords)) - int32(1)); i++ {
-			rx = (rx - float64(java.Math_random()*rx))
+			rx = (rx - float64(javaruntime.Math_random()*rx))
 			coords[i] = Geom_Coordinate_new_double_double(((x + dx) - rx), fy)
 			gf.GetPrecisionModel().MakePrecise_Coordinate(coords[i])
 		}
@@ -103,7 +103,7 @@ func Generator_LineStringGenerator_fillHorz(x float64, dx float64, y float64, dy
 }
 func Generator_LineStringGenerator_fillArc(x float64, dx float64, y float64, dy float64, coords []*Geom_Coordinate, gf *Geom_GeometryFactory) {
 	if int32(len(coords)) == int32(2) {
-		panic(java.Ref(java.IllegalStateException_new_String(jlit_1555)))
+		panic(javaruntime.Ref(javaruntime.IllegalStateException_new_String(jlit_1555)))
 	}
 	var theta float64 = float64((int32(360) / int32(len(coords))))
 	var start float64 = (theta / float64(int32(2)))
@@ -118,9 +118,9 @@ func Generator_LineStringGenerator_fillArc(x float64, dx float64, y float64, dy 
 	{
 		var i int32 = int32(0)
 		for ; i < int32(len(coords)); i++ {
-			var angle float64 = java.Math_toRadians((start + float64(theta*float64(i))))
-			var fx float64 = float64(java.Math_sin(angle) * radius)
-			var fy float64 = float64(java.Math_cos(angle) * radius)
+			var angle float64 = javaruntime.Math_toRadians((start + float64(theta*float64(i))))
+			var fx float64 = float64(javaruntime.Math_sin(angle) * radius)
+			var fy float64 = float64(javaruntime.Math_cos(angle) * radius)
 			coords[i] = Geom_Coordinate_new_double_double((cx + fx), (cy + fy))
 			gf.GetPrecisionModel().MakePrecise_Coordinate(coords[i])
 		}
@@ -128,13 +128,13 @@ func Generator_LineStringGenerator_fillArc(x float64, dx float64, y float64, dy 
 }
 func (this *Generator_LineStringGenerator) Create_impl() *Geom_Geometry {
 	if this.geometryFactory == nil {
-		panic(java.Ref(java.NullPointerException_new_String(jlit_1551)))
+		panic(javaruntime.Ref(javaruntime.NullPointerException_new_String(jlit_1551)))
 	}
 	if (this.boundingBox == nil) || this.boundingBox.IsNull() {
-		panic(java.Ref(java.NullPointerException_new_String(jlit_1552)))
+		panic(javaruntime.Ref(javaruntime.NullPointerException_new_String(jlit_1552)))
 	}
 	if this.numberPoints < int32(2) {
-		panic(java.Ref(java.IllegalStateException_new_String(jlit_1556)))
+		panic(javaruntime.Ref(javaruntime.IllegalStateException_new_String(jlit_1556)))
 	}
 	var coords []*Geom_Coordinate = make([]*Geom_Coordinate, this.numberPoints)
 	var x float64 = this.boundingBox.GetMinX()
@@ -153,7 +153,7 @@ func (this *Generator_LineStringGenerator) Create_impl() *Geom_Geometry {
 				case int32(0):
 					Generator_LineStringGenerator_fillArc(x, dx, y, dy, coords, this.geometryFactory)
 				default:
-					panic(java.Ref(java.IllegalStateException_new_String(jlit_1557)))
+					panic(javaruntime.Ref(javaruntime.IllegalStateException_new_String(jlit_1557)))
 				}
 			}
 			var ls *Geom_LineString = this.geometryFactory.CreateLineString_CoordinateArr(coords)

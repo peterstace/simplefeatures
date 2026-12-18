@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -83,10 +83,10 @@ func (this *Noding_SegmentNode) CompareTo_Object(obj any) int32 {
 	}
 	return Noding_SegmentPointComparator_compare(this.segmentOctant, this.coord, other.coord)
 }
-func (this *Noding_SegmentNode) Print_PrintStream(out *java.PrintStream) {
+func (this *Noding_SegmentNode) Print_PrintStream(out *javaruntime.PrintStream) {
 	out.Print_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(this.coord))))
-	out.Print_String(java.Concat(jlit_152, java.StrOfInt(int32(this.segmentIndex))))
+	out.Print_String(javaruntime.Concat(jlit_152, javaruntime.StrOfInt(int32(this.segmentIndex))))
 }
-func (this *Noding_SegmentNode) ToString() *java.String {
-	return java.Concat(java.StrOfInt(int32(this.segmentIndex)), jlit_144, this.coord.ToString())
+func (this *Noding_SegmentNode) ToString() *javaruntime.String {
+	return javaruntime.Concat(javaruntime.StrOfInt(int32(this.segmentIndex)), jlit_144, this.coord.ToString())
 }

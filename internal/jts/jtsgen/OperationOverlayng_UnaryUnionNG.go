@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.operation.overlayng.UnaryUnionNG
@@ -49,18 +49,18 @@ func OperationOverlayng_UnaryUnionNG_union_Geometry_PrecisionModel(geom *Geom_Ge
 	op.SetUnionFunction_UnionStrategy(OperationOverlayng_UnaryUnionNG_createUnionStrategy(pm))
 	return op.Union()
 }
-func OperationOverlayng_UnaryUnionNG_union_Collection_PrecisionModel(geoms java.Collection, pm *Geom_PrecisionModel) *Geom_Geometry {
+func OperationOverlayng_UnaryUnionNG_union_Collection_PrecisionModel(geoms javaruntime.Collection, pm *Geom_PrecisionModel) *Geom_Geometry {
 	var op *OperationUnion_UnaryUnionOp = OperationUnion_UnaryUnionOp_new_Collection(geoms)
 	op.SetUnionFunction_UnionStrategy(OperationOverlayng_UnaryUnionNG_createUnionStrategy(pm))
 	return op.Union()
 }
-func OperationOverlayng_UnaryUnionNG_union_Collection_GeometryFactory_PrecisionModel(geoms java.Collection, geomFact *Geom_GeometryFactory, pm *Geom_PrecisionModel) *Geom_Geometry {
+func OperationOverlayng_UnaryUnionNG_union_Collection_GeometryFactory_PrecisionModel(geoms javaruntime.Collection, geomFact *Geom_GeometryFactory, pm *Geom_PrecisionModel) *Geom_Geometry {
 	var op *OperationUnion_UnaryUnionOp = OperationUnion_UnaryUnionOp_new_Collection_GeometryFactory(geoms, geomFact)
 	op.SetUnionFunction_UnionStrategy(OperationOverlayng_UnaryUnionNG_createUnionStrategy(pm))
 	return op.Union()
 }
 func OperationOverlayng_UnaryUnionNG_createUnionStrategy(pm *Geom_PrecisionModel) OperationUnion_UnionStrategy {
-	var unionSRFun OperationUnion_UnionStrategy = java.AnyTo[OperationUnion_UnionStrategy](java.Ref(OperationOverlayng_UnaryUnionNG_1_new(pm)))
+	var unionSRFun OperationUnion_UnionStrategy = javaruntime.AnyTo[OperationUnion_UnionStrategy](javaruntime.Ref(OperationOverlayng_UnaryUnionNG_1_new(pm)))
 	return unionSRFun
 }
 

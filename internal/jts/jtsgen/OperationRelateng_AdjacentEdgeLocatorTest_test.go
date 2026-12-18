@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -47,18 +47,18 @@ func OperationRelateng_AdjacentEdgeLocatorTest_downcast(p *Testjts_GeometryTestC
 		return nil
 	}
 	if p.jkind_ < 291 || p.jkind_ > 291 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.relateng.AdjacentEdgeLocatorTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.relateng.AdjacentEdgeLocatorTest"))
 	}
 	return (*OperationRelateng_AdjacentEdgeLocatorTest)(unsafe.Pointer(p))
 }
-func OperationRelateng_AdjacentEdgeLocatorTest_new(name *java.String) *OperationRelateng_AdjacentEdgeLocatorTest {
+func OperationRelateng_AdjacentEdgeLocatorTest_new(name *javaruntime.String) *OperationRelateng_AdjacentEdgeLocatorTest {
 	this := &OperationRelateng_AdjacentEdgeLocatorTest{}
 	this.jkind_ = 291
 	this.JSetSelf(this)
 	this.OperationRelateng_AdjacentEdgeLocatorTest_init(name)
 	return this
 }
-func (this *OperationRelateng_AdjacentEdgeLocatorTest) OperationRelateng_AdjacentEdgeLocatorTest_init(name *java.String) {
+func (this *OperationRelateng_AdjacentEdgeLocatorTest) OperationRelateng_AdjacentEdgeLocatorTest_init(name *javaruntime.String) {
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *OperationRelateng_AdjacentEdgeLocatorTest) TestAdjacent2() {
@@ -74,14 +74,14 @@ func (this *OperationRelateng_AdjacentEdgeLocatorTest) TestAdjacent5WithEmptyHol
 	this.checkLocation_String_int_int_int(jlit_4383, int32(6), int32(6), int32(1))
 }
 func (this *OperationRelateng_AdjacentEdgeLocatorTest) TestContainedAndAdjacent() {
-	var wkt *java.String = jlit_4384
+	var wkt *javaruntime.String = jlit_4384
 	this.checkLocation_String_int_int_int(wkt, int32(9), int32(5), int32(1))
 	this.checkLocation_String_int_int_int(wkt, int32(9), int32(8), int32(1))
 }
 func (this *OperationRelateng_AdjacentEdgeLocatorTest) TestDisjointCollinear() {
 	this.checkLocation_String_int_int_int(jlit_4385, int32(2), int32(4), int32(1))
 }
-func (this *OperationRelateng_AdjacentEdgeLocatorTest) checkLocation_String_int_int_int(wkt *java.String, x int32, y int32, expectedLoc int32) {
+func (this *OperationRelateng_AdjacentEdgeLocatorTest) checkLocation_String_int_int_int(wkt *javaruntime.String, x int32, y int32, expectedLoc int32) {
 	var geom *Geom_Geometry = this.Read_String(wkt)
 	var ael *OperationRelateng_AdjacentEdgeLocator = OperationRelateng_AdjacentEdgeLocator_new(geom)
 	var loc int32 = ael.Locate_Coordinate(Geom_Coordinate_new_double_double(float64(x), float64(y)))

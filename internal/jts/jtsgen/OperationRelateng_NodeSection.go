@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -125,23 +125,23 @@ func (this *OperationRelateng_NodeSection) IsNodeAtVertex() bool {
 func (this *OperationRelateng_NodeSection) IsProper() bool {
 	return (!this.isNodeAtVertex)
 }
-func (this *OperationRelateng_NodeSection) ToString() *java.String {
-	var geomName *java.String = OperationRelateng_RelateGeometry_name(this.isA)
-	var atVertexInd *java.String = func() *java.String {
+func (this *OperationRelateng_NodeSection) ToString() *javaruntime.String {
+	var geomName *javaruntime.String = OperationRelateng_RelateGeometry_name(this.isA)
+	var atVertexInd *javaruntime.String = func() *javaruntime.String {
 		if this.isNodeAtVertex {
 			return jlit_357
 		}
 		return jlit_358
 	}()
-	var polyId *java.String = func() *java.String {
+	var polyId *javaruntime.String = func() *javaruntime.String {
 		if this.id >= int32(0) {
-			return java.Concat(jlit_166, java.StrOfInt(int32(this.id)), jlit_144, java.StrOfInt(int32(this.ringId)), jlit_66)
+			return javaruntime.Concat(jlit_166, javaruntime.StrOfInt(int32(this.id)), jlit_144, javaruntime.StrOfInt(int32(this.ringId)), jlit_66)
 		}
 		return jlit_141
 	}()
-	return java.String_format_String_ObjectArr(jlit_359, []any{java.Ref(geomName), any(int32(this.dim)), java.Ref(polyId), java.Ref(this.edgeRep_Coordinate_Coordinate(this.v0, this.nodePt)), java.Ref(atVertexInd), java.Ref(this.edgeRep_Coordinate_Coordinate(this.nodePt, this.v1))})
+	return javaruntime.String_format_String_ObjectArr(jlit_359, []any{javaruntime.Ref(geomName), any(int32(this.dim)), javaruntime.Ref(polyId), javaruntime.Ref(this.edgeRep_Coordinate_Coordinate(this.v0, this.nodePt)), javaruntime.Ref(atVertexInd), javaruntime.Ref(this.edgeRep_Coordinate_Coordinate(this.nodePt, this.v1))})
 }
-func (this *OperationRelateng_NodeSection) edgeRep_Coordinate_Coordinate(p0 *Geom_Coordinate, p1 *Geom_Coordinate) *java.String {
+func (this *OperationRelateng_NodeSection) edgeRep_Coordinate_Coordinate(p0 *Geom_Coordinate, p1 *Geom_Coordinate) *javaruntime.String {
 	if (p0 == nil) || (p1 == nil) {
 		return jlit_171
 	}
@@ -156,15 +156,15 @@ func (this *OperationRelateng_NodeSection) CompareTo_Object(jp_o any) int32 {
 		}
 		return int32(1)
 	}
-	var compDim int32 = java.Integer_compare(this.dim, o.dim)
+	var compDim int32 = javaruntime.Integer_compare(this.dim, o.dim)
 	if compDim != int32(0) {
 		return compDim
 	}
-	var compId int32 = java.Integer_compare(this.id, o.id)
+	var compId int32 = javaruntime.Integer_compare(this.id, o.id)
 	if compId != int32(0) {
 		return compId
 	}
-	var compRingId int32 = java.Integer_compare(this.ringId, o.ringId)
+	var compRingId int32 = javaruntime.Integer_compare(this.ringId, o.ringId)
 	if compRingId != int32(0) {
 		return compRingId
 	}
@@ -175,16 +175,16 @@ func (this *OperationRelateng_NodeSection) CompareTo_Object(jp_o any) int32 {
 	return OperationRelateng_NodeSection_compareWithNull(this.v1, o.v1)
 }
 func (this *OperationRelateng_NodeSection) Equals_Object(o any) bool {
-	if java.Same(java.Ref(this), o) {
+	if javaruntime.Same(javaruntime.Ref(this), o) {
 		return true
 	}
-	if (o == nil) || (java.ObjectImpl_GetClass(java.Ref(this)) != java.Object_GetClass(o)) {
+	if (o == nil) || (javaruntime.ObjectImpl_GetClass(javaruntime.Ref(this)) != javaruntime.Object_GetClass(o)) {
 		return false
 	}
-	return (this.CompareTo_Object(java.Ref(OperationRelateng_NodeSection_fromAny(o))) == int32(0))
+	return (this.CompareTo_Object(javaruntime.Ref(OperationRelateng_NodeSection_fromAny(o))) == int32(0))
 }
 func (this *OperationRelateng_NodeSection) HashCode() int32 {
-	return java.Objects_hash([]any{any(bool(this.isA)), any(int32(this.dim)), any(int32(this.id)), any(int32(this.ringId)), Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(this.v0))), Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(this.v1)))})
+	return javaruntime.Objects_hash([]any{any(bool(this.isA)), any(int32(this.dim)), any(int32(this.id)), any(int32(this.ringId)), Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(this.v0))), Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(this.v1)))})
 }
 
 // org.locationtech.jts.operation.relateng.NodeSection$EdgeAngleComparator

@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"math"
 	"unsafe"
 )
@@ -56,13 +56,13 @@ func AlgorithmDistance_DiscreteFrechetDistance_distance(g0 *Geom_Geometry, g1 *G
 	return dist.distance()
 }
 func AlgorithmDistance_DiscreteFrechetDistance_createMatrixStorage(rows int32, cols int32) *AlgorithmDistance_DiscreteFrechetDistance_MatrixStorage {
-	var max_ int32 = java.Math_max_int_int(rows, cols)
+	var max_ int32 = javaruntime.Math_max_int_int(rows, cols)
 	if max_ < int32(1024) {
 		return (*AlgorithmDistance_DiscreteFrechetDistance_MatrixStorage)(unsafe.Pointer(AlgorithmDistance_DiscreteFrechetDistance_RectMatrix_new(rows, cols, math.Inf(1))))
 	}
 	return (*AlgorithmDistance_DiscreteFrechetDistance_MatrixStorage)(unsafe.Pointer(AlgorithmDistance_DiscreteFrechetDistance_CsrMatrix_new_int_int_double(rows, cols, math.Inf(1))))
 }
-func AlgorithmDistance_DiscreteFrechetDistance_computeFrechet(coords0 []*Geom_Coordinate, coords1 []*Geom_Coordinate, diagonal []int32, distances *AlgorithmDistance_DiscreteFrechetDistance_MatrixStorage, distanceToPair *java.HashMap) *AlgorithmDistance_PointPairDistance {
+func AlgorithmDistance_DiscreteFrechetDistance_computeFrechet(coords0 []*Geom_Coordinate, coords1 []*Geom_Coordinate, diagonal []int32, distances *AlgorithmDistance_DiscreteFrechetDistance_MatrixStorage, distanceToPair *javaruntime.HashMap) *AlgorithmDistance_PointPairDistance {
 	{
 		var d int32 = int32(0)
 		for ; d < int32(len(diagonal)); d = (d + int32(2)) {
@@ -98,9 +98,9 @@ func AlgorithmDistance_DiscreteFrechetDistance_computeFrechet(coords0 []*Geom_Co
 	}
 	var result *AlgorithmDistance_PointPairDistance = AlgorithmDistance_PointPairDistance_new()
 	var distance float64 = distances.Get_int_int((int32(len(coords0)) - int32(1)), (int32(len(coords1)) - int32(1)))
-	var index []int32 = java.AnyTo[[]int32](distanceToPair.Get_Object(any(float64(distance))))
+	var index []int32 = javaruntime.AnyTo[[]int32](distanceToPair.Get_Object(any(float64(distance))))
 	if index == nil {
-		panic(java.Ref(java.IllegalStateException_new_String(jlit_31)))
+		panic(javaruntime.Ref(javaruntime.IllegalStateException_new_String(jlit_31)))
 	}
 	result.Initialize_Coordinate_Coordinate_double(coords0[index[int32(0)]], coords1[index[int32(1)]], distance)
 	return result
@@ -110,7 +110,7 @@ func AlgorithmDistance_DiscreteFrechetDistance_getMinDistanceAtCorner(matrix *Al
 		var d0 float64 = matrix.Get_int_int((i - int32(1)), (j - int32(1)))
 		var d1 float64 = matrix.Get_int_int((i - int32(1)), j)
 		var d2 float64 = matrix.Get_int_int(i, (j - int32(1)))
-		return java.Math_min_double_double(java.Math_min_double_double(d0, d1), d2)
+		return javaruntime.Math_min_double_double(javaruntime.Math_min_double_double(d0, d1), d2)
 	}
 	if (i == int32(0)) && (j == int32(0)) {
 		return matrix.Get_int_int(int32(0), int32(0))
@@ -121,7 +121,7 @@ func AlgorithmDistance_DiscreteFrechetDistance_getMinDistanceAtCorner(matrix *Al
 	return matrix.Get_int_int((i - int32(1)), int32(0))
 }
 func AlgorithmDistance_DiscreteFrechetDistance_bresenhamDiagonal(numCols int32, numRows int32) []int32 {
-	var dim int32 = java.Math_max_int_int(numCols, numRows)
+	var dim int32 = javaruntime.Math_max_int_int(numCols, numRows)
 	var diagXY []int32 = make([]int32, (int32(2) * dim))
 	var dx int32 = (numCols - int32(1))
 	var dy int32 = (numRows - int32(1))
@@ -133,8 +133,8 @@ func AlgorithmDistance_DiscreteFrechetDistance_bresenhamDiagonal(numCols int32, 
 		{
 			var x int32 = int32(0)
 			for ; x < numCols; x++ {
-				diagXY[java.PostInc(&i)] = x
-				diagXY[java.PostInc(&i)] = y
+				diagXY[javaruntime.PostInc(&i)] = x
+				diagXY[javaruntime.PostInc(&i)] = y
 				if err > int32(0) {
 					y = (y + int32(1))
 					err = (err - (int32(2) * dx))
@@ -148,8 +148,8 @@ func AlgorithmDistance_DiscreteFrechetDistance_bresenhamDiagonal(numCols int32, 
 		{
 			var y int32 = int32(0)
 			for ; y < numRows; y++ {
-				diagXY[java.PostInc(&i)] = x
-				diagXY[java.PostInc(&i)] = y
+				diagXY[javaruntime.PostInc(&i)] = x
+				diagXY[javaruntime.PostInc(&i)] = y
 				if err > int32(0) {
 					x = (x + int32(1))
 					err = (err - (int32(2) * dy))
@@ -165,7 +165,7 @@ func (this *AlgorithmDistance_DiscreteFrechetDistance) distance() float64 {
 	var coords1 []*Geom_Coordinate = this.g1.GetCoordinates()
 	var distances *AlgorithmDistance_DiscreteFrechetDistance_MatrixStorage = AlgorithmDistance_DiscreteFrechetDistance_createMatrixStorage(int32(len(coords0)), int32(len(coords1)))
 	var diagonal []int32 = AlgorithmDistance_DiscreteFrechetDistance_bresenhamDiagonal(int32(len(coords0)), int32(len(coords1)))
-	var distanceToPair *java.HashMap = java.HashMap_new()
+	var distanceToPair *javaruntime.HashMap = javaruntime.HashMap_new()
 	this.computeCoordinateDistances_CoordinateArr_CoordinateArr_intArr_MatrixStorage_HashMap(coords0, coords1, diagonal, distances, distanceToPair)
 	this.ptDist = AlgorithmDistance_DiscreteFrechetDistance_computeFrechet(coords0, coords1, diagonal, distances, distanceToPair)
 	return this.ptDist.GetDistance()
@@ -176,7 +176,7 @@ func (this *AlgorithmDistance_DiscreteFrechetDistance) GetCoordinates() []*Geom_
 	}
 	return this.ptDist.GetCoordinates()
 }
-func (this *AlgorithmDistance_DiscreteFrechetDistance) computeCoordinateDistances_CoordinateArr_CoordinateArr_intArr_MatrixStorage_HashMap(coords0 []*Geom_Coordinate, coords1 []*Geom_Coordinate, diagonal []int32, distances *AlgorithmDistance_DiscreteFrechetDistance_MatrixStorage, distanceToPair *java.HashMap) {
+func (this *AlgorithmDistance_DiscreteFrechetDistance) computeCoordinateDistances_CoordinateArr_CoordinateArr_intArr_MatrixStorage_HashMap(coords0 []*Geom_Coordinate, coords1 []*Geom_Coordinate, diagonal []int32, distances *AlgorithmDistance_DiscreteFrechetDistance_MatrixStorage, distanceToPair *javaruntime.HashMap) {
 	var numDiag int32 = int32(len(diagonal))
 	var maxDistOnDiag float64 = float64(0.0)
 	var imin int32 = int32(0)
@@ -193,7 +193,7 @@ func (this *AlgorithmDistance_DiscreteFrechetDistance) computeCoordinateDistance
 				maxDistOnDiag = diagDist
 			}
 			distances.Set_int_int_double(i0, j0, diagDist)
-			distanceToPair.PutIfAbsent_Object_Object(any(float64(diagDist)), java.ArrRef([]int32{i0, j0}))
+			distanceToPair.PutIfAbsent_Object_Object(any(float64(diagDist)), javaruntime.ArrRef([]int32{i0, j0}))
 		}
 	}
 	{
@@ -210,7 +210,7 @@ func (this *AlgorithmDistance_DiscreteFrechetDistance) computeCoordinateDistance
 						var dist float64 = coords0[i].Distance_Coordinate(coord1)
 						if (dist < maxDistOnDiag) || (i < imin) {
 							distances.Set_int_int_double(i, j0, dist)
-							distanceToPair.PutIfAbsent_Object_Object(any(float64(dist)), java.ArrRef([]int32{i, j0}))
+							distanceToPair.PutIfAbsent_Object_Object(any(float64(dist)), javaruntime.ArrRef([]int32{i, j0}))
 						} else {
 							break
 						}
@@ -227,7 +227,7 @@ func (this *AlgorithmDistance_DiscreteFrechetDistance) computeCoordinateDistance
 						var dist float64 = coord0.Distance_Coordinate(coords1[j])
 						if (dist < maxDistOnDiag) || (j < jmin) {
 							distances.Set_int_int_double(i0, j, dist)
-							distanceToPair.PutIfAbsent_Object_Object(any(float64(dist)), java.ArrRef([]int32{i0, j}))
+							distanceToPair.PutIfAbsent_Object_Object(any(float64(dist)), javaruntime.ArrRef([]int32{i0, j}))
 						} else {
 							break
 						}
@@ -281,7 +281,7 @@ func AlgorithmDistance_DiscreteFrechetDistance_MatrixStorage_downcast(p *Algorit
 		return nil
 	}
 	if p.jkind_ < 1 || p.jkind_ > 4 {
-		panic(java.ClassCastError(AlgorithmDistance_DiscreteFrechetDistance_MatrixStorage_toAny(p), "org.locationtech.jts.algorithm.distance.DiscreteFrechetDistance$MatrixStorage"))
+		panic(javaruntime.ClassCastError(AlgorithmDistance_DiscreteFrechetDistance_MatrixStorage_toAny(p), "org.locationtech.jts.algorithm.distance.DiscreteFrechetDistance$MatrixStorage"))
 	}
 	return (*AlgorithmDistance_DiscreteFrechetDistance_MatrixStorage)(unsafe.Pointer(p))
 }
@@ -317,7 +317,7 @@ func (this *AlgorithmDistance_DiscreteFrechetDistance_MatrixStorage) Get_int_int
 	case 4:
 		return (*AlgorithmDistance_DiscreteFrechetDistance_RectMatrix)(unsafe.Pointer(this)).Get_int_int_impl(a0, a1)
 	}
-	panic(java.AbstractMethodError("org.locationtech.jts.algorithm.distance.DiscreteFrechetDistance$MatrixStorage.Get_int_int"))
+	panic(javaruntime.AbstractMethodError("org.locationtech.jts.algorithm.distance.DiscreteFrechetDistance$MatrixStorage.Get_int_int"))
 }
 func (this *AlgorithmDistance_DiscreteFrechetDistance_MatrixStorage) IsValueSet_int_int(a0 int32, a1 int32) bool {
 	switch this.jkind_ {
@@ -328,7 +328,7 @@ func (this *AlgorithmDistance_DiscreteFrechetDistance_MatrixStorage) IsValueSet_
 	case 4:
 		return (*AlgorithmDistance_DiscreteFrechetDistance_RectMatrix)(unsafe.Pointer(this)).IsValueSet_int_int_impl(a0, a1)
 	}
-	panic(java.AbstractMethodError("org.locationtech.jts.algorithm.distance.DiscreteFrechetDistance$MatrixStorage.IsValueSet_int_int"))
+	panic(javaruntime.AbstractMethodError("org.locationtech.jts.algorithm.distance.DiscreteFrechetDistance$MatrixStorage.IsValueSet_int_int"))
 }
 func (this *AlgorithmDistance_DiscreteFrechetDistance_MatrixStorage) Set_int_int_double(a0 int32, a1 int32, a2 float64) {
 	switch this.jkind_ {
@@ -342,7 +342,7 @@ func (this *AlgorithmDistance_DiscreteFrechetDistance_MatrixStorage) Set_int_int
 		(*AlgorithmDistance_DiscreteFrechetDistance_RectMatrix)(unsafe.Pointer(this)).Set_int_int_double_impl(a0, a1, a2)
 		return
 	}
-	panic(java.AbstractMethodError("org.locationtech.jts.algorithm.distance.DiscreteFrechetDistance$MatrixStorage.Set_int_int_double"))
+	panic(javaruntime.AbstractMethodError("org.locationtech.jts.algorithm.distance.DiscreteFrechetDistance$MatrixStorage.Set_int_int_double"))
 }
 
 // org.locationtech.jts.algorithm.distance.DiscreteFrechetDistance$RectMatrix
@@ -385,7 +385,7 @@ func AlgorithmDistance_DiscreteFrechetDistance_RectMatrix_downcast(p *AlgorithmD
 		return nil
 	}
 	if p.jkind_ < 4 || p.jkind_ > 4 {
-		panic(java.ClassCastError(AlgorithmDistance_DiscreteFrechetDistance_MatrixStorage_toAny(p), "org.locationtech.jts.algorithm.distance.DiscreteFrechetDistance$RectMatrix"))
+		panic(javaruntime.ClassCastError(AlgorithmDistance_DiscreteFrechetDistance_MatrixStorage_toAny(p), "org.locationtech.jts.algorithm.distance.DiscreteFrechetDistance$RectMatrix"))
 	}
 	return (*AlgorithmDistance_DiscreteFrechetDistance_RectMatrix)(unsafe.Pointer(p))
 }
@@ -398,7 +398,7 @@ func AlgorithmDistance_DiscreteFrechetDistance_RectMatrix_new(numRows int32, num
 func (this *AlgorithmDistance_DiscreteFrechetDistance_RectMatrix) AlgorithmDistance_DiscreteFrechetDistance_RectMatrix_init(numRows int32, numCols int32, defaultValue float64) {
 	this.AlgorithmDistance_DiscreteFrechetDistance_MatrixStorage.AlgorithmDistance_DiscreteFrechetDistance_MatrixStorage_init(numRows, numCols, defaultValue)
 	this.matrix = make([]float64, (numRows * numCols))
-	java.Arrays_fill_doubleArr_double(this.matrix, defaultValue)
+	javaruntime.Arrays_fill_doubleArr_double(this.matrix, defaultValue)
 }
 func (this *AlgorithmDistance_DiscreteFrechetDistance_RectMatrix) Get_int_int_impl(i int32, j int32) float64 {
 	return this.matrix[((i * this.numCols) + j)]
@@ -407,7 +407,7 @@ func (this *AlgorithmDistance_DiscreteFrechetDistance_RectMatrix) Set_int_int_do
 	this.matrix[((i * this.numCols) + j)] = value
 }
 func (this *AlgorithmDistance_DiscreteFrechetDistance_RectMatrix) IsValueSet_int_int_impl(i int32, j int32) bool {
-	return (java.Double_doubleToLongBits(this.Get_int_int_impl(i, j)) != java.Double_doubleToLongBits(this.defaultValue))
+	return (javaruntime.Double_doubleToLongBits(this.Get_int_int_impl(i, j)) != javaruntime.Double_doubleToLongBits(this.defaultValue))
 }
 
 // org.locationtech.jts.algorithm.distance.DiscreteFrechetDistance$CsrMatrix
@@ -452,7 +452,7 @@ func AlgorithmDistance_DiscreteFrechetDistance_CsrMatrix_downcast(p *AlgorithmDi
 		return nil
 	}
 	if p.jkind_ < 2 || p.jkind_ > 2 {
-		panic(java.ClassCastError(AlgorithmDistance_DiscreteFrechetDistance_MatrixStorage_toAny(p), "org.locationtech.jts.algorithm.distance.DiscreteFrechetDistance$CsrMatrix"))
+		panic(javaruntime.ClassCastError(AlgorithmDistance_DiscreteFrechetDistance_MatrixStorage_toAny(p), "org.locationtech.jts.algorithm.distance.DiscreteFrechetDistance$CsrMatrix"))
 	}
 	return (*AlgorithmDistance_DiscreteFrechetDistance_CsrMatrix)(unsafe.Pointer(p))
 }
@@ -478,7 +478,7 @@ func (this *AlgorithmDistance_DiscreteFrechetDistance_CsrMatrix) AlgorithmDistan
 	this.ri = make([]int32, (numRows + int32(1)))
 }
 func AlgorithmDistance_DiscreteFrechetDistance_CsrMatrix_expectedValuesHeuristic(numRows int32, numCols int32) int32 {
-	var max_ int32 = java.Math_max_int_int(numRows, numCols)
+	var max_ int32 = javaruntime.Math_max_int_int(numRows, numCols)
 	return ((max_ * max_) / int32(10))
 }
 func (this *AlgorithmDistance_DiscreteFrechetDistance_CsrMatrix) indexOf_int_int(i int32, j int32) int32 {
@@ -487,7 +487,7 @@ func (this *AlgorithmDistance_DiscreteFrechetDistance_CsrMatrix) indexOf_int_int
 	if cHigh <= cLow {
 		return (^(cLow))
 	}
-	return java.Arrays_binarySearch_intArr_int_int_int(this.ci, cLow, cHigh, j)
+	return javaruntime.Arrays_binarySearch_intArr_int_int_int(this.ci, cLow, cHigh, j)
 }
 func (this *AlgorithmDistance_DiscreteFrechetDistance_CsrMatrix) Get_int_int_impl(i int32, j int32) float64 {
 	var vi int32 = this.indexOf_int_int(i, j)
@@ -525,15 +525,15 @@ func (this *AlgorithmDistance_DiscreteFrechetDistance_CsrMatrix) ensureCapacity_
 	if required < int32(len(this.v)) {
 		return
 	}
-	var increment int32 = java.Math_max_int_int(this.numRows, this.numCols)
-	this.v = java.Arrays_copyOf_doubleArr_int(this.v, (int32(len(this.v)) + increment))
-	this.ci = java.Arrays_copyOf_intArr_int(this.ci, (int32(len(this.v)) + increment))
+	var increment int32 = javaruntime.Math_max_int_int(this.numRows, this.numCols)
+	this.v = javaruntime.Arrays_copyOf_doubleArr_int(this.v, (int32(len(this.v)) + increment))
+	this.ci = javaruntime.Arrays_copyOf_intArr_int(this.ci, (int32(len(this.v)) + increment))
 }
 
 // org.locationtech.jts.algorithm.distance.DiscreteFrechetDistance$HashMapMatrix
 type AlgorithmDistance_DiscreteFrechetDistance_HashMapMatrix struct {
 	AlgorithmDistance_DiscreteFrechetDistance_MatrixStorage
-	matrix *java.HashMap
+	matrix *javaruntime.HashMap
 }
 
 func (this *AlgorithmDistance_DiscreteFrechetDistance_HashMapMatrix) JClass_AlgorithmDistance_DiscreteFrechetDistance_HashMapMatrix() *AlgorithmDistance_DiscreteFrechetDistance_HashMapMatrix {
@@ -570,7 +570,7 @@ func AlgorithmDistance_DiscreteFrechetDistance_HashMapMatrix_downcast(p *Algorit
 		return nil
 	}
 	if p.jkind_ < 3 || p.jkind_ > 3 {
-		panic(java.ClassCastError(AlgorithmDistance_DiscreteFrechetDistance_MatrixStorage_toAny(p), "org.locationtech.jts.algorithm.distance.DiscreteFrechetDistance$HashMapMatrix"))
+		panic(javaruntime.ClassCastError(AlgorithmDistance_DiscreteFrechetDistance_MatrixStorage_toAny(p), "org.locationtech.jts.algorithm.distance.DiscreteFrechetDistance$HashMapMatrix"))
 	}
 	return (*AlgorithmDistance_DiscreteFrechetDistance_HashMapMatrix)(unsafe.Pointer(p))
 }
@@ -582,7 +582,7 @@ func AlgorithmDistance_DiscreteFrechetDistance_HashMapMatrix_new(numRows int32, 
 }
 func (this *AlgorithmDistance_DiscreteFrechetDistance_HashMapMatrix) AlgorithmDistance_DiscreteFrechetDistance_HashMapMatrix_init(numRows int32, numCols int32, defaultValue float64) {
 	this.AlgorithmDistance_DiscreteFrechetDistance_MatrixStorage.AlgorithmDistance_DiscreteFrechetDistance_MatrixStorage_init(numRows, numCols, defaultValue)
-	this.matrix = java.HashMap_new()
+	this.matrix = javaruntime.HashMap_new()
 }
 func (this *AlgorithmDistance_DiscreteFrechetDistance_HashMapMatrix) Get_int_int_impl(i int32, j int32) float64 {
 	var key int64 = ((int64(i) << (int32(32) & 63)) | int64(j))

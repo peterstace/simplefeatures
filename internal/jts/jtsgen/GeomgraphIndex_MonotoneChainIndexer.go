@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.geomgraph.index.MonotoneChainIndexer
@@ -44,12 +44,12 @@ func GeomgraphIndex_MonotoneChainIndexer_new() *GeomgraphIndex_MonotoneChainInde
 func (this *GeomgraphIndex_MonotoneChainIndexer) GeomgraphIndex_MonotoneChainIndexer_init() {
 
 }
-func GeomgraphIndex_MonotoneChainIndexer_toIntArray(list java.List) []int32 {
+func GeomgraphIndex_MonotoneChainIndexer_toIntArray(list javaruntime.List) []int32 {
 	var array []int32 = make([]int32, list.Size())
 	{
 		var i int32 = int32(0)
 		for ; i < int32(len(array)); i++ {
-			array[i] = java.Integer_IntValue((list.Get_int(i)))
+			array[i] = javaruntime.Integer_IntValue((list.Get_int(i)))
 		}
 	}
 	return array
@@ -67,7 +67,7 @@ func (this *GeomgraphIndex_MonotoneChainIndexer) GetChainStartIndices_Coordinate
 }
 func (this *GeomgraphIndex_MonotoneChainIndexer) OLDgetChainStartIndices_CoordinateArr(pts []*Geom_Coordinate) []int32 {
 	var start int32 = int32(0)
-	var startIndexList java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	var startIndexList javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	startIndexList.Add_Object(any(int32(start)))
 	for jfirst := true; jfirst || (start < (int32(len(pts)) - int32(1))); jfirst = false {
 		var last int32 = this.findChainEnd_CoordinateArr_int(pts, start)

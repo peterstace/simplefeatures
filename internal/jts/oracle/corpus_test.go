@@ -12,7 +12,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // TestCorpus runs the operation battery on geometries from simplefeatures'
@@ -82,7 +82,7 @@ func compareBattery(t *testing.T, d *driver, p *port, st stats, desc string, nam
 		if err != nil {
 			t.Fatalf("driver reply: %s", reply)
 		}
-		java.SetIdentityHashSeq(int32(seq) + 1)
+		javaruntime.SetIdentityHashSeq(int32(seq) + 1)
 		got := p.op(append([]string{"op"}, op...))
 		switch {
 		case strings.HasPrefix(got, "UNTRANSLATED"):

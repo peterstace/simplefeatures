@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -49,28 +49,28 @@ func Algorithm_MinimumBoundingTriangleTest_downcast(p *Testjts_GeometryTestCase)
 		return nil
 	}
 	if p.jkind_ < 211 || p.jkind_ > 211 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.algorithm.MinimumBoundingTriangleTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.algorithm.MinimumBoundingTriangleTest"))
 	}
 	return (*Algorithm_MinimumBoundingTriangleTest)(unsafe.Pointer(p))
 }
 
 const Algorithm_MinimumBoundingTriangleTest_TOLERANCE float64 = float64(1.0e-5)
 
-func Algorithm_MinimumBoundingTriangleTest_new(name *java.String) *Algorithm_MinimumBoundingTriangleTest {
+func Algorithm_MinimumBoundingTriangleTest_new(name *javaruntime.String) *Algorithm_MinimumBoundingTriangleTest {
 	this := &Algorithm_MinimumBoundingTriangleTest{}
 	this.jkind_ = 211
 	this.JSetSelf(this)
 	this.Algorithm_MinimumBoundingTriangleTest_init(name)
 	return this
 }
-func (this *Algorithm_MinimumBoundingTriangleTest) Algorithm_MinimumBoundingTriangleTest_init(name *java.String) {
+func (this *Algorithm_MinimumBoundingTriangleTest) Algorithm_MinimumBoundingTriangleTest_init(name *javaruntime.String) {
 	this.precisionModel = Geom_PrecisionModel_new_double(float64(int32(1)))
 	this.geometryFactory = Geom_GeometryFactory_new_PrecisionModel_int(this.precisionModel, int32(0))
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *Algorithm_MinimumBoundingTriangleTest) TestEmptyPointExpectException() {
 	var g *Geom_Geometry = this.Read_String(jlit_580)
-	java.Try(func() int {
+	javaruntime.Try(func() int {
 		{
 			var mbt *Algorithm_MinimumBoundingTriangle = Algorithm_MinimumBoundingTriangle_new(g)
 			var tri *Geom_Geometry = mbt.GetTriangle()
@@ -78,8 +78,8 @@ func (this *Algorithm_MinimumBoundingTriangleTest) TestEmptyPointExpectException
 		}
 		return 0
 	}, func(jex any) (int, bool) {
-		if java.Exception_isInstance(jex) {
-			var e *java.Exception = java.Exception_fromAny(jex)
+		if javaruntime.Exception_isInstance(jex) {
+			var e *javaruntime.Exception = javaruntime.Exception_fromAny(jex)
 			_ = e
 			{
 			}
@@ -90,7 +90,7 @@ func (this *Algorithm_MinimumBoundingTriangleTest) TestEmptyPointExpectException
 }
 func (this *Algorithm_MinimumBoundingTriangleTest) TestSinglePointReturnsNull() {
 	var g *Geom_Geometry = this.Read_String(jlit_582)
-	java.Try(func() int {
+	javaruntime.Try(func() int {
 		{
 			var mbt *Algorithm_MinimumBoundingTriangle = Algorithm_MinimumBoundingTriangle_new(g)
 			var tri *Geom_Geometry = mbt.GetTriangle()
@@ -98,8 +98,8 @@ func (this *Algorithm_MinimumBoundingTriangleTest) TestSinglePointReturnsNull() 
 		}
 		return 0
 	}, func(jex any) (int, bool) {
-		if java.Exception_isInstance(jex) {
-			var e *java.Exception = java.Exception_fromAny(jex)
+		if javaruntime.Exception_isInstance(jex) {
+			var e *javaruntime.Exception = javaruntime.Exception_fromAny(jex)
 			_ = e
 			{
 			}
@@ -110,7 +110,7 @@ func (this *Algorithm_MinimumBoundingTriangleTest) TestSinglePointReturnsNull() 
 }
 func (this *Algorithm_MinimumBoundingTriangleTest) TestTwoPointsNullOrException() {
 	var g *Geom_Geometry = this.Read_String(jlit_583)
-	java.Try(func() int {
+	javaruntime.Try(func() int {
 		{
 			var mbt *Algorithm_MinimumBoundingTriangle = Algorithm_MinimumBoundingTriangle_new(g)
 			var tri *Geom_Geometry = mbt.GetTriangle()
@@ -118,8 +118,8 @@ func (this *Algorithm_MinimumBoundingTriangleTest) TestTwoPointsNullOrException(
 		}
 		return 0
 	}, func(jex any) (int, bool) {
-		if java.Exception_isInstance(jex) {
-			var e *java.Exception = java.Exception_fromAny(jex)
+		if javaruntime.Exception_isInstance(jex) {
+			var e *javaruntime.Exception = javaruntime.Exception_fromAny(jex)
 			_ = e
 			{
 			}
@@ -130,7 +130,7 @@ func (this *Algorithm_MinimumBoundingTriangleTest) TestTwoPointsNullOrException(
 }
 func (this *Algorithm_MinimumBoundingTriangleTest) TestCollinearPointsNullOrException() {
 	var g *Geom_Geometry = this.Read_String(jlit_611)
-	java.Try(func() int {
+	javaruntime.Try(func() int {
 		{
 			var mbt *Algorithm_MinimumBoundingTriangle = Algorithm_MinimumBoundingTriangle_new(g)
 			var tri *Geom_Geometry = mbt.GetTriangle()
@@ -138,8 +138,8 @@ func (this *Algorithm_MinimumBoundingTriangleTest) TestCollinearPointsNullOrExce
 		}
 		return 0
 	}, func(jex any) (int, bool) {
-		if java.Exception_isInstance(jex) {
-			var e *java.Exception = java.Exception_fromAny(jex)
+		if javaruntime.Exception_isInstance(jex) {
+			var e *javaruntime.Exception = javaruntime.Exception_fromAny(jex)
 			_ = e
 			{
 			}
@@ -158,7 +158,7 @@ func (this *Algorithm_MinimumBoundingTriangleTest) TestTriangleWithInteriorPoint
 	this.doTriangleEqualsHullForTriangularHull_String(jlit_613)
 }
 func (this *Algorithm_MinimumBoundingTriangleTest) TestRectangleCoversHullAndMidpointsTouchBoundary() {
-	var wkt *java.String = jlit_614
+	var wkt *javaruntime.String = jlit_614
 	var input *Geom_Geometry = this.Read_String(wkt)
 	var hull *Geom_Geometry = input.ConvexHull()
 	var mbt *Algorithm_MinimumBoundingTriangle = Algorithm_MinimumBoundingTriangle_new(input)
@@ -169,7 +169,7 @@ func (this *Algorithm_MinimumBoundingTriangleTest) TestRectangleCoversHullAndMid
 	this.assertMidpointsTouchHull_Polygon_Geometry(Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(tri))), hull)
 }
 func (this *Algorithm_MinimumBoundingTriangleTest) TestConvexPentagonCoversHullAndMidpointsTouchBoundary() {
-	var wkt *java.String = jlit_615
+	var wkt *javaruntime.String = jlit_615
 	var input *Geom_Geometry = this.Read_String(wkt)
 	var hull *Geom_Geometry = input.ConvexHull()
 	var mbt *Algorithm_MinimumBoundingTriangle = Algorithm_MinimumBoundingTriangle_new(input)
@@ -180,7 +180,7 @@ func (this *Algorithm_MinimumBoundingTriangleTest) TestConvexPentagonCoversHullA
 	this.assertMidpointsTouchHull_Polygon_Geometry(Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(tri))), hull)
 }
 func (this *Algorithm_MinimumBoundingTriangleTest) TestNearVerticalAndLargeCoordinates() {
-	var wkt *java.String = jlit_617
+	var wkt *javaruntime.String = jlit_617
 	var input *Geom_Geometry = this.Read_String(wkt)
 	var hull *Geom_Geometry = input.ConvexHull()
 	var mbt *Algorithm_MinimumBoundingTriangle = Algorithm_MinimumBoundingTriangle_new(input)
@@ -190,7 +190,7 @@ func (this *Algorithm_MinimumBoundingTriangleTest) TestNearVerticalAndLargeCoord
 	this.assertCovers_Geometry_Geometry(tri, hull)
 	this.assertMidpointsTouchHull_Polygon_Geometry(Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(tri))), hull)
 }
-func (this *Algorithm_MinimumBoundingTriangleTest) doTriangleEqualsHullForTriangularHull_String(wkt *java.String) {
+func (this *Algorithm_MinimumBoundingTriangleTest) doTriangleEqualsHullForTriangularHull_String(wkt *javaruntime.String) {
 	var input *Geom_Geometry = this.Read_String(wkt)
 	var hull *Geom_Geometry = input.ConvexHull()
 	junit.TestCase_assertEquals_int_int(int32(2), hull.GetDimension())
@@ -204,7 +204,7 @@ func (this *Algorithm_MinimumBoundingTriangleTest) doTriangleEqualsHullForTriang
 }
 func (this *Algorithm_MinimumBoundingTriangleTest) assertCovers_Geometry_Geometry(tri *Geom_Geometry, geom *Geom_Geometry) {
 	var diff *Geom_Geometry = geom.Difference_Geometry(tri)
-	junit.TestCase_assertTrue_String_boolean(java.Concat(jlit_618, java.StrOfDouble(diff.GetArea())), (diff.GetArea() <= float64(1.0e-5)))
+	junit.TestCase_assertTrue_String_boolean(javaruntime.Concat(jlit_618, javaruntime.StrOfDouble(diff.GetArea())), (diff.GetArea() <= float64(1.0e-5)))
 }
 func (this *Algorithm_MinimumBoundingTriangleTest) assertMidpointsTouchHull_Polygon_Geometry(tri *Geom_Polygon, hull *Geom_Geometry) {
 	var cs []*Geom_Coordinate = tri.GetExteriorRing().GetCoordinates_impl()
@@ -218,9 +218,9 @@ func (this *Algorithm_MinimumBoundingTriangleTest) assertMidpointsTouchHull_Poly
 	var dAB float64 = hull.GetBoundary().Distance_Geometry((*Geom_Geometry)(unsafe.Pointer(this.geometryFactory.CreatePoint_Coordinate(mAB))))
 	var dBC float64 = hull.GetBoundary().Distance_Geometry((*Geom_Geometry)(unsafe.Pointer(this.geometryFactory.CreatePoint_Coordinate(mBC))))
 	var dCA float64 = hull.GetBoundary().Distance_Geometry((*Geom_Geometry)(unsafe.Pointer(this.geometryFactory.CreatePoint_Coordinate(mCA))))
-	junit.TestCase_assertTrue_String_boolean(java.Concat(jlit_619, java.StrOfDouble(dAB), jlit_48), (dAB <= float64(1.0e-5)))
-	junit.TestCase_assertTrue_String_boolean(java.Concat(jlit_620, java.StrOfDouble(dBC), jlit_48), (dBC <= float64(1.0e-5)))
-	junit.TestCase_assertTrue_String_boolean(java.Concat(jlit_621, java.StrOfDouble(dCA), jlit_48), (dCA <= float64(1.0e-5)))
+	junit.TestCase_assertTrue_String_boolean(javaruntime.Concat(jlit_619, javaruntime.StrOfDouble(dAB), jlit_48), (dAB <= float64(1.0e-5)))
+	junit.TestCase_assertTrue_String_boolean(javaruntime.Concat(jlit_620, javaruntime.StrOfDouble(dBC), jlit_48), (dBC <= float64(1.0e-5)))
+	junit.TestCase_assertTrue_String_boolean(javaruntime.Concat(jlit_621, javaruntime.StrOfDouble(dCA), jlit_48), (dCA <= float64(1.0e-5)))
 }
 func (this *Algorithm_MinimumBoundingTriangleTest) midpoint_Coordinate_Coordinate(a *Geom_Coordinate, b *Geom_Coordinate) *Geom_Coordinate {
 	return Geom_Coordinate_new_double_double(((a.x + b.x) / float64(2.0)), ((a.y + b.y) / float64(2.0)))

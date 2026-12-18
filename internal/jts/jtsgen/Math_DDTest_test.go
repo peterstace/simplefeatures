@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 )
@@ -29,25 +29,25 @@ func Math_DDTest_isInstance(o any) bool {
 
 const Math_DDTest_VALUE_DBL float64 = float64(2.2)
 
-func Math_DDTest_new(name *java.String) *Math_DDTest {
+func Math_DDTest_new(name *javaruntime.String) *Math_DDTest {
 	this := &Math_DDTest{}
 	this.JSetSelf(this)
 	this.Math_DDTest_init(name)
 	return this
 }
-func (this *Math_DDTest) Math_DDTest_init(name *java.String) {
+func (this *Math_DDTest) Math_DDTest_init(name *javaruntime.String) {
 	this.TestCase.TestCase_init_String(name)
 }
 func (this *Math_DDTest) TestSetValueDouble() {
 	junit.TestCase_assertTrue_boolean((float64(2.2) == (Math_DD_new_double(float64(int32(1)))).SetValue_double(float64(2.2)).DoubleValue()))
 }
 func (this *Math_DDTest) TestSetValueDD() {
-	junit.TestCase_assertTrue_boolean((Math_DD_new_double(float64(2.2))).Equals_Object(java.Ref((Math_DD_new_double(float64(int32(1)))).SetValue_DD(Math_DD_new_double(float64(2.2))))))
-	junit.TestCase_assertTrue_boolean(Math_DD_PI.Equals_Object(java.Ref((Math_DD_new_double(float64(int32(1)))).SetValue_DD(Math_DD_PI))))
+	junit.TestCase_assertTrue_boolean((Math_DD_new_double(float64(2.2))).Equals_Object(javaruntime.Ref((Math_DD_new_double(float64(int32(1)))).SetValue_DD(Math_DD_new_double(float64(2.2))))))
+	junit.TestCase_assertTrue_boolean(Math_DD_PI.Equals_Object(javaruntime.Ref((Math_DD_new_double(float64(int32(1)))).SetValue_DD(Math_DD_PI))))
 }
 func (this *Math_DDTest) TestCopy() {
-	junit.TestCase_assertTrue_boolean((Math_DD_new_double(float64(2.2))).Equals_Object(java.Ref(Math_DD_copy(Math_DD_new_double(float64(2.2))))))
-	junit.TestCase_assertTrue_boolean(Math_DD_PI.Equals_Object(java.Ref(Math_DD_copy(Math_DD_PI))))
+	junit.TestCase_assertTrue_boolean((Math_DD_new_double(float64(2.2))).Equals_Object(javaruntime.Ref(Math_DD_copy(Math_DD_new_double(float64(2.2))))))
+	junit.TestCase_assertTrue_boolean(Math_DD_PI.Equals_Object(javaruntime.Ref(Math_DD_copy(Math_DD_PI))))
 }
 func TestMath_DDTest_testCopy(t *testing.T) {
 	junit.Run(t, func() {

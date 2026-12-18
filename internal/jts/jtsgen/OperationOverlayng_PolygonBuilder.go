@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -11,8 +11,8 @@ import (
 type OperationOverlayng_PolygonBuilder struct {
 	jhash_             int32
 	geometryFactory    *Geom_GeometryFactory
-	shellList          java.List
-	freeHoleList       java.List
+	shellList          javaruntime.List
+	freeHoleList       javaruntime.List
 	isEnforcePolygonal bool
 }
 
@@ -41,45 +41,45 @@ func OperationOverlayng_PolygonBuilder_isInstance(o any) bool {
 	})
 	return ok
 }
-func OperationOverlayng_PolygonBuilder_new_List_GeometryFactory(resultAreaEdges java.List, geomFact *Geom_GeometryFactory) *OperationOverlayng_PolygonBuilder {
+func OperationOverlayng_PolygonBuilder_new_List_GeometryFactory(resultAreaEdges javaruntime.List, geomFact *Geom_GeometryFactory) *OperationOverlayng_PolygonBuilder {
 	this := &OperationOverlayng_PolygonBuilder{}
 	this.OperationOverlayng_PolygonBuilder_init_List_GeometryFactory(resultAreaEdges, geomFact)
 	return this
 }
-func (this *OperationOverlayng_PolygonBuilder) OperationOverlayng_PolygonBuilder_init_List_GeometryFactory(resultAreaEdges java.List, geomFact *Geom_GeometryFactory) {
-	this.shellList = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
-	this.freeHoleList = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+func (this *OperationOverlayng_PolygonBuilder) OperationOverlayng_PolygonBuilder_init_List_GeometryFactory(resultAreaEdges javaruntime.List, geomFact *Geom_GeometryFactory) {
+	this.shellList = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
+	this.freeHoleList = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	this.isEnforcePolygonal = true
 	this.OperationOverlayng_PolygonBuilder_init_List_GeometryFactory_boolean(resultAreaEdges, geomFact, true)
 }
-func OperationOverlayng_PolygonBuilder_new_List_GeometryFactory_boolean(resultAreaEdges java.List, geomFact *Geom_GeometryFactory, isEnforcePolygonal bool) *OperationOverlayng_PolygonBuilder {
+func OperationOverlayng_PolygonBuilder_new_List_GeometryFactory_boolean(resultAreaEdges javaruntime.List, geomFact *Geom_GeometryFactory, isEnforcePolygonal bool) *OperationOverlayng_PolygonBuilder {
 	this := &OperationOverlayng_PolygonBuilder{}
 	this.OperationOverlayng_PolygonBuilder_init_List_GeometryFactory_boolean(resultAreaEdges, geomFact, isEnforcePolygonal)
 	return this
 }
-func (this *OperationOverlayng_PolygonBuilder) OperationOverlayng_PolygonBuilder_init_List_GeometryFactory_boolean(resultAreaEdges java.List, geomFact *Geom_GeometryFactory, isEnforcePolygonal bool) {
-	this.shellList = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
-	this.freeHoleList = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+func (this *OperationOverlayng_PolygonBuilder) OperationOverlayng_PolygonBuilder_init_List_GeometryFactory_boolean(resultAreaEdges javaruntime.List, geomFact *Geom_GeometryFactory, isEnforcePolygonal bool) {
+	this.shellList = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
+	this.freeHoleList = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	this.isEnforcePolygonal = true
 
 	this.geometryFactory = geomFact
 	this.isEnforcePolygonal = isEnforcePolygonal
 	this.buildRings_List(resultAreaEdges)
 }
-func OperationOverlayng_PolygonBuilder_buildMaximalRings(edges java.Collection) java.List {
-	var edgeRings java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+func OperationOverlayng_PolygonBuilder_buildMaximalRings(edges javaruntime.Collection) javaruntime.List {
+	var edgeRings javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	for jt0 := edges.Iterator(); jt0.HasNext(); {
 		var e *OperationOverlayng_OverlayEdge = OperationOverlayng_OverlayEdge_fromAny(jt0.Next())
 		if e.IsInResultArea() && e.GetLabel().IsBoundaryEither() {
 			if e.GetEdgeRingMax() == nil {
 				var er *OperationOverlayng_MaximalEdgeRing = OperationOverlayng_MaximalEdgeRing_new(e)
-				edgeRings.Add_Object(java.Ref(er))
+				edgeRings.Add_Object(javaruntime.Ref(er))
 			}
 		}
 	}
 	return edgeRings
 }
-func OperationOverlayng_PolygonBuilder_assignHoles(shell *OperationOverlayng_OverlayEdgeRing, edgeRings java.List) {
+func OperationOverlayng_PolygonBuilder_assignHoles(shell *OperationOverlayng_OverlayEdgeRing, edgeRings javaruntime.List) {
 	for jt0 := edgeRings.Iterator(); jt0.HasNext(); {
 		var er *OperationOverlayng_OverlayEdgeRing = OperationOverlayng_OverlayEdgeRing_fromAny(jt0.Next())
 		if er.IsHole() {
@@ -87,14 +87,14 @@ func OperationOverlayng_PolygonBuilder_assignHoles(shell *OperationOverlayng_Ove
 		}
 	}
 }
-func (this *OperationOverlayng_PolygonBuilder) GetPolygons() java.List {
+func (this *OperationOverlayng_PolygonBuilder) GetPolygons() javaruntime.List {
 	return this.computePolygons_List(this.shellList)
 }
-func (this *OperationOverlayng_PolygonBuilder) GetShellRings() java.List {
+func (this *OperationOverlayng_PolygonBuilder) GetShellRings() javaruntime.List {
 	return this.shellList
 }
-func (this *OperationOverlayng_PolygonBuilder) computePolygons_List(shellList java.List) java.List {
-	var resultPolyList java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+func (this *OperationOverlayng_PolygonBuilder) computePolygons_List(shellList javaruntime.List) javaruntime.List {
+	var resultPolyList javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	for jt0 := shellList.Iterator(); jt0.HasNext(); {
 		var er *OperationOverlayng_OverlayEdgeRing = OperationOverlayng_OverlayEdgeRing_fromAny(jt0.Next())
 		var poly *Geom_Polygon = er.ToPolygon_GeometryFactory(this.geometryFactory)
@@ -102,35 +102,35 @@ func (this *OperationOverlayng_PolygonBuilder) computePolygons_List(shellList ja
 	}
 	return resultPolyList
 }
-func (this *OperationOverlayng_PolygonBuilder) buildRings_List(resultAreaEdges java.List) {
+func (this *OperationOverlayng_PolygonBuilder) buildRings_List(resultAreaEdges javaruntime.List) {
 	this.linkResultAreaEdgesMax_List(resultAreaEdges)
-	var maxRings java.List = OperationOverlayng_PolygonBuilder_buildMaximalRings(java.AnyTo[java.Collection](resultAreaEdges))
+	var maxRings javaruntime.List = OperationOverlayng_PolygonBuilder_buildMaximalRings(javaruntime.AnyTo[javaruntime.Collection](resultAreaEdges))
 	this.buildMinimalRings_List(maxRings)
 	this.placeFreeHoles_List_List(this.shellList, this.freeHoleList)
 }
-func (this *OperationOverlayng_PolygonBuilder) linkResultAreaEdgesMax_List(resultEdges java.List) {
+func (this *OperationOverlayng_PolygonBuilder) linkResultAreaEdgesMax_List(resultEdges javaruntime.List) {
 	for jt0 := resultEdges.Iterator(); jt0.HasNext(); {
 		var edge *OperationOverlayng_OverlayEdge = OperationOverlayng_OverlayEdge_fromAny(jt0.Next())
 		OperationOverlayng_MaximalEdgeRing_linkResultAreaMaxRingAtNode(edge)
 	}
 }
-func (this *OperationOverlayng_PolygonBuilder) buildMinimalRings_List(maxRings java.List) {
+func (this *OperationOverlayng_PolygonBuilder) buildMinimalRings_List(maxRings javaruntime.List) {
 	for jt0 := maxRings.Iterator(); jt0.HasNext(); {
 		var erMax *OperationOverlayng_MaximalEdgeRing = OperationOverlayng_MaximalEdgeRing_fromAny(jt0.Next())
-		var minRings java.List = erMax.BuildMinimalRings_GeometryFactory(this.geometryFactory)
+		var minRings javaruntime.List = erMax.BuildMinimalRings_GeometryFactory(this.geometryFactory)
 		this.assignShellsAndHoles_List(minRings)
 	}
 }
-func (this *OperationOverlayng_PolygonBuilder) assignShellsAndHoles_List(minRings java.List) {
+func (this *OperationOverlayng_PolygonBuilder) assignShellsAndHoles_List(minRings javaruntime.List) {
 	var shell *OperationOverlayng_OverlayEdgeRing = this.findSingleShell_List(minRings)
 	if shell != nil {
 		OperationOverlayng_PolygonBuilder_assignHoles(shell, minRings)
-		this.shellList.Add_Object(java.Ref(shell))
+		this.shellList.Add_Object(javaruntime.Ref(shell))
 	} else {
-		this.freeHoleList.AddAll_Collection(java.AnyTo[java.Collection](minRings))
+		this.freeHoleList.AddAll_Collection(javaruntime.AnyTo[javaruntime.Collection](minRings))
 	}
 }
-func (this *OperationOverlayng_PolygonBuilder) findSingleShell_List(edgeRings java.List) *OperationOverlayng_OverlayEdgeRing {
+func (this *OperationOverlayng_PolygonBuilder) findSingleShell_List(edgeRings javaruntime.List) *OperationOverlayng_OverlayEdgeRing {
 	var shellCount int32 = int32(0)
 	var shell *OperationOverlayng_OverlayEdgeRing = nil
 	for jt0 := edgeRings.Iterator(); jt0.HasNext(); {
@@ -143,19 +143,19 @@ func (this *OperationOverlayng_PolygonBuilder) findSingleShell_List(edgeRings ja
 	Util_Assert_isTrue_boolean_String((shellCount <= int32(1)), jlit_342)
 	return shell
 }
-func (this *OperationOverlayng_PolygonBuilder) placeFreeHoles_List_List(shellList java.List, freeHoleList java.List) {
-	var index Index_SpatialIndex = java.AnyTo[Index_SpatialIndex](java.Ref(IndexHprtree_HPRtree_new()))
+func (this *OperationOverlayng_PolygonBuilder) placeFreeHoles_List_List(shellList javaruntime.List, freeHoleList javaruntime.List) {
+	var index Index_SpatialIndex = javaruntime.AnyTo[Index_SpatialIndex](javaruntime.Ref(IndexHprtree_HPRtree_new()))
 	for jt0 := shellList.Iterator(); jt0.HasNext(); {
 		var shell *OperationOverlayng_OverlayEdgeRing = OperationOverlayng_OverlayEdgeRing_fromAny(jt0.Next())
-		index.Insert_Envelope_Object(shell.GetRing().GetEnvelopeInternal(), java.Ref(shell))
+		index.Insert_Envelope_Object(shell.GetRing().GetEnvelopeInternal(), javaruntime.Ref(shell))
 	}
 	for jt1 := freeHoleList.Iterator(); jt1.HasNext(); {
 		var hole *OperationOverlayng_OverlayEdgeRing = OperationOverlayng_OverlayEdgeRing_fromAny(jt1.Next())
 		if hole.GetShell() == nil {
-			var shellListOverlaps java.List = index.Query_Envelope(hole.GetRing().GetEnvelopeInternal())
+			var shellListOverlaps javaruntime.List = index.Query_Envelope(hole.GetRing().GetEnvelopeInternal())
 			var shell *OperationOverlayng_OverlayEdgeRing = hole.FindEdgeRingContaining_List(shellListOverlaps)
 			if this.isEnforcePolygonal && (shell == nil) {
-				panic(java.Ref(Geom_TopologyException_new_String_Coordinate(jlit_343, hole.GetCoordinate())))
+				panic(javaruntime.Ref(Geom_TopologyException_new_String_Coordinate(jlit_343, hole.GetCoordinate())))
 			}
 			hole.SetShell_OverlayEdgeRing(shell)
 		}

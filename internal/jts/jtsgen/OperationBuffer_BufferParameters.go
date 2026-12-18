@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.operation.buffer.BufferParameters
@@ -118,7 +118,7 @@ func (this *OperationBuffer_BufferParameters) OperationBuffer_BufferParameters_i
 }
 func OperationBuffer_BufferParameters_bufferDistanceError(quadSegs int32) float64 {
 	var alpha float64 = (float64(1.5707963267948966) / float64(quadSegs))
-	return (float64(int32(1)) - java.Math_cos((alpha / float64(2.0))))
+	return (float64(int32(1)) - javaruntime.Math_cos((alpha / float64(2.0))))
 }
 func (this *OperationBuffer_BufferParameters) GetQuadrantSegments() int32 {
 	return this.quadrantSegments

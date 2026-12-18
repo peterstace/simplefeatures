@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -39,36 +39,36 @@ func OperationUnion_CascadedPolygonUnionTest_isInstance(o any) bool {
 	return ok
 }
 
-var OperationUnion_CascadedPolygonUnionTest_tester *OperationUnion_CascadedPolygonUnionTester = java.StaticInit(func() *OperationUnion_CascadedPolygonUnionTester {
+var OperationUnion_CascadedPolygonUnionTest_tester *OperationUnion_CascadedPolygonUnionTester = javaruntime.StaticInit(func() *OperationUnion_CascadedPolygonUnionTester {
 	return OperationUnion_CascadedPolygonUnionTester_new()
 })
 
-func OperationUnion_CascadedPolygonUnionTest_new(name *java.String) *OperationUnion_CascadedPolygonUnionTest {
+func OperationUnion_CascadedPolygonUnionTest_new(name *javaruntime.String) *OperationUnion_CascadedPolygonUnionTest {
 	this := &OperationUnion_CascadedPolygonUnionTest{}
 	this.JSetSelf(this)
 	this.OperationUnion_CascadedPolygonUnionTest_init(name)
 	return this
 }
-func (this *OperationUnion_CascadedPolygonUnionTest) OperationUnion_CascadedPolygonUnionTest_init(name *java.String) {
+func (this *OperationUnion_CascadedPolygonUnionTest) OperationUnion_CascadedPolygonUnionTest_init(name *javaruntime.String) {
 	this.geomFact = Geom_GeometryFactory_new()
 	this.TestCase.TestCase_init_String(name)
 }
 func (this *OperationUnion_CascadedPolygonUnionTest) TestBoxes() {
-	this.runTest_Collection_double(java.AnyTo[java.Collection](TestjtsUtil_IOUtil_readWKT_StringArr([]*java.String{jlit_4756, jlit_4757, jlit_4758})), float64(0.999999))
+	this.runTest_Collection_double(javaruntime.AnyTo[javaruntime.Collection](TestjtsUtil_IOUtil_readWKT_StringArr([]*javaruntime.String{jlit_4756, jlit_4757, jlit_4758})), float64(0.999999))
 }
 func (this *OperationUnion_CascadedPolygonUnionTest) TestDiscs1() {
-	var geoms java.Collection = this.createDiscs_int_double(int32(5), float64(0.7))
+	var geoms javaruntime.Collection = this.createDiscs_int_double(int32(5), float64(0.7))
 	this.runTest_Collection_double(geoms, float64(0.999999))
 }
 func (this *OperationUnion_CascadedPolygonUnionTest) TestDiscs2() {
-	var geoms java.Collection = this.createDiscs_int_double(int32(5), float64(0.55))
+	var geoms javaruntime.Collection = this.createDiscs_int_double(int32(5), float64(0.55))
 	this.runTest_Collection_double(geoms, float64(0.999999))
 }
-func (this *OperationUnion_CascadedPolygonUnionTest) runTest_Collection_double(geoms java.Collection, minimumMeasure float64) {
+func (this *OperationUnion_CascadedPolygonUnionTest) runTest_Collection_double(geoms javaruntime.Collection, minimumMeasure float64) {
 	junit.TestCase_assertTrue_boolean(OperationUnion_CascadedPolygonUnionTest_tester.Test_Collection_double(geoms, minimumMeasure))
 }
-func (this *OperationUnion_CascadedPolygonUnionTest) createDiscs_int_double(num int32, radius float64) java.Collection {
-	var geoms java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+func (this *OperationUnion_CascadedPolygonUnionTest) createDiscs_int_double(num int32, radius float64) javaruntime.Collection {
+	var geoms javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	{
 		var i int32 = int32(0)
 		for ; i < num; i++ {
@@ -83,7 +83,7 @@ func (this *OperationUnion_CascadedPolygonUnionTest) createDiscs_int_double(num 
 			}
 		}
 	}
-	return java.AnyTo[java.Collection](geoms)
+	return javaruntime.AnyTo[javaruntime.Collection](geoms)
 }
 func TestOperationUnion_CascadedPolygonUnionTest_testBoxes(t *testing.T) {
 	junit.Run(t, func() {

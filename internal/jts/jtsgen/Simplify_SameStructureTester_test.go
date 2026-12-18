@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -46,7 +46,7 @@ func (this *Simplify_SameStructureTester) Simplify_SameStructureTester_init() {
 
 }
 func Simplify_SameStructureTester_isSameStructure(g1 *Geom_Geometry, g2 *Geom_Geometry) bool {
-	if java.ObjectImpl_GetClass(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(g1)))) != java.ObjectImpl_GetClass(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(g2)))) {
+	if javaruntime.ObjectImpl_GetClass(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(g1)))) != javaruntime.ObjectImpl_GetClass(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(g2)))) {
 		return false
 	}
 	if Geom_GeometryCollection_isKind((*Geom_Geometry)(unsafe.Pointer(g1))) {
@@ -64,7 +64,7 @@ func Simplify_SameStructureTester_isSameStructure(g1 *Geom_Geometry, g2 *Geom_Ge
 			}
 		}
 	}
-	Util_Assert_shouldNeverReachHere_String(java.Concat(jlit_122, java.ObjectImpl_GetClass(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(g1)))).GetName()))
+	Util_Assert_shouldNeverReachHere_String(javaruntime.Concat(jlit_122, javaruntime.ObjectImpl_GetClass(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(g1)))).GetName()))
 	return false
 }
 func Simplify_SameStructureTester_isSameStructureCollection(g1 *Geom_GeometryCollection, g2 *Geom_GeometryCollection) bool {

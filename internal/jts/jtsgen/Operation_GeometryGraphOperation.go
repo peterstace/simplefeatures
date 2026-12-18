@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -51,7 +51,7 @@ func Operation_GeometryGraphOperation_downcast(p *Operation_GeometryGraphOperati
 		return nil
 	}
 	if p.jkind_ < 166 || p.jkind_ > 168 {
-		panic(java.ClassCastError(Operation_GeometryGraphOperation_toAny(p), "org.locationtech.jts.operation.GeometryGraphOperation"))
+		panic(javaruntime.ClassCastError(Operation_GeometryGraphOperation_toAny(p), "org.locationtech.jts.operation.GeometryGraphOperation"))
 	}
 	return (*Operation_GeometryGraphOperation)(unsafe.Pointer(p))
 }
@@ -91,7 +91,7 @@ func Operation_GeometryGraphOperation_new_Geometry_Geometry_BoundaryNodeRule(g0 
 func (this *Operation_GeometryGraphOperation) Operation_GeometryGraphOperation_init_Geometry_Geometry_BoundaryNodeRule(g0 *Geom_Geometry, g1 *Geom_Geometry, boundaryNodeRule Algorithm_BoundaryNodeRule) {
 	this.li = (*Algorithm_LineIntersector)(unsafe.Pointer(Algorithm_RobustLineIntersector_new()))
 
-	if g0.GetPrecisionModel().CompareTo_Object(java.Ref(g1.GetPrecisionModel())) >= int32(0) {
+	if g0.GetPrecisionModel().CompareTo_Object(javaruntime.Ref(g1.GetPrecisionModel())) >= int32(0) {
 		this.SetComputationPrecision_PrecisionModel(g0.GetPrecisionModel())
 	} else {
 		this.SetComputationPrecision_PrecisionModel(g1.GetPrecisionModel())

@@ -6,7 +6,7 @@ import (
 	"strconv"
 	"testing"
 
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 func TestFastMinFastMax(t *testing.T) {
@@ -107,7 +107,7 @@ func TestCatch(t *testing.T) {
 		{
 			name: "function throws Java exception",
 			fn: func() (struct{}, error) {
-				panic(java.IllegalArgumentException_new_String(java.Lit("bad input")))
+				panic(javaruntime.IllegalArgumentException_new_String(javaruntime.Lit("bad input")))
 			},
 			wantErr: "panic: java.lang.IllegalArgumentException: bad input",
 		},

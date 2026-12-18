@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -38,8 +38,8 @@ func TestjtsGeom_TestSerializable_isInstance(o any) bool {
 	return ok
 }
 
-var TestjtsGeom_TestSerializable_FILENAME *java.String = jlit_5329
-var TestjtsGeom_TestSerializable_fact *Geom_GeometryFactory = java.StaticInit(func() *Geom_GeometryFactory { return Geom_GeometryFactory_new() })
+var TestjtsGeom_TestSerializable_FILENAME *javaruntime.String = jlit_5329
+var TestjtsGeom_TestSerializable_fact *Geom_GeometryFactory = javaruntime.StaticInit(func() *Geom_GeometryFactory { return Geom_GeometryFactory_new() })
 
 func TestjtsGeom_TestSerializable_new() *TestjtsGeom_TestSerializable {
 	this := &TestjtsGeom_TestSerializable{}
@@ -50,42 +50,42 @@ func (this *TestjtsGeom_TestSerializable) TestjtsGeom_TestSerializable_init() {
 
 }
 func (this *TestjtsGeom_TestSerializable) Run() {
-	var objList java.List = this.CreateData()
+	var objList javaruntime.List = this.CreateData()
 	this.WriteData_List(objList)
 	this.ReadData_List(objList)
 }
-func (this *TestjtsGeom_TestSerializable) CreateData() java.List {
-	var objList java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+func (this *TestjtsGeom_TestSerializable) CreateData() javaruntime.List {
+	var objList javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	var env *Geom_Envelope = Geom_Envelope_new_double_double_double_double(float64(int32(123)), float64(int32(456)), float64(int32(123)), float64(int32(456)))
-	objList.Add_Object(java.Ref(env))
+	objList.Add_Object(javaruntime.Ref(env))
 	objList.Add_Object(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(TestjtsGeom_GeometryTestFactory_createBox_GeometryFactory_double_double_int_double(TestjtsGeom_TestSerializable_fact, float64(0.0), float64(100.0), int32(10), float64(10.0))))))
 	return objList
 }
-func (this *TestjtsGeom_TestSerializable) WriteData_List(objList java.List) {
-	panic(java.Unsupported("runtime java.ObjectOutputStream_new_OutputStream"))
+func (this *TestjtsGeom_TestSerializable) WriteData_List(objList javaruntime.List) {
+	panic(javaruntime.Unsupported("runtime javaruntime.ObjectOutputStream_new_OutputStream"))
 }
-func (this *TestjtsGeom_TestSerializable) ReadData_List(objList java.List) {
-	panic(java.Unsupported("runtime java.ObjectInputStream_new_InputStream"))
+func (this *TestjtsGeom_TestSerializable) ReadData_List(objList javaruntime.List) {
+	panic(javaruntime.Unsupported("runtime javaruntime.ObjectInputStream_new_InputStream"))
 }
 func (this *TestjtsGeom_TestSerializable) Compare_Object_Object(o1 any, o2 any) bool {
 	var matched bool = false
 	if Geom_Envelope_isInstance(o1) {
 		if !(Geom_Envelope_fromAny(o1)).Equals_Object(o2) {
-			java.System_out.Println_String(java.Concat(jlit_5330, java.StrOfObject(o1), jlit_4358, java.StrOfObject(o2)))
+			javaruntime.System_out.Println_String(javaruntime.Concat(jlit_5330, javaruntime.StrOfObject(o1), jlit_4358, javaruntime.StrOfObject(o2)))
 		} else {
 			matched = true
 		}
 	} else {
 		if Geom_Geometry_isInstance(o1) {
 			if !(Geom_Geometry_fromAny(o1)).EqualsExact_Geometry(Geom_Geometry_fromAny(o2)) {
-				java.System_out.Println_String(java.Concat(jlit_5330, java.StrOfObject(o1), jlit_4358, java.StrOfObject(o2)))
+				javaruntime.System_out.Println_String(javaruntime.Concat(jlit_5330, javaruntime.StrOfObject(o1), jlit_4358, javaruntime.StrOfObject(o2)))
 			} else {
 				matched = true
 			}
 		}
 	}
 	if matched {
-		java.System_out.Println_String(jlit_5331)
+		javaruntime.System_out.Println_String(jlit_5331)
 	}
 	return true
 }

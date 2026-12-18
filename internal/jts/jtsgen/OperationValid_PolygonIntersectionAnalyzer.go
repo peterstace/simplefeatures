@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -67,7 +67,7 @@ func OperationValid_PolygonIntersectionAnalyzer_prevCoordinateInRing(ringSS Nodi
 	return ringSS.GetCoordinate_int(prevIndex)
 }
 func OperationValid_PolygonIntersectionAnalyzer_isAdjacentInRing(ringSS Noding_SegmentString, segIndex0 int32, segIndex1 int32) bool {
-	var delta int32 = java.Math_abs_int((segIndex1 - segIndex0))
+	var delta int32 = javaruntime.Math_abs_int((segIndex1 - segIndex0))
 	if delta <= int32(1) {
 		return true
 	}
@@ -162,7 +162,7 @@ func (this *OperationValid_PolygonIntersectionAnalyzer) addDoubleTouch_SegmentSt
 func (this *OperationValid_PolygonIntersectionAnalyzer) addSelfTouch_SegmentString_Coordinate_Coordinate_Coordinate_Coordinate_Coordinate(ss Noding_SegmentString, intPt *Geom_Coordinate, e00 *Geom_Coordinate, e01 *Geom_Coordinate, e10 *Geom_Coordinate, e11 *Geom_Coordinate) {
 	var polyRing *OperationValid_PolygonRing = OperationValid_PolygonRing_fromAny(ss.GetData())
 	if polyRing == nil {
-		panic(java.Ref(java.IllegalStateException_new_String(jlit_392)))
+		panic(javaruntime.Ref(javaruntime.IllegalStateException_new_String(jlit_392)))
 	}
 	polyRing.AddSelfTouch_Coordinate_Coordinate_Coordinate_Coordinate_Coordinate(intPt, e00, e01, e10, e11)
 }

@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -97,9 +97,9 @@ func (this *Coverage_CoverageValidator) Validate() []*Geom_Geometry {
 func (this *Coverage_CoverageValidator) validate_Geometry_STRtree(targetGeom *Geom_Geometry, index *IndexStrtree_STRtree) *Geom_Geometry {
 	var queryEnv *Geom_Envelope = targetGeom.GetEnvelopeInternal()
 	queryEnv.ExpandBy_double(this.gapWidth)
-	var nearGeomList java.List = index.Query_Envelope(queryEnv)
+	var nearGeomList javaruntime.List = index.Query_Envelope(queryEnv)
 	nearGeomList.Remove_Object(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(targetGeom))))
-	var nearGeoms []*Geom_Geometry = Geom_GeometryFactory_toGeometryArray(java.AnyTo[java.Collection](nearGeomList))
+	var nearGeoms []*Geom_Geometry = Geom_GeometryFactory_toGeometryArray(javaruntime.AnyTo[javaruntime.Collection](nearGeomList))
 	var result *Geom_Geometry = Coverage_CoveragePolygonValidator_validate_Geometry_GeometryArr_double(targetGeom, nearGeoms, this.gapWidth)
 	return func() *Geom_Geometry {
 		if result.IsEmpty() {

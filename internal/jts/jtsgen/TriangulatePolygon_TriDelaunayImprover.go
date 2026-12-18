@@ -3,13 +3,13 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.triangulate.polygon.TriDelaunayImprover
 type TriangulatePolygon_TriDelaunayImprover struct {
 	jhash_  int32
-	triList java.List
+	triList javaruntime.List
 }
 
 func (this *TriangulatePolygon_TriDelaunayImprover) JClass_TriangulatePolygon_TriDelaunayImprover() *TriangulatePolygon_TriDelaunayImprover {
@@ -40,16 +40,16 @@ func TriangulatePolygon_TriDelaunayImprover_isInstance(o any) bool {
 
 var TriangulatePolygon_TriDelaunayImprover_MAX_ITERATION int32 = int32(200)
 
-func TriangulatePolygon_TriDelaunayImprover_new(triList java.List) *TriangulatePolygon_TriDelaunayImprover {
+func TriangulatePolygon_TriDelaunayImprover_new(triList javaruntime.List) *TriangulatePolygon_TriDelaunayImprover {
 	this := &TriangulatePolygon_TriDelaunayImprover{}
 	this.TriangulatePolygon_TriDelaunayImprover_init(triList)
 	return this
 }
-func (this *TriangulatePolygon_TriDelaunayImprover) TriangulatePolygon_TriDelaunayImprover_init(triList java.List) {
+func (this *TriangulatePolygon_TriDelaunayImprover) TriangulatePolygon_TriDelaunayImprover_init(triList javaruntime.List) {
 
 	this.triList = triList
 }
-func TriangulatePolygon_TriDelaunayImprover_improve(triList java.List) {
+func TriangulatePolygon_TriDelaunayImprover_improve(triList javaruntime.List) {
 	var improver *TriangulatePolygon_TriDelaunayImprover = TriangulatePolygon_TriDelaunayImprover_new(triList)
 	improver.improve()
 }
@@ -82,7 +82,7 @@ func (this *TriangulatePolygon_TriDelaunayImprover) improve() {
 		}
 	}
 }
-func (this *TriangulatePolygon_TriDelaunayImprover) improveScan_List(triList java.List) int32 {
+func (this *TriangulatePolygon_TriDelaunayImprover) improveScan_List(triList javaruntime.List) int32 {
 	var improveCount int32 = int32(0)
 	{
 		var i int32 = int32(0)

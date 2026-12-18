@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -48,7 +48,7 @@ func Geomgraph_EdgeEnd_downcast(p *Geomgraph_EdgeEnd) *Geomgraph_EdgeEnd {
 		return nil
 	}
 	if p.jkind_ < 92 || p.jkind_ > 94 {
-		panic(java.ClassCastError(Geomgraph_EdgeEnd_toAny(p), "org.locationtech.jts.geomgraph.EdgeEnd"))
+		panic(javaruntime.ClassCastError(Geomgraph_EdgeEnd_toAny(p), "org.locationtech.jts.geomgraph.EdgeEnd"))
 	}
 	return (*Geomgraph_EdgeEnd)(unsafe.Pointer(p))
 }
@@ -150,19 +150,19 @@ func (this *Geomgraph_EdgeEnd) CompareDirection_EdgeEnd(e *Geomgraph_EdgeEnd) in
 }
 func (this *Geomgraph_EdgeEnd) ComputeLabel_BoundaryNodeRule_impl(boundaryNodeRule Algorithm_BoundaryNodeRule) {
 }
-func (this *Geomgraph_EdgeEnd) Print_PrintStream_impl(out *java.PrintStream) {
-	var angle float64 = java.Math_atan2(this.dy, this.dx)
-	var className *java.String = java.ObjectImpl_GetClass(Geomgraph_EdgeEnd_toAny((*Geomgraph_EdgeEnd)(unsafe.Pointer(this)))).GetName()
+func (this *Geomgraph_EdgeEnd) Print_PrintStream_impl(out *javaruntime.PrintStream) {
+	var angle float64 = javaruntime.Math_atan2(this.dy, this.dx)
+	var className *javaruntime.String = javaruntime.ObjectImpl_GetClass(Geomgraph_EdgeEnd_toAny((*Geomgraph_EdgeEnd)(unsafe.Pointer(this)))).GetName()
 	var lastDotPos int32 = className.LastIndexOf_int(int32(uint16(46)))
-	var name *java.String = className.Substring_int((lastDotPos + int32(1)))
-	out.Print_String(java.Concat(jlit_143, name, jlit_139, java.StrOfObject(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(this.p0)))), jlit_13, java.StrOfObject(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(this.p1)))), jlit_2, java.StrOfInt(int32(this.quadrant)), jlit_144, java.StrOfDouble(angle), jlit_145, java.StrOfObject(java.Ref(this.label))))
+	var name *javaruntime.String = className.Substring_int((lastDotPos + int32(1)))
+	out.Print_String(javaruntime.Concat(jlit_143, name, jlit_139, javaruntime.StrOfObject(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(this.p0)))), jlit_13, javaruntime.StrOfObject(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(this.p1)))), jlit_2, javaruntime.StrOfInt(int32(this.quadrant)), jlit_144, javaruntime.StrOfDouble(angle), jlit_145, javaruntime.StrOfObject(javaruntime.Ref(this.label))))
 }
-func (this *Geomgraph_EdgeEnd) ToString() *java.String {
-	var angle float64 = java.Math_atan2(this.dy, this.dx)
-	var className *java.String = java.ObjectImpl_GetClass(Geomgraph_EdgeEnd_toAny((*Geomgraph_EdgeEnd)(unsafe.Pointer(this)))).GetName()
+func (this *Geomgraph_EdgeEnd) ToString() *javaruntime.String {
+	var angle float64 = javaruntime.Math_atan2(this.dy, this.dx)
+	var className *javaruntime.String = javaruntime.ObjectImpl_GetClass(Geomgraph_EdgeEnd_toAny((*Geomgraph_EdgeEnd)(unsafe.Pointer(this)))).GetName()
 	var lastDotPos int32 = className.LastIndexOf_int(int32(uint16(46)))
-	var name *java.String = className.Substring_int((lastDotPos + int32(1)))
-	return java.Concat(jlit_143, name, jlit_139, java.StrOfObject(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(this.p0)))), jlit_13, java.StrOfObject(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(this.p1)))), jlit_2, java.StrOfInt(int32(this.quadrant)), jlit_144, java.StrOfDouble(angle), jlit_145, java.StrOfObject(java.Ref(this.label)))
+	var name *javaruntime.String = className.Substring_int((lastDotPos + int32(1)))
+	return javaruntime.Concat(jlit_143, name, jlit_139, javaruntime.StrOfObject(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(this.p0)))), jlit_13, javaruntime.StrOfObject(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(this.p1)))), jlit_2, javaruntime.StrOfInt(int32(this.quadrant)), jlit_144, javaruntime.StrOfDouble(angle), jlit_145, javaruntime.StrOfObject(javaruntime.Ref(this.label)))
 }
 func (this *Geomgraph_EdgeEnd) ComputeLabel_BoundaryNodeRule(a0 Algorithm_BoundaryNodeRule) {
 	switch this.jkind_ {
@@ -186,7 +186,7 @@ func (this *Geomgraph_EdgeEnd) GetLabel() *Geomgraph_Label {
 	}
 	return this.GetLabel_impl()
 }
-func (this *Geomgraph_EdgeEnd) Print_PrintStream(a0 *java.PrintStream) {
+func (this *Geomgraph_EdgeEnd) Print_PrintStream(a0 *javaruntime.PrintStream) {
 	switch this.jkind_ {
 	case 93:
 		(*Geomgraph_DirectedEdge)(unsafe.Pointer(this)).Print_PrintStream_impl(a0)

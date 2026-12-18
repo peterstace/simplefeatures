@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.operation.overlayng.EdgeMerger
@@ -44,16 +44,16 @@ func OperationOverlayng_EdgeMerger_new() *OperationOverlayng_EdgeMerger {
 func (this *OperationOverlayng_EdgeMerger) OperationOverlayng_EdgeMerger_init() {
 
 }
-func OperationOverlayng_EdgeMerger_merge(edges java.List) java.List {
-	var mergedEdges java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
-	var edgeMap java.Map = java.AnyTo[java.Map](java.Ref(java.HashMap_new()))
+func OperationOverlayng_EdgeMerger_merge(edges javaruntime.List) javaruntime.List {
+	var mergedEdges javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
+	var edgeMap javaruntime.Map = javaruntime.AnyTo[javaruntime.Map](javaruntime.Ref(javaruntime.HashMap_new()))
 	for jt0 := edges.Iterator(); jt0.HasNext(); {
 		var edge *OperationOverlayng_Edge = OperationOverlayng_Edge_fromAny(jt0.Next())
 		var edgeKey *OperationOverlayng_EdgeKey = OperationOverlayng_EdgeKey_create(edge)
-		var baseEdge *OperationOverlayng_Edge = OperationOverlayng_Edge_fromAny(edgeMap.Get_Object(java.Ref(edgeKey)))
+		var baseEdge *OperationOverlayng_Edge = OperationOverlayng_Edge_fromAny(edgeMap.Get_Object(javaruntime.Ref(edgeKey)))
 		if baseEdge == nil {
-			edgeMap.Put_Object_Object(java.Ref(edgeKey), java.Ref(edge))
-			mergedEdges.Add_Object(java.Ref(edge))
+			edgeMap.Put_Object_Object(javaruntime.Ref(edgeKey), javaruntime.Ref(edge))
+			mergedEdges.Add_Object(javaruntime.Ref(edge))
 		} else {
 			Util_Assert_isTrue_boolean_String((baseEdge.Size() == edge.Size()), jlit_320)
 			baseEdge.Merge_Edge(edge)

@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"sync"
 	"unsafe"
 )
@@ -48,7 +48,7 @@ func GeomPrep_PreparedPoint_downcast(p *GeomPrep_BasicPreparedGeometry) *GeomPre
 		return nil
 	}
 	if p.jkind_ < 32 || p.jkind_ > 32 {
-		panic(java.ClassCastError(GeomPrep_BasicPreparedGeometry_toAny(p), "org.locationtech.jts.geom.prep.PreparedPoint"))
+		panic(javaruntime.ClassCastError(GeomPrep_BasicPreparedGeometry_toAny(p), "org.locationtech.jts.geom.prep.PreparedPoint"))
 	}
 	return (*GeomPrep_PreparedPoint)(unsafe.Pointer(p))
 }

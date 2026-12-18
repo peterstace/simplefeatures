@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.algorithm.CGAlgorithms3D
@@ -45,21 +45,21 @@ func (this *Algorithm_CGAlgorithms3D) Algorithm_CGAlgorithms3D_init() {
 
 }
 func Algorithm_CGAlgorithms3D_distance(p0 *Geom_Coordinate, p1 *Geom_Coordinate) float64 {
-	if java.Double_isNaN(p0.GetZ()) || java.Double_isNaN(p1.GetZ()) {
+	if javaruntime.Double_isNaN(p0.GetZ()) || javaruntime.Double_isNaN(p1.GetZ()) {
 		return p0.Distance_Coordinate(p1)
 	}
 	var dx float64 = (p0.x - p1.x)
 	var dy float64 = (p0.y - p1.y)
 	var dz float64 = (p0.GetZ() - p1.GetZ())
-	return java.Math_sqrt(((float64(dx*dx) + float64(dy*dy)) + float64(dz*dz)))
+	return javaruntime.Math_sqrt(((float64(dx*dx) + float64(dy*dy)) + float64(dz*dz)))
 }
 func Algorithm_CGAlgorithms3D_distancePointSegment(p *Geom_Coordinate, A *Geom_Coordinate, B *Geom_Coordinate) float64 {
 	if A.Equals3D_Coordinate(B) {
 		return Algorithm_CGAlgorithms3D_distance(p, A)
 	}
 	var len2 float64 = ((float64((B.x-A.x)*(B.x-A.x)) + float64((B.y-A.y)*(B.y-A.y))) + float64((B.GetZ()-A.GetZ())*(B.GetZ()-A.GetZ())))
-	if java.Double_isNaN(len2) {
-		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_9)))
+	if javaruntime.Double_isNaN(len2) {
+		panic(javaruntime.Ref(javaruntime.IllegalArgumentException_new_String(jlit_9)))
 	}
 	var r float64 = (((float64((p.x-A.x)*(B.x-A.x)) + float64((p.y-A.y)*(B.y-A.y))) + float64((p.GetZ()-A.GetZ())*(B.GetZ()-A.GetZ()))) / len2)
 	if r <= float64(0.0) {
@@ -74,7 +74,7 @@ func Algorithm_CGAlgorithms3D_distancePointSegment(p *Geom_Coordinate, A *Geom_C
 	var dx float64 = (p.x - qx)
 	var dy float64 = (p.y - qy)
 	var dz float64 = (p.GetZ() - qz)
-	return java.Math_sqrt(((float64(dx*dx) + float64(dy*dy)) + float64(dz*dz)))
+	return javaruntime.Math_sqrt(((float64(dx*dx) + float64(dy*dy)) + float64(dz*dz)))
 }
 func Algorithm_CGAlgorithms3D_distanceSegmentSegment(A *Geom_Coordinate, B *Geom_Coordinate, C *Geom_Coordinate, D *Geom_Coordinate) float64 {
 	if A.Equals3D_Coordinate(B) {
@@ -89,8 +89,8 @@ func Algorithm_CGAlgorithms3D_distanceSegmentSegment(A *Geom_Coordinate, B *Geom
 	var d float64 = Math_Vector3D_dot_Coordinate_Coordinate_Coordinate_Coordinate(A, B, C, A)
 	var e float64 = Math_Vector3D_dot_Coordinate_Coordinate_Coordinate_Coordinate(C, D, C, A)
 	var denom float64 = (float64(a*c) - float64(b*b))
-	if java.Double_isNaN(denom) {
-		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_9)))
+	if javaruntime.Double_isNaN(denom) {
+		panic(javaruntime.Ref(javaruntime.IllegalArgumentException_new_String(jlit_9)))
 	}
 	var s float64
 	var t_ float64

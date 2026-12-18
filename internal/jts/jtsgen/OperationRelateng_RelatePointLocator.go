@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"sync/atomic"
 	"unsafe"
 )
@@ -15,9 +15,9 @@ type OperationRelateng_RelatePointLocator struct {
 	isPrepared     bool
 	boundaryRule   Algorithm_BoundaryNodeRule
 	adjEdgeLocator atomic.Pointer[OperationRelateng_AdjacentEdgeLocator]
-	points         java.AtomicRef[java.Set]
-	lines          java.AtomicRef[java.List]
-	polygons       java.AtomicRef[java.List]
+	points         javaruntime.AtomicRef[javaruntime.Set]
+	lines          javaruntime.AtomicRef[javaruntime.List]
+	polygons       javaruntime.AtomicRef[javaruntime.List]
 	polyLocator    []AlgorithmLocate_PointOnGeometryLocator
 	lineBoundary   *OperationRelateng_LinearBoundary
 	isEmpty        bool
@@ -79,12 +79,12 @@ func (this *OperationRelateng_RelatePointLocator) init_Geometry(geom *Geom_Geome
 	if this.polygons.Load() != nil {
 		this.polyLocator = func() []AlgorithmLocate_PointOnGeometryLocator {
 			if this.isPrepared {
-				return java.MapSlice(make([]*AlgorithmLocate_IndexedPointInAreaLocator, this.polygons.Load().Size()), func(x *AlgorithmLocate_IndexedPointInAreaLocator) AlgorithmLocate_PointOnGeometryLocator {
-					return java.AnyTo[AlgorithmLocate_PointOnGeometryLocator](java.Ref(x))
+				return javaruntime.MapSlice(make([]*AlgorithmLocate_IndexedPointInAreaLocator, this.polygons.Load().Size()), func(x *AlgorithmLocate_IndexedPointInAreaLocator) AlgorithmLocate_PointOnGeometryLocator {
+					return javaruntime.AnyTo[AlgorithmLocate_PointOnGeometryLocator](javaruntime.Ref(x))
 				})
 			}
-			return java.MapSlice(make([]*AlgorithmLocate_SimplePointInAreaLocator, this.polygons.Load().Size()), func(x *AlgorithmLocate_SimplePointInAreaLocator) AlgorithmLocate_PointOnGeometryLocator {
-				return java.AnyTo[AlgorithmLocate_PointOnGeometryLocator](java.Ref(x))
+			return javaruntime.MapSlice(make([]*AlgorithmLocate_SimplePointInAreaLocator, this.polygons.Load().Size()), func(x *AlgorithmLocate_SimplePointInAreaLocator) AlgorithmLocate_PointOnGeometryLocator {
+				return javaruntime.AnyTo[AlgorithmLocate_PointOnGeometryLocator](javaruntime.Ref(x))
 			})
 		}()
 	}
@@ -120,19 +120,19 @@ func (this *OperationRelateng_RelatePointLocator) extractElements_Geometry(geom 
 }
 func (this *OperationRelateng_RelatePointLocator) addPoint_Point(pt *Geom_Point) {
 	if this.points.Load() == nil {
-		this.points.Store(java.AnyTo[java.Set](java.Ref(java.HashSet_new())))
+		this.points.Store(javaruntime.AnyTo[javaruntime.Set](javaruntime.Ref(javaruntime.HashSet_new())))
 	}
 	this.points.Load().Add_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(pt.GetCoordinate_impl()))))
 }
 func (this *OperationRelateng_RelatePointLocator) addLine_LineString(line *Geom_LineString) {
 	if this.lines.Load() == nil {
-		this.lines.Store(java.AnyTo[java.List](java.Ref(java.ArrayList_new())))
+		this.lines.Store(javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new())))
 	}
 	this.lines.Load().Add_Object(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(line))))
 }
 func (this *OperationRelateng_RelatePointLocator) addPolygonal_Geometry(polygonal *Geom_Geometry) {
 	if this.polygons.Load() == nil {
-		this.polygons.Store(java.AnyTo[java.List](java.Ref(java.ArrayList_new())))
+		this.polygons.Store(javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new())))
 	}
 	this.polygons.Load().Add_Object(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(polygonal))))
 }
@@ -265,9 +265,9 @@ func (this *OperationRelateng_RelatePointLocator) getLocator_int(index int32) Al
 		var polygonal *Geom_Geometry = Geom_Geometry_fromAny(this.polygons.Load().Get_int(index))
 		locator = func() AlgorithmLocate_PointOnGeometryLocator {
 			if this.isPrepared {
-				return java.AnyTo[AlgorithmLocate_PointOnGeometryLocator](java.Ref(AlgorithmLocate_IndexedPointInAreaLocator_new(polygonal)))
+				return javaruntime.AnyTo[AlgorithmLocate_PointOnGeometryLocator](javaruntime.Ref(AlgorithmLocate_IndexedPointInAreaLocator_new(polygonal)))
 			}
-			return java.AnyTo[AlgorithmLocate_PointOnGeometryLocator](java.Ref(AlgorithmLocate_SimplePointInAreaLocator_new(polygonal)))
+			return javaruntime.AnyTo[AlgorithmLocate_PointOnGeometryLocator](javaruntime.Ref(AlgorithmLocate_SimplePointInAreaLocator_new(polygonal)))
 		}()
 		this.polyLocator[index] = locator
 	}

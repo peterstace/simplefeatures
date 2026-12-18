@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.util.Stopwatch
@@ -44,12 +44,12 @@ func (this *Util_Stopwatch) Util_Stopwatch_init() {
 
 	this.Start()
 }
-func Util_Stopwatch_getTimeString(timeMillis int64) *java.String {
-	var totalTimeStr *java.String = func() *java.String {
+func Util_Stopwatch_getTimeString(timeMillis int64) *javaruntime.String {
+	var totalTimeStr *javaruntime.String = func() *javaruntime.String {
 		if timeMillis < int64(int32(10000)) {
-			return java.Concat(java.StrOfLong(timeMillis), jlit_452)
+			return javaruntime.Concat(javaruntime.StrOfLong(timeMillis), jlit_452)
 		}
-		return java.Concat(java.StrOfDouble((float64(timeMillis) / float64(1000.0))), jlit_453)
+		return javaruntime.Concat(javaruntime.StrOfDouble((float64(timeMillis) / float64(1000.0))), jlit_453)
 	}()
 	return totalTimeStr
 }
@@ -57,7 +57,7 @@ func (this *Util_Stopwatch) Start() {
 	if this.isRunning {
 		return
 	}
-	this.startTimestamp = java.System_currentTimeMillis()
+	this.startTimestamp = javaruntime.System_currentTimeMillis()
 	this.isRunning = true
 }
 func (this *Util_Stopwatch) Stop() int64 {
@@ -69,7 +69,7 @@ func (this *Util_Stopwatch) Stop() int64 {
 }
 func (this *Util_Stopwatch) Reset() {
 	this.totalTime = int64(int32(0))
-	this.startTimestamp = java.System_currentTimeMillis()
+	this.startTimestamp = javaruntime.System_currentTimeMillis()
 }
 func (this *Util_Stopwatch) Split() int64 {
 	if this.isRunning {
@@ -78,7 +78,7 @@ func (this *Util_Stopwatch) Split() int64 {
 	return this.totalTime
 }
 func (this *Util_Stopwatch) updateTotalTime() {
-	var endTimestamp int64 = java.System_currentTimeMillis()
+	var endTimestamp int64 = javaruntime.System_currentTimeMillis()
 	var elapsedTime int64 = (endTimestamp - this.startTimestamp)
 	this.startTimestamp = endTimestamp
 	this.totalTime = (this.totalTime + elapsedTime)
@@ -87,7 +87,7 @@ func (this *Util_Stopwatch) GetTime() int64 {
 	this.updateTotalTime()
 	return this.totalTime
 }
-func (this *Util_Stopwatch) GetTimeString() *java.String {
+func (this *Util_Stopwatch) GetTimeString() *javaruntime.String {
 	var totalTime int64 = this.GetTime()
 	return Util_Stopwatch_getTimeString(totalTime)
 }

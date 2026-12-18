@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -47,7 +47,7 @@ func Simplify_TaggedLineSegment_downcast(p *Geom_LineSegment) *Simplify_TaggedLi
 		return nil
 	}
 	if p.jkind_ < 87 || p.jkind_ > 87 {
-		panic(java.ClassCastError(Geom_LineSegment_toAny(p), "org.locationtech.jts.simplify.TaggedLineSegment"))
+		panic(javaruntime.ClassCastError(Geom_LineSegment_toAny(p), "org.locationtech.jts.simplify.TaggedLineSegment"))
 	}
 	return (*Simplify_TaggedLineSegment)(unsafe.Pointer(p))
 }

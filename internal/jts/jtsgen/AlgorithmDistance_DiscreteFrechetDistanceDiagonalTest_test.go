@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 )
@@ -36,13 +36,13 @@ func AlgorithmDistance_DiscreteFrechetDistanceDiagonalTest_isInstance(o any) boo
 	})
 	return ok
 }
-func AlgorithmDistance_DiscreteFrechetDistanceDiagonalTest_new(name *java.String) *AlgorithmDistance_DiscreteFrechetDistanceDiagonalTest {
+func AlgorithmDistance_DiscreteFrechetDistanceDiagonalTest_new(name *javaruntime.String) *AlgorithmDistance_DiscreteFrechetDistanceDiagonalTest {
 	this := &AlgorithmDistance_DiscreteFrechetDistanceDiagonalTest{}
 	this.JSetSelf(this)
 	this.AlgorithmDistance_DiscreteFrechetDistanceDiagonalTest_init(name)
 	return this
 }
-func (this *AlgorithmDistance_DiscreteFrechetDistanceDiagonalTest) AlgorithmDistance_DiscreteFrechetDistanceDiagonalTest_init(name *java.String) {
+func (this *AlgorithmDistance_DiscreteFrechetDistanceDiagonalTest) AlgorithmDistance_DiscreteFrechetDistanceDiagonalTest_init(name *javaruntime.String) {
 	this.TestCase.TestCase_init_String(name)
 }
 func AlgorithmDistance_DiscreteFrechetDistanceDiagonalTest_xy(ord []int32) []int32 {

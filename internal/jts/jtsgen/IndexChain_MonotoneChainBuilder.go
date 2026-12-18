@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.index.chain.MonotoneChainBuilder
@@ -44,11 +44,11 @@ func IndexChain_MonotoneChainBuilder_new() *IndexChain_MonotoneChainBuilder {
 func (this *IndexChain_MonotoneChainBuilder) IndexChain_MonotoneChainBuilder_init() {
 
 }
-func IndexChain_MonotoneChainBuilder_getChains_CoordinateArr(pts []*Geom_Coordinate) java.List {
+func IndexChain_MonotoneChainBuilder_getChains_CoordinateArr(pts []*Geom_Coordinate) javaruntime.List {
 	return IndexChain_MonotoneChainBuilder_getChains_CoordinateArr_Object(pts, nil)
 }
-func IndexChain_MonotoneChainBuilder_getChains_CoordinateArr_Object(pts []*Geom_Coordinate, context any) java.List {
-	var mcList java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+func IndexChain_MonotoneChainBuilder_getChains_CoordinateArr_Object(pts []*Geom_Coordinate, context any) javaruntime.List {
+	var mcList javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	if int32(len(pts)) == int32(0) {
 		return mcList
 	}
@@ -56,7 +56,7 @@ func IndexChain_MonotoneChainBuilder_getChains_CoordinateArr_Object(pts []*Geom_
 	for jfirst := true; jfirst || (chainStart < (int32(len(pts)) - int32(1))); jfirst = false {
 		var chainEnd int32 = IndexChain_MonotoneChainBuilder_findChainEnd(pts, chainStart)
 		var mc *IndexChain_MonotoneChain = IndexChain_MonotoneChain_new(pts, chainStart, chainEnd, context)
-		mcList.Add_Object(java.Ref(mc))
+		mcList.Add_Object(javaruntime.Ref(mc))
 		chainStart = chainEnd
 	}
 	return mcList

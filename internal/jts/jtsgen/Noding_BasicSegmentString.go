@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -50,7 +50,7 @@ func Noding_BasicSegmentString_downcast(p *Noding_BasicSegmentString) *Noding_Ba
 		return nil
 	}
 	if p.jkind_ < 140 || p.jkind_ > 142 {
-		panic(java.ClassCastError(Noding_BasicSegmentString_toAny(p), "org.locationtech.jts.noding.BasicSegmentString"))
+		panic(javaruntime.ClassCastError(Noding_BasicSegmentString_toAny(p), "org.locationtech.jts.noding.BasicSegmentString"))
 	}
 	return (*Noding_BasicSegmentString)(unsafe.Pointer(p))
 }
@@ -86,7 +86,7 @@ func Noding_BasicSegmentString_substring(segString Noding_SegmentString, start i
 	{
 		var i int32 = start
 		for ; i < (end + int32(1)); i++ {
-			pts[java.PostInc(&ipts)] = segString.GetCoordinate_int(i).Copy()
+			pts[javaruntime.PostInc(&ipts)] = segString.GetCoordinate_int(i).Copy()
 		}
 	}
 	return Noding_BasicSegmentString_new(pts, segString.GetData())
@@ -115,13 +115,13 @@ func (this *Noding_BasicSegmentString) GetSegmentOctant_int(index int32) int32 {
 	}
 	return Noding_Octant_octant_Coordinate_Coordinate(this.GetCoordinate_int(index), this.GetCoordinate_int((index + int32(1))))
 }
-func (this *Noding_BasicSegmentString) ToString() *java.String {
-	return Io_WKTWriter_toLineString_CoordinateSequence(java.AnyTo[Geom_CoordinateSequence](java.Ref(GeomImpl_CoordinateArraySequence_new_CoordinateArr(this.pts))))
+func (this *Noding_BasicSegmentString) ToString() *javaruntime.String {
+	return Io_WKTWriter_toLineString_CoordinateSequence(javaruntime.AnyTo[Geom_CoordinateSequence](javaruntime.Ref(GeomImpl_CoordinateArraySequence_new_CoordinateArr(this.pts))))
 }
 func (this *Noding_BasicSegmentString) NextInRing_int(a0 int32) *Geom_Coordinate {
-	return Noding_SegmentString_default_NextInRing_int(java.AnyTo[Noding_SegmentString](Noding_BasicSegmentString_toAny((*Noding_BasicSegmentString)(unsafe.Pointer(this)))), a0)
+	return Noding_SegmentString_default_NextInRing_int(javaruntime.AnyTo[Noding_SegmentString](Noding_BasicSegmentString_toAny((*Noding_BasicSegmentString)(unsafe.Pointer(this)))), a0)
 }
 func (this *Noding_BasicSegmentString) PrevInRing_int(a0 int32) *Geom_Coordinate {
-	return Noding_SegmentString_default_PrevInRing_int(java.AnyTo[Noding_SegmentString](Noding_BasicSegmentString_toAny((*Noding_BasicSegmentString)(unsafe.Pointer(this)))), a0)
+	return Noding_SegmentString_default_PrevInRing_int(javaruntime.AnyTo[Noding_SegmentString](Noding_BasicSegmentString_toAny((*Noding_BasicSegmentString)(unsafe.Pointer(this)))), a0)
 }
 func (this *Noding_BasicSegmentString) JIface_Noding_SegmentString() {}

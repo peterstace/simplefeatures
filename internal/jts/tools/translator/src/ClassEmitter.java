@@ -71,7 +71,7 @@ final class ClassEmitter {
             reason += st.length > 0 ? " at " + st[0] : "";
         }
         tr.reportUnsupported(reason, where(c, member));
-        return "panic(java.Unsupported(" + Translator.goQuote(reason) + "))";
+        return "panic(javaruntime.Unsupported(" + Translator.goQuote(reason) + "))";
     }
 
     // ---------------------------------------------------------------------
@@ -163,7 +163,7 @@ final class ClassEmitter {
                 + " && p.jkind_ <= " + c.kindHi + " }");
         w("func " + g + "_downcast(p *" + root + ") *" + g + " {");
         w("if p == nil { return nil }");
-        w("if p.jkind_ < " + c.kindLo + " || p.jkind_ > " + c.kindHi + " { panic(java.ClassCastError("
+        w("if p.jkind_ < " + c.kindLo + " || p.jkind_ > " + c.kindHi + " { panic(javaruntime.ClassCastError("
                 + root + "_toAny(p), " + Translator.goQuote(c.sym.flatname.toString()) + ")) }");
         w("return (*" + g + ")(unsafe.Pointer(p))");
         w("}");
@@ -209,8 +209,8 @@ final class ClassEmitter {
                     try {
                         Body b = new Body(tr, c, model.syms.voidType);
                         String init = b.exprTo(v.init, v.sym.type);
-                        tr.requireFunc("java.EnumConst");
-                        w("var " + name + " " + type + " = java.EnumConst(" + init + ", "
+                        tr.requireFunc("javaruntime.EnumConst");
+                        w("var " + name + " " + type + " = javaruntime.EnumConst(" + init + ", "
                                 + Translator.goQuote(v.name.toString()) + ", " + enumConsts.size() + ")");
                     } catch (Unsupported u) {
                         tr.reportUnsupported(u.getMessage(), where(c, v.name.toString()));
@@ -233,9 +233,9 @@ final class ClassEmitter {
                             throw new Unsupported("static initializer needs statements");
                         }
                         if (canFail(v.init)) {
-                            tr.requireFunc("java.StaticInit");
-                            w("var " + name + " " + type + " = java.StaticInit(func() " + type + " { return " + init
-                                    + " })");
+                            tr.requireFunc("javaruntime.StaticInit");
+                            w("var " + name + " " + type + " = javaruntime.StaticInit(func() " + type + " { return "
+                                    + init + " })");
                         } else {
                             w("var " + name + " " + type + " = " + init);
                         }
@@ -250,9 +250,9 @@ final class ClassEmitter {
                 b.scanReads(blk);
                 try {
                     b.stmts(blk.stats);
-                    tr.requireFunc("java.StaticInit");
+                    tr.requireFunc("javaruntime.StaticInit");
                     w("func init() {");
-                    w("java.StaticInit(func() int {");
+                    w("javaruntime.StaticInit(func() int {");
                     out.append(b.out);
                     w("return 0");
                     w("})");
@@ -274,9 +274,10 @@ final class ClassEmitter {
         }
         String g = c.goName;
         w("func " + g + "_values() []*" + g + " { return []*" + g + "{" + String.join(", ", consts) + "} }");
-        w("func " + g + "_valueOf(name *java.String) *" + g + " {");
+        w("func " + g + "_valueOf(name *javaruntime.String) *" + g + " {");
         w("for _, v := range " + g + "_values() { if v.Name().Equals_Object(name) { return v } }");
-        w("panic(java.IllegalArgumentException_new_String(java.Concat(java.Lit(\"No enum constant \"), name)))");
+        w("panic(javaruntime.IllegalArgumentException_new_String("
+                + "javaruntime.Concat(javaruntime.Lit(\"No enum constant \"), name)))");
         w("}");
     }
 
@@ -546,7 +547,7 @@ final class ClassEmitter {
             if (c.declared.containsKey(n) || c.forwarders.containsKey(n)) {
                 w(ret + "this." + n + "_impl(" + args + ")");
             } else {
-                w("panic(java.AbstractMethodError(" + Translator.goQuote(where(c, n)) + "))");
+                w("panic(javaruntime.AbstractMethodError(" + Translator.goQuote(where(c, n)) + "))");
             }
             w("}");
         }
@@ -567,10 +568,10 @@ final class ClassEmitter {
                     String self = tr.conv("this", c.sym.type, fm.owner.type);
                     body = ret + iface.goName + "_default_" + n + "(" + self + (args.isEmpty() ? "" : ", " + args) + ")";
                 } else if (fm.owner == model.syms.objectType.tsym) {
-                    String f = tr.requireFunc("java.ObjectImpl_" + n);
+                    String f = tr.requireFunc("javaruntime.ObjectImpl_" + n);
                     body = ret + f + "(" + tr.toAny("this", c.sym.type) + (args.isEmpty() ? "" : ", " + args) + ")";
                 } else if (fm.owner.isInterface()) {
-                    String f = tr.requireFunc("java." + fm.owner.name + "_default_" + n);
+                    String f = tr.requireFunc("javaruntime." + fm.owner.name + "_default_" + n);
                     body = ret + f + "(" + tr.toAny("this", c.sym.type) + (args.isEmpty() ? "" : ", " + args) + ")";
                 } else {
                     String q = Runtime.qualifiedName((ClassSymbol) fm.owner);

@@ -3,12 +3,12 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.noding.Noder
 type Noding_Noder interface {
 	JIface_Noding_Noder()
-	GetNodedSubstrings() java.Collection
-	ComputeNodes_Collection(a0 java.Collection)
+	GetNodedSubstrings() javaruntime.Collection
+	ComputeNodes_Collection(a0 javaruntime.Collection)
 }

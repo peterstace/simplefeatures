@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -43,7 +43,7 @@ func GeomPrep_StressTestHarness_downcast(p *GeomPrep_StressTestHarness) *GeomPre
 		return nil
 	}
 	if p.jkind_ < 40 || p.jkind_ > 41 {
-		panic(java.ClassCastError(GeomPrep_StressTestHarness_toAny(p), "org.locationtech.jts.geom.prep.StressTestHarness"))
+		panic(javaruntime.ClassCastError(GeomPrep_StressTestHarness_toAny(p), "org.locationtech.jts.geom.prep.StressTestHarness"))
 	}
 	return (*GeomPrep_StressTestHarness)(unsafe.Pointer(p))
 }
@@ -61,12 +61,12 @@ func GeomPrep_StressTestHarness_toAny(p *GeomPrep_StressTestHarness) any {
 
 const GeomPrep_StressTestHarness_MAX_ITER int32 = int32(10000)
 
-var GeomPrep_StressTestHarness_pm *Geom_PrecisionModel = java.StaticInit(func() *Geom_PrecisionModel { return Geom_PrecisionModel_new() })
-var GeomPrep_StressTestHarness_fact *Geom_GeometryFactory = java.StaticInit(func() *Geom_GeometryFactory {
+var GeomPrep_StressTestHarness_pm *Geom_PrecisionModel = javaruntime.StaticInit(func() *Geom_PrecisionModel { return Geom_PrecisionModel_new() })
+var GeomPrep_StressTestHarness_fact *Geom_GeometryFactory = javaruntime.StaticInit(func() *Geom_GeometryFactory {
 	return Geom_GeometryFactory_new_PrecisionModel_int(GeomPrep_StressTestHarness_pm, int32(0))
 })
-var GeomPrep_StressTestHarness_wktRdr *Io_WKTReader = java.StaticInit(func() *Io_WKTReader { return Io_WKTReader_new_GeometryFactory(GeomPrep_StressTestHarness_fact) })
-var GeomPrep_StressTestHarness_wktWriter *Io_WKTWriter = java.StaticInit(func() *Io_WKTWriter { return Io_WKTWriter_new() })
+var GeomPrep_StressTestHarness_wktRdr *Io_WKTReader = javaruntime.StaticInit(func() *Io_WKTReader { return Io_WKTReader_new_GeometryFactory(GeomPrep_StressTestHarness_fact) })
+var GeomPrep_StressTestHarness_wktWriter *Io_WKTWriter = javaruntime.StaticInit(func() *Io_WKTWriter { return Io_WKTWriter_new() })
 
 func (this *GeomPrep_StressTestHarness) GeomPrep_StressTestHarness_init() {
 	this.numTargetPts = int32(1000)
@@ -99,11 +99,11 @@ func (this *GeomPrep_StressTestHarness) CreateSineStar_Coordinate_double_int(ori
 }
 func (this *GeomPrep_StressTestHarness) CreateRandomTestGeometry_Envelope_double_int(env *Geom_Envelope, size float64, nPts int32) *Geom_Geometry {
 	var width float64 = env.GetWidth()
-	var xOffset float64 = float64(width * java.Math_random())
-	var yOffset float64 = float64(env.GetHeight() * java.Math_random())
+	var xOffset float64 = float64(width * javaruntime.Math_random())
+	var yOffset float64 = float64(env.GetHeight() * javaruntime.Math_random())
 	var basePt *Geom_Coordinate = Geom_Coordinate_new_double_double((env.GetMinX() + xOffset), (env.GetMinY() + yOffset))
 	var test *Geom_Geometry = this.CreateTestCircle_Coordinate_double_int(basePt, size, nPts)
-	if Geom_Polygon_isKind((*Geom_Geometry)(unsafe.Pointer(test))) && (java.Math_random() > float64(0.5)) {
+	if Geom_Polygon_isKind((*Geom_Geometry)(unsafe.Pointer(test))) && (javaruntime.Math_random() > float64(0.5)) {
 		test = test.GetBoundary()
 	}
 	return test
@@ -123,7 +123,7 @@ func (this *GeomPrep_StressTestHarness) Run_int_Geometry(nIter int32, target *Ge
 		var test *Geom_Geometry = this.CreateRandomTestGeometry_Envelope_double_int(target.GetEnvelopeInternal(), float64(int32(10)), int32(20))
 		var isResultCorrect bool = this.CheckResult_Geometry_Geometry(target, test)
 		if !isResultCorrect {
-			panic(java.Ref(java.RuntimeException_new_String(jlit_2067)))
+			panic(javaruntime.Ref(javaruntime.RuntimeException_new_String(jlit_2067)))
 		}
 	}
 }
@@ -132,5 +132,5 @@ func (this *GeomPrep_StressTestHarness) CheckResult_Geometry_Geometry(a0 *Geom_G
 	case 41:
 		return (*GeomPrep_PreparedPolygonPredicateStressTest_PredicateStressTester)(unsafe.Pointer(this)).CheckResult_Geometry_Geometry_impl(a0, a1)
 	}
-	panic(java.AbstractMethodError("org.locationtech.jts.geom.prep.StressTestHarness.CheckResult_Geometry_Geometry"))
+	panic(javaruntime.AbstractMethodError("org.locationtech.jts.geom.prep.StressTestHarness.CheckResult_Geometry_Geometry"))
 }

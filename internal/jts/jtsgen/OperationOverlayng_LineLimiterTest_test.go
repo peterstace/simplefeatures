@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -47,26 +47,26 @@ func OperationOverlayng_LineLimiterTest_downcast(p *Testjts_GeometryTestCase) *O
 		return nil
 	}
 	if p.jkind_ < 267 || p.jkind_ > 267 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.overlayng.LineLimiterTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.overlayng.LineLimiterTest"))
 	}
 	return (*OperationOverlayng_LineLimiterTest)(unsafe.Pointer(p))
 }
-func OperationOverlayng_LineLimiterTest_new(name *java.String) *OperationOverlayng_LineLimiterTest {
+func OperationOverlayng_LineLimiterTest_new(name *javaruntime.String) *OperationOverlayng_LineLimiterTest {
 	this := &OperationOverlayng_LineLimiterTest{}
 	this.jkind_ = 267
 	this.JSetSelf(this)
 	this.OperationOverlayng_LineLimiterTest_init(name)
 	return this
 }
-func (this *OperationOverlayng_LineLimiterTest) OperationOverlayng_LineLimiterTest_init(name *java.String) {
+func (this *OperationOverlayng_LineLimiterTest) OperationOverlayng_LineLimiterTest_init(name *javaruntime.String) {
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
-func OperationOverlayng_LineLimiterTest_toLines(sections java.List, factory *Geom_GeometryFactory) *Geom_Geometry {
+func OperationOverlayng_LineLimiterTest_toLines(sections javaruntime.List, factory *Geom_GeometryFactory) *Geom_Geometry {
 	var lines []*Geom_LineString = make([]*Geom_LineString, sections.Size())
 	var i int32 = int32(0)
 	for jt0 := sections.Iterator(); jt0.HasNext(); {
-		var pts []*Geom_Coordinate = java.AnyTo[[]*Geom_Coordinate](jt0.Next())
-		lines[java.PostInc(&i)] = factory.CreateLineString_CoordinateArr(pts)
+		var pts []*Geom_Coordinate = javaruntime.AnyTo[[]*Geom_Coordinate](jt0.Next())
+		lines[javaruntime.PostInc(&i)] = factory.CreateLineString_CoordinateArr(pts)
 	}
 	if int32(len(lines)) == int32(1) {
 		return (*Geom_Geometry)(unsafe.Pointer(lines[int32(0)]))
@@ -97,16 +97,16 @@ func (this *OperationOverlayng_LineLimiterTest) TestDiamond() {
 func (this *OperationOverlayng_LineLimiterTest) TestOctagon() {
 	this.checkLimit_String_Envelope_String(jlit_3740, Geom_Envelope_new_double_double_double_double(float64(int32(10)), float64(int32(20)), float64(int32(10)), float64(int32(20))), jlit_3741)
 }
-func (this *OperationOverlayng_LineLimiterTest) checkLimit_String_String_String(wkt *java.String, wktBox *java.String, wktExpected *java.String) {
+func (this *OperationOverlayng_LineLimiterTest) checkLimit_String_String_String(wkt *javaruntime.String, wktBox *javaruntime.String, wktExpected *javaruntime.String) {
 	var box *Geom_Geometry = this.Read_String(wktBox)
 	var clipEnv *Geom_Envelope = box.GetEnvelopeInternal()
 	this.checkLimit_String_Envelope_String(wkt, clipEnv, wktExpected)
 }
-func (this *OperationOverlayng_LineLimiterTest) checkLimit_String_Envelope_String(wkt *java.String, clipEnv *Geom_Envelope, wktExpected *java.String) {
+func (this *OperationOverlayng_LineLimiterTest) checkLimit_String_Envelope_String(wkt *javaruntime.String, clipEnv *Geom_Envelope, wktExpected *javaruntime.String) {
 	var line *Geom_Geometry = this.Read_String(wkt)
 	var expected *Geom_Geometry = this.Read_String(wktExpected)
 	var limiter *OperationOverlayng_LineLimiter = OperationOverlayng_LineLimiter_new(clipEnv)
-	var sections java.List = limiter.Limit_CoordinateArr(line.GetCoordinates())
+	var sections javaruntime.List = limiter.Limit_CoordinateArr(line.GetCoordinates())
 	var result *Geom_Geometry = OperationOverlayng_LineLimiterTest_toLines(sections, line.GetFactory())
 	this.CheckEqual_Geometry_Geometry(expected, result)
 }

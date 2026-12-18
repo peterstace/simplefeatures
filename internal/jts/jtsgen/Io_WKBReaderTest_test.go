@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -31,32 +31,32 @@ func Io_WKBReaderTest_isInstance(o any) bool {
 	return ok
 }
 
-var Io_WKBReaderTest_comp2 *Geom_CoordinateSequenceComparator = java.StaticInit(func() *Geom_CoordinateSequenceComparator { return Geom_CoordinateSequenceComparator_new_int(int32(2)) })
+var Io_WKBReaderTest_comp2 *Geom_CoordinateSequenceComparator = javaruntime.StaticInit(func() *Geom_CoordinateSequenceComparator { return Geom_CoordinateSequenceComparator_new_int(int32(2)) })
 
-func Io_WKBReaderTest_new(name *java.String) *Io_WKBReaderTest {
+func Io_WKBReaderTest_new(name *javaruntime.String) *Io_WKBReaderTest {
 	this := &Io_WKBReaderTest{}
 	this.JSetSelf(this)
 	this.Io_WKBReaderTest_init(name)
 	return this
 }
-func (this *Io_WKBReaderTest) Io_WKBReaderTest_init(name *java.String) {
+func (this *Io_WKBReaderTest) Io_WKBReaderTest_init(name *javaruntime.String) {
 	this.geomFactory = Geom_GeometryFactory_new()
 	this.rdr = Io_WKTReader_new_GeometryFactory(this.geomFactory)
-	this.rdrM = Io_WKTReader_new_GeometryFactory(Geom_GeometryFactory_new_CoordinateSequenceFactory(java.AnyTo[Geom_CoordinateSequenceFactory](java.Ref(GeomImpl_PackedCoordinateSequenceFactory_DOUBLE_FACTORY))))
+	this.rdrM = Io_WKTReader_new_GeometryFactory(Geom_GeometryFactory_new_CoordinateSequenceFactory(javaruntime.AnyTo[Geom_CoordinateSequenceFactory](javaruntime.Ref(GeomImpl_PackedCoordinateSequenceFactory_DOUBLE_FACTORY))))
 	this.TestCase.TestCase_init_String(name)
 }
-func Io_WKBReaderTest_nest(prefix *java.String, depth int32) *java.String {
-	var wkb *java.StringBuilder = java.StringBuilder_new()
+func Io_WKBReaderTest_nest(prefix *javaruntime.String, depth int32) *javaruntime.String {
+	var wkb *javaruntime.StringBuilder = javaruntime.StringBuilder_new()
 	{
 		var i int32 = int32(0)
 		for ; i < depth; i++ {
 			wkb.Append_String(prefix)
 		}
 	}
-	return java.StringBuilder_fromAny(wkb.Append_String(jlit_2356)).ToString()
+	return javaruntime.StringBuilder_fromAny(wkb.Append_String(jlit_2356)).ToString()
 }
-func Io_WKBReaderTest_checkNestingDepthException(wkbHex *java.String) {
-	java.Try(func() int {
+func Io_WKBReaderTest_checkNestingDepthException(wkbHex *javaruntime.String) {
+	javaruntime.Try(func() int {
 		{
 			Io_WKBReader_new().Read_byteArr(Io_WKBReader_hexToBytes(wkbHex))
 			junit.TestCase_fail()
@@ -66,7 +66,7 @@ func Io_WKBReaderTest_checkNestingDepthException(wkbHex *java.String) {
 		if Io_ParseException_isInstance(jex) {
 			var e *Io_ParseException = Io_ParseException_fromAny(jex)
 			{
-				junit.TestCase_assertEquals_String_String(java.Concat(jlit_194, java.StrOfInt(int32(Io_WKBReader_MAX_DEPTH))), e.GetMessage())
+				junit.TestCase_assertEquals_String_String(javaruntime.Concat(jlit_194, javaruntime.StrOfInt(int32(Io_WKBReader_MAX_DEPTH))), e.GetMessage())
 			}
 			return 0, true
 		}
@@ -92,10 +92,10 @@ func (this *Io_WKBReaderTest) Test2dSpatialiteWKB() {
 	this.checkWKBGeometry_String_String(jlit_2374, jlit_2375)
 	this.checkWKBGeometry_String_String(jlit_2376, jlit_2377)
 	this.checkWKBGeometry_String_String(jlit_2378, jlit_2379)
-	var multiPolygonWkt *java.String = jlit_2380
+	var multiPolygonWkt *javaruntime.String = jlit_2380
 	this.checkWKBGeometry_String_String(jlit_2381, multiPolygonWkt)
 	this.checkWKBGeometry_String_String(jlit_2382, multiPolygonWkt)
-	var geometryCollectionWkt *java.String = jlit_2383
+	var geometryCollectionWkt *javaruntime.String = jlit_2383
 	this.checkWKBGeometry_String_String(jlit_2384, geometryCollectionWkt)
 	this.checkWKBGeometry_String_String(jlit_2385, geometryCollectionWkt)
 }
@@ -144,7 +144,7 @@ func (this *Io_WKBReaderTest) TestInvalidWkbShouldBeReadable() {
 	junit.TestCase_assertEquals_int_int(int32(2029), lastSubGeometry.GetSRID())
 }
 func (this *Io_WKBReaderTest) TestNestedGeometryCollection() {
-	var wkb *java.String = Io_WKBReaderTest_nest(jlit_2422, Io_WKBReader_MAX_DEPTH)
+	var wkb *javaruntime.String = Io_WKBReaderTest_nest(jlit_2422, Io_WKBReader_MAX_DEPTH)
 	junit.TestCase_assertEquals_int_int(int32(1), Io_WKBReader_new().Read_byteArr(Io_WKBReader_hexToBytes(wkb)).GetNumPoints())
 	Io_WKBReaderTest_checkNestingDepthException(Io_WKBReaderTest_nest(jlit_2422, (Io_WKBReader_MAX_DEPTH + int32(1))))
 }
@@ -163,8 +163,8 @@ func (this *Io_WKBReaderTest) TestNumElementsNegative() {
 func (this *Io_WKBReaderTest) TestNumRingsNegative() {
 	this.checkWKBParseException_String(jlit_2427)
 }
-func (this *Io_WKBReaderTest) checkWKBParseException_String(wkbHex *java.String) {
-	if jf := java.Try(func() int {
+func (this *Io_WKBReaderTest) checkWKBParseException_String(wkbHex *javaruntime.String) {
+	if jf := javaruntime.Try(func() int {
 		{
 			this.checkWKBGeometry_String_String(wkbHex, jlit_141)
 		}
@@ -186,27 +186,27 @@ func (this *Io_WKBReaderTest) checkWKBParseException_String(wkbHex *java.String)
 	}
 	junit.TestCase_fail()
 }
-func (this *Io_WKBReaderTest) checkWKBGeometry_String_String(wkbHex *java.String, expectedWKT *java.String) {
+func (this *Io_WKBReaderTest) checkWKBGeometry_String_String(wkbHex *javaruntime.String, expectedWKT *javaruntime.String) {
 	var wkbReader *Io_WKBReader = Io_WKBReader_new_GeometryFactory(this.geomFactory)
 	var wkb []int8 = Io_WKBReader_hexToBytes(wkbHex)
 	var g2 *Geom_Geometry = wkbReader.Read_byteArr(wkb)
 	var useRdr *Io_WKTReader = this.rdr
-	if expectedWKT.Contains_CharSequence(java.Ref(jlit_215)) {
+	if expectedWKT.Contains_CharSequence(javaruntime.Ref(jlit_215)) {
 		useRdr = this.rdrM
 	} else {
-		if expectedWKT.Contains_CharSequence(java.Ref(jlit_2428)) || expectedWKT.Contains_CharSequence(java.Ref(jlit_2429)) {
+		if expectedWKT.Contains_CharSequence(javaruntime.Ref(jlit_2428)) || expectedWKT.Contains_CharSequence(javaruntime.Ref(jlit_2429)) {
 			useRdr = this.rdrM
 		}
 	}
 	var expected *Geom_Geometry = useRdr.Read_String(expectedWKT)
 	var isEqual bool = (expected.CompareTo_Object_CoordinateSequenceComparator(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(g2))), Io_WKBReaderTest_comp2) == int32(0))
 	if !isEqual {
-		java.System_out.Println_Object(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(g2))))
-		java.System_out.Println_Object(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(expected))))
+		javaruntime.System_out.Println_Object(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(g2))))
+		javaruntime.System_out.Println_Object(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(expected))))
 	}
 	junit.TestCase_assertTrue_boolean(isEqual)
 }
-func (this *Io_WKBReaderTest) checkSRID_String_int(wkbHex *java.String, expectedSrid int32) {
+func (this *Io_WKBReaderTest) checkSRID_String_int(wkbHex *javaruntime.String, expectedSrid int32) {
 	var wkbReader *Io_WKBReader = Io_WKBReader_new_GeometryFactory(this.geomFactory)
 	var geometry *Geom_Geometry = wkbReader.Read_byteArr(Io_WKBReader_hexToBytes(wkbHex))
 	junit.TestCase_assertTrue_boolean(Geom_GeometryCollection_isKind((*Geom_Geometry)(unsafe.Pointer(geometry))))

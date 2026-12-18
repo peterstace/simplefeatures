@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -13,7 +13,7 @@ type OperationRelateng_TopologyComputer struct {
 	predicate OperationRelateng_TopologyPredicate
 	geomA     *OperationRelateng_RelateGeometry
 	geomB     *OperationRelateng_RelateGeometry
-	nodeMap   java.Map
+	nodeMap   javaruntime.Map
 }
 
 func (this *OperationRelateng_TopologyComputer) JClass_OperationRelateng_TopologyComputer() *OperationRelateng_TopologyComputer {
@@ -42,7 +42,7 @@ func OperationRelateng_TopologyComputer_isInstance(o any) bool {
 	return ok
 }
 
-var OperationRelateng_TopologyComputer_MSG_GEOMETRY_DIMENSION_UNEXPECTED *java.String = jlit_375
+var OperationRelateng_TopologyComputer_MSG_GEOMETRY_DIMENSION_UNEXPECTED *javaruntime.String = jlit_375
 
 func OperationRelateng_TopologyComputer_new(predicate OperationRelateng_TopologyPredicate, geomA *OperationRelateng_RelateGeometry, geomB *OperationRelateng_RelateGeometry) *OperationRelateng_TopologyComputer {
 	this := &OperationRelateng_TopologyComputer{}
@@ -50,7 +50,7 @@ func OperationRelateng_TopologyComputer_new(predicate OperationRelateng_Topology
 	return this
 }
 func (this *OperationRelateng_TopologyComputer) OperationRelateng_TopologyComputer_init(predicate OperationRelateng_TopologyPredicate, geomA *OperationRelateng_RelateGeometry, geomB *OperationRelateng_RelateGeometry) {
-	this.nodeMap = java.AnyTo[java.Map](java.Ref(java.HashMap_new()))
+	this.nodeMap = javaruntime.AnyTo[javaruntime.Map](javaruntime.Ref(javaruntime.HashMap_new()))
 
 	this.predicate = predicate
 	this.geomA = geomA
@@ -161,7 +161,7 @@ func (this *OperationRelateng_TopologyComputer) getNodeSections_Coordinate(nodeP
 	var node *OperationRelateng_NodeSections = OperationRelateng_NodeSections_fromAny(this.nodeMap.Get_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(nodePt)))))
 	if node == nil {
 		node = OperationRelateng_NodeSections_new(nodePt)
-		this.nodeMap.Put_Object_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(nodePt))), java.Ref(node))
+		this.nodeMap.Put_Object_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(nodePt))), javaruntime.Ref(node))
 	}
 	return node
 }
@@ -217,7 +217,7 @@ func (this *OperationRelateng_TopologyComputer) AddPointOnGeometry_boolean_int_i
 			return
 		}
 	}
-	panic(java.Ref(java.IllegalStateException_new_String(java.Concat(jlit_376, java.StrOfInt(int32(dimTarget))))))
+	panic(javaruntime.Ref(javaruntime.IllegalStateException_new_String(javaruntime.Concat(jlit_376, javaruntime.StrOfInt(int32(dimTarget))))))
 }
 func (this *OperationRelateng_TopologyComputer) AddLineEndOnGeometry_boolean_int_int_int_Coordinate(isLineA bool, locLineEnd int32, locTarget int32, dimTarget int32, pt *Geom_Coordinate) {
 	this.updateDim_boolean_int_int_int(isLineA, locLineEnd, locTarget, int32(0))
@@ -236,7 +236,7 @@ func (this *OperationRelateng_TopologyComputer) AddLineEndOnGeometry_boolean_int
 			return
 		}
 	}
-	panic(java.Ref(java.IllegalStateException_new_String(java.Concat(jlit_376, java.StrOfInt(int32(dimTarget))))))
+	panic(javaruntime.Ref(javaruntime.IllegalStateException_new_String(javaruntime.Concat(jlit_376, javaruntime.StrOfInt(int32(dimTarget))))))
 }
 func (this *OperationRelateng_TopologyComputer) addLineEndOnLine_boolean_int_int_Coordinate(isLineA bool, locLineEnd int32, locLine int32, pt *Geom_Coordinate) {
 	if locLine == int32(2) {
@@ -271,7 +271,7 @@ func (this *OperationRelateng_TopologyComputer) AddAreaVertex_boolean_int_int_in
 			return
 		}
 	}
-	panic(java.Ref(java.IllegalStateException_new_String(java.Concat(jlit_376, java.StrOfInt(int32(dimTarget))))))
+	panic(javaruntime.Ref(javaruntime.IllegalStateException_new_String(javaruntime.Concat(jlit_376, javaruntime.StrOfInt(int32(dimTarget))))))
 }
 func (this *OperationRelateng_TopologyComputer) addAreaVertexOnPoint_boolean_int_Coordinate(isAreaA bool, locArea int32, pt *Geom_Coordinate) {
 	this.updateDim_boolean_int_int_int(isAreaA, locArea, int32(0), int32(0))

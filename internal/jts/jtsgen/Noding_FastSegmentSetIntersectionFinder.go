@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.noding.FastSegmentSetIntersectionFinder
@@ -37,23 +37,23 @@ func Noding_FastSegmentSetIntersectionFinder_isInstance(o any) bool {
 	})
 	return ok
 }
-func Noding_FastSegmentSetIntersectionFinder_new(baseSegStrings java.Collection) *Noding_FastSegmentSetIntersectionFinder {
+func Noding_FastSegmentSetIntersectionFinder_new(baseSegStrings javaruntime.Collection) *Noding_FastSegmentSetIntersectionFinder {
 	this := &Noding_FastSegmentSetIntersectionFinder{}
 	this.Noding_FastSegmentSetIntersectionFinder_init(baseSegStrings)
 	return this
 }
-func (this *Noding_FastSegmentSetIntersectionFinder) Noding_FastSegmentSetIntersectionFinder_init(baseSegStrings java.Collection) {
+func (this *Noding_FastSegmentSetIntersectionFinder) Noding_FastSegmentSetIntersectionFinder_init(baseSegStrings javaruntime.Collection) {
 
-	this.segSetMutInt = java.AnyTo[Noding_SegmentSetMutualIntersector](java.Ref(Noding_MCIndexSegmentSetMutualIntersector_new_Collection(baseSegStrings)))
+	this.segSetMutInt = javaruntime.AnyTo[Noding_SegmentSetMutualIntersector](javaruntime.Ref(Noding_MCIndexSegmentSetMutualIntersector_new_Collection(baseSegStrings)))
 }
 func (this *Noding_FastSegmentSetIntersectionFinder) GetSegmentSetIntersector() Noding_SegmentSetMutualIntersector {
 	return this.segSetMutInt
 }
-func (this *Noding_FastSegmentSetIntersectionFinder) Intersects_Collection(segStrings java.Collection) bool {
+func (this *Noding_FastSegmentSetIntersectionFinder) Intersects_Collection(segStrings javaruntime.Collection) bool {
 	var intFinder *Noding_SegmentIntersectionDetector = Noding_SegmentIntersectionDetector_new()
 	return this.Intersects_Collection_SegmentIntersectionDetector(segStrings, intFinder)
 }
-func (this *Noding_FastSegmentSetIntersectionFinder) Intersects_Collection_SegmentIntersectionDetector(segStrings java.Collection, intDetector *Noding_SegmentIntersectionDetector) bool {
-	this.segSetMutInt.Process_Collection_SegmentIntersector(segStrings, java.AnyTo[Noding_SegmentIntersector](java.Ref(intDetector)))
+func (this *Noding_FastSegmentSetIntersectionFinder) Intersects_Collection_SegmentIntersectionDetector(segStrings javaruntime.Collection, intDetector *Noding_SegmentIntersectionDetector) bool {
+	this.segSetMutInt.Process_Collection_SegmentIntersector(segStrings, javaruntime.AnyTo[Noding_SegmentIntersector](javaruntime.Ref(intDetector)))
 	return intDetector.HasIntersection()
 }

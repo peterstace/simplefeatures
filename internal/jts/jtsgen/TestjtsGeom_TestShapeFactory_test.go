@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -76,7 +76,7 @@ func TestjtsGeom_TestShapeFactory_createCircle(origin *Geom_Coordinate, size flo
 }
 func TestjtsGeom_TestShapeFactory_createSquareWithCircleHoles(origin *Geom_Coordinate, size float64, nHoles int32, nPtsHole int32) *Geom_Geometry {
 	var square *Geom_Polygon = TestjtsGeom_TestShapeFactory_createSquare(origin, size)
-	var gridSide int32 = java.F2I(java.Math_sqrt(float64(nHoles)))
+	var gridSide int32 = javaruntime.F2I(javaruntime.Math_sqrt(float64(nHoles)))
 	if (gridSide * gridSide) < nHoles {
 		gridSide++
 	}
@@ -95,7 +95,7 @@ func TestjtsGeom_TestShapeFactory_createSquareWithCircleHoles(origin *Geom_Coord
 					var x float64 = (baseX + float64(float64(i)*gridSideLen))
 					var y float64 = (baseY + float64(float64(j)*gridSideLen))
 					var circle *Geom_Polygon = TestjtsGeom_TestShapeFactory_createCircle(Geom_Coordinate_new_double_double(x, y), holeSize, nPtsHole)
-					holes[java.PostInc(&index)] = circle.GetExteriorRing()
+					holes[javaruntime.PostInc(&index)] = circle.GetExteriorRing()
 				}
 			}
 		}
@@ -106,10 +106,10 @@ func TestjtsGeom_TestShapeFactory_createSlantedEllipses(origin *Geom_Coordinate,
 	var circles *Geom_Geometry = TestjtsGeom_TestShapeFactory_createCircleRow(origin, size, nGeom, nPts)
 	var centre *Geom_Coordinate = circles.GetEnvelopeInternal().Centre()
 	var scaleTrans *GeomUtil_AffineTransformation = GeomUtil_AffineTransformation_scaleInstance_double_double_double_double(float64(int32(1)), scaleFactor, centre.GetX(), centre.GetY())
-	circles.Apply_CoordinateSequenceFilter(java.AnyTo[Geom_CoordinateSequenceFilter](java.Ref(scaleTrans)))
+	circles.Apply_CoordinateSequenceFilter(javaruntime.AnyTo[Geom_CoordinateSequenceFilter](javaruntime.Ref(scaleTrans)))
 	var centreScaled *Geom_Coordinate = circles.GetEnvelopeInternal().Centre()
 	var rotateTrans *GeomUtil_AffineTransformation = GeomUtil_AffineTransformation_rotationInstance_double_double_double(float64(0.7853981633974483), centreScaled.GetX(), centreScaled.GetY())
-	circles.Apply_CoordinateSequenceFilter(java.AnyTo[Geom_CoordinateSequenceFilter](java.Ref(rotateTrans)))
+	circles.Apply_CoordinateSequenceFilter(javaruntime.AnyTo[Geom_CoordinateSequenceFilter](javaruntime.Ref(rotateTrans)))
 	return circles
 }
 func TestjtsGeom_TestShapeFactory_createCircleRow(origin *Geom_Coordinate, size float64, nGeom int32, nPts int32) *Geom_Geometry {

@@ -3,13 +3,13 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.index.sweepline.SweepLineIndex
 type IndexSweepline_SweepLineIndex struct {
 	jhash_     int32
-	events     java.List
+	events     javaruntime.List
 	indexBuilt bool
 	nOverlaps  int32
 }
@@ -45,19 +45,19 @@ func IndexSweepline_SweepLineIndex_new() *IndexSweepline_SweepLineIndex {
 	return this
 }
 func (this *IndexSweepline_SweepLineIndex) IndexSweepline_SweepLineIndex_init() {
-	this.events = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	this.events = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 
 }
 func (this *IndexSweepline_SweepLineIndex) Add_SweepLineInterval(sweepInt *IndexSweepline_SweepLineInterval) {
 	var insertEvent *IndexSweepline_SweepLineEvent = IndexSweepline_SweepLineEvent_new(sweepInt.GetMin(), nil, sweepInt)
-	this.events.Add_Object(java.Ref(insertEvent))
-	this.events.Add_Object(java.Ref(IndexSweepline_SweepLineEvent_new(sweepInt.GetMax(), insertEvent, sweepInt)))
+	this.events.Add_Object(javaruntime.Ref(insertEvent))
+	this.events.Add_Object(javaruntime.Ref(IndexSweepline_SweepLineEvent_new(sweepInt.GetMax(), insertEvent, sweepInt)))
 }
 func (this *IndexSweepline_SweepLineIndex) buildIndex() {
 	if this.indexBuilt {
 		return
 	}
-	java.Collections_sort_List(this.events)
+	javaruntime.Collections_sort_List(this.events)
 	{
 		var i int32 = int32(0)
 		for ; i < this.events.Size(); i++ {

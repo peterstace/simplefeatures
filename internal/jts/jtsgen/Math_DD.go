@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"math"
 )
 
@@ -25,19 +25,19 @@ func Math_DD_fromAny(o any) *Math_DD {
 }
 func Math_DD_isInstance(o any) bool { _, ok := o.(interface{ JClass_Math_DD() *Math_DD }); return ok }
 
-var Math_DD_PI *Math_DD = java.StaticInit(func() *Math_DD {
+var Math_DD_PI *Math_DD = javaruntime.StaticInit(func() *Math_DD {
 	return Math_DD_new_double_double(float64(3.141592653589793), float64(1.2246467991473532e-16))
 })
-var Math_DD_TWO_PI *Math_DD = java.StaticInit(func() *Math_DD {
+var Math_DD_TWO_PI *Math_DD = javaruntime.StaticInit(func() *Math_DD {
 	return Math_DD_new_double_double(float64(6.283185307179586), float64(2.4492935982947064e-16))
 })
-var Math_DD_PI_2 *Math_DD = java.StaticInit(func() *Math_DD {
+var Math_DD_PI_2 *Math_DD = javaruntime.StaticInit(func() *Math_DD {
 	return Math_DD_new_double_double(float64(1.5707963267948966), float64(6.123233995736766e-17))
 })
-var Math_DD_E *Math_DD = java.StaticInit(func() *Math_DD {
+var Math_DD_E *Math_DD = javaruntime.StaticInit(func() *Math_DD {
 	return Math_DD_new_double_double(float64(2.718281828459045), float64(1.4456468917292502e-16))
 })
-var Math_DD_NaN *Math_DD = java.StaticInit(func() *Math_DD {
+var Math_DD_NaN *Math_DD = javaruntime.StaticInit(func() *Math_DD {
 	return Math_DD_new_double_double(math.Float64frombits(0x7ff8000000000000), math.Float64frombits(0x7ff8000000000000))
 })
 
@@ -45,10 +45,10 @@ const Math_DD_EPS float64 = float64(1.23259516440783e-32)
 const Math_DD_SPLIT float64 = float64(1.34217729e8)
 const Math_DD_MAX_PRINT_DIGITS int32 = int32(32)
 
-var Math_DD_TEN *Math_DD = java.StaticInit(func() *Math_DD { return Math_DD_valueOf_double(float64(10.0)) })
-var Math_DD_ONE *Math_DD = java.StaticInit(func() *Math_DD { return Math_DD_valueOf_double(float64(1.0)) })
-var Math_DD_SCI_NOT_EXPONENT_CHAR *java.String = jlit_242
-var Math_DD_SCI_NOT_ZERO *java.String = jlit_243
+var Math_DD_TEN *Math_DD = javaruntime.StaticInit(func() *Math_DD { return Math_DD_valueOf_double(float64(10.0)) })
+var Math_DD_ONE *Math_DD = javaruntime.StaticInit(func() *Math_DD { return Math_DD_valueOf_double(float64(1.0)) })
+var Math_DD_SCI_NOT_EXPONENT_CHAR *javaruntime.String = jlit_242
+var Math_DD_SCI_NOT_ZERO *javaruntime.String = jlit_243
 
 func Math_DD_new() *Math_DD {
 	this := &Math_DD{}
@@ -94,12 +94,12 @@ func (this *Math_DD) Math_DD_init_DD(dd *Math_DD) {
 
 	this.init_DD(dd)
 }
-func Math_DD_new_String(str *java.String) *Math_DD {
+func Math_DD_new_String(str *javaruntime.String) *Math_DD {
 	this := &Math_DD{}
 	this.Math_DD_init_String(str)
 	return this
 }
-func (this *Math_DD) Math_DD_init_String(str *java.String) {
+func (this *Math_DD) Math_DD_init_String(str *javaruntime.String) {
 	this.hi = float64(0.0)
 	this.lo = float64(0.0)
 	this.Math_DD_init_DD(Math_DD_parse(str))
@@ -107,7 +107,7 @@ func (this *Math_DD) Math_DD_init_String(str *java.String) {
 func Math_DD_createNaN() *Math_DD {
 	return Math_DD_new_double_double(math.Float64frombits(0x7ff8000000000000), math.Float64frombits(0x7ff8000000000000))
 }
-func Math_DD_valueOf_String(str *java.String) *Math_DD {
+func Math_DD_valueOf_String(str *javaruntime.String) *Math_DD {
 	return Math_DD_parse(str)
 }
 func Math_DD_valueOf_double(x float64) *Math_DD {
@@ -129,8 +129,8 @@ func Math_DD_determinant_DD_DD_DD_DD(x1 *Math_DD, y1 *Math_DD, x2 *Math_DD, y2 *
 	var det *Math_DD = x1.Multiply_DD(y2).SelfSubtract_DD(y1.Multiply_DD(x2))
 	return det
 }
-func Math_DD_stringOfChar(ch uint16, len_ int32) *java.String {
-	var buf *java.StringBuffer = java.StringBuffer_new()
+func Math_DD_stringOfChar(ch uint16, len_ int32) *javaruntime.String {
+	var buf *javaruntime.StringBuffer = javaruntime.StringBuffer_new()
 	{
 		var i int32 = int32(0)
 		for ; i < len_; i++ {
@@ -140,21 +140,21 @@ func Math_DD_stringOfChar(ch uint16, len_ int32) *java.String {
 	return buf.ToString()
 }
 func Math_DD_magnitude(x float64) int32 {
-	var xAbs float64 = java.Math_abs_double(x)
-	var xLog10 float64 = (java.Math_log(xAbs) / java.Math_log(float64(int32(10))))
-	var xMag int32 = java.F2I(java.Math_floor(xLog10))
-	var xApprox float64 = java.Math_pow(float64(int32(10)), float64(xMag))
+	var xAbs float64 = javaruntime.Math_abs_double(x)
+	var xLog10 float64 = (javaruntime.Math_log(xAbs) / javaruntime.Math_log(float64(int32(10))))
+	var xMag int32 = javaruntime.F2I(javaruntime.Math_floor(xLog10))
+	var xApprox float64 = javaruntime.Math_pow(float64(int32(10)), float64(xMag))
 	if float64(xApprox*float64(int32(10))) <= xAbs {
 		xMag = (xMag + int32(1))
 	}
 	return xMag
 }
-func Math_DD_parse(str *java.String) *Math_DD {
+func Math_DD_parse(str *javaruntime.String) *Math_DD {
 	var jret *Math_DD
 	_ = jret
 	var i int32 = int32(0)
 	var strlen int32 = str.Length()
-	for java.Character_isWhitespace_char(str.CharAt_int(i)) {
+	for javaruntime.Character_isWhitespace_char(str.CharAt_int(i)) {
 		i++
 	}
 	var isNegative bool = false
@@ -178,7 +178,7 @@ func Math_DD_parse(str *java.String) *Math_DD {
 		}
 		var ch uint16 = str.CharAt_int(i)
 		i++
-		if java.Character_isDigit_char(ch) {
+		if javaruntime.Character_isDigit_char(ch) {
 			var d float64 = float64((int32(ch) - int32(uint16(48))))
 			val.SelfMultiply_DD(Math_DD_TEN)
 			val.SelfAdd_double(d)
@@ -191,18 +191,18 @@ func Math_DD_parse(str *java.String) *Math_DD {
 			continue
 		}
 		if (int32(ch) == int32(uint16(101))) || (int32(ch) == int32(uint16(69))) {
-			var expStr *java.String = str.Substring_int(i)
-			java.Try(func() int {
+			var expStr *javaruntime.String = str.Substring_int(i)
+			javaruntime.Try(func() int {
 				{
-					exp = java.Integer_parseInt_String(expStr)
+					exp = javaruntime.Integer_parseInt_String(expStr)
 				}
 				return 0
 			}, func(jex any) (int, bool) {
-				if java.NumberFormatException_isInstance(jex) {
-					var ex *java.NumberFormatException = java.NumberFormatException_fromAny(jex)
+				if javaruntime.NumberFormatException_isInstance(jex) {
+					var ex *javaruntime.NumberFormatException = javaruntime.NumberFormatException_fromAny(jex)
 					_ = ex
 					{
-						panic(java.Ref(java.NumberFormatException_new_String(java.Concat(jlit_244, expStr, jlit_245, str))))
+						panic(javaruntime.Ref(javaruntime.NumberFormatException_new_String(javaruntime.Concat(jlit_244, expStr, jlit_245, str))))
 					}
 					return 0, true
 				}
@@ -210,7 +210,7 @@ func Math_DD_parse(str *java.String) *Math_DD {
 			}, nil)
 			break
 		}
-		panic(java.Ref(java.NumberFormatException_new_String(java.Concat(jlit_246, java.StrOfChar(ch), jlit_247, java.StrOfInt(int32(i)), jlit_245, str))))
+		panic(javaruntime.Ref(javaruntime.NumberFormatException_new_String(javaruntime.Concat(jlit_246, javaruntime.StrOfChar(ch), jlit_247, javaruntime.StrOfInt(int32(i)), jlit_245, str))))
 	}
 	var val2 *Math_DD = val
 	if !hasDecimalChar {
@@ -238,15 +238,15 @@ func Math_DD_parse(str *java.String) *Math_DD {
 func (this *Math_DD) Clone() any {
 	var jret any
 	_ = jret
-	if jf := java.Try(func() int {
+	if jf := javaruntime.Try(func() int {
 		{
-			jret = java.ObjectImpl_Clone(java.Ref(this))
+			jret = javaruntime.ObjectImpl_Clone(javaruntime.Ref(this))
 			return 1
 		}
 		return 0
 	}, func(jex any) (int, bool) {
-		if java.CloneNotSupportedException_isInstance(jex) {
-			var ex *java.CloneNotSupportedException = java.CloneNotSupportedException_fromAny(jex)
+		if javaruntime.CloneNotSupportedException_isInstance(jex) {
+			var ex *javaruntime.CloneNotSupportedException = javaruntime.CloneNotSupportedException_fromAny(jex)
 			_ = ex
 			{
 				jret = nil
@@ -367,7 +367,7 @@ func (this *Math_DD) Multiply_DD(y *Math_DD) *Math_DD {
 	return Math_DD_copy(this).SelfMultiply_DD(y)
 }
 func (this *Math_DD) Multiply_double(y float64) *Math_DD {
-	if java.Double_isNaN(y) {
+	if javaruntime.Double_isNaN(y) {
 		return Math_DD_createNaN()
 	}
 	return Math_DD_copy(this).selfMultiply_double_double(y, float64(0.0))
@@ -429,7 +429,7 @@ func (this *Math_DD) Divide_DD(y *Math_DD) *Math_DD {
 	return Math_DD_new_double_double(zhi, zlo)
 }
 func (this *Math_DD) Divide_double(y float64) *Math_DD {
-	if java.Double_isNaN(y) {
+	if javaruntime.Double_isNaN(y) {
 		return Math_DD_createNaN()
 	}
 	return Math_DD_copy(this).selfDivide_double_double(y, float64(0.0))
@@ -495,10 +495,10 @@ func (this *Math_DD) Floor() *Math_DD {
 	if this.IsNaN() {
 		return Math_DD_NaN
 	}
-	var fhi float64 = java.Math_floor(this.hi)
+	var fhi float64 = javaruntime.Math_floor(this.hi)
 	var flo float64 = float64(0.0)
 	if fhi == this.hi {
-		flo = java.Math_floor(this.lo)
+		flo = javaruntime.Math_floor(this.lo)
 	}
 	return Math_DD_new_double_double(fhi, flo)
 }
@@ -506,10 +506,10 @@ func (this *Math_DD) Ceil() *Math_DD {
 	if this.IsNaN() {
 		return Math_DD_NaN
 	}
-	var fhi float64 = java.Math_ceil(this.hi)
+	var fhi float64 = javaruntime.Math_ceil(this.hi)
 	var flo float64 = float64(0.0)
 	if fhi == this.hi {
-		flo = java.Math_ceil(this.lo)
+		flo = javaruntime.Math_ceil(this.lo)
 	}
 	return Math_DD_new_double_double(fhi, flo)
 }
@@ -568,7 +568,7 @@ func (this *Math_DD) Sqrt() *Math_DD {
 	if this.IsNegative() {
 		return Math_DD_NaN
 	}
-	var x float64 = (float64(1.0) / java.Math_sqrt(this.hi))
+	var x float64 = (float64(1.0) / javaruntime.Math_sqrt(this.hi))
 	var ax float64 = float64(this.hi * x)
 	var axdd *Math_DD = Math_DD_valueOf_double(ax)
 	var diffSq *Math_DD = this.Subtract_DD(axdd.Sqr())
@@ -581,7 +581,7 @@ func (this *Math_DD) Pow_int(exp int32) *Math_DD {
 	}
 	var r *Math_DD = Math_DD_new_DD(this)
 	var s *Math_DD = Math_DD_valueOf_double(float64(1.0))
-	var n int32 = java.Math_abs_int(exp)
+	var n int32 = javaruntime.Math_abs_int(exp)
 	if n > int32(1) {
 		for n > int32(0) {
 			if (n % int32(2)) == int32(1) {
@@ -620,7 +620,7 @@ func (this *Math_DD) DoubleValue() float64 {
 	return (this.hi + this.lo)
 }
 func (this *Math_DD) IntValue() int32 {
-	return java.F2I(this.hi)
+	return javaruntime.F2I(this.hi)
 }
 func (this *Math_DD) IsZero() bool {
 	return ((this.hi == float64(0.0)) && (this.lo == float64(0.0)))
@@ -632,20 +632,20 @@ func (this *Math_DD) IsPositive() bool {
 	return ((this.hi > float64(0.0)) || ((this.hi == float64(0.0)) && (this.lo > float64(0.0))))
 }
 func (this *Math_DD) IsNaN() bool {
-	return java.Double_isNaN(this.hi)
+	return javaruntime.Double_isNaN(this.hi)
 }
 func (this *Math_DD) Equals_Object(o any) bool {
-	if java.Same(java.Ref(this), o) {
+	if javaruntime.Same(javaruntime.Ref(this), o) {
 		return true
 	}
-	if (o == nil) || (java.ObjectImpl_GetClass(java.Ref(this)) != java.Object_GetClass(o)) {
+	if (o == nil) || (javaruntime.ObjectImpl_GetClass(javaruntime.Ref(this)) != javaruntime.Object_GetClass(o)) {
 		return false
 	}
 	var dd *Math_DD = Math_DD_fromAny(o)
 	return ((this.hi == dd.hi) && (this.lo == dd.lo))
 }
 func (this *Math_DD) HashCode() int32 {
-	return java.Objects_hash([]any{any(float64((this.hi + float64(0.0)))), any(float64((this.lo + float64(0.0))))})
+	return javaruntime.Objects_hash([]any{any(float64((this.hi + float64(0.0)))), any(float64((this.lo + float64(0.0))))})
 }
 func (this *Math_DD) Gt_DD(y *Math_DD) bool {
 	return ((this.hi > y.hi) || ((this.hi == y.hi) && (this.lo > y.lo)))
@@ -676,68 +676,68 @@ func (this *Math_DD) CompareTo_Object(jp_other any) int32 {
 	}
 	return int32(0)
 }
-func (this *Math_DD) Dump() *java.String {
-	return java.Concat(jlit_248, java.StrOfDouble(this.hi), jlit_47, java.StrOfDouble(this.lo), jlit_249)
+func (this *Math_DD) Dump() *javaruntime.String {
+	return javaruntime.Concat(jlit_248, javaruntime.StrOfDouble(this.hi), jlit_47, javaruntime.StrOfDouble(this.lo), jlit_249)
 }
-func (this *Math_DD) ToString() *java.String {
+func (this *Math_DD) ToString() *javaruntime.String {
 	var mag int32 = Math_DD_magnitude(this.hi)
 	if (mag >= int32(-3)) && (mag <= int32(20)) {
 		return this.ToStandardNotation()
 	}
 	return this.ToSciNotation()
 }
-func (this *Math_DD) ToStandardNotation() *java.String {
-	var specialStr *java.String = this.getSpecialNumberString()
+func (this *Math_DD) ToStandardNotation() *javaruntime.String {
+	var specialStr *javaruntime.String = this.getSpecialNumberString()
 	if specialStr != nil {
 		return specialStr
 	}
 	var magnitude []int32 = make([]int32, int32(1))
-	var sigDigits *java.String = this.extractSignificantDigits_boolean_intArr(true, magnitude)
+	var sigDigits *javaruntime.String = this.extractSignificantDigits_boolean_intArr(true, magnitude)
 	var decimalPointPos int32 = (magnitude[int32(0)] + int32(1))
-	var num *java.String = sigDigits
+	var num *javaruntime.String = sigDigits
 	if int32(sigDigits.CharAt_int(int32(0))) == int32(uint16(46)) {
-		num = java.Concat(jlit_179, sigDigits)
+		num = javaruntime.Concat(jlit_179, sigDigits)
 	} else {
 		if decimalPointPos < int32(0) {
-			num = java.Concat(jlit_250, Math_DD_stringOfChar(uint16(48), (-(decimalPointPos))), sigDigits)
+			num = javaruntime.Concat(jlit_250, Math_DD_stringOfChar(uint16(48), (-(decimalPointPos))), sigDigits)
 		} else {
 			if sigDigits.IndexOf_int(int32(uint16(46))) == int32(-1) {
 				var numZeroes int32 = (decimalPointPos - sigDigits.Length())
-				var zeroes *java.String = Math_DD_stringOfChar(uint16(48), numZeroes)
-				num = java.Concat(sigDigits, zeroes, jlit_251)
+				var zeroes *javaruntime.String = Math_DD_stringOfChar(uint16(48), numZeroes)
+				num = javaruntime.Concat(sigDigits, zeroes, jlit_251)
 			}
 		}
 	}
 	if this.IsNegative() {
-		return java.Concat(jlit_252, num)
+		return javaruntime.Concat(jlit_252, num)
 	}
 	return num
 }
-func (this *Math_DD) ToSciNotation() *java.String {
+func (this *Math_DD) ToSciNotation() *javaruntime.String {
 	if this.IsZero() {
 		return jlit_243
 	}
-	var specialStr *java.String = this.getSpecialNumberString()
+	var specialStr *javaruntime.String = this.getSpecialNumberString()
 	if specialStr != nil {
 		return specialStr
 	}
 	var magnitude []int32 = make([]int32, int32(1))
-	var digits *java.String = this.extractSignificantDigits_boolean_intArr(false, magnitude)
-	var expStr *java.String = java.Concat(jlit_242, java.StrOfInt(int32(magnitude[int32(0)])))
+	var digits *javaruntime.String = this.extractSignificantDigits_boolean_intArr(false, magnitude)
+	var expStr *javaruntime.String = javaruntime.Concat(jlit_242, javaruntime.StrOfInt(int32(magnitude[int32(0)])))
 	if int32(digits.CharAt_int(int32(0))) == int32(uint16(48)) {
-		panic(java.Ref(java.IllegalStateException_new_String(java.Concat(jlit_253, digits))))
+		panic(javaruntime.Ref(javaruntime.IllegalStateException_new_String(javaruntime.Concat(jlit_253, digits))))
 	}
-	var trailingDigits *java.String = jlit_141
+	var trailingDigits *javaruntime.String = jlit_141
 	if digits.Length() > int32(1) {
 		trailingDigits = digits.Substring_int(int32(1))
 	}
-	var digitsWithDecimal *java.String = java.Concat(java.StrOfChar(digits.CharAt_int(int32(0))), jlit_254, trailingDigits)
+	var digitsWithDecimal *javaruntime.String = javaruntime.Concat(javaruntime.StrOfChar(digits.CharAt_int(int32(0))), jlit_254, trailingDigits)
 	if this.IsNegative() {
-		return java.Concat(jlit_252, digitsWithDecimal, expStr)
+		return javaruntime.Concat(jlit_252, digitsWithDecimal, expStr)
 	}
-	return java.Concat(digitsWithDecimal, expStr)
+	return javaruntime.Concat(digitsWithDecimal, expStr)
 }
-func (this *Math_DD) extractSignificantDigits_boolean_intArr(insertDecimalPoint bool, magnitude []int32) *java.String {
+func (this *Math_DD) extractSignificantDigits_boolean_intArr(insertDecimalPoint bool, magnitude []int32) *javaruntime.String {
 	var y *Math_DD = this.Abs()
 	var mag int32 = Math_DD_magnitude(y.hi)
 	var scale *Math_DD = Math_DD_TEN.Pow_int(mag)
@@ -752,7 +752,7 @@ func (this *Math_DD) extractSignificantDigits_boolean_intArr(insertDecimalPoint 
 		}
 	}
 	var decimalPointPos int32 = (mag + int32(1))
-	var buf *java.StringBuffer = java.StringBuffer_new()
+	var buf *javaruntime.StringBuffer = javaruntime.StringBuffer_new()
 	var numDigits int32 = int32(31)
 	{
 		var i int32 = int32(0)
@@ -760,7 +760,7 @@ func (this *Math_DD) extractSignificantDigits_boolean_intArr(insertDecimalPoint 
 			if insertDecimalPoint && (i == decimalPointPos) {
 				buf.Append_char(uint16(46))
 			}
-			var digit int32 = java.F2I(y.hi)
+			var digit int32 = javaruntime.F2I(y.hi)
 			if (digit < int32(0)) || (digit > int32(9)) {
 			}
 			if digit < int32(0) {
@@ -781,7 +781,7 @@ func (this *Math_DD) extractSignificantDigits_boolean_intArr(insertDecimalPoint 
 			}
 			var continueExtractingDigits bool = true
 			var remMag int32 = Math_DD_magnitude(y.hi)
-			if (remMag < int32(0)) && (java.Math_abs_int(remMag) >= (numDigits - i)) {
+			if (remMag < int32(0)) && (javaruntime.Math_abs_int(remMag) >= (numDigits - i)) {
 				continueExtractingDigits = false
 			}
 			if !continueExtractingDigits {
@@ -792,7 +792,7 @@ func (this *Math_DD) extractSignificantDigits_boolean_intArr(insertDecimalPoint 
 	magnitude[int32(0)] = mag
 	return buf.ToString()
 }
-func (this *Math_DD) getSpecialNumberString() *java.String {
+func (this *Math_DD) getSpecialNumberString() *javaruntime.String {
 	if this.IsZero() {
 		return jlit_255
 	}

@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -50,25 +50,25 @@ func Geom_GeometryCollectionImplTest_downcast(p *Testjts_GeometryTestCase) *Geom
 		return nil
 	}
 	if p.jkind_ < 232 || p.jkind_ > 232 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.geom.GeometryCollectionImplTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.geom.GeometryCollectionImplTest"))
 	}
 	return (*Geom_GeometryCollectionImplTest)(unsafe.Pointer(p))
 }
-func Geom_GeometryCollectionImplTest_new(name *java.String) *Geom_GeometryCollectionImplTest {
+func Geom_GeometryCollectionImplTest_new(name *javaruntime.String) *Geom_GeometryCollectionImplTest {
 	this := &Geom_GeometryCollectionImplTest{}
 	this.jkind_ = 232
 	this.JSetSelf(this)
 	this.Geom_GeometryCollectionImplTest_init(name)
 	return this
 }
-func (this *Geom_GeometryCollectionImplTest) Geom_GeometryCollectionImplTest_init(name *java.String) {
+func (this *Geom_GeometryCollectionImplTest) Geom_GeometryCollectionImplTest_init(name *javaruntime.String) {
 	this.precisionModel = Geom_PrecisionModel_new_double(float64(int32(1000)))
 	this.geometryFactory = Geom_GeometryFactory_new_PrecisionModel_int(this.precisionModel, int32(0))
 	this.reader = Io_WKTReader_new_GeometryFactory(this.geometryFactory)
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func Geom_GeometryCollectionImplTest_suite() junit.Test {
-	panic(java.Unsupported("runtime junit.TestSuite_new_Class"))
+	panic(javaruntime.Unsupported("runtime junit.TestSuite_new_Class"))
 }
 func (this *Geom_GeometryCollectionImplTest) TestGetDimension() {
 	var g *Geom_GeometryCollection = Geom_GeometryCollection_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1668))))

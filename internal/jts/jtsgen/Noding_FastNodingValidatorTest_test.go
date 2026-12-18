@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -47,32 +47,32 @@ func Noding_FastNodingValidatorTest_downcast(p *Testjts_GeometryTestCase) *Nodin
 		return nil
 	}
 	if p.jkind_ < 254 || p.jkind_ > 254 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.noding.FastNodingValidatorTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.noding.FastNodingValidatorTest"))
 	}
 	return (*Noding_FastNodingValidatorTest)(unsafe.Pointer(p))
 }
 
-var Noding_FastNodingValidatorTest_VERTEX_INT []*java.String = []*java.String{jlit_2912, jlit_2913}
-var Noding_FastNodingValidatorTest_INTERIOR_INT []*java.String = []*java.String{jlit_2914, jlit_2915}
-var Noding_FastNodingValidatorTest_NO_INT []*java.String = []*java.String{jlit_2916, jlit_2917, jlit_2913}
-var Noding_FastNodingValidatorTest_SELF_INTERIOR_INT []*java.String = []*java.String{jlit_2918}
-var Noding_FastNodingValidatorTest_SELF_VERTEX_INT []*java.String = []*java.String{jlit_2919}
+var Noding_FastNodingValidatorTest_VERTEX_INT []*javaruntime.String = []*javaruntime.String{jlit_2912, jlit_2913}
+var Noding_FastNodingValidatorTest_INTERIOR_INT []*javaruntime.String = []*javaruntime.String{jlit_2914, jlit_2915}
+var Noding_FastNodingValidatorTest_NO_INT []*javaruntime.String = []*javaruntime.String{jlit_2916, jlit_2917, jlit_2913}
+var Noding_FastNodingValidatorTest_SELF_INTERIOR_INT []*javaruntime.String = []*javaruntime.String{jlit_2918}
+var Noding_FastNodingValidatorTest_SELF_VERTEX_INT []*javaruntime.String = []*javaruntime.String{jlit_2919}
 
-func Noding_FastNodingValidatorTest_new(name *java.String) *Noding_FastNodingValidatorTest {
+func Noding_FastNodingValidatorTest_new(name *javaruntime.String) *Noding_FastNodingValidatorTest {
 	this := &Noding_FastNodingValidatorTest{}
 	this.jkind_ = 254
 	this.JSetSelf(this)
 	this.Noding_FastNodingValidatorTest_init(name)
 	return this
 }
-func (this *Noding_FastNodingValidatorTest) Noding_FastNodingValidatorTest_init(name *java.String) {
+func (this *Noding_FastNodingValidatorTest) Noding_FastNodingValidatorTest_init(name *javaruntime.String) {
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
-func Noding_FastNodingValidatorTest_toSegmentStrings(geoms java.Collection) java.List {
-	var segStrings java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+func Noding_FastNodingValidatorTest_toSegmentStrings(geoms javaruntime.Collection) javaruntime.List {
+	var segStrings javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	for jt0 := geoms.Iterator(); jt0.HasNext(); {
 		var geom any = jt0.Next()
-		segStrings.AddAll_Collection(java.AnyTo[java.Collection](Noding_SegmentStringUtil_extractSegmentStrings(Geom_Geometry_fromAny(geom))))
+		segStrings.AddAll_Collection(javaruntime.AnyTo[javaruntime.Collection](Noding_SegmentStringUtil_extractSegmentStrings(Geom_Geometry_fromAny(geom))))
 	}
 	return segStrings
 }
@@ -92,25 +92,25 @@ func (this *Noding_FastNodingValidatorTest) TestSelfInteriorIntersection() {
 func (this *Noding_FastNodingValidatorTest) TestSelfVertexIntersection() {
 	this.checkValid_StringArr_boolean(Noding_FastNodingValidatorTest_SELF_VERTEX_INT, false)
 }
-func (this *Noding_FastNodingValidatorTest) checkValid_StringArr_boolean(inputWKT []*java.String, isValidExpected bool) {
-	var input java.List = this.ReadList_StringArr(inputWKT)
-	var segStrings java.List = Noding_FastNodingValidatorTest_toSegmentStrings(java.AnyTo[java.Collection](input))
-	var fnv *Noding_FastNodingValidator = Noding_FastNodingValidator_new(java.AnyTo[java.Collection](segStrings))
+func (this *Noding_FastNodingValidatorTest) checkValid_StringArr_boolean(inputWKT []*javaruntime.String, isValidExpected bool) {
+	var input javaruntime.List = this.ReadList_StringArr(inputWKT)
+	var segStrings javaruntime.List = Noding_FastNodingValidatorTest_toSegmentStrings(javaruntime.AnyTo[javaruntime.Collection](input))
+	var fnv *Noding_FastNodingValidator = Noding_FastNodingValidator_new(javaruntime.AnyTo[javaruntime.Collection](segStrings))
 	var isValid bool = fnv.IsValid()
 	junit.TestCase_assertTrue_boolean((isValidExpected == isValid))
 }
-func (this *Noding_FastNodingValidatorTest) checkIntersection_StringArr_String(inputWKT []*java.String, expectedWKT *java.String) {
-	var input java.List = this.ReadList_StringArr(inputWKT)
+func (this *Noding_FastNodingValidatorTest) checkIntersection_StringArr_String(inputWKT []*javaruntime.String, expectedWKT *javaruntime.String) {
+	var input javaruntime.List = this.ReadList_StringArr(inputWKT)
 	var expected *Geom_Geometry = this.Read_String(expectedWKT)
 	var pts []*Geom_Coordinate = expected.GetCoordinates()
 	var intPtsExpected *Geom_CoordinateList = Geom_CoordinateList_new_CoordinateArr(pts)
-	var segStrings java.List = Noding_FastNodingValidatorTest_toSegmentStrings(java.AnyTo[java.Collection](input))
-	var intPtsActual java.List = Noding_FastNodingValidator_computeIntersections(java.AnyTo[java.Collection](segStrings))
+	var segStrings javaruntime.List = Noding_FastNodingValidatorTest_toSegmentStrings(javaruntime.AnyTo[javaruntime.Collection](input))
+	var intPtsActual javaruntime.List = Noding_FastNodingValidator_computeIntersections(javaruntime.AnyTo[javaruntime.Collection](segStrings))
 	var isSameNumberOfIntersections bool = (intPtsExpected.Size() == intPtsActual.Size())
 	junit.TestCase_assertTrue_boolean(isSameNumberOfIntersections)
-	this.checkIntersections_List_List(intPtsActual, java.AnyTo[java.List](java.Ref(intPtsExpected)))
+	this.checkIntersections_List_List(intPtsActual, javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(intPtsExpected)))
 }
-func (this *Noding_FastNodingValidatorTest) checkIntersections_List_List(intPtsActual java.List, intPtsExpected java.List) {
+func (this *Noding_FastNodingValidatorTest) checkIntersections_List_List(intPtsActual javaruntime.List, intPtsExpected javaruntime.List) {
 	{
 		var i int32 = int32(0)
 		for ; i < intPtsActual.Size(); i++ {

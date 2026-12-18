@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.algorithm.Intersection
@@ -141,7 +141,7 @@ func Algorithm_Intersection_intersectionFP(p1 *Geom_Coordinate, p2 *Geom_Coordin
 	var w float64 = (float64(px*qy) - float64(qx*py))
 	var xInt float64 = (x / w)
 	var yInt float64 = (y / w)
-	if ((java.Double_isNaN(xInt)) || (java.Double_isInfinite(xInt) || java.Double_isNaN(yInt))) || (java.Double_isInfinite(yInt)) {
+	if ((javaruntime.Double_isNaN(xInt)) || (javaruntime.Double_isInfinite(xInt) || javaruntime.Double_isNaN(yInt))) || (javaruntime.Double_isInfinite(yInt)) {
 		return nil
 	}
 	return Geom_Coordinate_new_double_double((xInt + midx), (yInt + midy))

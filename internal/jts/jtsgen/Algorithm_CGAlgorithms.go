@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -78,7 +78,7 @@ func Algorithm_CGAlgorithms_isOnLine(p *Geom_Coordinate, pt []*Geom_Coordinate) 
 func Algorithm_CGAlgorithms_isCCW(ring []*Geom_Coordinate) bool {
 	var nPts int32 = (int32(len(ring)) - int32(1))
 	if nPts < int32(3) {
-		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_7)))
+		panic(javaruntime.Ref(javaruntime.IllegalArgumentException_new_String(jlit_7)))
 	}
 	var hiPt *Geom_Coordinate = ring[int32(0)]
 	var hiIndex int32 = int32(0)
@@ -133,16 +133,16 @@ func Algorithm_CGAlgorithms_distancePointLine_Coordinate_Coordinate_Coordinate(p
 		return p.Distance_Coordinate(B)
 	}
 	var s float64 = ((float64((A.y-p.y)*(B.x-A.x)) - float64((A.x-p.x)*(B.y-A.y))) / len2)
-	return float64(java.Math_abs_double(s) * java.Math_sqrt(len2))
+	return float64(javaruntime.Math_abs_double(s) * javaruntime.Math_sqrt(len2))
 }
 func Algorithm_CGAlgorithms_distancePointLinePerpendicular(p *Geom_Coordinate, A *Geom_Coordinate, B *Geom_Coordinate) float64 {
 	var len2 float64 = (float64((B.x-A.x)*(B.x-A.x)) + float64((B.y-A.y)*(B.y-A.y)))
 	var s float64 = ((float64((A.y-p.y)*(B.x-A.x)) - float64((A.x-p.x)*(B.y-A.y))) / len2)
-	return float64(java.Math_abs_double(s) * java.Math_sqrt(len2))
+	return float64(javaruntime.Math_abs_double(s) * javaruntime.Math_sqrt(len2))
 }
 func Algorithm_CGAlgorithms_distancePointLine_Coordinate_CoordinateArr(p *Geom_Coordinate, line []*Geom_Coordinate) float64 {
 	if int32(len(line)) == int32(0) {
-		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_8)))
+		panic(javaruntime.Ref(javaruntime.IllegalArgumentException_new_String(jlit_8)))
 	}
 	var minDistance float64 = p.Distance_Coordinate(line[int32(0)])
 	{

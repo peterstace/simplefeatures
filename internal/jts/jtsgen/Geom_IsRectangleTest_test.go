@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 )
@@ -33,13 +33,13 @@ func Geom_IsRectangleTest_isInstance(o any) bool {
 	_, ok := o.(interface{ JClass_Geom_IsRectangleTest() *Geom_IsRectangleTest })
 	return ok
 }
-func Geom_IsRectangleTest_new(name *java.String) *Geom_IsRectangleTest {
+func Geom_IsRectangleTest_new(name *javaruntime.String) *Geom_IsRectangleTest {
 	this := &Geom_IsRectangleTest{}
 	this.JSetSelf(this)
 	this.Geom_IsRectangleTest_init(name)
 	return this
 }
-func (this *Geom_IsRectangleTest) Geom_IsRectangleTest_init(name *java.String) {
+func (this *Geom_IsRectangleTest) Geom_IsRectangleTest_init(name *javaruntime.String) {
 	this.rdr = Io_WKTReader_new()
 	this.TestCase.TestCase_init_String(name)
 }
@@ -67,7 +67,7 @@ func (this *Geom_IsRectangleTest) TestRectangularLinestring() {
 func (this *Geom_IsRectangleTest) TestPointsInWrongOrder() {
 	junit.TestCase_assertTrue_boolean((!this.IsRectangle_String(jlit_1813)))
 }
-func (this *Geom_IsRectangleTest) IsRectangle_String(wkt *java.String) bool {
+func (this *Geom_IsRectangleTest) IsRectangle_String(wkt *javaruntime.String) bool {
 	var a *Geom_Geometry = this.rdr.Read_String(wkt)
 	return a.IsRectangle()
 }

@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 )
@@ -38,13 +38,13 @@ func Geom_AreaLengthTest_isInstance(o any) bool {
 
 const Geom_AreaLengthTest_TOLERANCE float64 = float64(1.0e-5)
 
-func Geom_AreaLengthTest_new(name *java.String) *Geom_AreaLengthTest {
+func Geom_AreaLengthTest_new(name *javaruntime.String) *Geom_AreaLengthTest {
 	this := &Geom_AreaLengthTest{}
 	this.JSetSelf(this)
 	this.Geom_AreaLengthTest_init(name)
 	return this
 }
-func (this *Geom_AreaLengthTest) Geom_AreaLengthTest_init(name *java.String) {
+func (this *Geom_AreaLengthTest) Geom_AreaLengthTest_init(name *javaruntime.String) {
 	this.precisionModel = Geom_PrecisionModel_new()
 	this.geometryFactory = Geom_GeometryFactory_new_PrecisionModel_int(this.precisionModel, int32(0))
 	this.reader = Io_WKTReader_new_GeometryFactory(this.geometryFactory)
@@ -63,12 +63,12 @@ func (this *Geom_AreaLengthTest) TestArea() {
 	this.CheckArea_String_double(jlit_1564, float64(400.0))
 	this.CheckArea_String_double(jlit_1565, float64(300.0))
 }
-func (this *Geom_AreaLengthTest) CheckLength_String_double(wkt *java.String, expectedValue float64) {
+func (this *Geom_AreaLengthTest) CheckLength_String_double(wkt *javaruntime.String, expectedValue float64) {
 	var g *Geom_Geometry = this.reader.Read_String(wkt)
 	var len_ float64 = g.GetLength()
 	junit.TestCase_assertEquals_double_double_double(expectedValue, len_, float64(1.0e-5))
 }
-func (this *Geom_AreaLengthTest) CheckArea_String_double(wkt *java.String, expectedValue float64) {
+func (this *Geom_AreaLengthTest) CheckArea_String_double(wkt *javaruntime.String, expectedValue float64) {
 	var g *Geom_Geometry = this.reader.Read_String(wkt)
 	junit.TestCase_assertEquals_double_double_double(expectedValue, g.GetArea(), float64(1.0e-5))
 }

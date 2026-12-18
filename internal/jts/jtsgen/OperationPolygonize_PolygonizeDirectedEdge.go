@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -49,7 +49,7 @@ func OperationPolygonize_PolygonizeDirectedEdge_downcast(p *Planargraph_GraphCom
 		return nil
 	}
 	if p.jkind_ < 172 || p.jkind_ > 172 {
-		panic(java.ClassCastError(Planargraph_GraphComponent_toAny(p), "org.locationtech.jts.operation.polygonize.PolygonizeDirectedEdge"))
+		panic(javaruntime.ClassCastError(Planargraph_GraphComponent_toAny(p), "org.locationtech.jts.operation.polygonize.PolygonizeDirectedEdge"))
 	}
 	return (*OperationPolygonize_PolygonizeDirectedEdge)(unsafe.Pointer(p))
 }

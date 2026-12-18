@@ -3,14 +3,14 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
 // org.locationtech.jts.geomgraph.EdgeIntersectionList
 type Geomgraph_EdgeIntersectionList struct {
 	jhash_  int32
-	nodeMap java.Map
+	nodeMap javaruntime.Map
 	edge    *Geomgraph_Edge
 }
 
@@ -45,25 +45,25 @@ func Geomgraph_EdgeIntersectionList_new(edge *Geomgraph_Edge) *Geomgraph_EdgeInt
 	return this
 }
 func (this *Geomgraph_EdgeIntersectionList) Geomgraph_EdgeIntersectionList_init(edge *Geomgraph_Edge) {
-	this.nodeMap = java.AnyTo[java.Map](java.Ref(java.TreeMap_new()))
+	this.nodeMap = javaruntime.AnyTo[javaruntime.Map](javaruntime.Ref(javaruntime.TreeMap_new()))
 
 	this.edge = edge
 }
 func (this *Geomgraph_EdgeIntersectionList) Add_Coordinate_int_double(intPt *Geom_Coordinate, segmentIndex int32, dist float64) *Geomgraph_EdgeIntersection {
 	var eiNew *Geomgraph_EdgeIntersection = Geomgraph_EdgeIntersection_new(intPt, segmentIndex, dist)
-	var ei *Geomgraph_EdgeIntersection = Geomgraph_EdgeIntersection_fromAny(this.nodeMap.Get_Object(java.Ref(eiNew)))
+	var ei *Geomgraph_EdgeIntersection = Geomgraph_EdgeIntersection_fromAny(this.nodeMap.Get_Object(javaruntime.Ref(eiNew)))
 	if ei != nil {
 		return ei
 	}
-	this.nodeMap.Put_Object_Object(java.Ref(eiNew), java.Ref(eiNew))
+	this.nodeMap.Put_Object_Object(javaruntime.Ref(eiNew), javaruntime.Ref(eiNew))
 	return eiNew
 }
-func (this *Geomgraph_EdgeIntersectionList) Iterator() java.Iterator {
+func (this *Geomgraph_EdgeIntersectionList) Iterator() javaruntime.Iterator {
 	return this.nodeMap.Values().Iterator()
 }
 func (this *Geomgraph_EdgeIntersectionList) IsIntersection_Coordinate(pt *Geom_Coordinate) bool {
 	{
-		var it java.Iterator = this.Iterator()
+		var it javaruntime.Iterator = this.Iterator()
 		for it.HasNext() {
 			var ei *Geomgraph_EdgeIntersection = Geomgraph_EdgeIntersection_fromAny(it.Next())
 			if ei.coord.Equals_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(pt)))) {
@@ -78,9 +78,9 @@ func (this *Geomgraph_EdgeIntersectionList) AddEndpoints() {
 	this.Add_Coordinate_int_double(this.edge.pts[int32(0)], int32(0), float64(0.0))
 	this.Add_Coordinate_int_double(this.edge.pts[maxSegIndex], maxSegIndex, float64(0.0))
 }
-func (this *Geomgraph_EdgeIntersectionList) AddSplitEdges_List(edgeList java.List) {
+func (this *Geomgraph_EdgeIntersectionList) AddSplitEdges_List(edgeList javaruntime.List) {
 	this.AddEndpoints()
-	var it java.Iterator = this.Iterator()
+	var it javaruntime.Iterator = this.Iterator()
 	var eiPrev *Geomgraph_EdgeIntersection = Geomgraph_EdgeIntersection_fromAny(it.Next())
 	for it.HasNext() {
 		var ei *Geomgraph_EdgeIntersection = Geomgraph_EdgeIntersection_fromAny(it.Next())
@@ -98,11 +98,11 @@ func (this *Geomgraph_EdgeIntersectionList) CreateSplitEdge_EdgeIntersection_Edg
 	}
 	var pts []*Geom_Coordinate = make([]*Geom_Coordinate, npts)
 	var ipt int32 = int32(0)
-	pts[java.PostInc(&ipt)] = Geom_Coordinate_new_Coordinate(ei0.coord)
+	pts[javaruntime.PostInc(&ipt)] = Geom_Coordinate_new_Coordinate(ei0.coord)
 	{
 		var i int32 = (ei0.segmentIndex + int32(1))
 		for ; i <= ei1.segmentIndex; i++ {
-			pts[java.PostInc(&ipt)] = this.edge.pts[i]
+			pts[javaruntime.PostInc(&ipt)] = this.edge.pts[i]
 		}
 	}
 	if useIntPt1 {
@@ -110,10 +110,10 @@ func (this *Geomgraph_EdgeIntersectionList) CreateSplitEdge_EdgeIntersection_Edg
 	}
 	return Geomgraph_Edge_new_CoordinateArr_Label(pts, Geomgraph_Label_new_Label(this.edge.label.Load()))
 }
-func (this *Geomgraph_EdgeIntersectionList) Print_PrintStream(out *java.PrintStream) {
+func (this *Geomgraph_EdgeIntersectionList) Print_PrintStream(out *javaruntime.PrintStream) {
 	out.Println_String(jlit_154)
 	{
-		var it java.Iterator = this.Iterator()
+		var it javaruntime.Iterator = this.Iterator()
 		for it.HasNext() {
 			var ei *Geomgraph_EdgeIntersection = Geomgraph_EdgeIntersection_fromAny(it.Next())
 			ei.Print_PrintStream(out)

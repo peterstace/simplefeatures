@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -47,18 +47,18 @@ func OperationOverlayng_CoverageUnionTest_downcast(p *Testjts_GeometryTestCase) 
 		return nil
 	}
 	if p.jkind_ < 265 || p.jkind_ > 265 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.overlayng.CoverageUnionTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.overlayng.CoverageUnionTest"))
 	}
 	return (*OperationOverlayng_CoverageUnionTest)(unsafe.Pointer(p))
 }
-func OperationOverlayng_CoverageUnionTest_new(name *java.String) *OperationOverlayng_CoverageUnionTest {
+func OperationOverlayng_CoverageUnionTest_new(name *javaruntime.String) *OperationOverlayng_CoverageUnionTest {
 	this := &OperationOverlayng_CoverageUnionTest{}
 	this.jkind_ = 265
 	this.JSetSelf(this)
 	this.OperationOverlayng_CoverageUnionTest_init(name)
 	return this
 }
-func (this *OperationOverlayng_CoverageUnionTest) OperationOverlayng_CoverageUnionTest_init(name *java.String) {
+func (this *OperationOverlayng_CoverageUnionTest) OperationOverlayng_CoverageUnionTest_init(name *javaruntime.String) {
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *OperationOverlayng_CoverageUnionTest) TestPolygonsSimple() {
@@ -97,7 +97,7 @@ func (this *OperationOverlayng_CoverageUnionTest) TestLinesOverlapping() {
 func (this *OperationOverlayng_CoverageUnionTest) TestLinesNetwork() {
 	this.checkUnion_String_String(jlit_3700, jlit_3701)
 }
-func (this *OperationOverlayng_CoverageUnionTest) checkUnion_String_String(wkt *java.String, wktExpected *java.String) {
+func (this *OperationOverlayng_CoverageUnionTest) checkUnion_String_String(wkt *javaruntime.String, wktExpected *javaruntime.String) {
 	var coverage *Geom_Geometry = this.Read_String(wkt)
 	var expected *Geom_Geometry = this.Read_String(wktExpected)
 	var result *Geom_Geometry = OperationOverlayng_CoverageUnion_union(coverage)

@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -55,7 +55,7 @@ func Geomgraph_DirectedEdge_downcast(p *Geomgraph_EdgeEnd) *Geomgraph_DirectedEd
 		return nil
 	}
 	if p.jkind_ < 93 || p.jkind_ > 93 {
-		panic(java.ClassCastError(Geomgraph_EdgeEnd_toAny(p), "org.locationtech.jts.geomgraph.DirectedEdge"))
+		panic(javaruntime.ClassCastError(Geomgraph_EdgeEnd_toAny(p), "org.locationtech.jts.geomgraph.DirectedEdge"))
 	}
 	return (*Geomgraph_DirectedEdge)(unsafe.Pointer(p))
 }
@@ -122,7 +122,7 @@ func (this *Geomgraph_DirectedEdge) GetDepth_int(position int32) int32 {
 func (this *Geomgraph_DirectedEdge) SetDepth_int_int(position int32, depthVal int32) {
 	if this.depth[position] != int32(-999) {
 		if this.depth[position] != depthVal {
-			panic(java.Ref(Geom_TopologyException_new_String_Coordinate(jlit_126, this.GetCoordinate())))
+			panic(javaruntime.Ref(Geom_TopologyException_new_String_Coordinate(jlit_126, this.GetCoordinate())))
 		}
 	}
 	this.depth[position] = depthVal
@@ -198,15 +198,15 @@ func (this *Geomgraph_DirectedEdge) SetEdgeDepths_int_int(position int32, depth 
 	this.SetDepth_int_int(position, depth)
 	this.SetDepth_int_int(oppositePos, oppositeDepth)
 }
-func (this *Geomgraph_DirectedEdge) Print_PrintStream_impl(out *java.PrintStream) {
+func (this *Geomgraph_DirectedEdge) Print_PrintStream_impl(out *javaruntime.PrintStream) {
 	this.Geomgraph_EdgeEnd.Print_PrintStream_impl(out)
-	out.Print_String(java.Concat(jlit_2, java.StrOfInt(int32(this.depth[int32(1)])), jlit_127, java.StrOfInt(int32(this.depth[int32(2)]))))
-	out.Print_String(java.Concat(jlit_128, java.StrOfInt(int32(this.GetDepthDelta())), jlit_48))
+	out.Print_String(javaruntime.Concat(jlit_2, javaruntime.StrOfInt(int32(this.depth[int32(1)])), jlit_127, javaruntime.StrOfInt(int32(this.depth[int32(2)]))))
+	out.Print_String(javaruntime.Concat(jlit_128, javaruntime.StrOfInt(int32(this.GetDepthDelta())), jlit_48))
 	if this.isInResult {
 		out.Print_String(jlit_129)
 	}
 }
-func (this *Geomgraph_DirectedEdge) PrintEdge_PrintStream(out *java.PrintStream) {
+func (this *Geomgraph_DirectedEdge) PrintEdge_PrintStream(out *javaruntime.PrintStream) {
 	this.Print_PrintStream_impl(out)
 	out.Print_String(jlit_2)
 	if this.isForward {

@@ -37,7 +37,7 @@ final class Runtime {
         String flat = c.flatname.toString();
         String local = flat.substring(pkg.length() + 1).replace('$', '_');
         if (pkg.startsWith("java.") || pkg.startsWith("javax.")) {
-            return "java." + local;
+            return "javaruntime." + local;
         }
         if (pkg.equals("junit.framework")) {
             return "junit." + local;

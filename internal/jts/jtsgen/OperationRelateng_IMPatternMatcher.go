@@ -3,14 +3,14 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
 // org.locationtech.jts.operation.relateng.IMPatternMatcher
 type OperationRelateng_IMPatternMatcher struct {
 	OperationRelateng_IMPredicate
-	imPattern     *java.String
+	imPattern     *javaruntime.String
 	patternMatrix *Geom_IntersectionMatrix
 }
 
@@ -48,17 +48,17 @@ func OperationRelateng_IMPatternMatcher_downcast(p *OperationRelateng_BasicPredi
 		return nil
 	}
 	if p.jkind_ < 154 || p.jkind_ > 154 {
-		panic(java.ClassCastError(OperationRelateng_BasicPredicate_toAny(p), "org.locationtech.jts.operation.relateng.IMPatternMatcher"))
+		panic(javaruntime.ClassCastError(OperationRelateng_BasicPredicate_toAny(p), "org.locationtech.jts.operation.relateng.IMPatternMatcher"))
 	}
 	return (*OperationRelateng_IMPatternMatcher)(unsafe.Pointer(p))
 }
-func OperationRelateng_IMPatternMatcher_new(imPattern *java.String) *OperationRelateng_IMPatternMatcher {
+func OperationRelateng_IMPatternMatcher_new(imPattern *javaruntime.String) *OperationRelateng_IMPatternMatcher {
 	this := &OperationRelateng_IMPatternMatcher{}
 	this.jkind_ = 154
 	this.OperationRelateng_IMPatternMatcher_init(imPattern)
 	return this
 }
-func (this *OperationRelateng_IMPatternMatcher) OperationRelateng_IMPatternMatcher_init(imPattern *java.String) {
+func (this *OperationRelateng_IMPatternMatcher) OperationRelateng_IMPatternMatcher_init(imPattern *javaruntime.String) {
 	this.imPattern = nil
 	this.OperationRelateng_IMPredicate.OperationRelateng_IMPredicate_init()
 	this.imPattern = imPattern
@@ -71,7 +71,7 @@ func OperationRelateng_IMPatternMatcher_requireInteraction(im *Geom_Intersection
 func OperationRelateng_IMPatternMatcher_isInteraction(imDim int32) bool {
 	return ((imDim == int32(-2)) || (imDim >= int32(0)))
 }
-func (this *OperationRelateng_IMPatternMatcher) Name_impl() *java.String {
+func (this *OperationRelateng_IMPatternMatcher) Name_impl() *javaruntime.String {
 	return jlit_355
 }
 func (this *OperationRelateng_IMPatternMatcher) Init_Envelope_Envelope_impl(envA *Geom_Envelope, envB *Geom_Envelope) {
@@ -114,6 +114,6 @@ func (this *OperationRelateng_IMPatternMatcher) ValueIM_impl() bool {
 	var val bool = this.intMatrix.Matches_String(this.imPattern)
 	return val
 }
-func (this *OperationRelateng_IMPatternMatcher) ToString_impl() *java.String {
-	return java.Concat(this.Name_impl(), jlit_55, this.imPattern, jlit_48)
+func (this *OperationRelateng_IMPatternMatcher) ToString_impl() *javaruntime.String {
+	return javaruntime.Concat(this.Name_impl(), jlit_55, this.imPattern, jlit_48)
 }

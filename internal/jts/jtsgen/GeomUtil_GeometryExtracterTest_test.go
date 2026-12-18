@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 )
@@ -37,24 +37,24 @@ func GeomUtil_GeometryExtracterTest_isInstance(o any) bool {
 	return ok
 }
 
-var GeomUtil_GeometryExtracterTest_reader *Io_WKTReader = java.StaticInit(func() *Io_WKTReader { return Io_WKTReader_new() })
+var GeomUtil_GeometryExtracterTest_reader *Io_WKTReader = javaruntime.StaticInit(func() *Io_WKTReader { return Io_WKTReader_new() })
 
-func GeomUtil_GeometryExtracterTest_new(name *java.String) *GeomUtil_GeometryExtracterTest {
+func GeomUtil_GeometryExtracterTest_new(name *javaruntime.String) *GeomUtil_GeometryExtracterTest {
 	this := &GeomUtil_GeometryExtracterTest{}
 	this.JSetSelf(this)
 	this.GeomUtil_GeometryExtracterTest_init(name)
 	return this
 }
-func (this *GeomUtil_GeometryExtracterTest) GeomUtil_GeometryExtracterTest_init(name *java.String) {
+func (this *GeomUtil_GeometryExtracterTest) GeomUtil_GeometryExtracterTest_init(name *javaruntime.String) {
 	this.TestCase.TestCase_init_String(name)
 }
 func (this *GeomUtil_GeometryExtracterTest) TestExtract() {
 	var gc *Geom_Geometry = GeomUtil_GeometryExtracterTest_reader.Read_String(jlit_2104)
-	var lineStringsAndLinearRings java.List = GeomUtil_GeometryExtracter_extract_Geometry_String(gc, jlit_69)
+	var lineStringsAndLinearRings javaruntime.List = GeomUtil_GeometryExtracter_extract_Geometry_String(gc, jlit_69)
 	junit.TestCase_assertEquals_int_int(int32(3), lineStringsAndLinearRings.Size())
-	var linearRings java.List = GeomUtil_GeometryExtracter_extract_Geometry_String(gc, jlit_70)
+	var linearRings javaruntime.List = GeomUtil_GeometryExtracter_extract_Geometry_String(gc, jlit_70)
 	junit.TestCase_assertEquals_int_int(int32(1), linearRings.Size())
-	var points java.List = GeomUtil_GeometryExtracter_extract_Geometry_String(gc, jlit_67)
+	var points javaruntime.List = GeomUtil_GeometryExtracter_extract_Geometry_String(gc, jlit_67)
 	junit.TestCase_assertEquals_int_int(int32(2), points.Size())
 }
 func TestGeomUtil_GeometryExtracterTest_testExtract(t *testing.T) {

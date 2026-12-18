@@ -3,14 +3,14 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
 // org.locationtech.jts.operation.polygonize.HoleAssigner
 type OperationPolygonize_HoleAssigner struct {
 	jhash_     int32
-	shells     java.List
+	shells     javaruntime.List
 	shellIndex Index_SpatialIndex
 }
 
@@ -39,28 +39,28 @@ func OperationPolygonize_HoleAssigner_isInstance(o any) bool {
 	})
 	return ok
 }
-func OperationPolygonize_HoleAssigner_new(shells java.List) *OperationPolygonize_HoleAssigner {
+func OperationPolygonize_HoleAssigner_new(shells javaruntime.List) *OperationPolygonize_HoleAssigner {
 	this := &OperationPolygonize_HoleAssigner{}
 	this.OperationPolygonize_HoleAssigner_init(shells)
 	return this
 }
-func (this *OperationPolygonize_HoleAssigner) OperationPolygonize_HoleAssigner_init(shells java.List) {
+func (this *OperationPolygonize_HoleAssigner) OperationPolygonize_HoleAssigner_init(shells javaruntime.List) {
 
 	this.shells = shells
 	this.buildIndex()
 }
-func OperationPolygonize_HoleAssigner_assignHolesToShells(holes java.List, shells java.List) {
+func OperationPolygonize_HoleAssigner_assignHolesToShells(holes javaruntime.List, shells javaruntime.List) {
 	var assigner *OperationPolygonize_HoleAssigner = OperationPolygonize_HoleAssigner_new(shells)
 	assigner.AssignHolesToShells_List(holes)
 }
 func (this *OperationPolygonize_HoleAssigner) buildIndex() {
-	this.shellIndex = java.AnyTo[Index_SpatialIndex](IndexStrtree_AbstractSTRtree_toAny((*IndexStrtree_AbstractSTRtree)(unsafe.Pointer(IndexStrtree_STRtree_new()))))
+	this.shellIndex = javaruntime.AnyTo[Index_SpatialIndex](IndexStrtree_AbstractSTRtree_toAny((*IndexStrtree_AbstractSTRtree)(unsafe.Pointer(IndexStrtree_STRtree_new()))))
 	for jt0 := this.shells.Iterator(); jt0.HasNext(); {
 		var shell *OperationPolygonize_EdgeRing = OperationPolygonize_EdgeRing_fromAny(jt0.Next())
-		this.shellIndex.Insert_Envelope_Object(shell.GetRing().GetEnvelopeInternal(), java.Ref(shell))
+		this.shellIndex.Insert_Envelope_Object(shell.GetRing().GetEnvelopeInternal(), javaruntime.Ref(shell))
 	}
 }
-func (this *OperationPolygonize_HoleAssigner) AssignHolesToShells_List(holeList java.List) {
+func (this *OperationPolygonize_HoleAssigner) AssignHolesToShells_List(holeList javaruntime.List) {
 	for jt0 := holeList.Iterator(); jt0.HasNext(); {
 		var holeER *OperationPolygonize_EdgeRing = OperationPolygonize_EdgeRing_fromAny(jt0.Next())
 		this.assignHoleToShell_EdgeRing(holeER)
@@ -72,11 +72,11 @@ func (this *OperationPolygonize_HoleAssigner) assignHoleToShell_EdgeRing(holeER 
 		shell.AddHole_EdgeRing(holeER)
 	}
 }
-func (this *OperationPolygonize_HoleAssigner) queryOverlappingShells_Envelope(ringEnv *Geom_Envelope) java.List {
+func (this *OperationPolygonize_HoleAssigner) queryOverlappingShells_Envelope(ringEnv *Geom_Envelope) javaruntime.List {
 	return this.shellIndex.Query_Envelope(ringEnv)
 }
 func (this *OperationPolygonize_HoleAssigner) findShellContaining_EdgeRing(testEr *OperationPolygonize_EdgeRing) *OperationPolygonize_EdgeRing {
 	var testEnv *Geom_Envelope = testEr.GetRing().GetEnvelopeInternal()
-	var candidateShells java.List = this.queryOverlappingShells_Envelope(testEnv)
+	var candidateShells javaruntime.List = this.queryOverlappingShells_Envelope(testEnv)
 	return OperationPolygonize_EdgeRing_findEdgeRingContaining(testEr, candidateShells)
 }

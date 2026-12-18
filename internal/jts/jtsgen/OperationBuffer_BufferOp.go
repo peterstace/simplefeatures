@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -14,7 +14,7 @@ type OperationBuffer_BufferOp struct {
 	distance            float64
 	bufParams           *OperationBuffer_BufferParameters
 	resultGeometry      *Geom_Geometry
-	saveException       *java.RuntimeException
+	saveException       *javaruntime.RuntimeException
 	isInvertOrientation bool
 }
 
@@ -78,7 +78,7 @@ func (this *OperationBuffer_BufferOp) OperationBuffer_BufferOp_init_Geometry_Buf
 }
 func OperationBuffer_BufferOp_precisionScaleFactor(g *Geom_Geometry, distance float64, maxPrecisionDigits int32) float64 {
 	var env *Geom_Envelope = g.GetEnvelopeInternal()
-	var envMax float64 = Math_MathUtil_max_double_double_double_double(java.Math_abs_double(env.GetMaxX()), java.Math_abs_double(env.GetMaxY()), java.Math_abs_double(env.GetMinX()), java.Math_abs_double(env.GetMinY()))
+	var envMax float64 = Math_MathUtil_max_double_double_double_double(javaruntime.Math_abs_double(env.GetMaxX()), javaruntime.Math_abs_double(env.GetMaxY()), javaruntime.Math_abs_double(env.GetMinX()), javaruntime.Math_abs_double(env.GetMinY()))
 	var expandByDistance float64 = func() float64 {
 		if distance > float64(0.0) {
 			return distance
@@ -86,9 +86,9 @@ func OperationBuffer_BufferOp_precisionScaleFactor(g *Geom_Geometry, distance fl
 		return float64(0.0)
 	}()
 	var bufEnvMax float64 = (envMax + float64(float64(int32(2))*expandByDistance))
-	var bufEnvPrecisionDigits int32 = java.F2I(((java.Math_log(bufEnvMax) / java.Math_log(float64(int32(10)))) + float64(1.0)))
+	var bufEnvPrecisionDigits int32 = javaruntime.F2I(((javaruntime.Math_log(bufEnvMax) / javaruntime.Math_log(float64(int32(10)))) + float64(1.0)))
 	var minUnitLog10 int32 = (maxPrecisionDigits - bufEnvPrecisionDigits)
-	var scaleFactor float64 = java.Math_pow(float64(10.0), float64(minUnitLog10))
+	var scaleFactor float64 = javaruntime.Math_pow(float64(10.0), float64(minUnitLog10))
 	return scaleFactor
 }
 func OperationBuffer_BufferOp_bufferOp_Geometry_double(g *Geom_Geometry, distance float64) *Geom_Geometry {
@@ -131,15 +131,15 @@ func OperationBuffer_BufferOp_combine(poly0 *Geom_Geometry, poly1 *Geom_Geometry
 	if poly0.IsEmpty() {
 		return poly1
 	}
-	var polys java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	var polys javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	OperationBuffer_BufferOp_extractPolygons(poly0, polys)
 	OperationBuffer_BufferOp_extractPolygons(poly1, polys)
 	if polys.Size() == int32(1) {
 		return (*Geom_Geometry)(unsafe.Pointer(Geom_Polygon_fromAny(polys.Get_int(int32(0)))))
 	}
-	return (*Geom_Geometry)(unsafe.Pointer(poly0.GetFactory().CreateMultiPolygon_PolygonArr(Geom_GeometryFactory_toPolygonArray(java.AnyTo[java.Collection](polys)))))
+	return (*Geom_Geometry)(unsafe.Pointer(poly0.GetFactory().CreateMultiPolygon_PolygonArr(Geom_GeometryFactory_toPolygonArray(javaruntime.AnyTo[javaruntime.Collection](polys)))))
 }
-func OperationBuffer_BufferOp_extractPolygons(poly0 *Geom_Geometry, polys java.List) {
+func OperationBuffer_BufferOp_extractPolygons(poly0 *Geom_Geometry, polys javaruntime.List) {
 	{
 		var i int32 = int32(0)
 		for ; i < poly0.GetNumGeometries(); i++ {
@@ -174,7 +174,7 @@ func (this *OperationBuffer_BufferOp) bufferReducedPrecision() {
 	{
 		var precDigits int32 = OperationBuffer_BufferOp_MAX_PRECISION_DIGITS
 		for ; precDigits >= int32(0); precDigits-- {
-			java.Try(func() int {
+			javaruntime.Try(func() int {
 				{
 					this.bufferReducedPrecision_int(precDigits)
 				}
@@ -183,7 +183,7 @@ func (this *OperationBuffer_BufferOp) bufferReducedPrecision() {
 				if Geom_TopologyException_isInstance(jex) {
 					var ex *Geom_TopologyException = Geom_TopologyException_fromAny(jex)
 					{
-						this.saveException = (*java.RuntimeException)(unsafe.Pointer(ex))
+						this.saveException = (*javaruntime.RuntimeException)(unsafe.Pointer(ex))
 					}
 					return 0, true
 				}
@@ -194,7 +194,7 @@ func (this *OperationBuffer_BufferOp) bufferReducedPrecision() {
 			}
 		}
 	}
-	panic(java.Ref(this.saveException))
+	panic(javaruntime.Ref(this.saveException))
 }
 func (this *OperationBuffer_BufferOp) bufferReducedPrecision_int(precisionDigits int32) {
 	var sizeBasedScaleFactor float64 = OperationBuffer_BufferOp_precisionScaleFactor(this.argGeom, this.distance, precisionDigits)
@@ -202,15 +202,15 @@ func (this *OperationBuffer_BufferOp) bufferReducedPrecision_int(precisionDigits
 	this.bufferFixedPrecision_PrecisionModel(fixedPM)
 }
 func (this *OperationBuffer_BufferOp) bufferOriginalPrecision() {
-	java.Try(func() int {
+	javaruntime.Try(func() int {
 		{
 			var bufBuilder *OperationBuffer_BufferBuilder = this.createBufferBullder()
 			this.resultGeometry = bufBuilder.Buffer_Geometry_double(this.argGeom, this.distance)
 		}
 		return 0
 	}, func(jex any) (int, bool) {
-		if java.RuntimeException_isInstance(jex) {
-			var ex *java.RuntimeException = java.RuntimeException_fromAny(jex)
+		if javaruntime.RuntimeException_isInstance(jex) {
+			var ex *javaruntime.RuntimeException = javaruntime.RuntimeException_fromAny(jex)
 			{
 				this.saveException = ex
 			}
@@ -225,8 +225,8 @@ func (this *OperationBuffer_BufferOp) createBufferBullder() *OperationBuffer_Buf
 	return bufBuilder
 }
 func (this *OperationBuffer_BufferOp) bufferFixedPrecision_PrecisionModel(fixedPM *Geom_PrecisionModel) {
-	var snapNoder Noding_Noder = java.AnyTo[Noding_Noder](java.Ref(NodingSnapround_SnapRoundingNoder_new(Geom_PrecisionModel_new_double(float64(1.0)))))
-	var noder Noding_Noder = java.AnyTo[Noding_Noder](java.Ref(Noding_ScaledNoder_new_Noder_double(snapNoder, fixedPM.GetScale())))
+	var snapNoder Noding_Noder = javaruntime.AnyTo[Noding_Noder](javaruntime.Ref(NodingSnapround_SnapRoundingNoder_new(Geom_PrecisionModel_new_double(float64(1.0)))))
+	var noder Noding_Noder = javaruntime.AnyTo[Noding_Noder](javaruntime.Ref(Noding_ScaledNoder_new_Noder_double(snapNoder, fixedPM.GetScale())))
 	var bufBuilder *OperationBuffer_BufferBuilder = this.createBufferBullder()
 	bufBuilder.SetWorkingPrecisionModel_PrecisionModel(fixedPM)
 	bufBuilder.SetNoder_Noder(noder)

@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -14,7 +14,7 @@ type OperationBufferValidate_BufferResultValidator struct {
 	distance       float64
 	result         *Geom_Geometry
 	isValid        bool
-	errorMsg       *java.String
+	errorMsg       *javaruntime.String
 	errorLocation  *Geom_Coordinate
 	errorIndicator *Geom_Geometry
 }
@@ -73,7 +73,7 @@ func OperationBufferValidate_BufferResultValidator_isValid(g *Geom_Geometry, dis
 	}
 	return false
 }
-func OperationBufferValidate_BufferResultValidator_isValidMsg(g *Geom_Geometry, distance float64, result *Geom_Geometry) *java.String {
+func OperationBufferValidate_BufferResultValidator_isValidMsg(g *Geom_Geometry, distance float64, result *Geom_Geometry) *javaruntime.String {
 	var validator *OperationBufferValidate_BufferResultValidator = OperationBufferValidate_BufferResultValidator_new(g, distance, result)
 	if !validator.IsValid() {
 		return validator.GetErrorMessage()
@@ -100,7 +100,7 @@ func (this *OperationBufferValidate_BufferResultValidator) IsValid() bool {
 	this.checkDistance()
 	return this.isValid
 }
-func (this *OperationBufferValidate_BufferResultValidator) GetErrorMessage() *java.String {
+func (this *OperationBufferValidate_BufferResultValidator) GetErrorMessage() *javaruntime.String {
 	return this.errorMsg
 }
 func (this *OperationBufferValidate_BufferResultValidator) GetErrorLocation() *Geom_Coordinate {
@@ -109,11 +109,11 @@ func (this *OperationBufferValidate_BufferResultValidator) GetErrorLocation() *G
 func (this *OperationBufferValidate_BufferResultValidator) GetErrorIndicator() *Geom_Geometry {
 	return this.errorIndicator
 }
-func (this *OperationBufferValidate_BufferResultValidator) report_String(checkName *java.String) {
+func (this *OperationBufferValidate_BufferResultValidator) report_String(checkName *javaruntime.String) {
 	if !OperationBufferValidate_BufferResultValidator_VERBOSE {
 		return
 	}
-	Util_Debug_println(java.Ref(java.Concat(jlit_288, checkName, jlit_139, (func() *java.String {
+	Util_Debug_println(javaruntime.Ref(javaruntime.Concat(jlit_288, checkName, jlit_139, (func() *javaruntime.String {
 		if this.isValid {
 			return jlit_289
 		}

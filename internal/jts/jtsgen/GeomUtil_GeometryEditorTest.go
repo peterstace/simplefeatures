@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -47,7 +47,7 @@ func GeomUtil_GeometryEditorTest_CoordSeqCloneOp_downcast(p *GeomUtil_GeometryEd
 		return nil
 	}
 	if p.jkind_ < 46 || p.jkind_ > 46 {
-		panic(java.ClassCastError(GeomUtil_GeometryEditor_CoordinateSequenceOperation_toAny(p), "org.locationtech.jts.geom.util.GeometryEditorTest$CoordSeqCloneOp"))
+		panic(javaruntime.ClassCastError(GeomUtil_GeometryEditor_CoordinateSequenceOperation_toAny(p), "org.locationtech.jts.geom.util.GeometryEditorTest$CoordSeqCloneOp"))
 	}
 	return (*GeomUtil_GeometryEditorTest_CoordSeqCloneOp)(unsafe.Pointer(p))
 }

@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.math.Vector3D
@@ -78,7 +78,7 @@ func Math_Vector3D_dot_Coordinate_Coordinate(v1 *Geom_Coordinate, v2 *Geom_Coord
 	return ((float64(v1.x*v2.x) + float64(v1.y*v2.y)) + float64(v1.GetZ()*v2.GetZ()))
 }
 func Math_Vector3D_length(v *Geom_Coordinate) float64 {
-	return java.Math_sqrt(((float64(v.x*v.x) + float64(v.y*v.y)) + float64(v.GetZ()*v.GetZ())))
+	return javaruntime.Math_sqrt(((float64(v.x*v.x) + float64(v.y*v.y)) + float64(v.GetZ()*v.GetZ())))
 }
 func Math_Vector3D_normalize(v *Geom_Coordinate) *Geom_Coordinate {
 	var len_ float64 = Math_Vector3D_length(v)
@@ -106,7 +106,7 @@ func (this *Math_Vector3D) Dot_Vector3D(v *Math_Vector3D) float64 {
 	return ((float64(this.x*v.x) + float64(this.y*v.y)) + float64(this.z*v.z))
 }
 func (this *Math_Vector3D) Length() float64 {
-	return java.Math_sqrt(((float64(this.x*this.x) + float64(this.y*this.y)) + float64(this.z*this.z)))
+	return javaruntime.Math_sqrt(((float64(this.x*this.x) + float64(this.y*this.y)) + float64(this.z*this.z)))
 }
 func (this *Math_Vector3D) Normalize() *Math_Vector3D {
 	var length float64 = this.Length()
@@ -115,8 +115,8 @@ func (this *Math_Vector3D) Normalize() *Math_Vector3D {
 	}
 	return Math_Vector3D_create_double_double_double(float64(0.0), float64(0.0), float64(0.0))
 }
-func (this *Math_Vector3D) ToString() *java.String {
-	return java.Concat(jlit_166, java.StrOfDouble(this.x), jlit_47, java.StrOfDouble(this.y), jlit_47, java.StrOfDouble(this.z), jlit_66)
+func (this *Math_Vector3D) ToString() *javaruntime.String {
+	return javaruntime.Concat(jlit_166, javaruntime.StrOfDouble(this.x), jlit_47, javaruntime.StrOfDouble(this.y), jlit_47, javaruntime.StrOfDouble(this.z), jlit_66)
 }
 func (this *Math_Vector3D) Equals_Object(o any) bool {
 	if !(Math_Vector3D_isInstance(o)) {

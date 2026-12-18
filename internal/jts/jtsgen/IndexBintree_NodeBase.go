@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -11,7 +11,7 @@ import (
 type IndexBintree_NodeBase struct {
 	jkind_  int32
 	jhash_  int32
-	items   java.List
+	items   javaruntime.List
 	subnode []*IndexBintree_Node
 }
 
@@ -38,7 +38,7 @@ func IndexBintree_NodeBase_downcast(p *IndexBintree_NodeBase) *IndexBintree_Node
 		return nil
 	}
 	if p.jkind_ < 113 || p.jkind_ > 115 {
-		panic(java.ClassCastError(IndexBintree_NodeBase_toAny(p), "org.locationtech.jts.index.bintree.NodeBase"))
+		panic(javaruntime.ClassCastError(IndexBintree_NodeBase_toAny(p), "org.locationtech.jts.index.bintree.NodeBase"))
 	}
 	return (*IndexBintree_NodeBase)(unsafe.Pointer(p))
 }
@@ -56,7 +56,7 @@ func IndexBintree_NodeBase_toAny(p *IndexBintree_NodeBase) any {
 	panic("jts: bad kind")
 }
 func (this *IndexBintree_NodeBase) IndexBintree_NodeBase_init() {
-	this.items = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	this.items = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	this.subnode = make([]*IndexBintree_Node, int32(2))
 
 }
@@ -70,14 +70,14 @@ func IndexBintree_NodeBase_getSubnodeIndex(interval *IndexBintree_Interval, cent
 	}
 	return subnodeIndex
 }
-func (this *IndexBintree_NodeBase) GetItems() java.List {
+func (this *IndexBintree_NodeBase) GetItems() javaruntime.List {
 	return this.items
 }
 func (this *IndexBintree_NodeBase) Add_Object(item any) {
 	this.items.Add_Object(item)
 }
-func (this *IndexBintree_NodeBase) AddAllItems_List(items java.List) java.List {
-	items.AddAll_Collection(java.AnyTo[java.Collection](this.items))
+func (this *IndexBintree_NodeBase) AddAllItems_List(items javaruntime.List) javaruntime.List {
+	items.AddAll_Collection(javaruntime.AnyTo[javaruntime.Collection](this.items))
 	{
 		var i int32 = int32(0)
 		for ; i < int32(2); i++ {
@@ -88,11 +88,11 @@ func (this *IndexBintree_NodeBase) AddAllItems_List(items java.List) java.List {
 	}
 	return items
 }
-func (this *IndexBintree_NodeBase) AddAllItemsFromOverlapping_Interval_Collection(interval *IndexBintree_Interval, resultItems java.Collection) {
+func (this *IndexBintree_NodeBase) AddAllItemsFromOverlapping_Interval_Collection(interval *IndexBintree_Interval, resultItems javaruntime.Collection) {
 	if (interval != nil) && (!this.IsSearchMatch_Interval(interval)) {
 		return
 	}
-	resultItems.AddAll_Collection(java.AnyTo[java.Collection](this.items))
+	resultItems.AddAll_Collection(javaruntime.AnyTo[javaruntime.Collection](this.items))
 	if this.subnode[int32(0)] != nil {
 		this.subnode[int32(0)].AddAllItemsFromOverlapping_Interval_Collection(interval, resultItems)
 	}
@@ -188,5 +188,5 @@ func (this *IndexBintree_NodeBase) IsSearchMatch_Interval(a0 *IndexBintree_Inter
 	case 115:
 		return (*IndexBintree_Root)(unsafe.Pointer(this)).IsSearchMatch_Interval_impl(a0)
 	}
-	panic(java.AbstractMethodError("org.locationtech.jts.index.bintree.NodeBase.IsSearchMatch_Interval"))
+	panic(javaruntime.AbstractMethodError("org.locationtech.jts.index.bintree.NodeBase.IsSearchMatch_Interval"))
 }

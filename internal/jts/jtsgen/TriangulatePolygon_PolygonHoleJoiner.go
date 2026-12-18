@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -14,8 +14,8 @@ type TriangulatePolygon_PolygonHoleJoiner struct {
 	shellRing           []*Geom_Coordinate
 	holeRings           [][]*Geom_Coordinate
 	isHoleTouchingHint  []bool
-	joinedRing          java.List
-	joinedPts           *java.TreeSet
+	joinedRing          javaruntime.List
+	joinedPts           *javaruntime.TreeSet
 	boundaryIntersector Noding_SegmentSetMutualIntersector
 }
 
@@ -66,12 +66,12 @@ func TriangulatePolygon_PolygonHoleJoiner_extractOrientedRing(ring *Geom_LinearR
 	if isCW == isRingCW {
 		return pts
 	}
-	var ptsRev []*Geom_Coordinate = java.AnyTo[[]*Geom_Coordinate](java.CloneSlice(pts))
+	var ptsRev []*Geom_Coordinate = javaruntime.AnyTo[[]*Geom_Coordinate](javaruntime.CloneSlice(pts))
 	Geom_CoordinateArrays_reverse(ptsRev)
 	return ptsRev
 }
-func TriangulatePolygon_PolygonHoleJoiner_copyToList(coords []*Geom_Coordinate) java.List {
-	var coordList java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+func TriangulatePolygon_PolygonHoleJoiner_copyToList(coords []*Geom_Coordinate) javaruntime.List {
+	var coordList javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	for _, jv := range coords {
 		var p *Geom_Coordinate = jv
 		coordList.Add_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(p.Copy()))))
@@ -92,15 +92,15 @@ func TriangulatePolygon_PolygonHoleJoiner_next(i int32, size int32) int32 {
 	}
 	return next
 }
-func TriangulatePolygon_PolygonHoleJoiner_sortHoles(poly *Geom_Polygon) java.List {
-	var holes java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+func TriangulatePolygon_PolygonHoleJoiner_sortHoles(poly *Geom_Polygon) javaruntime.List {
+	var holes javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	{
 		var i int32 = int32(0)
 		for ; i < poly.GetNumInteriorRing(); i++ {
 			holes.Add_Object(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(poly.GetInteriorRingN_int(i)))))
 		}
 	}
-	java.Collections_sort_List_Comparator(holes, java.AnyTo[java.Comparator](java.Ref(TriangulatePolygon_PolygonHoleJoiner_EnvelopeComparator_new())))
+	javaruntime.Collections_sort_List_Comparator(holes, javaruntime.AnyTo[javaruntime.Comparator](javaruntime.Ref(TriangulatePolygon_PolygonHoleJoiner_EnvelopeComparator_new())))
 	return holes
 }
 func TriangulatePolygon_PolygonHoleJoiner_findLowestLeftVertexIndex(coords []*Geom_Coordinate) int32 {
@@ -118,13 +118,13 @@ func TriangulatePolygon_PolygonHoleJoiner_findLowestLeftVertexIndex(coords []*Ge
 	return lowestLeftIndex
 }
 func TriangulatePolygon_PolygonHoleJoiner_createBoundaryIntersector(shellRing []*Geom_Coordinate, holeRings [][]*Geom_Coordinate) Noding_SegmentSetMutualIntersector {
-	var polySegStrings java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	var polySegStrings javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	polySegStrings.Add_Object(Noding_BasicSegmentString_toAny((*Noding_BasicSegmentString)(unsafe.Pointer(Noding_BasicSegmentString_new(shellRing, nil)))))
 	for _, jv := range holeRings {
 		var hole []*Geom_Coordinate = jv
 		polySegStrings.Add_Object(Noding_BasicSegmentString_toAny((*Noding_BasicSegmentString)(unsafe.Pointer(Noding_BasicSegmentString_new(hole, nil)))))
 	}
-	return java.AnyTo[Noding_SegmentSetMutualIntersector](java.Ref(Noding_MCIndexSegmentSetMutualIntersector_new_Collection(java.AnyTo[java.Collection](polySegStrings))))
+	return javaruntime.AnyTo[Noding_SegmentSetMutualIntersector](javaruntime.Ref(Noding_MCIndexSegmentSetMutualIntersector_new_Collection(javaruntime.AnyTo[javaruntime.Collection](polySegStrings))))
 }
 func (this *TriangulatePolygon_PolygonHoleJoiner) Compute() []*Geom_Coordinate {
 	this.extractOrientedRings_Polygon(this.inputPolygon)
@@ -135,11 +135,11 @@ func (this *TriangulatePolygon_PolygonHoleJoiner) Compute() []*Geom_Coordinate {
 	if int32(len(this.holeRings)) > int32(0) {
 		this.joinHoles()
 	}
-	return Geom_CoordinateArrays_toCoordinateArray(java.AnyTo[java.Collection](this.joinedRing))
+	return Geom_CoordinateArrays_toCoordinateArray(javaruntime.AnyTo[javaruntime.Collection](this.joinedRing))
 }
 func (this *TriangulatePolygon_PolygonHoleJoiner) extractOrientedRings_Polygon(polygon *Geom_Polygon) {
 	this.shellRing = TriangulatePolygon_PolygonHoleJoiner_extractOrientedRing(polygon.GetExteriorRing(), true)
-	var holes java.List = TriangulatePolygon_PolygonHoleJoiner_sortHoles(polygon)
+	var holes javaruntime.List = TriangulatePolygon_PolygonHoleJoiner_sortHoles(polygon)
 	this.holeRings = make([][]*Geom_Coordinate, holes.Size())
 	{
 		var i int32 = int32(0)
@@ -166,8 +166,8 @@ func (this *TriangulatePolygon_PolygonHoleJoiner) nodeRings() {
 }
 func (this *TriangulatePolygon_PolygonHoleJoiner) joinHoles() {
 	this.boundaryIntersector = TriangulatePolygon_PolygonHoleJoiner_createBoundaryIntersector(this.shellRing, this.holeRings)
-	this.joinedPts = java.TreeSet_new()
-	this.joinedPts.AddAll_Collection(java.AnyTo[java.Collection](this.joinedRing))
+	this.joinedPts = javaruntime.TreeSet_new()
+	this.joinedPts.AddAll_Collection(javaruntime.AnyTo[javaruntime.Collection](this.joinedRing))
 	{
 		var i int32 = int32(0)
 		for ; i < int32(len(this.holeRings)); i++ {
@@ -222,7 +222,7 @@ func (this *TriangulatePolygon_PolygonHoleJoiner) findJoinableVertex_Coordinate(
 	for this.intersectsBoundary_Coordinate_Coordinate(holeJoinCoord, candidate) {
 		candidate = Geom_Coordinate_fromAny(this.joinedPts.Lower_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(candidate)))))
 		if candidate == nil {
-			panic(java.Ref(java.IllegalStateException_new_String(jlit_423)))
+			panic(javaruntime.Ref(javaruntime.IllegalStateException_new_String(jlit_423)))
 		}
 	}
 	return candidate
@@ -238,9 +238,9 @@ func (this *TriangulatePolygon_PolygonHoleJoiner) findJoinIndex_Coordinate_Coord
 			}
 		}
 	}
-	panic(java.Ref(java.IllegalStateException_new_String(jlit_424)))
+	panic(javaruntime.Ref(javaruntime.IllegalStateException_new_String(jlit_424)))
 }
-func (this *TriangulatePolygon_PolygonHoleJoiner) isLineInterior_List_int_Coordinate(ring java.List, ringIndex int32, linePt *Geom_Coordinate) bool {
+func (this *TriangulatePolygon_PolygonHoleJoiner) isLineInterior_List_int_Coordinate(ring javaruntime.List, ringIndex int32, linePt *Geom_Coordinate) bool {
 	var nodePt *Geom_Coordinate = Geom_Coordinate_fromAny(ring.Get_int(ringIndex))
 	var shell0 *Geom_Coordinate = Geom_Coordinate_fromAny(ring.Get_int(TriangulatePolygon_PolygonHoleJoiner_prev(ringIndex, ring.Size())))
 	var shell1 *Geom_Coordinate = Geom_Coordinate_fromAny(ring.Get_int(TriangulatePolygon_PolygonHoleJoiner_next(ringIndex, ring.Size())))
@@ -256,13 +256,13 @@ func (this *TriangulatePolygon_PolygonHoleJoiner) addJoinedHole_int_CoordinateAr
 		}
 		return joinPt
 	}()
-	var newSection java.List = this.createHoleSection_CoordinateArr_int_Coordinate(holeCoords, holeJoinIndex, addJoinPt)
+	var newSection javaruntime.List = this.createHoleSection_CoordinateArr_int_Coordinate(holeCoords, holeJoinIndex, addJoinPt)
 	var addIndex int32 = (joinIndex + int32(1))
-	this.joinedRing.AddAll_int_Collection(addIndex, java.AnyTo[java.Collection](newSection))
-	this.joinedPts.AddAll_Collection(java.AnyTo[java.Collection](newSection))
+	this.joinedRing.AddAll_int_Collection(addIndex, javaruntime.AnyTo[javaruntime.Collection](newSection))
+	this.joinedPts.AddAll_Collection(javaruntime.AnyTo[javaruntime.Collection](newSection))
 }
-func (this *TriangulatePolygon_PolygonHoleJoiner) createHoleSection_CoordinateArr_int_Coordinate(holeCoords []*Geom_Coordinate, holeJoinIndex int32, joinPt *Geom_Coordinate) java.List {
-	var section java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+func (this *TriangulatePolygon_PolygonHoleJoiner) createHoleSection_CoordinateArr_int_Coordinate(holeCoords []*Geom_Coordinate, holeJoinIndex int32, joinPt *Geom_Coordinate) javaruntime.List {
+	var section javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	var isNonTouchingHole bool = (joinPt != nil)
 	if isNonTouchingHole {
 		section.Add_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(holeCoords[holeJoinIndex].Copy()))))
@@ -282,11 +282,11 @@ func (this *TriangulatePolygon_PolygonHoleJoiner) createHoleSection_CoordinateAr
 	return section
 }
 func (this *TriangulatePolygon_PolygonHoleJoiner) intersectsBoundary_Coordinate_Coordinate(p0 *Geom_Coordinate, p1 *Geom_Coordinate) bool {
-	var segString Noding_SegmentString = java.AnyTo[Noding_SegmentString](Noding_BasicSegmentString_toAny((*Noding_BasicSegmentString)(unsafe.Pointer(Noding_BasicSegmentString_new([]*Geom_Coordinate{p0, p1}, nil)))))
-	var segStrings java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	var segString Noding_SegmentString = javaruntime.AnyTo[Noding_SegmentString](Noding_BasicSegmentString_toAny((*Noding_BasicSegmentString)(unsafe.Pointer(Noding_BasicSegmentString_new([]*Geom_Coordinate{p0, p1}, nil)))))
+	var segStrings javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	segStrings.Add_Object(segString)
 	var segInt *TriangulatePolygon_PolygonHoleJoiner_InteriorIntersectionDetector = TriangulatePolygon_PolygonHoleJoiner_InteriorIntersectionDetector_new()
-	this.boundaryIntersector.Process_Collection_SegmentIntersector(java.AnyTo[java.Collection](segStrings), java.AnyTo[Noding_SegmentIntersector](java.Ref(segInt)))
+	this.boundaryIntersector.Process_Collection_SegmentIntersector(javaruntime.AnyTo[javaruntime.Collection](segStrings), javaruntime.AnyTo[Noding_SegmentIntersector](javaruntime.Ref(segInt)))
 	return segInt.HasIntersection()
 }
 
@@ -337,7 +337,7 @@ func (this *TriangulatePolygon_PolygonHoleJoiner_EnvelopeComparator) Compare_Obj
 	_ = g2
 	var e1 *Geom_Envelope = g1.GetEnvelopeInternal()
 	var e2 *Geom_Envelope = g2.GetEnvelopeInternal()
-	return e1.CompareTo_Object(java.Ref(e2))
+	return e1.CompareTo_Object(javaruntime.Ref(e2))
 }
 
 // org.locationtech.jts.triangulate.polygon.PolygonHoleJoiner$InteriorIntersectionDetector

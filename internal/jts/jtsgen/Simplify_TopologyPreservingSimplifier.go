@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -12,7 +12,7 @@ type Simplify_TopologyPreservingSimplifier struct {
 	jhash_         int32
 	inputGeom      *Geom_Geometry
 	lineSimplifier *Simplify_TaggedLinesSimplifier
-	linestringMap  java.Map
+	linestringMap  javaruntime.Map
 }
 
 func (this *Simplify_TopologyPreservingSimplifier) JClass_Simplify_TopologyPreservingSimplifier() *Simplify_TopologyPreservingSimplifier {
@@ -57,7 +57,7 @@ func Simplify_TopologyPreservingSimplifier_simplify(geom *Geom_Geometry, distanc
 }
 func (this *Simplify_TopologyPreservingSimplifier) SetDistanceTolerance_double(distanceTolerance float64) {
 	if distanceTolerance < float64(0.0) {
-		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_30)))
+		panic(javaruntime.Ref(javaruntime.IllegalArgumentException_new_String(jlit_30)))
 	}
 	this.lineSimplifier.SetDistanceTolerance_double(distanceTolerance)
 }
@@ -65,8 +65,8 @@ func (this *Simplify_TopologyPreservingSimplifier) GetResultGeometry() *Geom_Geo
 	if this.inputGeom.IsEmpty() {
 		return this.inputGeom.Copy()
 	}
-	this.linestringMap = java.AnyTo[java.Map](java.Ref(java.HashMap_new()))
-	this.inputGeom.Apply_GeometryComponentFilter(java.AnyTo[Geom_GeometryComponentFilter](java.Ref(Simplify_TopologyPreservingSimplifier_LineStringMapBuilderFilter_new(this))))
+	this.linestringMap = javaruntime.AnyTo[javaruntime.Map](javaruntime.Ref(javaruntime.HashMap_new()))
+	this.inputGeom.Apply_GeometryComponentFilter(javaruntime.AnyTo[Geom_GeometryComponentFilter](javaruntime.Ref(Simplify_TopologyPreservingSimplifier_LineStringMapBuilderFilter_new(this))))
 	this.lineSimplifier.Simplify_Collection(this.linestringMap.Values())
 	var result *Geom_Geometry = (Simplify_TopologyPreservingSimplifier_LineStringTransformer_new(this.linestringMap)).Transform_Geometry(this.inputGeom)
 	return result
@@ -75,7 +75,7 @@ func (this *Simplify_TopologyPreservingSimplifier) GetResultGeometry() *Geom_Geo
 // org.locationtech.jts.simplify.TopologyPreservingSimplifier$LineStringTransformer
 type Simplify_TopologyPreservingSimplifier_LineStringTransformer struct {
 	GeomUtil_GeometryTransformer
-	linestringMap java.Map
+	linestringMap javaruntime.Map
 }
 
 func (this *Simplify_TopologyPreservingSimplifier_LineStringTransformer) JClass_Simplify_TopologyPreservingSimplifier_LineStringTransformer() *Simplify_TopologyPreservingSimplifier_LineStringTransformer {
@@ -112,17 +112,17 @@ func Simplify_TopologyPreservingSimplifier_LineStringTransformer_downcast(p *Geo
 		return nil
 	}
 	if p.jkind_ < 54 || p.jkind_ > 54 {
-		panic(java.ClassCastError(GeomUtil_GeometryTransformer_toAny(p), "org.locationtech.jts.simplify.TopologyPreservingSimplifier$LineStringTransformer"))
+		panic(javaruntime.ClassCastError(GeomUtil_GeometryTransformer_toAny(p), "org.locationtech.jts.simplify.TopologyPreservingSimplifier$LineStringTransformer"))
 	}
 	return (*Simplify_TopologyPreservingSimplifier_LineStringTransformer)(unsafe.Pointer(p))
 }
-func Simplify_TopologyPreservingSimplifier_LineStringTransformer_new(linestringMap java.Map) *Simplify_TopologyPreservingSimplifier_LineStringTransformer {
+func Simplify_TopologyPreservingSimplifier_LineStringTransformer_new(linestringMap javaruntime.Map) *Simplify_TopologyPreservingSimplifier_LineStringTransformer {
 	this := &Simplify_TopologyPreservingSimplifier_LineStringTransformer{}
 	this.jkind_ = 54
 	this.Simplify_TopologyPreservingSimplifier_LineStringTransformer_init(linestringMap)
 	return this
 }
-func (this *Simplify_TopologyPreservingSimplifier_LineStringTransformer) Simplify_TopologyPreservingSimplifier_LineStringTransformer_init(linestringMap java.Map) {
+func (this *Simplify_TopologyPreservingSimplifier_LineStringTransformer) Simplify_TopologyPreservingSimplifier_LineStringTransformer_init(linestringMap javaruntime.Map) {
 	this.GeomUtil_GeometryTransformer.GeomUtil_GeometryTransformer_init()
 	this.linestringMap = linestringMap
 }
@@ -198,7 +198,7 @@ func (this *Simplify_TopologyPreservingSimplifier_LineStringMapBuilderFilter) Fi
 			return false
 		}()
 		var taggedLine *Simplify_TaggedLineString = Simplify_TaggedLineString_new(line, minSize, isRing)
-		this.tps.linestringMap.Put_Object_Object(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(line))), java.Ref(taggedLine))
+		this.tps.linestringMap.Put_Object_Object(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(line))), javaruntime.Ref(taggedLine))
 	}
 }
 func (this *Simplify_TopologyPreservingSimplifier_LineStringMapBuilderFilter) JIface_Geom_GeometryComponentFilter() {

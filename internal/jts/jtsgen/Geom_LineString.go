@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -34,7 +34,7 @@ func Geom_LineString_downcast(p *Geom_Geometry) *Geom_LineString {
 		return nil
 	}
 	if p.jkind_ < 69 || p.jkind_ > 70 {
-		panic(java.ClassCastError(Geom_Geometry_toAny(p), "org.locationtech.jts.geom.LineString"))
+		panic(javaruntime.ClassCastError(Geom_Geometry_toAny(p), "org.locationtech.jts.geom.LineString"))
 	}
 	return (*Geom_LineString)(unsafe.Pointer(p))
 }
@@ -67,7 +67,7 @@ func (this *Geom_LineString) init_CoordinateSequence(points Geom_CoordinateSeque
 		points = this.GetFactory().GetCoordinateSequenceFactory().Create_CoordinateArr([]*Geom_Coordinate{})
 	}
 	if (points.Size() > int32(0)) && (points.Size() < int32(2)) {
-		panic(java.Ref(java.IllegalArgumentException_new_String(java.Concat(jlit_87, java.StrOfInt(int32(points.Size())), jlit_88, java.StrOfInt(int32(int32(2))), jlit_48))))
+		panic(javaruntime.Ref(javaruntime.IllegalArgumentException_new_String(javaruntime.Concat(jlit_87, javaruntime.StrOfInt(int32(points.Size())), jlit_88, javaruntime.StrOfInt(int32(int32(2))), jlit_48))))
 	}
 	this.points = points
 }
@@ -125,7 +125,7 @@ func (this *Geom_LineString) IsClosed_impl() bool {
 func (this *Geom_LineString) IsRing() bool {
 	return (this.IsClosed() && this.IsSimple_impl())
 }
-func (this *Geom_LineString) GetGeometryType_impl() *java.String {
+func (this *Geom_LineString) GetGeometryType_impl() *javaruntime.String {
 	return jlit_69
 }
 func (this *Geom_LineString) GetLength_impl() float64 {

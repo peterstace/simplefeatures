@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.io.ByteOrderValues
@@ -94,9 +94,9 @@ func Io_ByteOrderValues_putLong(longValue int64, buf []int8, byteOrder int32) {
 }
 func Io_ByteOrderValues_getDouble(buf []int8, byteOrder int32) float64 {
 	var longVal int64 = Io_ByteOrderValues_getLong(buf, byteOrder)
-	return java.Double_longBitsToDouble(longVal)
+	return javaruntime.Double_longBitsToDouble(longVal)
 }
 func Io_ByteOrderValues_putDouble(doubleValue float64, buf []int8, byteOrder int32) {
-	var longVal int64 = java.Double_doubleToLongBits(doubleValue)
+	var longVal int64 = javaruntime.Double_doubleToLongBits(doubleValue)
 	Io_ByteOrderValues_putLong(longVal, buf, byteOrder)
 }

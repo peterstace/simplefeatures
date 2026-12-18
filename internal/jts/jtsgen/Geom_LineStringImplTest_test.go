@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -50,25 +50,25 @@ func Geom_LineStringImplTest_downcast(p *Testjts_GeometryTestCase) *Geom_LineStr
 		return nil
 	}
 	if p.jkind_ < 243 || p.jkind_ > 243 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.geom.LineStringImplTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.geom.LineStringImplTest"))
 	}
 	return (*Geom_LineStringImplTest)(unsafe.Pointer(p))
 }
-func Geom_LineStringImplTest_new(name *java.String) *Geom_LineStringImplTest {
+func Geom_LineStringImplTest_new(name *javaruntime.String) *Geom_LineStringImplTest {
 	this := &Geom_LineStringImplTest{}
 	this.jkind_ = 243
 	this.JSetSelf(this)
 	this.Geom_LineStringImplTest_init(name)
 	return this
 }
-func (this *Geom_LineStringImplTest) Geom_LineStringImplTest_init(name *java.String) {
+func (this *Geom_LineStringImplTest) Geom_LineStringImplTest_init(name *javaruntime.String) {
 	this.precisionModel = Geom_PrecisionModel_new_double(float64(int32(1000)))
 	this.geometryFactory = Geom_GeometryFactory_new_PrecisionModel_int(this.precisionModel, int32(0))
 	this.reader = Io_WKTReader_new_GeometryFactory(this.geometryFactory)
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func Geom_LineStringImplTest_suite() junit.Test {
-	panic(java.Unsupported("runtime junit.TestSuite_new_Class"))
+	panic(javaruntime.Unsupported("runtime junit.TestSuite_new_Class"))
 }
 func (this *Geom_LineStringImplTest) TestIsSimple() {
 	var l1 *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1855))))
@@ -82,17 +82,17 @@ func (this *Geom_LineStringImplTest) TestIsCoordinate() {
 	junit.TestCase_assertTrue_boolean((!l.IsCoordinate_Coordinate(Geom_Coordinate_new_double_double(float64(int32(5)), float64(int32(0))))))
 }
 func (this *Geom_LineStringImplTest) TestUnclosedLinearRing() {
-	java.Try(func() int {
+	javaruntime.Try(func() int {
 		{
 			this.geometryFactory.CreateLinearRing_CoordinateArr([]*Geom_Coordinate{Geom_Coordinate_new_double_double(float64(int32(0)), float64(int32(0))), Geom_Coordinate_new_double_double(float64(int32(1)), float64(int32(0))), Geom_Coordinate_new_double_double(float64(int32(1)), float64(int32(1))), Geom_Coordinate_new_double_double(float64(int32(2)), float64(int32(1)))})
 			junit.TestCase_assertTrue_boolean(false)
 		}
 		return 0
 	}, func(jex any) (int, bool) {
-		if java.Exception_isInstance(jex) {
-			var e *java.Exception = java.Exception_fromAny(jex)
+		if javaruntime.Exception_isInstance(jex) {
+			var e *javaruntime.Exception = javaruntime.Exception_fromAny(jex)
 			{
-				junit.TestCase_assertTrue_boolean(java.IllegalArgumentException_isInstance(java.Ref(e)))
+				junit.TestCase_assertTrue_boolean(javaruntime.IllegalArgumentException_isInstance(javaruntime.Ref(e)))
 			}
 			return 0, true
 		}

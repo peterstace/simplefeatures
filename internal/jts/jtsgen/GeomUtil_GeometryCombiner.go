@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -12,7 +12,7 @@ type GeomUtil_GeometryCombiner struct {
 	jhash_      int32
 	geomFactory *Geom_GeometryFactory
 	skipEmpty   bool
-	inputGeoms  java.Collection
+	inputGeoms  javaruntime.Collection
 }
 
 func (this *GeomUtil_GeometryCombiner) JClass_GeomUtil_GeometryCombiner() *GeomUtil_GeometryCombiner {
@@ -40,52 +40,52 @@ func GeomUtil_GeometryCombiner_isInstance(o any) bool {
 	})
 	return ok
 }
-func GeomUtil_GeometryCombiner_new(geoms java.Collection) *GeomUtil_GeometryCombiner {
+func GeomUtil_GeometryCombiner_new(geoms javaruntime.Collection) *GeomUtil_GeometryCombiner {
 	this := &GeomUtil_GeometryCombiner{}
 	this.GeomUtil_GeometryCombiner_init(geoms)
 	return this
 }
-func (this *GeomUtil_GeometryCombiner) GeomUtil_GeometryCombiner_init(geoms java.Collection) {
+func (this *GeomUtil_GeometryCombiner) GeomUtil_GeometryCombiner_init(geoms javaruntime.Collection) {
 	this.skipEmpty = false
 
 	this.geomFactory = GeomUtil_GeometryCombiner_extractFactory(geoms)
 	this.inputGeoms = geoms
 }
-func GeomUtil_GeometryCombiner_combine_Collection(geoms java.Collection) *Geom_Geometry {
+func GeomUtil_GeometryCombiner_combine_Collection(geoms javaruntime.Collection) *Geom_Geometry {
 	var combiner *GeomUtil_GeometryCombiner = GeomUtil_GeometryCombiner_new(geoms)
 	return combiner.Combine()
 }
 func GeomUtil_GeometryCombiner_combine_Geometry_Geometry(g0 *Geom_Geometry, g1 *Geom_Geometry) *Geom_Geometry {
-	var combiner *GeomUtil_GeometryCombiner = GeomUtil_GeometryCombiner_new(java.AnyTo[java.Collection](GeomUtil_GeometryCombiner_createList_Object_Object(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(g0))), Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(g1))))))
+	var combiner *GeomUtil_GeometryCombiner = GeomUtil_GeometryCombiner_new(javaruntime.AnyTo[javaruntime.Collection](GeomUtil_GeometryCombiner_createList_Object_Object(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(g0))), Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(g1))))))
 	return combiner.Combine()
 }
 func GeomUtil_GeometryCombiner_combine_Geometry_Geometry_Geometry(g0 *Geom_Geometry, g1 *Geom_Geometry, g2 *Geom_Geometry) *Geom_Geometry {
-	var combiner *GeomUtil_GeometryCombiner = GeomUtil_GeometryCombiner_new(java.AnyTo[java.Collection](GeomUtil_GeometryCombiner_createList_Object_Object_Object(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(g0))), Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(g1))), Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(g2))))))
+	var combiner *GeomUtil_GeometryCombiner = GeomUtil_GeometryCombiner_new(javaruntime.AnyTo[javaruntime.Collection](GeomUtil_GeometryCombiner_createList_Object_Object_Object(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(g0))), Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(g1))), Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(g2))))))
 	return combiner.Combine()
 }
-func GeomUtil_GeometryCombiner_createList_Object_Object(obj0 any, obj1 any) java.List {
-	var list java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+func GeomUtil_GeometryCombiner_createList_Object_Object(obj0 any, obj1 any) javaruntime.List {
+	var list javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	list.Add_Object(obj0)
 	list.Add_Object(obj1)
 	return list
 }
-func GeomUtil_GeometryCombiner_createList_Object_Object_Object(obj0 any, obj1 any, obj2 any) java.List {
-	var list java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+func GeomUtil_GeometryCombiner_createList_Object_Object_Object(obj0 any, obj1 any, obj2 any) javaruntime.List {
+	var list javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	list.Add_Object(obj0)
 	list.Add_Object(obj1)
 	list.Add_Object(obj2)
 	return list
 }
-func GeomUtil_GeometryCombiner_extractFactory(geoms java.Collection) *Geom_GeometryFactory {
+func GeomUtil_GeometryCombiner_extractFactory(geoms javaruntime.Collection) *Geom_GeometryFactory {
 	if geoms.IsEmpty() {
 		return nil
 	}
 	return (Geom_Geometry_fromAny(geoms.Iterator().Next())).GetFactory()
 }
 func (this *GeomUtil_GeometryCombiner) Combine() *Geom_Geometry {
-	var elems java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	var elems javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	{
-		var i java.Iterator = this.inputGeoms.Iterator()
+		var i javaruntime.Iterator = this.inputGeoms.Iterator()
 		for i.HasNext() {
 			var g *Geom_Geometry = Geom_Geometry_fromAny(i.Next())
 			this.extractElements_Geometry_List(g, elems)
@@ -97,9 +97,9 @@ func (this *GeomUtil_GeometryCombiner) Combine() *Geom_Geometry {
 		}
 		return nil
 	}
-	return this.geomFactory.BuildGeometry_Collection(java.AnyTo[java.Collection](elems))
+	return this.geomFactory.BuildGeometry_Collection(javaruntime.AnyTo[javaruntime.Collection](elems))
 }
-func (this *GeomUtil_GeometryCombiner) extractElements_Geometry_List(geom *Geom_Geometry, elems java.List) {
+func (this *GeomUtil_GeometryCombiner) extractElements_Geometry_List(geom *Geom_Geometry, elems javaruntime.List) {
 	if geom == nil {
 		return
 	}

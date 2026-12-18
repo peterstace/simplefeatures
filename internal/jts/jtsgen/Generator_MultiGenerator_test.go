@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -49,7 +49,7 @@ func Generator_MultiGenerator_downcast(p *Generator_GeometryGenerator) *Generato
 		return nil
 	}
 	if p.jkind_ < 19 || p.jkind_ > 19 {
-		panic(java.ClassCastError(Generator_GeometryGenerator_toAny(p), "org.locationtech.jts.generator.MultiGenerator"))
+		panic(javaruntime.ClassCastError(Generator_GeometryGenerator_toAny(p), "org.locationtech.jts.generator.MultiGenerator"))
 	}
 	return (*Generator_MultiGenerator)(unsafe.Pointer(p))
 }
@@ -73,12 +73,12 @@ func (this *Generator_MultiGenerator) Generator_MultiGenerator_init(generator *G
 }
 func (this *Generator_MultiGenerator) Create_impl() *Geom_Geometry {
 	if this.generator == nil {
-		panic(java.Ref(java.NullPointerException_new_String(jlit_1558)))
+		panic(javaruntime.Ref(javaruntime.NullPointerException_new_String(jlit_1558)))
 	}
 	if this.numberGeometries < int32(1) {
-		panic(java.Ref(java.IllegalStateException_new_String(jlit_1559)))
+		panic(javaruntime.Ref(javaruntime.IllegalStateException_new_String(jlit_1559)))
 	}
-	var geoms *java.ArrayList = java.ArrayList_new_int(this.numberGeometries)
+	var geoms *javaruntime.ArrayList = javaruntime.ArrayList_new_int(this.numberGeometries)
 	var grid *Generator_GridGenerator = Generator_GeometryGenerator_createGridGenerator()
 	grid.SetBoundingBox_Envelope_impl(this.boundingBox)
 	grid.SetGeometryFactory_GeometryFactory_impl(this.geometryFactory)
@@ -87,7 +87,7 @@ func (this *Generator_MultiGenerator) Create_impl() *Geom_Geometry {
 		var ncol int32
 		switch this.generationAlgorithm {
 		case int32(0):
-			nrow = java.F2I(java.Math_sqrt(float64(this.numberGeometries)))
+			nrow = javaruntime.F2I(javaruntime.Math_sqrt(float64(this.numberGeometries)))
 			ncol = (this.numberGeometries / nrow)
 			grid.SetNumberRows_int(nrow)
 			grid.SetNumberColumns_int(ncol)
@@ -98,7 +98,7 @@ func (this *Generator_MultiGenerator) Create_impl() *Geom_Geometry {
 			grid.SetNumberRows_int(this.numberGeometries)
 			grid.SetNumberColumns_int(int32(1))
 		default:
-			panic(java.Ref(java.IllegalStateException_new_String(jlit_1557)))
+			panic(javaruntime.Ref(javaruntime.IllegalStateException_new_String(jlit_1557)))
 		}
 	}
 	for grid.CanCreate() {
@@ -106,15 +106,15 @@ func (this *Generator_MultiGenerator) Create_impl() *Geom_Geometry {
 		geoms.Add_Object(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(this.generator.Create()))))
 	}
 	if Generator_PointGenerator_isKind((*Generator_GeometryGenerator)(unsafe.Pointer(this.generator))) {
-		return (*Geom_Geometry)(unsafe.Pointer(this.geometryFactory.CreateMultiPoint_PointArr(java.AnyTo[[]*Geom_Point](geoms.ToArray_ObjectArr(java.ArrRef(make([]*Geom_Point, this.numberGeometries)))))))
+		return (*Geom_Geometry)(unsafe.Pointer(this.geometryFactory.CreateMultiPoint_PointArr(javaruntime.AnyTo[[]*Geom_Point](geoms.ToArray_ObjectArr(javaruntime.ArrRef(make([]*Geom_Point, this.numberGeometries)))))))
 	} else {
 		if Generator_LineStringGenerator_isKind((*Generator_GeometryGenerator)(unsafe.Pointer(this.generator))) {
-			return (*Geom_Geometry)(unsafe.Pointer(this.geometryFactory.CreateMultiLineString_LineStringArr(java.AnyTo[[]*Geom_LineString](geoms.ToArray_ObjectArr(java.ArrRef(make([]*Geom_LineString, this.numberGeometries)))))))
+			return (*Geom_Geometry)(unsafe.Pointer(this.geometryFactory.CreateMultiLineString_LineStringArr(javaruntime.AnyTo[[]*Geom_LineString](geoms.ToArray_ObjectArr(javaruntime.ArrRef(make([]*Geom_LineString, this.numberGeometries)))))))
 		} else {
 			if Generator_PolygonGenerator_isKind((*Generator_GeometryGenerator)(unsafe.Pointer(this.generator))) {
-				return (*Geom_Geometry)(unsafe.Pointer(this.geometryFactory.CreateMultiPolygon_PolygonArr(java.AnyTo[[]*Geom_Polygon](geoms.ToArray_ObjectArr(java.ArrRef(make([]*Geom_Polygon, this.numberGeometries)))))))
+				return (*Geom_Geometry)(unsafe.Pointer(this.geometryFactory.CreateMultiPolygon_PolygonArr(javaruntime.AnyTo[[]*Geom_Polygon](geoms.ToArray_ObjectArr(javaruntime.ArrRef(make([]*Geom_Polygon, this.numberGeometries)))))))
 			} else {
-				return (*Geom_Geometry)(unsafe.Pointer(this.geometryFactory.CreateGeometryCollection_GeometryArr(java.AnyTo[[]*Geom_Geometry](geoms.ToArray_ObjectArr(java.ArrRef(make([]*Geom_Geometry, this.numberGeometries)))))))
+				return (*Geom_Geometry)(unsafe.Pointer(this.geometryFactory.CreateGeometryCollection_GeometryArr(javaruntime.AnyTo[[]*Geom_Geometry](geoms.ToArray_ObjectArr(javaruntime.ArrRef(make([]*Geom_Geometry, this.numberGeometries)))))))
 			}
 		}
 	}

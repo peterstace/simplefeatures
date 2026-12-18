@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -47,18 +47,18 @@ func Linearref_LocationIndexedLineTest_downcast(p *Linearref_AbstractIndexedLine
 		return nil
 	}
 	if p.jkind_ < 139 || p.jkind_ > 139 {
-		panic(java.ClassCastError(Linearref_AbstractIndexedLineTest_toAny(p), "org.locationtech.jts.linearref.LocationIndexedLineTest"))
+		panic(javaruntime.ClassCastError(Linearref_AbstractIndexedLineTest_toAny(p), "org.locationtech.jts.linearref.LocationIndexedLineTest"))
 	}
 	return (*Linearref_LocationIndexedLineTest)(unsafe.Pointer(p))
 }
-func Linearref_LocationIndexedLineTest_new(name *java.String) *Linearref_LocationIndexedLineTest {
+func Linearref_LocationIndexedLineTest_new(name *javaruntime.String) *Linearref_LocationIndexedLineTest {
 	this := &Linearref_LocationIndexedLineTest{}
 	this.jkind_ = 139
 	this.JSetSelf(this)
 	this.Linearref_LocationIndexedLineTest_init(name)
 	return this
 }
-func (this *Linearref_LocationIndexedLineTest) Linearref_LocationIndexedLineTest_init(name *java.String) {
+func (this *Linearref_LocationIndexedLineTest) Linearref_LocationIndexedLineTest_init(name *javaruntime.String) {
 	this.Linearref_AbstractIndexedLineTest.Linearref_AbstractIndexedLineTest_init(name)
 }
 func (this *Linearref_LocationIndexedLineTest) TestMultiLineStringSimple() {
@@ -67,7 +67,7 @@ func (this *Linearref_LocationIndexedLineTest) TestMultiLineStringSimple() {
 func (this *Linearref_LocationIndexedLineTest) TestMultiLineString2() {
 	this.runExtractLine_String_LinearLocation_LinearLocation_String(jlit_2690, Linearref_LinearLocation_new_int_int_double(int32(0), int32(0), float64(1.0)), Linearref_LinearLocation_new_int_int_double(int32(1), int32(0), float64(0.5)), jlit_2816)
 }
-func (this *Linearref_LocationIndexedLineTest) runExtractLine_String_LinearLocation_LinearLocation_String(wkt *java.String, start *Linearref_LinearLocation, end *Linearref_LinearLocation, expected *java.String) {
+func (this *Linearref_LocationIndexedLineTest) runExtractLine_String_LinearLocation_LinearLocation_String(wkt *javaruntime.String, start *Linearref_LinearLocation, end *Linearref_LinearLocation, expected *javaruntime.String) {
 	var geom *Geom_Geometry = this.Read_String(wkt)
 	var lil *Linearref_LocationIndexedLine = Linearref_LocationIndexedLine_new(geom)
 	var result *Geom_Geometry = lil.ExtractLine_LinearLocation_LinearLocation(start, end)
@@ -83,7 +83,7 @@ func (this *Linearref_LocationIndexedLineTest) IndexOfAfterCheck_Geometry_Coordi
 	var indexedLine *Linearref_LocationIndexedLine = Linearref_LocationIndexedLine_new(linearGeom)
 	var loc1 *Linearref_LinearLocation = indexedLine.IndexOf_Coordinate(testPt)
 	var loc2 *Linearref_LinearLocation = indexedLine.IndexOfAfter_Coordinate_LinearLocation(testPt, loc1)
-	if loc2.CompareTo_Object(java.Ref(loc1)) <= int32(0) {
+	if loc2.CompareTo_Object(javaruntime.Ref(loc1)) <= int32(0) {
 		return false
 	}
 	var pt1 *Geom_Coordinate = indexedLine.ExtractPoint_LinearLocation(loc1)
@@ -100,7 +100,7 @@ func (this *Linearref_LocationIndexedLineTest) IndexOfAfterCheck_Geometry_Coordi
 	var indexedLine *Linearref_LocationIndexedLine = Linearref_LocationIndexedLine_new(linearGeom)
 	var afterLoc *Linearref_LinearLocation = indexedLine.IndexOf_Coordinate(afterPt)
 	var testLoc *Linearref_LinearLocation = indexedLine.IndexOfAfter_Coordinate_LinearLocation(testPt, afterLoc)
-	if testLoc.CompareTo_Object(java.Ref(afterLoc)) < int32(0) {
+	if testLoc.CompareTo_Object(javaruntime.Ref(afterLoc)) < int32(0) {
 		return false
 	}
 	return true

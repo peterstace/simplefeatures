@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -46,7 +46,7 @@ func OperationRelate_EdgeEndBundleStar_downcast(p *Geomgraph_EdgeEndStar) *Opera
 		return nil
 	}
 	if p.jkind_ < 97 || p.jkind_ > 97 {
-		panic(java.ClassCastError(Geomgraph_EdgeEndStar_toAny(p), "org.locationtech.jts.operation.relate.EdgeEndBundleStar"))
+		panic(javaruntime.ClassCastError(Geomgraph_EdgeEndStar_toAny(p), "org.locationtech.jts.operation.relate.EdgeEndBundleStar"))
 	}
 	return (*OperationRelate_EdgeEndBundleStar)(unsafe.Pointer(p))
 }
@@ -70,7 +70,7 @@ func (this *OperationRelate_EdgeEndBundleStar) Insert_EdgeEnd_impl(e *Geomgraph_
 }
 func (this *OperationRelate_EdgeEndBundleStar) UpdateIM_IntersectionMatrix(im *Geom_IntersectionMatrix) {
 	{
-		var it java.Iterator = this.Iterator()
+		var it javaruntime.Iterator = this.Iterator()
 		for it.HasNext() {
 			var esb *OperationRelate_EdgeEndBundle = OperationRelate_EdgeEndBundle_fromAny(it.Next())
 			esb.UpdateIM_IntersectionMatrix(im)

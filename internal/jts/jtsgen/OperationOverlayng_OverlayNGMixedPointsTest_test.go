@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -47,18 +47,18 @@ func OperationOverlayng_OverlayNGMixedPointsTest_downcast(p *Testjts_GeometryTes
 		return nil
 	}
 	if p.jkind_ < 270 || p.jkind_ > 270 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.overlayng.OverlayNGMixedPointsTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.overlayng.OverlayNGMixedPointsTest"))
 	}
 	return (*OperationOverlayng_OverlayNGMixedPointsTest)(unsafe.Pointer(p))
 }
-func OperationOverlayng_OverlayNGMixedPointsTest_new(name *java.String) *OperationOverlayng_OverlayNGMixedPointsTest {
+func OperationOverlayng_OverlayNGMixedPointsTest_new(name *javaruntime.String) *OperationOverlayng_OverlayNGMixedPointsTest {
 	this := &OperationOverlayng_OverlayNGMixedPointsTest{}
 	this.jkind_ = 270
 	this.JSetSelf(this)
 	this.OperationOverlayng_OverlayNGMixedPointsTest_init(name)
 	return this
 }
-func (this *OperationOverlayng_OverlayNGMixedPointsTest) OperationOverlayng_OverlayNGMixedPointsTest_init(name *java.String) {
+func (this *OperationOverlayng_OverlayNGMixedPointsTest) OperationOverlayng_OverlayNGMixedPointsTest_init(name *javaruntime.String) {
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *OperationOverlayng_OverlayNGMixedPointsTest) TestSimpleLineIntersection() {

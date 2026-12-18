@@ -3,14 +3,14 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
 // org.locationtech.jts.coverage.VertexRingCounter
 type Coverage_VertexRingCounter struct {
 	jhash_          int32
-	vertexRingCount java.Map
+	vertexRingCount javaruntime.Map
 }
 
 func (this *Coverage_VertexRingCounter) JClass_Coverage_VertexRingCounter() *Coverage_VertexRingCounter {
@@ -38,21 +38,21 @@ func Coverage_VertexRingCounter_isInstance(o any) bool {
 	})
 	return ok
 }
-func Coverage_VertexRingCounter_new(vertexRingCount java.Map) *Coverage_VertexRingCounter {
+func Coverage_VertexRingCounter_new(vertexRingCount javaruntime.Map) *Coverage_VertexRingCounter {
 	this := &Coverage_VertexRingCounter{}
 	this.Coverage_VertexRingCounter_init(vertexRingCount)
 	return this
 }
-func (this *Coverage_VertexRingCounter) Coverage_VertexRingCounter_init(vertexRingCount java.Map) {
+func (this *Coverage_VertexRingCounter) Coverage_VertexRingCounter_init(vertexRingCount javaruntime.Map) {
 
 	this.vertexRingCount = vertexRingCount
 }
-func Coverage_VertexRingCounter_count(geoms []*Geom_Geometry) java.Map {
-	var vertexRingCount java.Map = java.AnyTo[java.Map](java.Ref(java.HashMap_new()))
+func Coverage_VertexRingCounter_count(geoms []*Geom_Geometry) javaruntime.Map {
+	var vertexRingCount javaruntime.Map = javaruntime.AnyTo[javaruntime.Map](javaruntime.Ref(javaruntime.HashMap_new()))
 	var counter *Coverage_VertexRingCounter = Coverage_VertexRingCounter_new(vertexRingCount)
 	for _, jv := range geoms {
 		var geom *Geom_Geometry = jv
-		geom.Apply_CoordinateSequenceFilter(java.AnyTo[Geom_CoordinateSequenceFilter](java.Ref(counter)))
+		geom.Apply_CoordinateSequenceFilter(javaruntime.AnyTo[Geom_CoordinateSequenceFilter](javaruntime.Ref(counter)))
 	}
 	return vertexRingCount
 }
@@ -61,7 +61,7 @@ func (this *Coverage_VertexRingCounter) Filter_CoordinateSequence_int(seq Geom_C
 		return
 	}
 	var v *Geom_Coordinate = seq.GetCoordinate_int(i)
-	java.Map_default_Compute_Object_BiFunction(this.vertexRingCount, Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(v))), java.BiFunctionFunc(func(jl0 any, jl1 any) any {
+	javaruntime.Map_default_Compute_Object_BiFunction(this.vertexRingCount, Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(v))), javaruntime.BiFunctionFunc(func(jl0 any, jl1 any) any {
 		var key *Geom_Coordinate = Geom_Coordinate_fromAny(jl0)
 		_ = key
 		var val any = jl1

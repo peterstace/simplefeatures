@@ -1,9 +1,10 @@
 /*
  * MathVectors prints test vectors for the Go implementation of
- * java.lang.Math and java.lang.StrictMath in internal/jts/java (math.go and
- * fdlibm.go). Regenerate the vectors from the repository root with:
+ * java.lang.Math and java.lang.StrictMath in internal/jts/javaruntime
+ * (math.go and fdlibm.go). Regenerate the vectors from the repository root
+ * with:
  *
- *   java internal/jts/tools/jdkvectors/MathVectors.java > internal/jts/java/testdata/math.txt
+ *   java internal/jts/tools/jdkvectors/MathVectors.java > internal/jts/javaruntime/testdata/math.txt
  *
  * An optional integer argument multiplies the number of random inputs per
  * function, for a more thorough local check against a temporary file; the

@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -50,7 +50,7 @@ func IndexChain_MonotoneChainOverlapAction_downcast(p *IndexChain_MonotoneChainO
 		return nil
 	}
 	if p.jkind_ < 116 || p.jkind_ > 119 {
-		panic(java.ClassCastError(IndexChain_MonotoneChainOverlapAction_toAny(p), "org.locationtech.jts.index.chain.MonotoneChainOverlapAction"))
+		panic(javaruntime.ClassCastError(IndexChain_MonotoneChainOverlapAction_toAny(p), "org.locationtech.jts.index.chain.MonotoneChainOverlapAction"))
 	}
 	return (*IndexChain_MonotoneChainOverlapAction)(unsafe.Pointer(p))
 }

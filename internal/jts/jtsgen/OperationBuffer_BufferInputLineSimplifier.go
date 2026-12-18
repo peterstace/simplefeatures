@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -66,7 +66,7 @@ func OperationBuffer_BufferInputLineSimplifier_isShallow(p0 *Geom_Coordinate, p1
 	return (dist < distanceTol)
 }
 func (this *OperationBuffer_BufferInputLineSimplifier) Simplify_double(distanceTol float64) []*Geom_Coordinate {
-	this.distanceTol = java.Math_abs_double(distanceTol)
+	this.distanceTol = javaruntime.Math_abs_double(distanceTol)
 	this.angleOrientation = int32(1)
 	if distanceTol < float64(int32(0)) {
 		this.angleOrientation = int32(-1)

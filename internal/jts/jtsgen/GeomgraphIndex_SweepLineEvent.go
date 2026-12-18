@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.geomgraph.index.SweepLineEvent
@@ -93,7 +93,7 @@ func (this *GeomgraphIndex_SweepLineEvent) IsSameLabel_SweepLineEvent(ev *Geomgr
 	if this.label == nil {
 		return false
 	}
-	return java.Same(this.label, ev.label)
+	return javaruntime.Same(this.label, ev.label)
 }
 func (this *GeomgraphIndex_SweepLineEvent) CompareTo_Object(o any) int32 {
 	var pe *GeomgraphIndex_SweepLineEvent = GeomgraphIndex_SweepLineEvent_fromAny(o)

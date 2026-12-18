@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.math.Plane3D
@@ -50,16 +50,16 @@ func (this *Math_Plane3D) Math_Plane3D_init(normal *Math_Vector3D, basePt *Geom_
 func (this *Math_Plane3D) OrientedDistance_Coordinate(p *Geom_Coordinate) float64 {
 	var pb *Math_Vector3D = Math_Vector3D_new_Coordinate_Coordinate(p, this.basePt)
 	var pbdDotNormal float64 = pb.Dot_Vector3D(this.normal)
-	if java.Double_isNaN(pbdDotNormal) {
-		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_258)))
+	if javaruntime.Double_isNaN(pbdDotNormal) {
+		panic(javaruntime.Ref(javaruntime.IllegalArgumentException_new_String(jlit_258)))
 	}
 	var d float64 = (pbdDotNormal / this.normal.Length())
 	return d
 }
 func (this *Math_Plane3D) ClosestAxisPlane() int32 {
-	var xmag float64 = java.Math_abs_double(this.normal.GetX())
-	var ymag float64 = java.Math_abs_double(this.normal.GetY())
-	var zmag float64 = java.Math_abs_double(this.normal.GetZ())
+	var xmag float64 = javaruntime.Math_abs_double(this.normal.GetX())
+	var ymag float64 = javaruntime.Math_abs_double(this.normal.GetY())
+	var zmag float64 = javaruntime.Math_abs_double(this.normal.GetZ())
 	if xmag > ymag {
 		if xmag > zmag {
 			return int32(2)

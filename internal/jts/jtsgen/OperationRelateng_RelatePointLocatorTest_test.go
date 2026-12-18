@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -12,7 +12,7 @@ import (
 // org.locationtech.jts.operation.relateng.RelatePointLocatorTest
 type OperationRelateng_RelatePointLocatorTest struct {
 	Testjts_GeometryTestCase
-	gcPLA *java.String
+	gcPLA *javaruntime.String
 }
 
 func (this *OperationRelateng_RelatePointLocatorTest) JClass_OperationRelateng_RelatePointLocatorTest() *OperationRelateng_RelatePointLocatorTest {
@@ -48,18 +48,18 @@ func OperationRelateng_RelatePointLocatorTest_downcast(p *Testjts_GeometryTestCa
 		return nil
 	}
 	if p.jkind_ < 300 || p.jkind_ > 300 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.relateng.RelatePointLocatorTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.relateng.RelatePointLocatorTest"))
 	}
 	return (*OperationRelateng_RelatePointLocatorTest)(unsafe.Pointer(p))
 }
-func OperationRelateng_RelatePointLocatorTest_new(name *java.String) *OperationRelateng_RelatePointLocatorTest {
+func OperationRelateng_RelatePointLocatorTest_new(name *javaruntime.String) *OperationRelateng_RelatePointLocatorTest {
 	this := &OperationRelateng_RelatePointLocatorTest{}
 	this.jkind_ = 300
 	this.JSetSelf(this)
 	this.OperationRelateng_RelatePointLocatorTest_init(name)
 	return this
 }
-func (this *OperationRelateng_RelatePointLocatorTest) OperationRelateng_RelatePointLocatorTest_init(name *java.String) {
+func (this *OperationRelateng_RelatePointLocatorTest) OperationRelateng_RelatePointLocatorTest_init(name *javaruntime.String) {
 	this.gcPLA = jlit_4736
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
@@ -95,24 +95,24 @@ func (this *OperationRelateng_RelatePointLocatorTest) TestLineNode() {
 	this.checkNodeLocation_String_double_double_int(this.gcPLA, float64(int32(3)), float64(int32(1)), int32(1))
 }
 func (this *OperationRelateng_RelatePointLocatorTest) TestLineEndInGCLA() {
-	var wkt *java.String = jlit_4737
+	var wkt *javaruntime.String = jlit_4737
 	this.checkLineEndDimLocation_String_double_double_int(wkt, float64(int32(5)), float64(int32(5)), int32(120))
 	this.checkLineEndDimLocation_String_double_double_int(wkt, float64(int32(12)), float64(int32(2)), int32(110))
 	this.checkLineEndDimLocation_String_double_double_int(wkt, float64(int32(12)), float64(int32(10)), int32(111))
 }
-func (this *OperationRelateng_RelatePointLocatorTest) checkDimLocation_String_double_double_int(wkt *java.String, x float64, y float64, expectedDimLoc int32) {
+func (this *OperationRelateng_RelatePointLocatorTest) checkDimLocation_String_double_double_int(wkt *javaruntime.String, x float64, y float64, expectedDimLoc int32) {
 	var geom *Geom_Geometry = this.Read_String(wkt)
 	var locator *OperationRelateng_RelatePointLocator = OperationRelateng_RelatePointLocator_new_Geometry(geom)
 	var actual int32 = locator.LocateWithDim_Coordinate(Geom_Coordinate_new_double_double(x, y))
 	junit.TestCase_assertEquals_int_int(expectedDimLoc, actual)
 }
-func (this *OperationRelateng_RelatePointLocatorTest) checkLineEndDimLocation_String_double_double_int(wkt *java.String, x float64, y float64, expectedDimLoc int32) {
+func (this *OperationRelateng_RelatePointLocatorTest) checkLineEndDimLocation_String_double_double_int(wkt *javaruntime.String, x float64, y float64, expectedDimLoc int32) {
 	var geom *Geom_Geometry = this.Read_String(wkt)
 	var locator *OperationRelateng_RelatePointLocator = OperationRelateng_RelatePointLocator_new_Geometry(geom)
 	var actual int32 = locator.LocateLineEndWithDim_Coordinate(Geom_Coordinate_new_double_double(x, y))
 	junit.TestCase_assertEquals_int_int(expectedDimLoc, actual)
 }
-func (this *OperationRelateng_RelatePointLocatorTest) checkNodeLocation_String_double_double_int(wkt *java.String, x float64, y float64, expectedLoc int32) {
+func (this *OperationRelateng_RelatePointLocatorTest) checkNodeLocation_String_double_double_int(wkt *javaruntime.String, x float64, y float64, expectedLoc int32) {
 	var geom *Geom_Geometry = this.Read_String(wkt)
 	var locator *OperationRelateng_RelatePointLocator = OperationRelateng_RelatePointLocator_new_Geometry(geom)
 	var actual int32 = locator.LocateNode_Coordinate_Geometry(Geom_Coordinate_new_double_double(x, y), nil)

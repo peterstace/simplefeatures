@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -50,18 +50,18 @@ func Geom_GeometryFactoryTest_downcast(p *Testjts_GeometryTestCase) *Geom_Geomet
 		return nil
 	}
 	if p.jkind_ < 237 || p.jkind_ > 237 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.geom.GeometryFactoryTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.geom.GeometryFactoryTest"))
 	}
 	return (*Geom_GeometryFactoryTest)(unsafe.Pointer(p))
 }
-func Geom_GeometryFactoryTest_new(name *java.String) *Geom_GeometryFactoryTest {
+func Geom_GeometryFactoryTest_new(name *javaruntime.String) *Geom_GeometryFactoryTest {
 	this := &Geom_GeometryFactoryTest{}
 	this.jkind_ = 237
 	this.JSetSelf(this)
 	this.Geom_GeometryFactoryTest_init(name)
 	return this
 }
-func (this *Geom_GeometryFactoryTest) Geom_GeometryFactoryTest_init(name *java.String) {
+func (this *Geom_GeometryFactoryTest) Geom_GeometryFactoryTest_init(name *javaruntime.String) {
 	this.precisionModel = Geom_PrecisionModel_new()
 	this.geometryFactory = Geom_GeometryFactory_new_PrecisionModel_int(this.precisionModel, int32(0))
 	this.reader = Io_WKTReader_new_GeometryFactory(this.geometryFactory)
@@ -86,20 +86,20 @@ func (this *Geom_GeometryFactoryTest) TestCreateGeometryEmpty() {
 	this.checkCreateGeometryExact_String(jlit_1412)
 }
 func (this *Geom_GeometryFactoryTest) TestCreateEmpty() {
-	this.checkEmpty_Geometry_Class(this.geometryFactory.CreateEmpty_int(int32(0)), java.ClassOf("org.locationtech.jts.geom.Point"))
-	this.checkEmpty_Geometry_Class(this.geometryFactory.CreateEmpty_int(int32(1)), java.ClassOf("org.locationtech.jts.geom.LineString"))
-	this.checkEmpty_Geometry_Class(this.geometryFactory.CreateEmpty_int(int32(2)), java.ClassOf("org.locationtech.jts.geom.Polygon"))
-	this.checkEmpty_Geometry_Class((*Geom_Geometry)(unsafe.Pointer(this.geometryFactory.CreatePoint())), java.ClassOf("org.locationtech.jts.geom.Point"))
-	this.checkEmpty_Geometry_Class((*Geom_Geometry)(unsafe.Pointer(this.geometryFactory.CreateLineString())), java.ClassOf("org.locationtech.jts.geom.LineString"))
-	this.checkEmpty_Geometry_Class((*Geom_Geometry)(unsafe.Pointer(this.geometryFactory.CreatePolygon())), java.ClassOf("org.locationtech.jts.geom.Polygon"))
-	this.checkEmpty_Geometry_Class((*Geom_Geometry)(unsafe.Pointer(this.geometryFactory.CreateMultiPoint())), java.ClassOf("org.locationtech.jts.geom.MultiPoint"))
-	this.checkEmpty_Geometry_Class((*Geom_Geometry)(unsafe.Pointer(this.geometryFactory.CreateMultiLineString())), java.ClassOf("org.locationtech.jts.geom.MultiLineString"))
-	this.checkEmpty_Geometry_Class((*Geom_Geometry)(unsafe.Pointer(this.geometryFactory.CreateMultiPolygon())), java.ClassOf("org.locationtech.jts.geom.MultiPolygon"))
-	this.checkEmpty_Geometry_Class((*Geom_Geometry)(unsafe.Pointer(this.geometryFactory.CreateGeometryCollection())), java.ClassOf("org.locationtech.jts.geom.GeometryCollection"))
+	this.checkEmpty_Geometry_Class(this.geometryFactory.CreateEmpty_int(int32(0)), javaruntime.ClassOf("org.locationtech.jts.geom.Point"))
+	this.checkEmpty_Geometry_Class(this.geometryFactory.CreateEmpty_int(int32(1)), javaruntime.ClassOf("org.locationtech.jts.geom.LineString"))
+	this.checkEmpty_Geometry_Class(this.geometryFactory.CreateEmpty_int(int32(2)), javaruntime.ClassOf("org.locationtech.jts.geom.Polygon"))
+	this.checkEmpty_Geometry_Class((*Geom_Geometry)(unsafe.Pointer(this.geometryFactory.CreatePoint())), javaruntime.ClassOf("org.locationtech.jts.geom.Point"))
+	this.checkEmpty_Geometry_Class((*Geom_Geometry)(unsafe.Pointer(this.geometryFactory.CreateLineString())), javaruntime.ClassOf("org.locationtech.jts.geom.LineString"))
+	this.checkEmpty_Geometry_Class((*Geom_Geometry)(unsafe.Pointer(this.geometryFactory.CreatePolygon())), javaruntime.ClassOf("org.locationtech.jts.geom.Polygon"))
+	this.checkEmpty_Geometry_Class((*Geom_Geometry)(unsafe.Pointer(this.geometryFactory.CreateMultiPoint())), javaruntime.ClassOf("org.locationtech.jts.geom.MultiPoint"))
+	this.checkEmpty_Geometry_Class((*Geom_Geometry)(unsafe.Pointer(this.geometryFactory.CreateMultiLineString())), javaruntime.ClassOf("org.locationtech.jts.geom.MultiLineString"))
+	this.checkEmpty_Geometry_Class((*Geom_Geometry)(unsafe.Pointer(this.geometryFactory.CreateMultiPolygon())), javaruntime.ClassOf("org.locationtech.jts.geom.MultiPolygon"))
+	this.checkEmpty_Geometry_Class((*Geom_Geometry)(unsafe.Pointer(this.geometryFactory.CreateGeometryCollection())), javaruntime.ClassOf("org.locationtech.jts.geom.GeometryCollection"))
 }
-func (this *Geom_GeometryFactoryTest) checkEmpty_Geometry_Class(geom *Geom_Geometry, clz *java.Class) {
+func (this *Geom_GeometryFactoryTest) checkEmpty_Geometry_Class(geom *Geom_Geometry, clz *javaruntime.Class) {
 	junit.TestCase_assertTrue_boolean(geom.IsEmpty())
-	junit.TestCase_assertTrue_boolean((java.ObjectImpl_GetClass(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(geom)))) == clz))
+	junit.TestCase_assertTrue_boolean((javaruntime.ObjectImpl_GetClass(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(geom)))) == clz))
 }
 func (this *Geom_GeometryFactoryTest) TestDeepCopy() {
 	var g *Geom_Point = Geom_Point_downcast((*Geom_Geometry)(unsafe.Pointer(this.Read_String(jlit_1707))))
@@ -108,7 +108,7 @@ func (this *Geom_GeometryFactoryTest) TestDeepCopy() {
 	junit.TestCase_assertTrue_boolean((!g.EqualsExact_Geometry(g2)))
 }
 func (this *Geom_GeometryFactoryTest) TestMultiPointCS() {
-	var gf *Geom_GeometryFactory = Geom_GeometryFactory_new_CoordinateSequenceFactory(java.AnyTo[Geom_CoordinateSequenceFactory](java.Ref(GeomImpl_PackedCoordinateSequenceFactory_new())))
+	var gf *Geom_GeometryFactory = Geom_GeometryFactory_new_CoordinateSequenceFactory(javaruntime.AnyTo[Geom_CoordinateSequenceFactory](javaruntime.Ref(GeomImpl_PackedCoordinateSequenceFactory_new())))
 	var mpSeq Geom_CoordinateSequence = gf.GetCoordinateSequenceFactory().Create_int_int(int32(1), int32(4))
 	mpSeq.SetOrdinate_int_int_double(int32(0), int32(0), float64(int32(50)))
 	mpSeq.SetOrdinate_int_int_double(int32(0), int32(1), float64(int32(-2)))
@@ -125,7 +125,7 @@ func (this *Geom_GeometryFactoryTest) TestMultiPointCS() {
 	}
 }
 func (this *Geom_GeometryFactoryTest) TestCopyGeometryWithNonDefaultDimension() {
-	var gf *Geom_GeometryFactory = Geom_GeometryFactory_new_CoordinateSequenceFactory(java.AnyTo[Geom_CoordinateSequenceFactory](java.Ref(GeomImpl_CoordinateArraySequenceFactory_instance())))
+	var gf *Geom_GeometryFactory = Geom_GeometryFactory_new_CoordinateSequenceFactory(javaruntime.AnyTo[Geom_CoordinateSequenceFactory](javaruntime.Ref(GeomImpl_CoordinateArraySequenceFactory_instance())))
 	var mpSeq Geom_CoordinateSequence = gf.GetCoordinateSequenceFactory().Create_int_int(int32(1), int32(2))
 	mpSeq.SetOrdinate_int_int_double(int32(0), int32(0), float64(int32(50)))
 	mpSeq.SetOrdinate_int_int_double(int32(0), int32(1), float64(int32(-2)))
@@ -135,7 +135,7 @@ func (this *Geom_GeometryFactoryTest) TestCopyGeometryWithNonDefaultDimension() 
 	var g2 *Geom_Point = Geom_Point_downcast((*Geom_Geometry)(unsafe.Pointer(this.geometryFactory.CreateGeometry_Geometry((*Geom_Geometry)(unsafe.Pointer(g))))))
 	junit.TestCase_assertEquals_int_int(int32(2), g2.GetCoordinateSequence().GetDimension())
 }
-func (this *Geom_GeometryFactoryTest) checkCreateGeometryExact_String(wkt *java.String) {
+func (this *Geom_GeometryFactoryTest) checkCreateGeometryExact_String(wkt *javaruntime.String) {
 	var g *Geom_Geometry = this.Read_String(wkt)
 	var g2 *Geom_Geometry = this.geometryFactory.CreateGeometry_Geometry(g)
 	junit.TestCase_assertTrue_boolean(g.EqualsExact_Geometry(g2))

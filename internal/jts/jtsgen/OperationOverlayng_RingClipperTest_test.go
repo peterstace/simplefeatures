@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -47,18 +47,18 @@ func OperationOverlayng_RingClipperTest_downcast(p *Testjts_GeometryTestCase) *O
 		return nil
 	}
 	if p.jkind_ < 285 || p.jkind_ > 285 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.overlayng.RingClipperTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.overlayng.RingClipperTest"))
 	}
 	return (*OperationOverlayng_RingClipperTest)(unsafe.Pointer(p))
 }
-func OperationOverlayng_RingClipperTest_new(name *java.String) *OperationOverlayng_RingClipperTest {
+func OperationOverlayng_RingClipperTest_new(name *javaruntime.String) *OperationOverlayng_RingClipperTest {
 	this := &OperationOverlayng_RingClipperTest{}
 	this.jkind_ = 285
 	this.JSetSelf(this)
 	this.OperationOverlayng_RingClipperTest_init(name)
 	return this
 }
-func (this *OperationOverlayng_RingClipperTest) OperationOverlayng_RingClipperTest_init(name *java.String) {
+func (this *OperationOverlayng_RingClipperTest) OperationOverlayng_RingClipperTest_init(name *javaruntime.String) {
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *OperationOverlayng_RingClipperTest) TestEmptyEnv() {
@@ -85,12 +85,12 @@ func (this *OperationOverlayng_RingClipperTest) TestWrapAllSides() {
 func (this *OperationOverlayng_RingClipperTest) TestWrapOverlap() {
 	this.checkClip_String_Envelope_String(jlit_4247, Geom_Envelope_new_double_double_double_double(float64(int32(50)), float64(int32(100)), float64(int32(50)), float64(int32(100))), jlit_4248)
 }
-func (this *OperationOverlayng_RingClipperTest) checkClip_String_String_String(wkt *java.String, wktBox *java.String, wktExpected *java.String) {
+func (this *OperationOverlayng_RingClipperTest) checkClip_String_String_String(wkt *javaruntime.String, wktBox *javaruntime.String, wktExpected *javaruntime.String) {
 	var box *Geom_Geometry = this.Read_String(wktBox)
 	var clipEnv *Geom_Envelope = box.GetEnvelopeInternal()
 	this.checkClip_String_Envelope_String(wkt, clipEnv, wktExpected)
 }
-func (this *OperationOverlayng_RingClipperTest) checkClip_String_Envelope_String(wkt *java.String, clipEnv *Geom_Envelope, wktExpected *java.String) {
+func (this *OperationOverlayng_RingClipperTest) checkClip_String_Envelope_String(wkt *javaruntime.String, clipEnv *Geom_Envelope, wktExpected *javaruntime.String) {
 	var line *Geom_Geometry = this.Read_String(wkt)
 	var expected *Geom_Geometry = this.Read_String(wktExpected)
 	var clipper *OperationOverlayng_RingClipper = OperationOverlayng_RingClipper_new(clipEnv)

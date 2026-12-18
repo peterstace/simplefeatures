@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"sync/atomic"
 )
 
@@ -100,7 +100,7 @@ func (this *IndexChain_MonotoneChain) GetCoordinates() []*Geom_Coordinate {
 	{
 		var i int32 = this.start
 		for ; i <= this.end; i++ {
-			coord[java.PostInc(&index)] = this.pts[i]
+			coord[javaruntime.PostInc(&index)] = this.pts[i]
 		}
 	}
 	return coord
@@ -166,20 +166,20 @@ func (this *IndexChain_MonotoneChain) overlaps_int_int_MonotoneChain_int_int_dou
 	return Geom_Envelope_intersects_Coordinate_Coordinate_Coordinate_Coordinate(this.pts[start0], this.pts[end0], mc.pts[start1], mc.pts[end1])
 }
 func (this *IndexChain_MonotoneChain) overlaps_Coordinate_Coordinate_Coordinate_Coordinate_double(p1 *Geom_Coordinate, p2 *Geom_Coordinate, q1 *Geom_Coordinate, q2 *Geom_Coordinate, overlapTolerance float64) bool {
-	var minq float64 = java.Math_min_double_double(q1.x, q2.x)
-	var maxq float64 = java.Math_max_double_double(q1.x, q2.x)
-	var minp float64 = java.Math_min_double_double(p1.x, p2.x)
-	var maxp float64 = java.Math_max_double_double(p1.x, p2.x)
+	var minq float64 = javaruntime.Math_min_double_double(q1.x, q2.x)
+	var maxq float64 = javaruntime.Math_max_double_double(q1.x, q2.x)
+	var minp float64 = javaruntime.Math_min_double_double(p1.x, p2.x)
+	var maxp float64 = javaruntime.Math_max_double_double(p1.x, p2.x)
 	if minp > (maxq + overlapTolerance) {
 		return false
 	}
 	if maxp < (minq - overlapTolerance) {
 		return false
 	}
-	minq = java.Math_min_double_double(q1.y, q2.y)
-	maxq = java.Math_max_double_double(q1.y, q2.y)
-	minp = java.Math_min_double_double(p1.y, p2.y)
-	maxp = java.Math_max_double_double(p1.y, p2.y)
+	minq = javaruntime.Math_min_double_double(q1.y, q2.y)
+	maxq = javaruntime.Math_max_double_double(q1.y, q2.y)
+	minp = javaruntime.Math_min_double_double(p1.y, p2.y)
+	maxp = javaruntime.Math_max_double_double(p1.y, p2.y)
 	if minp > (maxq + overlapTolerance) {
 		return false
 	}

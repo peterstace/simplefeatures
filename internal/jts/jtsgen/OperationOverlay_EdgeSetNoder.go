@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -11,7 +11,7 @@ import (
 type OperationOverlay_EdgeSetNoder struct {
 	jhash_     int32
 	li         *Algorithm_LineIntersector
-	inputEdges java.List
+	inputEdges javaruntime.List
 }
 
 func (this *OperationOverlay_EdgeSetNoder) JClass_OperationOverlay_EdgeSetNoder() *OperationOverlay_EdgeSetNoder {
@@ -45,20 +45,20 @@ func OperationOverlay_EdgeSetNoder_new(li *Algorithm_LineIntersector) *Operation
 	return this
 }
 func (this *OperationOverlay_EdgeSetNoder) OperationOverlay_EdgeSetNoder_init(li *Algorithm_LineIntersector) {
-	this.inputEdges = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	this.inputEdges = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 
 	this.li = li
 }
-func (this *OperationOverlay_EdgeSetNoder) AddEdges_List(edges java.List) {
-	this.inputEdges.AddAll_Collection(java.AnyTo[java.Collection](edges))
+func (this *OperationOverlay_EdgeSetNoder) AddEdges_List(edges javaruntime.List) {
+	this.inputEdges.AddAll_Collection(javaruntime.AnyTo[javaruntime.Collection](edges))
 }
-func (this *OperationOverlay_EdgeSetNoder) GetNodedEdges() java.List {
+func (this *OperationOverlay_EdgeSetNoder) GetNodedEdges() javaruntime.List {
 	var esi *GeomgraphIndex_EdgeSetIntersector = (*GeomgraphIndex_EdgeSetIntersector)(unsafe.Pointer(GeomgraphIndex_SimpleMCSweepLineIntersector_new()))
 	var si *GeomgraphIndex_SegmentIntersector = GeomgraphIndex_SegmentIntersector_new(this.li, true, false)
 	esi.ComputeIntersections_List_SegmentIntersector_boolean(this.inputEdges, si, true)
-	var splitEdges java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	var splitEdges javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	{
-		var i java.Iterator = this.inputEdges.Iterator()
+		var i javaruntime.Iterator = this.inputEdges.Iterator()
 		for i.HasNext() {
 			var e *Geomgraph_Edge = Geomgraph_Edge_fromAny(i.Next())
 			e.GetEdgeIntersectionList().AddSplitEdges_List(splitEdges)

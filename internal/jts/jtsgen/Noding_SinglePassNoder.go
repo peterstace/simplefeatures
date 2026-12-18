@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -43,7 +43,7 @@ func Noding_SinglePassNoder_downcast(p *Noding_SinglePassNoder) *Noding_SinglePa
 		return nil
 	}
 	if p.jkind_ < 143 || p.jkind_ > 145 {
-		panic(java.ClassCastError(Noding_SinglePassNoder_toAny(p), "org.locationtech.jts.noding.SinglePassNoder"))
+		panic(javaruntime.ClassCastError(Noding_SinglePassNoder_toAny(p), "org.locationtech.jts.noding.SinglePassNoder"))
 	}
 	return (*Noding_SinglePassNoder)(unsafe.Pointer(p))
 }
@@ -70,7 +70,7 @@ func (this *Noding_SinglePassNoder) Noding_SinglePassNoder_init_SegmentIntersect
 func (this *Noding_SinglePassNoder) SetSegmentIntersector_SegmentIntersector(segInt Noding_SegmentIntersector) {
 	this.segInt = segInt
 }
-func (this *Noding_SinglePassNoder) ComputeNodes_Collection(a0 java.Collection) {
+func (this *Noding_SinglePassNoder) ComputeNodes_Collection(a0 javaruntime.Collection) {
 	switch this.jkind_ {
 	case 144:
 		(*Noding_MCIndexNoder)(unsafe.Pointer(this)).ComputeNodes_Collection_impl(a0)
@@ -79,15 +79,15 @@ func (this *Noding_SinglePassNoder) ComputeNodes_Collection(a0 java.Collection) 
 		(*Noding_SimpleNoder)(unsafe.Pointer(this)).ComputeNodes_Collection_impl(a0)
 		return
 	}
-	panic(java.AbstractMethodError("org.locationtech.jts.noding.SinglePassNoder.ComputeNodes_Collection"))
+	panic(javaruntime.AbstractMethodError("org.locationtech.jts.noding.SinglePassNoder.ComputeNodes_Collection"))
 }
-func (this *Noding_SinglePassNoder) GetNodedSubstrings() java.Collection {
+func (this *Noding_SinglePassNoder) GetNodedSubstrings() javaruntime.Collection {
 	switch this.jkind_ {
 	case 144:
 		return (*Noding_MCIndexNoder)(unsafe.Pointer(this)).GetNodedSubstrings_impl()
 	case 145:
 		return (*Noding_SimpleNoder)(unsafe.Pointer(this)).GetNodedSubstrings_impl()
 	}
-	panic(java.AbstractMethodError("org.locationtech.jts.noding.SinglePassNoder.GetNodedSubstrings"))
+	panic(javaruntime.AbstractMethodError("org.locationtech.jts.noding.SinglePassNoder.GetNodedSubstrings"))
 }
 func (this *Noding_SinglePassNoder) JIface_Noding_Noder() {}

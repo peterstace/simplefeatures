@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -45,27 +45,27 @@ func Noding_SegmentStringUtil_new() *Noding_SegmentStringUtil {
 func (this *Noding_SegmentStringUtil) Noding_SegmentStringUtil_init() {
 
 }
-func Noding_SegmentStringUtil_extractSegmentStrings(geom *Geom_Geometry) java.List {
+func Noding_SegmentStringUtil_extractSegmentStrings(geom *Geom_Geometry) javaruntime.List {
 	return Noding_SegmentStringUtil_extractNodedSegmentStrings(geom)
 }
-func Noding_SegmentStringUtil_extractNodedSegmentStrings(geom *Geom_Geometry) java.List {
-	var segStr java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
-	var lines java.List = GeomUtil_LinearComponentExtracter_getLines_Geometry(geom)
+func Noding_SegmentStringUtil_extractNodedSegmentStrings(geom *Geom_Geometry) javaruntime.List {
+	var segStr javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
+	var lines javaruntime.List = GeomUtil_LinearComponentExtracter_getLines_Geometry(geom)
 	{
-		var i java.Iterator = lines.Iterator()
+		var i javaruntime.Iterator = lines.Iterator()
 		for i.HasNext() {
 			var line *Geom_LineString = Geom_LineString_fromAny(i.Next())
 			var pts []*Geom_Coordinate = line.GetCoordinates_impl()
-			segStr.Add_Object(java.Ref(Noding_NodedSegmentString_new_CoordinateArr_Object(pts, Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(geom))))))
+			segStr.Add_Object(javaruntime.Ref(Noding_NodedSegmentString_new_CoordinateArr_Object(pts, Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(geom))))))
 		}
 	}
 	return segStr
 }
-func Noding_SegmentStringUtil_extractBasicSegmentStrings(geom *Geom_Geometry) java.List {
-	var segStr java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
-	var lines java.List = GeomUtil_LinearComponentExtracter_getLines_Geometry(geom)
+func Noding_SegmentStringUtil_extractBasicSegmentStrings(geom *Geom_Geometry) javaruntime.List {
+	var segStr javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
+	var lines javaruntime.List = GeomUtil_LinearComponentExtracter_getLines_Geometry(geom)
 	{
-		var i java.Iterator = lines.Iterator()
+		var i javaruntime.Iterator = lines.Iterator()
 		for i.HasNext() {
 			var line *Geom_LineString = Geom_LineString_fromAny(i.Next())
 			var pts []*Geom_Coordinate = line.GetCoordinates_impl()
@@ -74,15 +74,15 @@ func Noding_SegmentStringUtil_extractBasicSegmentStrings(geom *Geom_Geometry) ja
 	}
 	return segStr
 }
-func Noding_SegmentStringUtil_toGeometry(segStrings java.Collection, geomFact *Geom_GeometryFactory) *Geom_Geometry {
+func Noding_SegmentStringUtil_toGeometry(segStrings javaruntime.Collection, geomFact *Geom_GeometryFactory) *Geom_Geometry {
 	var lines []*Geom_LineString = make([]*Geom_LineString, segStrings.Size())
 	var index int32 = int32(0)
 	{
-		var i java.Iterator = segStrings.Iterator()
+		var i javaruntime.Iterator = segStrings.Iterator()
 		for i.HasNext() {
-			var ss Noding_SegmentString = java.AnyTo[Noding_SegmentString](i.Next())
+			var ss Noding_SegmentString = javaruntime.AnyTo[Noding_SegmentString](i.Next())
 			var line *Geom_LineString = geomFact.CreateLineString_CoordinateArr(ss.GetCoordinates())
-			lines[java.PostInc(&index)] = line
+			lines[javaruntime.PostInc(&index)] = line
 		}
 	}
 	if int32(len(lines)) == int32(1) {
@@ -90,13 +90,13 @@ func Noding_SegmentStringUtil_toGeometry(segStrings java.Collection, geomFact *G
 	}
 	return (*Geom_Geometry)(unsafe.Pointer(geomFact.CreateMultiLineString_LineStringArr(lines)))
 }
-func Noding_SegmentStringUtil_toString(segStrings java.List) *java.String {
-	var buf *java.StringBuffer = java.StringBuffer_new()
+func Noding_SegmentStringUtil_toString(segStrings javaruntime.List) *javaruntime.String {
+	var buf *javaruntime.StringBuffer = javaruntime.StringBuffer_new()
 	{
-		var i java.Iterator = segStrings.Iterator()
+		var i javaruntime.Iterator = segStrings.Iterator()
 		for i.HasNext() {
-			var segStr Noding_SegmentString = java.AnyTo[Noding_SegmentString](i.Next())
-			buf.Append_String(java.Object_ToString(segStr))
+			var segStr Noding_SegmentString = javaruntime.AnyTo[Noding_SegmentString](i.Next())
+			buf.Append_String(javaruntime.Object_ToString(segStr))
 			buf.Append_String(jlit_52)
 		}
 	}

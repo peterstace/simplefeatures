@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -15,9 +15,9 @@ type OperationOverlay_OverlayOp struct {
 	resultGeom      *Geom_Geometry
 	graph           *Geomgraph_PlanarGraph
 	edgeList        *Geomgraph_EdgeList
-	resultPolyList  java.List
-	resultLineList  java.List
-	resultPointList java.List
+	resultPolyList  javaruntime.List
+	resultLineList  javaruntime.List
+	resultPointList javaruntime.List
 }
 
 func (this *OperationOverlay_OverlayOp) JClass_OperationOverlay_OverlayOp() *OperationOverlay_OverlayOp {
@@ -54,7 +54,7 @@ func OperationOverlay_OverlayOp_downcast(p *Operation_GeometryGraphOperation) *O
 		return nil
 	}
 	if p.jkind_ < 167 || p.jkind_ > 167 {
-		panic(java.ClassCastError(Operation_GeometryGraphOperation_toAny(p), "org.locationtech.jts.operation.overlay.OverlayOp"))
+		panic(javaruntime.ClassCastError(Operation_GeometryGraphOperation_toAny(p), "org.locationtech.jts.operation.overlay.OverlayOp"))
 	}
 	return (*OperationOverlay_OverlayOp)(unsafe.Pointer(p))
 }
@@ -73,9 +73,9 @@ func OperationOverlay_OverlayOp_new(g0 *Geom_Geometry, g1 *Geom_Geometry) *Opera
 func (this *OperationOverlay_OverlayOp) OperationOverlay_OverlayOp_init(g0 *Geom_Geometry, g1 *Geom_Geometry) {
 	this.ptLocator = Algorithm_PointLocator_new()
 	this.edgeList = Geomgraph_EdgeList_new()
-	this.resultPolyList = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
-	this.resultLineList = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
-	this.resultPointList = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	this.resultPolyList = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
+	this.resultLineList = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
+	this.resultPointList = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	this.Operation_GeometryGraphOperation.Operation_GeometryGraphOperation_init_Geometry_Geometry(g0, g1)
 	this.graph = Geomgraph_PlanarGraph_new_NodeFactory((*Geomgraph_NodeFactory)(unsafe.Pointer(OperationOverlay_OverlayNodeFactory_new())))
 	this.geomFact = g0.GetFactory()
@@ -115,7 +115,7 @@ func OperationOverlay_OverlayOp_createEmptyResult(overlayOpCode int32, a *Geom_G
 	var result *Geom_Geometry = nil
 	_ = result
 	var resultDim int32 = OperationOverlay_OverlayOp_resultDimension(overlayOpCode, a, b)
-	return java.Assign(&result, geomFact.CreateEmpty_int(resultDim))
+	return javaruntime.Assign(&result, geomFact.CreateEmpty_int(resultDim))
 }
 func OperationOverlay_OverlayOp_resultDimension(opCode int32, g0 *Geom_Geometry, g1 *Geom_Geometry) int32 {
 	var dim0 int32 = g0.GetDimension()
@@ -124,13 +124,13 @@ func OperationOverlay_OverlayOp_resultDimension(opCode int32, g0 *Geom_Geometry,
 	{
 		switch opCode {
 		case int32(1):
-			resultDimension = java.Math_min_int_int(dim0, dim1)
+			resultDimension = javaruntime.Math_min_int_int(dim0, dim1)
 		case int32(2):
-			resultDimension = java.Math_max_int_int(dim0, dim1)
+			resultDimension = javaruntime.Math_max_int_int(dim0, dim1)
 		case int32(3):
 			resultDimension = dim0
 		case int32(4):
-			resultDimension = java.Math_max_int_int(dim0, dim1)
+			resultDimension = javaruntime.Math_max_int_int(dim0, dim1)
 		}
 	}
 	return resultDimension
@@ -148,15 +148,15 @@ func (this *OperationOverlay_OverlayOp) computeOverlay_int(opCode int32) {
 	this.arg[int32(0)].ComputeSelfNodes_LineIntersector_boolean(this.li, false)
 	this.arg[int32(1)].ComputeSelfNodes_LineIntersector_boolean(this.li, false)
 	this.arg[int32(0)].ComputeEdgeIntersections_GeometryGraph_LineIntersector_boolean(this.arg[int32(1)], this.li, true)
-	var baseSplitEdges java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	var baseSplitEdges javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	this.arg[int32(0)].ComputeSplitEdges_List(baseSplitEdges)
 	this.arg[int32(1)].ComputeSplitEdges_List(baseSplitEdges)
-	var splitEdges java.List = baseSplitEdges
+	var splitEdges javaruntime.List = baseSplitEdges
 	_ = splitEdges
 	this.insertUniqueEdges_List(baseSplitEdges)
 	this.computeLabelsFromDepths()
 	this.replaceCollapsedEdges()
-	Geomgraph_EdgeNodingValidator_checkValid(java.AnyTo[java.Collection](this.edgeList.GetEdges()))
+	Geomgraph_EdgeNodingValidator_checkValid(javaruntime.AnyTo[javaruntime.Collection](this.edgeList.GetEdges()))
 	this.graph.AddEdges_List(this.edgeList.GetEdges())
 	this.computeLabelling()
 	this.labelIncompleteNodes()
@@ -171,9 +171,9 @@ func (this *OperationOverlay_OverlayOp) computeOverlay_int(opCode int32) {
 	this.resultPointList = pointBuilder.Build_int(opCode)
 	this.resultGeom = this.computeGeometry_List_List_List_int(this.resultPointList, this.resultLineList, this.resultPolyList, opCode)
 }
-func (this *OperationOverlay_OverlayOp) insertUniqueEdges_List(edges java.List) {
+func (this *OperationOverlay_OverlayOp) insertUniqueEdges_List(edges javaruntime.List) {
 	{
-		var i java.Iterator = edges.Iterator()
+		var i javaruntime.Iterator = edges.Iterator()
 		for i.HasNext() {
 			var e *Geomgraph_Edge = Geomgraph_Edge_fromAny(i.Next())
 			this.InsertUniqueEdge_Edge(e)
@@ -201,7 +201,7 @@ func (this *OperationOverlay_OverlayOp) InsertUniqueEdge_Edge(e *Geomgraph_Edge)
 }
 func (this *OperationOverlay_OverlayOp) computeLabelsFromDepths() {
 	{
-		var it java.Iterator = this.edgeList.Iterator()
+		var it javaruntime.Iterator = this.edgeList.Iterator()
 		for it.HasNext() {
 			var e *Geomgraph_Edge = Geomgraph_Edge_fromAny(it.Next())
 			var lbl *Geomgraph_Label = e.GetLabel()
@@ -228,9 +228,9 @@ func (this *OperationOverlay_OverlayOp) computeLabelsFromDepths() {
 	}
 }
 func (this *OperationOverlay_OverlayOp) replaceCollapsedEdges() {
-	var newEdges java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	var newEdges javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	{
-		var it java.Iterator = this.edgeList.Iterator()
+		var it javaruntime.Iterator = this.edgeList.Iterator()
 		for it.HasNext() {
 			var e *Geomgraph_Edge = Geomgraph_Edge_fromAny(it.Next())
 			if e.IsCollapsed() {
@@ -239,11 +239,11 @@ func (this *OperationOverlay_OverlayOp) replaceCollapsedEdges() {
 			}
 		}
 	}
-	this.edgeList.AddAll_Collection(java.AnyTo[java.Collection](newEdges))
+	this.edgeList.AddAll_Collection(javaruntime.AnyTo[javaruntime.Collection](newEdges))
 }
 func (this *OperationOverlay_OverlayOp) copyPoints_int(argIndex int32) {
 	{
-		var i java.Iterator = this.arg[argIndex].GetNodeIterator()
+		var i javaruntime.Iterator = this.arg[argIndex].GetNodeIterator()
 		for i.HasNext() {
 			var graphNode *Geomgraph_Node = Geomgraph_Node_fromAny(i.Next())
 			var newNode *Geomgraph_Node = this.graph.AddNode_Coordinate(graphNode.GetCoordinate_impl())
@@ -253,7 +253,7 @@ func (this *OperationOverlay_OverlayOp) copyPoints_int(argIndex int32) {
 }
 func (this *OperationOverlay_OverlayOp) computeLabelling() {
 	{
-		var nodeit java.Iterator = this.graph.GetNodes().Iterator()
+		var nodeit javaruntime.Iterator = this.graph.GetNodes().Iterator()
 		for nodeit.HasNext() {
 			var node *Geomgraph_Node = Geomgraph_Node_fromAny(nodeit.Next())
 			node.GetEdges().ComputeLabelling_GeometryGraphArr(this.arg)
@@ -264,7 +264,7 @@ func (this *OperationOverlay_OverlayOp) computeLabelling() {
 }
 func (this *OperationOverlay_OverlayOp) mergeSymLabels() {
 	{
-		var nodeit java.Iterator = this.graph.GetNodes().Iterator()
+		var nodeit javaruntime.Iterator = this.graph.GetNodes().Iterator()
 		for nodeit.HasNext() {
 			var node *Geomgraph_Node = Geomgraph_Node_fromAny(nodeit.Next())
 			(Geomgraph_DirectedEdgeStar_downcast((*Geomgraph_EdgeEndStar)(unsafe.Pointer(node.GetEdges())))).MergeSymLabels()
@@ -273,7 +273,7 @@ func (this *OperationOverlay_OverlayOp) mergeSymLabels() {
 }
 func (this *OperationOverlay_OverlayOp) updateNodeLabelling() {
 	{
-		var nodeit java.Iterator = this.graph.GetNodes().Iterator()
+		var nodeit javaruntime.Iterator = this.graph.GetNodes().Iterator()
 		for nodeit.HasNext() {
 			var node *Geomgraph_Node = Geomgraph_Node_fromAny(nodeit.Next())
 			var lbl *Geomgraph_Label = (Geomgraph_DirectedEdgeStar_downcast((*Geomgraph_EdgeEndStar)(unsafe.Pointer(node.GetEdges())))).GetLabel()
@@ -283,7 +283,7 @@ func (this *OperationOverlay_OverlayOp) updateNodeLabelling() {
 }
 func (this *OperationOverlay_OverlayOp) labelIncompleteNodes() {
 	{
-		var ni java.Iterator = this.graph.GetNodes().Iterator()
+		var ni javaruntime.Iterator = this.graph.GetNodes().Iterator()
 		for ni.HasNext() {
 			var n *Geomgraph_Node = Geomgraph_Node_fromAny(ni.Next())
 			var label *Geomgraph_Label = n.GetLabel()
@@ -304,7 +304,7 @@ func (this *OperationOverlay_OverlayOp) labelIncompleteNode_Node_int(n *Geomgrap
 }
 func (this *OperationOverlay_OverlayOp) findResultAreaEdges_int(opCode int32) {
 	{
-		var it java.Iterator = this.graph.GetEdgeEnds().Iterator()
+		var it javaruntime.Iterator = this.graph.GetEdgeEnds().Iterator()
 		for it.HasNext() {
 			var de *Geomgraph_DirectedEdge = Geomgraph_DirectedEdge_fromAny(it.Next())
 			var label *Geomgraph_Label = de.GetLabel_impl()
@@ -316,7 +316,7 @@ func (this *OperationOverlay_OverlayOp) findResultAreaEdges_int(opCode int32) {
 }
 func (this *OperationOverlay_OverlayOp) cancelDuplicateResultEdges() {
 	{
-		var it java.Iterator = this.graph.GetEdgeEnds().Iterator()
+		var it javaruntime.Iterator = this.graph.GetEdgeEnds().Iterator()
 		for it.HasNext() {
 			var de *Geomgraph_DirectedEdge = Geomgraph_DirectedEdge_fromAny(it.Next())
 			var sym *Geomgraph_DirectedEdge = de.GetSym()
@@ -342,9 +342,9 @@ func (this *OperationOverlay_OverlayOp) IsCoveredByA_Coordinate(coord *Geom_Coor
 	}
 	return false
 }
-func (this *OperationOverlay_OverlayOp) isCovered_Coordinate_List(coord *Geom_Coordinate, geomList java.List) bool {
+func (this *OperationOverlay_OverlayOp) isCovered_Coordinate_List(coord *Geom_Coordinate, geomList javaruntime.List) bool {
 	{
-		var it java.Iterator = geomList.Iterator()
+		var it javaruntime.Iterator = geomList.Iterator()
 		for it.HasNext() {
 			var geom *Geom_Geometry = Geom_Geometry_fromAny(it.Next())
 			var loc int32 = this.ptLocator.Locate_Coordinate_Geometry(coord, geom)
@@ -355,13 +355,13 @@ func (this *OperationOverlay_OverlayOp) isCovered_Coordinate_List(coord *Geom_Co
 	}
 	return false
 }
-func (this *OperationOverlay_OverlayOp) computeGeometry_List_List_List_int(resultPointList java.List, resultLineList java.List, resultPolyList java.List, opcode int32) *Geom_Geometry {
-	var geomList java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
-	geomList.AddAll_Collection(java.AnyTo[java.Collection](resultPointList))
-	geomList.AddAll_Collection(java.AnyTo[java.Collection](resultLineList))
-	geomList.AddAll_Collection(java.AnyTo[java.Collection](resultPolyList))
+func (this *OperationOverlay_OverlayOp) computeGeometry_List_List_List_int(resultPointList javaruntime.List, resultLineList javaruntime.List, resultPolyList javaruntime.List, opcode int32) *Geom_Geometry {
+	var geomList javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
+	geomList.AddAll_Collection(javaruntime.AnyTo[javaruntime.Collection](resultPointList))
+	geomList.AddAll_Collection(javaruntime.AnyTo[javaruntime.Collection](resultLineList))
+	geomList.AddAll_Collection(javaruntime.AnyTo[javaruntime.Collection](resultPolyList))
 	if geomList.IsEmpty() {
 		return OperationOverlay_OverlayOp_createEmptyResult(opcode, this.arg[int32(0)].GetGeometry(), this.arg[int32(1)].GetGeometry(), this.geomFact)
 	}
-	return this.geomFact.BuildGeometry_Collection(java.AnyTo[java.Collection](geomList))
+	return this.geomFact.BuildGeometry_Collection(javaruntime.AnyTo[javaruntime.Collection](geomList))
 }

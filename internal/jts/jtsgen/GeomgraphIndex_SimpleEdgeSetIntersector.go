@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -47,7 +47,7 @@ func GeomgraphIndex_SimpleEdgeSetIntersector_downcast(p *GeomgraphIndex_EdgeSetI
 		return nil
 	}
 	if p.jkind_ < 89 || p.jkind_ > 89 {
-		panic(java.ClassCastError(GeomgraphIndex_EdgeSetIntersector_toAny(p), "org.locationtech.jts.geomgraph.index.SimpleEdgeSetIntersector"))
+		panic(javaruntime.ClassCastError(GeomgraphIndex_EdgeSetIntersector_toAny(p), "org.locationtech.jts.geomgraph.index.SimpleEdgeSetIntersector"))
 	}
 	return (*GeomgraphIndex_SimpleEdgeSetIntersector)(unsafe.Pointer(p))
 }
@@ -60,14 +60,14 @@ func GeomgraphIndex_SimpleEdgeSetIntersector_new() *GeomgraphIndex_SimpleEdgeSet
 func (this *GeomgraphIndex_SimpleEdgeSetIntersector) GeomgraphIndex_SimpleEdgeSetIntersector_init() {
 	this.GeomgraphIndex_EdgeSetIntersector.GeomgraphIndex_EdgeSetIntersector_init()
 }
-func (this *GeomgraphIndex_SimpleEdgeSetIntersector) ComputeIntersections_List_SegmentIntersector_boolean_impl(edges java.List, si *GeomgraphIndex_SegmentIntersector, testAllSegments bool) {
+func (this *GeomgraphIndex_SimpleEdgeSetIntersector) ComputeIntersections_List_SegmentIntersector_boolean_impl(edges javaruntime.List, si *GeomgraphIndex_SegmentIntersector, testAllSegments bool) {
 	this.nOverlaps = int32(0)
 	{
-		var i0 java.Iterator = edges.Iterator()
+		var i0 javaruntime.Iterator = edges.Iterator()
 		for i0.HasNext() {
 			var edge0 *Geomgraph_Edge = Geomgraph_Edge_fromAny(i0.Next())
 			{
-				var i1 java.Iterator = edges.Iterator()
+				var i1 javaruntime.Iterator = edges.Iterator()
 				for i1.HasNext() {
 					var edge1 *Geomgraph_Edge = Geomgraph_Edge_fromAny(i1.Next())
 					if testAllSegments || (unsafe.Pointer(edge0) != unsafe.Pointer(edge1)) {
@@ -78,14 +78,14 @@ func (this *GeomgraphIndex_SimpleEdgeSetIntersector) ComputeIntersections_List_S
 		}
 	}
 }
-func (this *GeomgraphIndex_SimpleEdgeSetIntersector) ComputeIntersections_List_List_SegmentIntersector_impl(edges0 java.List, edges1 java.List, si *GeomgraphIndex_SegmentIntersector) {
+func (this *GeomgraphIndex_SimpleEdgeSetIntersector) ComputeIntersections_List_List_SegmentIntersector_impl(edges0 javaruntime.List, edges1 javaruntime.List, si *GeomgraphIndex_SegmentIntersector) {
 	this.nOverlaps = int32(0)
 	{
-		var i0 java.Iterator = edges0.Iterator()
+		var i0 javaruntime.Iterator = edges0.Iterator()
 		for i0.HasNext() {
 			var edge0 *Geomgraph_Edge = Geomgraph_Edge_fromAny(i0.Next())
 			{
-				var i1 java.Iterator = edges1.Iterator()
+				var i1 javaruntime.Iterator = edges1.Iterator()
 				for i1.HasNext() {
 					var edge1 *Geomgraph_Edge = Geomgraph_Edge_fromAny(i1.Next())
 					this.computeIntersects_Edge_Edge_SegmentIntersector(edge0, edge1, si)

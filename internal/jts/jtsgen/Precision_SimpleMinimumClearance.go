@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -71,7 +71,7 @@ func (this *Precision_SimpleMinimumClearance) compute() {
 	}
 	this.minClearancePts = make([]*Geom_Coordinate, int32(2))
 	this.minClearance = float64(1.7976931348623157e308)
-	this.inputGeom.Apply_CoordinateFilter(java.AnyTo[Geom_CoordinateFilter](java.Ref(Precision_SimpleMinimumClearance_VertexCoordinateFilter_new(this))))
+	this.inputGeom.Apply_CoordinateFilter(javaruntime.AnyTo[Geom_CoordinateFilter](javaruntime.Ref(Precision_SimpleMinimumClearance_VertexCoordinateFilter_new(this))))
 }
 func (this *Precision_SimpleMinimumClearance) updateClearance_double_Coordinate_Coordinate(candidateValue float64, p0 *Geom_Coordinate, p1 *Geom_Coordinate) {
 	if candidateValue < this.minClearance {
@@ -132,7 +132,7 @@ func (this *Precision_SimpleMinimumClearance_VertexCoordinateFilter) Precision_S
 	this.smc = smc
 }
 func (this *Precision_SimpleMinimumClearance_VertexCoordinateFilter) Filter_Coordinate(coord *Geom_Coordinate) {
-	this.smc.inputGeom.Apply_CoordinateSequenceFilter(java.AnyTo[Geom_CoordinateSequenceFilter](java.Ref(Precision_SimpleMinimumClearance_ComputeMCCoordinateSequenceFilter_new(this.smc, coord))))
+	this.smc.inputGeom.Apply_CoordinateSequenceFilter(javaruntime.AnyTo[Geom_CoordinateSequenceFilter](javaruntime.Ref(Precision_SimpleMinimumClearance_ComputeMCCoordinateSequenceFilter_new(this.smc, coord))))
 }
 func (this *Precision_SimpleMinimumClearance_VertexCoordinateFilter) JIface_Geom_CoordinateFilter() {}
 

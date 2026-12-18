@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -47,24 +47,24 @@ func Util_UniqueCoordinateArrayFilterTest_downcast(p *Testjts_GeometryTestCase) 
 		return nil
 	}
 	if p.jkind_ < 324 || p.jkind_ > 324 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.util.UniqueCoordinateArrayFilterTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.util.UniqueCoordinateArrayFilterTest"))
 	}
 	return (*Util_UniqueCoordinateArrayFilterTest)(unsafe.Pointer(p))
 }
-func Util_UniqueCoordinateArrayFilterTest_new(name *java.String) *Util_UniqueCoordinateArrayFilterTest {
+func Util_UniqueCoordinateArrayFilterTest_new(name *javaruntime.String) *Util_UniqueCoordinateArrayFilterTest {
 	this := &Util_UniqueCoordinateArrayFilterTest{}
 	this.jkind_ = 324
 	this.JSetSelf(this)
 	this.Util_UniqueCoordinateArrayFilterTest_init(name)
 	return this
 }
-func (this *Util_UniqueCoordinateArrayFilterTest) Util_UniqueCoordinateArrayFilterTest_init(name *java.String) {
+func (this *Util_UniqueCoordinateArrayFilterTest) Util_UniqueCoordinateArrayFilterTest_init(name *javaruntime.String) {
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *Util_UniqueCoordinateArrayFilterTest) TestFilter() {
 	var g *Geom_Geometry = this.Read_String(jlit_5305)
 	var f *Util_UniqueCoordinateArrayFilter = Util_UniqueCoordinateArrayFilter_new()
-	g.Apply_CoordinateFilter(java.AnyTo[Geom_CoordinateFilter](java.Ref(f)))
+	g.Apply_CoordinateFilter(javaruntime.AnyTo[Geom_CoordinateFilter](javaruntime.Ref(f)))
 	junit.TestCase_assertEquals_int_int(int32(3), int32(len(f.GetCoordinates())))
 	junit.TestCase_assertEquals_Object_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(Geom_Coordinate_new_double_double(float64(int32(10)), float64(int32(10)))))), Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(f.GetCoordinates()[int32(0)]))))
 	junit.TestCase_assertEquals_Object_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(Geom_Coordinate_new_double_double(float64(int32(20)), float64(int32(20)))))), Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(f.GetCoordinates()[int32(1)]))))

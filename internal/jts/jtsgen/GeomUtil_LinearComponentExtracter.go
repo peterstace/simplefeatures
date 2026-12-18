@@ -3,14 +3,14 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
 // org.locationtech.jts.geom.util.LinearComponentExtracter
 type GeomUtil_LinearComponentExtracter struct {
 	jhash_               int32
-	lines                java.Collection
+	lines                javaruntime.Collection
 	isForcedToLineString bool
 }
 
@@ -39,30 +39,30 @@ func GeomUtil_LinearComponentExtracter_isInstance(o any) bool {
 	})
 	return ok
 }
-func GeomUtil_LinearComponentExtracter_new_Collection(lines java.Collection) *GeomUtil_LinearComponentExtracter {
+func GeomUtil_LinearComponentExtracter_new_Collection(lines javaruntime.Collection) *GeomUtil_LinearComponentExtracter {
 	this := &GeomUtil_LinearComponentExtracter{}
 	this.GeomUtil_LinearComponentExtracter_init_Collection(lines)
 	return this
 }
-func (this *GeomUtil_LinearComponentExtracter) GeomUtil_LinearComponentExtracter_init_Collection(lines java.Collection) {
+func (this *GeomUtil_LinearComponentExtracter) GeomUtil_LinearComponentExtracter_init_Collection(lines javaruntime.Collection) {
 	this.isForcedToLineString = false
 
 	this.lines = lines
 }
-func GeomUtil_LinearComponentExtracter_new_Collection_boolean(lines java.Collection, isForcedToLineString bool) *GeomUtil_LinearComponentExtracter {
+func GeomUtil_LinearComponentExtracter_new_Collection_boolean(lines javaruntime.Collection, isForcedToLineString bool) *GeomUtil_LinearComponentExtracter {
 	this := &GeomUtil_LinearComponentExtracter{}
 	this.GeomUtil_LinearComponentExtracter_init_Collection_boolean(lines, isForcedToLineString)
 	return this
 }
-func (this *GeomUtil_LinearComponentExtracter) GeomUtil_LinearComponentExtracter_init_Collection_boolean(lines java.Collection, isForcedToLineString bool) {
+func (this *GeomUtil_LinearComponentExtracter) GeomUtil_LinearComponentExtracter_init_Collection_boolean(lines javaruntime.Collection, isForcedToLineString bool) {
 	this.isForcedToLineString = false
 
 	this.lines = lines
 	this.isForcedToLineString = isForcedToLineString
 }
-func GeomUtil_LinearComponentExtracter_getLines_Collection_Collection(geoms java.Collection, lines java.Collection) java.Collection {
+func GeomUtil_LinearComponentExtracter_getLines_Collection_Collection(geoms javaruntime.Collection, lines javaruntime.Collection) javaruntime.Collection {
 	{
-		var i java.Iterator = geoms.Iterator()
+		var i javaruntime.Iterator = geoms.Iterator()
 		for i.HasNext() {
 			var g *Geom_Geometry = Geom_Geometry_fromAny(i.Next())
 			GeomUtil_LinearComponentExtracter_getLines_Geometry_Collection(g, lines)
@@ -70,9 +70,9 @@ func GeomUtil_LinearComponentExtracter_getLines_Collection_Collection(geoms java
 	}
 	return lines
 }
-func GeomUtil_LinearComponentExtracter_getLines_Collection_Collection_boolean(geoms java.Collection, lines java.Collection, forceToLineString bool) java.Collection {
+func GeomUtil_LinearComponentExtracter_getLines_Collection_Collection_boolean(geoms javaruntime.Collection, lines javaruntime.Collection, forceToLineString bool) javaruntime.Collection {
 	{
-		var i java.Iterator = geoms.Iterator()
+		var i javaruntime.Iterator = geoms.Iterator()
 		for i.HasNext() {
 			var g *Geom_Geometry = Geom_Geometry_fromAny(i.Next())
 			GeomUtil_LinearComponentExtracter_getLines_Geometry_Collection_boolean(g, lines, forceToLineString)
@@ -80,31 +80,31 @@ func GeomUtil_LinearComponentExtracter_getLines_Collection_Collection_boolean(ge
 	}
 	return lines
 }
-func GeomUtil_LinearComponentExtracter_getLines_Geometry_Collection(geom *Geom_Geometry, lines java.Collection) java.Collection {
+func GeomUtil_LinearComponentExtracter_getLines_Geometry_Collection(geom *Geom_Geometry, lines javaruntime.Collection) javaruntime.Collection {
 	if Geom_LineString_isKind((*Geom_Geometry)(unsafe.Pointer(geom))) {
 		lines.Add_Object(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(geom))))
 	} else {
-		geom.Apply_GeometryComponentFilter(java.AnyTo[Geom_GeometryComponentFilter](java.Ref(GeomUtil_LinearComponentExtracter_new_Collection(lines))))
+		geom.Apply_GeometryComponentFilter(javaruntime.AnyTo[Geom_GeometryComponentFilter](javaruntime.Ref(GeomUtil_LinearComponentExtracter_new_Collection(lines))))
 	}
 	return lines
 }
-func GeomUtil_LinearComponentExtracter_getLines_Geometry_Collection_boolean(geom *Geom_Geometry, lines java.Collection, forceToLineString bool) java.Collection {
-	geom.Apply_GeometryComponentFilter(java.AnyTo[Geom_GeometryComponentFilter](java.Ref(GeomUtil_LinearComponentExtracter_new_Collection_boolean(lines, forceToLineString))))
+func GeomUtil_LinearComponentExtracter_getLines_Geometry_Collection_boolean(geom *Geom_Geometry, lines javaruntime.Collection, forceToLineString bool) javaruntime.Collection {
+	geom.Apply_GeometryComponentFilter(javaruntime.AnyTo[Geom_GeometryComponentFilter](javaruntime.Ref(GeomUtil_LinearComponentExtracter_new_Collection_boolean(lines, forceToLineString))))
 	return lines
 }
-func GeomUtil_LinearComponentExtracter_getLines_Geometry(geom *Geom_Geometry) java.List {
+func GeomUtil_LinearComponentExtracter_getLines_Geometry(geom *Geom_Geometry) javaruntime.List {
 	return GeomUtil_LinearComponentExtracter_getLines_Geometry_boolean(geom, false)
 }
-func GeomUtil_LinearComponentExtracter_getLines_Geometry_boolean(geom *Geom_Geometry, forceToLineString bool) java.List {
-	var lines java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
-	geom.Apply_GeometryComponentFilter(java.AnyTo[Geom_GeometryComponentFilter](java.Ref(GeomUtil_LinearComponentExtracter_new_Collection_boolean(java.AnyTo[java.Collection](lines), forceToLineString))))
+func GeomUtil_LinearComponentExtracter_getLines_Geometry_boolean(geom *Geom_Geometry, forceToLineString bool) javaruntime.List {
+	var lines javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
+	geom.Apply_GeometryComponentFilter(javaruntime.AnyTo[Geom_GeometryComponentFilter](javaruntime.Ref(GeomUtil_LinearComponentExtracter_new_Collection_boolean(javaruntime.AnyTo[javaruntime.Collection](lines), forceToLineString))))
 	return lines
 }
 func GeomUtil_LinearComponentExtracter_getGeometry_Geometry(geom *Geom_Geometry) *Geom_Geometry {
-	return geom.GetFactory().BuildGeometry_Collection(java.AnyTo[java.Collection](GeomUtil_LinearComponentExtracter_getLines_Geometry(geom)))
+	return geom.GetFactory().BuildGeometry_Collection(javaruntime.AnyTo[javaruntime.Collection](GeomUtil_LinearComponentExtracter_getLines_Geometry(geom)))
 }
 func GeomUtil_LinearComponentExtracter_getGeometry_Geometry_boolean(geom *Geom_Geometry, forceToLineString bool) *Geom_Geometry {
-	return geom.GetFactory().BuildGeometry_Collection(java.AnyTo[java.Collection](GeomUtil_LinearComponentExtracter_getLines_Geometry_boolean(geom, forceToLineString)))
+	return geom.GetFactory().BuildGeometry_Collection(javaruntime.AnyTo[javaruntime.Collection](GeomUtil_LinearComponentExtracter_getLines_Geometry_boolean(geom, forceToLineString)))
 }
 func (this *GeomUtil_LinearComponentExtracter) SetForceToLineString_boolean(isForcedToLineString bool) {
 	this.isForcedToLineString = isForcedToLineString

@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -68,7 +68,7 @@ func (this *OperationValid_RepeatedPointTester) HasRepeatedPoint_Geometry(g *Geo
 					if Geom_GeometryCollection_isKind((*Geom_Geometry)(unsafe.Pointer(g))) {
 						return this.hasRepeatedPoint_GeometryCollection(Geom_GeometryCollection_downcast((*Geom_Geometry)(unsafe.Pointer(g))))
 					} else {
-						panic(java.Ref(java.UnsupportedOperationException_new_String(java.ObjectImpl_GetClass(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(g)))).GetName())))
+						panic(javaruntime.Ref(javaruntime.UnsupportedOperationException_new_String(javaruntime.ObjectImpl_GetClass(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(g)))).GetName())))
 					}
 				}
 			}

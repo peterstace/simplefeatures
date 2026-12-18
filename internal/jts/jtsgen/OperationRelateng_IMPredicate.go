@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -43,7 +43,7 @@ func OperationRelateng_IMPredicate_downcast(p *OperationRelateng_BasicPredicate)
 		return nil
 	}
 	if p.jkind_ < 153 || p.jkind_ > 163 {
-		panic(java.ClassCastError(OperationRelateng_BasicPredicate_toAny(p), "org.locationtech.jts.operation.relateng.IMPredicate"))
+		panic(javaruntime.ClassCastError(OperationRelateng_BasicPredicate_toAny(p), "org.locationtech.jts.operation.relateng.IMPredicate"))
 	}
 	return (*OperationRelateng_IMPredicate)(unsafe.Pointer(p))
 }
@@ -99,8 +99,8 @@ func (this *OperationRelateng_IMPredicate) GetDimension_int_int(locA int32, locB
 func (this *OperationRelateng_IMPredicate) Finish_impl() {
 	this.SetValue_boolean(this.ValueIM())
 }
-func (this *OperationRelateng_IMPredicate) ToString_impl() *java.String {
-	return java.Concat(this.Name(), jlit_139, java.StrOfObject(java.Ref(this.intMatrix)))
+func (this *OperationRelateng_IMPredicate) ToString_impl() *javaruntime.String {
+	return javaruntime.Concat(this.Name(), jlit_139, javaruntime.StrOfObject(javaruntime.Ref(this.intMatrix)))
 }
 func (this *OperationRelateng_IMPredicate) IsDetermined() bool {
 	switch this.jkind_ {
@@ -125,7 +125,7 @@ func (this *OperationRelateng_IMPredicate) IsDetermined() bool {
 	case 163:
 		return (*OperationRelateng_RelatePredicate_9)(unsafe.Pointer(this)).IsDetermined_impl()
 	}
-	panic(java.AbstractMethodError("org.locationtech.jts.operation.relateng.IMPredicate.IsDetermined"))
+	panic(javaruntime.AbstractMethodError("org.locationtech.jts.operation.relateng.IMPredicate.IsDetermined"))
 }
 func (this *OperationRelateng_IMPredicate) ValueIM() bool {
 	switch this.jkind_ {
@@ -150,5 +150,5 @@ func (this *OperationRelateng_IMPredicate) ValueIM() bool {
 	case 163:
 		return (*OperationRelateng_RelatePredicate_9)(unsafe.Pointer(this)).ValueIM_impl()
 	}
-	panic(java.AbstractMethodError("org.locationtech.jts.operation.relateng.IMPredicate.ValueIM"))
+	panic(javaruntime.AbstractMethodError("org.locationtech.jts.operation.relateng.IMPredicate.ValueIM"))
 }

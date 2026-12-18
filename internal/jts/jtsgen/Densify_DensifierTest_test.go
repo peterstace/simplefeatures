@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -41,21 +41,21 @@ func Densify_DensifierTest_downcast(p *Testjts_GeometryTestCase) *Densify_Densif
 		return nil
 	}
 	if p.jkind_ < 226 || p.jkind_ > 226 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.densify.DensifierTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.densify.DensifierTest"))
 	}
 	return (*Densify_DensifierTest)(unsafe.Pointer(p))
 }
 
 const Densify_DensifierTest_TOLERANCE float64 = float64(1.0e-6)
 
-func Densify_DensifierTest_new(name *java.String) *Densify_DensifierTest {
+func Densify_DensifierTest_new(name *javaruntime.String) *Densify_DensifierTest {
 	this := &Densify_DensifierTest{}
 	this.jkind_ = 226
 	this.JSetSelf(this)
 	this.Densify_DensifierTest_init(name)
 	return this
 }
-func (this *Densify_DensifierTest) Densify_DensifierTest_init(name *java.String) {
+func (this *Densify_DensifierTest) Densify_DensifierTest_init(name *javaruntime.String) {
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *Densify_DensifierTest) TestLine() {
@@ -102,19 +102,19 @@ func (this *Densify_DensifierTest) TestDimension3d() {
 	line = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(Densify_Densifier_densify((*Geom_Geometry)(unsafe.Pointer(line)), float64(0.1)))))
 	junit.TestCase_assertEquals_int_int(int32(3), line.GetCoordinateSequence().GetDimension())
 }
-func (this *Densify_DensifierTest) checkDensify_String_double_String(wkt *java.String, distanceTolerance float64, wktExpected *java.String) {
+func (this *Densify_DensifierTest) checkDensify_String_double_String(wkt *javaruntime.String, distanceTolerance float64, wktExpected *javaruntime.String) {
 	var geom *Geom_Geometry = this.Read_String(wkt)
 	var expected *Geom_Geometry = this.Read_String(wktExpected)
 	var actual *Geom_Geometry = Densify_Densifier_densify(geom, distanceTolerance)
 	this.CheckEqual_Geometry_Geometry_double(expected, actual, float64(1.0e-6))
 }
-func (this *Densify_DensifierTest) checkDensifyXYZ_String_double_String(wkt *java.String, distanceTolerance float64, wktExpected *java.String) {
+func (this *Densify_DensifierTest) checkDensifyXYZ_String_double_String(wkt *javaruntime.String, distanceTolerance float64, wktExpected *javaruntime.String) {
 	var geom *Geom_Geometry = this.Read_String(wkt)
 	var expected *Geom_Geometry = this.Read_String(wktExpected)
 	var actual *Geom_Geometry = Densify_Densifier_densify(geom, distanceTolerance)
 	this.CheckEqualXYZ_Geometry_Geometry(expected, actual)
 }
-func (this *Densify_DensifierTest) checkDensifyNoValidate_String_double_String(wkt *java.String, distanceTolerance float64, wktExpected *java.String) {
+func (this *Densify_DensifierTest) checkDensifyNoValidate_String_double_String(wkt *javaruntime.String, distanceTolerance float64, wktExpected *javaruntime.String) {
 	var geom *Geom_Geometry = this.Read_String(wkt)
 	var expected *Geom_Geometry = this.Read_String(wktExpected)
 	var den *Densify_Densifier = Densify_Densifier_new(geom)

@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"sync/atomic"
 	"unsafe"
@@ -14,9 +14,9 @@ type OperationBuffer_BufferValidator struct {
 	jhash_         int32
 	original       atomic.Pointer[Geom_Geometry]
 	bufferDistance float64
-	nameToTestMap  java.Map
+	nameToTestMap  javaruntime.Map
 	buffer         atomic.Pointer[Geom_Geometry]
-	wkt            *java.String
+	wkt            *javaruntime.String
 	geomFact       *Geom_GeometryFactory
 	wktWriter      *Io_WKTWriter
 	wktReader      *Io_WKTReader
@@ -51,24 +51,24 @@ func OperationBuffer_BufferValidator_isInstance(o any) bool {
 const OperationBuffer_BufferValidator_QUADRANT_SEGMENTS_1 int32 = int32(100)
 const OperationBuffer_BufferValidator_QUADRANT_SEGMENTS_2 int32 = int32(50)
 
-func OperationBuffer_BufferValidator_new_double_String(bufferDistance float64, wkt *java.String) *OperationBuffer_BufferValidator {
+func OperationBuffer_BufferValidator_new_double_String(bufferDistance float64, wkt *javaruntime.String) *OperationBuffer_BufferValidator {
 	this := &OperationBuffer_BufferValidator{}
 	this.OperationBuffer_BufferValidator_init_double_String(bufferDistance, wkt)
 	return this
 }
-func (this *OperationBuffer_BufferValidator) OperationBuffer_BufferValidator_init_double_String(bufferDistance float64, wkt *java.String) {
-	this.nameToTestMap = java.AnyTo[java.Map](java.Ref(java.HashMap_new()))
+func (this *OperationBuffer_BufferValidator) OperationBuffer_BufferValidator_init_double_String(bufferDistance float64, wkt *javaruntime.String) {
+	this.nameToTestMap = javaruntime.AnyTo[javaruntime.Map](javaruntime.Ref(javaruntime.HashMap_new()))
 	this.geomFact = Geom_GeometryFactory_new()
 	this.wktWriter = Io_WKTWriter_new()
 	this.OperationBuffer_BufferValidator_init_double_String_boolean(bufferDistance, wkt, true)
 }
-func OperationBuffer_BufferValidator_new_double_String_boolean(bufferDistance float64, wkt *java.String, addContainsTest bool) *OperationBuffer_BufferValidator {
+func OperationBuffer_BufferValidator_new_double_String_boolean(bufferDistance float64, wkt *javaruntime.String, addContainsTest bool) *OperationBuffer_BufferValidator {
 	this := &OperationBuffer_BufferValidator{}
 	this.OperationBuffer_BufferValidator_init_double_String_boolean(bufferDistance, wkt, addContainsTest)
 	return this
 }
-func (this *OperationBuffer_BufferValidator) OperationBuffer_BufferValidator_init_double_String_boolean(bufferDistance float64, wkt *java.String, addContainsTest bool) {
-	this.nameToTestMap = java.AnyTo[java.Map](java.Ref(java.HashMap_new()))
+func (this *OperationBuffer_BufferValidator) OperationBuffer_BufferValidator_init_double_String_boolean(bufferDistance float64, wkt *javaruntime.String, addContainsTest bool) {
+	this.nameToTestMap = javaruntime.AnyTo[javaruntime.Map](javaruntime.Ref(javaruntime.HashMap_new()))
 	this.geomFact = Geom_GeometryFactory_new()
 	this.wktWriter = Io_WKTWriter_new()
 
@@ -80,11 +80,11 @@ func (this *OperationBuffer_BufferValidator) OperationBuffer_BufferValidator_ini
 	}
 }
 func (this *OperationBuffer_BufferValidator) Test() {
-	java.Try(func() int {
+	javaruntime.Try(func() int {
 		{
-			var tests java.Collection = this.nameToTestMap.Values()
+			var tests javaruntime.Collection = this.nameToTestMap.Values()
 			{
-				var i java.Iterator = tests.Iterator()
+				var i javaruntime.Iterator = tests.Iterator()
 				for i.HasNext() {
 					var test *OperationBuffer_BufferValidator_Test = OperationBuffer_BufferValidator_Test_fromAny(i.Next())
 					test.Test()
@@ -93,25 +93,25 @@ func (this *OperationBuffer_BufferValidator) Test() {
 		}
 		return 0
 	}, func(jex any) (int, bool) {
-		if java.Exception_isInstance(jex) {
-			var e *java.Exception = java.Exception_fromAny(jex)
+		if javaruntime.Exception_isInstance(jex) {
+			var e *javaruntime.Exception = javaruntime.Exception_fromAny(jex)
 			{
-				panic(java.Ref(java.Exception_new_String(java.Concat(this.supplement_String(e.ToString()), Util_StringUtil_getStackTrace_Throwable((*java.Throwable)(unsafe.Pointer(e)))))))
+				panic(javaruntime.Ref(javaruntime.Exception_new_String(javaruntime.Concat(this.supplement_String(e.ToString()), Util_StringUtil_getStackTrace_Throwable((*javaruntime.Throwable)(unsafe.Pointer(e)))))))
 			}
 			return 0, true
 		}
 		return 0, false
 	}, nil)
 }
-func (this *OperationBuffer_BufferValidator) supplement_String(message *java.String) *java.String {
-	var newMessage *java.String = java.Concat(jlit_52, message, jlit_52)
-	newMessage = java.Concat(newMessage, java.Concat(jlit_3310, this.wktWriter.WriteFormatted_Geometry(this.getOriginal()), jlit_52))
-	newMessage = java.Concat(newMessage, java.Concat(jlit_3311, java.StrOfDouble(this.bufferDistance), jlit_52))
-	newMessage = java.Concat(newMessage, java.Concat(jlit_3312, this.wktWriter.WriteFormatted_Geometry(this.getBuffer()), jlit_52))
+func (this *OperationBuffer_BufferValidator) supplement_String(message *javaruntime.String) *javaruntime.String {
+	var newMessage *javaruntime.String = javaruntime.Concat(jlit_52, message, jlit_52)
+	newMessage = javaruntime.Concat(newMessage, javaruntime.Concat(jlit_3310, this.wktWriter.WriteFormatted_Geometry(this.getOriginal()), jlit_52))
+	newMessage = javaruntime.Concat(newMessage, javaruntime.Concat(jlit_3311, javaruntime.StrOfDouble(this.bufferDistance), jlit_52))
+	newMessage = javaruntime.Concat(newMessage, javaruntime.Concat(jlit_3312, this.wktWriter.WriteFormatted_Geometry(this.getBuffer()), jlit_52))
 	return newMessage.Substring_int_int(int32(0), (newMessage.Length() - int32(1)))
 }
 func (this *OperationBuffer_BufferValidator) addTest_Test(test *OperationBuffer_BufferValidator_Test) *OperationBuffer_BufferValidator {
-	this.nameToTestMap.Put_Object_Object(java.Ref(test.GetName()), OperationBuffer_BufferValidator_Test_toAny((*OperationBuffer_BufferValidator_Test)(unsafe.Pointer(test))))
+	this.nameToTestMap.Put_Object_Object(javaruntime.Ref(test.GetName()), OperationBuffer_BufferValidator_Test_toAny((*OperationBuffer_BufferValidator_Test)(unsafe.Pointer(test))))
 	return this
 }
 func (this *OperationBuffer_BufferValidator) SetExpectedArea_double(expectedArea float64) *OperationBuffer_BufferValidator {
@@ -142,8 +142,8 @@ func (this *OperationBuffer_BufferValidator) getBuffer() *Geom_Geometry {
 	_ = jret
 	if this.buffer.Load() == nil {
 		this.buffer.Store(this.getOriginal().Buffer_double_int(this.bufferDistance, int32(100)))
-		if (java.ObjectImpl_GetClass(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(this.getBuffer())))) == java.ClassOf("org.locationtech.jts.geom.GeometryCollection")) && this.getBuffer().IsEmpty() {
-			java.Try(func() int {
+		if (javaruntime.ObjectImpl_GetClass(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(this.getBuffer())))) == javaruntime.ClassOf("org.locationtech.jts.geom.GeometryCollection")) && this.getBuffer().IsEmpty() {
+			javaruntime.Try(func() int {
 				{
 					this.buffer.Store(this.wktReader.Read_String(jlit_580))
 				}
@@ -174,7 +174,7 @@ func (this *OperationBuffer_BufferValidator) addBufferResultValidatorTest() {
 type OperationBuffer_BufferValidator_Test struct {
 	jkind_   int32
 	jhash_   int32
-	name     *java.String
+	name     *javaruntime.String
 	priority int32
 }
 
@@ -207,7 +207,7 @@ func OperationBuffer_BufferValidator_Test_downcast(p *OperationBuffer_BufferVali
 		return nil
 	}
 	if p.jkind_ < 146 || p.jkind_ > 151 {
-		panic(java.ClassCastError(OperationBuffer_BufferValidator_Test_toAny(p), "org.locationtech.jts.operation.buffer.BufferValidator$Test"))
+		panic(javaruntime.ClassCastError(OperationBuffer_BufferValidator_Test_toAny(p), "org.locationtech.jts.operation.buffer.BufferValidator$Test"))
 	}
 	return (*OperationBuffer_BufferValidator_Test)(unsafe.Pointer(p))
 }
@@ -232,18 +232,18 @@ func OperationBuffer_BufferValidator_Test_toAny(p *OperationBuffer_BufferValidat
 	}
 	panic("jts: bad kind")
 }
-func (this *OperationBuffer_BufferValidator_Test) OperationBuffer_BufferValidator_Test_init_String(name *java.String) {
+func (this *OperationBuffer_BufferValidator_Test) OperationBuffer_BufferValidator_Test_init_String(name *javaruntime.String) {
 	this.OperationBuffer_BufferValidator_Test_init_String_int(name, int32(2))
 }
-func (this *OperationBuffer_BufferValidator_Test) OperationBuffer_BufferValidator_Test_init_String_int(name *java.String, priority int32) {
+func (this *OperationBuffer_BufferValidator_Test) OperationBuffer_BufferValidator_Test_init_String_int(name *javaruntime.String, priority int32) {
 
 	this.name = name
 	this.priority = priority
 }
-func (this *OperationBuffer_BufferValidator_Test) GetName() *java.String {
+func (this *OperationBuffer_BufferValidator_Test) GetName() *javaruntime.String {
 	return this.name
 }
-func (this *OperationBuffer_BufferValidator_Test) ToString() *java.String {
+func (this *OperationBuffer_BufferValidator_Test) ToString() *javaruntime.String {
 	return this.GetName()
 }
 func (this *OperationBuffer_BufferValidator_Test) CompareTo_Object(o any) int32 {
@@ -267,7 +267,7 @@ func (this *OperationBuffer_BufferValidator_Test) Test() {
 		(*OperationBuffer_BufferValidator_5)(unsafe.Pointer(this)).Test_impl()
 		return
 	}
-	panic(java.AbstractMethodError("org.locationtech.jts.operation.buffer.BufferValidator$Test.Test"))
+	panic(javaruntime.AbstractMethodError("org.locationtech.jts.operation.buffer.BufferValidator$Test.Test"))
 }
 
 // org.locationtech.jts.operation.buffer.BufferValidator$1
@@ -311,11 +311,11 @@ func OperationBuffer_BufferValidator_1_downcast(p *OperationBuffer_BufferValidat
 		return nil
 	}
 	if p.jkind_ < 147 || p.jkind_ > 147 {
-		panic(java.ClassCastError(OperationBuffer_BufferValidator_Test_toAny(p), "org.locationtech.jts.operation.buffer.BufferValidator$1"))
+		panic(javaruntime.ClassCastError(OperationBuffer_BufferValidator_Test_toAny(p), "org.locationtech.jts.operation.buffer.BufferValidator$1"))
 	}
 	return (*OperationBuffer_BufferValidator_1)(unsafe.Pointer(p))
 }
-func OperationBuffer_BufferValidator_1_new(outer_ *OperationBuffer_BufferValidator, cap_expectedArea float64, name *java.String) *OperationBuffer_BufferValidator_1 {
+func OperationBuffer_BufferValidator_1_new(outer_ *OperationBuffer_BufferValidator, cap_expectedArea float64, name *javaruntime.String) *OperationBuffer_BufferValidator_1 {
 	this := &OperationBuffer_BufferValidator_1{}
 	this.jkind_ = 147
 	this.outer_ = outer_
@@ -323,11 +323,11 @@ func OperationBuffer_BufferValidator_1_new(outer_ *OperationBuffer_BufferValidat
 	this.OperationBuffer_BufferValidator_1_init(name)
 	return this
 }
-func (this *OperationBuffer_BufferValidator_1) OperationBuffer_BufferValidator_1_init(name *java.String) {
+func (this *OperationBuffer_BufferValidator_1) OperationBuffer_BufferValidator_1_init(name *javaruntime.String) {
 	this.OperationBuffer_BufferValidator_Test.OperationBuffer_BufferValidator_Test_init_String(name)
 }
 func (this *OperationBuffer_BufferValidator_1) Test_impl() {
-	var tolerance float64 = java.Math_abs_double((this.outer_.getBuffer().GetArea() - this.outer_.getOriginal().Buffer_double_int(this.outer_.bufferDistance, int32(50)).GetArea()))
+	var tolerance float64 = javaruntime.Math_abs_double((this.outer_.getBuffer().GetArea() - this.outer_.getOriginal().Buffer_double_int(this.outer_.bufferDistance, int32(50)).GetArea()))
 	junit.J4_Assert_assertEquals_String_double_double_double(this.GetName(), this.cap_expectedArea, this.outer_.getBuffer().GetArea(), tolerance)
 }
 
@@ -372,11 +372,11 @@ func OperationBuffer_BufferValidator_2_downcast(p *OperationBuffer_BufferValidat
 		return nil
 	}
 	if p.jkind_ < 148 || p.jkind_ > 148 {
-		panic(java.ClassCastError(OperationBuffer_BufferValidator_Test_toAny(p), "org.locationtech.jts.operation.buffer.BufferValidator$2"))
+		panic(javaruntime.ClassCastError(OperationBuffer_BufferValidator_Test_toAny(p), "org.locationtech.jts.operation.buffer.BufferValidator$2"))
 	}
 	return (*OperationBuffer_BufferValidator_2)(unsafe.Pointer(p))
 }
-func OperationBuffer_BufferValidator_2_new(outer_ *OperationBuffer_BufferValidator, cap_emptyBufferExpected bool, name *java.String, priority int32) *OperationBuffer_BufferValidator_2 {
+func OperationBuffer_BufferValidator_2_new(outer_ *OperationBuffer_BufferValidator, cap_emptyBufferExpected bool, name *javaruntime.String, priority int32) *OperationBuffer_BufferValidator_2 {
 	this := &OperationBuffer_BufferValidator_2{}
 	this.jkind_ = 148
 	this.outer_ = outer_
@@ -384,11 +384,11 @@ func OperationBuffer_BufferValidator_2_new(outer_ *OperationBuffer_BufferValidat
 	this.OperationBuffer_BufferValidator_2_init(name, priority)
 	return this
 }
-func (this *OperationBuffer_BufferValidator_2) OperationBuffer_BufferValidator_2_init(name *java.String, priority int32) {
+func (this *OperationBuffer_BufferValidator_2) OperationBuffer_BufferValidator_2_init(name *javaruntime.String, priority int32) {
 	this.OperationBuffer_BufferValidator_Test.OperationBuffer_BufferValidator_Test_init_String_int(name, priority)
 }
 func (this *OperationBuffer_BufferValidator_2) Test_impl() {
-	junit.J4_Assert_assertTrue_String_boolean(this.outer_.supplement_String(java.Concat(jlit_3318, (func() *java.String {
+	junit.J4_Assert_assertTrue_String_boolean(this.outer_.supplement_String(javaruntime.Concat(jlit_3318, (func() *javaruntime.String {
 		if this.cap_emptyBufferExpected {
 			return jlit_141
 		}
@@ -437,11 +437,11 @@ func OperationBuffer_BufferValidator_3_downcast(p *OperationBuffer_BufferValidat
 		return nil
 	}
 	if p.jkind_ < 149 || p.jkind_ > 149 {
-		panic(java.ClassCastError(OperationBuffer_BufferValidator_Test_toAny(p), "org.locationtech.jts.operation.buffer.BufferValidator$3"))
+		panic(javaruntime.ClassCastError(OperationBuffer_BufferValidator_Test_toAny(p), "org.locationtech.jts.operation.buffer.BufferValidator$3"))
 	}
 	return (*OperationBuffer_BufferValidator_3)(unsafe.Pointer(p))
 }
-func OperationBuffer_BufferValidator_3_new(outer_ *OperationBuffer_BufferValidator, cap_bufferHolesExpected bool, name *java.String) *OperationBuffer_BufferValidator_3 {
+func OperationBuffer_BufferValidator_3_new(outer_ *OperationBuffer_BufferValidator, cap_bufferHolesExpected bool, name *javaruntime.String) *OperationBuffer_BufferValidator_3 {
 	this := &OperationBuffer_BufferValidator_3{}
 	this.jkind_ = 149
 	this.outer_ = outer_
@@ -449,11 +449,11 @@ func OperationBuffer_BufferValidator_3_new(outer_ *OperationBuffer_BufferValidat
 	this.OperationBuffer_BufferValidator_3_init(name)
 	return this
 }
-func (this *OperationBuffer_BufferValidator_3) OperationBuffer_BufferValidator_3_init(name *java.String) {
+func (this *OperationBuffer_BufferValidator_3) OperationBuffer_BufferValidator_3_init(name *javaruntime.String) {
 	this.OperationBuffer_BufferValidator_Test.OperationBuffer_BufferValidator_Test_init_String(name)
 }
 func (this *OperationBuffer_BufferValidator_3) Test_impl() {
-	junit.J4_Assert_assertTrue_String_boolean(this.outer_.supplement_String(java.Concat(jlit_3318, (func() *java.String {
+	junit.J4_Assert_assertTrue_String_boolean(this.outer_.supplement_String(javaruntime.Concat(jlit_3318, (func() *javaruntime.String {
 		if this.cap_bufferHolesExpected {
 			return jlit_141
 		}
@@ -519,22 +519,22 @@ func OperationBuffer_BufferValidator_4_downcast(p *OperationBuffer_BufferValidat
 		return nil
 	}
 	if p.jkind_ < 150 || p.jkind_ > 150 {
-		panic(java.ClassCastError(OperationBuffer_BufferValidator_Test_toAny(p), "org.locationtech.jts.operation.buffer.BufferValidator$4"))
+		panic(javaruntime.ClassCastError(OperationBuffer_BufferValidator_Test_toAny(p), "org.locationtech.jts.operation.buffer.BufferValidator$4"))
 	}
 	return (*OperationBuffer_BufferValidator_4)(unsafe.Pointer(p))
 }
-func OperationBuffer_BufferValidator_4_new(outer_ *OperationBuffer_BufferValidator, name *java.String) *OperationBuffer_BufferValidator_4 {
+func OperationBuffer_BufferValidator_4_new(outer_ *OperationBuffer_BufferValidator, name *javaruntime.String) *OperationBuffer_BufferValidator_4 {
 	this := &OperationBuffer_BufferValidator_4{}
 	this.jkind_ = 150
 	this.outer_ = outer_
 	this.OperationBuffer_BufferValidator_4_init(name)
 	return this
 }
-func (this *OperationBuffer_BufferValidator_4) OperationBuffer_BufferValidator_4_init(name *java.String) {
+func (this *OperationBuffer_BufferValidator_4) OperationBuffer_BufferValidator_4_init(name *javaruntime.String) {
 	this.OperationBuffer_BufferValidator_Test.OperationBuffer_BufferValidator_Test_init_String(name)
 }
 func (this *OperationBuffer_BufferValidator_4) Test_impl() {
-	if java.ObjectImpl_GetClass(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(this.outer_.getOriginal())))) == java.ClassOf("org.locationtech.jts.geom.GeometryCollection") {
+	if javaruntime.ObjectImpl_GetClass(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(this.outer_.getOriginal())))) == javaruntime.ClassOf("org.locationtech.jts.geom.GeometryCollection") {
 		return
 	}
 	Util_Assert_isTrue_boolean(this.outer_.getOriginal().IsValid())
@@ -592,22 +592,22 @@ func OperationBuffer_BufferValidator_5_downcast(p *OperationBuffer_BufferValidat
 		return nil
 	}
 	if p.jkind_ < 151 || p.jkind_ > 151 {
-		panic(java.ClassCastError(OperationBuffer_BufferValidator_Test_toAny(p), "org.locationtech.jts.operation.buffer.BufferValidator$5"))
+		panic(javaruntime.ClassCastError(OperationBuffer_BufferValidator_Test_toAny(p), "org.locationtech.jts.operation.buffer.BufferValidator$5"))
 	}
 	return (*OperationBuffer_BufferValidator_5)(unsafe.Pointer(p))
 }
-func OperationBuffer_BufferValidator_5_new(outer_ *OperationBuffer_BufferValidator, name *java.String) *OperationBuffer_BufferValidator_5 {
+func OperationBuffer_BufferValidator_5_new(outer_ *OperationBuffer_BufferValidator, name *javaruntime.String) *OperationBuffer_BufferValidator_5 {
 	this := &OperationBuffer_BufferValidator_5{}
 	this.jkind_ = 151
 	this.outer_ = outer_
 	this.OperationBuffer_BufferValidator_5_init(name)
 	return this
 }
-func (this *OperationBuffer_BufferValidator_5) OperationBuffer_BufferValidator_5_init(name *java.String) {
+func (this *OperationBuffer_BufferValidator_5) OperationBuffer_BufferValidator_5_init(name *javaruntime.String) {
 	this.OperationBuffer_BufferValidator_Test.OperationBuffer_BufferValidator_Test_init_String(name)
 }
 func (this *OperationBuffer_BufferValidator_5) Test_impl() {
-	if java.ObjectImpl_GetClass(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(this.outer_.getOriginal())))) == java.ClassOf("org.locationtech.jts.geom.GeometryCollection") {
+	if javaruntime.ObjectImpl_GetClass(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(this.outer_.getOriginal())))) == javaruntime.ClassOf("org.locationtech.jts.geom.GeometryCollection") {
 		return
 	}
 	junit.J4_Assert_assertTrue_String_boolean(this.outer_.supplement_String(jlit_3324), OperationBufferValidate_BufferResultValidator_isValid(this.outer_.getOriginal(), this.outer_.bufferDistance, this.outer_.getBuffer()))

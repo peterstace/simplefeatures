@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -41,18 +41,18 @@ func Geom_GeometryCopyTest_downcast(p *Testjts_GeometryTestCase) *Geom_GeometryC
 		return nil
 	}
 	if p.jkind_ < 236 || p.jkind_ > 236 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.geom.GeometryCopyTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.geom.GeometryCopyTest"))
 	}
 	return (*Geom_GeometryCopyTest)(unsafe.Pointer(p))
 }
-func Geom_GeometryCopyTest_new(name *java.String) *Geom_GeometryCopyTest {
+func Geom_GeometryCopyTest_new(name *javaruntime.String) *Geom_GeometryCopyTest {
 	this := &Geom_GeometryCopyTest{}
 	this.jkind_ = 236
 	this.JSetSelf(this)
 	this.Geom_GeometryCopyTest_init(name)
 	return this
 }
-func (this *Geom_GeometryCopyTest) Geom_GeometryCopyTest_init(name *java.String) {
+func (this *Geom_GeometryCopyTest) Geom_GeometryCopyTest_init(name *javaruntime.String) {
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *Geom_GeometryCopyTest) TestCopy() {
@@ -68,7 +68,7 @@ func (this *Geom_GeometryCopyTest) TestCopy() {
 func (this *Geom_GeometryCopyTest) checkCopy_Geometry(g *Geom_Geometry) {
 	var SRID int32 = int32(123)
 	g.SetSRID_int(SRID)
-	var DATA any = java.Integer_valueOf_int(int32(999))
+	var DATA any = javaruntime.Integer_valueOf_int(int32(999))
 	g.SetUserData_Object(DATA)
 	var copy_ *Geom_Geometry = g.Copy()
 	junit.TestCase_assertEquals_int_int(g.GetSRID(), copy_.GetSRID())

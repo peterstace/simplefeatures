@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -46,7 +46,7 @@ func OperationLinemerge_LineMergeGraph_downcast(p *Planargraph_PlanarGraph) *Ope
 		return nil
 	}
 	if p.jkind_ < 178 || p.jkind_ > 178 {
-		panic(java.ClassCastError(Planargraph_PlanarGraph_toAny(p), "org.locationtech.jts.operation.linemerge.LineMergeGraph"))
+		panic(javaruntime.ClassCastError(Planargraph_PlanarGraph_toAny(p), "org.locationtech.jts.operation.linemerge.LineMergeGraph"))
 	}
 	return (*OperationLinemerge_LineMergeGraph)(unsafe.Pointer(p))
 }

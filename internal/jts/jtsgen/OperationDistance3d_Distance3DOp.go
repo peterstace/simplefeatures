@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -90,7 +90,7 @@ func OperationDistance3d_Distance3DOp_segmentPoint(p0 *Geom_Coordinate, p1 *Geom
 	if d1 <= float64(int32(0)) {
 		return Geom_Coordinate_new_Coordinate(p1)
 	}
-	var f float64 = (java.Math_abs_double(d0) / (java.Math_abs_double(d0) + java.Math_abs_double(d1)))
+	var f float64 = (javaruntime.Math_abs_double(d0) / (javaruntime.Math_abs_double(d0) + javaruntime.Math_abs_double(d1)))
 	var intx float64 = (p0.x + float64(f*(p1.x-p0.x)))
 	var inty float64 = (p0.y + float64(f*(p1.y-p0.y)))
 	var intz float64 = (p0.GetZ() + float64(f*(p1.GetZ()-p0.GetZ())))
@@ -98,7 +98,7 @@ func OperationDistance3d_Distance3DOp_segmentPoint(p0 *Geom_Coordinate, p1 *Geom
 }
 func (this *OperationDistance3d_Distance3DOp) Distance() float64 {
 	if (this.geom[int32(0)] == nil) || (this.geom[int32(1)] == nil) {
-		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_301)))
+		panic(javaruntime.Ref(javaruntime.IllegalArgumentException_new_String(jlit_301)))
 	}
 	if this.geom[int32(0)].IsEmpty() || this.geom[int32(1)].IsEmpty() {
 		return float64(0.0)
@@ -355,7 +355,7 @@ func (this *OperationDistance3d_Distance3DOp) computeMinDistancePolygonPoint_Pla
 				}
 			}
 		}
-		var dist float64 = java.Math_abs_double(polyPlane.GetPlane().OrientedDistance_Coordinate(pt))
+		var dist float64 = javaruntime.Math_abs_double(polyPlane.GetPlane().OrientedDistance_Coordinate(pt))
 		this.updateDistance_double_GeometryLocation_GeometryLocation_boolean(dist, OperationDistance_GeometryLocation_new_Geometry_int_Coordinate((*Geom_Geometry)(unsafe.Pointer(polyPlane.GetPolygon())), int32(0), pt), OperationDistance_GeometryLocation_new_Geometry_int_Coordinate((*Geom_Geometry)(unsafe.Pointer(point)), int32(0), pt), flip)
 	}
 	this.computeMinDistanceLinePoint_LineString_Point_boolean(shell, point, flip)

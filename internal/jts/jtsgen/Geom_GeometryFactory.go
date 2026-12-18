@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -87,42 +87,42 @@ func Geom_GeometryFactory_createPointFromInternalCoord(coord *Geom_Coordinate, e
 	return exemplar.GetFactory().CreatePoint_Coordinate(coord)
 }
 func Geom_GeometryFactory_getDefaultCoordinateSequenceFactory() Geom_CoordinateSequenceFactory {
-	return java.AnyTo[Geom_CoordinateSequenceFactory](java.Ref(GeomImpl_CoordinateArraySequenceFactory_instance()))
+	return javaruntime.AnyTo[Geom_CoordinateSequenceFactory](javaruntime.Ref(GeomImpl_CoordinateArraySequenceFactory_instance()))
 }
-func Geom_GeometryFactory_toPointArray(points java.Collection) []*Geom_Point {
+func Geom_GeometryFactory_toPointArray(points javaruntime.Collection) []*Geom_Point {
 	var pointArray []*Geom_Point = make([]*Geom_Point, points.Size())
-	return java.AnyTo[[]*Geom_Point](points.ToArray_ObjectArr(java.ArrRef(pointArray)))
+	return javaruntime.AnyTo[[]*Geom_Point](points.ToArray_ObjectArr(javaruntime.ArrRef(pointArray)))
 }
-func Geom_GeometryFactory_toGeometryArray(geometries java.Collection) []*Geom_Geometry {
+func Geom_GeometryFactory_toGeometryArray(geometries javaruntime.Collection) []*Geom_Geometry {
 	if geometries == nil {
 		return nil
 	}
 	var geometryArray []*Geom_Geometry = make([]*Geom_Geometry, geometries.Size())
-	return java.AnyTo[[]*Geom_Geometry](geometries.ToArray_ObjectArr(java.ArrRef(geometryArray)))
+	return javaruntime.AnyTo[[]*Geom_Geometry](geometries.ToArray_ObjectArr(javaruntime.ArrRef(geometryArray)))
 }
-func Geom_GeometryFactory_toLinearRingArray(linearRings java.Collection) []*Geom_LinearRing {
+func Geom_GeometryFactory_toLinearRingArray(linearRings javaruntime.Collection) []*Geom_LinearRing {
 	var linearRingArray []*Geom_LinearRing = make([]*Geom_LinearRing, linearRings.Size())
-	return java.AnyTo[[]*Geom_LinearRing](linearRings.ToArray_ObjectArr(java.ArrRef(linearRingArray)))
+	return javaruntime.AnyTo[[]*Geom_LinearRing](linearRings.ToArray_ObjectArr(javaruntime.ArrRef(linearRingArray)))
 }
-func Geom_GeometryFactory_toLineStringArray(lineStrings java.Collection) []*Geom_LineString {
+func Geom_GeometryFactory_toLineStringArray(lineStrings javaruntime.Collection) []*Geom_LineString {
 	var lineStringArray []*Geom_LineString = make([]*Geom_LineString, lineStrings.Size())
-	return java.AnyTo[[]*Geom_LineString](lineStrings.ToArray_ObjectArr(java.ArrRef(lineStringArray)))
+	return javaruntime.AnyTo[[]*Geom_LineString](lineStrings.ToArray_ObjectArr(javaruntime.ArrRef(lineStringArray)))
 }
-func Geom_GeometryFactory_toPolygonArray(polygons java.Collection) []*Geom_Polygon {
+func Geom_GeometryFactory_toPolygonArray(polygons javaruntime.Collection) []*Geom_Polygon {
 	var polygonArray []*Geom_Polygon = make([]*Geom_Polygon, polygons.Size())
-	return java.AnyTo[[]*Geom_Polygon](polygons.ToArray_ObjectArr(java.ArrRef(polygonArray)))
+	return javaruntime.AnyTo[[]*Geom_Polygon](polygons.ToArray_ObjectArr(javaruntime.ArrRef(polygonArray)))
 }
-func Geom_GeometryFactory_toMultiPolygonArray(multiPolygons java.Collection) []*Geom_MultiPolygon {
+func Geom_GeometryFactory_toMultiPolygonArray(multiPolygons javaruntime.Collection) []*Geom_MultiPolygon {
 	var multiPolygonArray []*Geom_MultiPolygon = make([]*Geom_MultiPolygon, multiPolygons.Size())
-	return java.AnyTo[[]*Geom_MultiPolygon](multiPolygons.ToArray_ObjectArr(java.ArrRef(multiPolygonArray)))
+	return javaruntime.AnyTo[[]*Geom_MultiPolygon](multiPolygons.ToArray_ObjectArr(javaruntime.ArrRef(multiPolygonArray)))
 }
-func Geom_GeometryFactory_toMultiLineStringArray(multiLineStrings java.Collection) []*Geom_MultiLineString {
+func Geom_GeometryFactory_toMultiLineStringArray(multiLineStrings javaruntime.Collection) []*Geom_MultiLineString {
 	var multiLineStringArray []*Geom_MultiLineString = make([]*Geom_MultiLineString, multiLineStrings.Size())
-	return java.AnyTo[[]*Geom_MultiLineString](multiLineStrings.ToArray_ObjectArr(java.ArrRef(multiLineStringArray)))
+	return javaruntime.AnyTo[[]*Geom_MultiLineString](multiLineStrings.ToArray_ObjectArr(javaruntime.ArrRef(multiLineStringArray)))
 }
-func Geom_GeometryFactory_toMultiPointArray(multiPoints java.Collection) []*Geom_MultiPoint {
+func Geom_GeometryFactory_toMultiPointArray(multiPoints javaruntime.Collection) []*Geom_MultiPoint {
 	var multiPointArray []*Geom_MultiPoint = make([]*Geom_MultiPoint, multiPoints.Size())
-	return java.AnyTo[[]*Geom_MultiPoint](multiPoints.ToArray_ObjectArr(java.ArrRef(multiPointArray)))
+	return javaruntime.AnyTo[[]*Geom_MultiPoint](multiPoints.ToArray_ObjectArr(javaruntime.ArrRef(multiPointArray)))
 }
 func (this *Geom_GeometryFactory) ToGeometry_Envelope(envelope *Geom_Envelope) *Geom_Geometry {
 	if envelope.IsNull() {
@@ -237,15 +237,15 @@ func (this *Geom_GeometryFactory) CreatePolygon_LinearRing(shell *Geom_LinearRin
 func (this *Geom_GeometryFactory) CreatePolygon() *Geom_Polygon {
 	return this.CreatePolygon_LinearRing_LinearRingArr(nil, nil)
 }
-func (this *Geom_GeometryFactory) BuildGeometry_Collection(geomList java.Collection) *Geom_Geometry {
-	var geomClass *java.Class = nil
+func (this *Geom_GeometryFactory) BuildGeometry_Collection(geomList javaruntime.Collection) *Geom_Geometry {
+	var geomClass *javaruntime.Class = nil
 	var isHeterogeneous bool = false
 	var hasGeometryCollection bool = false
 	{
-		var i java.Iterator = geomList.Iterator()
+		var i javaruntime.Iterator = geomList.Iterator()
 		for i.HasNext() {
 			var geom *Geom_Geometry = Geom_Geometry_fromAny(i.Next())
-			var partClass *java.Class = java.ObjectImpl_GetClass(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(geom))))
+			var partClass *javaruntime.Class = javaruntime.ObjectImpl_GetClass(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(geom))))
 			if geomClass == nil {
 				geomClass = partClass
 			}
@@ -277,7 +277,7 @@ func (this *Geom_GeometryFactory) BuildGeometry_Collection(geomList java.Collect
 				}
 			}
 		}
-		Util_Assert_shouldNeverReachHere_String(java.Concat(jlit_77, java.ObjectImpl_GetClass(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(geom0)))).GetName()))
+		Util_Assert_shouldNeverReachHere_String(javaruntime.Concat(jlit_77, javaruntime.ObjectImpl_GetClass(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(geom0)))).GetName()))
 	}
 	return geom0
 }
@@ -307,14 +307,14 @@ func (this *Geom_GeometryFactory) CreateEmpty_int(dimension int32) *Geom_Geometr
 		case int32(2):
 			return (*Geom_Geometry)(unsafe.Pointer(this.CreatePolygon()))
 		default:
-			panic(java.Ref(java.IllegalArgumentException_new_String(java.Concat(jlit_78, java.StrOfInt(int32(dimension))))))
+			panic(javaruntime.Ref(javaruntime.IllegalArgumentException_new_String(javaruntime.Concat(jlit_78, javaruntime.StrOfInt(int32(dimension))))))
 		}
 	}
 	panic("unreachable")
 }
 func (this *Geom_GeometryFactory) CreateGeometry_Geometry(g *Geom_Geometry) *Geom_Geometry {
 	var editor *GeomUtil_GeometryEditor = GeomUtil_GeometryEditor_new_GeometryFactory(this)
-	return editor.Edit_Geometry_GeometryEditorOperation(g, java.AnyTo[GeomUtil_GeometryEditor_GeometryEditorOperation](GeomUtil_GeometryEditor_CoordinateSequenceOperation_toAny((*GeomUtil_GeometryEditor_CoordinateSequenceOperation)(unsafe.Pointer(Geom_GeometryFactory_CoordSeqCloneOp_new(this.coordinateSequenceFactory))))))
+	return editor.Edit_Geometry_GeometryEditorOperation(g, javaruntime.AnyTo[GeomUtil_GeometryEditor_GeometryEditorOperation](GeomUtil_GeometryEditor_CoordinateSequenceOperation_toAny((*GeomUtil_GeometryEditor_CoordinateSequenceOperation)(unsafe.Pointer(Geom_GeometryFactory_CoordSeqCloneOp_new(this.coordinateSequenceFactory))))))
 }
 func (this *Geom_GeometryFactory) GetSRID() int32 {
 	return this.SRID
@@ -363,7 +363,7 @@ func Geom_GeometryFactory_CoordSeqCloneOp_downcast(p *GeomUtil_GeometryEditor_Co
 		return nil
 	}
 	if p.jkind_ < 47 || p.jkind_ > 47 {
-		panic(java.ClassCastError(GeomUtil_GeometryEditor_CoordinateSequenceOperation_toAny(p), "org.locationtech.jts.geom.GeometryFactory$CoordSeqCloneOp"))
+		panic(javaruntime.ClassCastError(GeomUtil_GeometryEditor_CoordinateSequenceOperation_toAny(p), "org.locationtech.jts.geom.GeometryFactory$CoordSeqCloneOp"))
 	}
 	return (*Geom_GeometryFactory_CoordSeqCloneOp)(unsafe.Pointer(p))
 }

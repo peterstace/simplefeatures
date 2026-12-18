@@ -3,17 +3,17 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
 // org.locationtech.jts.noding.MCIndexNoder
 type Noding_MCIndexNoder struct {
 	Noding_SinglePassNoder
-	monoChains       java.List
+	monoChains       javaruntime.List
 	index            Index_SpatialIndex
 	idCounter        int32
-	nodedSegStrings  java.Collection
+	nodedSegStrings  javaruntime.Collection
 	nOverlaps        int32
 	overlapTolerance float64
 }
@@ -46,7 +46,7 @@ func Noding_MCIndexNoder_downcast(p *Noding_SinglePassNoder) *Noding_MCIndexNode
 		return nil
 	}
 	if p.jkind_ < 144 || p.jkind_ > 144 {
-		panic(java.ClassCastError(Noding_SinglePassNoder_toAny(p), "org.locationtech.jts.noding.MCIndexNoder"))
+		panic(javaruntime.ClassCastError(Noding_SinglePassNoder_toAny(p), "org.locationtech.jts.noding.MCIndexNoder"))
 	}
 	return (*Noding_MCIndexNoder)(unsafe.Pointer(p))
 }
@@ -57,8 +57,8 @@ func Noding_MCIndexNoder_new() *Noding_MCIndexNoder {
 	return this
 }
 func (this *Noding_MCIndexNoder) Noding_MCIndexNoder_init() {
-	this.monoChains = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
-	this.index = java.AnyTo[Index_SpatialIndex](java.Ref(IndexHprtree_HPRtree_new()))
+	this.monoChains = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
+	this.index = javaruntime.AnyTo[Index_SpatialIndex](javaruntime.Ref(IndexHprtree_HPRtree_new()))
 	this.idCounter = int32(0)
 	this.nOverlaps = int32(0)
 	this.overlapTolerance = float64(int32(0))
@@ -71,8 +71,8 @@ func Noding_MCIndexNoder_new_SegmentIntersector(si Noding_SegmentIntersector) *N
 	return this
 }
 func (this *Noding_MCIndexNoder) Noding_MCIndexNoder_init_SegmentIntersector(si Noding_SegmentIntersector) {
-	this.monoChains = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
-	this.index = java.AnyTo[Index_SpatialIndex](java.Ref(IndexHprtree_HPRtree_new()))
+	this.monoChains = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
+	this.index = javaruntime.AnyTo[Index_SpatialIndex](javaruntime.Ref(IndexHprtree_HPRtree_new()))
 	this.idCounter = int32(0)
 	this.nOverlaps = int32(0)
 	this.overlapTolerance = float64(int32(0))
@@ -85,29 +85,29 @@ func Noding_MCIndexNoder_new_SegmentIntersector_double(si Noding_SegmentIntersec
 	return this
 }
 func (this *Noding_MCIndexNoder) Noding_MCIndexNoder_init_SegmentIntersector_double(si Noding_SegmentIntersector, overlapTolerance float64) {
-	this.monoChains = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
-	this.index = java.AnyTo[Index_SpatialIndex](java.Ref(IndexHprtree_HPRtree_new()))
+	this.monoChains = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
+	this.index = javaruntime.AnyTo[Index_SpatialIndex](javaruntime.Ref(IndexHprtree_HPRtree_new()))
 	this.idCounter = int32(0)
 	this.nOverlaps = int32(0)
 	this.overlapTolerance = float64(int32(0))
 	this.Noding_SinglePassNoder.Noding_SinglePassNoder_init_SegmentIntersector(si)
 	this.overlapTolerance = overlapTolerance
 }
-func (this *Noding_MCIndexNoder) GetMonotoneChains() java.List {
+func (this *Noding_MCIndexNoder) GetMonotoneChains() javaruntime.List {
 	return this.monoChains
 }
 func (this *Noding_MCIndexNoder) GetIndex() Index_SpatialIndex {
 	return this.index
 }
-func (this *Noding_MCIndexNoder) GetNodedSubstrings_impl() java.Collection {
-	return java.AnyTo[java.Collection](Noding_NodedSegmentString_getNodedSubstrings_Collection(this.nodedSegStrings))
+func (this *Noding_MCIndexNoder) GetNodedSubstrings_impl() javaruntime.Collection {
+	return javaruntime.AnyTo[javaruntime.Collection](Noding_NodedSegmentString_getNodedSubstrings_Collection(this.nodedSegStrings))
 }
-func (this *Noding_MCIndexNoder) ComputeNodes_Collection_impl(inputSegStrings java.Collection) {
+func (this *Noding_MCIndexNoder) ComputeNodes_Collection_impl(inputSegStrings javaruntime.Collection) {
 	this.nodedSegStrings = inputSegStrings
 	{
-		var i java.Iterator = inputSegStrings.Iterator()
+		var i javaruntime.Iterator = inputSegStrings.Iterator()
 		for i.HasNext() {
-			this.add_SegmentString(java.AnyTo[Noding_SegmentString](i.Next()))
+			this.add_SegmentString(javaruntime.AnyTo[Noding_SegmentString](i.Next()))
 		}
 	}
 	this.intersectChains()
@@ -115,13 +115,13 @@ func (this *Noding_MCIndexNoder) ComputeNodes_Collection_impl(inputSegStrings ja
 func (this *Noding_MCIndexNoder) intersectChains() {
 	var overlapAction *IndexChain_MonotoneChainOverlapAction = (*IndexChain_MonotoneChainOverlapAction)(unsafe.Pointer(Noding_MCIndexNoder_SegmentOverlapAction_new(this.segInt)))
 	{
-		var i java.Iterator = this.monoChains.Iterator()
+		var i javaruntime.Iterator = this.monoChains.Iterator()
 		for i.HasNext() {
 			var queryChain *IndexChain_MonotoneChain = IndexChain_MonotoneChain_fromAny(i.Next())
 			var queryEnv *Geom_Envelope = queryChain.GetEnvelope_double(this.overlapTolerance)
-			var overlapChains java.List = this.index.Query_Envelope(queryEnv)
+			var overlapChains javaruntime.List = this.index.Query_Envelope(queryEnv)
 			{
-				var j java.Iterator = overlapChains.Iterator()
+				var j javaruntime.Iterator = overlapChains.Iterator()
 				for j.HasNext() {
 					var testChain *IndexChain_MonotoneChain = IndexChain_MonotoneChain_fromAny(j.Next())
 					if testChain.GetId() > queryChain.GetId() {
@@ -137,14 +137,14 @@ func (this *Noding_MCIndexNoder) intersectChains() {
 	}
 }
 func (this *Noding_MCIndexNoder) add_SegmentString(segStr Noding_SegmentString) {
-	var segChains java.List = IndexChain_MonotoneChainBuilder_getChains_CoordinateArr_Object(segStr.GetCoordinates(), segStr)
+	var segChains javaruntime.List = IndexChain_MonotoneChainBuilder_getChains_CoordinateArr_Object(segStr.GetCoordinates(), segStr)
 	{
-		var i java.Iterator = segChains.Iterator()
+		var i javaruntime.Iterator = segChains.Iterator()
 		for i.HasNext() {
 			var mc *IndexChain_MonotoneChain = IndexChain_MonotoneChain_fromAny(i.Next())
-			mc.SetId_int(java.PostInc(&this.idCounter))
-			this.index.Insert_Envelope_Object(mc.GetEnvelope_double(this.overlapTolerance), java.Ref(mc))
-			this.monoChains.Add_Object(java.Ref(mc))
+			mc.SetId_int(javaruntime.PostInc(&this.idCounter))
+			this.index.Insert_Envelope_Object(mc.GetEnvelope_double(this.overlapTolerance), javaruntime.Ref(mc))
+			this.monoChains.Add_Object(javaruntime.Ref(mc))
 		}
 	}
 }
@@ -189,7 +189,7 @@ func Noding_MCIndexNoder_SegmentOverlapAction_downcast(p *IndexChain_MonotoneCha
 		return nil
 	}
 	if p.jkind_ < 117 || p.jkind_ > 117 {
-		panic(java.ClassCastError(IndexChain_MonotoneChainOverlapAction_toAny(p), "org.locationtech.jts.noding.MCIndexNoder$SegmentOverlapAction"))
+		panic(javaruntime.ClassCastError(IndexChain_MonotoneChainOverlapAction_toAny(p), "org.locationtech.jts.noding.MCIndexNoder$SegmentOverlapAction"))
 	}
 	return (*Noding_MCIndexNoder_SegmentOverlapAction)(unsafe.Pointer(p))
 }
@@ -205,7 +205,7 @@ func (this *Noding_MCIndexNoder_SegmentOverlapAction) Noding_MCIndexNoder_Segmen
 	this.si = si
 }
 func (this *Noding_MCIndexNoder_SegmentOverlapAction) Overlap_MonotoneChain_int_MonotoneChain_int_impl(mc1 *IndexChain_MonotoneChain, start1 int32, mc2 *IndexChain_MonotoneChain, start2 int32) {
-	var ss1 Noding_SegmentString = java.AnyTo[Noding_SegmentString](mc1.GetContext())
-	var ss2 Noding_SegmentString = java.AnyTo[Noding_SegmentString](mc2.GetContext())
+	var ss1 Noding_SegmentString = javaruntime.AnyTo[Noding_SegmentString](mc1.GetContext())
+	var ss2 Noding_SegmentString = javaruntime.AnyTo[Noding_SegmentString](mc2.GetContext())
 	this.si.ProcessIntersections_SegmentString_int_SegmentString_int(ss1, start1, ss2, start2)
 }

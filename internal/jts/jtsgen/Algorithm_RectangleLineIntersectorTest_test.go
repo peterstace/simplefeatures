@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -37,13 +37,13 @@ func Algorithm_RectangleLineIntersectorTest_isInstance(o any) bool {
 	})
 	return ok
 }
-func Algorithm_RectangleLineIntersectorTest_new(name *java.String) *Algorithm_RectangleLineIntersectorTest {
+func Algorithm_RectangleLineIntersectorTest_new(name *javaruntime.String) *Algorithm_RectangleLineIntersectorTest {
 	this := &Algorithm_RectangleLineIntersectorTest{}
 	this.JSetSelf(this)
 	this.Algorithm_RectangleLineIntersectorTest_init(name)
 	return this
 }
-func (this *Algorithm_RectangleLineIntersectorTest) Algorithm_RectangleLineIntersectorTest_init(name *java.String) {
+func (this *Algorithm_RectangleLineIntersectorTest) Algorithm_RectangleLineIntersectorTest_init(name *javaruntime.String) {
 	this.TestCase.TestCase_init_String(name)
 }
 func (this *Algorithm_RectangleLineIntersectorTest) Test300Points() {

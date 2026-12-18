@@ -3,14 +3,14 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
 // org.locationtech.jts.geomgraph.DirectedEdgeStar
 type Geomgraph_DirectedEdgeStar struct {
 	Geomgraph_EdgeEndStar
-	resultAreaEdgeList java.List
+	resultAreaEdgeList javaruntime.List
 	label              *Geomgraph_Label
 }
 
@@ -48,7 +48,7 @@ func Geomgraph_DirectedEdgeStar_downcast(p *Geomgraph_EdgeEndStar) *Geomgraph_Di
 		return nil
 	}
 	if p.jkind_ < 96 || p.jkind_ > 96 {
-		panic(java.ClassCastError(Geomgraph_EdgeEndStar_toAny(p), "org.locationtech.jts.geomgraph.DirectedEdgeStar"))
+		panic(javaruntime.ClassCastError(Geomgraph_EdgeEndStar_toAny(p), "org.locationtech.jts.geomgraph.DirectedEdgeStar"))
 	}
 	return (*Geomgraph_DirectedEdgeStar)(unsafe.Pointer(p))
 }
@@ -75,7 +75,7 @@ func (this *Geomgraph_DirectedEdgeStar) GetLabel() *Geomgraph_Label {
 func (this *Geomgraph_DirectedEdgeStar) GetOutgoingDegree() int32 {
 	var degree int32 = int32(0)
 	{
-		var it java.Iterator = this.Iterator()
+		var it javaruntime.Iterator = this.Iterator()
 		for it.HasNext() {
 			var de *Geomgraph_DirectedEdge = Geomgraph_DirectedEdge_fromAny(it.Next())
 			if de.IsInResult() {
@@ -88,7 +88,7 @@ func (this *Geomgraph_DirectedEdgeStar) GetOutgoingDegree() int32 {
 func (this *Geomgraph_DirectedEdgeStar) GetOutgoingDegree_EdgeRing(er *Geomgraph_EdgeRing) int32 {
 	var degree int32 = int32(0)
 	{
-		var it java.Iterator = this.Iterator()
+		var it javaruntime.Iterator = this.Iterator()
 		for it.HasNext() {
 			var de *Geomgraph_DirectedEdge = Geomgraph_DirectedEdge_fromAny(it.Next())
 			if unsafe.Pointer(de.GetEdgeRing()) == unsafe.Pointer(er) {
@@ -99,7 +99,7 @@ func (this *Geomgraph_DirectedEdgeStar) GetOutgoingDegree_EdgeRing(er *Geomgraph
 	return degree
 }
 func (this *Geomgraph_DirectedEdgeStar) GetRightmostEdge() *Geomgraph_DirectedEdge {
-	var edges java.List = this.GetEdges()
+	var edges javaruntime.List = this.GetEdges()
 	var size int32 = edges.Size()
 	if size < int32(1) {
 		return nil
@@ -135,7 +135,7 @@ func (this *Geomgraph_DirectedEdgeStar) ComputeLabelling_GeometryGraphArr_impl(g
 	this.Geomgraph_EdgeEndStar.ComputeLabelling_GeometryGraphArr_impl(geom)
 	this.label = Geomgraph_Label_new_int(int32(-1))
 	{
-		var it java.Iterator = this.Iterator()
+		var it javaruntime.Iterator = this.Iterator()
 		for it.HasNext() {
 			var ee *Geomgraph_EdgeEnd = Geomgraph_EdgeEnd_fromAny(it.Next())
 			var e *Geomgraph_Edge = ee.GetEdge()
@@ -154,7 +154,7 @@ func (this *Geomgraph_DirectedEdgeStar) ComputeLabelling_GeometryGraphArr_impl(g
 }
 func (this *Geomgraph_DirectedEdgeStar) MergeSymLabels() {
 	{
-		var it java.Iterator = this.Iterator()
+		var it javaruntime.Iterator = this.Iterator()
 		for it.HasNext() {
 			var de *Geomgraph_DirectedEdge = Geomgraph_DirectedEdge_fromAny(it.Next())
 			var label *Geomgraph_Label = de.GetLabel_impl()
@@ -164,7 +164,7 @@ func (this *Geomgraph_DirectedEdgeStar) MergeSymLabels() {
 }
 func (this *Geomgraph_DirectedEdgeStar) UpdateLabelling_Label(nodeLabel *Geomgraph_Label) {
 	{
-		var it java.Iterator = this.Iterator()
+		var it javaruntime.Iterator = this.Iterator()
 		for it.HasNext() {
 			var de *Geomgraph_DirectedEdge = Geomgraph_DirectedEdge_fromAny(it.Next())
 			var label *Geomgraph_Label = de.GetLabel_impl()
@@ -173,13 +173,13 @@ func (this *Geomgraph_DirectedEdgeStar) UpdateLabelling_Label(nodeLabel *Geomgra
 		}
 	}
 }
-func (this *Geomgraph_DirectedEdgeStar) getResultAreaEdges() java.List {
+func (this *Geomgraph_DirectedEdgeStar) getResultAreaEdges() javaruntime.List {
 	if this.resultAreaEdgeList != nil {
 		return this.resultAreaEdgeList
 	}
-	this.resultAreaEdgeList = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	this.resultAreaEdgeList = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	{
-		var it java.Iterator = this.Iterator()
+		var it javaruntime.Iterator = this.Iterator()
 		for it.HasNext() {
 			var de *Geomgraph_DirectedEdge = Geomgraph_DirectedEdge_fromAny(it.Next())
 			if de.IsInResult() || de.GetSym().IsInResult() {
@@ -225,7 +225,7 @@ func (this *Geomgraph_DirectedEdgeStar) LinkResultDirectedEdges() {
 	}
 	if state == int32(2) {
 		if firstOut == nil {
-			panic(java.Ref(Geom_TopologyException_new_String_Coordinate(jlit_131, this.GetCoordinate())))
+			panic(javaruntime.Ref(Geom_TopologyException_new_String_Coordinate(jlit_131, this.GetCoordinate())))
 		}
 		Util_Assert_isTrue_boolean_String(firstOut.IsInResult(), jlit_132)
 		incoming.SetNext_DirectedEdge(firstOut)
@@ -290,7 +290,7 @@ func (this *Geomgraph_DirectedEdgeStar) LinkAllDirectedEdges() {
 func (this *Geomgraph_DirectedEdgeStar) FindCoveredLineEdges() {
 	var startLoc int32 = int32(-1)
 	{
-		var it java.Iterator = this.Iterator()
+		var it javaruntime.Iterator = this.Iterator()
 		for it.HasNext() {
 			var nextOut *Geomgraph_DirectedEdge = Geomgraph_DirectedEdge_fromAny(it.Next())
 			var nextIn *Geomgraph_DirectedEdge = nextOut.GetSym()
@@ -311,7 +311,7 @@ func (this *Geomgraph_DirectedEdgeStar) FindCoveredLineEdges() {
 	}
 	var currLoc int32 = startLoc
 	{
-		var it java.Iterator = this.Iterator()
+		var it javaruntime.Iterator = this.Iterator()
 		for it.HasNext() {
 			var nextOut *Geomgraph_DirectedEdge = Geomgraph_DirectedEdge_fromAny(it.Next())
 			var nextIn *Geomgraph_DirectedEdge = nextOut.GetSym()
@@ -335,7 +335,7 @@ func (this *Geomgraph_DirectedEdgeStar) ComputeDepths_DirectedEdge(de *Geomgraph
 	var nextDepth int32 = this.computeDepths_int_int_int((edgeIndex + int32(1)), this.edgeList.Load().Size(), startDepth)
 	var lastDepth int32 = this.computeDepths_int_int_int(int32(0), edgeIndex, nextDepth)
 	if lastDepth != targetLastDepth {
-		panic(java.Ref(Geom_TopologyException_new_String(java.Concat(jlit_134, java.StrOfObject(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(de.GetCoordinate()))))))))
+		panic(javaruntime.Ref(Geom_TopologyException_new_String(javaruntime.Concat(jlit_134, javaruntime.StrOfObject(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(de.GetCoordinate()))))))))
 	}
 }
 func (this *Geomgraph_DirectedEdgeStar) computeDepths_int_int_int(startIndex int32, endIndex int32, startDepth int32) int32 {
@@ -350,10 +350,10 @@ func (this *Geomgraph_DirectedEdgeStar) computeDepths_int_int_int(startIndex int
 	}
 	return currDepth
 }
-func (this *Geomgraph_DirectedEdgeStar) Print_PrintStream_impl(out *java.PrintStream) {
-	out.Println_String(java.Concat(jlit_135, java.StrOfObject(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(this.GetCoordinate()))))))
+func (this *Geomgraph_DirectedEdgeStar) Print_PrintStream_impl(out *javaruntime.PrintStream) {
+	out.Println_String(javaruntime.Concat(jlit_135, javaruntime.StrOfObject(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(this.GetCoordinate()))))))
 	{
-		var it java.Iterator = this.Iterator()
+		var it javaruntime.Iterator = this.Iterator()
 		for it.HasNext() {
 			var de *Geomgraph_DirectedEdge = Geomgraph_DirectedEdge_fromAny(it.Next())
 			out.Print_String(jlit_136)

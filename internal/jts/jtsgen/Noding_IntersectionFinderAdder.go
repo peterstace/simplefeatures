@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -11,7 +11,7 @@ import (
 type Noding_IntersectionFinderAdder struct {
 	jhash_                int32
 	li                    *Algorithm_LineIntersector
-	interiorIntersections java.List
+	interiorIntersections javaruntime.List
 }
 
 func (this *Noding_IntersectionFinderAdder) JClass_Noding_IntersectionFinderAdder() *Noding_IntersectionFinderAdder {
@@ -47,9 +47,9 @@ func Noding_IntersectionFinderAdder_new(li *Algorithm_LineIntersector) *Noding_I
 func (this *Noding_IntersectionFinderAdder) Noding_IntersectionFinderAdder_init(li *Algorithm_LineIntersector) {
 
 	this.li = li
-	this.interiorIntersections = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	this.interiorIntersections = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 }
-func (this *Noding_IntersectionFinderAdder) GetInteriorIntersections() java.List {
+func (this *Noding_IntersectionFinderAdder) GetInteriorIntersections() javaruntime.List {
 	return this.interiorIntersections
 }
 func (this *Noding_IntersectionFinderAdder) ProcessIntersections_SegmentString_int_SegmentString_int(e0 Noding_SegmentString, segIndex0 int32, e1 Noding_SegmentString, segIndex1 int32) {

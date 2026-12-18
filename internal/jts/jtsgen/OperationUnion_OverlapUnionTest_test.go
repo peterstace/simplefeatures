@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -47,36 +47,36 @@ func OperationUnion_OverlapUnionTest_downcast(p *Testjts_GeometryTestCase) *Oper
 		return nil
 	}
 	if p.jkind_ < 301 || p.jkind_ > 301 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.union.OverlapUnionTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.union.OverlapUnionTest"))
 	}
 	return (*OperationUnion_OverlapUnionTest)(unsafe.Pointer(p))
 }
-func OperationUnion_OverlapUnionTest_new(name *java.String) *OperationUnion_OverlapUnionTest {
+func OperationUnion_OverlapUnionTest_new(name *javaruntime.String) *OperationUnion_OverlapUnionTest {
 	this := &OperationUnion_OverlapUnionTest{}
 	this.jkind_ = 301
 	this.JSetSelf(this)
 	this.OperationUnion_OverlapUnionTest_init(name)
 	return this
 }
-func (this *OperationUnion_OverlapUnionTest) OperationUnion_OverlapUnionTest_init(name *java.String) {
+func (this *OperationUnion_OverlapUnionTest) OperationUnion_OverlapUnionTest_init(name *javaruntime.String) {
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *OperationUnion_OverlapUnionTest) TestFixedPrecCausingBorderChange() {
-	var a *java.String = jlit_4762
-	var b *java.String = jlit_4763
+	var a *javaruntime.String = jlit_4762
+	var b *javaruntime.String = jlit_4763
 	this.checkUnionWithTopologyFailure_String_String_double(a, b, float64(int32(1)))
 }
 func (this *OperationUnion_OverlapUnionTest) TestFullPrecision() {
-	var a *java.String = jlit_4762
-	var b *java.String = jlit_4763
+	var a *javaruntime.String = jlit_4762
+	var b *javaruntime.String = jlit_4763
 	this.checkUnion_String_String(a, b)
 }
 func (this *OperationUnion_OverlapUnionTest) TestSimpleOverlap() {
-	var a *java.String = jlit_4764
-	var b *java.String = jlit_4765
+	var a *javaruntime.String = jlit_4764
+	var b *javaruntime.String = jlit_4765
 	this.checkUnionOptimized_String_String(a, b)
 }
-func (this *OperationUnion_OverlapUnionTest) checkUnionWithTopologyFailure_String_String_double(wktA *java.String, wktB *java.String, scaleFactor float64) {
+func (this *OperationUnion_OverlapUnionTest) checkUnionWithTopologyFailure_String_String_double(wktA *javaruntime.String, wktB *javaruntime.String, scaleFactor float64) {
 	var pm *Geom_PrecisionModel = Geom_PrecisionModel_new_double(scaleFactor)
 	var geomFact *Geom_GeometryFactory = Geom_GeometryFactory_new_PrecisionModel(pm)
 	var rdr *Io_WKTReader = Io_WKTReader_new_GeometryFactory(geomFact)
@@ -84,7 +84,7 @@ func (this *OperationUnion_OverlapUnionTest) checkUnionWithTopologyFailure_Strin
 	var b *Geom_Geometry = rdr.Read_String(wktB)
 	var union *OperationUnion_OverlapUnion = OperationUnion_OverlapUnion_new_Geometry_Geometry(a, b)
 	var result *Geom_Geometry = nil
-	if jf := java.Try(func() int {
+	if jf := javaruntime.Try(func() int {
 		{
 			result = union.Union()
 		}
@@ -95,7 +95,7 @@ func (this *OperationUnion_OverlapUnionTest) checkUnionWithTopologyFailure_Strin
 			{
 				var isOptimized bool = union.IsUnionOptimized()
 				if isOptimized {
-					panic(java.Ref(ex))
+					panic(javaruntime.Ref(ex))
 				}
 				return 1, true
 			}
@@ -109,13 +109,13 @@ func (this *OperationUnion_OverlapUnionTest) checkUnionWithTopologyFailure_Strin
 	}
 	junit.TestCase_assertTrue_String_boolean(jlit_4766, result.IsValid())
 }
-func (this *OperationUnion_OverlapUnionTest) checkUnion_String_String(wktA *java.String, wktB *java.String) {
+func (this *OperationUnion_OverlapUnionTest) checkUnion_String_String(wktA *javaruntime.String, wktB *javaruntime.String) {
 	this.checkUnion_String_String_boolean(wktA, wktB, false)
 }
-func (this *OperationUnion_OverlapUnionTest) checkUnionOptimized_String_String(wktA *java.String, wktB *java.String) {
+func (this *OperationUnion_OverlapUnionTest) checkUnionOptimized_String_String(wktA *javaruntime.String, wktB *javaruntime.String) {
 	this.checkUnion_String_String_boolean(wktA, wktB, true)
 }
-func (this *OperationUnion_OverlapUnionTest) checkUnion_String_String_boolean(wktA *java.String, wktB *java.String, isCheckOptimized bool) {
+func (this *OperationUnion_OverlapUnionTest) checkUnion_String_String_boolean(wktA *javaruntime.String, wktB *javaruntime.String, isCheckOptimized bool) {
 	var pm *Geom_PrecisionModel = Geom_PrecisionModel_new()
 	var geomFact *Geom_GeometryFactory = Geom_GeometryFactory_new_PrecisionModel(pm)
 	var rdr *Io_WKTReader = Io_WKTReader_new_GeometryFactory(geomFact)

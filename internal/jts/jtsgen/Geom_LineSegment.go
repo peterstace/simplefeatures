@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"math"
 	"unsafe"
 )
@@ -36,7 +36,7 @@ func Geom_LineSegment_downcast(p *Geom_LineSegment) *Geom_LineSegment {
 		return nil
 	}
 	if p.jkind_ < 83 || p.jkind_ > 87 {
-		panic(java.ClassCastError(Geom_LineSegment_toAny(p), "org.locationtech.jts.geom.LineSegment"))
+		panic(javaruntime.ClassCastError(Geom_LineSegment_toAny(p), "org.locationtech.jts.geom.LineSegment"))
 	}
 	return (*Geom_LineSegment)(unsafe.Pointer(p))
 }
@@ -119,16 +119,16 @@ func (this *Geom_LineSegment) SetCoordinates_Coordinate_Coordinate(p0 *Geom_Coor
 	this.p1.y = p1.y
 }
 func (this *Geom_LineSegment) MinX() float64 {
-	return java.Math_min_double_double(this.p0.x, this.p1.x)
+	return javaruntime.Math_min_double_double(this.p0.x, this.p1.x)
 }
 func (this *Geom_LineSegment) MaxX() float64 {
-	return java.Math_max_double_double(this.p0.x, this.p1.x)
+	return javaruntime.Math_max_double_double(this.p0.x, this.p1.x)
 }
 func (this *Geom_LineSegment) MinY() float64 {
-	return java.Math_min_double_double(this.p0.y, this.p1.y)
+	return javaruntime.Math_min_double_double(this.p0.y, this.p1.y)
 }
 func (this *Geom_LineSegment) MaxY() float64 {
-	return java.Math_max_double_double(this.p0.y, this.p1.y)
+	return javaruntime.Math_max_double_double(this.p0.y, this.p1.y)
 }
 func (this *Geom_LineSegment) GetLength() float64 {
 	return this.p0.Distance_Coordinate(this.p1)
@@ -143,10 +143,10 @@ func (this *Geom_LineSegment) OrientationIndex_LineSegment(seg *Geom_LineSegment
 	var orient0 int32 = Algorithm_Orientation_index(this.p0, this.p1, seg.p0)
 	var orient1 int32 = Algorithm_Orientation_index(this.p0, this.p1, seg.p1)
 	if (orient0 >= int32(0)) && (orient1 >= int32(0)) {
-		return java.Math_max_int_int(orient0, orient1)
+		return javaruntime.Math_max_int_int(orient0, orient1)
 	}
 	if (orient0 <= int32(0)) && (orient1 <= int32(0)) {
-		return java.Math_min_int_int(orient0, orient1)
+		return javaruntime.Math_min_int_int(orient0, orient1)
 	}
 	return int32(0)
 }
@@ -164,7 +164,7 @@ func (this *Geom_LineSegment) Normalize() {
 	}
 }
 func (this *Geom_LineSegment) Angle() float64 {
-	return java.Math_atan2((this.p1.y - this.p0.y), (this.p1.x - this.p0.x))
+	return javaruntime.Math_atan2((this.p1.y - this.p0.y), (this.p1.x - this.p0.x))
 }
 func (this *Geom_LineSegment) MidPoint() *Geom_Coordinate {
 	return Geom_LineSegment_midPoint(this.p0, this.p1)
@@ -207,7 +207,7 @@ func (this *Geom_LineSegment) PointAlongOffset_double_double(segmentLengthFracti
 	var uy float64 = float64(0.0)
 	if offsetDistance != float64(0.0) {
 		if len_ <= float64(0.0) {
-			panic(java.Ref(java.IllegalStateException_new_String(jlit_85)))
+			panic(javaruntime.Ref(javaruntime.IllegalStateException_new_String(jlit_85)))
 		}
 		ux = (float64(offsetDistance*dx) / len_)
 		uy = (float64(offsetDistance*dy) / len_)
@@ -240,7 +240,7 @@ func (this *Geom_LineSegment) SegmentFraction_Coordinate(inputPt *Geom_Coordinat
 	if segFrac < float64(0.0) {
 		segFrac = float64(0.0)
 	} else {
-		if (segFrac > float64(1.0)) || java.Double_isNaN(segFrac) {
+		if (segFrac > float64(1.0)) || javaruntime.Double_isNaN(segFrac) {
 			segFrac = float64(1.0)
 		}
 	}
@@ -381,18 +381,18 @@ func (this *Geom_LineSegment) Equals_Object(o any) bool {
 }
 func (this *Geom_LineSegment) HashCode() int32 {
 	var hash int32 = int32(17)
-	hash = ((hash * int32(29)) + java.Double_hashCode(this.p0.x))
-	hash = ((hash * int32(29)) + java.Double_hashCode(this.p0.y))
-	hash = ((hash * int32(29)) + java.Double_hashCode(this.p1.x))
-	hash = ((hash * int32(29)) + java.Double_hashCode(this.p1.y))
+	hash = ((hash * int32(29)) + javaruntime.Double_hashCode(this.p0.x))
+	hash = ((hash * int32(29)) + javaruntime.Double_hashCode(this.p0.y))
+	hash = ((hash * int32(29)) + javaruntime.Double_hashCode(this.p1.x))
+	hash = ((hash * int32(29)) + javaruntime.Double_hashCode(this.p1.y))
 	return hash
 }
 func (this *Geom_LineSegment) OLDhashCode() int32 {
-	var bits0 int64 = java.Double_doubleToLongBits(this.p0.x)
-	bits0 = (bits0 ^ (java.Double_doubleToLongBits(this.p0.y) * int64(int32(31))))
+	var bits0 int64 = javaruntime.Double_doubleToLongBits(this.p0.x)
+	bits0 = (bits0 ^ (javaruntime.Double_doubleToLongBits(this.p0.y) * int64(int32(31))))
 	var hash0 int32 = ((int32(bits0)) ^ (int32((bits0 >> (int32(32) & 63)))))
-	var bits1 int64 = java.Double_doubleToLongBits(this.p1.x)
-	bits1 = (bits1 ^ (java.Double_doubleToLongBits(this.p1.y) * int64(int32(31))))
+	var bits1 int64 = javaruntime.Double_doubleToLongBits(this.p1.x)
+	bits1 = (bits1 ^ (javaruntime.Double_doubleToLongBits(this.p1.y) * int64(int32(31))))
 	var hash1 int32 = ((int32(bits1)) ^ (int32((bits1 >> (int32(32) & 63)))))
 	return (hash0 ^ hash1)
 }
@@ -407,6 +407,6 @@ func (this *Geom_LineSegment) CompareTo_Object(o any) int32 {
 func (this *Geom_LineSegment) EqualsTopo_LineSegment(other *Geom_LineSegment) bool {
 	return ((this.p0.Equals_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(other.p0)))) && this.p1.Equals_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(other.p1))))) || (this.p0.Equals_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(other.p1)))) && this.p1.Equals_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(other.p0))))))
 }
-func (this *Geom_LineSegment) ToString() *java.String {
-	return java.Concat(jlit_86, java.StrOfDouble(this.p0.x), jlit_2, java.StrOfDouble(this.p0.y), jlit_47, java.StrOfDouble(this.p1.x), jlit_2, java.StrOfDouble(this.p1.y), jlit_48)
+func (this *Geom_LineSegment) ToString() *javaruntime.String {
+	return javaruntime.Concat(jlit_86, javaruntime.StrOfDouble(this.p0.x), jlit_2, javaruntime.StrOfDouble(this.p0.y), jlit_47, javaruntime.StrOfDouble(this.p1.x), jlit_2, javaruntime.StrOfDouble(this.p1.y), jlit_48)
 }

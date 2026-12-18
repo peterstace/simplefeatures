@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.precision.CommonBitsRemover
@@ -48,7 +48,7 @@ func (this *Precision_CommonBitsRemover) Precision_CommonBitsRemover_init() {
 
 }
 func (this *Precision_CommonBitsRemover) Add_Geometry(geom *Geom_Geometry) {
-	geom.Apply_CoordinateFilter(java.AnyTo[Geom_CoordinateFilter](java.Ref(this.ccFilter)))
+	geom.Apply_CoordinateFilter(javaruntime.AnyTo[Geom_CoordinateFilter](javaruntime.Ref(this.ccFilter)))
 	this.commonCoord = this.ccFilter.GetCommonCoordinate()
 }
 func (this *Precision_CommonBitsRemover) GetCommonCoordinate() *Geom_Coordinate {
@@ -62,13 +62,13 @@ func (this *Precision_CommonBitsRemover) RemoveCommonBits_Geometry(geom *Geom_Ge
 	invCoord.x = (-(invCoord.x))
 	invCoord.y = (-(invCoord.y))
 	var trans *Precision_CommonBitsRemover_Translater = Precision_CommonBitsRemover_Translater_new(invCoord)
-	geom.Apply_CoordinateSequenceFilter(java.AnyTo[Geom_CoordinateSequenceFilter](java.Ref(trans)))
+	geom.Apply_CoordinateSequenceFilter(javaruntime.AnyTo[Geom_CoordinateSequenceFilter](javaruntime.Ref(trans)))
 	geom.GeometryChanged()
 	return geom
 }
 func (this *Precision_CommonBitsRemover) AddCommonBits_Geometry(geom *Geom_Geometry) {
 	var trans *Precision_CommonBitsRemover_Translater = Precision_CommonBitsRemover_Translater_new(this.commonCoord)
-	geom.Apply_CoordinateSequenceFilter(java.AnyTo[Geom_CoordinateSequenceFilter](java.Ref(trans)))
+	geom.Apply_CoordinateSequenceFilter(javaruntime.AnyTo[Geom_CoordinateSequenceFilter](javaruntime.Ref(trans)))
 	geom.GeometryChanged()
 }
 

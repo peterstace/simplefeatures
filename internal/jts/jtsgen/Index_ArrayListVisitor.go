@@ -3,13 +3,13 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.index.ArrayListVisitor
 type Index_ArrayListVisitor struct {
 	jhash_ int32
-	items  *java.ArrayList
+	items  *javaruntime.ArrayList
 }
 
 func (this *Index_ArrayListVisitor) JClass_Index_ArrayListVisitor() *Index_ArrayListVisitor {
@@ -43,13 +43,13 @@ func Index_ArrayListVisitor_new() *Index_ArrayListVisitor {
 	return this
 }
 func (this *Index_ArrayListVisitor) Index_ArrayListVisitor_init() {
-	this.items = java.ArrayList_new()
+	this.items = javaruntime.ArrayList_new()
 
 }
 func (this *Index_ArrayListVisitor) VisitItem_Object(item any) {
 	this.items.Add_Object(item)
 }
-func (this *Index_ArrayListVisitor) GetItems() *java.ArrayList {
+func (this *Index_ArrayListVisitor) GetItems() *javaruntime.ArrayList {
 	return this.items
 }
 func (this *Index_ArrayListVisitor) JIface_Index_ItemVisitor() {}

@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 )
@@ -39,13 +39,13 @@ func OperationOverlay_FixedPrecisionSnappingTest_isInstance(o any) bool {
 	})
 	return ok
 }
-func OperationOverlay_FixedPrecisionSnappingTest_new(name *java.String) *OperationOverlay_FixedPrecisionSnappingTest {
+func OperationOverlay_FixedPrecisionSnappingTest_new(name *javaruntime.String) *OperationOverlay_FixedPrecisionSnappingTest {
 	this := &OperationOverlay_FixedPrecisionSnappingTest{}
 	this.JSetSelf(this)
 	this.OperationOverlay_FixedPrecisionSnappingTest_init(name)
 	return this
 }
-func (this *OperationOverlay_FixedPrecisionSnappingTest) OperationOverlay_FixedPrecisionSnappingTest_init(name *java.String) {
+func (this *OperationOverlay_FixedPrecisionSnappingTest) OperationOverlay_FixedPrecisionSnappingTest_init(name *javaruntime.String) {
 	this.pm = Geom_PrecisionModel_new_double(float64(1.0))
 	this.fact = Geom_GeometryFactory_new_PrecisionModel(this.pm)
 	this.rdr = Io_WKTReader_new_GeometryFactory(this.fact)

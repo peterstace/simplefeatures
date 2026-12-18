@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"math"
 	"unsafe"
 )
@@ -34,7 +34,7 @@ func Geom_CoordinateXY_downcast(p *Geom_Coordinate) *Geom_CoordinateXY {
 		return nil
 	}
 	if p.jkind_ < 61 || p.jkind_ > 61 {
-		panic(java.ClassCastError(Geom_Coordinate_toAny(p), "org.locationtech.jts.geom.CoordinateXY"))
+		panic(javaruntime.ClassCastError(Geom_Coordinate_toAny(p), "org.locationtech.jts.geom.CoordinateXY"))
 	}
 	return (*Geom_CoordinateXY)(unsafe.Pointer(p))
 }
@@ -91,7 +91,7 @@ func (this *Geom_CoordinateXY) GetZ_impl() float64 {
 	return math.Float64frombits(0x7ff8000000000000)
 }
 func (this *Geom_CoordinateXY) SetZ_double_impl(z float64) {
-	panic(java.Ref(java.IllegalArgumentException_new_String(jlit_60)))
+	panic(javaruntime.Ref(javaruntime.IllegalArgumentException_new_String(jlit_60)))
 }
 func (this *Geom_CoordinateXY) SetCoordinate_Coordinate_impl(other *Geom_Coordinate) {
 	this.x = other.x
@@ -117,10 +117,10 @@ func (this *Geom_CoordinateXY) SetOrdinate_int_double_impl(ordinateIndex int32, 
 		case int32(1):
 			this.y = value
 		default:
-			panic(java.Ref(java.IllegalArgumentException_new_String(java.Concat(jlit_54, java.StrOfInt(int32(ordinateIndex))))))
+			panic(javaruntime.Ref(javaruntime.IllegalArgumentException_new_String(javaruntime.Concat(jlit_54, javaruntime.StrOfInt(int32(ordinateIndex))))))
 		}
 	}
 }
-func (this *Geom_CoordinateXY) ToString_impl() *java.String {
-	return java.Concat(jlit_55, java.StrOfDouble(this.x), jlit_47, java.StrOfDouble(this.y), jlit_48)
+func (this *Geom_CoordinateXY) ToString_impl() *javaruntime.String {
+	return javaruntime.Concat(jlit_55, javaruntime.StrOfDouble(this.x), jlit_47, javaruntime.StrOfDouble(this.y), jlit_48)
 }

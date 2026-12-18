@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -46,17 +46,17 @@ func TriangulateQuadedge_QuadEdgeTriangle_new(edge []*TriangulateQuadedge_QuadEd
 }
 func (this *TriangulateQuadedge_QuadEdgeTriangle) TriangulateQuadedge_QuadEdgeTriangle_init(edge []*TriangulateQuadedge_QuadEdge) {
 
-	this.edge = java.AnyTo[[]*TriangulateQuadedge_QuadEdge](java.Arrays_copyOf_ObjectArr_int(java.ArrRef(edge), int32(len(edge))))
+	this.edge = javaruntime.AnyTo[[]*TriangulateQuadedge_QuadEdge](javaruntime.Arrays_copyOf_ObjectArr_int(javaruntime.ArrRef(edge), int32(len(edge))))
 	{
 		var i int32 = int32(0)
 		for ; i < int32(3); i++ {
-			edge[i].SetData_Object(java.Ref(this))
+			edge[i].SetData_Object(javaruntime.Ref(this))
 		}
 	}
 }
-func TriangulateQuadedge_QuadEdgeTriangle_createOn(subdiv *TriangulateQuadedge_QuadEdgeSubdivision) java.List {
+func TriangulateQuadedge_QuadEdgeTriangle_createOn(subdiv *TriangulateQuadedge_QuadEdgeSubdivision) javaruntime.List {
 	var visitor *TriangulateQuadedge_QuadEdgeTriangle_QuadEdgeTriangleBuilderVisitor = TriangulateQuadedge_QuadEdgeTriangle_QuadEdgeTriangleBuilderVisitor_new()
-	subdiv.VisitTriangles_TriangleVisitor_boolean(java.AnyTo[TriangulateQuadedge_TriangleVisitor](java.Ref(visitor)), false)
+	subdiv.VisitTriangles_TriangleVisitor_boolean(javaruntime.AnyTo[TriangulateQuadedge_TriangleVisitor](javaruntime.Ref(visitor)), false)
 	return visitor.GetTriangles()
 }
 func TriangulateQuadedge_QuadEdgeTriangle_contains_VertexArr_Coordinate(tri []*TriangulateQuadedge_Vertex, pt *Geom_Coordinate) bool {
@@ -82,7 +82,7 @@ func TriangulateQuadedge_QuadEdgeTriangle_toPolygon_QuadEdgeArr(e []*Triangulate
 	return (*Geom_Geometry)(unsafe.Pointer(tri))
 }
 func TriangulateQuadedge_QuadEdgeTriangle_nextIndex(index int32) int32 {
-	return java.Assign(&index, ((index + int32(1)) % int32(3)))
+	return javaruntime.Assign(&index, ((index + int32(1)) % int32(3)))
 }
 func (this *TriangulateQuadedge_QuadEdgeTriangle) SetData_Object(data any) {
 	this.data = data
@@ -165,7 +165,7 @@ func (this *TriangulateQuadedge_QuadEdgeTriangle) GetGeometry_GeometryFactory(fa
 	var tri *Geom_Polygon = fact.CreatePolygon_LinearRing(ring)
 	return tri
 }
-func (this *TriangulateQuadedge_QuadEdgeTriangle) ToString() *java.String {
+func (this *TriangulateQuadedge_QuadEdgeTriangle) ToString() *javaruntime.String {
 	return this.GetGeometry_GeometryFactory(Geom_GeometryFactory_new()).ToString()
 }
 func (this *TriangulateQuadedge_QuadEdgeTriangle) IsBorder() bool {
@@ -188,14 +188,14 @@ func (this *TriangulateQuadedge_QuadEdgeTriangle) GetAdjacentTriangleAcrossEdge_
 func (this *TriangulateQuadedge_QuadEdgeTriangle) GetAdjacentTriangleEdgeIndex_int(i int32) int32 {
 	return this.GetAdjacentTriangleAcrossEdge_int(i).GetEdgeIndex_QuadEdge(this.GetEdge_int(i).Sym())
 }
-func (this *TriangulateQuadedge_QuadEdgeTriangle) GetTrianglesAdjacentToVertex_int(vertexIndex int32) java.List {
-	var adjTris java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+func (this *TriangulateQuadedge_QuadEdgeTriangle) GetTrianglesAdjacentToVertex_int(vertexIndex int32) javaruntime.List {
+	var adjTris javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	var start *TriangulateQuadedge_QuadEdge = this.GetEdge_int(vertexIndex)
 	var qe *TriangulateQuadedge_QuadEdge = start
 	for jfirst := true; jfirst || (unsafe.Pointer(qe) != unsafe.Pointer(start)); jfirst = false {
 		var adjTri *TriangulateQuadedge_QuadEdgeTriangle = TriangulateQuadedge_QuadEdgeTriangle_fromAny(qe.GetData())
 		if adjTri != nil {
-			adjTris.Add_Object(java.Ref(adjTri))
+			adjTris.Add_Object(javaruntime.Ref(adjTri))
 		}
 		qe = qe.ONext()
 	}
@@ -215,7 +215,7 @@ func (this *TriangulateQuadedge_QuadEdgeTriangle) GetNeighbours() []*Triangulate
 // org.locationtech.jts.triangulate.quadedge.QuadEdgeTriangle$QuadEdgeTriangleBuilderVisitor
 type TriangulateQuadedge_QuadEdgeTriangle_QuadEdgeTriangleBuilderVisitor struct {
 	jhash_    int32
-	triangles java.List
+	triangles javaruntime.List
 }
 
 func (this *TriangulateQuadedge_QuadEdgeTriangle_QuadEdgeTriangleBuilderVisitor) JClass_TriangulateQuadedge_QuadEdgeTriangle_QuadEdgeTriangleBuilderVisitor() *TriangulateQuadedge_QuadEdgeTriangle_QuadEdgeTriangleBuilderVisitor {
@@ -251,13 +251,13 @@ func TriangulateQuadedge_QuadEdgeTriangle_QuadEdgeTriangleBuilderVisitor_new() *
 	return this
 }
 func (this *TriangulateQuadedge_QuadEdgeTriangle_QuadEdgeTriangleBuilderVisitor) TriangulateQuadedge_QuadEdgeTriangle_QuadEdgeTriangleBuilderVisitor_init() {
-	this.triangles = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	this.triangles = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 
 }
 func (this *TriangulateQuadedge_QuadEdgeTriangle_QuadEdgeTriangleBuilderVisitor) Visit_QuadEdgeArr(edges []*TriangulateQuadedge_QuadEdge) {
-	this.triangles.Add_Object(java.Ref(TriangulateQuadedge_QuadEdgeTriangle_new(edges)))
+	this.triangles.Add_Object(javaruntime.Ref(TriangulateQuadedge_QuadEdgeTriangle_new(edges)))
 }
-func (this *TriangulateQuadedge_QuadEdgeTriangle_QuadEdgeTriangleBuilderVisitor) GetTriangles() java.List {
+func (this *TriangulateQuadedge_QuadEdgeTriangle_QuadEdgeTriangleBuilderVisitor) GetTriangles() javaruntime.List {
 	return this.triangles
 }
 func (this *TriangulateQuadedge_QuadEdgeTriangle_QuadEdgeTriangleBuilderVisitor) JIface_TriangulateQuadedge_TriangleVisitor() {

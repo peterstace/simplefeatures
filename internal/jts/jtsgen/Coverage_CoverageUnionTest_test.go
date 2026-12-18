@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -47,18 +47,18 @@ func Coverage_CoverageUnionTest_downcast(p *Testjts_GeometryTestCase) *Coverage_
 		return nil
 	}
 	if p.jkind_ < 223 || p.jkind_ > 223 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.coverage.CoverageUnionTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.coverage.CoverageUnionTest"))
 	}
 	return (*Coverage_CoverageUnionTest)(unsafe.Pointer(p))
 }
-func Coverage_CoverageUnionTest_new(name *java.String) *Coverage_CoverageUnionTest {
+func Coverage_CoverageUnionTest_new(name *javaruntime.String) *Coverage_CoverageUnionTest {
 	this := &Coverage_CoverageUnionTest{}
 	this.jkind_ = 223
 	this.JSetSelf(this)
 	this.Coverage_CoverageUnionTest_init(name)
 	return this
 }
-func (this *Coverage_CoverageUnionTest) Coverage_CoverageUnionTest_init(name *java.String) {
+func (this *Coverage_CoverageUnionTest) Coverage_CoverageUnionTest_init(name *javaruntime.String) {
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func Coverage_CoverageUnionTest_toArray(geom *Geom_Geometry) []*Geom_Geometry {
@@ -89,10 +89,10 @@ func (this *Coverage_CoverageUnionTest) TestHolesTouching() {
 func (this *Coverage_CoverageUnionTest) TestInvalidNodingError() {
 	this.checkError_String(jlit_1419)
 }
-func (this *Coverage_CoverageUnionTest) checkError_String(wktCoverage *java.String) {
+func (this *Coverage_CoverageUnionTest) checkError_String(wktCoverage *javaruntime.String) {
 	var covGeom *Geom_Geometry = this.Read_String(wktCoverage)
 	var coverage []*Geom_Geometry = Coverage_CoverageUnionTest_toArray(covGeom)
-	if jf := java.Try(func() int {
+	if jf := javaruntime.Try(func() int {
 		{
 			var actual *Geom_Geometry = Coverage_CoverageUnion_union(coverage)
 			_ = actual
@@ -115,7 +115,7 @@ func (this *Coverage_CoverageUnionTest) checkError_String(wktCoverage *java.Stri
 	}
 	junit.TestCase_fail_String(jlit_1420)
 }
-func (this *Coverage_CoverageUnionTest) checkUnion_String_String(wktCoverage *java.String, wktExpected *java.String) {
+func (this *Coverage_CoverageUnionTest) checkUnion_String_String(wktCoverage *javaruntime.String, wktExpected *javaruntime.String) {
 	var covGeom *Geom_Geometry = this.Read_String(wktCoverage)
 	var coverage []*Geom_Geometry = Coverage_CoverageUnionTest_toArray(covGeom)
 	var actual *Geom_Geometry = Coverage_CoverageUnion_union(coverage)

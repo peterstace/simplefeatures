@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -47,7 +47,7 @@ func (this *Edgegraph_EdgeGraphBuilder) Edgegraph_EdgeGraphBuilder_init() {
 	this.graph = Edgegraph_EdgeGraph_new()
 
 }
-func Edgegraph_EdgeGraphBuilder_build(geoms java.Collection) *Edgegraph_EdgeGraph {
+func Edgegraph_EdgeGraphBuilder_build(geoms javaruntime.Collection) *Edgegraph_EdgeGraph {
 	var builder *Edgegraph_EdgeGraphBuilder = Edgegraph_EdgeGraphBuilder_new()
 	builder.Add_Collection(geoms)
 	return builder.GetGraph()
@@ -56,11 +56,11 @@ func (this *Edgegraph_EdgeGraphBuilder) GetGraph() *Edgegraph_EdgeGraph {
 	return this.graph
 }
 func (this *Edgegraph_EdgeGraphBuilder) Add_Geometry(geometry *Geom_Geometry) {
-	geometry.Apply_GeometryComponentFilter(java.AnyTo[Geom_GeometryComponentFilter](java.Ref(Edgegraph_EdgeGraphBuilder_1_new(this))))
+	geometry.Apply_GeometryComponentFilter(javaruntime.AnyTo[Geom_GeometryComponentFilter](javaruntime.Ref(Edgegraph_EdgeGraphBuilder_1_new(this))))
 }
-func (this *Edgegraph_EdgeGraphBuilder) Add_Collection(geometries java.Collection) {
+func (this *Edgegraph_EdgeGraphBuilder) Add_Collection(geometries javaruntime.Collection) {
 	{
-		var i java.Iterator = geometries.Iterator()
+		var i javaruntime.Iterator = geometries.Iterator()
 		for i.HasNext() {
 			var geometry *Geom_Geometry = Geom_Geometry_fromAny(i.Next())
 			this.Add_Geometry(geometry)

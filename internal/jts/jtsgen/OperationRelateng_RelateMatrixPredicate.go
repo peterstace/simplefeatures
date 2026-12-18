@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -46,7 +46,7 @@ func OperationRelateng_RelateMatrixPredicate_downcast(p *OperationRelateng_Basic
 		return nil
 	}
 	if p.jkind_ < 155 || p.jkind_ > 155 {
-		panic(java.ClassCastError(OperationRelateng_BasicPredicate_toAny(p), "org.locationtech.jts.operation.relateng.RelateMatrixPredicate"))
+		panic(javaruntime.ClassCastError(OperationRelateng_BasicPredicate_toAny(p), "org.locationtech.jts.operation.relateng.RelateMatrixPredicate"))
 	}
 	return (*OperationRelateng_RelateMatrixPredicate)(unsafe.Pointer(p))
 }
@@ -59,7 +59,7 @@ func OperationRelateng_RelateMatrixPredicate_new() *OperationRelateng_RelateMatr
 func (this *OperationRelateng_RelateMatrixPredicate) OperationRelateng_RelateMatrixPredicate_init() {
 	this.OperationRelateng_IMPredicate.OperationRelateng_IMPredicate_init()
 }
-func (this *OperationRelateng_RelateMatrixPredicate) Name_impl() *java.String {
+func (this *OperationRelateng_RelateMatrixPredicate) Name_impl() *javaruntime.String {
 	return jlit_362
 }
 func (this *OperationRelateng_RelateMatrixPredicate) RequireInteraction_impl() bool {

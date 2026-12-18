@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"math"
 )
 
@@ -98,6 +98,6 @@ func (this *AlgorithmDistance_PointPairDistance) SetMinimum_Coordinate_Coordinat
 		this.Initialize_Coordinate_Coordinate_double(p0, p1, dist)
 	}
 }
-func (this *AlgorithmDistance_PointPairDistance) ToString() *java.String {
+func (this *AlgorithmDistance_PointPairDistance) ToString() *javaruntime.String {
 	return Io_WKTWriter_toLineString_Coordinate_Coordinate(this.pt[int32(0)], this.pt[int32(1)])
 }

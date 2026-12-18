@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -45,11 +45,11 @@ func TriangulateQuadedge_QuadEdgeUtil_new() *TriangulateQuadedge_QuadEdgeUtil {
 func (this *TriangulateQuadedge_QuadEdgeUtil) TriangulateQuadedge_QuadEdgeUtil_init() {
 
 }
-func TriangulateQuadedge_QuadEdgeUtil_findEdgesIncidentOnOrigin(start *TriangulateQuadedge_QuadEdge) java.List {
-	var incEdge java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+func TriangulateQuadedge_QuadEdgeUtil_findEdgesIncidentOnOrigin(start *TriangulateQuadedge_QuadEdge) javaruntime.List {
+	var incEdge javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	var qe *TriangulateQuadedge_QuadEdge = start
 	for jfirst := true; jfirst || (unsafe.Pointer(qe) != unsafe.Pointer(start)); jfirst = false {
-		incEdge.Add_Object(java.Ref(qe))
+		incEdge.Add_Object(javaruntime.Ref(qe))
 		qe = qe.ONext()
 	}
 	return incEdge

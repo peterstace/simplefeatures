@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 )
@@ -39,13 +39,13 @@ func GeomUtil_AffineTransformationBuilderTest_isInstance(o any) bool {
 	})
 	return ok
 }
-func GeomUtil_AffineTransformationBuilderTest_new(name *java.String) *GeomUtil_AffineTransformationBuilderTest {
+func GeomUtil_AffineTransformationBuilderTest_new(name *javaruntime.String) *GeomUtil_AffineTransformationBuilderTest {
 	this := &GeomUtil_AffineTransformationBuilderTest{}
 	this.JSetSelf(this)
 	this.GeomUtil_AffineTransformationBuilderTest_init(name)
 	return this
 }
-func (this *GeomUtil_AffineTransformationBuilderTest) GeomUtil_AffineTransformationBuilderTest_init(name *java.String) {
+func (this *GeomUtil_AffineTransformationBuilderTest) GeomUtil_AffineTransformationBuilderTest_init(name *javaruntime.String) {
 	this.ctl0 = Geom_Coordinate_new_double_double(float64(int32(-10)), float64(int32(-10)))
 	this.ctl1 = Geom_Coordinate_new_double_double(float64(int32(10)), float64(int32(20)))
 	this.ctl2 = Geom_Coordinate_new_double_double(float64(int32(10)), float64(int32(-20)))
@@ -124,7 +124,7 @@ func (this *GeomUtil_AffineTransformationBuilderTest) RunSingular_double_double_
 	var pp2 *Geom_Coordinate = Geom_Coordinate_new_double_double(pp2x, pp2y)
 	var atb *GeomUtil_AffineTransformationBuilder = GeomUtil_AffineTransformationBuilder_new(p0, p1, p2, pp0, pp1, pp2)
 	var trans *GeomUtil_AffineTransformation = atb.GetTransformation()
-	junit.TestCase_assertEquals_Object_Object(java.Ref(trans), nil)
+	junit.TestCase_assertEquals_Object_Object(javaruntime.Ref(trans), nil)
 }
 func (this *GeomUtil_AffineTransformationBuilderTest) TestTransform1() {
 	var trans *GeomUtil_AffineTransformation = GeomUtil_AffineTransformation_new()

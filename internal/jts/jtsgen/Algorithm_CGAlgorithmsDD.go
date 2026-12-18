@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.algorithm.CGAlgorithmsDD
@@ -122,7 +122,7 @@ func Algorithm_CGAlgorithmsDD_intersection(p1 *Geom_Coordinate, p2 *Geom_Coordin
 	var w *Math_DD = px.Multiply_DD(qy).SelfSubtract_DD(qx.Multiply_DD(py))
 	var xInt float64 = x.SelfDivide_DD(w).DoubleValue()
 	var yInt float64 = y.SelfDivide_DD(w).DoubleValue()
-	if ((java.Double_isNaN(xInt)) || (java.Double_isInfinite(xInt) || java.Double_isNaN(yInt))) || (java.Double_isInfinite(yInt)) {
+	if ((javaruntime.Double_isNaN(xInt)) || (javaruntime.Double_isInfinite(xInt) || javaruntime.Double_isNaN(yInt))) || (javaruntime.Double_isInfinite(yInt)) {
 		return nil
 	}
 	return Geom_Coordinate_new_double_double(xInt, yInt)

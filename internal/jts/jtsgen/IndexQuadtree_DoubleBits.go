@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.index.quadtree.DoubleBits
@@ -49,15 +49,15 @@ func IndexQuadtree_DoubleBits_new(x float64) *IndexQuadtree_DoubleBits {
 func (this *IndexQuadtree_DoubleBits) IndexQuadtree_DoubleBits_init(x float64) {
 
 	this.x = x
-	this.xBits = java.Double_doubleToLongBits(x)
+	this.xBits = javaruntime.Double_doubleToLongBits(x)
 }
 func IndexQuadtree_DoubleBits_powerOf2(exp int32) float64 {
 	if (exp > int32(1023)) || (exp < int32(-1022)) {
-		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_172)))
+		panic(javaruntime.Ref(javaruntime.IllegalArgumentException_new_String(jlit_172)))
 	}
 	var expBias int64 = int64((exp + int32(1023)))
 	var bits int64 = (expBias << (int32(52) & 63))
-	return java.Double_longBitsToDouble(bits)
+	return javaruntime.Double_longBitsToDouble(bits)
 }
 func IndexQuadtree_DoubleBits_exponent(d float64) int32 {
 	var db *IndexQuadtree_DoubleBits = IndexQuadtree_DoubleBits_new(d)
@@ -68,7 +68,7 @@ func IndexQuadtree_DoubleBits_truncateToPowerOfTwo(d float64) float64 {
 	db.ZeroLowerBits_int(int32(52))
 	return db.GetDouble()
 }
-func IndexQuadtree_DoubleBits_toBinaryString(d float64) *java.String {
+func IndexQuadtree_DoubleBits_toBinaryString(d float64) *javaruntime.String {
 	var db *IndexQuadtree_DoubleBits = IndexQuadtree_DoubleBits_new(d)
 	return db.ToString()
 }
@@ -86,7 +86,7 @@ func IndexQuadtree_DoubleBits_maximumCommonMantissa(d1 float64, d2 float64) floa
 	return db1.GetDouble()
 }
 func (this *IndexQuadtree_DoubleBits) GetDouble() float64 {
-	return java.Double_longBitsToDouble(this.xBits)
+	return javaruntime.Double_longBitsToDouble(this.xBits)
 }
 func (this *IndexQuadtree_DoubleBits) BiasedExponent() int32 {
 	var signExp int32 = int32((this.xBits >> (int32(52) & 63)))
@@ -121,11 +121,11 @@ func (this *IndexQuadtree_DoubleBits) NumCommonMantissaBits_DoubleBits(db *Index
 	}
 	return int32(52)
 }
-func (this *IndexQuadtree_DoubleBits) ToString() *java.String {
-	var numStr *java.String = java.Long_toBinaryString(this.xBits)
-	var zero64 *java.String = jlit_173
-	var padStr *java.String = java.Concat(zero64, numStr)
-	var bitStr *java.String = padStr.Substring_int((padStr.Length() - int32(64)))
-	var str *java.String = java.Concat(bitStr.Substring_int_int(int32(0), int32(1)), jlit_143, bitStr.Substring_int_int(int32(1), int32(12)), jlit_55, java.StrOfInt(int32(this.GetExponent())), jlit_174, bitStr.Substring_int(int32(12)), jlit_106, java.StrOfDouble(this.x), jlit_107)
+func (this *IndexQuadtree_DoubleBits) ToString() *javaruntime.String {
+	var numStr *javaruntime.String = javaruntime.Long_toBinaryString(this.xBits)
+	var zero64 *javaruntime.String = jlit_173
+	var padStr *javaruntime.String = javaruntime.Concat(zero64, numStr)
+	var bitStr *javaruntime.String = padStr.Substring_int((padStr.Length() - int32(64)))
+	var str *javaruntime.String = javaruntime.Concat(bitStr.Substring_int_int(int32(0), int32(1)), jlit_143, bitStr.Substring_int_int(int32(1), int32(12)), jlit_55, javaruntime.StrOfInt(int32(this.GetExponent())), jlit_174, bitStr.Substring_int(int32(12)), jlit_106, javaruntime.StrOfDouble(this.x), jlit_107)
 	return str
 }

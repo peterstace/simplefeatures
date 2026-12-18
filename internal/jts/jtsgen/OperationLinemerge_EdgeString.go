@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -11,8 +11,8 @@ import (
 type OperationLinemerge_EdgeString struct {
 	jhash_        int32
 	factory       *Geom_GeometryFactory
-	directedEdges java.List
-	coordinates   java.AtomicRef[[]*Geom_Coordinate]
+	directedEdges javaruntime.List
+	coordinates   javaruntime.AtomicRef[[]*Geom_Coordinate]
 }
 
 func (this *OperationLinemerge_EdgeString) JClass_OperationLinemerge_EdgeString() *OperationLinemerge_EdgeString {
@@ -46,7 +46,7 @@ func OperationLinemerge_EdgeString_new(factory *Geom_GeometryFactory) *Operation
 	return this
 }
 func (this *OperationLinemerge_EdgeString) OperationLinemerge_EdgeString_init(factory *Geom_GeometryFactory) {
-	this.directedEdges = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	this.directedEdges = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	this.coordinates.Store(nil)
 
 	this.factory = factory
@@ -61,7 +61,7 @@ func (this *OperationLinemerge_EdgeString) getCoordinates() []*Geom_Coordinate {
 		var reverseDirectedEdges int32 = int32(0)
 		var coordinateList *Geom_CoordinateList = Geom_CoordinateList_new()
 		{
-			var i java.Iterator = this.directedEdges.Iterator()
+			var i javaruntime.Iterator = this.directedEdges.Iterator()
 			for i.HasNext() {
 				var directedEdge *OperationLinemerge_LineMergeDirectedEdge = OperationLinemerge_LineMergeDirectedEdge_fromAny(i.Next())
 				if directedEdge.GetEdgeDirection() {

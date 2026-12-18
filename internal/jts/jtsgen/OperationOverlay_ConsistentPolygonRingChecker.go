@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -61,17 +61,17 @@ func (this *OperationOverlay_ConsistentPolygonRingChecker) CheckAll() {
 }
 func (this *OperationOverlay_ConsistentPolygonRingChecker) Check_int(opCode int32) {
 	{
-		var nodeit java.Iterator = this.graph.GetNodeIterator()
+		var nodeit javaruntime.Iterator = this.graph.GetNodeIterator()
 		for nodeit.HasNext() {
 			var node *Geomgraph_Node = Geomgraph_Node_fromAny(nodeit.Next())
 			this.testLinkResultDirectedEdges_DirectedEdgeStar_int(Geomgraph_DirectedEdgeStar_downcast((*Geomgraph_EdgeEndStar)(unsafe.Pointer(node.GetEdges()))), opCode)
 		}
 	}
 }
-func (this *OperationOverlay_ConsistentPolygonRingChecker) getPotentialResultAreaEdges_DirectedEdgeStar_int(deStar *Geomgraph_DirectedEdgeStar, opCode int32) java.List {
-	var resultAreaEdgeList java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+func (this *OperationOverlay_ConsistentPolygonRingChecker) getPotentialResultAreaEdges_DirectedEdgeStar_int(deStar *Geomgraph_DirectedEdgeStar, opCode int32) javaruntime.List {
+	var resultAreaEdgeList javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	{
-		var it java.Iterator = deStar.Iterator()
+		var it javaruntime.Iterator = deStar.Iterator()
 		for it.HasNext() {
 			var de *Geomgraph_DirectedEdge = Geomgraph_DirectedEdge_fromAny(it.Next())
 			if this.isPotentialResultAreaEdge_DirectedEdge_int(de, opCode) || this.isPotentialResultAreaEdge_DirectedEdge_int(de.GetSym(), opCode) {
@@ -89,7 +89,7 @@ func (this *OperationOverlay_ConsistentPolygonRingChecker) isPotentialResultArea
 	return false
 }
 func (this *OperationOverlay_ConsistentPolygonRingChecker) testLinkResultDirectedEdges_DirectedEdgeStar_int(deStar *Geomgraph_DirectedEdgeStar, opCode int32) {
-	var ringEdges java.List = this.getPotentialResultAreaEdges_DirectedEdgeStar_int(deStar, opCode)
+	var ringEdges javaruntime.List = this.getPotentialResultAreaEdges_DirectedEdgeStar_int(deStar, opCode)
 	var firstOut *Geomgraph_DirectedEdge = nil
 	var incoming *Geomgraph_DirectedEdge = nil
 	_ = incoming
@@ -124,7 +124,7 @@ func (this *OperationOverlay_ConsistentPolygonRingChecker) testLinkResultDirecte
 	}
 	if state == int32(2) {
 		if firstOut == nil {
-			panic(java.Ref(Geom_TopologyException_new_String_Coordinate(jlit_131, deStar.GetCoordinate())))
+			panic(javaruntime.Ref(Geom_TopologyException_new_String_Coordinate(jlit_131, deStar.GetCoordinate())))
 		}
 	}
 }

@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -48,7 +48,7 @@ func IndexIntervalrtree_IntervalRTreeBranchNode_downcast(p *IndexIntervalrtree_I
 		return nil
 	}
 	if p.jkind_ < 124 || p.jkind_ > 124 {
-		panic(java.ClassCastError(IndexIntervalrtree_IntervalRTreeNode_toAny(p), "org.locationtech.jts.index.intervalrtree.IntervalRTreeBranchNode"))
+		panic(javaruntime.ClassCastError(IndexIntervalrtree_IntervalRTreeNode_toAny(p), "org.locationtech.jts.index.intervalrtree.IntervalRTreeBranchNode"))
 	}
 	return (*IndexIntervalrtree_IntervalRTreeBranchNode)(unsafe.Pointer(p))
 }
@@ -65,8 +65,8 @@ func (this *IndexIntervalrtree_IntervalRTreeBranchNode) IndexIntervalrtree_Inter
 	this.buildExtent_IntervalRTreeNode_IntervalRTreeNode(this.node1, this.node2)
 }
 func (this *IndexIntervalrtree_IntervalRTreeBranchNode) buildExtent_IntervalRTreeNode_IntervalRTreeNode(n1 *IndexIntervalrtree_IntervalRTreeNode, n2 *IndexIntervalrtree_IntervalRTreeNode) {
-	this.min = java.Math_min_double_double(n1.min, n2.min)
-	this.max = java.Math_max_double_double(n1.max, n2.max)
+	this.min = javaruntime.Math_min_double_double(n1.min, n2.min)
+	this.max = javaruntime.Math_max_double_double(n1.max, n2.max)
 }
 func (this *IndexIntervalrtree_IntervalRTreeBranchNode) Query_double_double_ItemVisitor_impl(queryMin float64, queryMax float64, visitor Index_ItemVisitor) {
 	if !this.Intersects_double_double(queryMin, queryMax) {

@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -45,10 +45,10 @@ func OperationRelate_EdgeEndBuilder_new() *OperationRelate_EdgeEndBuilder {
 func (this *OperationRelate_EdgeEndBuilder) OperationRelate_EdgeEndBuilder_init() {
 
 }
-func (this *OperationRelate_EdgeEndBuilder) ComputeEdgeEnds_Iterator(edges java.Iterator) java.List {
-	var l java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+func (this *OperationRelate_EdgeEndBuilder) ComputeEdgeEnds_Iterator(edges javaruntime.Iterator) javaruntime.List {
+	var l javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	{
-		var i java.Iterator = edges
+		var i javaruntime.Iterator = edges
 		for i.HasNext() {
 			var e *Geomgraph_Edge = Geomgraph_Edge_fromAny(i.Next())
 			this.ComputeEdgeEnds_Edge_List(e, l)
@@ -56,10 +56,10 @@ func (this *OperationRelate_EdgeEndBuilder) ComputeEdgeEnds_Iterator(edges java.
 	}
 	return l
 }
-func (this *OperationRelate_EdgeEndBuilder) ComputeEdgeEnds_Edge_List(edge *Geomgraph_Edge, l java.List) {
+func (this *OperationRelate_EdgeEndBuilder) ComputeEdgeEnds_Edge_List(edge *Geomgraph_Edge, l javaruntime.List) {
 	var eiList *Geomgraph_EdgeIntersectionList = edge.GetEdgeIntersectionList()
 	eiList.AddEndpoints()
-	var it java.Iterator = eiList.Iterator()
+	var it javaruntime.Iterator = eiList.Iterator()
 	var eiPrev *Geomgraph_EdgeIntersection = nil
 	var eiCurr *Geomgraph_EdgeIntersection = nil
 	if !it.HasNext() {
@@ -79,7 +79,7 @@ func (this *OperationRelate_EdgeEndBuilder) ComputeEdgeEnds_Edge_List(edge *Geom
 		}
 	}
 }
-func (this *OperationRelate_EdgeEndBuilder) CreateEdgeEndForPrev_Edge_List_EdgeIntersection_EdgeIntersection(edge *Geomgraph_Edge, l java.List, eiCurr *Geomgraph_EdgeIntersection, eiPrev *Geomgraph_EdgeIntersection) {
+func (this *OperationRelate_EdgeEndBuilder) CreateEdgeEndForPrev_Edge_List_EdgeIntersection_EdgeIntersection(edge *Geomgraph_Edge, l javaruntime.List, eiCurr *Geomgraph_EdgeIntersection, eiPrev *Geomgraph_EdgeIntersection) {
 	var iPrev int32 = eiCurr.segmentIndex
 	if eiCurr.dist == float64(0.0) {
 		if iPrev == int32(0) {
@@ -96,7 +96,7 @@ func (this *OperationRelate_EdgeEndBuilder) CreateEdgeEndForPrev_Edge_List_EdgeI
 	var e *Geomgraph_EdgeEnd = Geomgraph_EdgeEnd_new_Edge_Coordinate_Coordinate_Label(edge, eiCurr.coord, pPrev, label)
 	l.Add_Object(Geomgraph_EdgeEnd_toAny((*Geomgraph_EdgeEnd)(unsafe.Pointer(e))))
 }
-func (this *OperationRelate_EdgeEndBuilder) CreateEdgeEndForNext_Edge_List_EdgeIntersection_EdgeIntersection(edge *Geomgraph_Edge, l java.List, eiCurr *Geomgraph_EdgeIntersection, eiNext *Geomgraph_EdgeIntersection) {
+func (this *OperationRelate_EdgeEndBuilder) CreateEdgeEndForNext_Edge_List_EdgeIntersection_EdgeIntersection(edge *Geomgraph_Edge, l javaruntime.List, eiCurr *Geomgraph_EdgeIntersection, eiNext *Geomgraph_EdgeIntersection) {
 	var iNext int32 = (eiCurr.segmentIndex + int32(1))
 	if (iNext >= edge.GetNumPoints()) && (eiNext == nil) {
 		return

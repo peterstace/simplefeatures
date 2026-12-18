@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -13,7 +13,7 @@ type GeomImpl_PackedCoordinateSequence struct {
 	jhash_    int32
 	dimension int32
 	measures  int32
-	coordRef  *java.SoftReference
+	coordRef  *javaruntime.SoftReference
 }
 
 func (this *GeomImpl_PackedCoordinateSequence) JClass_GeomImpl_PackedCoordinateSequence() *GeomImpl_PackedCoordinateSequence {
@@ -45,7 +45,7 @@ func GeomImpl_PackedCoordinateSequence_downcast(p *GeomImpl_PackedCoordinateSequ
 		return nil
 	}
 	if p.jkind_ < 27 || p.jkind_ > 29 {
-		panic(java.ClassCastError(GeomImpl_PackedCoordinateSequence_toAny(p), "org.locationtech.jts.geom.impl.PackedCoordinateSequence"))
+		panic(javaruntime.ClassCastError(GeomImpl_PackedCoordinateSequence_toAny(p), "org.locationtech.jts.geom.impl.PackedCoordinateSequence"))
 	}
 	return (*GeomImpl_PackedCoordinateSequence)(unsafe.Pointer(p))
 }
@@ -70,7 +70,7 @@ const GeomImpl_PackedCoordinateSequence_serialVersionUID int64 = int64(-31518990
 func (this *GeomImpl_PackedCoordinateSequence) GeomImpl_PackedCoordinateSequence_init(dimension int32, measures int32) {
 
 	if (dimension - measures) < int32(2) {
-		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_109)))
+		panic(javaruntime.Ref(javaruntime.IllegalArgumentException_new_String(jlit_109)))
 	}
 	this.dimension = dimension
 	this.measures = measures
@@ -115,12 +115,12 @@ func (this *GeomImpl_PackedCoordinateSequence) ToCoordinateArray() []*Geom_Coord
 			coords[i] = this.GetCoordinateInternal_int(i)
 		}
 	}
-	this.coordRef = java.SoftReference_new_Object(java.ArrRef(coords))
+	this.coordRef = javaruntime.SoftReference_new_Object(javaruntime.ArrRef(coords))
 	return coords
 }
 func (this *GeomImpl_PackedCoordinateSequence) getCachedCoords() []*Geom_Coordinate {
 	if this.coordRef != nil {
-		var coords []*Geom_Coordinate = java.AnyTo[[]*Geom_Coordinate](this.coordRef.Get())
+		var coords []*Geom_Coordinate = javaruntime.AnyTo[[]*Geom_Coordinate](this.coordRef.Get())
 		if coords != nil {
 			return coords
 		} else {
@@ -146,8 +146,8 @@ func (this *GeomImpl_PackedCoordinateSequence) SetY_int_double(index int32, valu
 	this.coordRef = nil
 	this.SetOrdinate_int_int_double(index, int32(1), value)
 }
-func (this *GeomImpl_PackedCoordinateSequence) ToString() *java.String {
-	return Geom_CoordinateSequences_toString(java.AnyTo[Geom_CoordinateSequence](GeomImpl_PackedCoordinateSequence_toAny((*GeomImpl_PackedCoordinateSequence)(unsafe.Pointer(this)))))
+func (this *GeomImpl_PackedCoordinateSequence) ToString() *javaruntime.String {
+	return Geom_CoordinateSequences_toString(javaruntime.AnyTo[Geom_CoordinateSequence](GeomImpl_PackedCoordinateSequence_toAny((*GeomImpl_PackedCoordinateSequence)(unsafe.Pointer(this)))))
 }
 func (this *GeomImpl_PackedCoordinateSequence) ReadResolve() any {
 	this.coordRef = nil
@@ -160,7 +160,7 @@ func (this *GeomImpl_PackedCoordinateSequence) Clone() any {
 	case 29:
 		return (*GeomImpl_PackedCoordinateSequence_Float)(unsafe.Pointer(this)).Clone_impl()
 	}
-	panic(java.AbstractMethodError("org.locationtech.jts.geom.impl.PackedCoordinateSequence.Clone"))
+	panic(javaruntime.AbstractMethodError("org.locationtech.jts.geom.impl.PackedCoordinateSequence.Clone"))
 }
 func (this *GeomImpl_PackedCoordinateSequence) Copy() Geom_CoordinateSequence {
 	switch this.jkind_ {
@@ -169,7 +169,7 @@ func (this *GeomImpl_PackedCoordinateSequence) Copy() Geom_CoordinateSequence {
 	case 29:
 		return (*GeomImpl_PackedCoordinateSequence_Float)(unsafe.Pointer(this)).Copy_impl()
 	}
-	panic(java.AbstractMethodError("org.locationtech.jts.geom.impl.PackedCoordinateSequence.Copy"))
+	panic(javaruntime.AbstractMethodError("org.locationtech.jts.geom.impl.PackedCoordinateSequence.Copy"))
 }
 func (this *GeomImpl_PackedCoordinateSequence) ExpandEnvelope_Envelope(a0 *Geom_Envelope) *Geom_Envelope {
 	switch this.jkind_ {
@@ -178,7 +178,7 @@ func (this *GeomImpl_PackedCoordinateSequence) ExpandEnvelope_Envelope(a0 *Geom_
 	case 29:
 		return (*GeomImpl_PackedCoordinateSequence_Float)(unsafe.Pointer(this)).ExpandEnvelope_Envelope_impl(a0)
 	}
-	panic(java.AbstractMethodError("org.locationtech.jts.geom.impl.PackedCoordinateSequence.ExpandEnvelope_Envelope"))
+	panic(javaruntime.AbstractMethodError("org.locationtech.jts.geom.impl.PackedCoordinateSequence.ExpandEnvelope_Envelope"))
 }
 func (this *GeomImpl_PackedCoordinateSequence) GetCoordinateInternal_int(a0 int32) *Geom_Coordinate {
 	switch this.jkind_ {
@@ -187,7 +187,7 @@ func (this *GeomImpl_PackedCoordinateSequence) GetCoordinateInternal_int(a0 int3
 	case 29:
 		return (*GeomImpl_PackedCoordinateSequence_Float)(unsafe.Pointer(this)).GetCoordinateInternal_int_impl(a0)
 	}
-	panic(java.AbstractMethodError("org.locationtech.jts.geom.impl.PackedCoordinateSequence.GetCoordinateInternal_int"))
+	panic(javaruntime.AbstractMethodError("org.locationtech.jts.geom.impl.PackedCoordinateSequence.GetCoordinateInternal_int"))
 }
 func (this *GeomImpl_PackedCoordinateSequence) GetOrdinate_int_int(a0 int32, a1 int32) float64 {
 	switch this.jkind_ {
@@ -196,7 +196,7 @@ func (this *GeomImpl_PackedCoordinateSequence) GetOrdinate_int_int(a0 int32, a1 
 	case 29:
 		return (*GeomImpl_PackedCoordinateSequence_Float)(unsafe.Pointer(this)).GetOrdinate_int_int_impl(a0, a1)
 	}
-	panic(java.AbstractMethodError("org.locationtech.jts.geom.impl.PackedCoordinateSequence.GetOrdinate_int_int"))
+	panic(javaruntime.AbstractMethodError("org.locationtech.jts.geom.impl.PackedCoordinateSequence.GetOrdinate_int_int"))
 }
 func (this *GeomImpl_PackedCoordinateSequence) SetOrdinate_int_int_double(a0 int32, a1 int32, a2 float64) {
 	switch this.jkind_ {
@@ -207,7 +207,7 @@ func (this *GeomImpl_PackedCoordinateSequence) SetOrdinate_int_int_double(a0 int
 		(*GeomImpl_PackedCoordinateSequence_Float)(unsafe.Pointer(this)).SetOrdinate_int_int_double_impl(a0, a1, a2)
 		return
 	}
-	panic(java.AbstractMethodError("org.locationtech.jts.geom.impl.PackedCoordinateSequence.SetOrdinate_int_int_double"))
+	panic(javaruntime.AbstractMethodError("org.locationtech.jts.geom.impl.PackedCoordinateSequence.SetOrdinate_int_int_double"))
 }
 func (this *GeomImpl_PackedCoordinateSequence) Size() int32 {
 	switch this.jkind_ {
@@ -216,22 +216,22 @@ func (this *GeomImpl_PackedCoordinateSequence) Size() int32 {
 	case 29:
 		return (*GeomImpl_PackedCoordinateSequence_Float)(unsafe.Pointer(this)).Size_impl()
 	}
-	panic(java.AbstractMethodError("org.locationtech.jts.geom.impl.PackedCoordinateSequence.Size"))
+	panic(javaruntime.AbstractMethodError("org.locationtech.jts.geom.impl.PackedCoordinateSequence.Size"))
 }
 func (this *GeomImpl_PackedCoordinateSequence) CreateCoordinate() *Geom_Coordinate {
-	return Geom_CoordinateSequence_default_CreateCoordinate(java.AnyTo[Geom_CoordinateSequence](GeomImpl_PackedCoordinateSequence_toAny((*GeomImpl_PackedCoordinateSequence)(unsafe.Pointer(this)))))
+	return Geom_CoordinateSequence_default_CreateCoordinate(javaruntime.AnyTo[Geom_CoordinateSequence](GeomImpl_PackedCoordinateSequence_toAny((*GeomImpl_PackedCoordinateSequence)(unsafe.Pointer(this)))))
 }
 func (this *GeomImpl_PackedCoordinateSequence) GetM_int(a0 int32) float64 {
-	return Geom_CoordinateSequence_default_GetM_int(java.AnyTo[Geom_CoordinateSequence](GeomImpl_PackedCoordinateSequence_toAny((*GeomImpl_PackedCoordinateSequence)(unsafe.Pointer(this)))), a0)
+	return Geom_CoordinateSequence_default_GetM_int(javaruntime.AnyTo[Geom_CoordinateSequence](GeomImpl_PackedCoordinateSequence_toAny((*GeomImpl_PackedCoordinateSequence)(unsafe.Pointer(this)))), a0)
 }
 func (this *GeomImpl_PackedCoordinateSequence) GetZ_int(a0 int32) float64 {
-	return Geom_CoordinateSequence_default_GetZ_int(java.AnyTo[Geom_CoordinateSequence](GeomImpl_PackedCoordinateSequence_toAny((*GeomImpl_PackedCoordinateSequence)(unsafe.Pointer(this)))), a0)
+	return Geom_CoordinateSequence_default_GetZ_int(javaruntime.AnyTo[Geom_CoordinateSequence](GeomImpl_PackedCoordinateSequence_toAny((*GeomImpl_PackedCoordinateSequence)(unsafe.Pointer(this)))), a0)
 }
 func (this *GeomImpl_PackedCoordinateSequence) HasM() bool {
-	return Geom_CoordinateSequence_default_HasM(java.AnyTo[Geom_CoordinateSequence](GeomImpl_PackedCoordinateSequence_toAny((*GeomImpl_PackedCoordinateSequence)(unsafe.Pointer(this)))))
+	return Geom_CoordinateSequence_default_HasM(javaruntime.AnyTo[Geom_CoordinateSequence](GeomImpl_PackedCoordinateSequence_toAny((*GeomImpl_PackedCoordinateSequence)(unsafe.Pointer(this)))))
 }
 func (this *GeomImpl_PackedCoordinateSequence) HasZ() bool {
-	return Geom_CoordinateSequence_default_HasZ(java.AnyTo[Geom_CoordinateSequence](GeomImpl_PackedCoordinateSequence_toAny((*GeomImpl_PackedCoordinateSequence)(unsafe.Pointer(this)))))
+	return Geom_CoordinateSequence_default_HasZ(javaruntime.AnyTo[Geom_CoordinateSequence](GeomImpl_PackedCoordinateSequence_toAny((*GeomImpl_PackedCoordinateSequence)(unsafe.Pointer(this)))))
 }
 func (this *GeomImpl_PackedCoordinateSequence) JIface_Geom_CoordinateSequence() {}
 
@@ -275,7 +275,7 @@ func GeomImpl_PackedCoordinateSequence_Double_downcast(p *GeomImpl_PackedCoordin
 		return nil
 	}
 	if p.jkind_ < 28 || p.jkind_ > 28 {
-		panic(java.ClassCastError(GeomImpl_PackedCoordinateSequence_toAny(p), "org.locationtech.jts.geom.impl.PackedCoordinateSequence$Double"))
+		panic(javaruntime.ClassCastError(GeomImpl_PackedCoordinateSequence_toAny(p), "org.locationtech.jts.geom.impl.PackedCoordinateSequence$Double"))
 	}
 	return (*GeomImpl_PackedCoordinateSequence_Double)(unsafe.Pointer(p))
 }
@@ -291,7 +291,7 @@ func GeomImpl_PackedCoordinateSequence_Double_new_doubleArr_int_int(coords []flo
 func (this *GeomImpl_PackedCoordinateSequence_Double) GeomImpl_PackedCoordinateSequence_Double_init_doubleArr_int_int(coords []float64, dimension int32, measures int32) {
 	this.GeomImpl_PackedCoordinateSequence.GeomImpl_PackedCoordinateSequence_init(dimension, measures)
 	if (int32(len(coords)) % dimension) != int32(0) {
-		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_110)))
+		panic(javaruntime.Ref(javaruntime.IllegalArgumentException_new_String(jlit_110)))
 	}
 	this.coords = coords
 }
@@ -318,7 +318,7 @@ func GeomImpl_PackedCoordinateSequence_Double_new_CoordinateArr_int(coordinates 
 	return this
 }
 func (this *GeomImpl_PackedCoordinateSequence_Double) GeomImpl_PackedCoordinateSequence_Double_init_CoordinateArr_int(coordinates []*Geom_Coordinate, dimension int32) {
-	this.GeomImpl_PackedCoordinateSequence_Double_init_CoordinateArr_int_int(coordinates, dimension, java.Math_max_int_int(int32(0), (dimension-int32(3))))
+	this.GeomImpl_PackedCoordinateSequence_Double_init_CoordinateArr_int_int(coordinates, dimension, javaruntime.Math_max_int_int(int32(0), (dimension-int32(3))))
 }
 func GeomImpl_PackedCoordinateSequence_Double_new_CoordinateArr_int_int(coordinates []*Geom_Coordinate, dimension int32, measures int32) *GeomImpl_PackedCoordinateSequence_Double {
 	this := &GeomImpl_PackedCoordinateSequence_Double{}
@@ -400,8 +400,8 @@ func (this *GeomImpl_PackedCoordinateSequence_Double) Clone_impl() any {
 	return GeomImpl_PackedCoordinateSequence_toAny((*GeomImpl_PackedCoordinateSequence)(unsafe.Pointer(GeomImpl_PackedCoordinateSequence_Double_fromAny(this.Copy_impl()))))
 }
 func (this *GeomImpl_PackedCoordinateSequence_Double) Copy_impl() Geom_CoordinateSequence {
-	var clone []float64 = java.Arrays_copyOf_doubleArr_int(this.coords, int32(len(this.coords)))
-	return java.AnyTo[Geom_CoordinateSequence](GeomImpl_PackedCoordinateSequence_toAny((*GeomImpl_PackedCoordinateSequence)(unsafe.Pointer(GeomImpl_PackedCoordinateSequence_Double_new_doubleArr_int_int(clone, this.dimension, this.measures)))))
+	var clone []float64 = javaruntime.Arrays_copyOf_doubleArr_int(this.coords, int32(len(this.coords)))
+	return javaruntime.AnyTo[Geom_CoordinateSequence](GeomImpl_PackedCoordinateSequence_toAny((*GeomImpl_PackedCoordinateSequence)(unsafe.Pointer(GeomImpl_PackedCoordinateSequence_Double_new_doubleArr_int_int(clone, this.dimension, this.measures)))))
 }
 func (this *GeomImpl_PackedCoordinateSequence_Double) GetOrdinate_int_int_impl(index int32, ordinate int32) float64 {
 	return this.coords[((index * this.dimension) + ordinate)]
@@ -462,7 +462,7 @@ func GeomImpl_PackedCoordinateSequence_Float_downcast(p *GeomImpl_PackedCoordina
 		return nil
 	}
 	if p.jkind_ < 29 || p.jkind_ > 29 {
-		panic(java.ClassCastError(GeomImpl_PackedCoordinateSequence_toAny(p), "org.locationtech.jts.geom.impl.PackedCoordinateSequence$Float"))
+		panic(javaruntime.ClassCastError(GeomImpl_PackedCoordinateSequence_toAny(p), "org.locationtech.jts.geom.impl.PackedCoordinateSequence$Float"))
 	}
 	return (*GeomImpl_PackedCoordinateSequence_Float)(unsafe.Pointer(p))
 }
@@ -478,7 +478,7 @@ func GeomImpl_PackedCoordinateSequence_Float_new_floatArr_int_int(coords []float
 func (this *GeomImpl_PackedCoordinateSequence_Float) GeomImpl_PackedCoordinateSequence_Float_init_floatArr_int_int(coords []float32, dimension int32, measures int32) {
 	this.GeomImpl_PackedCoordinateSequence.GeomImpl_PackedCoordinateSequence_init(dimension, measures)
 	if (int32(len(coords)) % dimension) != int32(0) {
-		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_110)))
+		panic(javaruntime.Ref(javaruntime.IllegalArgumentException_new_String(jlit_110)))
 	}
 	this.coords = coords
 }
@@ -505,7 +505,7 @@ func GeomImpl_PackedCoordinateSequence_Float_new_CoordinateArr_int(coordinates [
 	return this
 }
 func (this *GeomImpl_PackedCoordinateSequence_Float) GeomImpl_PackedCoordinateSequence_Float_init_CoordinateArr_int(coordinates []*Geom_Coordinate, dimension int32) {
-	this.GeomImpl_PackedCoordinateSequence_Float_init_CoordinateArr_int_int(coordinates, dimension, java.Math_max_int_int(int32(0), (dimension-int32(3))))
+	this.GeomImpl_PackedCoordinateSequence_Float_init_CoordinateArr_int_int(coordinates, dimension, javaruntime.Math_max_int_int(int32(0), (dimension-int32(3))))
 }
 func GeomImpl_PackedCoordinateSequence_Float_new_CoordinateArr_int_int(coordinates []*Geom_Coordinate, dimension int32, measures int32) *GeomImpl_PackedCoordinateSequence_Float {
 	this := &GeomImpl_PackedCoordinateSequence_Float{}
@@ -578,8 +578,8 @@ func (this *GeomImpl_PackedCoordinateSequence_Float) Clone_impl() any {
 	return GeomImpl_PackedCoordinateSequence_toAny((*GeomImpl_PackedCoordinateSequence)(unsafe.Pointer(GeomImpl_PackedCoordinateSequence_Float_fromAny(this.Copy_impl()))))
 }
 func (this *GeomImpl_PackedCoordinateSequence_Float) Copy_impl() Geom_CoordinateSequence {
-	var clone []float32 = java.Arrays_copyOf_floatArr_int(this.coords, int32(len(this.coords)))
-	return java.AnyTo[Geom_CoordinateSequence](GeomImpl_PackedCoordinateSequence_toAny((*GeomImpl_PackedCoordinateSequence)(unsafe.Pointer(GeomImpl_PackedCoordinateSequence_Float_new_floatArr_int_int(clone, this.dimension, this.measures)))))
+	var clone []float32 = javaruntime.Arrays_copyOf_floatArr_int(this.coords, int32(len(this.coords)))
+	return javaruntime.AnyTo[Geom_CoordinateSequence](GeomImpl_PackedCoordinateSequence_toAny((*GeomImpl_PackedCoordinateSequence)(unsafe.Pointer(GeomImpl_PackedCoordinateSequence_Float_new_floatArr_int_int(clone, this.dimension, this.measures)))))
 }
 func (this *GeomImpl_PackedCoordinateSequence_Float) GetOrdinate_int_int_impl(index int32, ordinate int32) float64 {
 	return float64(this.coords[((index * this.dimension) + ordinate)])

@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -44,7 +44,7 @@ func GeomPrep_AbstractPreparedPolygonContains_downcast(p *GeomPrep_PreparedPolyg
 		return nil
 	}
 	if p.jkind_ < 35 || p.jkind_ > 37 {
-		panic(java.ClassCastError(GeomPrep_PreparedPolygonPredicate_toAny(p), "org.locationtech.jts.geom.prep.AbstractPreparedPolygonContains"))
+		panic(javaruntime.ClassCastError(GeomPrep_PreparedPolygonPredicate_toAny(p), "org.locationtech.jts.geom.prep.AbstractPreparedPolygonContains"))
 	}
 	return (*GeomPrep_AbstractPreparedPolygonContains)(unsafe.Pointer(p))
 }
@@ -74,7 +74,7 @@ func (this *GeomPrep_AbstractPreparedPolygonContains) Eval_Geometry(geom *Geom_G
 	if this.hasSegmentIntersection {
 		return this.FullTopologicalPredicate_Geometry(geom)
 	}
-	if java.InstanceOf[Geom_Polygonal](Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(geom)))) {
+	if javaruntime.InstanceOf[Geom_Polygonal](Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(geom)))) {
 		var isTargetInTestArea bool = this.IsAnyTargetComponentInAreaTest_Geometry_List(geom, this.prepPoly.GetRepresentativePoints())
 		if isTargetInTestArea {
 			return false
@@ -94,7 +94,7 @@ func (this *GeomPrep_AbstractPreparedPolygonContains) evalPoints_Geometry(geom *
 	return true
 }
 func (this *GeomPrep_AbstractPreparedPolygonContains) isProperIntersectionImpliesNotContainedSituation_Geometry(testGeom *Geom_Geometry) bool {
-	if java.InstanceOf[Geom_Polygonal](Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(testGeom)))) {
+	if javaruntime.InstanceOf[Geom_Polygonal](Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(testGeom)))) {
 		return true
 	}
 	if this.isSingleShell_Geometry(this.prepPoly.GetGeometry()) {
@@ -114,10 +114,10 @@ func (this *GeomPrep_AbstractPreparedPolygonContains) isSingleShell_Geometry(geo
 	return false
 }
 func (this *GeomPrep_AbstractPreparedPolygonContains) findAndClassifyIntersections_Geometry(geom *Geom_Geometry) {
-	var lineSegStr java.List = Noding_SegmentStringUtil_extractSegmentStrings(geom)
+	var lineSegStr javaruntime.List = Noding_SegmentStringUtil_extractSegmentStrings(geom)
 	var intDetector *Noding_SegmentIntersectionDetector = Noding_SegmentIntersectionDetector_new()
 	intDetector.SetFindAllIntersectionTypes_boolean(true)
-	this.prepPoly.GetIntersectionFinder().Intersects_Collection_SegmentIntersectionDetector(java.AnyTo[java.Collection](lineSegStr), intDetector)
+	this.prepPoly.GetIntersectionFinder().Intersects_Collection_SegmentIntersectionDetector(javaruntime.AnyTo[javaruntime.Collection](lineSegStr), intDetector)
 	this.hasSegmentIntersection = intDetector.HasIntersection()
 	this.hasProperIntersection = intDetector.HasProperIntersection()
 	this.hasNonProperIntersection = intDetector.HasNonProperIntersection()
@@ -129,5 +129,5 @@ func (this *GeomPrep_AbstractPreparedPolygonContains) FullTopologicalPredicate_G
 	case 37:
 		return (*GeomPrep_PreparedPolygonCovers)(unsafe.Pointer(this)).FullTopologicalPredicate_Geometry_impl(a0)
 	}
-	panic(java.AbstractMethodError("org.locationtech.jts.geom.prep.AbstractPreparedPolygonContains.FullTopologicalPredicate_Geometry"))
+	panic(javaruntime.AbstractMethodError("org.locationtech.jts.geom.prep.AbstractPreparedPolygonContains.FullTopologicalPredicate_Geometry"))
 }

@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -46,7 +46,7 @@ func OperationOverlay_OverlayNodeFactory_downcast(p *Geomgraph_NodeFactory) *Ope
 		return nil
 	}
 	if p.jkind_ < 109 || p.jkind_ > 109 {
-		panic(java.ClassCastError(Geomgraph_NodeFactory_toAny(p), "org.locationtech.jts.operation.overlay.OverlayNodeFactory"))
+		panic(javaruntime.ClassCastError(Geomgraph_NodeFactory_toAny(p), "org.locationtech.jts.operation.overlay.OverlayNodeFactory"))
 	}
 	return (*OperationOverlay_OverlayNodeFactory)(unsafe.Pointer(p))
 }

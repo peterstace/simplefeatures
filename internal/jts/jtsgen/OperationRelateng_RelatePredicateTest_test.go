@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 )
@@ -37,20 +37,20 @@ func OperationRelateng_RelatePredicateTest_isInstance(o any) bool {
 	return ok
 }
 
-var OperationRelateng_RelatePredicateTest_A_EXT_B_INT *java.String = jlit_4744
-var OperationRelateng_RelatePredicateTest_A_INT_B_INT *java.String = jlit_4745
+var OperationRelateng_RelatePredicateTest_A_EXT_B_INT *javaruntime.String = jlit_4744
+var OperationRelateng_RelatePredicateTest_A_INT_B_INT *javaruntime.String = jlit_4745
 
-func OperationRelateng_RelatePredicateTest_new(name *java.String) *OperationRelateng_RelatePredicateTest {
+func OperationRelateng_RelatePredicateTest_new(name *javaruntime.String) *OperationRelateng_RelatePredicateTest {
 	this := &OperationRelateng_RelatePredicateTest{}
 	this.JSetSelf(this)
 	this.OperationRelateng_RelatePredicateTest_init(name)
 	return this
 }
-func (this *OperationRelateng_RelatePredicateTest) OperationRelateng_RelatePredicateTest_init(name *java.String) {
+func (this *OperationRelateng_RelatePredicateTest) OperationRelateng_RelatePredicateTest_init(name *javaruntime.String) {
 	this.TestCase.TestCase_init_String(name)
 }
-func OperationRelateng_RelatePredicateTest_applyIM(imIn *java.String, pred OperationRelateng_TopologyPredicate) {
-	var im *java.String = OperationRelateng_RelatePredicateTest_cleanIM(imIn)
+func OperationRelateng_RelatePredicateTest_applyIM(imIn *javaruntime.String, pred OperationRelateng_TopologyPredicate) {
+	var im *javaruntime.String = OperationRelateng_RelatePredicateTest_cleanIM(imIn)
 	{
 		var i int32 = int32(0)
 		for ; i < int32(9); i++ {
@@ -64,8 +64,8 @@ func OperationRelateng_RelatePredicateTest_applyIM(imIn *java.String, pred Opera
 		}
 	}
 }
-func OperationRelateng_RelatePredicateTest_cleanIM(im *java.String) *java.String {
-	var im1 *java.String = im.ReplaceAll_String_String(jlit_4746, jlit_141)
+func OperationRelateng_RelatePredicateTest_cleanIM(im *javaruntime.String) *javaruntime.String {
+	var im1 *javaruntime.String = im.ReplaceAll_String_String(jlit_4746, jlit_141)
 	return im1
 }
 func (this *OperationRelateng_RelatePredicateTest) TestIntersects() {
@@ -85,11 +85,11 @@ func (this *OperationRelateng_RelatePredicateTest) TestCoversFast() {
 func (this *OperationRelateng_RelatePredicateTest) TestMatch() {
 	this.checkPredicate_TopologyPredicate_String_boolean(OperationRelateng_RelatePredicate_matches(jlit_4747), jlit_4748, true)
 }
-func (this *OperationRelateng_RelatePredicateTest) checkPredicate_TopologyPredicate_String_boolean(pred OperationRelateng_TopologyPredicate, im *java.String, expected bool) {
+func (this *OperationRelateng_RelatePredicateTest) checkPredicate_TopologyPredicate_String_boolean(pred OperationRelateng_TopologyPredicate, im *javaruntime.String, expected bool) {
 	OperationRelateng_RelatePredicateTest_applyIM(im, pred)
 	this.checkPred_TopologyPredicate_boolean(pred, expected)
 }
-func (this *OperationRelateng_RelatePredicateTest) checkPredicatePartial_TopologyPredicate_String_boolean(pred OperationRelateng_TopologyPredicate, im *java.String, expected bool) {
+func (this *OperationRelateng_RelatePredicateTest) checkPredicatePartial_TopologyPredicate_String_boolean(pred OperationRelateng_TopologyPredicate, im *javaruntime.String, expected bool) {
 	OperationRelateng_RelatePredicateTest_applyIM(im, pred)
 	var isKnown bool = pred.IsKnown()
 	junit.TestCase_assertTrue_String_boolean(jlit_4749, isKnown)

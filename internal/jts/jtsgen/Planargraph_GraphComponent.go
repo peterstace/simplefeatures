@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -45,7 +45,7 @@ func Planargraph_GraphComponent_downcast(p *Planargraph_GraphComponent) *Planarg
 		return nil
 	}
 	if p.jkind_ < 169 || p.jkind_ > 176 {
-		panic(java.ClassCastError(Planargraph_GraphComponent_toAny(p), "org.locationtech.jts.planargraph.GraphComponent"))
+		panic(javaruntime.ClassCastError(Planargraph_GraphComponent_toAny(p), "org.locationtech.jts.planargraph.GraphComponent"))
 	}
 	return (*Planargraph_GraphComponent)(unsafe.Pointer(p))
 }
@@ -77,19 +77,19 @@ func (this *Planargraph_GraphComponent) Planargraph_GraphComponent_init() {
 	this.isVisited = false
 
 }
-func Planargraph_GraphComponent_setVisited(i java.Iterator, visited bool) {
+func Planargraph_GraphComponent_setVisited(i javaruntime.Iterator, visited bool) {
 	for i.HasNext() {
 		var comp *Planargraph_GraphComponent = Planargraph_GraphComponent_fromAny(i.Next())
 		comp.SetVisited_boolean(visited)
 	}
 }
-func Planargraph_GraphComponent_setMarked(i java.Iterator, marked bool) {
+func Planargraph_GraphComponent_setMarked(i javaruntime.Iterator, marked bool) {
 	for i.HasNext() {
 		var comp *Planargraph_GraphComponent = Planargraph_GraphComponent_fromAny(i.Next())
 		comp.SetMarked_boolean(marked)
 	}
 }
-func Planargraph_GraphComponent_getComponentWithVisitedState(i java.Iterator, visitedState bool) *Planargraph_GraphComponent {
+func Planargraph_GraphComponent_getComponentWithVisitedState(i javaruntime.Iterator, visitedState bool) *Planargraph_GraphComponent {
 	for i.HasNext() {
 		var comp *Planargraph_GraphComponent = Planargraph_GraphComponent_fromAny(i.Next())
 		if comp.IsVisited() == visitedState {
@@ -131,5 +131,5 @@ func (this *Planargraph_GraphComponent) IsRemoved() bool {
 	case 176:
 		return (*Planargraph_Node)(unsafe.Pointer(this)).IsRemoved_impl()
 	}
-	panic(java.AbstractMethodError("org.locationtech.jts.planargraph.GraphComponent.IsRemoved"))
+	panic(javaruntime.AbstractMethodError("org.locationtech.jts.planargraph.GraphComponent.IsRemoved"))
 }

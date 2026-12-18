@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -17,7 +17,7 @@ type Noding_NodingIntersectionFinder struct {
 	li                          *Algorithm_LineIntersector
 	interiorIntersection        *Geom_Coordinate
 	intSegments                 []*Geom_Coordinate
-	intersections               java.List
+	intersections               javaruntime.List
 	intersectionCount           int32
 }
 
@@ -58,7 +58,7 @@ func (this *Noding_NodingIntersectionFinder) Noding_NodingIntersectionFinder_ini
 	this.isInteriorIntersectionsOnly = false
 	this.interiorIntersection = nil
 	this.intSegments = nil
-	this.intersections = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	this.intersections = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	this.intersectionCount = int32(0)
 
 	this.li = li
@@ -136,7 +136,7 @@ func (this *Noding_NodingIntersectionFinder) SetCheckEndSegmentsOnly_boolean(isC
 func (this *Noding_NodingIntersectionFinder) SetKeepIntersections_boolean(keepIntersections bool) {
 	this.keepIntersections = keepIntersections
 }
-func (this *Noding_NodingIntersectionFinder) GetIntersections() java.List {
+func (this *Noding_NodingIntersectionFinder) GetIntersections() javaruntime.List {
 	return this.intersections
 }
 func (this *Noding_NodingIntersectionFinder) Count() int32 {
@@ -178,7 +178,7 @@ func (this *Noding_NodingIntersectionFinder) ProcessIntersections_SegmentString_
 	var isInteriorInt bool = (this.li.HasIntersection() && this.li.IsInteriorIntersection())
 	var isInteriorVertexInt bool = false
 	if !this.isInteriorIntersectionsOnly {
-		var isAdjacentSegment bool = (isSameSegString && (java.Math_abs_int((segIndex1 - segIndex0)) <= int32(1)))
+		var isAdjacentSegment bool = (isSameSegString && (javaruntime.Math_abs_int((segIndex1 - segIndex0)) <= int32(1)))
 		isInteriorVertexInt = ((!isAdjacentSegment) && Noding_NodingIntersectionFinder_isInteriorVertexIntersection_Coordinate_Coordinate_Coordinate_Coordinate_boolean_boolean_boolean_boolean(p00, p01, p10, p11, isEnd00, isEnd01, isEnd10, isEnd11))
 	}
 	if isInteriorInt || isInteriorVertexInt {

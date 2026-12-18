@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 )
@@ -36,19 +36,19 @@ func IndexIntervalrtree_SortedPackedIntervalRTreeTest_isInstance(o any) bool {
 	})
 	return ok
 }
-func IndexIntervalrtree_SortedPackedIntervalRTreeTest_new(name *java.String) *IndexIntervalrtree_SortedPackedIntervalRTreeTest {
+func IndexIntervalrtree_SortedPackedIntervalRTreeTest_new(name *javaruntime.String) *IndexIntervalrtree_SortedPackedIntervalRTreeTest {
 	this := &IndexIntervalrtree_SortedPackedIntervalRTreeTest{}
 	this.JSetSelf(this)
 	this.IndexIntervalrtree_SortedPackedIntervalRTreeTest_init(name)
 	return this
 }
-func (this *IndexIntervalrtree_SortedPackedIntervalRTreeTest) IndexIntervalrtree_SortedPackedIntervalRTreeTest_init(name *java.String) {
+func (this *IndexIntervalrtree_SortedPackedIntervalRTreeTest) IndexIntervalrtree_SortedPackedIntervalRTreeTest_init(name *javaruntime.String) {
 	this.TestCase.TestCase_init_String(name)
 }
 func (this *IndexIntervalrtree_SortedPackedIntervalRTreeTest) TestEmpty() {
 	var spitree *IndexIntervalrtree_SortedPackedIntervalRTree = IndexIntervalrtree_SortedPackedIntervalRTree_new()
 	var visitor *Index_ArrayListVisitor = Index_ArrayListVisitor_new()
-	spitree.Query_double_double_ItemVisitor(float64(int32(0)), float64(int32(1)), java.AnyTo[Index_ItemVisitor](java.Ref(visitor)))
+	spitree.Query_double_double_ItemVisitor(float64(int32(0)), float64(int32(1)), javaruntime.AnyTo[Index_ItemVisitor](javaruntime.Ref(visitor)))
 }
 func TestIndexIntervalrtree_SortedPackedIntervalRTreeTest_testEmpty(t *testing.T) {
 	junit.Run(t, func() {

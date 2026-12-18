@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"unsafe"
 )
@@ -43,7 +43,7 @@ func Testjts_GeometryTestCase_downcast(p *Testjts_GeometryTestCase) *Testjts_Geo
 		return nil
 	}
 	if p.jkind_ < 187 || p.jkind_ > 324 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "test.jts.GeometryTestCase"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "test.jts.GeometryTestCase"))
 	}
 	return (*Testjts_GeometryTestCase)(unsafe.Pointer(p))
 }
@@ -325,25 +325,25 @@ func Testjts_GeometryTestCase_toAny(p *Testjts_GeometryTestCase) any {
 	panic("jts: bad kind")
 }
 
-var Testjts_GeometryTestCase_CHECK_EQUAL_FAIL *java.String = jlit_5307
-var Testjts_GeometryTestCase_CHECK_EQUAL_FAIL_MSG *java.String = jlit_5308
-var Testjts_GeometryTestCase_CHECK_NO_AlIAS_FAIL *java.String = jlit_5309
+var Testjts_GeometryTestCase_CHECK_EQUAL_FAIL *javaruntime.String = jlit_5307
+var Testjts_GeometryTestCase_CHECK_EQUAL_FAIL_MSG *javaruntime.String = jlit_5308
+var Testjts_GeometryTestCase_CHECK_NO_AlIAS_FAIL *javaruntime.String = jlit_5309
 
-func (this *Testjts_GeometryTestCase) Testjts_GeometryTestCase_init_String(name *java.String) {
+func (this *Testjts_GeometryTestCase) Testjts_GeometryTestCase_init_String(name *javaruntime.String) {
 	this.writerZ = Io_WKTWriter_new_int(int32(3))
-	this.Testjts_GeometryTestCase_init_String_CoordinateSequenceFactory(name, java.AnyTo[Geom_CoordinateSequenceFactory](java.Ref(GeomImpl_CoordinateArraySequenceFactory_instance())))
+	this.Testjts_GeometryTestCase_init_String_CoordinateSequenceFactory(name, javaruntime.AnyTo[Geom_CoordinateSequenceFactory](javaruntime.Ref(GeomImpl_CoordinateArraySequenceFactory_instance())))
 }
-func (this *Testjts_GeometryTestCase) Testjts_GeometryTestCase_init_String_CoordinateSequenceFactory(name *java.String, coordinateSequenceFactory Geom_CoordinateSequenceFactory) {
+func (this *Testjts_GeometryTestCase) Testjts_GeometryTestCase_init_String_CoordinateSequenceFactory(name *javaruntime.String, coordinateSequenceFactory Geom_CoordinateSequenceFactory) {
 	this.writerZ = Io_WKTWriter_new_int(int32(3))
 	this.TestCase.TestCase_init_String(name)
 	this.geomFactory = Geom_GeometryFactory_new_CoordinateSequenceFactory(coordinateSequenceFactory)
 	this.readerWKT = Io_WKTReader_new_GeometryFactory(this.geomFactory)
 }
-func Testjts_GeometryTestCase_read_GeometryFactory_String(geomFactory *Geom_GeometryFactory, wkt *java.String) *Geom_Geometry {
+func Testjts_GeometryTestCase_read_GeometryFactory_String(geomFactory *Geom_GeometryFactory, wkt *javaruntime.String) *Geom_Geometry {
 	var jret *Geom_Geometry
 	_ = jret
 	var reader *Io_WKTReader = Io_WKTReader_new_GeometryFactory(geomFactory)
-	if jf := java.Try(func() int {
+	if jf := javaruntime.Try(func() int {
 		{
 			jret = reader.Read_String(wkt)
 			return 1
@@ -353,7 +353,7 @@ func Testjts_GeometryTestCase_read_GeometryFactory_String(geomFactory *Geom_Geom
 		if Io_ParseException_isInstance(jex) {
 			var e *Io_ParseException = Io_ParseException_fromAny(jex)
 			{
-				panic(java.Ref(java.RuntimeException_new_String(e.GetMessage())))
+				panic(javaruntime.Ref(javaruntime.RuntimeException_new_String(e.GetMessage())))
 			}
 			return 0, true
 		}
@@ -365,10 +365,10 @@ func Testjts_GeometryTestCase_read_GeometryFactory_String(geomFactory *Geom_Geom
 	}
 	panic("unreachable")
 }
-func Testjts_GeometryTestCase_read_WKTReader_String(reader *Io_WKTReader, wkt *java.String) *Geom_Geometry {
+func Testjts_GeometryTestCase_read_WKTReader_String(reader *Io_WKTReader, wkt *javaruntime.String) *Geom_Geometry {
 	var jret *Geom_Geometry
 	_ = jret
-	if jf := java.Try(func() int {
+	if jf := javaruntime.Try(func() int {
 		{
 			jret = reader.Read_String(wkt)
 			return 1
@@ -378,7 +378,7 @@ func Testjts_GeometryTestCase_read_WKTReader_String(reader *Io_WKTReader, wkt *j
 		if Io_ParseException_isInstance(jex) {
 			var e *Io_ParseException = Io_ParseException_fromAny(jex)
 			{
-				panic(java.Ref(java.RuntimeException_new_String(e.GetMessage())))
+				panic(javaruntime.Ref(javaruntime.RuntimeException_new_String(e.GetMessage())))
 			}
 			return 0, true
 		}
@@ -390,42 +390,42 @@ func Testjts_GeometryTestCase_read_WKTReader_String(reader *Io_WKTReader, wkt *j
 	}
 	panic("unreachable")
 }
-func Testjts_GeometryTestCase_readList(reader *Io_WKTReader, wkt []*java.String) java.List {
-	var geometries *java.ArrayList = java.ArrayList_new_int(int32(len(wkt)))
+func Testjts_GeometryTestCase_readList(reader *Io_WKTReader, wkt []*javaruntime.String) javaruntime.List {
+	var geometries *javaruntime.ArrayList = javaruntime.ArrayList_new_int(int32(len(wkt)))
 	{
 		var i int32 = int32(0)
 		for ; i < int32(len(wkt)); i++ {
 			geometries.Add_Object(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(Testjts_GeometryTestCase_read_WKTReader_String(reader, wkt[i])))))
 		}
 	}
-	return java.AnyTo[java.List](java.Ref(geometries))
+	return javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(geometries))
 }
-func Testjts_GeometryTestCase_getWKTReader_EnumSet(ordinateFlags *java.EnumSet) *Io_WKTReader {
+func Testjts_GeometryTestCase_getWKTReader_EnumSet(ordinateFlags *javaruntime.EnumSet) *Io_WKTReader {
 	return Testjts_GeometryTestCase_getWKTReader_EnumSet_PrecisionModel(ordinateFlags, Geom_PrecisionModel_new())
 }
-func Testjts_GeometryTestCase_getWKTReader_EnumSet_double(ordinateFlags *java.EnumSet, scale float64) *Io_WKTReader {
+func Testjts_GeometryTestCase_getWKTReader_EnumSet_double(ordinateFlags *javaruntime.EnumSet, scale float64) *Io_WKTReader {
 	return Testjts_GeometryTestCase_getWKTReader_EnumSet_PrecisionModel(ordinateFlags, Geom_PrecisionModel_new_double(scale))
 }
-func Testjts_GeometryTestCase_getWKTReader_EnumSet_PrecisionModel(ordinateFlags *java.EnumSet, precisionModel *Geom_PrecisionModel) *Io_WKTReader {
+func Testjts_GeometryTestCase_getWKTReader_EnumSet_PrecisionModel(ordinateFlags *javaruntime.EnumSet, precisionModel *Geom_PrecisionModel) *Io_WKTReader {
 	var result *Io_WKTReader
-	if !ordinateFlags.Contains_Object(java.Ref(Io_Ordinate_X)) {
-		ordinateFlags.Add_Object(java.Ref(Io_Ordinate_X))
+	if !ordinateFlags.Contains_Object(javaruntime.Ref(Io_Ordinate_X)) {
+		ordinateFlags.Add_Object(javaruntime.Ref(Io_Ordinate_X))
 	}
-	if !ordinateFlags.Contains_Object(java.Ref(Io_Ordinate_Y)) {
-		ordinateFlags.Add_Object(java.Ref(Io_Ordinate_Y))
+	if !ordinateFlags.Contains_Object(javaruntime.Ref(Io_Ordinate_Y)) {
+		ordinateFlags.Add_Object(javaruntime.Ref(Io_Ordinate_Y))
 	}
 	if ordinateFlags.Size() == int32(2) {
-		result = Io_WKTReader_new_GeometryFactory(Geom_GeometryFactory_new_PrecisionModel_int_CoordinateSequenceFactory(precisionModel, int32(0), java.AnyTo[Geom_CoordinateSequenceFactory](java.Ref(GeomImpl_CoordinateArraySequenceFactory_instance()))))
+		result = Io_WKTReader_new_GeometryFactory(Geom_GeometryFactory_new_PrecisionModel_int_CoordinateSequenceFactory(precisionModel, int32(0), javaruntime.AnyTo[Geom_CoordinateSequenceFactory](javaruntime.Ref(GeomImpl_CoordinateArraySequenceFactory_instance()))))
 		result.SetIsOldJtsCoordinateSyntaxAllowed_boolean(false)
 	} else {
-		if ordinateFlags.Contains_Object(java.Ref(Io_Ordinate_Z)) {
-			result = Io_WKTReader_new_GeometryFactory(Geom_GeometryFactory_new_PrecisionModel_int_CoordinateSequenceFactory(precisionModel, int32(0), java.AnyTo[Geom_CoordinateSequenceFactory](java.Ref(GeomImpl_CoordinateArraySequenceFactory_instance()))))
+		if ordinateFlags.Contains_Object(javaruntime.Ref(Io_Ordinate_Z)) {
+			result = Io_WKTReader_new_GeometryFactory(Geom_GeometryFactory_new_PrecisionModel_int_CoordinateSequenceFactory(precisionModel, int32(0), javaruntime.AnyTo[Geom_CoordinateSequenceFactory](javaruntime.Ref(GeomImpl_CoordinateArraySequenceFactory_instance()))))
 		} else {
-			if ordinateFlags.Contains_Object(java.Ref(Io_Ordinate_M)) {
-				result = Io_WKTReader_new_GeometryFactory(Geom_GeometryFactory_new_PrecisionModel_int_CoordinateSequenceFactory(precisionModel, int32(0), java.AnyTo[Geom_CoordinateSequenceFactory](java.Ref(GeomImpl_PackedCoordinateSequenceFactory_DOUBLE_FACTORY))))
+			if ordinateFlags.Contains_Object(javaruntime.Ref(Io_Ordinate_M)) {
+				result = Io_WKTReader_new_GeometryFactory(Geom_GeometryFactory_new_PrecisionModel_int_CoordinateSequenceFactory(precisionModel, int32(0), javaruntime.AnyTo[Geom_CoordinateSequenceFactory](javaruntime.Ref(GeomImpl_PackedCoordinateSequenceFactory_DOUBLE_FACTORY))))
 				result.SetIsOldJtsCoordinateSyntaxAllowed_boolean(false)
 			} else {
-				result = Io_WKTReader_new_GeometryFactory(Geom_GeometryFactory_new_PrecisionModel_int_CoordinateSequenceFactory(precisionModel, int32(0), java.AnyTo[Geom_CoordinateSequenceFactory](java.Ref(GeomImpl_PackedCoordinateSequenceFactory_DOUBLE_FACTORY))))
+				result = Io_WKTReader_new_GeometryFactory(Geom_GeometryFactory_new_PrecisionModel_int_CoordinateSequenceFactory(precisionModel, int32(0), javaruntime.AnyTo[Geom_CoordinateSequenceFactory](javaruntime.Ref(GeomImpl_PackedCoordinateSequenceFactory_DOUBLE_FACTORY))))
 			}
 		}
 	}
@@ -454,10 +454,10 @@ func Testjts_GeometryTestCase_isEqual_CoordinateSequence_CoordinateSequence_int_
 		return false
 	}
 	if seq1.GetDimension() < dimension {
-		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_5310)))
+		panic(javaruntime.Ref(javaruntime.IllegalArgumentException_new_String(jlit_5310)))
 	}
 	if seq2.GetDimension() < dimension {
-		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_5311)))
+		panic(javaruntime.Ref(javaruntime.IllegalArgumentException_new_String(jlit_5311)))
 	}
 	{
 		var i int32 = int32(0)
@@ -467,10 +467,10 @@ func Testjts_GeometryTestCase_isEqual_CoordinateSequence_CoordinateSequence_int_
 				for ; j < dimension; j++ {
 					var val1 float64 = seq1.GetOrdinate_int_int(i, j)
 					var val2 float64 = seq2.GetOrdinate_int_int(i, j)
-					if java.Double_isNaN(val1) || java.Double_isNaN(val2) {
-						return (java.Double_isNaN(val1) && java.Double_isNaN(val2))
+					if javaruntime.Double_isNaN(val1) || javaruntime.Double_isNaN(val2) {
+						return (javaruntime.Double_isNaN(val1) && javaruntime.Double_isNaN(val2))
 					} else {
-						if java.Math_abs_double((val1 - val2)) > tolerance {
+						if javaruntime.Math_abs_double((val1 - val2)) > tolerance {
 							return false
 						}
 					}
@@ -480,11 +480,11 @@ func Testjts_GeometryTestCase_isEqual_CoordinateSequence_CoordinateSequence_int_
 	}
 	return true
 }
-func Testjts_GeometryTestCase_getCSFactory(ordinateFlags *java.EnumSet) Geom_CoordinateSequenceFactory {
-	if ordinateFlags.Contains_Object(java.Ref(Io_Ordinate_M)) {
-		return java.AnyTo[Geom_CoordinateSequenceFactory](java.Ref(GeomImpl_PackedCoordinateSequenceFactory_DOUBLE_FACTORY))
+func Testjts_GeometryTestCase_getCSFactory(ordinateFlags *javaruntime.EnumSet) Geom_CoordinateSequenceFactory {
+	if ordinateFlags.Contains_Object(javaruntime.Ref(Io_Ordinate_M)) {
+		return javaruntime.AnyTo[Geom_CoordinateSequenceFactory](javaruntime.Ref(GeomImpl_PackedCoordinateSequenceFactory_DOUBLE_FACTORY))
 	}
-	return java.AnyTo[Geom_CoordinateSequenceFactory](java.Ref(GeomImpl_CoordinateArraySequenceFactory_instance()))
+	return javaruntime.AnyTo[Geom_CoordinateSequenceFactory](javaruntime.Ref(GeomImpl_CoordinateArraySequenceFactory_instance()))
 }
 func (this *Testjts_GeometryTestCase) GetGeometryFactory() *Geom_GeometryFactory {
 	return this.geomFactory
@@ -495,7 +495,7 @@ func (this *Testjts_GeometryTestCase) CheckValid_Geometry(geom *Geom_Geometry) {
 func (this *Testjts_GeometryTestCase) CheckEqual_Geometry_Geometry(expected *Geom_Geometry, actual *Geom_Geometry) {
 	this.CheckEqual_String_Geometry_Geometry(jlit_141, expected, actual)
 }
-func (this *Testjts_GeometryTestCase) CheckEqual_String_Geometry_Geometry(msg *java.String, expected *Geom_Geometry, actual *Geom_Geometry) {
+func (this *Testjts_GeometryTestCase) CheckEqual_String_Geometry_Geometry(msg *javaruntime.String, expected *Geom_Geometry, actual *Geom_Geometry) {
 	var actualNorm *Geom_Geometry = func() *Geom_Geometry {
 		if actual == nil {
 			return nil
@@ -515,21 +515,21 @@ func (this *Testjts_GeometryTestCase) CheckEqual_String_Geometry_Geometry(msg *j
 		equal = actualNorm.EqualsExact_Geometry(expectedNorm)
 	}
 	if !equal {
-		java.System_out.Format_String_ObjectArr(jlit_5308, []any{java.Ref(msg), Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(expectedNorm))), Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(actualNorm)))})
+		javaruntime.System_out.Format_String_ObjectArr(jlit_5308, []any{javaruntime.Ref(msg), Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(expectedNorm))), Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(actualNorm)))})
 	}
 	junit.TestCase_assertTrue_boolean(equal)
 }
 func (this *Testjts_GeometryTestCase) CheckEqualExact_Geometry_Geometry(expected *Geom_Geometry, actual *Geom_Geometry) {
 	var equal bool = actual.EqualsExact_Geometry(expected)
 	if !equal {
-		java.System_out.Format_String_ObjectArr(jlit_5307, []any{Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(expected))), Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(actual)))})
+		javaruntime.System_out.Format_String_ObjectArr(jlit_5307, []any{Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(expected))), Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(actual)))})
 	}
 	junit.TestCase_assertTrue_boolean(equal)
 }
 func (this *Testjts_GeometryTestCase) CheckEqualExact_Geometry_Geometry_double(expected *Geom_Geometry, actual *Geom_Geometry, tolerance float64) {
 	var equal bool = actual.EqualsExact_Geometry_double(expected, tolerance)
 	if !equal {
-		java.System_out.Format_String_ObjectArr(jlit_5307, []any{Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(expected))), Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(actual)))})
+		javaruntime.System_out.Format_String_ObjectArr(jlit_5307, []any{Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(expected))), Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(actual)))})
 	}
 	junit.TestCase_assertTrue_boolean(equal)
 }
@@ -538,7 +538,7 @@ func (this *Testjts_GeometryTestCase) CheckEqual_Geometry_Geometry_double(expect
 	var expectedNorm *Geom_Geometry = expected.Norm()
 	var equal bool = actualNorm.EqualsExact_Geometry_double(expectedNorm, tolerance)
 	if !equal {
-		java.System_out.Format_String_ObjectArr(jlit_5307, []any{Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(expectedNorm))), Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(actualNorm)))})
+		javaruntime.System_out.Format_String_ObjectArr(jlit_5307, []any{Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(expectedNorm))), Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(actualNorm)))})
 	}
 	junit.TestCase_assertTrue_boolean(equal)
 }
@@ -547,7 +547,7 @@ func (this *Testjts_GeometryTestCase) CheckEqualXYZ_Geometry_Geometry(expected *
 	var expectedNorm *Geom_Geometry = expected.Norm()
 	var equal bool = this.equalsExactMultipleDimension_Geometry_Geometry_int(actualNorm, expectedNorm, int32(3))
 	if !equal {
-		java.System_out.Format_String_ObjectArr(jlit_5307, []any{java.Ref(this.writerZ.Write_Geometry(expectedNorm)), java.Ref(this.writerZ.Write_Geometry(actualNorm))})
+		javaruntime.System_out.Format_String_ObjectArr(jlit_5307, []any{javaruntime.Ref(this.writerZ.Write_Geometry(expectedNorm)), javaruntime.Ref(this.writerZ.Write_Geometry(actualNorm))})
 	}
 	junit.TestCase_assertTrue_boolean(equal)
 }
@@ -556,12 +556,12 @@ func (this *Testjts_GeometryTestCase) CheckEqualXYZM_Geometry_Geometry(expected 
 	var expectedNorm *Geom_Geometry = expected.Norm()
 	var equal bool = this.equalsExactMultipleDimension_Geometry_Geometry_int(actualNorm, expectedNorm, int32(4))
 	if !equal {
-		java.System_out.Format_String_ObjectArr(jlit_5307, []any{java.Ref(this.writerZ.Write_Geometry(expectedNorm)), java.Ref(this.writerZ.Write_Geometry(actualNorm))})
+		javaruntime.System_out.Format_String_ObjectArr(jlit_5307, []any{javaruntime.Ref(this.writerZ.Write_Geometry(expectedNorm)), javaruntime.Ref(this.writerZ.Write_Geometry(actualNorm))})
 	}
 	junit.TestCase_assertTrue_boolean(equal)
 }
 func (this *Testjts_GeometryTestCase) equalsExactMultipleDimension_Geometry_Geometry_int(a *Geom_Geometry, b *Geom_Geometry, dimension int32) bool {
-	if java.ObjectImpl_GetClass(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(a)))) != java.ObjectImpl_GetClass(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(b)))) {
+	if javaruntime.ObjectImpl_GetClass(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(a)))) != javaruntime.ObjectImpl_GetClass(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(b)))) {
 		return false
 	}
 	if a.GetNumGeometries() != b.GetNumGeometries() {
@@ -618,14 +618,14 @@ func (this *Testjts_GeometryTestCase) CheckEqual_GeometryArr_GeometryArr(expecte
 	{
 		var i int32 = int32(0)
 		for ; i < int32(len(expected)); i++ {
-			this.CheckEqual_String_Geometry_Geometry(java.Concat(jlit_5313, java.StrOfInt(int32(i))), expected[i], actual[i])
+			this.CheckEqual_String_Geometry_Geometry(javaruntime.Concat(jlit_5313, javaruntime.StrOfInt(int32(i))), expected[i], actual[i])
 		}
 	}
 }
-func (this *Testjts_GeometryTestCase) CheckEqual_Collection_Collection(expected java.Collection, actual java.Collection) {
+func (this *Testjts_GeometryTestCase) CheckEqual_Collection_Collection(expected javaruntime.Collection, actual javaruntime.Collection) {
 	this.CheckEqual_Geometry_Geometry((*Geom_Geometry)(unsafe.Pointer(this.ToGeometryCollection_Collection(expected))), (*Geom_Geometry)(unsafe.Pointer(this.ToGeometryCollection_Collection(actual))))
 }
-func (this *Testjts_GeometryTestCase) ToGeometryCollection_Collection(geoms java.Collection) *Geom_GeometryCollection {
+func (this *Testjts_GeometryTestCase) ToGeometryCollection_Collection(geoms javaruntime.Collection) *Geom_GeometryCollection {
 	return this.geomFactory.CreateGeometryCollection_GeometryArr(Geom_GeometryFactory_toGeometryArray(geoms))
 }
 func (this *Testjts_GeometryTestCase) CheckEqualXY_Coordinate_Coordinate(expected *Geom_Coordinate, actual *Geom_Coordinate) {
@@ -637,17 +637,17 @@ func (this *Testjts_GeometryTestCase) CheckEqualXYZ_Coordinate_Coordinate(expect
 	junit.TestCase_assertEquals_String_Object_Object(jlit_5315, any(float64(expected.GetY())), any(float64(actual.GetY())))
 	junit.TestCase_assertEquals_String_Object_Object(jlit_5316, any(float64(expected.GetZ())), any(float64(actual.GetZ())))
 }
-func (this *Testjts_GeometryTestCase) CheckEqualXY_String_Coordinate_Coordinate(message *java.String, expected *Geom_Coordinate, actual *Geom_Coordinate) {
-	junit.TestCase_assertEquals_String_Object_Object(java.Concat(message, jlit_5317), any(float64(expected.GetX())), any(float64(actual.GetX())))
-	junit.TestCase_assertEquals_String_Object_Object(java.Concat(message, jlit_5318), any(float64(expected.GetY())), any(float64(actual.GetY())))
+func (this *Testjts_GeometryTestCase) CheckEqualXY_String_Coordinate_Coordinate(message *javaruntime.String, expected *Geom_Coordinate, actual *Geom_Coordinate) {
+	junit.TestCase_assertEquals_String_Object_Object(javaruntime.Concat(message, jlit_5317), any(float64(expected.GetX())), any(float64(actual.GetX())))
+	junit.TestCase_assertEquals_String_Object_Object(javaruntime.Concat(message, jlit_5318), any(float64(expected.GetY())), any(float64(actual.GetY())))
 }
 func (this *Testjts_GeometryTestCase) CheckEqualXY_Coordinate_Coordinate_double(expected *Geom_Coordinate, actual *Geom_Coordinate, tolerance float64) {
 	junit.TestCase_assertEquals_String_double_double_double(jlit_5314, expected.GetX(), actual.GetX(), tolerance)
 	junit.TestCase_assertEquals_String_double_double_double(jlit_5315, expected.GetY(), actual.GetY(), tolerance)
 }
-func (this *Testjts_GeometryTestCase) CheckEqualXY_String_Coordinate_Coordinate_double(message *java.String, expected *Geom_Coordinate, actual *Geom_Coordinate, tolerance float64) {
-	junit.TestCase_assertEquals_String_double_double_double(java.Concat(message, jlit_5317), expected.GetX(), actual.GetX(), tolerance)
-	junit.TestCase_assertEquals_String_double_double_double(java.Concat(message, jlit_5318), expected.GetY(), actual.GetY(), tolerance)
+func (this *Testjts_GeometryTestCase) CheckEqualXY_String_Coordinate_Coordinate_double(message *javaruntime.String, expected *Geom_Coordinate, actual *Geom_Coordinate, tolerance float64) {
+	junit.TestCase_assertEquals_String_double_double_double(javaruntime.Concat(message, jlit_5317), expected.GetX(), actual.GetX(), tolerance)
+	junit.TestCase_assertEquals_String_double_double_double(javaruntime.Concat(message, jlit_5318), expected.GetY(), actual.GetY(), tolerance)
 }
 func (this *Testjts_GeometryTestCase) CheckEqual_LineSegment_LineSegment_double(expected *Geom_LineSegment, actual *Geom_LineSegment, tolerance float64) {
 	var equal bool
@@ -657,7 +657,7 @@ func (this *Testjts_GeometryTestCase) CheckEqual_LineSegment_LineSegment_double(
 		equal = this.isEqual_LineSegment_LineSegment_double(actual, expected, tolerance)
 	}
 	if !equal {
-		java.System_out.Format_String_ObjectArr(jlit_5308, []any{Geom_LineSegment_toAny((*Geom_LineSegment)(unsafe.Pointer(expected))), Geom_LineSegment_toAny((*Geom_LineSegment)(unsafe.Pointer(actual)))})
+		javaruntime.System_out.Format_String_ObjectArr(jlit_5308, []any{Geom_LineSegment_toAny((*Geom_LineSegment)(unsafe.Pointer(expected))), Geom_LineSegment_toAny((*Geom_LineSegment)(unsafe.Pointer(actual)))})
 	}
 	junit.TestCase_assertTrue_boolean(equal)
 }
@@ -666,27 +666,27 @@ func (this *Testjts_GeometryTestCase) isEqual_LineSegment_LineSegment_double(act
 }
 func (this *Testjts_GeometryTestCase) CheckNoAlias_Geometry_Geometry(geom *Geom_Geometry, geom2 *Geom_Geometry) {
 	var geom2Copy *Geom_Geometry = geom2.Copy()
-	geom.Apply_CoordinateFilter(java.AnyTo[Geom_CoordinateFilter](java.Ref(Testjts_GeometryTestCase_1_new(this))))
+	geom.Apply_CoordinateFilter(javaruntime.AnyTo[Geom_CoordinateFilter](javaruntime.Ref(Testjts_GeometryTestCase_1_new(this))))
 	var equal bool = geom2.EqualsExact_Geometry(geom2Copy)
 	if !equal {
-		java.System_out.Println_String(jlit_5309)
+		javaruntime.System_out.Println_String(jlit_5309)
 		junit.TestCase_fail()
 	}
 }
-func (this *Testjts_GeometryTestCase) Read_String(wkt *java.String) *Geom_Geometry {
+func (this *Testjts_GeometryTestCase) Read_String(wkt *javaruntime.String) *Geom_Geometry {
 	return Testjts_WKTorBReader_read(wkt, this.geomFactory)
 }
-func (this *Testjts_GeometryTestCase) ReadList_StringArr(wkt []*java.String) java.List {
-	var geometries *java.ArrayList = java.ArrayList_new_int(int32(len(wkt)))
+func (this *Testjts_GeometryTestCase) ReadList_StringArr(wkt []*javaruntime.String) javaruntime.List {
+	var geometries *javaruntime.ArrayList = javaruntime.ArrayList_new_int(int32(len(wkt)))
 	{
 		var i int32 = int32(0)
 		for ; i < int32(len(wkt)); i++ {
 			geometries.Add_Object(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(this.Read_String(wkt[i])))))
 		}
 	}
-	return java.AnyTo[java.List](java.Ref(geometries))
+	return javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(geometries))
 }
-func (this *Testjts_GeometryTestCase) ReadArray_StringArr(wkt []*java.String) []*Geom_Geometry {
+func (this *Testjts_GeometryTestCase) ReadArray_StringArr(wkt []*javaruntime.String) []*Geom_Geometry {
 	var geometries []*Geom_Geometry = make([]*Geom_Geometry, int32(len(wkt)))
 	{
 		var i int32 = int32(0)

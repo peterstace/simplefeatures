@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -13,37 +13,37 @@ type OperationRelateng_RelatePredicate interface {
 }
 
 func OperationRelateng_RelatePredicate_intersects() OperationRelateng_TopologyPredicate {
-	return java.AnyTo[OperationRelateng_TopologyPredicate](OperationRelateng_BasicPredicate_toAny((*OperationRelateng_BasicPredicate)(unsafe.Pointer(OperationRelateng_RelatePredicate_1_new()))))
+	return javaruntime.AnyTo[OperationRelateng_TopologyPredicate](OperationRelateng_BasicPredicate_toAny((*OperationRelateng_BasicPredicate)(unsafe.Pointer(OperationRelateng_RelatePredicate_1_new()))))
 }
 func OperationRelateng_RelatePredicate_disjoint() OperationRelateng_TopologyPredicate {
-	return java.AnyTo[OperationRelateng_TopologyPredicate](OperationRelateng_BasicPredicate_toAny((*OperationRelateng_BasicPredicate)(unsafe.Pointer(OperationRelateng_RelatePredicate_2_new()))))
+	return javaruntime.AnyTo[OperationRelateng_TopologyPredicate](OperationRelateng_BasicPredicate_toAny((*OperationRelateng_BasicPredicate)(unsafe.Pointer(OperationRelateng_RelatePredicate_2_new()))))
 }
 func OperationRelateng_RelatePredicate_contains() OperationRelateng_TopologyPredicate {
-	return java.AnyTo[OperationRelateng_TopologyPredicate](OperationRelateng_BasicPredicate_toAny((*OperationRelateng_BasicPredicate)(unsafe.Pointer(OperationRelateng_RelatePredicate_3_new()))))
+	return javaruntime.AnyTo[OperationRelateng_TopologyPredicate](OperationRelateng_BasicPredicate_toAny((*OperationRelateng_BasicPredicate)(unsafe.Pointer(OperationRelateng_RelatePredicate_3_new()))))
 }
 func OperationRelateng_RelatePredicate_within() OperationRelateng_TopologyPredicate {
-	return java.AnyTo[OperationRelateng_TopologyPredicate](OperationRelateng_BasicPredicate_toAny((*OperationRelateng_BasicPredicate)(unsafe.Pointer(OperationRelateng_RelatePredicate_4_new()))))
+	return javaruntime.AnyTo[OperationRelateng_TopologyPredicate](OperationRelateng_BasicPredicate_toAny((*OperationRelateng_BasicPredicate)(unsafe.Pointer(OperationRelateng_RelatePredicate_4_new()))))
 }
 func OperationRelateng_RelatePredicate_covers() OperationRelateng_TopologyPredicate {
-	return java.AnyTo[OperationRelateng_TopologyPredicate](OperationRelateng_BasicPredicate_toAny((*OperationRelateng_BasicPredicate)(unsafe.Pointer(OperationRelateng_RelatePredicate_5_new()))))
+	return javaruntime.AnyTo[OperationRelateng_TopologyPredicate](OperationRelateng_BasicPredicate_toAny((*OperationRelateng_BasicPredicate)(unsafe.Pointer(OperationRelateng_RelatePredicate_5_new()))))
 }
 func OperationRelateng_RelatePredicate_coveredBy() OperationRelateng_TopologyPredicate {
-	return java.AnyTo[OperationRelateng_TopologyPredicate](OperationRelateng_BasicPredicate_toAny((*OperationRelateng_BasicPredicate)(unsafe.Pointer(OperationRelateng_RelatePredicate_6_new()))))
+	return javaruntime.AnyTo[OperationRelateng_TopologyPredicate](OperationRelateng_BasicPredicate_toAny((*OperationRelateng_BasicPredicate)(unsafe.Pointer(OperationRelateng_RelatePredicate_6_new()))))
 }
 func OperationRelateng_RelatePredicate_crosses() OperationRelateng_TopologyPredicate {
-	return java.AnyTo[OperationRelateng_TopologyPredicate](OperationRelateng_BasicPredicate_toAny((*OperationRelateng_BasicPredicate)(unsafe.Pointer(OperationRelateng_RelatePredicate_7_new()))))
+	return javaruntime.AnyTo[OperationRelateng_TopologyPredicate](OperationRelateng_BasicPredicate_toAny((*OperationRelateng_BasicPredicate)(unsafe.Pointer(OperationRelateng_RelatePredicate_7_new()))))
 }
 func OperationRelateng_RelatePredicate_equalsTopo() OperationRelateng_TopologyPredicate {
-	return java.AnyTo[OperationRelateng_TopologyPredicate](OperationRelateng_BasicPredicate_toAny((*OperationRelateng_BasicPredicate)(unsafe.Pointer(OperationRelateng_RelatePredicate_8_new()))))
+	return javaruntime.AnyTo[OperationRelateng_TopologyPredicate](OperationRelateng_BasicPredicate_toAny((*OperationRelateng_BasicPredicate)(unsafe.Pointer(OperationRelateng_RelatePredicate_8_new()))))
 }
 func OperationRelateng_RelatePredicate_overlaps() OperationRelateng_TopologyPredicate {
-	return java.AnyTo[OperationRelateng_TopologyPredicate](OperationRelateng_BasicPredicate_toAny((*OperationRelateng_BasicPredicate)(unsafe.Pointer(OperationRelateng_RelatePredicate_9_new()))))
+	return javaruntime.AnyTo[OperationRelateng_TopologyPredicate](OperationRelateng_BasicPredicate_toAny((*OperationRelateng_BasicPredicate)(unsafe.Pointer(OperationRelateng_RelatePredicate_9_new()))))
 }
 func OperationRelateng_RelatePredicate_touches() OperationRelateng_TopologyPredicate {
-	return java.AnyTo[OperationRelateng_TopologyPredicate](OperationRelateng_BasicPredicate_toAny((*OperationRelateng_BasicPredicate)(unsafe.Pointer(OperationRelateng_RelatePredicate_10_new()))))
+	return javaruntime.AnyTo[OperationRelateng_TopologyPredicate](OperationRelateng_BasicPredicate_toAny((*OperationRelateng_BasicPredicate)(unsafe.Pointer(OperationRelateng_RelatePredicate_10_new()))))
 }
-func OperationRelateng_RelatePredicate_matches(imPattern *java.String) OperationRelateng_TopologyPredicate {
-	return java.AnyTo[OperationRelateng_TopologyPredicate](OperationRelateng_BasicPredicate_toAny((*OperationRelateng_BasicPredicate)(unsafe.Pointer(OperationRelateng_IMPatternMatcher_new(imPattern)))))
+func OperationRelateng_RelatePredicate_matches(imPattern *javaruntime.String) OperationRelateng_TopologyPredicate {
+	return javaruntime.AnyTo[OperationRelateng_TopologyPredicate](OperationRelateng_BasicPredicate_toAny((*OperationRelateng_BasicPredicate)(unsafe.Pointer(OperationRelateng_IMPatternMatcher_new(imPattern)))))
 }
 
 // org.locationtech.jts.operation.relateng.RelatePredicate$1
@@ -85,7 +85,7 @@ func OperationRelateng_RelatePredicate_1_downcast(p *OperationRelateng_BasicPred
 		return nil
 	}
 	if p.jkind_ < 164 || p.jkind_ > 164 {
-		panic(java.ClassCastError(OperationRelateng_BasicPredicate_toAny(p), "org.locationtech.jts.operation.relateng.RelatePredicate$1"))
+		panic(javaruntime.ClassCastError(OperationRelateng_BasicPredicate_toAny(p), "org.locationtech.jts.operation.relateng.RelatePredicate$1"))
 	}
 	return (*OperationRelateng_RelatePredicate_1)(unsafe.Pointer(p))
 }
@@ -98,7 +98,7 @@ func OperationRelateng_RelatePredicate_1_new() *OperationRelateng_RelatePredicat
 func (this *OperationRelateng_RelatePredicate_1) OperationRelateng_RelatePredicate_1_init() {
 	this.OperationRelateng_BasicPredicate.OperationRelateng_BasicPredicate_init()
 }
-func (this *OperationRelateng_RelatePredicate_1) Name_impl() *java.String {
+func (this *OperationRelateng_RelatePredicate_1) Name_impl() *javaruntime.String {
 	return jlit_365
 }
 func (this *OperationRelateng_RelatePredicate_1) RequireSelfNoding_impl() bool {
@@ -156,7 +156,7 @@ func OperationRelateng_RelatePredicate_2_downcast(p *OperationRelateng_BasicPred
 		return nil
 	}
 	if p.jkind_ < 165 || p.jkind_ > 165 {
-		panic(java.ClassCastError(OperationRelateng_BasicPredicate_toAny(p), "org.locationtech.jts.operation.relateng.RelatePredicate$2"))
+		panic(javaruntime.ClassCastError(OperationRelateng_BasicPredicate_toAny(p), "org.locationtech.jts.operation.relateng.RelatePredicate$2"))
 	}
 	return (*OperationRelateng_RelatePredicate_2)(unsafe.Pointer(p))
 }
@@ -169,7 +169,7 @@ func OperationRelateng_RelatePredicate_2_new() *OperationRelateng_RelatePredicat
 func (this *OperationRelateng_RelatePredicate_2) OperationRelateng_RelatePredicate_2_init() {
 	this.OperationRelateng_BasicPredicate.OperationRelateng_BasicPredicate_init()
 }
-func (this *OperationRelateng_RelatePredicate_2) Name_impl() *java.String {
+func (this *OperationRelateng_RelatePredicate_2) Name_impl() *javaruntime.String {
 	return jlit_366
 }
 func (this *OperationRelateng_RelatePredicate_2) RequireSelfNoding_impl() bool {
@@ -230,7 +230,7 @@ func OperationRelateng_RelatePredicate_3_downcast(p *OperationRelateng_BasicPred
 		return nil
 	}
 	if p.jkind_ < 157 || p.jkind_ > 157 {
-		panic(java.ClassCastError(OperationRelateng_BasicPredicate_toAny(p), "org.locationtech.jts.operation.relateng.RelatePredicate$3"))
+		panic(javaruntime.ClassCastError(OperationRelateng_BasicPredicate_toAny(p), "org.locationtech.jts.operation.relateng.RelatePredicate$3"))
 	}
 	return (*OperationRelateng_RelatePredicate_3)(unsafe.Pointer(p))
 }
@@ -243,7 +243,7 @@ func OperationRelateng_RelatePredicate_3_new() *OperationRelateng_RelatePredicat
 func (this *OperationRelateng_RelatePredicate_3) OperationRelateng_RelatePredicate_3_init() {
 	this.OperationRelateng_IMPredicate.OperationRelateng_IMPredicate_init()
 }
-func (this *OperationRelateng_RelatePredicate_3) Name_impl() *java.String {
+func (this *OperationRelateng_RelatePredicate_3) Name_impl() *javaruntime.String {
 	return jlit_367
 }
 func (this *OperationRelateng_RelatePredicate_3) RequireCovers_boolean_impl(isSourceA bool) bool {
@@ -305,7 +305,7 @@ func OperationRelateng_RelatePredicate_4_downcast(p *OperationRelateng_BasicPred
 		return nil
 	}
 	if p.jkind_ < 158 || p.jkind_ > 158 {
-		panic(java.ClassCastError(OperationRelateng_BasicPredicate_toAny(p), "org.locationtech.jts.operation.relateng.RelatePredicate$4"))
+		panic(javaruntime.ClassCastError(OperationRelateng_BasicPredicate_toAny(p), "org.locationtech.jts.operation.relateng.RelatePredicate$4"))
 	}
 	return (*OperationRelateng_RelatePredicate_4)(unsafe.Pointer(p))
 }
@@ -318,7 +318,7 @@ func OperationRelateng_RelatePredicate_4_new() *OperationRelateng_RelatePredicat
 func (this *OperationRelateng_RelatePredicate_4) OperationRelateng_RelatePredicate_4_init() {
 	this.OperationRelateng_IMPredicate.OperationRelateng_IMPredicate_init()
 }
-func (this *OperationRelateng_RelatePredicate_4) Name_impl() *java.String {
+func (this *OperationRelateng_RelatePredicate_4) Name_impl() *javaruntime.String {
 	return jlit_368
 }
 func (this *OperationRelateng_RelatePredicate_4) RequireCovers_boolean_impl(isSourceA bool) bool {
@@ -380,7 +380,7 @@ func OperationRelateng_RelatePredicate_5_downcast(p *OperationRelateng_BasicPred
 		return nil
 	}
 	if p.jkind_ < 159 || p.jkind_ > 159 {
-		panic(java.ClassCastError(OperationRelateng_BasicPredicate_toAny(p), "org.locationtech.jts.operation.relateng.RelatePredicate$5"))
+		panic(javaruntime.ClassCastError(OperationRelateng_BasicPredicate_toAny(p), "org.locationtech.jts.operation.relateng.RelatePredicate$5"))
 	}
 	return (*OperationRelateng_RelatePredicate_5)(unsafe.Pointer(p))
 }
@@ -393,7 +393,7 @@ func OperationRelateng_RelatePredicate_5_new() *OperationRelateng_RelatePredicat
 func (this *OperationRelateng_RelatePredicate_5) OperationRelateng_RelatePredicate_5_init() {
 	this.OperationRelateng_IMPredicate.OperationRelateng_IMPredicate_init()
 }
-func (this *OperationRelateng_RelatePredicate_5) Name_impl() *java.String {
+func (this *OperationRelateng_RelatePredicate_5) Name_impl() *javaruntime.String {
 	return jlit_369
 }
 func (this *OperationRelateng_RelatePredicate_5) RequireCovers_boolean_impl(isSourceA bool) bool {
@@ -455,7 +455,7 @@ func OperationRelateng_RelatePredicate_6_downcast(p *OperationRelateng_BasicPred
 		return nil
 	}
 	if p.jkind_ < 160 || p.jkind_ > 160 {
-		panic(java.ClassCastError(OperationRelateng_BasicPredicate_toAny(p), "org.locationtech.jts.operation.relateng.RelatePredicate$6"))
+		panic(javaruntime.ClassCastError(OperationRelateng_BasicPredicate_toAny(p), "org.locationtech.jts.operation.relateng.RelatePredicate$6"))
 	}
 	return (*OperationRelateng_RelatePredicate_6)(unsafe.Pointer(p))
 }
@@ -468,7 +468,7 @@ func OperationRelateng_RelatePredicate_6_new() *OperationRelateng_RelatePredicat
 func (this *OperationRelateng_RelatePredicate_6) OperationRelateng_RelatePredicate_6_init() {
 	this.OperationRelateng_IMPredicate.OperationRelateng_IMPredicate_init()
 }
-func (this *OperationRelateng_RelatePredicate_6) Name_impl() *java.String {
+func (this *OperationRelateng_RelatePredicate_6) Name_impl() *javaruntime.String {
 	return jlit_370
 }
 func (this *OperationRelateng_RelatePredicate_6) RequireCovers_boolean_impl(isSourceA bool) bool {
@@ -530,7 +530,7 @@ func OperationRelateng_RelatePredicate_7_downcast(p *OperationRelateng_BasicPred
 		return nil
 	}
 	if p.jkind_ < 161 || p.jkind_ > 161 {
-		panic(java.ClassCastError(OperationRelateng_BasicPredicate_toAny(p), "org.locationtech.jts.operation.relateng.RelatePredicate$7"))
+		panic(javaruntime.ClassCastError(OperationRelateng_BasicPredicate_toAny(p), "org.locationtech.jts.operation.relateng.RelatePredicate$7"))
 	}
 	return (*OperationRelateng_RelatePredicate_7)(unsafe.Pointer(p))
 }
@@ -543,7 +543,7 @@ func OperationRelateng_RelatePredicate_7_new() *OperationRelateng_RelatePredicat
 func (this *OperationRelateng_RelatePredicate_7) OperationRelateng_RelatePredicate_7_init() {
 	this.OperationRelateng_IMPredicate.OperationRelateng_IMPredicate_init()
 }
-func (this *OperationRelateng_RelatePredicate_7) Name_impl() *java.String {
+func (this *OperationRelateng_RelatePredicate_7) Name_impl() *javaruntime.String {
 	return jlit_371
 }
 func (this *OperationRelateng_RelatePredicate_7) Init_int_int_impl(dimA int32, dimB int32) {
@@ -614,7 +614,7 @@ func OperationRelateng_RelatePredicate_8_downcast(p *OperationRelateng_BasicPred
 		return nil
 	}
 	if p.jkind_ < 162 || p.jkind_ > 162 {
-		panic(java.ClassCastError(OperationRelateng_BasicPredicate_toAny(p), "org.locationtech.jts.operation.relateng.RelatePredicate$8"))
+		panic(javaruntime.ClassCastError(OperationRelateng_BasicPredicate_toAny(p), "org.locationtech.jts.operation.relateng.RelatePredicate$8"))
 	}
 	return (*OperationRelateng_RelatePredicate_8)(unsafe.Pointer(p))
 }
@@ -627,7 +627,7 @@ func OperationRelateng_RelatePredicate_8_new() *OperationRelateng_RelatePredicat
 func (this *OperationRelateng_RelatePredicate_8) OperationRelateng_RelatePredicate_8_init() {
 	this.OperationRelateng_IMPredicate.OperationRelateng_IMPredicate_init()
 }
-func (this *OperationRelateng_RelatePredicate_8) Name_impl() *java.String {
+func (this *OperationRelateng_RelatePredicate_8) Name_impl() *javaruntime.String {
 	return jlit_372
 }
 func (this *OperationRelateng_RelatePredicate_8) Init_int_int_impl(dimA int32, dimB int32) {
@@ -638,7 +638,7 @@ func (this *OperationRelateng_RelatePredicate_8) RequireInteraction_impl() bool 
 }
 func (this *OperationRelateng_RelatePredicate_8) Init_Envelope_Envelope_impl(envA *Geom_Envelope, envB *Geom_Envelope) {
 	this.SetValueIf_boolean_boolean(true, (envA.IsNull() && envB.IsNull()))
-	this.Require_boolean(envA.Equals_Object(java.Ref(envB)))
+	this.Require_boolean(envA.Equals_Object(javaruntime.Ref(envB)))
 }
 func (this *OperationRelateng_RelatePredicate_8) IsDetermined_impl() bool {
 	var isEitherExteriorIntersects bool = (((this.IsIntersects_int_int(int32(0), int32(2)) || this.IsIntersects_int_int(int32(1), int32(2))) || this.IsIntersects_int_int(int32(2), int32(0))) || this.IsIntersects_int_int(int32(2), int32(1)))
@@ -687,7 +687,7 @@ func OperationRelateng_RelatePredicate_9_downcast(p *OperationRelateng_BasicPred
 		return nil
 	}
 	if p.jkind_ < 163 || p.jkind_ > 163 {
-		panic(java.ClassCastError(OperationRelateng_BasicPredicate_toAny(p), "org.locationtech.jts.operation.relateng.RelatePredicate$9"))
+		panic(javaruntime.ClassCastError(OperationRelateng_BasicPredicate_toAny(p), "org.locationtech.jts.operation.relateng.RelatePredicate$9"))
 	}
 	return (*OperationRelateng_RelatePredicate_9)(unsafe.Pointer(p))
 }
@@ -700,7 +700,7 @@ func OperationRelateng_RelatePredicate_9_new() *OperationRelateng_RelatePredicat
 func (this *OperationRelateng_RelatePredicate_9) OperationRelateng_RelatePredicate_9_init() {
 	this.OperationRelateng_IMPredicate.OperationRelateng_IMPredicate_init()
 }
-func (this *OperationRelateng_RelatePredicate_9) Name_impl() *java.String {
+func (this *OperationRelateng_RelatePredicate_9) Name_impl() *javaruntime.String {
 	return jlit_373
 }
 func (this *OperationRelateng_RelatePredicate_9) Init_int_int_impl(dimA int32, dimB int32) {
@@ -763,7 +763,7 @@ func OperationRelateng_RelatePredicate_10_downcast(p *OperationRelateng_BasicPre
 		return nil
 	}
 	if p.jkind_ < 156 || p.jkind_ > 156 {
-		panic(java.ClassCastError(OperationRelateng_BasicPredicate_toAny(p), "org.locationtech.jts.operation.relateng.RelatePredicate$10"))
+		panic(javaruntime.ClassCastError(OperationRelateng_BasicPredicate_toAny(p), "org.locationtech.jts.operation.relateng.RelatePredicate$10"))
 	}
 	return (*OperationRelateng_RelatePredicate_10)(unsafe.Pointer(p))
 }
@@ -776,7 +776,7 @@ func OperationRelateng_RelatePredicate_10_new() *OperationRelateng_RelatePredica
 func (this *OperationRelateng_RelatePredicate_10) OperationRelateng_RelatePredicate_10_init() {
 	this.OperationRelateng_IMPredicate.OperationRelateng_IMPredicate_init()
 }
-func (this *OperationRelateng_RelatePredicate_10) Name_impl() *java.String {
+func (this *OperationRelateng_RelatePredicate_10) Name_impl() *javaruntime.String {
 	return jlit_374
 }
 func (this *OperationRelateng_RelatePredicate_10) Init_int_int_impl(dimA int32, dimB int32) {

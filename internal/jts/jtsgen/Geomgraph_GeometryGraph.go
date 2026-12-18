@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -11,14 +11,14 @@ import (
 type Geomgraph_GeometryGraph struct {
 	Geomgraph_PlanarGraph
 	parentGeom                   *Geom_Geometry
-	lineEdgeMap                  java.Map
+	lineEdgeMap                  javaruntime.Map
 	boundaryNodeRule             Algorithm_BoundaryNodeRule
 	useBoundaryDeterminationRule bool
 	argIndex                     int32
-	boundaryNodes                java.AtomicRef[java.Collection]
+	boundaryNodes                javaruntime.AtomicRef[javaruntime.Collection]
 	hasTooFewPoints              bool
 	invalidPoint                 *Geom_Coordinate
-	areaPtLocator                java.AtomicRef[AlgorithmLocate_PointOnGeometryLocator]
+	areaPtLocator                javaruntime.AtomicRef[AlgorithmLocate_PointOnGeometryLocator]
 	ptLocator                    *Algorithm_PointLocator
 }
 
@@ -56,7 +56,7 @@ func Geomgraph_GeometryGraph_downcast(p *Geomgraph_PlanarGraph) *Geomgraph_Geome
 		return nil
 	}
 	if p.jkind_ < 112 || p.jkind_ > 112 {
-		panic(java.ClassCastError(Geomgraph_PlanarGraph_toAny(p), "org.locationtech.jts.geomgraph.GeometryGraph"))
+		panic(javaruntime.ClassCastError(Geomgraph_PlanarGraph_toAny(p), "org.locationtech.jts.geomgraph.GeometryGraph"))
 	}
 	return (*Geomgraph_GeometryGraph)(unsafe.Pointer(p))
 }
@@ -67,7 +67,7 @@ func Geomgraph_GeometryGraph_new_int_Geometry(argIndex int32, parentGeom *Geom_G
 	return this
 }
 func (this *Geomgraph_GeometryGraph) Geomgraph_GeometryGraph_init_int_Geometry(argIndex int32, parentGeom *Geom_Geometry) {
-	this.lineEdgeMap = java.AnyTo[java.Map](java.Ref(java.HashMap_new()))
+	this.lineEdgeMap = javaruntime.AnyTo[javaruntime.Map](javaruntime.Ref(javaruntime.HashMap_new()))
 	this.boundaryNodeRule = nil
 	this.useBoundaryDeterminationRule = true
 	this.hasTooFewPoints = false
@@ -83,7 +83,7 @@ func Geomgraph_GeometryGraph_new_int_Geometry_BoundaryNodeRule(argIndex int32, p
 	return this
 }
 func (this *Geomgraph_GeometryGraph) Geomgraph_GeometryGraph_init_int_Geometry_BoundaryNodeRule(argIndex int32, parentGeom *Geom_Geometry, boundaryNodeRule Algorithm_BoundaryNodeRule) {
-	this.lineEdgeMap = java.AnyTo[java.Map](java.Ref(java.HashMap_new()))
+	this.lineEdgeMap = javaruntime.AnyTo[javaruntime.Map](javaruntime.Ref(javaruntime.HashMap_new()))
 	this.boundaryNodeRule = nil
 	this.useBoundaryDeterminationRule = true
 	this.hasTooFewPoints = false
@@ -121,21 +121,21 @@ func (this *Geomgraph_GeometryGraph) GetGeometry() *Geom_Geometry {
 func (this *Geomgraph_GeometryGraph) GetBoundaryNodeRule() Algorithm_BoundaryNodeRule {
 	return this.boundaryNodeRule
 }
-func (this *Geomgraph_GeometryGraph) GetBoundaryNodes() java.Collection {
+func (this *Geomgraph_GeometryGraph) GetBoundaryNodes() javaruntime.Collection {
 	if this.boundaryNodes.Load() == nil {
 		this.boundaryNodes.Store(this.nodes.GetBoundaryNodes_int(this.argIndex))
 	}
 	return this.boundaryNodes.Load()
 }
 func (this *Geomgraph_GeometryGraph) GetBoundaryPoints() []*Geom_Coordinate {
-	var coll java.Collection = this.GetBoundaryNodes()
+	var coll javaruntime.Collection = this.GetBoundaryNodes()
 	var pts []*Geom_Coordinate = make([]*Geom_Coordinate, coll.Size())
 	var i int32 = int32(0)
 	{
-		var it java.Iterator = coll.Iterator()
+		var it javaruntime.Iterator = coll.Iterator()
 		for it.HasNext() {
 			var node *Geomgraph_Node = Geomgraph_Node_fromAny(it.Next())
-			pts[java.PostInc(&i)] = node.GetCoordinate_impl().Copy()
+			pts[javaruntime.PostInc(&i)] = node.GetCoordinate_impl().Copy()
 		}
 	}
 	return pts
@@ -143,9 +143,9 @@ func (this *Geomgraph_GeometryGraph) GetBoundaryPoints() []*Geom_Coordinate {
 func (this *Geomgraph_GeometryGraph) FindEdge_LineString(line *Geom_LineString) *Geomgraph_Edge {
 	return Geomgraph_Edge_fromAny(this.lineEdgeMap.Get_Object(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(line)))))
 }
-func (this *Geomgraph_GeometryGraph) ComputeSplitEdges_List(edgelist java.List) {
+func (this *Geomgraph_GeometryGraph) ComputeSplitEdges_List(edgelist javaruntime.List) {
 	{
-		var i java.Iterator = this.edges.Iterator()
+		var i javaruntime.Iterator = this.edges.Iterator()
 		for i.HasNext() {
 			var e *Geomgraph_Edge = Geomgraph_Edge_fromAny(i.Next())
 			e.eiList.AddSplitEdges_List(edgelist)
@@ -180,7 +180,7 @@ func (this *Geomgraph_GeometryGraph) add_Geometry(g *Geom_Geometry) {
 							if Geom_GeometryCollection_isKind((*Geom_Geometry)(unsafe.Pointer(g))) {
 								this.addCollection_GeometryCollection(Geom_GeometryCollection_downcast((*Geom_Geometry)(unsafe.Pointer(g))))
 							} else {
-								panic(java.Ref(java.UnsupportedOperationException_new_String(java.ObjectImpl_GetClass(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(g)))).GetName())))
+								panic(javaruntime.Ref(javaruntime.UnsupportedOperationException_new_String(javaruntime.ObjectImpl_GetClass(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(g)))).GetName())))
 							}
 						}
 					}
@@ -294,12 +294,12 @@ func (this *Geomgraph_GeometryGraph) insertBoundaryPoint_int_Coordinate(argIndex
 }
 func (this *Geomgraph_GeometryGraph) addSelfIntersectionNodes_int(argIndex int32) {
 	{
-		var i java.Iterator = this.edges.Iterator()
+		var i javaruntime.Iterator = this.edges.Iterator()
 		for i.HasNext() {
 			var e *Geomgraph_Edge = Geomgraph_Edge_fromAny(i.Next())
 			var eLoc int32 = e.GetLabel().GetLocation_int(argIndex)
 			{
-				var eiIt java.Iterator = e.eiList.Iterator()
+				var eiIt javaruntime.Iterator = e.eiList.Iterator()
 				for eiIt.HasNext() {
 					var ei *Geomgraph_EdgeIntersection = Geomgraph_EdgeIntersection_fromAny(eiIt.Next())
 					this.addSelfIntersectionNode_int_Coordinate_int(argIndex, ei.coord, eLoc)
@@ -319,9 +319,9 @@ func (this *Geomgraph_GeometryGraph) addSelfIntersectionNode_int_Coordinate_int(
 	}
 }
 func (this *Geomgraph_GeometryGraph) Locate_Coordinate(pt *Geom_Coordinate) int32 {
-	if java.InstanceOf[Geom_Polygonal](Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(this.parentGeom)))) && (this.parentGeom.GetNumGeometries() > int32(50)) {
+	if javaruntime.InstanceOf[Geom_Polygonal](Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(this.parentGeom)))) && (this.parentGeom.GetNumGeometries() > int32(50)) {
 		if this.areaPtLocator.Load() == nil {
-			this.areaPtLocator.Store(java.AnyTo[AlgorithmLocate_PointOnGeometryLocator](java.Ref(AlgorithmLocate_IndexedPointInAreaLocator_new(this.parentGeom))))
+			this.areaPtLocator.Store(javaruntime.AnyTo[AlgorithmLocate_PointOnGeometryLocator](javaruntime.Ref(AlgorithmLocate_IndexedPointInAreaLocator_new(this.parentGeom))))
 		}
 		return this.areaPtLocator.Load().Locate_Coordinate(pt)
 	}

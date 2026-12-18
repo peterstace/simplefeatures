@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 )
@@ -37,13 +37,13 @@ func Algorithm_NonRobustLineIntersectorTest_isInstance(o any) bool {
 	})
 	return ok
 }
-func Algorithm_NonRobustLineIntersectorTest_new(Name_ *java.String) *Algorithm_NonRobustLineIntersectorTest {
+func Algorithm_NonRobustLineIntersectorTest_new(Name_ *javaruntime.String) *Algorithm_NonRobustLineIntersectorTest {
 	this := &Algorithm_NonRobustLineIntersectorTest{}
 	this.JSetSelf(this)
 	this.Algorithm_NonRobustLineIntersectorTest_init(Name_)
 	return this
 }
-func (this *Algorithm_NonRobustLineIntersectorTest) Algorithm_NonRobustLineIntersectorTest_init(Name_ *java.String) {
+func (this *Algorithm_NonRobustLineIntersectorTest) Algorithm_NonRobustLineIntersectorTest_init(Name_ *javaruntime.String) {
 	this.li = Algorithm_NonRobustLineIntersector_new()
 	this.TestCase.TestCase_init_String(Name_)
 }

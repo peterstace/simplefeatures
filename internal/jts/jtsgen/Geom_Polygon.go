@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -33,7 +33,7 @@ func Geom_Polygon_downcast(p *Geom_Geometry) *Geom_Polygon {
 		return nil
 	}
 	if p.jkind_ < 72 || p.jkind_ > 72 {
-		panic(java.ClassCastError(Geom_Geometry_toAny(p), "org.locationtech.jts.geom.Polygon"))
+		panic(javaruntime.ClassCastError(Geom_Geometry_toAny(p), "org.locationtech.jts.geom.Polygon"))
 	}
 	return (*Geom_Polygon)(unsafe.Pointer(p))
 }
@@ -75,11 +75,11 @@ func (this *Geom_Polygon) Geom_Polygon_init_LinearRing_LinearRingArr_GeometryFac
 	if holes == nil {
 		holes = []*Geom_LinearRing{}
 	}
-	if Geom_Geometry_hasNullElements(java.MapSlice(holes, func(x *Geom_LinearRing) any { return Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(x))) })) {
-		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_94)))
+	if Geom_Geometry_hasNullElements(javaruntime.MapSlice(holes, func(x *Geom_LinearRing) any { return Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(x))) })) {
+		panic(javaruntime.Ref(javaruntime.IllegalArgumentException_new_String(jlit_94)))
 	}
-	if shell.IsEmpty_impl() && Geom_Geometry_hasNonEmptyElements(java.SliceCast[*Geom_Geometry](holes)) {
-		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_95)))
+	if shell.IsEmpty_impl() && Geom_Geometry_hasNonEmptyElements(javaruntime.SliceCast[*Geom_Geometry](holes)) {
+		panic(javaruntime.Ref(javaruntime.IllegalArgumentException_new_String(jlit_95)))
 	}
 	this.shell = shell
 	this.holes = holes
@@ -187,7 +187,7 @@ func (this *Geom_Polygon) GetNumInteriorRing() int32 {
 func (this *Geom_Polygon) GetInteriorRingN_int(n int32) *Geom_LinearRing {
 	return this.holes[n]
 }
-func (this *Geom_Polygon) GetGeometryType_impl() *java.String {
+func (this *Geom_Polygon) GetGeometryType_impl() *javaruntime.String {
 	return jlit_72
 }
 func (this *Geom_Polygon) GetArea_impl() float64 {
@@ -227,7 +227,7 @@ func (this *Geom_Polygon) GetBoundary_impl() *Geom_Geometry {
 	if int32(len(rings)) <= int32(1) {
 		return (*Geom_Geometry)(unsafe.Pointer(this.GetFactory().CreateLinearRing_CoordinateSequence(rings[int32(0)].GetCoordinateSequence())))
 	}
-	return (*Geom_Geometry)(unsafe.Pointer(this.GetFactory().CreateMultiLineString_LineStringArr(java.SliceCast[*Geom_LineString](rings))))
+	return (*Geom_Geometry)(unsafe.Pointer(this.GetFactory().CreateMultiLineString_LineStringArr(javaruntime.SliceCast[*Geom_LineString](rings))))
 }
 func (this *Geom_Polygon) ComputeEnvelopeInternal_impl() *Geom_Envelope {
 	return this.shell.GetEnvelopeInternal()
@@ -319,7 +319,7 @@ func (this *Geom_Polygon) Normalize_impl() {
 			this.holes[i] = this.normalized_LinearRing_boolean(this.holes[i], false)
 		}
 	}
-	java.Arrays_sort_ObjectArr(java.ArrRef(this.holes))
+	javaruntime.Arrays_sort_ObjectArr(javaruntime.ArrRef(this.holes))
 }
 func (this *Geom_Polygon) CompareToSameClass_Object_impl(o any) int32 {
 	var poly *Geom_Polygon = Geom_Polygon_fromAny(o)

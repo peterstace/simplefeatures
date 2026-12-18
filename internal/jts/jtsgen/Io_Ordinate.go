@@ -3,13 +3,13 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
 // org.locationtech.jts.io.Ordinate
 type Io_Ordinate struct {
-	java.Enum
+	javaruntime.Enum
 }
 
 func (this *Io_Ordinate) JClass_Io_Ordinate() *Io_Ordinate { return this }
@@ -26,33 +26,33 @@ func Io_Ordinate_isInstance(o any) bool {
 	return ok
 }
 
-var Io_Ordinate_X *Io_Ordinate = java.EnumConst(Io_Ordinate_new(), "X", 0)
-var Io_Ordinate_Y *Io_Ordinate = java.EnumConst(Io_Ordinate_new(), "Y", 1)
-var Io_Ordinate_Z *Io_Ordinate = java.EnumConst(Io_Ordinate_new(), "Z", 2)
-var Io_Ordinate_M *Io_Ordinate = java.EnumConst(Io_Ordinate_new(), "M", 3)
-var Io_Ordinate_XY *java.EnumSet = java.StaticInit(func() *java.EnumSet {
-	return java.EnumSet_of_Enum_Enum((*java.Enum)(unsafe.Pointer(Io_Ordinate_X)), (*java.Enum)(unsafe.Pointer(Io_Ordinate_Y)))
+var Io_Ordinate_X *Io_Ordinate = javaruntime.EnumConst(Io_Ordinate_new(), "X", 0)
+var Io_Ordinate_Y *Io_Ordinate = javaruntime.EnumConst(Io_Ordinate_new(), "Y", 1)
+var Io_Ordinate_Z *Io_Ordinate = javaruntime.EnumConst(Io_Ordinate_new(), "Z", 2)
+var Io_Ordinate_M *Io_Ordinate = javaruntime.EnumConst(Io_Ordinate_new(), "M", 3)
+var Io_Ordinate_XY *javaruntime.EnumSet = javaruntime.StaticInit(func() *javaruntime.EnumSet {
+	return javaruntime.EnumSet_of_Enum_Enum((*javaruntime.Enum)(unsafe.Pointer(Io_Ordinate_X)), (*javaruntime.Enum)(unsafe.Pointer(Io_Ordinate_Y)))
 })
-var Io_Ordinate_XYZ *java.EnumSet = java.StaticInit(func() *java.EnumSet {
-	return java.EnumSet_of_Enum_Enum_Enum((*java.Enum)(unsafe.Pointer(Io_Ordinate_X)), (*java.Enum)(unsafe.Pointer(Io_Ordinate_Y)), (*java.Enum)(unsafe.Pointer(Io_Ordinate_Z)))
+var Io_Ordinate_XYZ *javaruntime.EnumSet = javaruntime.StaticInit(func() *javaruntime.EnumSet {
+	return javaruntime.EnumSet_of_Enum_Enum_Enum((*javaruntime.Enum)(unsafe.Pointer(Io_Ordinate_X)), (*javaruntime.Enum)(unsafe.Pointer(Io_Ordinate_Y)), (*javaruntime.Enum)(unsafe.Pointer(Io_Ordinate_Z)))
 })
-var Io_Ordinate_XYM *java.EnumSet = java.StaticInit(func() *java.EnumSet {
-	return java.EnumSet_of_Enum_Enum_Enum((*java.Enum)(unsafe.Pointer(Io_Ordinate_X)), (*java.Enum)(unsafe.Pointer(Io_Ordinate_Y)), (*java.Enum)(unsafe.Pointer(Io_Ordinate_M)))
+var Io_Ordinate_XYM *javaruntime.EnumSet = javaruntime.StaticInit(func() *javaruntime.EnumSet {
+	return javaruntime.EnumSet_of_Enum_Enum_Enum((*javaruntime.Enum)(unsafe.Pointer(Io_Ordinate_X)), (*javaruntime.Enum)(unsafe.Pointer(Io_Ordinate_Y)), (*javaruntime.Enum)(unsafe.Pointer(Io_Ordinate_M)))
 })
-var Io_Ordinate_XYZM *java.EnumSet = java.StaticInit(func() *java.EnumSet {
-	return java.EnumSet_of_Enum_Enum_Enum_Enum((*java.Enum)(unsafe.Pointer(Io_Ordinate_X)), (*java.Enum)(unsafe.Pointer(Io_Ordinate_Y)), (*java.Enum)(unsafe.Pointer(Io_Ordinate_Z)), (*java.Enum)(unsafe.Pointer(Io_Ordinate_M)))
+var Io_Ordinate_XYZM *javaruntime.EnumSet = javaruntime.StaticInit(func() *javaruntime.EnumSet {
+	return javaruntime.EnumSet_of_Enum_Enum_Enum_Enum((*javaruntime.Enum)(unsafe.Pointer(Io_Ordinate_X)), (*javaruntime.Enum)(unsafe.Pointer(Io_Ordinate_Y)), (*javaruntime.Enum)(unsafe.Pointer(Io_Ordinate_Z)), (*javaruntime.Enum)(unsafe.Pointer(Io_Ordinate_M)))
 })
 
 func Io_Ordinate_values() []*Io_Ordinate {
 	return []*Io_Ordinate{Io_Ordinate_X, Io_Ordinate_Y, Io_Ordinate_Z, Io_Ordinate_M}
 }
-func Io_Ordinate_valueOf(name *java.String) *Io_Ordinate {
+func Io_Ordinate_valueOf(name *javaruntime.String) *Io_Ordinate {
 	for _, v := range Io_Ordinate_values() {
 		if v.Name().Equals_Object(name) {
 			return v
 		}
 	}
-	panic(java.IllegalArgumentException_new_String(java.Concat(java.Lit("No enum constant "), name)))
+	panic(javaruntime.IllegalArgumentException_new_String(javaruntime.Concat(javaruntime.Lit("No enum constant "), name)))
 }
 func Io_Ordinate_new() *Io_Ordinate {
 	this := &Io_Ordinate{}
@@ -63,15 +63,15 @@ func Io_Ordinate_new() *Io_Ordinate {
 func (this *Io_Ordinate) Io_Ordinate_init() {
 
 }
-func Io_Ordinate_createXY() *java.EnumSet {
-	return java.EnumSet_fromAny(Io_Ordinate_XY.Clone())
+func Io_Ordinate_createXY() *javaruntime.EnumSet {
+	return javaruntime.EnumSet_fromAny(Io_Ordinate_XY.Clone())
 }
-func Io_Ordinate_createXYZ() *java.EnumSet {
-	return java.EnumSet_fromAny(Io_Ordinate_XYZ.Clone())
+func Io_Ordinate_createXYZ() *javaruntime.EnumSet {
+	return javaruntime.EnumSet_fromAny(Io_Ordinate_XYZ.Clone())
 }
-func Io_Ordinate_createXYM() *java.EnumSet {
-	return java.EnumSet_fromAny(Io_Ordinate_XYM.Clone())
+func Io_Ordinate_createXYM() *javaruntime.EnumSet {
+	return javaruntime.EnumSet_fromAny(Io_Ordinate_XYM.Clone())
 }
-func Io_Ordinate_createXYZM() *java.EnumSet {
-	return java.EnumSet_fromAny(Io_Ordinate_XYZM.Clone())
+func Io_Ordinate_createXYZM() *javaruntime.EnumSet {
+	return javaruntime.EnumSet_fromAny(Io_Ordinate_XYZM.Clone())
 }

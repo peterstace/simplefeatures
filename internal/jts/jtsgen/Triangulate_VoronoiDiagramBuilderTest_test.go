@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -47,21 +47,21 @@ func Triangulate_VoronoiDiagramBuilderTest_downcast(p *Testjts_GeometryTestCase)
 		return nil
 	}
 	if p.jkind_ < 322 || p.jkind_ > 322 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.triangulate.VoronoiDiagramBuilderTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.triangulate.VoronoiDiagramBuilderTest"))
 	}
 	return (*Triangulate_VoronoiDiagramBuilderTest)(unsafe.Pointer(p))
 }
 
 const Triangulate_VoronoiDiagramBuilderTest_TRIANGULATION_TOLERANCE float64 = float64(0.0)
 
-func Triangulate_VoronoiDiagramBuilderTest_new(name *java.String) *Triangulate_VoronoiDiagramBuilderTest {
+func Triangulate_VoronoiDiagramBuilderTest_new(name *javaruntime.String) *Triangulate_VoronoiDiagramBuilderTest {
 	this := &Triangulate_VoronoiDiagramBuilderTest{}
 	this.jkind_ = 322
 	this.JSetSelf(this)
 	this.Triangulate_VoronoiDiagramBuilderTest_init(name)
 	return this
 }
-func (this *Triangulate_VoronoiDiagramBuilderTest) Triangulate_VoronoiDiagramBuilderTest_init(name *java.String) {
+func (this *Triangulate_VoronoiDiagramBuilderTest) Triangulate_VoronoiDiagramBuilderTest_init(name *javaruntime.String) {
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func Triangulate_VoronoiDiagramBuilderTest_voronoiDiagram(sitesGeom *Geom_Geometry, clipGeom *Geom_Geometry) *Geom_Geometry {
@@ -78,13 +78,13 @@ func (this *Triangulate_VoronoiDiagramBuilderTest) TestClipEnvelope() {
 	var sites *Geom_Geometry = this.Read_String(jlit_5216)
 	var clip *Geom_Geometry = this.Read_String(jlit_5217)
 	var voronoi *Geom_Geometry = Triangulate_VoronoiDiagramBuilderTest_voronoiDiagram(sites, clip)
-	junit.TestCase_assertTrue_boolean(voronoi.GetEnvelopeInternal().Equals_Object(java.Ref(clip.GetEnvelopeInternal())))
+	junit.TestCase_assertTrue_boolean(voronoi.GetEnvelopeInternal().Equals_Object(javaruntime.Ref(clip.GetEnvelopeInternal())))
 }
 func (this *Triangulate_VoronoiDiagramBuilderTest) TestClipEnvelopeBig() {
 	var sites *Geom_Geometry = this.Read_String(jlit_5216)
 	var clip *Geom_Geometry = this.Read_String(jlit_5218)
 	var voronoi *Geom_Geometry = Triangulate_VoronoiDiagramBuilderTest_voronoiDiagram(sites, clip)
-	junit.TestCase_assertTrue_boolean(voronoi.GetEnvelopeInternal().Equals_Object(java.Ref(clip.GetEnvelopeInternal())))
+	junit.TestCase_assertTrue_boolean(voronoi.GetEnvelopeInternal().Equals_Object(javaruntime.Ref(clip.GetEnvelopeInternal())))
 }
 func TestTriangulate_VoronoiDiagramBuilderTest_testClipEnvelope(t *testing.T) {
 	junit.Run(t, func() {

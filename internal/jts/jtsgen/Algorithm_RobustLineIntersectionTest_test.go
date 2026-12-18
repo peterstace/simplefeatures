@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -38,13 +38,13 @@ func Algorithm_RobustLineIntersectionTest_isInstance(o any) bool {
 	})
 	return ok
 }
-func Algorithm_RobustLineIntersectionTest_new(name *java.String) *Algorithm_RobustLineIntersectionTest {
+func Algorithm_RobustLineIntersectionTest_new(name *javaruntime.String) *Algorithm_RobustLineIntersectionTest {
 	this := &Algorithm_RobustLineIntersectionTest{}
 	this.JSetSelf(this)
 	this.Algorithm_RobustLineIntersectionTest_init(name)
 	return this
 }
-func (this *Algorithm_RobustLineIntersectionTest) Algorithm_RobustLineIntersectionTest_init(name *java.String) {
+func (this *Algorithm_RobustLineIntersectionTest) Algorithm_RobustLineIntersectionTest_init(name *javaruntime.String) {
 	this.reader = Io_WKTReader_new()
 	this.TestCase.TestCase_init_String(name)
 }
@@ -84,19 +84,19 @@ func (this *Algorithm_RobustLineIntersectionTest) TestCmp5CaseWKT() {
 func (this *Algorithm_RobustLineIntersectionTest) TestCmp5CaseRaw() {
 	this.CheckIntersection_CoordinateArr_int_CoordinateArr_double([]*Geom_Coordinate{Geom_Coordinate_new_double_double(float64(4348433.262114629), float64(5552595.478385733)), Geom_Coordinate_new_double_double(float64(4348440.849387404), float64(5552599.272022122)), Geom_Coordinate_new_double_double(float64(4348433.26211463), float64(5552595.47838573)), Geom_Coordinate_new_double_double(float64(4348440.8493874), float64(5552599.27202212))}, int32(1), []*Geom_Coordinate{Geom_Coordinate_new_double_double(float64(4348440.849387399), float64(5552599.27202212))}, float64(int32(0)))
 }
-func (this *Algorithm_RobustLineIntersectionTest) CheckIntersectionNone_String_String(wkt1 *java.String, wkt2 *java.String) {
+func (this *Algorithm_RobustLineIntersectionTest) CheckIntersectionNone_String_String(wkt1 *javaruntime.String, wkt2 *javaruntime.String) {
 	var l1 *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(wkt1))))
 	var l2 *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(wkt2))))
 	var pt []*Geom_Coordinate = []*Geom_Coordinate{l1.GetCoordinateN_int(int32(0)), l1.GetCoordinateN_int(int32(1)), l2.GetCoordinateN_int(int32(0)), l2.GetCoordinateN_int(int32(1))}
 	this.CheckIntersection_CoordinateArr_int_CoordinateArr_double(pt, int32(0), nil, float64(int32(0)))
 }
-func (this *Algorithm_RobustLineIntersectionTest) CheckIntersection_String_String_int_CoordinateArr_double(wkt1 *java.String, wkt2 *java.String, expectedIntersectionNum int32, intPt []*Geom_Coordinate, distanceTolerance float64) {
+func (this *Algorithm_RobustLineIntersectionTest) CheckIntersection_String_String_int_CoordinateArr_double(wkt1 *javaruntime.String, wkt2 *javaruntime.String, expectedIntersectionNum int32, intPt []*Geom_Coordinate, distanceTolerance float64) {
 	var l1 *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(wkt1))))
 	var l2 *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(wkt2))))
 	var pt []*Geom_Coordinate = []*Geom_Coordinate{l1.GetCoordinateN_int(int32(0)), l1.GetCoordinateN_int(int32(1)), l2.GetCoordinateN_int(int32(0)), l2.GetCoordinateN_int(int32(1))}
 	this.CheckIntersection_CoordinateArr_int_CoordinateArr_double(pt, expectedIntersectionNum, intPt, distanceTolerance)
 }
-func (this *Algorithm_RobustLineIntersectionTest) CheckIntersection_String_String_int_String_double(wkt1 *java.String, wkt2 *java.String, expectedIntersectionNum int32, expectedWKT *java.String, distanceTolerance float64) {
+func (this *Algorithm_RobustLineIntersectionTest) CheckIntersection_String_String_int_String_double(wkt1 *javaruntime.String, wkt2 *javaruntime.String, expectedIntersectionNum int32, expectedWKT *javaruntime.String, distanceTolerance float64) {
 	var l1 *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(wkt1))))
 	var l2 *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(wkt2))))
 	var pt []*Geom_Coordinate = []*Geom_Coordinate{l1.GetCoordinateN_int(int32(0)), l1.GetCoordinateN_int(int32(1)), l2.GetCoordinateN_int(int32(0)), l2.GetCoordinateN_int(int32(1))}
@@ -134,9 +134,9 @@ func (this *Algorithm_RobustLineIntersectionTest) CheckIntersection_CoordinateAr
 }
 func (this *Algorithm_RobustLineIntersectionTest) CheckIntPoints_Coordinate_Coordinate_double(expectedPt *Geom_Coordinate, actualPt *Geom_Coordinate, distanceTolerance float64) {
 	var isEqual bool = Algorithm_RobustLineIntersectionTest_equals(expectedPt, actualPt, distanceTolerance)
-	junit.TestCase_assertTrue_String_boolean(java.Concat(jlit_772, Io_WKTWriter_toPoint(expectedPt), jlit_773, Io_WKTWriter_toPoint(actualPt)), isEqual)
+	junit.TestCase_assertTrue_String_boolean(javaruntime.Concat(jlit_772, Io_WKTWriter_toPoint(expectedPt), jlit_773, Io_WKTWriter_toPoint(actualPt)), isEqual)
 }
-func (this *Algorithm_RobustLineIntersectionTest) CheckInputNotAltered_String_String_int(wkt1 *java.String, wkt2 *java.String, scaleFactor int32) {
+func (this *Algorithm_RobustLineIntersectionTest) CheckInputNotAltered_String_String_int(wkt1 *javaruntime.String, wkt2 *javaruntime.String, scaleFactor int32) {
 	var l1 *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(wkt1))))
 	var l2 *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(wkt2))))
 	var pt []*Geom_Coordinate = []*Geom_Coordinate{l1.GetCoordinateN_int(int32(0)), l1.GetCoordinateN_int(int32(1)), l2.GetCoordinateN_int(int32(0)), l2.GetCoordinateN_int(int32(1))}
@@ -156,7 +156,7 @@ func (this *Algorithm_RobustLineIntersectionTest) CheckInputNotAltered_Coordinat
 	{
 		var i int32 = int32(0)
 		for ; i < int32(4); i++ {
-			junit.TestCase_assertEquals_String_Object_Object(java.Concat(jlit_774, java.StrOfInt(int32(i)), jlit_775), Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(savePt[i]))), Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(pt[i]))))
+			junit.TestCase_assertEquals_String_Object_Object(javaruntime.Concat(jlit_774, javaruntime.StrOfInt(int32(i)), jlit_775), Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(savePt[i]))), Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(pt[i]))))
 		}
 	}
 }

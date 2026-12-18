@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.geom.Envelope
@@ -102,20 +102,20 @@ func Geom_Envelope_intersects_Coordinate_Coordinate_Coordinate(p1 *Geom_Coordina
 	return false
 }
 func Geom_Envelope_intersects_Coordinate_Coordinate_Coordinate_Coordinate(p1 *Geom_Coordinate, p2 *Geom_Coordinate, q1 *Geom_Coordinate, q2 *Geom_Coordinate) bool {
-	var minq float64 = java.Math_min_double_double(q1.x, q2.x)
-	var maxq float64 = java.Math_max_double_double(q1.x, q2.x)
-	var minp float64 = java.Math_min_double_double(p1.x, p2.x)
-	var maxp float64 = java.Math_max_double_double(p1.x, p2.x)
+	var minq float64 = javaruntime.Math_min_double_double(q1.x, q2.x)
+	var maxq float64 = javaruntime.Math_max_double_double(q1.x, q2.x)
+	var minp float64 = javaruntime.Math_min_double_double(p1.x, p2.x)
+	var maxp float64 = javaruntime.Math_max_double_double(p1.x, p2.x)
 	if minp > maxq {
 		return false
 	}
 	if maxp < minq {
 		return false
 	}
-	minq = java.Math_min_double_double(q1.y, q2.y)
-	maxq = java.Math_max_double_double(q1.y, q2.y)
-	minp = java.Math_min_double_double(p1.y, p2.y)
-	maxp = java.Math_max_double_double(p1.y, p2.y)
+	minq = javaruntime.Math_min_double_double(q1.y, q2.y)
+	maxq = javaruntime.Math_max_double_double(q1.y, q2.y)
+	minp = javaruntime.Math_min_double_double(p1.y, p2.y)
+	maxp = javaruntime.Math_max_double_double(p1.y, p2.y)
 	if minp > maxq {
 		return false
 	}
@@ -416,7 +416,7 @@ func (this *Geom_Envelope) Contains_double_double(x float64, y float64) bool {
 	return this.Covers_double_double(x, y)
 }
 func (this *Geom_Envelope) ContainsProperly_Envelope(other *Geom_Envelope) bool {
-	if this.Equals_Object(java.Ref(other)) {
+	if this.Equals_Object(javaruntime.Ref(other)) {
 		return false
 	}
 	return this.Covers_Envelope(other)
@@ -474,8 +474,8 @@ func (this *Geom_Envelope) Equals_Object(other any) bool {
 	}
 	return ((((this.maxx == otherEnvelope.GetMaxX()) && (this.maxy == otherEnvelope.GetMaxY())) && (this.minx == otherEnvelope.GetMinX())) && (this.miny == otherEnvelope.GetMinY()))
 }
-func (this *Geom_Envelope) ToString() *java.String {
-	return java.Concat(jlit_64, java.StrOfDouble(this.minx), jlit_65, java.StrOfDouble(this.maxx), jlit_47, java.StrOfDouble(this.miny), jlit_65, java.StrOfDouble(this.maxy), jlit_66)
+func (this *Geom_Envelope) ToString() *javaruntime.String {
+	return javaruntime.Concat(jlit_64, javaruntime.StrOfDouble(this.minx), jlit_65, javaruntime.StrOfDouble(this.maxx), jlit_47, javaruntime.StrOfDouble(this.miny), jlit_65, javaruntime.StrOfDouble(this.maxy), jlit_66)
 }
 func (this *Geom_Envelope) CompareTo_Object(o any) int32 {
 	var env *Geom_Envelope = Geom_Envelope_fromAny(o)

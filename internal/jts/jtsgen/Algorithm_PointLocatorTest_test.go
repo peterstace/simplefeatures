@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 )
@@ -37,13 +37,13 @@ func Algorithm_PointLocatorTest_isInstance(o any) bool {
 	})
 	return ok
 }
-func Algorithm_PointLocatorTest_new(name *java.String) *Algorithm_PointLocatorTest {
+func Algorithm_PointLocatorTest_new(name *javaruntime.String) *Algorithm_PointLocatorTest {
 	this := &Algorithm_PointLocatorTest{}
 	this.JSetSelf(this)
 	this.Algorithm_PointLocatorTest_init(name)
 	return this
 }
-func (this *Algorithm_PointLocatorTest) Algorithm_PointLocatorTest_init(name *java.String) {
+func (this *Algorithm_PointLocatorTest) Algorithm_PointLocatorTest_init(name *javaruntime.String) {
 	this.reader = Io_WKTReader_new()
 	this.TestCase.TestCase_init_String(name)
 }
@@ -68,20 +68,20 @@ func (this *Algorithm_PointLocatorTest) TestPolygon() {
 	junit.TestCase_assertEquals_int_int(int32(0), pointLocator.Locate_Coordinate_Geometry(Geom_Coordinate_new_double_double(float64(int32(190)), float64(int32(150))), polygon))
 }
 func (this *Algorithm_PointLocatorTest) TestRingBoundaryNodeRule() {
-	var wkt *java.String = jlit_715
+	var wkt *javaruntime.String = jlit_715
 	var pt *Geom_Coordinate = Geom_Coordinate_new_double_double(float64(int32(10)), float64(int32(10)))
 	this.runPtLocator_int_Coordinate_String_BoundaryNodeRule(int32(0), pt, wkt, Algorithm_BoundaryNodeRule_MOD2_BOUNDARY_RULE)
 	this.runPtLocator_int_Coordinate_String_BoundaryNodeRule(int32(1), pt, wkt, Algorithm_BoundaryNodeRule_ENDPOINT_BOUNDARY_RULE)
 	this.runPtLocator_int_Coordinate_String_BoundaryNodeRule(int32(0), pt, wkt, Algorithm_BoundaryNodeRule_MONOVALENT_ENDPOINT_BOUNDARY_RULE)
 	this.runPtLocator_int_Coordinate_String_BoundaryNodeRule(int32(1), pt, wkt, Algorithm_BoundaryNodeRule_MULTIVALENT_ENDPOINT_BOUNDARY_RULE)
 }
-func (this *Algorithm_PointLocatorTest) runPtLocator_int_Coordinate_String(expected int32, pt *Geom_Coordinate, wkt *java.String) {
+func (this *Algorithm_PointLocatorTest) runPtLocator_int_Coordinate_String(expected int32, pt *Geom_Coordinate, wkt *javaruntime.String) {
 	var geom *Geom_Geometry = this.reader.Read_String(wkt)
 	var pointLocator *Algorithm_PointLocator = Algorithm_PointLocator_new()
 	var loc int32 = pointLocator.Locate_Coordinate_Geometry(pt, geom)
 	junit.TestCase_assertEquals_int_int(expected, loc)
 }
-func (this *Algorithm_PointLocatorTest) runPtLocator_int_Coordinate_String_BoundaryNodeRule(expected int32, pt *Geom_Coordinate, wkt *java.String, bnr Algorithm_BoundaryNodeRule) {
+func (this *Algorithm_PointLocatorTest) runPtLocator_int_Coordinate_String_BoundaryNodeRule(expected int32, pt *Geom_Coordinate, wkt *javaruntime.String, bnr Algorithm_BoundaryNodeRule) {
 	var geom *Geom_Geometry = this.reader.Read_String(wkt)
 	var pointLocator *Algorithm_PointLocator = Algorithm_PointLocator_new_BoundaryNodeRule(bnr)
 	var loc int32 = pointLocator.Locate_Coordinate_Geometry(pt, geom)

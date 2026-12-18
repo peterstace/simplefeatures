@@ -3,14 +3,14 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
 // org.locationtech.jts.operation.relateng.EdgeSetIntersector
 type OperationRelateng_EdgeSetIntersector struct {
 	jhash_      int32
-	monoChainsA java.List
+	monoChainsA javaruntime.List
 }
 
 func (this *OperationRelateng_EdgeSetIntersector) JClass_OperationRelateng_EdgeSetIntersector() *OperationRelateng_EdgeSetIntersector {
@@ -38,78 +38,78 @@ func OperationRelateng_EdgeSetIntersector_isInstance(o any) bool {
 	})
 	return ok
 }
-func OperationRelateng_EdgeSetIntersector_new(edgesA java.List) *OperationRelateng_EdgeSetIntersector {
+func OperationRelateng_EdgeSetIntersector_new(edgesA javaruntime.List) *OperationRelateng_EdgeSetIntersector {
 	this := &OperationRelateng_EdgeSetIntersector{}
 	this.OperationRelateng_EdgeSetIntersector_init(edgesA)
 	return this
 }
-func (this *OperationRelateng_EdgeSetIntersector) OperationRelateng_EdgeSetIntersector_init(edgesA java.List) {
+func (this *OperationRelateng_EdgeSetIntersector) OperationRelateng_EdgeSetIntersector_init(edgesA javaruntime.List) {
 
 	this.monoChainsA = OperationRelateng_EdgeSetIntersector_createMonotoneChains_List(edgesA)
 }
-func OperationRelateng_EdgeSetIntersector_createMonotoneChains_List(segStrings java.List) java.List {
+func OperationRelateng_EdgeSetIntersector_createMonotoneChains_List(segStrings javaruntime.List) javaruntime.List {
 	return OperationRelateng_EdgeSetIntersector_createMonotoneChains_List_int_Envelope(segStrings, int32(0), nil)
 }
-func OperationRelateng_EdgeSetIntersector_createMonotoneChains_List_int_Envelope(segStrings java.List, chainId int32, envelope *Geom_Envelope) java.List {
-	var chains java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+func OperationRelateng_EdgeSetIntersector_createMonotoneChains_List_int_Envelope(segStrings javaruntime.List, chainId int32, envelope *Geom_Envelope) javaruntime.List {
+	var chains javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	for jt0 := segStrings.Iterator(); jt0.HasNext(); {
-		var ss Noding_SegmentString = java.AnyTo[Noding_SegmentString](jt0.Next())
+		var ss Noding_SegmentString = javaruntime.AnyTo[Noding_SegmentString](jt0.Next())
 		chainId = OperationRelateng_EdgeSetIntersector_addMonotoneChains(ss, (chainId + int32(1)), envelope, chains)
 	}
 	return chains
 }
-func OperationRelateng_EdgeSetIntersector_addMonotoneChains(segStr Noding_SegmentString, chainId int32, envelope *Geom_Envelope, chains java.List) int32 {
-	var segChains java.List = IndexChain_MonotoneChainBuilder_getChains_CoordinateArr_Object(segStr.GetCoordinates(), segStr)
+func OperationRelateng_EdgeSetIntersector_addMonotoneChains(segStr Noding_SegmentString, chainId int32, envelope *Geom_Envelope, chains javaruntime.List) int32 {
+	var segChains javaruntime.List = IndexChain_MonotoneChainBuilder_getChains_CoordinateArr_Object(segStr.GetCoordinates(), segStr)
 	for jt0 := segChains.Iterator(); jt0.HasNext(); {
 		var mc *IndexChain_MonotoneChain = IndexChain_MonotoneChain_fromAny(jt0.Next())
 		if (envelope == nil) || envelope.Intersects_Envelope(mc.GetEnvelope()) {
 			mc.SetId_int(chainId)
-			chains.Add_Object(java.Ref(mc))
+			chains.Add_Object(javaruntime.Ref(mc))
 			chainId++
 		}
 	}
 	return chainId
 }
-func OperationRelateng_EdgeSetIntersector_createIndex(monoChains java.List) *IndexHprtree_HPRtree {
+func OperationRelateng_EdgeSetIntersector_createIndex(monoChains javaruntime.List) *IndexHprtree_HPRtree {
 	var index *IndexHprtree_HPRtree = IndexHprtree_HPRtree_new()
 	for jt0 := monoChains.Iterator(); jt0.HasNext(); {
 		var mc *IndexChain_MonotoneChain = IndexChain_MonotoneChain_fromAny(jt0.Next())
-		index.Insert_Envelope_Object(mc.GetEnvelope(), java.Ref(mc))
+		index.Insert_Envelope_Object(mc.GetEnvelope(), javaruntime.Ref(mc))
 	}
 	index.Build()
 	return index
 }
-func (this *OperationRelateng_EdgeSetIntersector) extractChains_List_Envelope(chains java.List, envelope *Geom_Envelope) java.List {
-	var chainsInEnv java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+func (this *OperationRelateng_EdgeSetIntersector) extractChains_List_Envelope(chains javaruntime.List, envelope *Geom_Envelope) javaruntime.List {
+	var chainsInEnv javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	for jt0 := chains.Iterator(); jt0.HasNext(); {
 		var mc *IndexChain_MonotoneChain = IndexChain_MonotoneChain_fromAny(jt0.Next())
 		if envelope.Intersects_Envelope(mc.GetEnvelope()) {
-			chainsInEnv.Add_Object(java.Ref(mc))
+			chainsInEnv.Add_Object(javaruntime.Ref(mc))
 		}
 	}
 	return chainsInEnv
 }
-func (this *OperationRelateng_EdgeSetIntersector) Process_List_Envelope_EdgeSegmentIntersector(edgesB java.List, constraintEnv *Geom_Envelope, intersector *OperationRelateng_EdgeSegmentIntersector) {
-	var chainsAExtract java.List = this.extractChains_List_Envelope(this.monoChainsA, constraintEnv)
+func (this *OperationRelateng_EdgeSetIntersector) Process_List_Envelope_EdgeSegmentIntersector(edgesB javaruntime.List, constraintEnv *Geom_Envelope, intersector *OperationRelateng_EdgeSegmentIntersector) {
+	var chainsAExtract javaruntime.List = this.extractChains_List_Envelope(this.monoChainsA, constraintEnv)
 	if chainsAExtract.Size() <= int32(0) {
 		return
 	}
 	var chainIdBase int32 = (this.monoChainsA.Size() + int32(1))
-	var chainsB java.List = OperationRelateng_EdgeSetIntersector_createMonotoneChains_List_int_Envelope(edgesB, chainIdBase, constraintEnv)
+	var chainsB javaruntime.List = OperationRelateng_EdgeSetIntersector_createMonotoneChains_List_int_Envelope(edgesB, chainIdBase, constraintEnv)
 	if chainsB.Size() <= int32(0) {
 		return
 	}
-	var chainsBoth java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
-	chainsBoth.AddAll_Collection(java.AnyTo[java.Collection](chainsAExtract))
-	chainsBoth.AddAll_Collection(java.AnyTo[java.Collection](chainsB))
+	var chainsBoth javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
+	chainsBoth.AddAll_Collection(javaruntime.AnyTo[javaruntime.Collection](chainsAExtract))
+	chainsBoth.AddAll_Collection(javaruntime.AnyTo[javaruntime.Collection](chainsB))
 	this.process_List_EdgeSegmentIntersector(chainsBoth, intersector)
 }
-func (this *OperationRelateng_EdgeSetIntersector) process_List_EdgeSegmentIntersector(monoChains java.List, intersector *OperationRelateng_EdgeSegmentIntersector) {
+func (this *OperationRelateng_EdgeSetIntersector) process_List_EdgeSegmentIntersector(monoChains javaruntime.List, intersector *OperationRelateng_EdgeSegmentIntersector) {
 	var index *IndexHprtree_HPRtree = OperationRelateng_EdgeSetIntersector_createIndex(monoChains)
-	var overlapAction *IndexChain_MonotoneChainOverlapAction = (*IndexChain_MonotoneChainOverlapAction)(unsafe.Pointer(OperationRelateng_EdgeSegmentOverlapAction_new(java.AnyTo[Noding_SegmentIntersector](java.Ref(intersector)))))
+	var overlapAction *IndexChain_MonotoneChainOverlapAction = (*IndexChain_MonotoneChainOverlapAction)(unsafe.Pointer(OperationRelateng_EdgeSegmentOverlapAction_new(javaruntime.AnyTo[Noding_SegmentIntersector](javaruntime.Ref(intersector)))))
 	for jt0 := monoChains.Iterator(); jt0.HasNext(); {
 		var queryChain *IndexChain_MonotoneChain = IndexChain_MonotoneChain_fromAny(jt0.Next())
-		var overlapChains java.List = index.Query_Envelope(queryChain.GetEnvelope())
+		var overlapChains javaruntime.List = index.Query_Envelope(queryChain.GetEnvelope())
 		for jt1 := overlapChains.Iterator(); jt1.HasNext(); {
 			var testChain *IndexChain_MonotoneChain = IndexChain_MonotoneChain_fromAny(jt1.Next())
 			if testChain.GetId() <= queryChain.GetId() {

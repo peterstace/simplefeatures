@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.io.WKTConstants
@@ -31,18 +31,18 @@ func Io_WKTConstants_isInstance(o any) bool {
 	return ok
 }
 
-var Io_WKTConstants_GEOMETRYCOLLECTION *java.String = jlit_204
-var Io_WKTConstants_LINEARRING *java.String = jlit_205
-var Io_WKTConstants_LINESTRING *java.String = jlit_206
-var Io_WKTConstants_MULTIPOLYGON *java.String = jlit_207
-var Io_WKTConstants_MULTILINESTRING *java.String = jlit_208
-var Io_WKTConstants_MULTIPOINT *java.String = jlit_209
-var Io_WKTConstants_POINT *java.String = jlit_210
-var Io_WKTConstants_POLYGON *java.String = jlit_211
-var Io_WKTConstants_EMPTY *java.String = jlit_212
-var Io_WKTConstants_M *java.String = jlit_213
-var Io_WKTConstants_Z *java.String = jlit_214
-var Io_WKTConstants_ZM *java.String = jlit_215
+var Io_WKTConstants_GEOMETRYCOLLECTION *javaruntime.String = jlit_204
+var Io_WKTConstants_LINEARRING *javaruntime.String = jlit_205
+var Io_WKTConstants_LINESTRING *javaruntime.String = jlit_206
+var Io_WKTConstants_MULTIPOLYGON *javaruntime.String = jlit_207
+var Io_WKTConstants_MULTILINESTRING *javaruntime.String = jlit_208
+var Io_WKTConstants_MULTIPOINT *javaruntime.String = jlit_209
+var Io_WKTConstants_POINT *javaruntime.String = jlit_210
+var Io_WKTConstants_POLYGON *javaruntime.String = jlit_211
+var Io_WKTConstants_EMPTY *javaruntime.String = jlit_212
+var Io_WKTConstants_M *javaruntime.String = jlit_213
+var Io_WKTConstants_Z *javaruntime.String = jlit_214
+var Io_WKTConstants_ZM *javaruntime.String = jlit_215
 
 func Io_WKTConstants_new() *Io_WKTConstants {
 	this := &Io_WKTConstants{}

@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -96,7 +96,7 @@ func (this *OperationUnion_UnionInteracting) computeInteracting_Geometry(elem0 *
 	return interactsWithAny
 }
 func (this *OperationUnion_UnionInteracting) extractElements_Geometry_booleanArr_boolean(geom *Geom_Geometry, interacts []bool, isInteracting bool) *Geom_Geometry {
-	var extractedGeoms java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	var extractedGeoms javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	{
 		var i int32 = int32(0)
 		for ; i < geom.GetNumGeometries(); i++ {
@@ -106,5 +106,5 @@ func (this *OperationUnion_UnionInteracting) extractElements_Geometry_booleanArr
 			}
 		}
 	}
-	return this.geomFactory.BuildGeometry_Collection(java.AnyTo[java.Collection](extractedGeoms))
+	return this.geomFactory.BuildGeometry_Collection(javaruntime.AnyTo[javaruntime.Collection](extractedGeoms))
 }

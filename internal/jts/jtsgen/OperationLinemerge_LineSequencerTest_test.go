@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -38,78 +38,78 @@ func OperationLinemerge_LineSequencerTest_isInstance(o any) bool {
 	return ok
 }
 
-var OperationLinemerge_LineSequencerTest_rdr *Io_WKTReader = java.StaticInit(func() *Io_WKTReader { return Io_WKTReader_new() })
+var OperationLinemerge_LineSequencerTest_rdr *Io_WKTReader = javaruntime.StaticInit(func() *Io_WKTReader { return Io_WKTReader_new() })
 
-func OperationLinemerge_LineSequencerTest_new(name *java.String) *OperationLinemerge_LineSequencerTest {
+func OperationLinemerge_LineSequencerTest_new(name *javaruntime.String) *OperationLinemerge_LineSequencerTest {
 	this := &OperationLinemerge_LineSequencerTest{}
 	this.JSetSelf(this)
 	this.OperationLinemerge_LineSequencerTest_init(name)
 	return this
 }
-func (this *OperationLinemerge_LineSequencerTest) OperationLinemerge_LineSequencerTest_init(name *java.String) {
+func (this *OperationLinemerge_LineSequencerTest) OperationLinemerge_LineSequencerTest_init(name *javaruntime.String) {
 	this.TestCase.TestCase_init_String(name)
 }
 func (this *OperationLinemerge_LineSequencerTest) TestSimple() {
-	var wkt []*java.String = []*java.String{jlit_3631, jlit_3632, jlit_3633}
-	var result *java.String = jlit_3634
+	var wkt []*javaruntime.String = []*javaruntime.String{jlit_3631, jlit_3632, jlit_3633}
+	var result *javaruntime.String = jlit_3634
 	this.runLineSequencer_StringArr_String(wkt, result)
 }
 func (this *OperationLinemerge_LineSequencerTest) TestSimpleLoop() {
-	var wkt []*java.String = []*java.String{jlit_3631, jlit_3635}
-	var result *java.String = jlit_3636
+	var wkt []*javaruntime.String = []*javaruntime.String{jlit_3631, jlit_3635}
+	var result *javaruntime.String = jlit_3636
 	this.runLineSequencer_StringArr_String(wkt, result)
 }
 func (this *OperationLinemerge_LineSequencerTest) TestSimpleBigLoop() {
-	var wkt []*java.String = []*java.String{jlit_3631, jlit_3632, jlit_3637, jlit_3633}
-	var result *java.String = jlit_3638
+	var wkt []*javaruntime.String = []*javaruntime.String{jlit_3631, jlit_3632, jlit_3637, jlit_3633}
+	var result *javaruntime.String = jlit_3638
 	this.runLineSequencer_StringArr_String(wkt, result)
 }
 func (this *OperationLinemerge_LineSequencerTest) Test2SimpleLoops() {
-	var wkt []*java.String = []*java.String{jlit_3631, jlit_3635, jlit_3639, jlit_3640}
-	var result *java.String = jlit_3641
+	var wkt []*javaruntime.String = []*javaruntime.String{jlit_3631, jlit_3635, jlit_3639, jlit_3640}
+	var result *javaruntime.String = jlit_3641
 	this.runLineSequencer_StringArr_String(wkt, result)
 }
 func (this *OperationLinemerge_LineSequencerTest) TestWide8WithTail() {
-	var wkt []*java.String = []*java.String{jlit_3631, jlit_3642, jlit_3643, jlit_3644, jlit_3633, jlit_3645, jlit_3646, jlit_3647}
-	var result *java.String = nil
+	var wkt []*javaruntime.String = []*javaruntime.String{jlit_3631, jlit_3642, jlit_3643, jlit_3644, jlit_3633, jlit_3645, jlit_3646, jlit_3647}
+	var result *javaruntime.String = nil
 	this.runLineSequencer_StringArr_String(wkt, result)
 }
 func (this *OperationLinemerge_LineSequencerTest) TestSimpleLoopWithTail() {
-	var wkt []*java.String = []*java.String{jlit_3631, jlit_3644, jlit_3648}
-	var result *java.String = jlit_3649
+	var wkt []*javaruntime.String = []*javaruntime.String{jlit_3631, jlit_3644, jlit_3648}
+	var result *javaruntime.String = jlit_3649
 	this.runLineSequencer_StringArr_String(wkt, result)
 }
 func (this *OperationLinemerge_LineSequencerTest) TestLineWithRing() {
-	var wkt []*java.String = []*java.String{jlit_3631, jlit_3650, jlit_3651, jlit_3652}
-	var result *java.String = jlit_3653
+	var wkt []*javaruntime.String = []*javaruntime.String{jlit_3631, jlit_3650, jlit_3651, jlit_3652}
+	var result *javaruntime.String = jlit_3653
 	this.runLineSequencer_StringArr_String(wkt, result)
 }
 func (this *OperationLinemerge_LineSequencerTest) TestMultipleGraphsWithRing() {
-	var wkt []*java.String = []*java.String{jlit_3631, jlit_3650, jlit_3651, jlit_3652, jlit_3654, jlit_3655}
-	var result *java.String = jlit_3656
+	var wkt []*javaruntime.String = []*javaruntime.String{jlit_3631, jlit_3650, jlit_3651, jlit_3652, jlit_3654, jlit_3655}
+	var result *javaruntime.String = jlit_3656
 	this.runLineSequencer_StringArr_String(wkt, result)
 }
 func (this *OperationLinemerge_LineSequencerTest) TestMultipleGraphsWithMultipeRings() {
-	var wkt []*java.String = []*java.String{jlit_3631, jlit_3650, jlit_3657, jlit_3651, jlit_3652, jlit_3654, jlit_3655}
-	var result *java.String = jlit_3658
+	var wkt []*javaruntime.String = []*javaruntime.String{jlit_3631, jlit_3650, jlit_3657, jlit_3651, jlit_3652, jlit_3654, jlit_3655}
+	var result *javaruntime.String = jlit_3658
 	this.runLineSequencer_StringArr_String(wkt, result)
 }
 func (this *OperationLinemerge_LineSequencerTest) TestLineSequence() {
-	var wkt *java.String = jlit_3631
+	var wkt *javaruntime.String = jlit_3631
 	this.runIsSequenced_String_boolean(wkt, true)
 }
 func (this *OperationLinemerge_LineSequencerTest) TestSplitLineSequence() {
-	var wkt *java.String = jlit_3659
+	var wkt *javaruntime.String = jlit_3659
 	this.runIsSequenced_String_boolean(wkt, true)
 }
 func (this *OperationLinemerge_LineSequencerTest) TestBadLineSequence() {
-	var wkt *java.String = jlit_3660
+	var wkt *javaruntime.String = jlit_3660
 	this.runIsSequenced_String_boolean(wkt, false)
 }
-func (this *OperationLinemerge_LineSequencerTest) runLineSequencer_StringArr_String(inputWKT []*java.String, expectedWKT *java.String) {
-	var inputGeoms java.List = this.FromWKT_StringArr(inputWKT)
+func (this *OperationLinemerge_LineSequencerTest) runLineSequencer_StringArr_String(inputWKT []*javaruntime.String, expectedWKT *javaruntime.String) {
+	var inputGeoms javaruntime.List = this.FromWKT_StringArr(inputWKT)
 	var sequencer *OperationLinemerge_LineSequencer = OperationLinemerge_LineSequencer_new()
-	sequencer.Add_Collection(java.AnyTo[java.Collection](inputGeoms))
+	sequencer.Add_Collection(javaruntime.AnyTo[javaruntime.Collection](inputGeoms))
 	var isCorrect bool = false
 	_ = isCorrect
 	if !sequencer.IsSequenceable() {
@@ -119,34 +119,34 @@ func (this *OperationLinemerge_LineSequencerTest) runLineSequencer_StringArr_Str
 		var result *Geom_Geometry = sequencer.GetSequencedLineStrings()
 		var isOK bool = expected.EqualsNorm_Geometry(result)
 		if !isOK {
-			java.System_out.Println_String(java.Concat(jlit_3661, java.StrOfObject(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(expected))))))
-			java.System_out.Println_String(java.Concat(jlit_3662, java.StrOfObject(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(result))))))
+			javaruntime.System_out.Println_String(javaruntime.Concat(jlit_3661, javaruntime.StrOfObject(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(expected))))))
+			javaruntime.System_out.Println_String(javaruntime.Concat(jlit_3662, javaruntime.StrOfObject(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(result))))))
 		}
 		junit.TestCase_assertTrue_boolean(isOK)
 		var isSequenced bool = OperationLinemerge_LineSequencer_isSequenced(result)
 		junit.TestCase_assertTrue_boolean(isSequenced)
 	}
 }
-func (this *OperationLinemerge_LineSequencerTest) runIsSequenced_String_boolean(inputWKT *java.String, expected bool) {
+func (this *OperationLinemerge_LineSequencerTest) runIsSequenced_String_boolean(inputWKT *javaruntime.String, expected bool) {
 	var g *Geom_Geometry = OperationLinemerge_LineSequencerTest_rdr.Read_String(inputWKT)
 	var isSequenced bool = OperationLinemerge_LineSequencer_isSequenced(g)
 	junit.TestCase_assertTrue_boolean((isSequenced == expected))
 }
-func (this *OperationLinemerge_LineSequencerTest) FromWKT_StringArr(wkts []*java.String) java.List {
-	var jret java.List
+func (this *OperationLinemerge_LineSequencerTest) FromWKT_StringArr(wkts []*javaruntime.String) javaruntime.List {
+	var jret javaruntime.List
 	_ = jret
-	var geomList java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	var geomList javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	{
 		var i int32 = int32(0)
 		for ; i < int32(len(wkts)); i++ {
-			java.Try(func() int {
+			javaruntime.Try(func() int {
 				{
 					geomList.Add_Object(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(OperationLinemerge_LineSequencerTest_rdr.Read_String(wkts[i])))))
 				}
 				return 0
 			}, func(jex any) (int, bool) {
-				if java.Exception_isInstance(jex) {
-					var ex *java.Exception = java.Exception_fromAny(jex)
+				if javaruntime.Exception_isInstance(jex) {
+					var ex *javaruntime.Exception = javaruntime.Exception_fromAny(jex)
 					{
 						ex.PrintStackTrace()
 					}

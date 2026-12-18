@@ -3,14 +3,14 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.util.Debug
 type Util_Debug struct {
 	jhash_    int32
-	out       *java.PrintStream
-	printArgs []*java.Class
+	out       *javaruntime.PrintStream
+	printArgs []*javaruntime.Class
 	watchObj  any
 	args      []any
 }
@@ -30,14 +30,14 @@ func Util_Debug_isInstance(o any) bool {
 	return ok
 }
 
-var Util_Debug_DEBUG_PROPERTY_NAME *java.String = jlit_436
-var Util_Debug_DEBUG_PROPERTY_VALUE_ON *java.String = jlit_437
-var Util_Debug_DEBUG_PROPERTY_VALUE_TRUE *java.String = jlit_438
+var Util_Debug_DEBUG_PROPERTY_NAME *javaruntime.String = jlit_436
+var Util_Debug_DEBUG_PROPERTY_VALUE_ON *javaruntime.String = jlit_437
+var Util_Debug_DEBUG_PROPERTY_VALUE_TRUE *javaruntime.String = jlit_438
 var Util_Debug_debugOn bool = false
 
 func init() {
-	java.StaticInit(func() int {
-		var debugValue *java.String = java.System_getProperty_String(Util_Debug_DEBUG_PROPERTY_NAME)
+	javaruntime.StaticInit(func() int {
+		var debugValue *javaruntime.String = javaruntime.System_getProperty_String(Util_Debug_DEBUG_PROPERTY_NAME)
 		if debugValue != nil {
 			if debugValue.EqualsIgnoreCase_String(Util_Debug_DEBUG_PROPERTY_VALUE_ON) || debugValue.EqualsIgnoreCase_String(Util_Debug_DEBUG_PROPERTY_VALUE_TRUE) {
 				Util_Debug_debugOn = true
@@ -47,11 +47,11 @@ func init() {
 	})
 }
 
-var Util_Debug_stopwatch *Util_Stopwatch = java.StaticInit(func() *Util_Stopwatch { return Util_Stopwatch_new() })
+var Util_Debug_stopwatch *Util_Stopwatch = javaruntime.StaticInit(func() *Util_Stopwatch { return Util_Stopwatch_new() })
 var Util_Debug_lastTimePrinted int64
-var Util_Debug_debug *Util_Debug = java.StaticInit(func() *Util_Debug { return Util_Debug_new() })
-var Util_Debug_fact *Geom_GeometryFactory = java.StaticInit(func() *Geom_GeometryFactory { return Geom_GeometryFactory_new() })
-var Util_Debug_DEBUG_LINE_TAG *java.String = jlit_439
+var Util_Debug_debug *Util_Debug = javaruntime.StaticInit(func() *Util_Debug { return Util_Debug_new() })
+var Util_Debug_fact *Geom_GeometryFactory = javaruntime.StaticInit(func() *Geom_GeometryFactory { return Geom_GeometryFactory_new() })
+var Util_Debug_DEBUG_LINE_TAG *javaruntime.String = jlit_439
 
 func Util_Debug_new() *Util_Debug {
 	this := &Util_Debug{}
@@ -62,16 +62,16 @@ func (this *Util_Debug) Util_Debug_init() {
 	this.watchObj = nil
 	this.args = make([]any, int32(1))
 
-	this.out = java.System_out
-	this.printArgs = make([]*java.Class, int32(1))
-	java.Try(func() int {
+	this.out = javaruntime.System_out
+	this.printArgs = make([]*javaruntime.Class, int32(1))
+	javaruntime.Try(func() int {
 		{
-			this.printArgs[int32(0)] = java.Class_forName_String(jlit_440)
+			this.printArgs[int32(0)] = javaruntime.Class_forName_String(jlit_440)
 		}
 		return 0
 	}, func(jex any) (int, bool) {
-		if java.Exception_isInstance(jex) {
-			var ex *java.Exception = java.Exception_fromAny(jex)
+		if javaruntime.Exception_isInstance(jex) {
+			var ex *javaruntime.Exception = javaruntime.Exception_fromAny(jex)
 			_ = ex
 			{
 			}
@@ -80,8 +80,8 @@ func (this *Util_Debug) Util_Debug_init() {
 		return 0, false
 	}, nil)
 }
-func Util_Debug_main(args []*java.String) {
-	java.System_out.Println_String(java.Concat(jlit_441, (func() *java.String {
+func Util_Debug_main(args []*javaruntime.String) {
+	javaruntime.System_out.Println_String(javaruntime.Concat(jlit_441, (func() *javaruntime.String {
 		if Util_Debug_debugOn {
 			return jlit_442
 		}
@@ -100,7 +100,7 @@ func Util_Debug_toLine_Coordinate_Coordinate_Coordinate(p0 *Geom_Coordinate, p1 
 func Util_Debug_toLine_Coordinate_Coordinate_Coordinate_Coordinate(p0 *Geom_Coordinate, p1 *Geom_Coordinate, p2 *Geom_Coordinate, p3 *Geom_Coordinate) *Geom_LineString {
 	return Util_Debug_fact.CreateLineString_CoordinateArr([]*Geom_Coordinate{p0, p1, p2, p3})
 }
-func Util_Debug_print_String(str *java.String) {
+func Util_Debug_print_String(str *javaruntime.String) {
 	if !Util_Debug_debugOn {
 		return
 	}
@@ -132,25 +132,25 @@ func Util_Debug_resetTime() {
 	Util_Debug_stopwatch.Reset()
 	Util_Debug_lastTimePrinted = Util_Debug_stopwatch.GetTime()
 }
-func Util_Debug_printTime(tag *java.String) {
+func Util_Debug_printTime(tag *javaruntime.String) {
 	if !Util_Debug_debugOn {
 		return
 	}
 	var time int64 = Util_Debug_stopwatch.GetTime()
 	var elapsedTime int64 = (time - Util_Debug_lastTimePrinted)
-	Util_Debug_debug.instancePrint_String(java.Concat(Util_Debug_formatField(Util_Stopwatch_getTimeString(time), int32(10)), jlit_128, Util_Debug_formatField(Util_Stopwatch_getTimeString(elapsedTime), int32(10)), jlit_318, tag))
+	Util_Debug_debug.instancePrint_String(javaruntime.Concat(Util_Debug_formatField(Util_Stopwatch_getTimeString(time), int32(10)), jlit_128, Util_Debug_formatField(Util_Stopwatch_getTimeString(elapsedTime), int32(10)), jlit_318, tag))
 	Util_Debug_debug.Println()
 	Util_Debug_lastTimePrinted = time
 }
-func Util_Debug_formatField(s *java.String, fieldLen int32) *java.String {
+func Util_Debug_formatField(s *javaruntime.String, fieldLen int32) *javaruntime.String {
 	var nPad int32 = (fieldLen - s.Length())
 	if nPad <= int32(0) {
 		return s
 	}
-	var padStr *java.String = java.Concat(Util_Debug_spaces(nPad), s)
+	var padStr *javaruntime.String = javaruntime.Concat(Util_Debug_spaces(nPad), s)
 	return padStr.Substring_int((padStr.Length() - fieldLen))
 }
-func Util_Debug_spaces(n int32) *java.String {
+func Util_Debug_spaces(n int32) *javaruntime.String {
 	var ch []uint16 = make([]uint16, n)
 	{
 		var i int32 = int32(0)
@@ -158,7 +158,7 @@ func Util_Debug_spaces(n int32) *java.String {
 			ch[i] = uint16(32)
 		}
 	}
-	return java.String_new_charArr(ch)
+	return javaruntime.String_new_charArr(ch)
 }
 func Util_Debug_equals(c1 *Geom_Coordinate, c2 *Geom_Coordinate, tolerance float64) bool {
 	return (c1.Distance_Coordinate(c2) <= tolerance)
@@ -178,7 +178,7 @@ func Util_Debug_breakIf(cond bool) {
 	}
 }
 func Util_Debug_breakIfEqual_Object_Object(o1 any, o2 any) {
-	if java.Object_Equals_Object(o1, o2) {
+	if javaruntime.Object_Equals_Object(o1, o2) {
 		Util_Debug_doBreak()
 	}
 }
@@ -192,7 +192,7 @@ func Util_Debug_doBreak() {
 }
 func Util_Debug_hasSegment(geom *Geom_Geometry, p0 *Geom_Coordinate, p1 *Geom_Coordinate) bool {
 	var filter *Util_Debug_SegmentFindingFilter = Util_Debug_SegmentFindingFilter_new(p0, p1)
-	geom.Apply_CoordinateSequenceFilter(java.AnyTo[Geom_CoordinateSequenceFilter](java.Ref(filter)))
+	geom.Apply_CoordinateSequenceFilter(javaruntime.AnyTo[Geom_CoordinateSequenceFilter](javaruntime.Ref(filter)))
 	return filter.HasSegment()
 }
 func (this *Util_Debug) InstancePrintWatch() {
@@ -202,7 +202,7 @@ func (this *Util_Debug) InstancePrintWatch() {
 	this.InstancePrint_Object(this.watchObj)
 }
 func (this *Util_Debug) InstancePrintIfWatch_Object(obj any) {
-	if !java.Same(obj, this.watchObj) {
+	if !javaruntime.Same(obj, this.watchObj) {
 		return
 	}
 	if this.watchObj == nil {
@@ -211,24 +211,24 @@ func (this *Util_Debug) InstancePrintIfWatch_Object(obj any) {
 	this.InstancePrint_Object(this.watchObj)
 }
 func (this *Util_Debug) InstancePrint_Object(obj any) {
-	if java.InstanceOf[java.Collection](obj) {
-		this.InstancePrint_Iterator((java.AnyTo[java.Collection](obj)).Iterator())
+	if javaruntime.InstanceOf[javaruntime.Collection](obj) {
+		this.InstancePrint_Iterator((javaruntime.AnyTo[javaruntime.Collection](obj)).Iterator())
 	} else {
-		if java.InstanceOf[java.Iterator](obj) {
-			this.InstancePrint_Iterator(java.AnyTo[java.Iterator](obj))
+		if javaruntime.InstanceOf[javaruntime.Iterator](obj) {
+			this.InstancePrint_Iterator(javaruntime.AnyTo[javaruntime.Iterator](obj))
 		} else {
 			this.InstancePrintObject_Object(obj)
 		}
 	}
 }
-func (this *Util_Debug) InstancePrint_Iterator(it java.Iterator) {
+func (this *Util_Debug) InstancePrint_Iterator(it javaruntime.Iterator) {
 	for it.HasNext() {
 		var obj any = it.Next()
 		this.InstancePrintObject_Object(obj)
 	}
 }
 func (this *Util_Debug) InstancePrintObject_Object(obj any) {
-	panic(java.Unsupported("runtime java.Class.GetMethod_String_ClassArr"))
+	panic(javaruntime.Unsupported("runtime javaruntime.Class.GetMethod_String_ClassArr"))
 }
 func (this *Util_Debug) Println() {
 	this.out.Println()
@@ -236,7 +236,7 @@ func (this *Util_Debug) Println() {
 func (this *Util_Debug) instanceAddWatch_Object(obj any) {
 	this.watchObj = obj
 }
-func (this *Util_Debug) instancePrint_String(str *java.String) {
+func (this *Util_Debug) instancePrint_String(str *javaruntime.String) {
 	this.out.Print_String(jlit_439)
 	this.out.Print_String(str)
 }

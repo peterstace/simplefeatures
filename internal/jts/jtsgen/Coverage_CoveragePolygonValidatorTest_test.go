@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -47,18 +47,18 @@ func Coverage_CoveragePolygonValidatorTest_downcast(p *Testjts_GeometryTestCase)
 		return nil
 	}
 	if p.jkind_ < 220 || p.jkind_ > 220 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.coverage.CoveragePolygonValidatorTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.coverage.CoveragePolygonValidatorTest"))
 	}
 	return (*Coverage_CoveragePolygonValidatorTest)(unsafe.Pointer(p))
 }
-func Coverage_CoveragePolygonValidatorTest_new(name *java.String) *Coverage_CoveragePolygonValidatorTest {
+func Coverage_CoveragePolygonValidatorTest_new(name *javaruntime.String) *Coverage_CoveragePolygonValidatorTest {
 	this := &Coverage_CoveragePolygonValidatorTest{}
 	this.jkind_ = 220
 	this.JSetSelf(this)
 	this.Coverage_CoveragePolygonValidatorTest_init(name)
 	return this
 }
-func (this *Coverage_CoveragePolygonValidatorTest) Coverage_CoveragePolygonValidatorTest_init(name *java.String) {
+func (this *Coverage_CoveragePolygonValidatorTest) Coverage_CoveragePolygonValidatorTest_init(name *javaruntime.String) {
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *Coverage_CoveragePolygonValidatorTest) TestCollinearUnmatchedEdge() {
@@ -133,7 +133,7 @@ func (this *Coverage_CoveragePolygonValidatorTest) TestRepeatedCommonVertexInTar
 func (this *Coverage_CoveragePolygonValidatorTest) TestRepeatedCommonVertexInAdjacent() {
 	this.checkValid_String_String(jlit_1263, jlit_1264)
 }
-func (this *Coverage_CoveragePolygonValidatorTest) checkInvalid_String_String_String(wktTarget *java.String, wktAdj *java.String, wktExpected *java.String) {
+func (this *Coverage_CoveragePolygonValidatorTest) checkInvalid_String_String_String(wktTarget *javaruntime.String, wktAdj *javaruntime.String, wktExpected *javaruntime.String) {
 	var target *Geom_Geometry = this.Read_String(wktTarget)
 	var adj *Geom_Geometry = this.Read_String(wktAdj)
 	var adjPolygons []*Geom_Geometry = this.extractPolygons_Geometry(adj)
@@ -141,7 +141,7 @@ func (this *Coverage_CoveragePolygonValidatorTest) checkInvalid_String_String_St
 	var expected *Geom_Geometry = this.Read_String(wktExpected)
 	this.CheckEqual_Geometry_Geometry(expected, actual)
 }
-func (this *Coverage_CoveragePolygonValidatorTest) checkInvalidGap_String_String_double_String(wktTarget *java.String, wktAdj *java.String, gapWidth float64, wktExpected *java.String) {
+func (this *Coverage_CoveragePolygonValidatorTest) checkInvalidGap_String_String_double_String(wktTarget *javaruntime.String, wktAdj *javaruntime.String, gapWidth float64, wktExpected *javaruntime.String) {
 	var target *Geom_Geometry = this.Read_String(wktTarget)
 	var adj *Geom_Geometry = this.Read_String(wktAdj)
 	var adjPolygons []*Geom_Geometry = this.extractPolygons_Geometry(adj)
@@ -149,7 +149,7 @@ func (this *Coverage_CoveragePolygonValidatorTest) checkInvalidGap_String_String
 	var expected *Geom_Geometry = this.Read_String(wktExpected)
 	this.CheckEqual_Geometry_Geometry(expected, actual)
 }
-func (this *Coverage_CoveragePolygonValidatorTest) checkValid_String_String(wktTarget *java.String, wktAdj *java.String) {
+func (this *Coverage_CoveragePolygonValidatorTest) checkValid_String_String(wktTarget *javaruntime.String, wktAdj *javaruntime.String) {
 	var target *Geom_Geometry = this.Read_String(wktTarget)
 	var adj *Geom_Geometry = this.Read_String(wktAdj)
 	var adjPolygons []*Geom_Geometry = this.extractPolygons_Geometry(adj)
@@ -158,8 +158,8 @@ func (this *Coverage_CoveragePolygonValidatorTest) checkValid_String_String(wktT
 	this.CheckEqual_Geometry_Geometry(expected, actual)
 }
 func (this *Coverage_CoveragePolygonValidatorTest) extractPolygons_Geometry(geom *Geom_Geometry) []*Geom_Geometry {
-	var polygons java.List = GeomUtil_PolygonExtracter_getPolygons_Geometry(geom)
-	return java.SliceCast[*Geom_Geometry](Geom_GeometryFactory_toPolygonArray(java.AnyTo[java.Collection](polygons)))
+	var polygons javaruntime.List = GeomUtil_PolygonExtracter_getPolygons_Geometry(geom)
+	return javaruntime.SliceCast[*Geom_Geometry](Geom_GeometryFactory_toPolygonArray(javaruntime.AnyTo[javaruntime.Collection](polygons)))
 }
 func TestCoverage_CoveragePolygonValidatorTest_testAdjVertexTouchesSegment(t *testing.T) {
 	junit.Run(t, func() {

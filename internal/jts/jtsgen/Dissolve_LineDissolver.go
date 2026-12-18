@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"sync/atomic"
 	"unsafe"
 )
@@ -14,8 +14,8 @@ type Dissolve_LineDissolver struct {
 	result        *Geom_Geometry
 	factory       atomic.Pointer[Geom_GeometryFactory]
 	graph         *Dissolve_DissolveEdgeGraph
-	lines         java.List
-	nodeEdgeStack *java.Stack
+	lines         javaruntime.List
+	nodeEdgeStack *javaruntime.Stack
 	ringStartEdge atomic.Pointer[Dissolve_DissolveHalfEdge]
 }
 
@@ -50,8 +50,8 @@ func Dissolve_LineDissolver_new() *Dissolve_LineDissolver {
 	return this
 }
 func (this *Dissolve_LineDissolver) Dissolve_LineDissolver_init() {
-	this.lines = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
-	this.nodeEdgeStack = java.Stack_new()
+	this.lines = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
+	this.nodeEdgeStack = javaruntime.Stack_new()
 
 	this.graph = Dissolve_DissolveEdgeGraph_new()
 }
@@ -61,11 +61,11 @@ func Dissolve_LineDissolver_dissolve(g *Geom_Geometry) *Geom_Geometry {
 	return d.GetResult()
 }
 func (this *Dissolve_LineDissolver) Add_Geometry(geometry *Geom_Geometry) {
-	geometry.Apply_GeometryComponentFilter(java.AnyTo[Geom_GeometryComponentFilter](java.Ref(Dissolve_LineDissolver_1_new(this))))
+	geometry.Apply_GeometryComponentFilter(javaruntime.AnyTo[Geom_GeometryComponentFilter](javaruntime.Ref(Dissolve_LineDissolver_1_new(this))))
 }
-func (this *Dissolve_LineDissolver) Add_Collection(geometries java.Collection) {
+func (this *Dissolve_LineDissolver) Add_Collection(geometries javaruntime.Collection) {
 	{
-		var i java.Iterator = geometries.Iterator()
+		var i javaruntime.Iterator = geometries.Iterator()
 		for i.HasNext() {
 			var geometry *Geom_Geometry = Geom_Geometry_fromAny(i.Next())
 			this.Add_Geometry(geometry)
@@ -99,9 +99,9 @@ func (this *Dissolve_LineDissolver) GetResult() *Geom_Geometry {
 	return this.result
 }
 func (this *Dissolve_LineDissolver) computeResult() {
-	var edges java.Collection = this.graph.GetVertexEdges()
+	var edges javaruntime.Collection = this.graph.GetVertexEdges()
 	{
-		var i java.Iterator = edges.Iterator()
+		var i javaruntime.Iterator = edges.Iterator()
 		for i.HasNext() {
 			var e *Edgegraph_HalfEdge = Edgegraph_HalfEdge_fromAny(i.Next())
 			if Edgegraph_MarkHalfEdge_isMarked(e) {
@@ -110,7 +110,7 @@ func (this *Dissolve_LineDissolver) computeResult() {
 			this.process_HalfEdge(e)
 		}
 	}
-	this.result = this.factory.Load().BuildGeometry_Collection(java.AnyTo[java.Collection](this.lines))
+	this.result = this.factory.Load().BuildGeometry_Collection(javaruntime.AnyTo[javaruntime.Collection](this.lines))
 }
 func (this *Dissolve_LineDissolver) process_HalfEdge(e *Edgegraph_HalfEdge) {
 	var eNode *Edgegraph_HalfEdge = e.PrevNode()

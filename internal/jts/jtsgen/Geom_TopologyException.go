@@ -3,13 +3,13 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
 // org.locationtech.jts.geom.TopologyException
 type Geom_TopologyException struct {
-	java.RuntimeException
+	javaruntime.RuntimeException
 	pt *Geom_Coordinate
 }
 
@@ -36,30 +36,30 @@ func Geom_TopologyException_isInstance(o any) bool {
 	})
 	return ok
 }
-func Geom_TopologyException_new_String(msg *java.String) *Geom_TopologyException {
+func Geom_TopologyException_new_String(msg *javaruntime.String) *Geom_TopologyException {
 	this := &Geom_TopologyException{}
 	this.JSetSelf(this)
 	this.Geom_TopologyException_init_String(msg)
 	return this
 }
-func (this *Geom_TopologyException) Geom_TopologyException_init_String(msg *java.String) {
+func (this *Geom_TopologyException) Geom_TopologyException_init_String(msg *javaruntime.String) {
 	this.pt = nil
 	this.RuntimeException.RuntimeException_init_String(msg)
 }
-func Geom_TopologyException_new_String_Coordinate(msg *java.String, pt *Geom_Coordinate) *Geom_TopologyException {
+func Geom_TopologyException_new_String_Coordinate(msg *javaruntime.String, pt *Geom_Coordinate) *Geom_TopologyException {
 	this := &Geom_TopologyException{}
 	this.JSetSelf(this)
 	this.Geom_TopologyException_init_String_Coordinate(msg, pt)
 	return this
 }
-func (this *Geom_TopologyException) Geom_TopologyException_init_String_Coordinate(msg *java.String, pt *Geom_Coordinate) {
+func (this *Geom_TopologyException) Geom_TopologyException_init_String_Coordinate(msg *javaruntime.String, pt *Geom_Coordinate) {
 	this.pt = nil
 	this.RuntimeException.RuntimeException_init_String(Geom_TopologyException_msgWithCoord(msg, pt))
 	this.pt = Geom_Coordinate_new_Coordinate(pt)
 }
-func Geom_TopologyException_msgWithCoord(msg *java.String, pt *Geom_Coordinate) *java.String {
+func Geom_TopologyException_msgWithCoord(msg *javaruntime.String, pt *Geom_Coordinate) *javaruntime.String {
 	if pt != nil {
-		return java.Concat(msg, jlit_106, java.StrOfObject(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(pt)))), jlit_107)
+		return javaruntime.Concat(msg, jlit_106, javaruntime.StrOfObject(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(pt)))), jlit_107)
 	}
 	return msg
 }

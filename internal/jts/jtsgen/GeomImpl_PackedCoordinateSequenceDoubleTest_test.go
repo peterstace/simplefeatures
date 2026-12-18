@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -47,22 +47,22 @@ func GeomImpl_PackedCoordinateSequenceDoubleTest_downcast(p *GeomImpl_Coordinate
 		return nil
 	}
 	if p.jkind_ < 24 || p.jkind_ > 24 {
-		panic(java.ClassCastError(GeomImpl_CoordinateSequenceTestBase_toAny(p), "org.locationtech.jts.geom.impl.PackedCoordinateSequenceDoubleTest"))
+		panic(javaruntime.ClassCastError(GeomImpl_CoordinateSequenceTestBase_toAny(p), "org.locationtech.jts.geom.impl.PackedCoordinateSequenceDoubleTest"))
 	}
 	return (*GeomImpl_PackedCoordinateSequenceDoubleTest)(unsafe.Pointer(p))
 }
-func GeomImpl_PackedCoordinateSequenceDoubleTest_new(name *java.String) *GeomImpl_PackedCoordinateSequenceDoubleTest {
+func GeomImpl_PackedCoordinateSequenceDoubleTest_new(name *javaruntime.String) *GeomImpl_PackedCoordinateSequenceDoubleTest {
 	this := &GeomImpl_PackedCoordinateSequenceDoubleTest{}
 	this.jkind_ = 24
 	this.JSetSelf(this)
 	this.GeomImpl_PackedCoordinateSequenceDoubleTest_init(name)
 	return this
 }
-func (this *GeomImpl_PackedCoordinateSequenceDoubleTest) GeomImpl_PackedCoordinateSequenceDoubleTest_init(name *java.String) {
+func (this *GeomImpl_PackedCoordinateSequenceDoubleTest) GeomImpl_PackedCoordinateSequenceDoubleTest_init(name *javaruntime.String) {
 	this.GeomImpl_CoordinateSequenceTestBase.GeomImpl_CoordinateSequenceTestBase_init(name)
 }
 func (this *GeomImpl_PackedCoordinateSequenceDoubleTest) GetCSFactory_impl() Geom_CoordinateSequenceFactory {
-	return java.AnyTo[Geom_CoordinateSequenceFactory](java.Ref(GeomImpl_PackedCoordinateSequenceFactory_DOUBLE_FACTORY))
+	return javaruntime.AnyTo[Geom_CoordinateSequenceFactory](javaruntime.Ref(GeomImpl_PackedCoordinateSequenceFactory_DOUBLE_FACTORY))
 }
 func (this *GeomImpl_PackedCoordinateSequenceDoubleTest) Test3dCoordinateSequence() {
 	var cs Geom_CoordinateSequence = GeomImpl_PackedCoordinateSequenceFactory_new_int(int32(0)).Create_doubleArr_int([]float64{float64(0.0), float64(1.0), float64(2.0), float64(3.0), float64(4.0), float64(5.0)}, int32(3))

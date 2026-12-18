@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.operation.overlayng.OverlayLabel
@@ -421,19 +421,19 @@ func (this *OperationOverlayng_OverlayLabel) HasSides_int(index int32) bool {
 func (this *OperationOverlayng_OverlayLabel) Copy() *OperationOverlayng_OverlayLabel {
 	return OperationOverlayng_OverlayLabel_new_OverlayLabel(this)
 }
-func (this *OperationOverlayng_OverlayLabel) ToString() *java.String {
+func (this *OperationOverlayng_OverlayLabel) ToString() *javaruntime.String {
 	return this.ToString_boolean(true)
 }
-func (this *OperationOverlayng_OverlayLabel) ToString_boolean(isForward bool) *java.String {
-	var buf *java.StringBuilder = java.StringBuilder_new()
+func (this *OperationOverlayng_OverlayLabel) ToString_boolean(isForward bool) *javaruntime.String {
+	var buf *javaruntime.StringBuilder = javaruntime.StringBuilder_new()
 	buf.Append_String(jlit_160)
 	buf.Append_String(this.locationString_int_boolean(int32(0), isForward))
 	buf.Append_String(jlit_334)
 	buf.Append_String(this.locationString_int_boolean(int32(1), isForward))
 	return buf.ToString()
 }
-func (this *OperationOverlayng_OverlayLabel) locationString_int_boolean(index int32, isForward bool) *java.String {
-	var buf *java.StringBuilder = java.StringBuilder_new()
+func (this *OperationOverlayng_OverlayLabel) locationString_int_boolean(index int32, isForward bool) *javaruntime.String {
+	var buf *javaruntime.StringBuilder = javaruntime.StringBuilder_new()
 	if this.IsBoundary_int(index) {
 		buf.Append_char(Geom_Location_toLocationSymbol(this.GetLocation_int_int_boolean(index, int32(1), isForward)))
 		buf.Append_char(Geom_Location_toLocationSymbol(this.GetLocation_int_int_boolean(index, int32(2), isForward)))

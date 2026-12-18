@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 )
@@ -36,24 +36,24 @@ func IndexStrtree_SIRtreeTest_isInstance(o any) bool {
 	})
 	return ok
 }
-func IndexStrtree_SIRtreeTest_new(Name_ *java.String) *IndexStrtree_SIRtreeTest {
+func IndexStrtree_SIRtreeTest_new(Name_ *javaruntime.String) *IndexStrtree_SIRtreeTest {
 	this := &IndexStrtree_SIRtreeTest{}
 	this.JSetSelf(this)
 	this.IndexStrtree_SIRtreeTest_init(Name_)
 	return this
 }
-func (this *IndexStrtree_SIRtreeTest) IndexStrtree_SIRtreeTest_init(Name_ *java.String) {
+func (this *IndexStrtree_SIRtreeTest) IndexStrtree_SIRtreeTest_init(Name_ *javaruntime.String) {
 	this.TestCase.TestCase_init_String(Name_)
 }
 func (this *IndexStrtree_SIRtreeTest) Test() {
 	var t_ *IndexStrtree_SIRtreeTest_TestTree = IndexStrtree_SIRtreeTest_TestTree_new(int32(2))
-	t_.Insert_double_double_Object(float64(int32(2)), float64(int32(6)), java.Ref(jlit_360))
-	t_.Insert_double_double_Object(float64(int32(2)), float64(int32(4)), java.Ref(jlit_361))
-	t_.Insert_double_double_Object(float64(int32(2)), float64(int32(3)), java.Ref(jlit_2305))
-	t_.Insert_double_double_Object(float64(int32(2)), float64(int32(4)), java.Ref(jlit_2306))
-	t_.Insert_double_double_Object(float64(int32(0)), float64(int32(1)), java.Ref(jlit_242))
-	t_.Insert_double_double_Object(float64(int32(2)), float64(int32(4)), java.Ref(jlit_2307))
-	t_.Insert_double_double_Object(float64(int32(5)), float64(int32(6)), java.Ref(jlit_2308))
+	t_.Insert_double_double_Object(float64(int32(2)), float64(int32(6)), javaruntime.Ref(jlit_360))
+	t_.Insert_double_double_Object(float64(int32(2)), float64(int32(4)), javaruntime.Ref(jlit_361))
+	t_.Insert_double_double_Object(float64(int32(2)), float64(int32(3)), javaruntime.Ref(jlit_2305))
+	t_.Insert_double_double_Object(float64(int32(2)), float64(int32(4)), javaruntime.Ref(jlit_2306))
+	t_.Insert_double_double_Object(float64(int32(0)), float64(int32(1)), javaruntime.Ref(jlit_242))
+	t_.Insert_double_double_Object(float64(int32(2)), float64(int32(4)), javaruntime.Ref(jlit_2307))
+	t_.Insert_double_double_Object(float64(int32(5)), float64(int32(6)), javaruntime.Ref(jlit_2308))
 	t_.Build()
 	junit.TestCase_assertEquals_int_int(int32(2), t_.GetRoot_impl().GetLevel())
 	junit.TestCase_assertEquals_int_int(int32(4), t_.BoundablesAtLevel_int_impl(int32(0)).Size())

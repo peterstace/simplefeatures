@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -47,18 +47,18 @@ func Coverage_CoverageRingEdgesTest_downcast(p *Testjts_GeometryTestCase) *Cover
 		return nil
 	}
 	if p.jkind_ < 221 || p.jkind_ > 221 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.coverage.CoverageRingEdgesTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.coverage.CoverageRingEdgesTest"))
 	}
 	return (*Coverage_CoverageRingEdgesTest)(unsafe.Pointer(p))
 }
-func Coverage_CoverageRingEdgesTest_new(name *java.String) *Coverage_CoverageRingEdgesTest {
+func Coverage_CoverageRingEdgesTest_new(name *javaruntime.String) *Coverage_CoverageRingEdgesTest {
 	this := &Coverage_CoverageRingEdgesTest{}
 	this.jkind_ = 221
 	this.JSetSelf(this)
 	this.Coverage_CoverageRingEdgesTest_init(name)
 	return this
 }
-func (this *Coverage_CoverageRingEdgesTest) Coverage_CoverageRingEdgesTest_init(name *java.String) {
+func (this *Coverage_CoverageRingEdgesTest) Coverage_CoverageRingEdgesTest_init(name *javaruntime.String) {
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func Coverage_CoverageRingEdgesTest_toArray(geom *Geom_Geometry) []*Geom_Geometry {
@@ -83,15 +83,15 @@ func (this *Coverage_CoverageRingEdgesTest) TestHolesAndFillWithDifferentEndpoin
 func (this *Coverage_CoverageRingEdgesTest) TestMultiPolygons() {
 	this.checkEdges_String_String(jlit_1295, jlit_1296)
 }
-func (this *Coverage_CoverageRingEdgesTest) checkEdges_String_String(wkt *java.String, wktExpected *java.String) {
+func (this *Coverage_CoverageRingEdgesTest) checkEdges_String_String(wkt *javaruntime.String, wktExpected *javaruntime.String) {
 	var geom *Geom_Geometry = this.Read_String(wkt)
 	var polygons []*Geom_Geometry = Coverage_CoverageRingEdgesTest_toArray(geom)
-	var edges java.List = Coverage_CoverageRingEdges_create(polygons).GetEdges()
+	var edges javaruntime.List = Coverage_CoverageRingEdges_create(polygons).GetEdges()
 	var edgeLines *Geom_MultiLineString = this.toArray_List_GeometryFactory(edges, geom.GetFactory())
 	var expected *Geom_Geometry = this.Read_String(wktExpected)
 	this.CheckEqual_Geometry_Geometry(expected, (*Geom_Geometry)(unsafe.Pointer(edgeLines)))
 }
-func (this *Coverage_CoverageRingEdgesTest) toArray_List_GeometryFactory(edges java.List, geomFactory *Geom_GeometryFactory) *Geom_MultiLineString {
+func (this *Coverage_CoverageRingEdgesTest) toArray_List_GeometryFactory(edges javaruntime.List, geomFactory *Geom_GeometryFactory) *Geom_MultiLineString {
 	var lines []*Geom_LineString = make([]*Geom_LineString, edges.Size())
 	{
 		var i int32 = int32(0)

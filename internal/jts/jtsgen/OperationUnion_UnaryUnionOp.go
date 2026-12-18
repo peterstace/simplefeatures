@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"sync/atomic"
 	"unsafe"
 )
@@ -41,24 +41,24 @@ func OperationUnion_UnaryUnionOp_isInstance(o any) bool {
 	})
 	return ok
 }
-func OperationUnion_UnaryUnionOp_new_Collection_GeometryFactory(geoms java.Collection, geomFact *Geom_GeometryFactory) *OperationUnion_UnaryUnionOp {
+func OperationUnion_UnaryUnionOp_new_Collection_GeometryFactory(geoms javaruntime.Collection, geomFact *Geom_GeometryFactory) *OperationUnion_UnaryUnionOp {
 	this := &OperationUnion_UnaryUnionOp{}
 	this.OperationUnion_UnaryUnionOp_init_Collection_GeometryFactory(geoms, geomFact)
 	return this
 }
-func (this *OperationUnion_UnaryUnionOp) OperationUnion_UnaryUnionOp_init_Collection_GeometryFactory(geoms java.Collection, geomFact *Geom_GeometryFactory) {
+func (this *OperationUnion_UnaryUnionOp) OperationUnion_UnaryUnionOp_init_Collection_GeometryFactory(geoms javaruntime.Collection, geomFact *Geom_GeometryFactory) {
 	this.geomFact.Store(nil)
 	this.unionFunction = OperationUnion_CascadedPolygonUnion_CLASSIC_UNION
 
 	this.geomFact.Store(geomFact)
 	this.extract_Collection(geoms)
 }
-func OperationUnion_UnaryUnionOp_new_Collection(geoms java.Collection) *OperationUnion_UnaryUnionOp {
+func OperationUnion_UnaryUnionOp_new_Collection(geoms javaruntime.Collection) *OperationUnion_UnaryUnionOp {
 	this := &OperationUnion_UnaryUnionOp{}
 	this.OperationUnion_UnaryUnionOp_init_Collection(geoms)
 	return this
 }
-func (this *OperationUnion_UnaryUnionOp) OperationUnion_UnaryUnionOp_init_Collection(geoms java.Collection) {
+func (this *OperationUnion_UnaryUnionOp) OperationUnion_UnaryUnionOp_init_Collection(geoms javaruntime.Collection) {
 	this.geomFact.Store(nil)
 	this.unionFunction = OperationUnion_CascadedPolygonUnion_CLASSIC_UNION
 
@@ -75,11 +75,11 @@ func (this *OperationUnion_UnaryUnionOp) OperationUnion_UnaryUnionOp_init_Geomet
 
 	this.extract_Geometry(geom)
 }
-func OperationUnion_UnaryUnionOp_union_Collection(geoms java.Collection) *Geom_Geometry {
+func OperationUnion_UnaryUnionOp_union_Collection(geoms javaruntime.Collection) *Geom_Geometry {
 	var op *OperationUnion_UnaryUnionOp = OperationUnion_UnaryUnionOp_new_Collection(geoms)
 	return op.Union()
 }
-func OperationUnion_UnaryUnionOp_union_Collection_GeometryFactory(geoms java.Collection, geomFact *Geom_GeometryFactory) *Geom_Geometry {
+func OperationUnion_UnaryUnionOp_union_Collection_GeometryFactory(geoms javaruntime.Collection, geomFact *Geom_GeometryFactory) *Geom_Geometry {
 	var op *OperationUnion_UnaryUnionOp = OperationUnion_UnaryUnionOp_new_Collection_GeometryFactory(geoms, geomFact)
 	return op.Union()
 }
@@ -90,7 +90,7 @@ func OperationUnion_UnaryUnionOp_union_Geometry(geom *Geom_Geometry) *Geom_Geome
 func (this *OperationUnion_UnaryUnionOp) SetUnionFunction_UnionStrategy(unionFun OperationUnion_UnionStrategy) {
 	this.unionFunction = unionFun
 }
-func (this *OperationUnion_UnaryUnionOp) extract_Collection(geoms java.Collection) {
+func (this *OperationUnion_UnaryUnionOp) extract_Collection(geoms javaruntime.Collection) {
 	this.extracter = OperationUnion_InputExtracter_extract_Collection(geoms)
 }
 func (this *OperationUnion_UnaryUnionOp) extract_Geometry(geom *Geom_Geometry) {
@@ -106,22 +106,22 @@ func (this *OperationUnion_UnaryUnionOp) Union() *Geom_Geometry {
 	if this.extracter.IsEmpty() {
 		return this.geomFact.Load().CreateEmpty_int(this.extracter.GetDimension())
 	}
-	var points java.List = this.extracter.GetExtract_int(int32(0))
-	var lines java.List = this.extracter.GetExtract_int(int32(1))
-	var polygons java.List = this.extracter.GetExtract_int(int32(2))
+	var points javaruntime.List = this.extracter.GetExtract_int(int32(0))
+	var lines javaruntime.List = this.extracter.GetExtract_int(int32(1))
+	var polygons javaruntime.List = this.extracter.GetExtract_int(int32(2))
 	var unionPoints *Geom_Geometry = nil
 	if points.Size() > int32(0) {
-		var ptGeom *Geom_Geometry = this.geomFact.Load().BuildGeometry_Collection(java.AnyTo[java.Collection](points))
+		var ptGeom *Geom_Geometry = this.geomFact.Load().BuildGeometry_Collection(javaruntime.AnyTo[javaruntime.Collection](points))
 		unionPoints = this.unionNoOpt_Geometry(ptGeom)
 	}
 	var unionLines *Geom_Geometry = nil
 	if lines.Size() > int32(0) {
-		var lineGeom *Geom_Geometry = this.geomFact.Load().BuildGeometry_Collection(java.AnyTo[java.Collection](lines))
+		var lineGeom *Geom_Geometry = this.geomFact.Load().BuildGeometry_Collection(javaruntime.AnyTo[javaruntime.Collection](lines))
 		unionLines = this.unionNoOpt_Geometry(lineGeom)
 	}
 	var unionPolygons *Geom_Geometry = nil
 	if polygons.Size() > int32(0) {
-		unionPolygons = OperationUnion_CascadedPolygonUnion_union_Collection_UnionStrategy(java.AnyTo[java.Collection](polygons), this.unionFunction)
+		unionPolygons = OperationUnion_CascadedPolygonUnion_union_Collection_UnionStrategy(javaruntime.AnyTo[javaruntime.Collection](polygons), this.unionFunction)
 	}
 	var unionLA *Geom_Geometry = this.unionWithNull_Geometry_Geometry(unionLines, unionPolygons)
 	var union *Geom_Geometry = nil
@@ -131,7 +131,7 @@ func (this *OperationUnion_UnaryUnionOp) Union() *Geom_Geometry {
 		if unionLA == nil {
 			union = unionPoints
 		} else {
-			union = OperationUnion_PointGeometryUnion_union(java.AnyTo[Geom_Puntal](Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(unionPoints)))), unionLA)
+			union = OperationUnion_PointGeometryUnion_union(javaruntime.AnyTo[Geom_Puntal](Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(unionPoints)))), unionLA)
 		}
 	}
 	if union == nil {

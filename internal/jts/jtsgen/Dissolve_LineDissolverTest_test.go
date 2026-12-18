@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 )
@@ -36,13 +36,13 @@ func Dissolve_LineDissolverTest_isInstance(o any) bool {
 	})
 	return ok
 }
-func Dissolve_LineDissolverTest_new(name *java.String) *Dissolve_LineDissolverTest {
+func Dissolve_LineDissolverTest_new(name *javaruntime.String) *Dissolve_LineDissolverTest {
 	this := &Dissolve_LineDissolverTest{}
 	this.JSetSelf(this)
 	this.Dissolve_LineDissolverTest_init(name)
 	return this
 }
-func (this *Dissolve_LineDissolverTest) Dissolve_LineDissolverTest_init(name *java.String) {
+func (this *Dissolve_LineDissolverTest) Dissolve_LineDissolverTest_init(name *javaruntime.String) {
 	this.TestCase.TestCase_init_String(name)
 }
 func (this *Dissolve_LineDissolverTest) TestDebug() {
@@ -55,10 +55,10 @@ func (this *Dissolve_LineDissolverTest) TestTwoSegmentLine() {
 	this.checkDissolve_String_String(jlit_1500, jlit_1500)
 }
 func (this *Dissolve_LineDissolverTest) TestOverlappingTwoSegmentLines() {
-	this.checkDissolve_StringArr_String([]*java.String{jlit_1500, jlit_1501}, jlit_1502)
+	this.checkDissolve_StringArr_String([]*javaruntime.String{jlit_1500, jlit_1501}, jlit_1502)
 }
 func (this *Dissolve_LineDissolverTest) TestOverlappingLines3() {
-	this.checkDissolve_StringArr_String([]*java.String{jlit_1500, jlit_1501, jlit_1503}, jlit_1504)
+	this.checkDissolve_StringArr_String([]*javaruntime.String{jlit_1500, jlit_1501, jlit_1503}, jlit_1504)
 }
 func (this *Dissolve_LineDissolverTest) TestDivergingLines() {
 	this.checkDissolve_String_String(jlit_1505, jlit_1506)
@@ -90,17 +90,17 @@ func (this *Dissolve_LineDissolverTest) TestRingWithTail() {
 func (this *Dissolve_LineDissolverTest) TestZeroLengthStartSegment() {
 	this.checkDissolve_String_String(jlit_1521, jlit_897)
 }
-func (this *Dissolve_LineDissolverTest) checkDissolve_String_String(wkt *java.String, expectedWKT *java.String) {
-	this.checkDissolve_StringArr_String([]*java.String{wkt}, expectedWKT)
+func (this *Dissolve_LineDissolverTest) checkDissolve_String_String(wkt *javaruntime.String, expectedWKT *javaruntime.String) {
+	this.checkDissolve_StringArr_String([]*javaruntime.String{wkt}, expectedWKT)
 }
-func (this *Dissolve_LineDissolverTest) checkDissolve_StringArr_String(wkt []*java.String, expectedWKT *java.String) {
-	var geoms java.List = TestjtsUtil_IOUtil_readWKT_StringArr(wkt)
+func (this *Dissolve_LineDissolverTest) checkDissolve_StringArr_String(wkt []*javaruntime.String, expectedWKT *javaruntime.String) {
+	var geoms javaruntime.List = TestjtsUtil_IOUtil_readWKT_StringArr(wkt)
 	var expected *Geom_Geometry = TestjtsUtil_IOUtil_readWKT_String(expectedWKT)
 	this.checkDissolve_List_Geometry(geoms, expected)
 }
-func (this *Dissolve_LineDissolverTest) checkDissolve_List_Geometry(geoms java.List, expected *Geom_Geometry) {
+func (this *Dissolve_LineDissolverTest) checkDissolve_List_Geometry(geoms javaruntime.List, expected *Geom_Geometry) {
 	var d *Dissolve_LineDissolver = Dissolve_LineDissolver_new()
-	d.Add_Collection(java.AnyTo[java.Collection](geoms))
+	d.Add_Collection(javaruntime.AnyTo[javaruntime.Collection](geoms))
 	var result *Geom_Geometry = d.GetResult()
 	var equal bool = result.Norm().EqualsExact_Geometry(expected.Norm())
 	if !equal {

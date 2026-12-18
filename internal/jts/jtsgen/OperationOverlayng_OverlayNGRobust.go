@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.operation.overlayng.OverlayNGRobust
@@ -37,8 +37,8 @@ func OperationOverlayng_OverlayNGRobust_isInstance(o any) bool {
 	return ok
 }
 
-var OperationOverlayng_OverlayNGRobust_OVERLAY_UNION OperationUnion_UnionStrategy = java.StaticInit(func() OperationUnion_UnionStrategy {
-	return java.AnyTo[OperationUnion_UnionStrategy](java.Ref(OperationOverlayng_OverlayNGRobust_1_new()))
+var OperationOverlayng_OverlayNGRobust_OVERLAY_UNION OperationUnion_UnionStrategy = javaruntime.StaticInit(func() OperationUnion_UnionStrategy {
+	return javaruntime.AnyTo[OperationUnion_UnionStrategy](javaruntime.Ref(OperationOverlayng_OverlayNGRobust_1_new()))
 })
 
 const OperationOverlayng_OverlayNGRobust_NUM_SNAP_TRIES int32 = int32(5)
@@ -57,12 +57,12 @@ func OperationOverlayng_OverlayNGRobust_union_Geometry(geom *Geom_Geometry) *Geo
 	op.SetUnionFunction_UnionStrategy(OperationOverlayng_OverlayNGRobust_OVERLAY_UNION)
 	return op.Union()
 }
-func OperationOverlayng_OverlayNGRobust_union_Collection(geoms java.Collection) *Geom_Geometry {
+func OperationOverlayng_OverlayNGRobust_union_Collection(geoms javaruntime.Collection) *Geom_Geometry {
 	var op *OperationUnion_UnaryUnionOp = OperationUnion_UnaryUnionOp_new_Collection(geoms)
 	op.SetUnionFunction_UnionStrategy(OperationOverlayng_OverlayNGRobust_OVERLAY_UNION)
 	return op.Union()
 }
-func OperationOverlayng_OverlayNGRobust_union_Collection_GeometryFactory(geoms java.Collection, geomFact *Geom_GeometryFactory) *Geom_Geometry {
+func OperationOverlayng_OverlayNGRobust_union_Collection_GeometryFactory(geoms javaruntime.Collection, geomFact *Geom_GeometryFactory) *Geom_Geometry {
 	var op *OperationUnion_UnaryUnionOp = OperationUnion_UnaryUnionOp_new_Collection_GeometryFactory(geoms, geomFact)
 	op.SetUnionFunction_UnionStrategy(OperationOverlayng_OverlayNGRobust_OVERLAY_UNION)
 	return op.Union()
@@ -71,8 +71,8 @@ func OperationOverlayng_OverlayNGRobust_overlay(geom0 *Geom_Geometry, geom1 *Geo
 	var jret *Geom_Geometry
 	_ = jret
 	var result *Geom_Geometry
-	var exOriginal *java.RuntimeException
-	if jf := java.Try(func() int {
+	var exOriginal *javaruntime.RuntimeException
+	if jf := javaruntime.Try(func() int {
 		{
 			result = OperationOverlayng_OverlayNG_overlay_Geometry_Geometry_int(geom0, geom1, opCode)
 			jret = result
@@ -80,8 +80,8 @@ func OperationOverlayng_OverlayNGRobust_overlay(geom0 *Geom_Geometry, geom1 *Geo
 		}
 		return 0
 	}, func(jex any) (int, bool) {
-		if java.RuntimeException_isInstance(jex) {
-			var ex *java.RuntimeException = java.RuntimeException_fromAny(jex)
+		if javaruntime.RuntimeException_isInstance(jex) {
+			var ex *javaruntime.RuntimeException = javaruntime.RuntimeException_fromAny(jex)
 			{
 				exOriginal = ex
 			}
@@ -101,7 +101,7 @@ func OperationOverlayng_OverlayNGRobust_overlay(geom0 *Geom_Geometry, geom1 *Geo
 	if result != nil {
 		return result
 	}
-	panic(java.Ref(exOriginal))
+	panic(javaruntime.Ref(exOriginal))
 }
 func OperationOverlayng_OverlayNGRobust_overlaySnapTries(geom0 *Geom_Geometry, geom1 *Geom_Geometry, opCode int32) *Geom_Geometry {
 	var result *Geom_Geometry
@@ -125,7 +125,7 @@ func OperationOverlayng_OverlayNGRobust_overlaySnapTries(geom0 *Geom_Geometry, g
 func OperationOverlayng_OverlayNGRobust_overlaySnapping(geom0 *Geom_Geometry, geom1 *Geom_Geometry, opCode int32, snapTol float64) *Geom_Geometry {
 	var jret *Geom_Geometry
 	_ = jret
-	if jf := java.Try(func() int {
+	if jf := javaruntime.Try(func() int {
 		{
 			jret = OperationOverlayng_OverlayNGRobust_overlaySnapTol(geom0, geom1, opCode, snapTol)
 			return 1
@@ -150,7 +150,7 @@ func OperationOverlayng_OverlayNGRobust_overlaySnapping(geom0 *Geom_Geometry, ge
 func OperationOverlayng_OverlayNGRobust_overlaySnapBoth(geom0 *Geom_Geometry, geom1 *Geom_Geometry, opCode int32, snapTol float64) *Geom_Geometry {
 	var jret *Geom_Geometry
 	_ = jret
-	if jf := java.Try(func() int {
+	if jf := javaruntime.Try(func() int {
 		{
 			var snap0 *Geom_Geometry = OperationOverlayng_OverlayNGRobust_snapSelf(geom0, snapTol)
 			var snap1 *Geom_Geometry = OperationOverlayng_OverlayNGRobust_snapSelf(geom1, snapTol)
@@ -177,18 +177,18 @@ func OperationOverlayng_OverlayNGRobust_overlaySnapBoth(geom0 *Geom_Geometry, ge
 func OperationOverlayng_OverlayNGRobust_snapSelf(geom *Geom_Geometry, snapTol float64) *Geom_Geometry {
 	var ov *OperationOverlayng_OverlayNG = OperationOverlayng_OverlayNG_new_Geometry_PrecisionModel(geom, nil)
 	var snapNoder *NodingSnap_SnappingNoder = NodingSnap_SnappingNoder_new(snapTol)
-	ov.SetNoder_Noder(java.AnyTo[Noding_Noder](java.Ref(snapNoder)))
+	ov.SetNoder_Noder(javaruntime.AnyTo[Noding_Noder](javaruntime.Ref(snapNoder)))
 	ov.SetStrictMode_boolean(true)
 	return ov.GetResult()
 }
 func OperationOverlayng_OverlayNGRobust_overlaySnapTol(geom0 *Geom_Geometry, geom1 *Geom_Geometry, opCode int32, snapTol float64) *Geom_Geometry {
 	var snapNoder *NodingSnap_SnappingNoder = NodingSnap_SnappingNoder_new(snapTol)
-	return OperationOverlayng_OverlayNG_overlay_Geometry_Geometry_int_Noder(geom0, geom1, opCode, java.AnyTo[Noding_Noder](java.Ref(snapNoder)))
+	return OperationOverlayng_OverlayNG_overlay_Geometry_Geometry_int_Noder(geom0, geom1, opCode, javaruntime.AnyTo[Noding_Noder](javaruntime.Ref(snapNoder)))
 }
 func OperationOverlayng_OverlayNGRobust_snapTolerance_Geometry_Geometry(geom0 *Geom_Geometry, geom1 *Geom_Geometry) float64 {
 	var tol0 float64 = OperationOverlayng_OverlayNGRobust_snapTolerance_Geometry(geom0)
 	var tol1 float64 = OperationOverlayng_OverlayNGRobust_snapTolerance_Geometry(geom1)
-	var snapTol float64 = java.Math_max_double_double(tol0, tol1)
+	var snapTol float64 = javaruntime.Math_max_double_double(tol0, tol1)
 	return snapTol
 }
 func OperationOverlayng_OverlayNGRobust_snapTolerance_Geometry(geom *Geom_Geometry) float64 {
@@ -200,15 +200,15 @@ func OperationOverlayng_OverlayNGRobust_ordinateMagnitude(geom *Geom_Geometry) f
 		return float64(int32(0))
 	}
 	var env *Geom_Envelope = geom.GetEnvelopeInternal()
-	var magMax float64 = java.Math_max_double_double(java.Math_abs_double(env.GetMaxX()), java.Math_abs_double(env.GetMaxY()))
-	var magMin float64 = java.Math_max_double_double(java.Math_abs_double(env.GetMinX()), java.Math_abs_double(env.GetMinY()))
-	return java.Math_max_double_double(magMax, magMin)
+	var magMax float64 = javaruntime.Math_max_double_double(javaruntime.Math_abs_double(env.GetMaxX()), javaruntime.Math_abs_double(env.GetMaxY()))
+	var magMin float64 = javaruntime.Math_max_double_double(javaruntime.Math_abs_double(env.GetMinX()), javaruntime.Math_abs_double(env.GetMinY()))
+	return javaruntime.Math_max_double_double(magMax, magMin)
 }
 func OperationOverlayng_OverlayNGRobust_overlaySR(geom0 *Geom_Geometry, geom1 *Geom_Geometry, opCode int32) *Geom_Geometry {
 	var jret *Geom_Geometry
 	_ = jret
 	var result *Geom_Geometry
-	if jf := java.Try(func() int {
+	if jf := javaruntime.Try(func() int {
 		{
 			var scaleSafe float64 = OperationOverlayng_PrecisionUtil_safeScale_Geometry_Geometry(geom0, geom1)
 			var pmSafe *Geom_PrecisionModel = Geom_PrecisionModel_new_double(scaleSafe)

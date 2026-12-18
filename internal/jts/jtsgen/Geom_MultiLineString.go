@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -39,7 +39,7 @@ func Geom_MultiLineString_downcast(p *Geom_Geometry) *Geom_MultiLineString {
 		return nil
 	}
 	if p.jkind_ < 66 || p.jkind_ > 66 {
-		panic(java.ClassCastError(Geom_Geometry_toAny(p), "org.locationtech.jts.geom.MultiLineString"))
+		panic(javaruntime.ClassCastError(Geom_Geometry_toAny(p), "org.locationtech.jts.geom.MultiLineString"))
 	}
 	return (*Geom_MultiLineString)(unsafe.Pointer(p))
 }
@@ -53,7 +53,7 @@ func Geom_MultiLineString_new_LineStringArr_PrecisionModel_int(lineStrings []*Ge
 	return this
 }
 func (this *Geom_MultiLineString) Geom_MultiLineString_init_LineStringArr_PrecisionModel_int(lineStrings []*Geom_LineString, precisionModel *Geom_PrecisionModel, SRID int32) {
-	this.Geom_GeometryCollection.Geom_GeometryCollection_init_GeometryArr_GeometryFactory(java.SliceCast[*Geom_Geometry](lineStrings), Geom_GeometryFactory_new_PrecisionModel_int(precisionModel, SRID))
+	this.Geom_GeometryCollection.Geom_GeometryCollection_init_GeometryArr_GeometryFactory(javaruntime.SliceCast[*Geom_Geometry](lineStrings), Geom_GeometryFactory_new_PrecisionModel_int(precisionModel, SRID))
 }
 func Geom_MultiLineString_new_LineStringArr_GeometryFactory(lineStrings []*Geom_LineString, factory *Geom_GeometryFactory) *Geom_MultiLineString {
 	this := &Geom_MultiLineString{}
@@ -62,7 +62,7 @@ func Geom_MultiLineString_new_LineStringArr_GeometryFactory(lineStrings []*Geom_
 	return this
 }
 func (this *Geom_MultiLineString) Geom_MultiLineString_init_LineStringArr_GeometryFactory(lineStrings []*Geom_LineString, factory *Geom_GeometryFactory) {
-	this.Geom_GeometryCollection.Geom_GeometryCollection_init_GeometryArr_GeometryFactory(java.SliceCast[*Geom_Geometry](lineStrings), factory)
+	this.Geom_GeometryCollection.Geom_GeometryCollection_init_GeometryArr_GeometryFactory(javaruntime.SliceCast[*Geom_Geometry](lineStrings), factory)
 }
 func (this *Geom_MultiLineString) GetDimension_impl() int32 {
 	return int32(1)
@@ -76,7 +76,7 @@ func (this *Geom_MultiLineString) GetBoundaryDimension_impl() int32 {
 	}
 	return int32(0)
 }
-func (this *Geom_MultiLineString) GetGeometryType_impl() *java.String {
+func (this *Geom_MultiLineString) GetGeometryType_impl() *javaruntime.String {
 	return jlit_71
 }
 func (this *Geom_MultiLineString) IsClosed() bool {

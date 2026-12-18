@@ -3,14 +3,14 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
 // org.locationtech.jts.operation.distance.ConnectedElementLocationFilter
 type OperationDistance_ConnectedElementLocationFilter struct {
 	jhash_    int32
-	locations java.List
+	locations javaruntime.List
 }
 
 func (this *OperationDistance_ConnectedElementLocationFilter) JClass_OperationDistance_ConnectedElementLocationFilter() *OperationDistance_ConnectedElementLocationFilter {
@@ -40,18 +40,18 @@ func OperationDistance_ConnectedElementLocationFilter_isInstance(o any) bool {
 	})
 	return ok
 }
-func OperationDistance_ConnectedElementLocationFilter_new(locations java.List) *OperationDistance_ConnectedElementLocationFilter {
+func OperationDistance_ConnectedElementLocationFilter_new(locations javaruntime.List) *OperationDistance_ConnectedElementLocationFilter {
 	this := &OperationDistance_ConnectedElementLocationFilter{}
 	this.OperationDistance_ConnectedElementLocationFilter_init(locations)
 	return this
 }
-func (this *OperationDistance_ConnectedElementLocationFilter) OperationDistance_ConnectedElementLocationFilter_init(locations java.List) {
+func (this *OperationDistance_ConnectedElementLocationFilter) OperationDistance_ConnectedElementLocationFilter_init(locations javaruntime.List) {
 
 	this.locations = locations
 }
-func OperationDistance_ConnectedElementLocationFilter_getLocations(geom *Geom_Geometry) java.List {
-	var locations java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
-	geom.Apply_GeometryFilter(java.AnyTo[Geom_GeometryFilter](java.Ref(OperationDistance_ConnectedElementLocationFilter_new(locations))))
+func OperationDistance_ConnectedElementLocationFilter_getLocations(geom *Geom_Geometry) javaruntime.List {
+	var locations javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
+	geom.Apply_GeometryFilter(javaruntime.AnyTo[Geom_GeometryFilter](javaruntime.Ref(OperationDistance_ConnectedElementLocationFilter_new(locations))))
 	return locations
 }
 func (this *OperationDistance_ConnectedElementLocationFilter) Filter_Geometry(geom *Geom_Geometry) {
@@ -59,7 +59,7 @@ func (this *OperationDistance_ConnectedElementLocationFilter) Filter_Geometry(ge
 		return
 	}
 	if (Geom_Point_isKind((*Geom_Geometry)(unsafe.Pointer(geom))) || Geom_LineString_isKind((*Geom_Geometry)(unsafe.Pointer(geom)))) || Geom_Polygon_isKind((*Geom_Geometry)(unsafe.Pointer(geom))) {
-		this.locations.Add_Object(java.Ref(OperationDistance_GeometryLocation_new_Geometry_int_Coordinate(geom, int32(0), geom.GetCoordinate())))
+		this.locations.Add_Object(javaruntime.Ref(OperationDistance_GeometryLocation_new_Geometry_int_Coordinate(geom, int32(0), geom.GetCoordinate())))
 	}
 }
 func (this *OperationDistance_ConnectedElementLocationFilter) JIface_Geom_GeometryFilter() {}

@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.index.VertexSequencePackedRtree
@@ -77,7 +77,7 @@ func Index_VertexSequencePackedRtree_computeItemEnvelope(items []*Geom_Coordinat
 	return env
 }
 func (this *Index_VertexSequencePackedRtree) GetBounds() []*Geom_Envelope {
-	return java.AnyTo[[]*Geom_Envelope](java.CloneSlice(this.bounds))
+	return javaruntime.AnyTo[[]*Geom_Envelope](javaruntime.CloneSlice(this.bounds))
 }
 func (this *Index_VertexSequencePackedRtree) build() {
 	this.levelOffset = this.computeLevelOffsets()
@@ -117,7 +117,7 @@ func (this *Index_VertexSequencePackedRtree) fillLevelBounds_int_EnvelopeArr(lvl
 	var levelBoundIndex int32 = this.levelOffset[lvl]
 	for jfirst := true; jfirst || (nodeStart < levelEnd); jfirst = false {
 		var nodeEnd int32 = Math_MathUtil_clampMax((nodeStart + this.nodeCapacity), levelEnd)
-		bounds[java.PostInc(&levelBoundIndex)] = Index_VertexSequencePackedRtree_computeNodeEnvelope(bounds, nodeStart, nodeEnd)
+		bounds[javaruntime.PostInc(&levelBoundIndex)] = Index_VertexSequencePackedRtree_computeNodeEnvelope(bounds, nodeStart, nodeEnd)
 		nodeStart = nodeEnd
 	}
 }
@@ -126,7 +126,7 @@ func (this *Index_VertexSequencePackedRtree) fillItemBounds_EnvelopeArr(bounds [
 	var boundIndex int32 = int32(0)
 	for jfirst := true; jfirst || (nodeStart < int32(len(this.items))); jfirst = false {
 		var nodeEnd int32 = Math_MathUtil_clampMax((nodeStart + this.nodeCapacity), int32(len(this.items)))
-		bounds[java.PostInc(&boundIndex)] = Index_VertexSequencePackedRtree_computeItemEnvelope(this.items, nodeStart, nodeEnd)
+		bounds[javaruntime.PostInc(&boundIndex)] = Index_VertexSequencePackedRtree_computeItemEnvelope(this.items, nodeStart, nodeEnd)
 		nodeStart = nodeEnd
 	}
 }

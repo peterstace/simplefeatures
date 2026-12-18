@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -38,24 +38,24 @@ func IndexStrtree_STRtreeTest_isInstance(o any) bool {
 	})
 	return ok
 }
-func IndexStrtree_STRtreeTest_new(Name_ *java.String) *IndexStrtree_STRtreeTest {
+func IndexStrtree_STRtreeTest_new(Name_ *javaruntime.String) *IndexStrtree_STRtreeTest {
 	this := &IndexStrtree_STRtreeTest{}
 	this.JSetSelf(this)
 	this.IndexStrtree_STRtreeTest_init(Name_)
 	return this
 }
-func (this *IndexStrtree_STRtreeTest) IndexStrtree_STRtreeTest_init(Name_ *java.String) {
+func (this *IndexStrtree_STRtreeTest) IndexStrtree_STRtreeTest_init(Name_ *javaruntime.String) {
 	this.factory = Geom_GeometryFactory_new()
 	this.TestCase.TestCase_init_String(Name_)
 }
 func (this *IndexStrtree_STRtreeTest) TestEmptyTreeUsingListQuery() {
 	var tree *IndexStrtree_STRtree = IndexStrtree_STRtree_new()
-	var list java.List = tree.Query_Envelope(Geom_Envelope_new_double_double_double_double(float64(int32(0)), float64(int32(0)), float64(int32(1)), float64(int32(1))))
+	var list javaruntime.List = tree.Query_Envelope(Geom_Envelope_new_double_double_double_double(float64(int32(0)), float64(int32(0)), float64(int32(1)), float64(int32(1))))
 	junit.TestCase_assertTrue_boolean(list.IsEmpty())
 }
 func (this *IndexStrtree_STRtreeTest) TestEmptyTreeUsingItemVisitorQuery() {
 	var tree *IndexStrtree_STRtree = IndexStrtree_STRtree_new()
-	tree.Query_Envelope_ItemVisitor(Geom_Envelope_new_double_double_double_double(float64(int32(0)), float64(int32(0)), float64(int32(1)), float64(int32(1))), java.AnyTo[Index_ItemVisitor](java.Ref(IndexStrtree_STRtreeTest_1_new(this))))
+	tree.Query_Envelope_ItemVisitor(Geom_Envelope_new_double_double_double_double(float64(int32(0)), float64(int32(0)), float64(int32(1)), float64(int32(1))), javaruntime.AnyTo[Index_ItemVisitor](javaruntime.Ref(IndexStrtree_STRtreeTest_1_new(this))))
 }
 func (this *IndexStrtree_STRtreeTest) TestCreateParentsFromVerticalSlice() {
 	this.doTestCreateParentsFromVerticalSlice_int_int_int_int(int32(3), int32(2), int32(2), int32(1))
@@ -64,52 +64,52 @@ func (this *IndexStrtree_STRtreeTest) TestCreateParentsFromVerticalSlice() {
 }
 func (this *IndexStrtree_STRtreeTest) TestSpatialIndex() {
 	var tester *Index_SpatialIndexTester = Index_SpatialIndexTester_new()
-	tester.SetSpatialIndex_SpatialIndex(java.AnyTo[Index_SpatialIndex](IndexStrtree_AbstractSTRtree_toAny((*IndexStrtree_AbstractSTRtree)(unsafe.Pointer(IndexStrtree_STRtree_new_int(int32(4)))))))
+	tester.SetSpatialIndex_SpatialIndex(javaruntime.AnyTo[Index_SpatialIndex](IndexStrtree_AbstractSTRtree_toAny((*IndexStrtree_AbstractSTRtree)(unsafe.Pointer(IndexStrtree_STRtree_new_int(int32(4)))))))
 	tester.Init()
 	tester.Run()
 	junit.TestCase_assertTrue_boolean(tester.IsSuccess())
 }
 func (this *IndexStrtree_STRtreeTest) TestSpatialIndexConstructorUsingLeafNodes() {
 	var tester *Index_SpatialIndexTester = Index_SpatialIndexTester_new()
-	tester.SetSpatialIndex_SpatialIndex(java.AnyTo[Index_SpatialIndex](IndexStrtree_AbstractSTRtree_toAny((*IndexStrtree_AbstractSTRtree)(unsafe.Pointer(IndexStrtree_STRtree_new_int(int32(4)))))))
+	tester.SetSpatialIndex_SpatialIndex(javaruntime.AnyTo[Index_SpatialIndex](IndexStrtree_AbstractSTRtree_toAny((*IndexStrtree_AbstractSTRtree)(unsafe.Pointer(IndexStrtree_STRtree_new_int(int32(4)))))))
 	tester.Init()
 	var index_init *IndexStrtree_STRtree = IndexStrtree_STRtree_fromAny(tester.GetSpatialIndex())
 	var index *IndexStrtree_STRtree = IndexStrtree_STRtree_new_int_ArrayList(index_init.GetNodeCapacity(), index_init.GetItemBoundables())
-	tester.SetSpatialIndex_SpatialIndex(java.AnyTo[Index_SpatialIndex](IndexStrtree_AbstractSTRtree_toAny((*IndexStrtree_AbstractSTRtree)(unsafe.Pointer(index)))))
+	tester.SetSpatialIndex_SpatialIndex(javaruntime.AnyTo[Index_SpatialIndex](IndexStrtree_AbstractSTRtree_toAny((*IndexStrtree_AbstractSTRtree)(unsafe.Pointer(index)))))
 	tester.Run()
 	junit.TestCase_assertTrue_boolean(tester.IsSuccess())
 }
 func (this *IndexStrtree_STRtreeTest) TestSpatialIndexConstructorUsingRoot() {
 	var tester *Index_SpatialIndexTester = Index_SpatialIndexTester_new()
-	tester.SetSpatialIndex_SpatialIndex(java.AnyTo[Index_SpatialIndex](IndexStrtree_AbstractSTRtree_toAny((*IndexStrtree_AbstractSTRtree)(unsafe.Pointer(IndexStrtree_STRtree_new_int(int32(4)))))))
+	tester.SetSpatialIndex_SpatialIndex(javaruntime.AnyTo[Index_SpatialIndex](IndexStrtree_AbstractSTRtree_toAny((*IndexStrtree_AbstractSTRtree)(unsafe.Pointer(IndexStrtree_STRtree_new_int(int32(4)))))))
 	tester.Init()
 	var index_init *IndexStrtree_STRtree = IndexStrtree_STRtree_fromAny(tester.GetSpatialIndex())
 	index_init.Build()
 	var index *IndexStrtree_STRtree = IndexStrtree_STRtree_new_int_STRtreeNode(index_init.GetNodeCapacity(), IndexStrtree_STRtree_STRtreeNode_downcast((*IndexStrtree_AbstractNode)(unsafe.Pointer(index_init.root))))
-	tester.SetSpatialIndex_SpatialIndex(java.AnyTo[Index_SpatialIndex](IndexStrtree_AbstractSTRtree_toAny((*IndexStrtree_AbstractSTRtree)(unsafe.Pointer(index)))))
+	tester.SetSpatialIndex_SpatialIndex(javaruntime.AnyTo[Index_SpatialIndex](IndexStrtree_AbstractSTRtree_toAny((*IndexStrtree_AbstractSTRtree)(unsafe.Pointer(index)))))
 	tester.Run()
 	junit.TestCase_assertTrue_boolean(tester.IsSuccess())
 }
 func (this *IndexStrtree_STRtreeTest) TestSerialization() {
 	var tester *Index_SpatialIndexTester = Index_SpatialIndexTester_new()
-	tester.SetSpatialIndex_SpatialIndex(java.AnyTo[Index_SpatialIndex](IndexStrtree_AbstractSTRtree_toAny((*IndexStrtree_AbstractSTRtree)(unsafe.Pointer(IndexStrtree_STRtree_new_int(int32(4)))))))
+	tester.SetSpatialIndex_SpatialIndex(javaruntime.AnyTo[Index_SpatialIndex](IndexStrtree_AbstractSTRtree_toAny((*IndexStrtree_AbstractSTRtree)(unsafe.Pointer(IndexStrtree_STRtree_new_int(int32(4)))))))
 	tester.Init()
 	var tree *IndexStrtree_STRtree = IndexStrtree_STRtree_fromAny(tester.GetSpatialIndex())
 	tree.Query_Envelope(Geom_Envelope_new())
 	var data []int8 = TestjtsUtil_SerializationUtil_serialize(IndexStrtree_AbstractSTRtree_toAny((*IndexStrtree_AbstractSTRtree)(unsafe.Pointer(tree))))
 	tree = IndexStrtree_STRtree_fromAny(TestjtsUtil_SerializationUtil_deserialize(data))
-	tester.SetSpatialIndex_SpatialIndex(java.AnyTo[Index_SpatialIndex](IndexStrtree_AbstractSTRtree_toAny((*IndexStrtree_AbstractSTRtree)(unsafe.Pointer(tree)))))
+	tester.SetSpatialIndex_SpatialIndex(javaruntime.AnyTo[Index_SpatialIndex](IndexStrtree_AbstractSTRtree_toAny((*IndexStrtree_AbstractSTRtree)(unsafe.Pointer(tree)))))
 	tester.Run()
 	junit.TestCase_assertTrue_boolean(tester.IsSuccess())
 }
 func (this *IndexStrtree_STRtreeTest) TestDisallowedInserts() {
 	var t_ *IndexStrtree_STRtree = IndexStrtree_STRtree_new_int(int32(5))
-	t_.Insert_Envelope_Object(Geom_Envelope_new_double_double_double_double(float64(int32(0)), float64(int32(0)), float64(int32(0)), float64(int32(0))), java.Object_new())
-	t_.Insert_Envelope_Object(Geom_Envelope_new_double_double_double_double(float64(int32(0)), float64(int32(0)), float64(int32(0)), float64(int32(0))), java.Object_new())
+	t_.Insert_Envelope_Object(Geom_Envelope_new_double_double_double_double(float64(int32(0)), float64(int32(0)), float64(int32(0)), float64(int32(0))), javaruntime.Object_new())
+	t_.Insert_Envelope_Object(Geom_Envelope_new_double_double_double_double(float64(int32(0)), float64(int32(0)), float64(int32(0)), float64(int32(0))), javaruntime.Object_new())
 	t_.Query_Envelope(Geom_Envelope_new())
-	java.Try(func() int {
+	javaruntime.Try(func() int {
 		{
-			t_.Insert_Envelope_Object(Geom_Envelope_new_double_double_double_double(float64(int32(0)), float64(int32(0)), float64(int32(0)), float64(int32(0))), java.Object_new())
+			t_.Insert_Envelope_Object(Geom_Envelope_new_double_double_double_double(float64(int32(0)), float64(int32(0)), float64(int32(0)), float64(int32(0))), javaruntime.Object_new())
 			junit.TestCase_assertTrue_boolean(false)
 		}
 		return 0
@@ -126,20 +126,20 @@ func (this *IndexStrtree_STRtreeTest) TestDisallowedInserts() {
 	}, nil)
 }
 func (this *IndexStrtree_STRtreeTest) TestQuery() {
-	var geometries *java.ArrayList = java.ArrayList_new()
+	var geometries *javaruntime.ArrayList = javaruntime.ArrayList_new()
 	geometries.Add_Object(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(this.factory.CreateLineString_CoordinateArr([]*Geom_Coordinate{Geom_Coordinate_new_double_double(float64(int32(0)), float64(int32(0))), Geom_Coordinate_new_double_double(float64(int32(10)), float64(int32(10)))})))))
 	geometries.Add_Object(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(this.factory.CreateLineString_CoordinateArr([]*Geom_Coordinate{Geom_Coordinate_new_double_double(float64(int32(20)), float64(int32(20))), Geom_Coordinate_new_double_double(float64(int32(30)), float64(int32(30)))})))))
 	geometries.Add_Object(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(this.factory.CreateLineString_CoordinateArr([]*Geom_Coordinate{Geom_Coordinate_new_double_double(float64(int32(20)), float64(int32(20))), Geom_Coordinate_new_double_double(float64(int32(30)), float64(int32(30)))})))))
 	var t_ *TestjtsIndex_STRtreeDemo_TestTree = TestjtsIndex_STRtreeDemo_TestTree_new(int32(4))
 	{
-		var i java.Iterator = geometries.Iterator()
+		var i javaruntime.Iterator = geometries.Iterator()
 		for i.HasNext() {
 			var g *Geom_Geometry = Geom_Geometry_fromAny(i.Next())
-			t_.Insert_Envelope_Object(g.GetEnvelopeInternal(), java.Object_new())
+			t_.Insert_Envelope_Object(g.GetEnvelopeInternal(), javaruntime.Object_new())
 		}
 	}
 	t_.Build()
-	java.Try(func() int {
+	javaruntime.Try(func() int {
 		{
 			junit.TestCase_assertEquals_int_int(int32(1), t_.Query_Envelope(Geom_Envelope_new_double_double_double_double(float64(int32(5)), float64(int32(6)), float64(int32(5)), float64(int32(6)))).Size())
 			junit.TestCase_assertEquals_int_int(int32(0), t_.Query_Envelope(Geom_Envelope_new_double_double_double_double(float64(int32(20)), float64(int32(30)), float64(int32(0)), float64(int32(10)))).Size())
@@ -148,12 +148,12 @@ func (this *IndexStrtree_STRtreeTest) TestQuery() {
 		}
 		return 0
 	}, func(jex any) (int, bool) {
-		if java.Throwable_isInstance(jex) {
-			var x *java.Throwable = java.Throwable_fromAny(jex)
+		if javaruntime.Throwable_isInstance(jex) {
+			var x *javaruntime.Throwable = javaruntime.Throwable_fromAny(jex)
 			{
-				TestjtsIndex_STRtreeDemo_printSourceData(java.AnyTo[java.List](java.Ref(geometries)), java.System_out)
-				TestjtsIndex_STRtreeDemo_printLevels(t_, java.System_out)
-				panic(java.Ref(x))
+				TestjtsIndex_STRtreeDemo_printSourceData(javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(geometries)), javaruntime.System_out)
+				TestjtsIndex_STRtreeDemo_printLevels(t_, javaruntime.System_out)
+				panic(javaruntime.Ref(x))
 			}
 			return 0, true
 		}
@@ -167,16 +167,16 @@ func (this *IndexStrtree_STRtreeTest) TestVerticalSlices() {
 }
 func (this *IndexStrtree_STRtreeTest) TestRemove() {
 	var tree *IndexStrtree_STRtree = IndexStrtree_STRtree_new()
-	tree.Insert_Envelope_Object(Geom_Envelope_new_double_double_double_double(float64(int32(0)), float64(int32(10)), float64(int32(0)), float64(int32(10))), java.Ref(jlit_2325))
-	tree.Insert_Envelope_Object(Geom_Envelope_new_double_double_double_double(float64(int32(5)), float64(int32(15)), float64(int32(5)), float64(int32(15))), java.Ref(jlit_2326))
-	tree.Insert_Envelope_Object(Geom_Envelope_new_double_double_double_double(float64(int32(10)), float64(int32(20)), float64(int32(10)), float64(int32(20))), java.Ref(jlit_2327))
-	tree.Insert_Envelope_Object(Geom_Envelope_new_double_double_double_double(float64(int32(15)), float64(int32(25)), float64(int32(15)), float64(int32(25))), java.Ref(jlit_2328))
-	tree.Remove_Envelope_Object(Geom_Envelope_new_double_double_double_double(float64(int32(10)), float64(int32(20)), float64(int32(10)), float64(int32(20))), java.Ref(jlit_2328))
+	tree.Insert_Envelope_Object(Geom_Envelope_new_double_double_double_double(float64(int32(0)), float64(int32(10)), float64(int32(0)), float64(int32(10))), javaruntime.Ref(jlit_2325))
+	tree.Insert_Envelope_Object(Geom_Envelope_new_double_double_double_double(float64(int32(5)), float64(int32(15)), float64(int32(5)), float64(int32(15))), javaruntime.Ref(jlit_2326))
+	tree.Insert_Envelope_Object(Geom_Envelope_new_double_double_double_double(float64(int32(10)), float64(int32(20)), float64(int32(10)), float64(int32(20))), javaruntime.Ref(jlit_2327))
+	tree.Insert_Envelope_Object(Geom_Envelope_new_double_double_double_double(float64(int32(15)), float64(int32(25)), float64(int32(15)), float64(int32(25))), javaruntime.Ref(jlit_2328))
+	tree.Remove_Envelope_Object(Geom_Envelope_new_double_double_double_double(float64(int32(10)), float64(int32(20)), float64(int32(10)), float64(int32(20))), javaruntime.Ref(jlit_2328))
 	junit.TestCase_assertEquals_int_int(int32(3), tree.Size_impl())
 }
 func (this *IndexStrtree_STRtreeTest) doTestCreateParentsFromVerticalSlice_int_int_int_int(childCount int32, nodeCapacity int32, expectedChildrenPerParentBoundable int32, expectedChildrenOfLastParent int32) {
 	var t_ *TestjtsIndex_STRtreeDemo_TestTree = TestjtsIndex_STRtreeDemo_TestTree_new(nodeCapacity)
-	var parentBoundables java.List = t_.CreateParentBoundablesFromVerticalSlice_List_int_impl(this.itemWrappers_int(childCount), int32(0))
+	var parentBoundables javaruntime.List = t_.CreateParentBoundablesFromVerticalSlice_List_int_impl(this.itemWrappers_int(childCount), int32(0))
 	{
 		var i int32 = int32(0)
 		for ; i < (parentBoundables.Size() - int32(1)); i++ {
@@ -189,7 +189,7 @@ func (this *IndexStrtree_STRtreeTest) doTestCreateParentsFromVerticalSlice_int_i
 }
 func (this *IndexStrtree_STRtreeTest) doTestVerticalSlices_int_int_int_int(itemCount int32, sliceCount int32, expectedBoundablesPerSlice int32, expectedBoundablesOnLastSlice int32) {
 	var t_ *TestjtsIndex_STRtreeDemo_TestTree = TestjtsIndex_STRtreeDemo_TestTree_new(int32(2))
-	var slices []java.List = t_.VerticalSlices_List_int_impl(this.itemWrappers_int(itemCount), sliceCount)
+	var slices []javaruntime.List = t_.VerticalSlices_List_int_impl(this.itemWrappers_int(itemCount), sliceCount)
 	junit.TestCase_assertEquals_int_int(sliceCount, int32(len(slices)))
 	{
 		var i int32 = int32(0)
@@ -199,15 +199,15 @@ func (this *IndexStrtree_STRtreeTest) doTestVerticalSlices_int_int_int_int(itemC
 	}
 	junit.TestCase_assertEquals_int_int(expectedBoundablesOnLastSlice, slices[(sliceCount-int32(1))].Size())
 }
-func (this *IndexStrtree_STRtreeTest) itemWrappers_int(size int32) java.List {
-	var itemWrappers *java.ArrayList = java.ArrayList_new()
+func (this *IndexStrtree_STRtreeTest) itemWrappers_int(size int32) javaruntime.List {
+	var itemWrappers *javaruntime.ArrayList = javaruntime.ArrayList_new()
 	{
 		var i int32 = int32(0)
 		for ; i < size; i++ {
-			itemWrappers.Add_Object(java.Ref(IndexStrtree_ItemBoundable_new(java.Ref(Geom_Envelope_new_double_double_double_double(float64(int32(0)), float64(int32(0)), float64(int32(0)), float64(int32(0)))), java.Object_new())))
+			itemWrappers.Add_Object(javaruntime.Ref(IndexStrtree_ItemBoundable_new(javaruntime.Ref(Geom_Envelope_new_double_double_double_double(float64(int32(0)), float64(int32(0)), float64(int32(0)), float64(int32(0)))), javaruntime.Object_new())))
 		}
 	}
-	return java.AnyTo[java.List](java.Ref(itemWrappers))
+	return javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(itemWrappers))
 }
 func TestIndexStrtree_STRtreeTest_testCreateParentsFromVerticalSlice(t *testing.T) {
 	junit.Run(t, func() {

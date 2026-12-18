@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"sync/atomic"
 	"unsafe"
 )
@@ -90,7 +90,7 @@ func (this *GeomUtil_GeometryEditor) editInternal_Geometry_GeometryEditorOperati
 	if Geom_LineString_isKind((*Geom_Geometry)(unsafe.Pointer(geometry))) {
 		return operation.Edit_Geometry_GeometryFactory(geometry, this.factory.Load())
 	}
-	Util_Assert_shouldNeverReachHere_String(java.Concat(jlit_122, java.ObjectImpl_GetClass(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(geometry)))).GetName()))
+	Util_Assert_shouldNeverReachHere_String(javaruntime.Concat(jlit_122, javaruntime.ObjectImpl_GetClass(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(geometry)))).GetName()))
 	return nil
 }
 func (this *GeomUtil_GeometryEditor) editPolygon_Polygon_GeometryEditorOperation(polygon *Geom_Polygon, operation GeomUtil_GeometryEditor_GeometryEditorOperation) *Geom_Polygon {
@@ -108,7 +108,7 @@ func (this *GeomUtil_GeometryEditor) editPolygon_Polygon_GeometryEditorOperation
 	if (shell == nil) || shell.IsEmpty_impl() {
 		return this.factory.Load().CreatePolygon()
 	}
-	var holes *java.ArrayList = java.ArrayList_new()
+	var holes *javaruntime.ArrayList = javaruntime.ArrayList_new()
 	{
 		var i int32 = int32(0)
 		for ; i < newPolygon.GetNumInteriorRing(); i++ {
@@ -119,11 +119,11 @@ func (this *GeomUtil_GeometryEditor) editPolygon_Polygon_GeometryEditorOperation
 			holes.Add_Object(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(hole))))
 		}
 	}
-	return this.factory.Load().CreatePolygon_LinearRing_LinearRingArr(shell, java.AnyTo[[]*Geom_LinearRing](holes.ToArray_ObjectArr(java.ArrRef([]*Geom_LinearRing{}))))
+	return this.factory.Load().CreatePolygon_LinearRing_LinearRingArr(shell, javaruntime.AnyTo[[]*Geom_LinearRing](holes.ToArray_ObjectArr(javaruntime.ArrRef([]*Geom_LinearRing{}))))
 }
 func (this *GeomUtil_GeometryEditor) editGeometryCollection_GeometryCollection_GeometryEditorOperation(collection *Geom_GeometryCollection, operation GeomUtil_GeometryEditor_GeometryEditorOperation) *Geom_GeometryCollection {
 	var collectionForType *Geom_GeometryCollection = Geom_GeometryCollection_downcast((*Geom_Geometry)(unsafe.Pointer(operation.Edit_Geometry_GeometryFactory((*Geom_Geometry)(unsafe.Pointer(collection)), this.factory.Load()))))
-	var geometries *java.ArrayList = java.ArrayList_new()
+	var geometries *javaruntime.ArrayList = javaruntime.ArrayList_new()
 	{
 		var i int32 = int32(0)
 		for ; i < collectionForType.GetNumGeometries_impl(); i++ {
@@ -134,16 +134,16 @@ func (this *GeomUtil_GeometryEditor) editGeometryCollection_GeometryCollection_G
 			geometries.Add_Object(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(geometry))))
 		}
 	}
-	if java.ObjectImpl_GetClass(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(collectionForType)))) == java.ClassOf("org.locationtech.jts.geom.MultiPoint") {
-		return (*Geom_GeometryCollection)(unsafe.Pointer(this.factory.Load().CreateMultiPoint_PointArr(java.AnyTo[[]*Geom_Point](geometries.ToArray_ObjectArr(java.ArrRef([]*Geom_Point{}))))))
+	if javaruntime.ObjectImpl_GetClass(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(collectionForType)))) == javaruntime.ClassOf("org.locationtech.jts.geom.MultiPoint") {
+		return (*Geom_GeometryCollection)(unsafe.Pointer(this.factory.Load().CreateMultiPoint_PointArr(javaruntime.AnyTo[[]*Geom_Point](geometries.ToArray_ObjectArr(javaruntime.ArrRef([]*Geom_Point{}))))))
 	}
-	if java.ObjectImpl_GetClass(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(collectionForType)))) == java.ClassOf("org.locationtech.jts.geom.MultiLineString") {
-		return (*Geom_GeometryCollection)(unsafe.Pointer(this.factory.Load().CreateMultiLineString_LineStringArr(java.AnyTo[[]*Geom_LineString](geometries.ToArray_ObjectArr(java.ArrRef([]*Geom_LineString{}))))))
+	if javaruntime.ObjectImpl_GetClass(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(collectionForType)))) == javaruntime.ClassOf("org.locationtech.jts.geom.MultiLineString") {
+		return (*Geom_GeometryCollection)(unsafe.Pointer(this.factory.Load().CreateMultiLineString_LineStringArr(javaruntime.AnyTo[[]*Geom_LineString](geometries.ToArray_ObjectArr(javaruntime.ArrRef([]*Geom_LineString{}))))))
 	}
-	if java.ObjectImpl_GetClass(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(collectionForType)))) == java.ClassOf("org.locationtech.jts.geom.MultiPolygon") {
-		return (*Geom_GeometryCollection)(unsafe.Pointer(this.factory.Load().CreateMultiPolygon_PolygonArr(java.AnyTo[[]*Geom_Polygon](geometries.ToArray_ObjectArr(java.ArrRef([]*Geom_Polygon{}))))))
+	if javaruntime.ObjectImpl_GetClass(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(collectionForType)))) == javaruntime.ClassOf("org.locationtech.jts.geom.MultiPolygon") {
+		return (*Geom_GeometryCollection)(unsafe.Pointer(this.factory.Load().CreateMultiPolygon_PolygonArr(javaruntime.AnyTo[[]*Geom_Polygon](geometries.ToArray_ObjectArr(javaruntime.ArrRef([]*Geom_Polygon{}))))))
 	}
-	return this.factory.Load().CreateGeometryCollection_GeometryArr(java.AnyTo[[]*Geom_Geometry](geometries.ToArray_ObjectArr(java.ArrRef([]*Geom_Geometry{}))))
+	return this.factory.Load().CreateGeometryCollection_GeometryArr(javaruntime.AnyTo[[]*Geom_Geometry](geometries.ToArray_ObjectArr(javaruntime.ArrRef([]*Geom_Geometry{}))))
 }
 
 // org.locationtech.jts.geom.util.GeometryEditor$GeometryEditorOperation
@@ -233,7 +233,7 @@ func GeomUtil_GeometryEditor_CoordinateOperation_downcast(p *GeomUtil_GeometryEd
 		return nil
 	}
 	if p.jkind_ < 42 || p.jkind_ > 44 {
-		panic(java.ClassCastError(GeomUtil_GeometryEditor_CoordinateOperation_toAny(p), "org.locationtech.jts.geom.util.GeometryEditor$CoordinateOperation"))
+		panic(javaruntime.ClassCastError(GeomUtil_GeometryEditor_CoordinateOperation_toAny(p), "org.locationtech.jts.geom.util.GeometryEditor$CoordinateOperation"))
 	}
 	return (*GeomUtil_GeometryEditor_CoordinateOperation)(unsafe.Pointer(p))
 }
@@ -280,7 +280,7 @@ func (this *GeomUtil_GeometryEditor_CoordinateOperation) Edit_CoordinateArr_Geom
 	case 44:
 		return (*Precision_SimpleGeometryPrecisionReducer_PrecisionReducerCoordinateOperation)(unsafe.Pointer(this)).Edit_CoordinateArr_Geometry_impl(a0, a1)
 	}
-	panic(java.AbstractMethodError("org.locationtech.jts.geom.util.GeometryEditor$CoordinateOperation.Edit_CoordinateArr_Geometry"))
+	panic(javaruntime.AbstractMethodError("org.locationtech.jts.geom.util.GeometryEditor$CoordinateOperation.Edit_CoordinateArr_Geometry"))
 }
 func (this *GeomUtil_GeometryEditor_CoordinateOperation) JIface_GeomUtil_GeometryEditor_GeometryEditorOperation() {
 }
@@ -322,7 +322,7 @@ func GeomUtil_GeometryEditor_CoordinateSequenceOperation_downcast(p *GeomUtil_Ge
 		return nil
 	}
 	if p.jkind_ < 45 || p.jkind_ > 47 {
-		panic(java.ClassCastError(GeomUtil_GeometryEditor_CoordinateSequenceOperation_toAny(p), "org.locationtech.jts.geom.util.GeometryEditor$CoordinateSequenceOperation"))
+		panic(javaruntime.ClassCastError(GeomUtil_GeometryEditor_CoordinateSequenceOperation_toAny(p), "org.locationtech.jts.geom.util.GeometryEditor$CoordinateSequenceOperation"))
 	}
 	return (*GeomUtil_GeometryEditor_CoordinateSequenceOperation)(unsafe.Pointer(p))
 }
@@ -363,7 +363,7 @@ func (this *GeomUtil_GeometryEditor_CoordinateSequenceOperation) Edit_Coordinate
 	case 47:
 		return (*Geom_GeometryFactory_CoordSeqCloneOp)(unsafe.Pointer(this)).Edit_CoordinateSequence_Geometry_impl(a0, a1)
 	}
-	panic(java.AbstractMethodError("org.locationtech.jts.geom.util.GeometryEditor$CoordinateSequenceOperation.Edit_CoordinateSequence_Geometry"))
+	panic(javaruntime.AbstractMethodError("org.locationtech.jts.geom.util.GeometryEditor$CoordinateSequenceOperation.Edit_CoordinateSequence_Geometry"))
 }
 func (this *GeomUtil_GeometryEditor_CoordinateSequenceOperation) JIface_GeomUtil_GeometryEditor_GeometryEditorOperation() {
 }

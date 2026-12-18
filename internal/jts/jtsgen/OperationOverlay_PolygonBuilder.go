@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -11,7 +11,7 @@ import (
 type OperationOverlay_PolygonBuilder struct {
 	jhash_          int32
 	geometryFactory *Geom_GeometryFactory
-	shellList       java.List
+	shellList       javaruntime.List
 }
 
 func (this *OperationOverlay_PolygonBuilder) JClass_OperationOverlay_PolygonBuilder() *OperationOverlay_PolygonBuilder {
@@ -45,23 +45,23 @@ func OperationOverlay_PolygonBuilder_new(geometryFactory *Geom_GeometryFactory) 
 	return this
 }
 func (this *OperationOverlay_PolygonBuilder) OperationOverlay_PolygonBuilder_init(geometryFactory *Geom_GeometryFactory) {
-	this.shellList = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	this.shellList = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 
 	this.geometryFactory = geometryFactory
 }
-func OperationOverlay_PolygonBuilder_findEdgeRingContaining(testEr *Geomgraph_EdgeRing, shellList java.List) *Geomgraph_EdgeRing {
+func OperationOverlay_PolygonBuilder_findEdgeRingContaining(testEr *Geomgraph_EdgeRing, shellList javaruntime.List) *Geomgraph_EdgeRing {
 	var testRing *Geom_LinearRing = testEr.GetLinearRing()
 	var testEnv *Geom_Envelope = testRing.GetEnvelopeInternal()
 	var testPt *Geom_Coordinate = testRing.GetCoordinateN_int(int32(0))
 	var minShell *Geomgraph_EdgeRing = nil
 	var minShellEnv *Geom_Envelope = nil
 	{
-		var it java.Iterator = shellList.Iterator()
+		var it javaruntime.Iterator = shellList.Iterator()
 		for it.HasNext() {
 			var tryShell *Geomgraph_EdgeRing = Geomgraph_EdgeRing_fromAny(it.Next())
 			var tryShellRing *Geom_LinearRing = tryShell.GetLinearRing()
 			var tryShellEnv *Geom_Envelope = tryShellRing.GetEnvelopeInternal()
-			if tryShellEnv.Equals_Object(java.Ref(testEnv)) {
+			if tryShellEnv.Equals_Object(javaruntime.Ref(testEnv)) {
 				continue
 			}
 			if !tryShellEnv.Contains_Envelope(testEnv) {
@@ -85,22 +85,22 @@ func OperationOverlay_PolygonBuilder_findEdgeRingContaining(testEr *Geomgraph_Ed
 func (this *OperationOverlay_PolygonBuilder) Add_PlanarGraph(graph *Geomgraph_PlanarGraph) {
 	this.Add_Collection_Collection(graph.GetEdgeEnds(), graph.GetNodes())
 }
-func (this *OperationOverlay_PolygonBuilder) Add_Collection_Collection(dirEdges java.Collection, nodes java.Collection) {
+func (this *OperationOverlay_PolygonBuilder) Add_Collection_Collection(dirEdges javaruntime.Collection, nodes javaruntime.Collection) {
 	Geomgraph_PlanarGraph_linkResultDirectedEdges(nodes)
-	var maxEdgeRings java.List = this.buildMaximalEdgeRings_Collection(dirEdges)
-	var freeHoleList java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
-	var edgeRings java.List = this.buildMinimalEdgeRings_List_List_List(maxEdgeRings, this.shellList, freeHoleList)
+	var maxEdgeRings javaruntime.List = this.buildMaximalEdgeRings_Collection(dirEdges)
+	var freeHoleList javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
+	var edgeRings javaruntime.List = this.buildMinimalEdgeRings_List_List_List(maxEdgeRings, this.shellList, freeHoleList)
 	this.sortShellsAndHoles_List_List_List(edgeRings, this.shellList, freeHoleList)
 	this.placeFreeHoles_List_List(this.shellList, freeHoleList)
 }
-func (this *OperationOverlay_PolygonBuilder) GetPolygons() java.List {
-	var resultPolyList java.List = this.computePolygons_List(this.shellList)
+func (this *OperationOverlay_PolygonBuilder) GetPolygons() javaruntime.List {
+	var resultPolyList javaruntime.List = this.computePolygons_List(this.shellList)
 	return resultPolyList
 }
-func (this *OperationOverlay_PolygonBuilder) buildMaximalEdgeRings_Collection(dirEdges java.Collection) java.List {
-	var maxEdgeRings java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+func (this *OperationOverlay_PolygonBuilder) buildMaximalEdgeRings_Collection(dirEdges javaruntime.Collection) javaruntime.List {
+	var maxEdgeRings javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	{
-		var it java.Iterator = dirEdges.Iterator()
+		var it javaruntime.Iterator = dirEdges.Iterator()
 		for it.HasNext() {
 			var de *Geomgraph_DirectedEdge = Geomgraph_DirectedEdge_fromAny(it.Next())
 			if de.IsInResult() && de.GetLabel_impl().IsArea() {
@@ -114,21 +114,21 @@ func (this *OperationOverlay_PolygonBuilder) buildMaximalEdgeRings_Collection(di
 	}
 	return maxEdgeRings
 }
-func (this *OperationOverlay_PolygonBuilder) buildMinimalEdgeRings_List_List_List(maxEdgeRings java.List, shellList java.List, freeHoleList java.List) java.List {
-	var edgeRings java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+func (this *OperationOverlay_PolygonBuilder) buildMinimalEdgeRings_List_List_List(maxEdgeRings javaruntime.List, shellList javaruntime.List, freeHoleList javaruntime.List) javaruntime.List {
+	var edgeRings javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	{
-		var it java.Iterator = maxEdgeRings.Iterator()
+		var it javaruntime.Iterator = maxEdgeRings.Iterator()
 		for it.HasNext() {
 			var er *OperationOverlay_MaximalEdgeRing = OperationOverlay_MaximalEdgeRing_fromAny(it.Next())
 			if er.GetMaxNodeDegree() > int32(2) {
 				er.LinkDirectedEdgesForMinimalEdgeRings()
-				var minEdgeRings java.List = er.BuildMinimalRings()
+				var minEdgeRings javaruntime.List = er.BuildMinimalRings()
 				var shell *Geomgraph_EdgeRing = this.findShell_List(minEdgeRings)
 				if shell != nil {
 					this.placePolygonHoles_EdgeRing_List(shell, minEdgeRings)
 					shellList.Add_Object(Geomgraph_EdgeRing_toAny((*Geomgraph_EdgeRing)(unsafe.Pointer(shell))))
 				} else {
-					freeHoleList.AddAll_Collection(java.AnyTo[java.Collection](minEdgeRings))
+					freeHoleList.AddAll_Collection(javaruntime.AnyTo[javaruntime.Collection](minEdgeRings))
 				}
 			} else {
 				edgeRings.Add_Object(Geomgraph_EdgeRing_toAny((*Geomgraph_EdgeRing)(unsafe.Pointer(er))))
@@ -137,11 +137,11 @@ func (this *OperationOverlay_PolygonBuilder) buildMinimalEdgeRings_List_List_Lis
 	}
 	return edgeRings
 }
-func (this *OperationOverlay_PolygonBuilder) findShell_List(minEdgeRings java.List) *Geomgraph_EdgeRing {
+func (this *OperationOverlay_PolygonBuilder) findShell_List(minEdgeRings javaruntime.List) *Geomgraph_EdgeRing {
 	var shellCount int32 = int32(0)
 	var shell *Geomgraph_EdgeRing = nil
 	{
-		var it java.Iterator = minEdgeRings.Iterator()
+		var it javaruntime.Iterator = minEdgeRings.Iterator()
 		for it.HasNext() {
 			var er *Geomgraph_EdgeRing = (*Geomgraph_EdgeRing)(unsafe.Pointer(OperationOverlay_MinimalEdgeRing_fromAny(it.Next())))
 			if !er.IsHole() {
@@ -153,9 +153,9 @@ func (this *OperationOverlay_PolygonBuilder) findShell_List(minEdgeRings java.Li
 	Util_Assert_isTrue_boolean_String((shellCount <= int32(1)), jlit_278)
 	return shell
 }
-func (this *OperationOverlay_PolygonBuilder) placePolygonHoles_EdgeRing_List(shell *Geomgraph_EdgeRing, minEdgeRings java.List) {
+func (this *OperationOverlay_PolygonBuilder) placePolygonHoles_EdgeRing_List(shell *Geomgraph_EdgeRing, minEdgeRings javaruntime.List) {
 	{
-		var it java.Iterator = minEdgeRings.Iterator()
+		var it javaruntime.Iterator = minEdgeRings.Iterator()
 		for it.HasNext() {
 			var er *OperationOverlay_MinimalEdgeRing = OperationOverlay_MinimalEdgeRing_fromAny(it.Next())
 			if er.IsHole() {
@@ -164,9 +164,9 @@ func (this *OperationOverlay_PolygonBuilder) placePolygonHoles_EdgeRing_List(she
 		}
 	}
 }
-func (this *OperationOverlay_PolygonBuilder) sortShellsAndHoles_List_List_List(edgeRings java.List, shellList java.List, freeHoleList java.List) {
+func (this *OperationOverlay_PolygonBuilder) sortShellsAndHoles_List_List_List(edgeRings javaruntime.List, shellList javaruntime.List, freeHoleList javaruntime.List) {
 	{
-		var it java.Iterator = edgeRings.Iterator()
+		var it javaruntime.Iterator = edgeRings.Iterator()
 		for it.HasNext() {
 			var er *Geomgraph_EdgeRing = Geomgraph_EdgeRing_fromAny(it.Next())
 			if er.IsHole() {
@@ -177,25 +177,25 @@ func (this *OperationOverlay_PolygonBuilder) sortShellsAndHoles_List_List_List(e
 		}
 	}
 }
-func (this *OperationOverlay_PolygonBuilder) placeFreeHoles_List_List(shellList java.List, freeHoleList java.List) {
+func (this *OperationOverlay_PolygonBuilder) placeFreeHoles_List_List(shellList javaruntime.List, freeHoleList javaruntime.List) {
 	{
-		var it java.Iterator = freeHoleList.Iterator()
+		var it javaruntime.Iterator = freeHoleList.Iterator()
 		for it.HasNext() {
 			var hole *Geomgraph_EdgeRing = Geomgraph_EdgeRing_fromAny(it.Next())
 			if hole.GetShell() == nil {
 				var shell *Geomgraph_EdgeRing = OperationOverlay_PolygonBuilder_findEdgeRingContaining(hole, shellList)
 				if shell == nil {
-					panic(java.Ref(Geom_TopologyException_new_String_Coordinate(jlit_308, hole.GetCoordinate_int(int32(0)))))
+					panic(javaruntime.Ref(Geom_TopologyException_new_String_Coordinate(jlit_308, hole.GetCoordinate_int(int32(0)))))
 				}
 				hole.SetShell_EdgeRing(shell)
 			}
 		}
 	}
 }
-func (this *OperationOverlay_PolygonBuilder) computePolygons_List(shellList java.List) java.List {
-	var resultPolyList java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+func (this *OperationOverlay_PolygonBuilder) computePolygons_List(shellList javaruntime.List) javaruntime.List {
+	var resultPolyList javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	{
-		var it java.Iterator = shellList.Iterator()
+		var it javaruntime.Iterator = shellList.Iterator()
 		for it.HasNext() {
 			var er *Geomgraph_EdgeRing = Geomgraph_EdgeRing_fromAny(it.Next())
 			var poly *Geom_Polygon = er.ToPolygon_GeometryFactory(this.geometryFactory)

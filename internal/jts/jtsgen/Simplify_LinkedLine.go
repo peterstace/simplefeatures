@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.simplify.LinkedLine
@@ -159,6 +159,6 @@ func (this *Simplify_LinkedLine) GetCoordinates() []*Geom_Coordinate {
 	}
 	return coords.ToCoordinateArray()
 }
-func (this *Simplify_LinkedLine) ToString() *java.String {
+func (this *Simplify_LinkedLine) ToString() *javaruntime.String {
 	return Io_WKTWriter_toLineString_CoordinateArr(this.GetCoordinates())
 }

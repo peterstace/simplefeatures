@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -47,21 +47,21 @@ func AlgorithmDistance_DirectedHausdorffDistanceTest_downcast(p *Testjts_Geometr
 		return nil
 	}
 	if p.jkind_ < 191 || p.jkind_ > 191 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.algorithm.distance.DirectedHausdorffDistanceTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.algorithm.distance.DirectedHausdorffDistanceTest"))
 	}
 	return (*AlgorithmDistance_DirectedHausdorffDistanceTest)(unsafe.Pointer(p))
 }
 
 const AlgorithmDistance_DirectedHausdorffDistanceTest_TOLERANCE float64 = float64(0.001)
 
-func AlgorithmDistance_DirectedHausdorffDistanceTest_new(name *java.String) *AlgorithmDistance_DirectedHausdorffDistanceTest {
+func AlgorithmDistance_DirectedHausdorffDistanceTest_new(name *javaruntime.String) *AlgorithmDistance_DirectedHausdorffDistanceTest {
 	this := &AlgorithmDistance_DirectedHausdorffDistanceTest{}
 	this.jkind_ = 191
 	this.JSetSelf(this)
 	this.AlgorithmDistance_DirectedHausdorffDistanceTest_init(name)
 	return this
 }
-func (this *AlgorithmDistance_DirectedHausdorffDistanceTest) AlgorithmDistance_DirectedHausdorffDistanceTest_init(name *java.String) {
+func (this *AlgorithmDistance_DirectedHausdorffDistanceTest) AlgorithmDistance_DirectedHausdorffDistanceTest_init(name *javaruntime.String) {
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *AlgorithmDistance_DirectedHausdorffDistanceTest) TestEmptyPoint() {
@@ -92,15 +92,15 @@ func (this *AlgorithmDistance_DirectedHausdorffDistanceTest) TestZeroLengthLineT
 	this.checkDistance_String_String_String(jlit_898, jlit_905, jlit_906)
 }
 func (this *AlgorithmDistance_DirectedHausdorffDistanceTest) TestNegativeTolerancePoint() {
-	java.Try(func() int {
+	javaruntime.Try(func() int {
 		{
 			this.checkDistance_String_String_double_String(jlit_898, jlit_899, float64(int32(-1)), jlit_900)
 			junit.TestCase_fail()
 		}
 		return 0
 	}, func(jex any) (int, bool) {
-		if java.IllegalArgumentException_isInstance(jex) {
-			var expected *java.IllegalArgumentException = java.IllegalArgumentException_fromAny(jex)
+		if javaruntime.IllegalArgumentException_isInstance(jex) {
+			var expected *javaruntime.IllegalArgumentException = javaruntime.IllegalArgumentException_fromAny(jex)
 			_ = expected
 			{
 			}
@@ -110,15 +110,15 @@ func (this *AlgorithmDistance_DirectedHausdorffDistanceTest) TestNegativeToleran
 	}, nil)
 }
 func (this *AlgorithmDistance_DirectedHausdorffDistanceTest) TestNegativeToleranceLine() {
-	java.Try(func() int {
+	javaruntime.Try(func() int {
 		{
 			this.checkDistance_String_String_double_String(jlit_901, jlit_899, float64(int32(-1)), jlit_902)
 			junit.TestCase_fail()
 		}
 		return 0
 	}, func(jex any) (int, bool) {
-		if java.IllegalArgumentException_isInstance(jex) {
-			var expected *java.IllegalArgumentException = java.IllegalArgumentException_fromAny(jex)
+		if javaruntime.IllegalArgumentException_isInstance(jex) {
+			var expected *javaruntime.IllegalArgumentException = javaruntime.IllegalArgumentException_fromAny(jex)
 			_ = expected
 			{
 			}
@@ -131,8 +131,8 @@ func (this *AlgorithmDistance_DirectedHausdorffDistanceTest) TestPointPoint() {
 	this.checkHausdorff_String_String_String(jlit_482, jlit_550, jlit_481)
 }
 func (this *AlgorithmDistance_DirectedHausdorffDistanceTest) TestPointsPoints() {
-	var a *java.String = jlit_907
-	var b *java.String = jlit_908
+	var a *javaruntime.String = jlit_907
+	var b *javaruntime.String = jlit_908
 	this.checkDistance_String_String_String(a, b, jlit_909)
 	this.checkDistance_String_String_String(b, a, jlit_910)
 	this.checkHausdorff_String_String_String(a, b, jlit_909)
@@ -159,8 +159,8 @@ func (this *AlgorithmDistance_DirectedHausdorffDistanceTest) TestLinesPolygon() 
 	this.checkHausdorff_String_String_String(jlit_923, jlit_924, jlit_925)
 }
 func (this *AlgorithmDistance_DirectedHausdorffDistanceTest) TestLinesPolygon2() {
-	var a *java.String = jlit_926
-	var b *java.String = jlit_927
+	var a *javaruntime.String = jlit_926
+	var b *javaruntime.String = jlit_927
 	this.checkDistance_String_String_String(a, b, jlit_928)
 	this.checkHausdorff_String_String_String(a, b, jlit_929)
 }
@@ -171,111 +171,111 @@ func (this *AlgorithmDistance_DirectedHausdorffDistanceTest) TestPolygonLineCros
 	this.checkDistanceStartPtLen_String_String_String_double(jlit_930, jlit_933, jlit_934, float64(0.01))
 }
 func (this *AlgorithmDistance_DirectedHausdorffDistanceTest) TestPolygonPolygon() {
-	var a *java.String = jlit_935
-	var b *java.String = jlit_936
+	var a *javaruntime.String = jlit_935
+	var b *javaruntime.String = jlit_936
 	this.checkDistance_String_String_String(b, a, jlit_937)
 	this.checkDistance_String_String_String(a, b, jlit_938)
 	this.checkHausdorff_String_String_String(a, b, jlit_938)
 }
 func (this *AlgorithmDistance_DirectedHausdorffDistanceTest) TestPolygonPolygonHolesNested() {
-	var a *java.String = jlit_939
-	var b *java.String = jlit_940
+	var a *javaruntime.String = jlit_939
+	var b *javaruntime.String = jlit_940
 	this.checkDistance_String_String_String(a, b, jlit_941)
 	this.checkDistance_String_String_double(b, a, float64(0.0))
 }
 func (this *AlgorithmDistance_DirectedHausdorffDistanceTest) TestMultiPolygons() {
-	var a *java.String = jlit_942
-	var b *java.String = jlit_943
+	var a *javaruntime.String = jlit_942
+	var b *javaruntime.String = jlit_943
 	this.checkDistance_String_String_String(a, b, jlit_944)
 	this.checkDistanceStartPtLen_String_String_String_double(b, a, jlit_945, float64(0.01))
 }
 func (this *AlgorithmDistance_DirectedHausdorffDistanceTest) TestLinePolygonCrossing() {
-	var wkt1 *java.String = jlit_946
-	var wkt2 *java.String = jlit_834
+	var wkt1 *javaruntime.String = jlit_946
+	var wkt2 *javaruntime.String = jlit_834
 	this.checkDistance_String_String_String(wkt1, wkt2, jlit_947)
 }
 func (this *AlgorithmDistance_DirectedHausdorffDistanceTest) TestNonVertexResult() {
-	var wkt1 *java.String = jlit_948
-	var wkt2 *java.String = jlit_949
+	var wkt1 *javaruntime.String = jlit_948
+	var wkt2 *javaruntime.String = jlit_949
 	this.checkHausdorff_String_String_String(wkt1, wkt2, jlit_950)
 	this.checkDistance_String_String_String(wkt1, wkt2, jlit_950)
 }
 func (this *AlgorithmDistance_DirectedHausdorffDistanceTest) TestDirectedLines() {
-	var wkt1 *java.String = jlit_951
-	var wkt2 *java.String = jlit_952
+	var wkt1 *javaruntime.String = jlit_951
+	var wkt2 *javaruntime.String = jlit_952
 	this.checkDistance_String_String_String(wkt1, wkt2, jlit_953)
 	this.checkDistance_String_String_String(wkt2, wkt1, jlit_954)
 }
 func (this *AlgorithmDistance_DirectedHausdorffDistanceTest) TestDirectedLines2() {
-	var wkt1 *java.String = jlit_951
-	var wkt2 *java.String = jlit_955
+	var wkt1 *javaruntime.String = jlit_951
+	var wkt2 *javaruntime.String = jlit_955
 	this.checkDistance_String_String_String(wkt1, wkt2, jlit_956)
 	this.checkDistance_String_String_String(wkt2, wkt1, jlit_954)
 }
 func (this *AlgorithmDistance_DirectedHausdorffDistanceTest) TestInteriorSegmentsLargeTol() {
-	var a *java.String = jlit_957
-	var b *java.String = jlit_834
+	var a *javaruntime.String = jlit_957
+	var b *javaruntime.String = jlit_834
 	this.checkDistance_String_String_double_double(a, b, float64(2.0), float64(0.0))
 }
 func (this *AlgorithmDistance_DirectedHausdorffDistanceTest) TestInteriorSegmentsSameExterior() {
-	var a *java.String = jlit_958
-	var b *java.String = jlit_834
+	var a *javaruntime.String = jlit_958
+	var b *javaruntime.String = jlit_834
 	this.checkDistance_String_String_double(a, b, float64(0.0))
 }
 func (this *AlgorithmDistance_DirectedHausdorffDistanceTest) TestFullyWithinDistanceEmptyPoints() {
-	var a *java.String = jlit_580
-	var b *java.String = jlit_959
+	var a *javaruntime.String = jlit_580
+	var b *javaruntime.String = jlit_959
 	this.checkFullyWithinDistanceEmpty_String_String(a, b)
 }
 func (this *AlgorithmDistance_DirectedHausdorffDistanceTest) TestFullyWithinDistanceEmptyLine() {
-	var a *java.String = jlit_896
-	var b *java.String = jlit_960
+	var a *javaruntime.String = jlit_896
+	var b *javaruntime.String = jlit_960
 	this.checkFullyWithinDistanceEmpty_String_String(a, b)
 }
 func (this *AlgorithmDistance_DirectedHausdorffDistanceTest) TestFullyWithinDistancePoints() {
-	var a *java.String = jlit_961
-	var b *java.String = jlit_959
+	var a *javaruntime.String = jlit_961
+	var b *javaruntime.String = jlit_959
 	this.checkFullyWithinDistance_String_String_double_boolean(a, b, float64(int32(1)), false)
 	this.checkFullyWithinDistance_String_String_double_boolean(a, b, float64(8.1), true)
 }
 func (this *AlgorithmDistance_DirectedHausdorffDistanceTest) TestFullyWithinDistanceDisconnectedLines() {
-	var a *java.String = jlit_962
-	var b *java.String = jlit_960
+	var a *javaruntime.String = jlit_962
+	var b *javaruntime.String = jlit_960
 	this.checkFullyWithinDistance_String_String_double_boolean(a, b, float64(int32(1)), false)
 	this.checkFullyWithinDistance_String_String_double_boolean(a, b, float64(int32(6)), true)
 	this.checkFullyWithinDistance_String_String_double_boolean(b, a, float64(int32(1)), false)
 	this.checkFullyWithinDistance_String_String_double_boolean(b, a, float64(7.1), true)
 }
 func (this *AlgorithmDistance_DirectedHausdorffDistanceTest) TestFullyWithinDistanceDisconnectedPolygons() {
-	var a *java.String = jlit_963
-	var b *java.String = jlit_964
+	var a *javaruntime.String = jlit_963
+	var b *javaruntime.String = jlit_964
 	this.checkFullyWithinDistance_String_String_double_boolean(a, b, float64(int32(1)), false)
 	this.checkFullyWithinDistance_String_String_double_boolean(a, b, float64(5.3), true)
 	this.checkFullyWithinDistance_String_String_double_boolean(b, a, float64(int32(1)), false)
 	this.checkFullyWithinDistance_String_String_double_boolean(b, a, float64(7.1), true)
 }
 func (this *AlgorithmDistance_DirectedHausdorffDistanceTest) TestFullyWithinDistanceLines() {
-	var a *java.String = jlit_965
-	var b *java.String = jlit_966
+	var a *javaruntime.String = jlit_965
+	var b *javaruntime.String = jlit_966
 	this.checkFullyWithinDistance_String_String_double_boolean(a, b, float64(int32(1)), false)
 	this.checkFullyWithinDistance_String_String_double_boolean(a, b, float64(int32(4)), false)
 	this.checkFullyWithinDistance_String_String_double_boolean(a, b, float64(int32(6)), true)
 }
 func (this *AlgorithmDistance_DirectedHausdorffDistanceTest) TestFullyWithinDistancePolygons() {
-	var a *java.String = jlit_967
-	var b *java.String = jlit_968
+	var a *javaruntime.String = jlit_967
+	var b *javaruntime.String = jlit_968
 	this.checkFullyWithinDistance_String_String_double_boolean(a, b, float64(int32(5)), false)
 	this.checkFullyWithinDistance_String_String_double_boolean(a, b, float64(int32(10)), false)
 	this.checkFullyWithinDistance_String_String_double_boolean(a, b, float64(int32(20)), true)
 }
 func (this *AlgorithmDistance_DirectedHausdorffDistanceTest) TestFullyWithinDistancePolygonsNestedWithHole() {
-	var a *java.String = jlit_969
-	var b *java.String = jlit_970
+	var a *javaruntime.String = jlit_969
+	var b *javaruntime.String = jlit_970
 	this.checkFullyWithinDistance_String_String_double_boolean(a, b, float64(int32(1)), false)
 	this.checkFullyWithinDistance_String_String_double_boolean(a, b, float64(int32(2)), true)
 	this.checkFullyWithinDistance_String_String_double_boolean(a, b, float64(int32(3)), true)
 }
-func (this *AlgorithmDistance_DirectedHausdorffDistanceTest) checkHausdorff_String_String_String(wkt1 *java.String, wkt2 *java.String, wktExpected *java.String) {
+func (this *AlgorithmDistance_DirectedHausdorffDistanceTest) checkHausdorff_String_String_String(wkt1 *javaruntime.String, wkt2 *javaruntime.String, wktExpected *javaruntime.String) {
 	var g1 *Geom_Geometry = this.Read_String(wkt1)
 	var g2 *Geom_Geometry = this.Read_String(wkt2)
 	var pts []*Geom_Coordinate = AlgorithmDistance_DirectedHausdorffDistance_hausdorffDistancePoints(g1, g2)
@@ -283,7 +283,7 @@ func (this *AlgorithmDistance_DirectedHausdorffDistanceTest) checkHausdorff_Stri
 	var expected *Geom_Geometry = this.Read_String(wktExpected)
 	this.CheckEqualExact_Geometry_Geometry_double(expected, result, float64(0.001))
 }
-func (this *AlgorithmDistance_DirectedHausdorffDistanceTest) checkDistance_String_String_String(wkt1 *java.String, wkt2 *java.String, wktExpected *java.String) {
+func (this *AlgorithmDistance_DirectedHausdorffDistanceTest) checkDistance_String_String_String(wkt1 *javaruntime.String, wkt2 *javaruntime.String, wktExpected *javaruntime.String) {
 	var g1 *Geom_Geometry = this.Read_String(wkt1)
 	var g2 *Geom_Geometry = this.Read_String(wkt2)
 	var pts []*Geom_Coordinate = AlgorithmDistance_DirectedHausdorffDistance_distancePoints_Geometry_Geometry(g1, g2)
@@ -291,7 +291,7 @@ func (this *AlgorithmDistance_DirectedHausdorffDistanceTest) checkDistance_Strin
 	var expected *Geom_Geometry = this.Read_String(wktExpected)
 	this.CheckEqualExact_Geometry_Geometry_double(expected, result, float64(0.001))
 }
-func (this *AlgorithmDistance_DirectedHausdorffDistanceTest) checkDistance_String_String_double_String(wkt1 *java.String, wkt2 *java.String, tolerance float64, wktExpected *java.String) {
+func (this *AlgorithmDistance_DirectedHausdorffDistanceTest) checkDistance_String_String_double_String(wkt1 *javaruntime.String, wkt2 *javaruntime.String, tolerance float64, wktExpected *javaruntime.String) {
 	var g1 *Geom_Geometry = this.Read_String(wkt1)
 	var g2 *Geom_Geometry = this.Read_String(wkt2)
 	var pts []*Geom_Coordinate = AlgorithmDistance_DirectedHausdorffDistance_distancePoints_Geometry_Geometry_double(g1, g2, tolerance)
@@ -299,7 +299,7 @@ func (this *AlgorithmDistance_DirectedHausdorffDistanceTest) checkDistance_Strin
 	var expected *Geom_Geometry = this.Read_String(wktExpected)
 	this.CheckEqualExact_Geometry_Geometry_double(expected, result, float64(0.001))
 }
-func (this *AlgorithmDistance_DirectedHausdorffDistanceTest) checkDistanceStartPtLen_String_String_String_double(wkt1 *java.String, wkt2 *java.String, wktExpected *java.String, resultTolerance float64) {
+func (this *AlgorithmDistance_DirectedHausdorffDistanceTest) checkDistanceStartPtLen_String_String_String_double(wkt1 *javaruntime.String, wkt2 *javaruntime.String, wktExpected *javaruntime.String, resultTolerance float64) {
 	var g1 *Geom_Geometry = this.Read_String(wkt1)
 	var g2 *Geom_Geometry = this.Read_String(wkt2)
 	var pts []*Geom_Coordinate = AlgorithmDistance_DirectedHausdorffDistance_distancePoints_Geometry_Geometry(g1, g2)
@@ -312,25 +312,25 @@ func (this *AlgorithmDistance_DirectedHausdorffDistanceTest) checkDistanceStartP
 	var distExpected float64 = expected.GetLength()
 	junit.TestCase_assertEquals_double_double_double(distExpected, distResult, resultTolerance)
 }
-func (this *AlgorithmDistance_DirectedHausdorffDistanceTest) checkDistance_String_String_double_double(wkt1 *java.String, wkt2 *java.String, tolerance float64, expectedDistance float64) {
+func (this *AlgorithmDistance_DirectedHausdorffDistanceTest) checkDistance_String_String_double_double(wkt1 *javaruntime.String, wkt2 *javaruntime.String, tolerance float64, expectedDistance float64) {
 	var g1 *Geom_Geometry = this.Read_String(wkt1)
 	var g2 *Geom_Geometry = this.Read_String(wkt2)
 	var distResult float64 = AlgorithmDistance_DirectedHausdorffDistance_distance_Geometry_Geometry_double(g1, g2, tolerance)
 	junit.TestCase_assertEquals_double_double_double(expectedDistance, distResult, float64(0.001))
 }
-func (this *AlgorithmDistance_DirectedHausdorffDistanceTest) checkDistance_String_String_double(wkt1 *java.String, wkt2 *java.String, expectedDistance float64) {
+func (this *AlgorithmDistance_DirectedHausdorffDistanceTest) checkDistance_String_String_double(wkt1 *javaruntime.String, wkt2 *javaruntime.String, expectedDistance float64) {
 	var g1 *Geom_Geometry = this.Read_String(wkt1)
 	var g2 *Geom_Geometry = this.Read_String(wkt2)
 	var distResult float64 = AlgorithmDistance_DirectedHausdorffDistance_distance_Geometry_Geometry(g1, g2)
 	junit.TestCase_assertEquals_double_double_double(expectedDistance, distResult, float64(0.001))
 }
-func (this *AlgorithmDistance_DirectedHausdorffDistanceTest) checkFullyWithinDistance_String_String_double_boolean(a *java.String, b *java.String, distance float64, expected bool) {
+func (this *AlgorithmDistance_DirectedHausdorffDistanceTest) checkFullyWithinDistance_String_String_double_boolean(a *javaruntime.String, b *javaruntime.String, distance float64, expected bool) {
 	var g1 *Geom_Geometry = this.Read_String(a)
 	var g2 *Geom_Geometry = this.Read_String(b)
 	var result bool = AlgorithmDistance_DirectedHausdorffDistance_isFullyWithinDistance_Geometry_Geometry_double(g1, g2, distance)
 	junit.TestCase_assertEquals_boolean_boolean(expected, result)
 }
-func (this *AlgorithmDistance_DirectedHausdorffDistanceTest) checkFullyWithinDistanceEmpty_String_String(a *java.String, b *java.String) {
+func (this *AlgorithmDistance_DirectedHausdorffDistanceTest) checkFullyWithinDistanceEmpty_String_String(a *javaruntime.String, b *javaruntime.String) {
 	this.checkFullyWithinDistance_String_String_double_boolean(a, b, float64(int32(0)), false)
 	this.checkFullyWithinDistance_String_String_double_boolean(b, a, float64(int32(0)), false)
 	this.checkFullyWithinDistance_String_String_double_boolean(a, b, float64(int32(1)), false)
@@ -338,7 +338,7 @@ func (this *AlgorithmDistance_DirectedHausdorffDistanceTest) checkFullyWithinDis
 	this.checkFullyWithinDistance_String_String_double_boolean(a, b, float64(int32(1000)), false)
 	this.checkFullyWithinDistance_String_String_double_boolean(b, a, float64(int32(1000)), false)
 }
-func (this *AlgorithmDistance_DirectedHausdorffDistanceTest) checkDistanceEmpty_String_String(a *java.String, b *java.String) {
+func (this *AlgorithmDistance_DirectedHausdorffDistanceTest) checkDistanceEmpty_String_String(a *javaruntime.String, b *javaruntime.String) {
 	var g1 *Geom_Geometry = this.Read_String(a)
 	var g2 *Geom_Geometry = this.Read_String(b)
 	var resultPts []*Geom_Coordinate = AlgorithmDistance_DirectedHausdorffDistance_distancePoints_Geometry_Geometry(g1, g2)

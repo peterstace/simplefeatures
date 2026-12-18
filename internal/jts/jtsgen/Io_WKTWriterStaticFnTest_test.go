@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -12,7 +12,7 @@ import (
 // org.locationtech.jts.io.WKTWriterStaticFnTest
 type Io_WKTWriterStaticFnTest struct {
 	Testjts_GeometryTestCase
-	_rnd    *java.Random
+	_rnd    *javaruntime.Random
 	_reader *Io_WKTReader
 }
 
@@ -49,23 +49,23 @@ func Io_WKTWriterStaticFnTest_downcast(p *Testjts_GeometryTestCase) *Io_WKTWrite
 		return nil
 	}
 	if p.jkind_ < 250 || p.jkind_ > 250 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.io.WKTWriterStaticFnTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.io.WKTWriterStaticFnTest"))
 	}
 	return (*Io_WKTWriterStaticFnTest)(unsafe.Pointer(p))
 }
-func Io_WKTWriterStaticFnTest_new(name *java.String) *Io_WKTWriterStaticFnTest {
+func Io_WKTWriterStaticFnTest_new(name *javaruntime.String) *Io_WKTWriterStaticFnTest {
 	this := &Io_WKTWriterStaticFnTest{}
 	this.jkind_ = 250
 	this.JSetSelf(this)
 	this.Io_WKTWriterStaticFnTest_init(name)
 	return this
 }
-func (this *Io_WKTWriterStaticFnTest) Io_WKTWriterStaticFnTest_init(name *java.String) {
+func (this *Io_WKTWriterStaticFnTest) Io_WKTWriterStaticFnTest_init(name *javaruntime.String) {
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *Io_WKTWriterStaticFnTest) SetUp_impl() {
 	this.Testjts_GeometryTestCase.SetUp_impl()
-	this._rnd = java.Random_new_long(int64(int32(13)))
+	this._rnd = javaruntime.Random_new_long(int64(int32(13)))
 	this._reader = Io_WKTReader_new()
 	this._reader.SetIsOldJtsCoordinateSyntaxAllowed_boolean(false)
 }
@@ -74,7 +74,7 @@ func (this *Io_WKTWriterStaticFnTest) TestStaticToPoint() {
 		var i int32 = int32(0)
 		for ; i < int32(1000); i++ {
 			var cs *Geom_Coordinate = Geom_Coordinate_new_double_double(float64(float64(int32(100))*this._rnd.NextDouble()), float64(float64(int32(100))*this._rnd.NextDouble()))
-			var toPointText *java.String = Io_WKTWriter_toPoint(cs)
+			var toPointText *javaruntime.String = Io_WKTWriter_toPoint(cs)
 			var cd *Geom_Coordinate = this._reader.Read_String(toPointText).GetCoordinate()
 			junit.TestCase_assertEquals_Object_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(cs))), Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(cd))))
 		}
@@ -93,7 +93,7 @@ func (this *Io_WKTWriterStaticFnTest) TestStaticToLineStringFromSequence() {
 					cs.SetOrdinate_int_int_double(j, int32(1), float64(float64(int32(100))*this._rnd.NextDouble()))
 				}
 			}
-			var toLineStringText *java.String = Io_WKTWriter_toLineString_CoordinateSequence(cs)
+			var toLineStringText *javaruntime.String = Io_WKTWriter_toLineString_CoordinateSequence(cs)
 			var cd Geom_CoordinateSequence = (Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this._reader.Read_String(toLineStringText))))).GetCoordinateSequence()
 			junit.TestCase_assertEquals_int_int(cs.Size(), cd.Size())
 			{
@@ -117,7 +117,7 @@ func (this *Io_WKTWriterStaticFnTest) TestStaticToLineStringFromCoordinateArray(
 					cs[j] = (*Geom_Coordinate)(unsafe.Pointer(Geom_CoordinateXY_new_double_double(float64(float64(int32(100))*this._rnd.NextDouble()), float64(float64(int32(100))*this._rnd.NextDouble()))))
 				}
 			}
-			var toLineStringText *java.String = Io_WKTWriter_toLineString_CoordinateArr(cs)
+			var toLineStringText *javaruntime.String = Io_WKTWriter_toLineString_CoordinateArr(cs)
 			var cd []*Geom_Coordinate = this._reader.Read_String(toLineStringText).GetCoordinates()
 			{
 				var j int32 = int32(0)
@@ -133,7 +133,7 @@ func (this *Io_WKTWriterStaticFnTest) TestStaticToLineStringFromTwoCoords() {
 		var i int32 = int32(0)
 		for ; i < int32(1000); i++ {
 			var cs []*Geom_Coordinate = []*Geom_Coordinate{(*Geom_Coordinate)(unsafe.Pointer(Geom_CoordinateXY_new_double_double(float64(float64(int32(100))*this._rnd.NextDouble()), float64(float64(int32(100))*this._rnd.NextDouble())))), (*Geom_Coordinate)(unsafe.Pointer(Geom_CoordinateXY_new_double_double(float64(float64(int32(100))*this._rnd.NextDouble()), float64(float64(int32(100))*this._rnd.NextDouble()))))}
-			var toLineStringText *java.String = Io_WKTWriter_toLineString_Coordinate_Coordinate(cs[int32(0)], cs[int32(1)])
+			var toLineStringText *javaruntime.String = Io_WKTWriter_toLineString_Coordinate_Coordinate(cs[int32(0)], cs[int32(1)])
 			var cd []*Geom_Coordinate = this._reader.Read_String(toLineStringText).GetCoordinates()
 			junit.TestCase_assertEquals_int_int(int32(2), int32(len(cd)))
 			junit.TestCase_assertEquals_Object_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(cs[int32(0)]))), Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(cd[int32(0)]))))
@@ -143,13 +143,13 @@ func (this *Io_WKTWriterStaticFnTest) TestStaticToLineStringFromTwoCoords() {
 }
 func (this *Io_WKTWriterStaticFnTest) TestPointNoSciNot() {
 	var coord *Geom_Coordinate = Geom_Coordinate_new_double_double(float64(int32(123456789)), float64(int32(987654321)))
-	var wkt *java.String = Io_WKTWriter_toPoint(coord)
+	var wkt *javaruntime.String = Io_WKTWriter_toPoint(coord)
 	junit.TestCase_assertEquals_String_String(jlit_2660, wkt)
 }
 func (this *Io_WKTWriterStaticFnTest) TestLineStringNoSciNot() {
 	var coord *Geom_Coordinate = Geom_Coordinate_new_double_double(float64(int32(123456789)), float64(int32(987654321)))
 	var coord2 *Geom_Coordinate = Geom_Coordinate_new_double_double(float64(int32(100000000)), float64(int32(900000000)))
-	var wkt *java.String = Io_WKTWriter_toLineString_Coordinate_Coordinate(coord, coord2)
+	var wkt *javaruntime.String = Io_WKTWriter_toLineString_Coordinate_Coordinate(coord, coord2)
 	junit.TestCase_assertEquals_String_String(jlit_2661, wkt)
 }
 func TestIo_WKTWriterStaticFnTest_testLineStringNoSciNot(t *testing.T) {

@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -47,18 +47,18 @@ func OperationBuffer_BufferParameterTest_downcast(p *Testjts_GeometryTestCase) *
 		return nil
 	}
 	if p.jkind_ < 257 || p.jkind_ > 257 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.buffer.BufferParameterTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.buffer.BufferParameterTest"))
 	}
 	return (*OperationBuffer_BufferParameterTest)(unsafe.Pointer(p))
 }
-func OperationBuffer_BufferParameterTest_new(name *java.String) *OperationBuffer_BufferParameterTest {
+func OperationBuffer_BufferParameterTest_new(name *javaruntime.String) *OperationBuffer_BufferParameterTest {
 	this := &OperationBuffer_BufferParameterTest{}
 	this.jkind_ = 257
 	this.JSetSelf(this)
 	this.OperationBuffer_BufferParameterTest_init(name)
 	return this
 }
-func (this *OperationBuffer_BufferParameterTest) OperationBuffer_BufferParameterTest_init(name *java.String) {
+func (this *OperationBuffer_BufferParameterTest) OperationBuffer_BufferParameterTest_init(name *javaruntime.String) {
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func OperationBuffer_BufferParameterTest_bufParamFlatMitre(mitreLimit float64) *OperationBuffer_BufferParameters {
@@ -119,16 +119,16 @@ func (this *OperationBuffer_BufferParameterTest) TestMitreSquareCCW1() {
 func (this *OperationBuffer_BufferParameterTest) TestMitreSquare1() {
 	this.checkBuffer_String_double_BufferParameters_String(jlit_1806, float64(10.0), OperationBuffer_BufferParameterTest_bufParamFlatMitre(float64(int32(1))), jlit_3118)
 }
-func (this *OperationBuffer_BufferParameterTest) checkBuffer_String_double_int_String(wkt *java.String, dist float64, quadSegs int32, wktExpected *java.String) {
+func (this *OperationBuffer_BufferParameterTest) checkBuffer_String_double_int_String(wkt *javaruntime.String, dist float64, quadSegs int32, wktExpected *javaruntime.String) {
 	this.checkBuffer_String_double_int_int_String(wkt, dist, quadSegs, int32(1), wktExpected)
 }
-func (this *OperationBuffer_BufferParameterTest) checkBuffer_String_double_int_int_String(wkt *java.String, dist float64, quadSegs int32, joinStyle int32, wktExpected *java.String) {
+func (this *OperationBuffer_BufferParameterTest) checkBuffer_String_double_int_int_String(wkt *javaruntime.String, dist float64, quadSegs int32, joinStyle int32, wktExpected *javaruntime.String) {
 	var param *OperationBuffer_BufferParameters = OperationBuffer_BufferParameters_new()
 	param.SetQuadrantSegments_int(quadSegs)
 	param.SetJoinStyle_int(joinStyle)
 	this.checkBuffer_String_double_BufferParameters_String(wkt, dist, param, wktExpected)
 }
-func (this *OperationBuffer_BufferParameterTest) checkBuffer_String_double_BufferParameters_String(wkt *java.String, dist float64, param *OperationBuffer_BufferParameters, wktExpected *java.String) {
+func (this *OperationBuffer_BufferParameterTest) checkBuffer_String_double_BufferParameters_String(wkt *javaruntime.String, dist float64, param *OperationBuffer_BufferParameters, wktExpected *javaruntime.String) {
 	var geom *Geom_Geometry = this.Read_String(wkt)
 	var result *Geom_Geometry = OperationBuffer_BufferOp_bufferOp_Geometry_double_BufferParameters(geom, dist, param)
 	var expected *Geom_Geometry = this.Read_String(wktExpected)

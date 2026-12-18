@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"math"
 	"unsafe"
 )
@@ -37,9 +37,9 @@ func Geom_PrecisionModel_isInstance(o any) bool {
 
 const Geom_PrecisionModel_serialVersionUID int64 = int64(7777263578777803835)
 
-var Geom_PrecisionModel_FIXED *Geom_PrecisionModel_Type = java.StaticInit(func() *Geom_PrecisionModel_Type { return Geom_PrecisionModel_Type_new(jlit_96) })
-var Geom_PrecisionModel_FLOATING *Geom_PrecisionModel_Type = java.StaticInit(func() *Geom_PrecisionModel_Type { return Geom_PrecisionModel_Type_new(jlit_97) })
-var Geom_PrecisionModel_FLOATING_SINGLE *Geom_PrecisionModel_Type = java.StaticInit(func() *Geom_PrecisionModel_Type { return Geom_PrecisionModel_Type_new(jlit_98) })
+var Geom_PrecisionModel_FIXED *Geom_PrecisionModel_Type = javaruntime.StaticInit(func() *Geom_PrecisionModel_Type { return Geom_PrecisionModel_Type_new(jlit_96) })
+var Geom_PrecisionModel_FLOATING *Geom_PrecisionModel_Type = javaruntime.StaticInit(func() *Geom_PrecisionModel_Type { return Geom_PrecisionModel_Type_new(jlit_97) })
+var Geom_PrecisionModel_FLOATING_SINGLE *Geom_PrecisionModel_Type = javaruntime.StaticInit(func() *Geom_PrecisionModel_Type { return Geom_PrecisionModel_Type_new(jlit_98) })
 
 const Geom_PrecisionModel_maximumPreciseValue float64 = float64(9.007199254740992e15)
 
@@ -96,7 +96,7 @@ func (this *Geom_PrecisionModel) Geom_PrecisionModel_init_PrecisionModel(pm *Geo
 	this.gridSize = pm.gridSize
 }
 func Geom_PrecisionModel_mostPrecise(pm1 *Geom_PrecisionModel, pm2 *Geom_PrecisionModel) *Geom_PrecisionModel {
-	if pm1.CompareTo_Object(java.Ref(pm2)) >= int32(0) {
+	if pm1.CompareTo_Object(javaruntime.Ref(pm2)) >= int32(0) {
 		return pm1
 	}
 	return pm2
@@ -113,7 +113,7 @@ func (this *Geom_PrecisionModel) GetMaximumSignificantDigits() int32 {
 			maxSigDigits = int32(6)
 		} else {
 			if unsafe.Pointer(this.modelType) == unsafe.Pointer(Geom_PrecisionModel_FIXED) {
-				maxSigDigits = (int32(1) + java.F2I(java.Math_ceil((java.Math_log(this.GetScale()) / java.Math_log(float64(int32(10)))))))
+				maxSigDigits = (int32(1) + javaruntime.F2I(javaruntime.Math_ceil((javaruntime.Math_log(this.GetScale()) / javaruntime.Math_log(float64(int32(10)))))))
 			}
 		}
 	}
@@ -136,10 +136,10 @@ func (this *Geom_PrecisionModel) GetType() *Geom_PrecisionModel_Type {
 }
 func (this *Geom_PrecisionModel) setScale_double(scale float64) {
 	if scale < float64(int32(0)) {
-		this.gridSize = java.Math_abs_double(scale)
+		this.gridSize = javaruntime.Math_abs_double(scale)
 		this.scale = (float64(1.0) / this.gridSize)
 	} else {
-		this.scale = java.Math_abs_double(scale)
+		this.scale = javaruntime.Math_abs_double(scale)
 		this.gridSize = float64(0.0)
 	}
 }
@@ -173,7 +173,7 @@ func (this *Geom_PrecisionModel) ToExternal_Coordinate_Coordinate(internal *Geom
 	external.y = internal.y
 }
 func (this *Geom_PrecisionModel) MakePrecise_double(val float64) float64 {
-	if java.Double_isNaN(val) || java.Double_isInfinite(val) {
+	if javaruntime.Double_isNaN(val) || javaruntime.Double_isInfinite(val) {
 		return val
 	}
 	if unsafe.Pointer(this.modelType) == unsafe.Pointer(Geom_PrecisionModel_FLOATING_SINGLE) {
@@ -182,9 +182,9 @@ func (this *Geom_PrecisionModel) MakePrecise_double(val float64) float64 {
 	}
 	if unsafe.Pointer(this.modelType) == unsafe.Pointer(Geom_PrecisionModel_FIXED) {
 		if this.gridSize > float64(int32(0)) {
-			return float64(float64(java.Math_round_double((val / this.gridSize))) * this.gridSize)
+			return float64(float64(javaruntime.Math_round_double((val / this.gridSize))) * this.gridSize)
 		} else {
-			return (float64(java.Math_round_double(float64(val*this.scale))) / this.scale)
+			return (float64(javaruntime.Math_round_double(float64(val*this.scale))) / this.scale)
 		}
 	}
 	return val
@@ -196,8 +196,8 @@ func (this *Geom_PrecisionModel) MakePrecise_Coordinate(coord *Geom_Coordinate) 
 	coord.x = this.MakePrecise_double(coord.x)
 	coord.y = this.MakePrecise_double(coord.y)
 }
-func (this *Geom_PrecisionModel) ToString() *java.String {
-	var description *java.String = jlit_99
+func (this *Geom_PrecisionModel) ToString() *javaruntime.String {
+	var description *javaruntime.String = jlit_99
 	if unsafe.Pointer(this.modelType) == unsafe.Pointer(Geom_PrecisionModel_FLOATING) {
 		description = jlit_100
 	} else {
@@ -205,7 +205,7 @@ func (this *Geom_PrecisionModel) ToString() *java.String {
 			description = jlit_101
 		} else {
 			if unsafe.Pointer(this.modelType) == unsafe.Pointer(Geom_PrecisionModel_FIXED) {
-				description = java.Concat(jlit_102, java.StrOfDouble(this.GetScale()), jlit_48)
+				description = javaruntime.Concat(jlit_102, javaruntime.StrOfDouble(this.GetScale()), jlit_48)
 			}
 		}
 	}
@@ -226,10 +226,10 @@ func (this *Geom_PrecisionModel) HashCode() int32 {
 		if this.modelType == nil {
 			return int32(0)
 		}
-		return java.ObjectImpl_HashCode(java.Ref(this.modelType))
+		return javaruntime.ObjectImpl_HashCode(javaruntime.Ref(this.modelType))
 	}()))
 	var temp int64
-	temp = java.Double_doubleToLongBits(this.scale)
+	temp = javaruntime.Double_doubleToLongBits(this.scale)
 	result = ((int32(31) * result) + int32((temp ^ (int64(uint64(temp) >> (int32(32) & 63))))))
 	return result
 }
@@ -237,13 +237,13 @@ func (this *Geom_PrecisionModel) CompareTo_Object(o any) int32 {
 	var other *Geom_PrecisionModel = Geom_PrecisionModel_fromAny(o)
 	var sigDigits int32 = this.GetMaximumSignificantDigits()
 	var otherSigDigits int32 = other.GetMaximumSignificantDigits()
-	return java.Integer_compare(sigDigits, otherSigDigits)
+	return javaruntime.Integer_compare(sigDigits, otherSigDigits)
 }
 
 // org.locationtech.jts.geom.PrecisionModel$Type
 type Geom_PrecisionModel_Type struct {
 	jhash_ int32
-	name   *java.String
+	name   *javaruntime.String
 }
 
 func (this *Geom_PrecisionModel_Type) JClass_Geom_PrecisionModel_Type() *Geom_PrecisionModel_Type {
@@ -274,21 +274,23 @@ func Geom_PrecisionModel_Type_isInstance(o any) bool {
 
 const Geom_PrecisionModel_Type_serialVersionUID int64 = int64(-5528602631731589822)
 
-var Geom_PrecisionModel_Type_nameToTypeMap java.Map = java.StaticInit(func() java.Map { return java.AnyTo[java.Map](java.Ref(java.HashMap_new())) })
+var Geom_PrecisionModel_Type_nameToTypeMap javaruntime.Map = javaruntime.StaticInit(func() javaruntime.Map {
+	return javaruntime.AnyTo[javaruntime.Map](javaruntime.Ref(javaruntime.HashMap_new()))
+})
 
-func Geom_PrecisionModel_Type_new(name *java.String) *Geom_PrecisionModel_Type {
+func Geom_PrecisionModel_Type_new(name *javaruntime.String) *Geom_PrecisionModel_Type {
 	this := &Geom_PrecisionModel_Type{}
 	this.Geom_PrecisionModel_Type_init(name)
 	return this
 }
-func (this *Geom_PrecisionModel_Type) Geom_PrecisionModel_Type_init(name *java.String) {
+func (this *Geom_PrecisionModel_Type) Geom_PrecisionModel_Type_init(name *javaruntime.String) {
 
 	this.name = name
-	Geom_PrecisionModel_Type_nameToTypeMap.Put_Object_Object(java.Ref(name), java.Ref(this))
+	Geom_PrecisionModel_Type_nameToTypeMap.Put_Object_Object(javaruntime.Ref(name), javaruntime.Ref(this))
 }
-func (this *Geom_PrecisionModel_Type) ToString() *java.String {
+func (this *Geom_PrecisionModel_Type) ToString() *javaruntime.String {
 	return this.name
 }
 func (this *Geom_PrecisionModel_Type) readResolve() any {
-	return Geom_PrecisionModel_Type_nameToTypeMap.Get_Object(java.Ref(this.name))
+	return Geom_PrecisionModel_Type_nameToTypeMap.Get_Object(javaruntime.Ref(this.name))
 }

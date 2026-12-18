@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -36,13 +36,13 @@ func Algorithm_AngleTest_isInstance(o any) bool {
 
 const Algorithm_AngleTest_TOLERANCE float64 = float64(1.0e-5)
 
-func Algorithm_AngleTest_new(name *java.String) *Algorithm_AngleTest {
+func Algorithm_AngleTest_new(name *javaruntime.String) *Algorithm_AngleTest {
 	this := &Algorithm_AngleTest{}
 	this.JSetSelf(this)
 	this.Algorithm_AngleTest_init(name)
 	return this
 }
-func (this *Algorithm_AngleTest) Algorithm_AngleTest_init(name *java.String) {
+func (this *Algorithm_AngleTest) Algorithm_AngleTest_init(name *javaruntime.String) {
 	this.TestCase.TestCase_init_String(name)
 }
 func Algorithm_AngleTest_p(x float64, y float64) *Geom_Coordinate {
@@ -109,12 +109,12 @@ func (this *Algorithm_AngleTest) TestInteriorAngle() {
 	var p1 *Geom_Coordinate = Algorithm_AngleTest_p(float64(int32(1)), float64(int32(2)))
 	var p2 *Geom_Coordinate = Algorithm_AngleTest_p(float64(int32(3)), float64(int32(2)))
 	var p3 *Geom_Coordinate = Algorithm_AngleTest_p(float64(int32(2)), float64(int32(1)))
-	junit.TestCase_assertEquals_double_double_double(float64(int32(45)), java.Math_toDegrees(Algorithm_Angle_interiorAngle(p1, p2, p3)), float64(0.01))
-	junit.TestCase_assertEquals_double_double_double(float64(int32(90)), java.Math_toDegrees(Algorithm_Angle_interiorAngle(p2, p3, p1)), float64(0.01))
-	junit.TestCase_assertEquals_double_double_double(float64(int32(45)), java.Math_toDegrees(Algorithm_Angle_interiorAngle(p3, p1, p2)), float64(0.01))
-	junit.TestCase_assertEquals_double_double_double(float64(int32(315)), java.Math_toDegrees(Algorithm_Angle_interiorAngle(p3, p2, p1)), float64(0.01))
-	junit.TestCase_assertEquals_double_double_double(float64(int32(270)), java.Math_toDegrees(Algorithm_Angle_interiorAngle(p1, p3, p2)), float64(0.01))
-	junit.TestCase_assertEquals_double_double_double(float64(int32(315)), java.Math_toDegrees(Algorithm_Angle_interiorAngle(p2, p1, p3)), float64(0.01))
+	junit.TestCase_assertEquals_double_double_double(float64(int32(45)), javaruntime.Math_toDegrees(Algorithm_Angle_interiorAngle(p1, p2, p3)), float64(0.01))
+	junit.TestCase_assertEquals_double_double_double(float64(int32(90)), javaruntime.Math_toDegrees(Algorithm_Angle_interiorAngle(p2, p3, p1)), float64(0.01))
+	junit.TestCase_assertEquals_double_double_double(float64(int32(45)), javaruntime.Math_toDegrees(Algorithm_Angle_interiorAngle(p3, p1, p2)), float64(0.01))
+	junit.TestCase_assertEquals_double_double_double(float64(int32(315)), javaruntime.Math_toDegrees(Algorithm_Angle_interiorAngle(p3, p2, p1)), float64(0.01))
+	junit.TestCase_assertEquals_double_double_double(float64(int32(270)), javaruntime.Math_toDegrees(Algorithm_Angle_interiorAngle(p1, p3, p2)), float64(0.01))
+	junit.TestCase_assertEquals_double_double_double(float64(int32(315)), javaruntime.Math_toDegrees(Algorithm_Angle_interiorAngle(p2, p1, p3)), float64(0.01))
 }
 func (this *Algorithm_AngleTest) TestInteriorAngle_randomTriangles() {
 	var geometryFactory *Geom_GeometryFactory = Geom_GeometryFactory_new()
@@ -133,17 +133,17 @@ func (this *Algorithm_AngleTest) TestInteriorAngle_randomTriangles() {
 				return triangle.GetCoordinates_impl()
 			}()
 			var sumOfInteriorAngles float64 = ((Algorithm_Angle_interiorAngle(c[int32(0)], c[int32(1)], c[int32(2)]) + Algorithm_Angle_interiorAngle(c[int32(1)], c[int32(2)], c[int32(0)])) + Algorithm_Angle_interiorAngle(c[int32(2)], c[int32(0)], c[int32(1)]))
-			junit.TestCase_assertEquals_String_double_double_double(java.Concat(java.StrOfInt(int32(i)), jlit_463, java.Arrays_toString_ObjectArr(java.ArrRef(c))), float64(3.141592653589793), sumOfInteriorAngles, float64(0.01))
+			junit.TestCase_assertEquals_String_double_double_double(javaruntime.Concat(javaruntime.StrOfInt(int32(i)), jlit_463, javaruntime.Arrays_toString_ObjectArr(javaruntime.ArrRef(c))), float64(3.141592653589793), sumOfInteriorAngles, float64(0.01))
 		}
 	}
 }
 func (this *Algorithm_AngleTest) TestAngleBisector() {
-	junit.TestCase_assertEquals_double_double_double(float64(int32(45)), java.Math_toDegrees(Algorithm_Angle_bisector(Algorithm_AngleTest_p(float64(int32(0)), float64(int32(1))), Algorithm_AngleTest_p(float64(int32(0)), float64(int32(0))), Algorithm_AngleTest_p(float64(int32(1)), float64(int32(0))))), float64(0.01))
-	junit.TestCase_assertEquals_double_double_double(float64(22.5), java.Math_toDegrees(Algorithm_Angle_bisector(Algorithm_AngleTest_p(float64(int32(1)), float64(int32(1))), Algorithm_AngleTest_p(float64(int32(0)), float64(int32(0))), Algorithm_AngleTest_p(float64(int32(1)), float64(int32(0))))), float64(0.01))
-	junit.TestCase_assertEquals_double_double_double(float64(67.5), java.Math_toDegrees(Algorithm_Angle_bisector(Algorithm_AngleTest_p(float64(int32(-1)), float64(int32(1))), Algorithm_AngleTest_p(float64(int32(0)), float64(int32(0))), Algorithm_AngleTest_p(float64(int32(1)), float64(int32(0))))), float64(0.01))
-	junit.TestCase_assertEquals_double_double_double(float64(int32(-45)), java.Math_toDegrees(Algorithm_Angle_bisector(Algorithm_AngleTest_p(float64(int32(0)), float64(int32(-1))), Algorithm_AngleTest_p(float64(int32(0)), float64(int32(0))), Algorithm_AngleTest_p(float64(int32(1)), float64(int32(0))))), float64(0.01))
-	junit.TestCase_assertEquals_double_double_double(float64(int32(180)), java.Math_toDegrees(Algorithm_Angle_bisector(Algorithm_AngleTest_p(float64(int32(-1)), float64(int32(-1))), Algorithm_AngleTest_p(float64(int32(0)), float64(int32(0))), Algorithm_AngleTest_p(float64(int32(-1)), float64(int32(1))))), float64(0.01))
-	junit.TestCase_assertEquals_double_double_double(float64(int32(45)), java.Math_toDegrees(Algorithm_Angle_bisector(Algorithm_AngleTest_p(float64(int32(13)), float64(int32(10))), Algorithm_AngleTest_p(float64(int32(10)), float64(int32(10))), Algorithm_AngleTest_p(float64(int32(10)), float64(int32(20))))), float64(0.01))
+	junit.TestCase_assertEquals_double_double_double(float64(int32(45)), javaruntime.Math_toDegrees(Algorithm_Angle_bisector(Algorithm_AngleTest_p(float64(int32(0)), float64(int32(1))), Algorithm_AngleTest_p(float64(int32(0)), float64(int32(0))), Algorithm_AngleTest_p(float64(int32(1)), float64(int32(0))))), float64(0.01))
+	junit.TestCase_assertEquals_double_double_double(float64(22.5), javaruntime.Math_toDegrees(Algorithm_Angle_bisector(Algorithm_AngleTest_p(float64(int32(1)), float64(int32(1))), Algorithm_AngleTest_p(float64(int32(0)), float64(int32(0))), Algorithm_AngleTest_p(float64(int32(1)), float64(int32(0))))), float64(0.01))
+	junit.TestCase_assertEquals_double_double_double(float64(67.5), javaruntime.Math_toDegrees(Algorithm_Angle_bisector(Algorithm_AngleTest_p(float64(int32(-1)), float64(int32(1))), Algorithm_AngleTest_p(float64(int32(0)), float64(int32(0))), Algorithm_AngleTest_p(float64(int32(1)), float64(int32(0))))), float64(0.01))
+	junit.TestCase_assertEquals_double_double_double(float64(int32(-45)), javaruntime.Math_toDegrees(Algorithm_Angle_bisector(Algorithm_AngleTest_p(float64(int32(0)), float64(int32(-1))), Algorithm_AngleTest_p(float64(int32(0)), float64(int32(0))), Algorithm_AngleTest_p(float64(int32(1)), float64(int32(0))))), float64(0.01))
+	junit.TestCase_assertEquals_double_double_double(float64(int32(180)), javaruntime.Math_toDegrees(Algorithm_Angle_bisector(Algorithm_AngleTest_p(float64(int32(-1)), float64(int32(-1))), Algorithm_AngleTest_p(float64(int32(0)), float64(int32(0))), Algorithm_AngleTest_p(float64(int32(-1)), float64(int32(1))))), float64(0.01))
+	junit.TestCase_assertEquals_double_double_double(float64(int32(45)), javaruntime.Math_toDegrees(Algorithm_Angle_bisector(Algorithm_AngleTest_p(float64(int32(13)), float64(int32(10))), Algorithm_AngleTest_p(float64(int32(10)), float64(int32(10))), Algorithm_AngleTest_p(float64(int32(10)), float64(int32(20))))), float64(0.01))
 }
 func (this *Algorithm_AngleTest) TestSinCosSnap() {
 	{
@@ -152,11 +152,11 @@ func (this *Algorithm_AngleTest) TestSinCosSnap() {
 			var ang float64 = Algorithm_Angle_toRadians(float64(angdeg))
 			var rSin float64 = Algorithm_Angle_sinSnap(ang)
 			var rCos float64 = Algorithm_Angle_cosSnap(ang)
-			var cSin float64 = java.Math_sin(ang)
-			var cCos float64 = java.Math_cos(ang)
+			var cSin float64 = javaruntime.Math_sin(ang)
+			var cCos float64 = javaruntime.Math_cos(ang)
 			if (angdeg % int32(90)) == int32(0) {
-				junit.TestCase_assertTrue_boolean((java.Math_abs_double((rSin - cSin)) < float64(1.0e-15)))
-				junit.TestCase_assertTrue_boolean((java.Math_abs_double((rCos - cCos)) < float64(1.0e-15)))
+				junit.TestCase_assertTrue_boolean((javaruntime.Math_abs_double((rSin - cSin)) < float64(1.0e-15)))
+				junit.TestCase_assertTrue_boolean((javaruntime.Math_abs_double((rCos - cCos)) < float64(1.0e-15)))
 			} else {
 				junit.TestCase_assertEquals_Object_Object(any(float64(rSin)), any(float64(cSin)))
 				junit.TestCase_assertEquals_Object_Object(any(float64(rCos)), any(float64(cCos)))
@@ -168,8 +168,8 @@ func (this *Algorithm_AngleTest) TestSinCosSnap() {
 		for ; angrad < float64(6.3); angrad = (angrad + float64(0.013)) {
 			var rSin float64 = Algorithm_Angle_sinSnap(angrad)
 			var rCos float64 = Algorithm_Angle_cosSnap(angrad)
-			junit.TestCase_assertEquals_Object_Object(any(float64(rSin)), any(float64(java.Math_sin(angrad))))
-			junit.TestCase_assertEquals_Object_Object(any(float64(rCos)), any(float64(java.Math_cos(angrad))))
+			junit.TestCase_assertEquals_Object_Object(any(float64(rSin)), any(float64(javaruntime.Math_sin(angrad))))
+			junit.TestCase_assertEquals_Object_Object(any(float64(rCos)), any(float64(javaruntime.Math_cos(angrad))))
 		}
 	}
 }

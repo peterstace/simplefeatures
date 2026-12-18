@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.operation.distance.IndexedFacetDistance
@@ -39,7 +39,7 @@ func OperationDistance_IndexedFacetDistance_isInstance(o any) bool {
 	return ok
 }
 
-var OperationDistance_IndexedFacetDistance_FACET_SEQ_DIST *OperationDistance_IndexedFacetDistance_FacetSequenceDistance = java.StaticInit(func() *OperationDistance_IndexedFacetDistance_FacetSequenceDistance {
+var OperationDistance_IndexedFacetDistance_FACET_SEQ_DIST *OperationDistance_IndexedFacetDistance_FacetSequenceDistance = javaruntime.StaticInit(func() *OperationDistance_IndexedFacetDistance_FacetSequenceDistance {
 	return OperationDistance_IndexedFacetDistance_FacetSequenceDistance_new()
 })
 
@@ -67,7 +67,7 @@ func OperationDistance_IndexedFacetDistance_nearestPoints(g1 *Geom_Geometry, g2 
 }
 func (this *OperationDistance_IndexedFacetDistance) nearestFacets_Geometry(g *Geom_Geometry) []any {
 	var tree2 *IndexStrtree_STRtree = OperationDistance_FacetSequenceTreeBuilder_build(g)
-	var obj []any = this.cachedTree.NearestNeighbour_STRtree_ItemDistance(tree2, java.AnyTo[IndexStrtree_ItemDistance](java.Ref(OperationDistance_IndexedFacetDistance_FACET_SEQ_DIST)))
+	var obj []any = this.cachedTree.NearestNeighbour_STRtree_ItemDistance(tree2, javaruntime.AnyTo[IndexStrtree_ItemDistance](javaruntime.Ref(OperationDistance_IndexedFacetDistance_FACET_SEQ_DIST)))
 	return obj
 }
 func (this *OperationDistance_IndexedFacetDistance) NearestPoints_Geometry(g *Geom_Geometry) []*Geom_Coordinate {
@@ -77,16 +77,16 @@ func (this *OperationDistance_IndexedFacetDistance) NearestPoints_Geometry(g *Ge
 	return fs1.NearestLocations_FacetSequence(fs2)
 }
 func (this *OperationDistance_IndexedFacetDistance) NearestLocation_Coordinate(p *Geom_Coordinate) *OperationDistance_CoordinateSequenceLocation {
-	var seq Geom_CoordinateSequence = java.AnyTo[Geom_CoordinateSequence](java.Ref(GeomImpl_CoordinateArraySequence_new_CoordinateArr([]*Geom_Coordinate{p})))
+	var seq Geom_CoordinateSequence = javaruntime.AnyTo[Geom_CoordinateSequence](javaruntime.Ref(GeomImpl_CoordinateArraySequence_new_CoordinateArr([]*Geom_Coordinate{p})))
 	var fs *OperationDistance_FacetSequence = OperationDistance_FacetSequence_new_CoordinateSequence_int(seq, int32(0))
-	var nearest any = this.cachedTree.NearestNeighbour_Envelope_Object_ItemDistance(fs.GetEnvelope(), java.Ref(fs), java.AnyTo[IndexStrtree_ItemDistance](java.Ref(OperationDistance_IndexedFacetDistance_FACET_SEQ_DIST)))
+	var nearest any = this.cachedTree.NearestNeighbour_Envelope_Object_ItemDistance(fs.GetEnvelope(), javaruntime.Ref(fs), javaruntime.AnyTo[IndexStrtree_ItemDistance](javaruntime.Ref(OperationDistance_IndexedFacetDistance_FACET_SEQ_DIST)))
 	var fsN *OperationDistance_FacetSequence = OperationDistance_FacetSequence_fromAny(nearest)
 	return fsN.NearestLocation_Coordinate(p)
 }
 func (this *OperationDistance_IndexedFacetDistance) NearestPoint_Coordinate(p *Geom_Coordinate) *Geom_Coordinate {
-	var seq Geom_CoordinateSequence = java.AnyTo[Geom_CoordinateSequence](java.Ref(GeomImpl_CoordinateArraySequence_new_CoordinateArr([]*Geom_Coordinate{p})))
+	var seq Geom_CoordinateSequence = javaruntime.AnyTo[Geom_CoordinateSequence](javaruntime.Ref(GeomImpl_CoordinateArraySequence_new_CoordinateArr([]*Geom_Coordinate{p})))
 	var fs *OperationDistance_FacetSequence = OperationDistance_FacetSequence_new_CoordinateSequence_int(seq, int32(0))
-	var nearest any = this.cachedTree.NearestNeighbour_Envelope_Object_ItemDistance(fs.GetEnvelope(), java.Ref(fs), java.AnyTo[IndexStrtree_ItemDistance](java.Ref(OperationDistance_IndexedFacetDistance_FACET_SEQ_DIST)))
+	var nearest any = this.cachedTree.NearestNeighbour_Envelope_Object_ItemDistance(fs.GetEnvelope(), javaruntime.Ref(fs), javaruntime.AnyTo[IndexStrtree_ItemDistance](javaruntime.Ref(OperationDistance_IndexedFacetDistance_FACET_SEQ_DIST)))
 	var fsN *OperationDistance_FacetSequence = OperationDistance_FacetSequence_fromAny(nearest)
 	return fsN.NearestLocation_Coordinate(p).GetCoordinate()
 }
@@ -100,9 +100,9 @@ func (this *OperationDistance_IndexedFacetDistance) Distance_Coordinate(p *Geom_
 	return p.Distance_Coordinate(this.NearestPoint_Coordinate(p))
 }
 func (this *OperationDistance_IndexedFacetDistance) Distance_Coordinate_Coordinate(p0 *Geom_Coordinate, p1 *Geom_Coordinate) float64 {
-	var seq Geom_CoordinateSequence = java.AnyTo[Geom_CoordinateSequence](java.Ref(GeomImpl_CoordinateArraySequence_new_CoordinateArr([]*Geom_Coordinate{p0, p1})))
+	var seq Geom_CoordinateSequence = javaruntime.AnyTo[Geom_CoordinateSequence](javaruntime.Ref(GeomImpl_CoordinateArraySequence_new_CoordinateArr([]*Geom_Coordinate{p0, p1})))
 	var fs2 *OperationDistance_FacetSequence = OperationDistance_FacetSequence_new_CoordinateSequence_int_int(seq, int32(0), int32(2))
-	var nearest any = this.cachedTree.NearestNeighbour_Envelope_Object_ItemDistance(fs2.GetEnvelope(), java.Ref(fs2), java.AnyTo[IndexStrtree_ItemDistance](java.Ref(OperationDistance_IndexedFacetDistance_FACET_SEQ_DIST)))
+	var nearest any = this.cachedTree.NearestNeighbour_Envelope_Object_ItemDistance(fs2.GetEnvelope(), javaruntime.Ref(fs2), javaruntime.AnyTo[IndexStrtree_ItemDistance](javaruntime.Ref(OperationDistance_IndexedFacetDistance_FACET_SEQ_DIST)))
 	var fs1 *OperationDistance_FacetSequence = OperationDistance_FacetSequence_fromAny(nearest)
 	var loc []*Geom_Coordinate = fs1.NearestLocations_FacetSequence(fs2)
 	return loc[int32(0)].Distance_Coordinate(loc[int32(1)])
@@ -113,7 +113,7 @@ func (this *OperationDistance_IndexedFacetDistance) IsWithinDistance_Geometry_do
 		return false
 	}
 	var tree2 *IndexStrtree_STRtree = OperationDistance_FacetSequenceTreeBuilder_build(g)
-	return this.cachedTree.IsWithinDistance_STRtree_ItemDistance_double(tree2, java.AnyTo[IndexStrtree_ItemDistance](java.Ref(OperationDistance_IndexedFacetDistance_FACET_SEQ_DIST)), maxDistance)
+	return this.cachedTree.IsWithinDistance_STRtree_ItemDistance_double(tree2, javaruntime.AnyTo[IndexStrtree_ItemDistance](javaruntime.Ref(OperationDistance_IndexedFacetDistance_FACET_SEQ_DIST)), maxDistance)
 }
 
 // org.locationtech.jts.operation.distance.IndexedFacetDistance$FacetSequenceDistance

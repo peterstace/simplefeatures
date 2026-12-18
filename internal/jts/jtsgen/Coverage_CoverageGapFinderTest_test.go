@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -47,18 +47,18 @@ func Coverage_CoverageGapFinderTest_downcast(p *Testjts_GeometryTestCase) *Cover
 		return nil
 	}
 	if p.jkind_ < 219 || p.jkind_ > 219 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.coverage.CoverageGapFinderTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.coverage.CoverageGapFinderTest"))
 	}
 	return (*Coverage_CoverageGapFinderTest)(unsafe.Pointer(p))
 }
-func Coverage_CoverageGapFinderTest_new(name *java.String) *Coverage_CoverageGapFinderTest {
+func Coverage_CoverageGapFinderTest_new(name *javaruntime.String) *Coverage_CoverageGapFinderTest {
 	this := &Coverage_CoverageGapFinderTest{}
 	this.jkind_ = 219
 	this.JSetSelf(this)
 	this.Coverage_CoverageGapFinderTest_init(name)
 	return this
 }
-func (this *Coverage_CoverageGapFinderTest) Coverage_CoverageGapFinderTest_init(name *java.String) {
+func (this *Coverage_CoverageGapFinderTest) Coverage_CoverageGapFinderTest_init(name *javaruntime.String) {
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func Coverage_CoverageGapFinderTest_toArray(geom *Geom_Geometry) []*Geom_Geometry {
@@ -74,7 +74,7 @@ func Coverage_CoverageGapFinderTest_toArray(geom *Geom_Geometry) []*Geom_Geometr
 func (this *Coverage_CoverageGapFinderTest) TestThreePolygonGap() {
 	this.checkGaps_String_double_String(jlit_1207, float64(int32(1)), jlit_1208)
 }
-func (this *Coverage_CoverageGapFinderTest) checkGaps_String_double_String(wktCoverage *java.String, gapWidth float64, wktExpected *java.String) {
+func (this *Coverage_CoverageGapFinderTest) checkGaps_String_double_String(wktCoverage *javaruntime.String, gapWidth float64, wktExpected *javaruntime.String) {
 	var covGeom *Geom_Geometry = this.Read_String(wktCoverage)
 	var coverage []*Geom_Geometry = Coverage_CoverageGapFinderTest_toArray(covGeom)
 	var actual *Geom_Geometry = Coverage_CoverageGapFinder_findGaps(coverage, gapWidth)

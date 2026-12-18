@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"math"
 	"unsafe"
 )
@@ -142,7 +142,7 @@ func (this *AlgorithmDistance_DirectedHausdorffDistance) FarthestPoints_Geometry
 }
 func (this *AlgorithmDistance_DirectedHausdorffDistance) computeDistancePoints_Geometry_double_double(geom *Geom_Geometry, tolerance float64, maxDistanceLimit float64) []*Geom_Coordinate {
 	if tolerance < float64(0.0) {
-		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_30)))
+		panic(javaruntime.Ref(javaruntime.IllegalArgumentException_new_String(jlit_30)))
 	}
 	if geom.IsEmpty() || this.target.IsEmpty() {
 		return nil
@@ -165,7 +165,7 @@ func (this *AlgorithmDistance_DirectedHausdorffDistance) computeDistancePoints_G
 func (this *AlgorithmDistance_DirectedHausdorffDistance) computeForPoints_Geometry_double(geom *Geom_Geometry, maxDistanceLimit float64) []*Geom_Coordinate {
 	var maxDist float64 = float64(-1.0)
 	var maxDistPtsAB []*Geom_Coordinate = nil
-	var geomi java.Iterator = java.AnyTo[java.Iterator](java.Ref(Geom_GeometryCollectionIterator_new(geom)))
+	var geomi javaruntime.Iterator = javaruntime.AnyTo[javaruntime.Iterator](javaruntime.Ref(Geom_GeometryCollectionIterator_new(geom)))
 	for geomi.HasNext() {
 		var geomElem *Geom_Geometry = Geom_Geometry_fromAny(geomi.Next())
 		if !(Geom_Point_isKind((*Geom_Geometry)(unsafe.Pointer(geomElem)))) {
@@ -190,7 +190,7 @@ func (this *AlgorithmDistance_DirectedHausdorffDistance) computeForPoints_Geomet
 	return maxDistPtsAB
 }
 func (this *AlgorithmDistance_DirectedHausdorffDistance) computeForEdges_Geometry_double_double(geom *Geom_Geometry, tolerance float64, maxDistanceLimit float64) []*Geom_Coordinate {
-	var segQueue *java.PriorityQueue = this.createSegQueue_Geometry(geom)
+	var segQueue *javaruntime.PriorityQueue = this.createSegQueue_Geometry(geom)
 	var segMaxDist *AlgorithmDistance_DirectedHausdorffDistance_DHDSegment = nil
 	var iter int64 = int64(int32(0))
 	for !segQueue.IsEmpty() {
@@ -229,11 +229,11 @@ func (this *AlgorithmDistance_DirectedHausdorffDistance) isSameOrCollinear_DHDSe
 	var f1 *OperationDistance_CoordinateSequenceLocation = this.targetDistance.NearestLocation_Coordinate(seg.p1)
 	return f0.IsSameSegment_CoordinateSequenceLocation(f1)
 }
-func (this *AlgorithmDistance_DirectedHausdorffDistance) addNonInterior_DHDSegment_PriorityQueue(segment *AlgorithmDistance_DirectedHausdorffDistance_DHDSegment, segQueue *java.PriorityQueue) {
+func (this *AlgorithmDistance_DirectedHausdorffDistance) addNonInterior_DHDSegment_PriorityQueue(segment *AlgorithmDistance_DirectedHausdorffDistance_DHDSegment, segQueue *javaruntime.PriorityQueue) {
 	if this.isInterior_DHDSegment(segment) {
 		return
 	}
-	segQueue.Add_Object(java.Ref(segment))
+	segQueue.Add_Object(javaruntime.Ref(segment))
 }
 func (this *AlgorithmDistance_DirectedHausdorffDistance) isInterior_DHDSegment(segment *AlgorithmDistance_DirectedHausdorffDistance_DHDSegment) bool {
 	if segment.GetMaxDistance() > float64(0.0) {
@@ -257,12 +257,12 @@ func (this *AlgorithmDistance_DirectedHausdorffDistance) computeForAreaInterior_
 	var ptB *Geom_Coordinate = this.targetDistance.NearestFacetPoint_Coordinate(ptA)
 	return AlgorithmDistance_DirectedHausdorffDistance_pair(ptA, ptB)
 }
-func (this *AlgorithmDistance_DirectedHausdorffDistance) createSegQueue_Geometry(geom *Geom_Geometry) *java.PriorityQueue {
-	var priq *java.PriorityQueue = java.PriorityQueue_new()
-	geom.Apply_GeometryComponentFilter(java.AnyTo[Geom_GeometryComponentFilter](java.Ref(AlgorithmDistance_DirectedHausdorffDistance_1_new(this, priq))))
+func (this *AlgorithmDistance_DirectedHausdorffDistance) createSegQueue_Geometry(geom *Geom_Geometry) *javaruntime.PriorityQueue {
+	var priq *javaruntime.PriorityQueue = javaruntime.PriorityQueue_new()
+	geom.Apply_GeometryComponentFilter(javaruntime.AnyTo[Geom_GeometryComponentFilter](javaruntime.Ref(AlgorithmDistance_DirectedHausdorffDistance_1_new(this, priq))))
 	return priq
 }
-func (this *AlgorithmDistance_DirectedHausdorffDistance) addSegments_CoordinateArr_PriorityQueue(pts []*Geom_Coordinate, priq *java.PriorityQueue) {
+func (this *AlgorithmDistance_DirectedHausdorffDistance) addSegments_CoordinateArr_PriorityQueue(pts []*Geom_Coordinate, priq *javaruntime.PriorityQueue) {
 	var segMaxDist *AlgorithmDistance_DirectedHausdorffDistance_DHDSegment = nil
 	var prevSeg *AlgorithmDistance_DirectedHausdorffDistance_DHDSegment = nil
 	{
@@ -289,7 +289,7 @@ func (this *AlgorithmDistance_DirectedHausdorffDistance) addSegments_CoordinateA
 type AlgorithmDistance_DirectedHausdorffDistance_1 struct {
 	jhash_   int32
 	outer_   *AlgorithmDistance_DirectedHausdorffDistance
-	cap_priq *java.PriorityQueue
+	cap_priq *javaruntime.PriorityQueue
 }
 
 func (this *AlgorithmDistance_DirectedHausdorffDistance_1) JClass_AlgorithmDistance_DirectedHausdorffDistance_1() *AlgorithmDistance_DirectedHausdorffDistance_1 {
@@ -319,7 +319,7 @@ func AlgorithmDistance_DirectedHausdorffDistance_1_isInstance(o any) bool {
 	})
 	return ok
 }
-func AlgorithmDistance_DirectedHausdorffDistance_1_new(outer_ *AlgorithmDistance_DirectedHausdorffDistance, cap_priq *java.PriorityQueue) *AlgorithmDistance_DirectedHausdorffDistance_1 {
+func AlgorithmDistance_DirectedHausdorffDistance_1_new(outer_ *AlgorithmDistance_DirectedHausdorffDistance, cap_priq *javaruntime.PriorityQueue) *AlgorithmDistance_DirectedHausdorffDistance_1 {
 	this := &AlgorithmDistance_DirectedHausdorffDistance_1{}
 	this.outer_ = outer_
 	this.cap_priq = cap_priq
@@ -531,7 +531,7 @@ func (this *AlgorithmDistance_DirectedHausdorffDistance_DHDSegment) GetMaxDistPt
 func (this *AlgorithmDistance_DirectedHausdorffDistance_DHDSegment) computeMaxDistances() {
 	var dist0 float64 = this.p0.Distance_Coordinate(this.nearPt0)
 	var dist1 float64 = this.p1.Distance_Coordinate(this.nearPt1)
-	this.maxDistance = java.Math_max_double_double(dist0, dist1)
+	this.maxDistance = javaruntime.Math_max_double_double(dist0, dist1)
 	this.maxDistanceBound = (this.maxDistance + (this.GetLength() / float64(int32(2))))
 }
 func (this *AlgorithmDistance_DirectedHausdorffDistance_DHDSegment) Bisect_TargetDistance(dist *AlgorithmDistance_DirectedHausdorffDistance_TargetDistance) []*AlgorithmDistance_DirectedHausdorffDistance_DHDSegment {
@@ -542,8 +542,8 @@ func (this *AlgorithmDistance_DirectedHausdorffDistance_DHDSegment) Bisect_Targe
 func (this *AlgorithmDistance_DirectedHausdorffDistance_DHDSegment) CompareTo_Object(jp_o any) int32 {
 	var o *AlgorithmDistance_DirectedHausdorffDistance_DHDSegment = AlgorithmDistance_DirectedHausdorffDistance_DHDSegment_fromAny(jp_o)
 	_ = o
-	return (-(java.Double_compare(this.maxDistanceBound, o.maxDistanceBound)))
+	return (-(javaruntime.Double_compare(this.maxDistanceBound, o.maxDistanceBound)))
 }
-func (this *AlgorithmDistance_DirectedHausdorffDistance_DHDSegment) ToString() *java.String {
+func (this *AlgorithmDistance_DirectedHausdorffDistance_DHDSegment) ToString() *javaruntime.String {
 	return Io_WKTWriter_toLineString_Coordinate_Coordinate(this.p0, this.p1)
 }

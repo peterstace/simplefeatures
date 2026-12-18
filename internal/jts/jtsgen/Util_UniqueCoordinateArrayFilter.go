@@ -3,15 +3,15 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
 // org.locationtech.jts.util.UniqueCoordinateArrayFilter
 type Util_UniqueCoordinateArrayFilter struct {
 	jhash_   int32
-	coordSet java.Set
-	list     java.List
+	coordSet javaruntime.Set
+	list     javaruntime.List
 }
 
 func (this *Util_UniqueCoordinateArrayFilter) JClass_Util_UniqueCoordinateArrayFilter() *Util_UniqueCoordinateArrayFilter {
@@ -45,8 +45,8 @@ func Util_UniqueCoordinateArrayFilter_new() *Util_UniqueCoordinateArrayFilter {
 	return this
 }
 func (this *Util_UniqueCoordinateArrayFilter) Util_UniqueCoordinateArrayFilter_init() {
-	this.coordSet = java.AnyTo[java.Set](java.Ref(java.HashSet_new()))
-	this.list = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	this.coordSet = javaruntime.AnyTo[javaruntime.Set](javaruntime.Ref(javaruntime.HashSet_new()))
+	this.list = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 
 }
 func Util_UniqueCoordinateArrayFilter_filterCoordinates(coords []*Geom_Coordinate) []*Geom_Coordinate {
@@ -61,7 +61,7 @@ func Util_UniqueCoordinateArrayFilter_filterCoordinates(coords []*Geom_Coordinat
 }
 func (this *Util_UniqueCoordinateArrayFilter) GetCoordinates() []*Geom_Coordinate {
 	var coordinates []*Geom_Coordinate = make([]*Geom_Coordinate, this.list.Size())
-	return java.AnyTo[[]*Geom_Coordinate](this.list.ToArray_ObjectArr(java.ArrRef(coordinates)))
+	return javaruntime.AnyTo[[]*Geom_Coordinate](this.list.ToArray_ObjectArr(javaruntime.ArrRef(coordinates)))
 }
 func (this *Util_UniqueCoordinateArrayFilter) Filter_Coordinate(coord *Geom_Coordinate) {
 	if this.coordSet.Add_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(coord)))) {

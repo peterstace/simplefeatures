@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.geom.util.AffineTransformation
@@ -87,7 +87,7 @@ func GeomUtil_AffineTransformation_new_Coordinate_Coordinate_Coordinate_Coordina
 }
 func (this *GeomUtil_AffineTransformation) GeomUtil_AffineTransformation_init_Coordinate_Coordinate_Coordinate_Coordinate_Coordinate_Coordinate(src0 *Geom_Coordinate, src1 *Geom_Coordinate, src2 *Geom_Coordinate, dest0 *Geom_Coordinate, dest1 *Geom_Coordinate, dest2 *Geom_Coordinate) {
 
-	panic(java.Ref(java.UnsupportedOperationException_new_String(jlit_112)))
+	panic(javaruntime.Ref(javaruntime.UnsupportedOperationException_new_String(jlit_112)))
 }
 func GeomUtil_AffineTransformation_reflectionInstance_double_double_double_double(x0 float64, y0 float64, x1 float64, y1 float64) *GeomUtil_AffineTransformation {
 	var trans *GeomUtil_AffineTransformation = GeomUtil_AffineTransformation_new()
@@ -100,7 +100,7 @@ func GeomUtil_AffineTransformation_reflectionInstance_double_double(x float64, y
 	return trans
 }
 func GeomUtil_AffineTransformation_rotationInstance_double(theta float64) *GeomUtil_AffineTransformation {
-	return GeomUtil_AffineTransformation_rotationInstance_double_double(java.Math_sin(theta), java.Math_cos(theta))
+	return GeomUtil_AffineTransformation_rotationInstance_double_double(javaruntime.Math_sin(theta), javaruntime.Math_cos(theta))
 }
 func GeomUtil_AffineTransformation_rotationInstance_double_double(sinTheta float64, cosTheta float64) *GeomUtil_AffineTransformation {
 	var trans *GeomUtil_AffineTransformation = GeomUtil_AffineTransformation_new()
@@ -108,7 +108,7 @@ func GeomUtil_AffineTransformation_rotationInstance_double_double(sinTheta float
 	return trans
 }
 func GeomUtil_AffineTransformation_rotationInstance_double_double_double(theta float64, x float64, y float64) *GeomUtil_AffineTransformation {
-	return GeomUtil_AffineTransformation_rotationInstance_double_double_double_double(java.Math_sin(theta), java.Math_cos(theta), x, y)
+	return GeomUtil_AffineTransformation_rotationInstance_double_double_double_double(javaruntime.Math_sin(theta), javaruntime.Math_cos(theta), x, y)
 }
 func GeomUtil_AffineTransformation_rotationInstance_double_double_double_double(sinTheta float64, cosTheta float64, x float64, y float64) *GeomUtil_AffineTransformation {
 	var trans *GeomUtil_AffineTransformation = GeomUtil_AffineTransformation_new()
@@ -173,7 +173,7 @@ func (this *GeomUtil_AffineTransformation) GetDeterminant() float64 {
 func (this *GeomUtil_AffineTransformation) GetInverse() *GeomUtil_AffineTransformation {
 	var det float64 = this.GetDeterminant()
 	if det == float64(int32(0)) {
-		panic(java.Ref(GeomUtil_NoninvertibleTransformationException_new_String(jlit_113)))
+		panic(javaruntime.Ref(GeomUtil_NoninvertibleTransformationException_new_String(jlit_113)))
 	}
 	var im00 float64 = (this.m11 / det)
 	var im10 float64 = ((-(this.m10)) / det)
@@ -185,7 +185,7 @@ func (this *GeomUtil_AffineTransformation) GetInverse() *GeomUtil_AffineTransfor
 }
 func (this *GeomUtil_AffineTransformation) SetToReflectionBasic_double_double_double_double(x0 float64, y0 float64, x1 float64, y1 float64) *GeomUtil_AffineTransformation {
 	if (x0 == x1) && (y0 == y1) {
-		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_114)))
+		panic(javaruntime.Ref(javaruntime.IllegalArgumentException_new_String(jlit_114)))
 	}
 	var dx float64 = (x1 - x0)
 	var dy float64 = (y1 - y0)
@@ -204,7 +204,7 @@ func (this *GeomUtil_AffineTransformation) SetToReflectionBasic_double_double_do
 }
 func (this *GeomUtil_AffineTransformation) SetToReflection_double_double_double_double(x0 float64, y0 float64, x1 float64, y1 float64) *GeomUtil_AffineTransformation {
 	if (x0 == x1) && (y0 == y1) {
-		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_114)))
+		panic(javaruntime.Ref(javaruntime.IllegalArgumentException_new_String(jlit_114)))
 	}
 	this.SetToTranslation_double_double((-(x0)), (-(y0)))
 	var dx float64 = (x1 - x0)
@@ -220,7 +220,7 @@ func (this *GeomUtil_AffineTransformation) SetToReflection_double_double_double_
 }
 func (this *GeomUtil_AffineTransformation) SetToReflection_double_double(x float64, y float64) *GeomUtil_AffineTransformation {
 	if (x == float64(0.0)) && (y == float64(0.0)) {
-		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_115)))
+		panic(javaruntime.Ref(javaruntime.IllegalArgumentException_new_String(jlit_115)))
 	}
 	if x == y {
 		this.m00 = float64(0.0)
@@ -240,7 +240,7 @@ func (this *GeomUtil_AffineTransformation) SetToReflection_double_double(x float
 	return this
 }
 func (this *GeomUtil_AffineTransformation) SetToRotation_double(theta float64) *GeomUtil_AffineTransformation {
-	this.SetToRotation_double_double(java.Math_sin(theta), java.Math_cos(theta))
+	this.SetToRotation_double_double(javaruntime.Math_sin(theta), javaruntime.Math_cos(theta))
 	return this
 }
 func (this *GeomUtil_AffineTransformation) SetToRotation_double_double(sinTheta float64, cosTheta float64) *GeomUtil_AffineTransformation {
@@ -253,7 +253,7 @@ func (this *GeomUtil_AffineTransformation) SetToRotation_double_double(sinTheta 
 	return this
 }
 func (this *GeomUtil_AffineTransformation) SetToRotation_double_double_double(theta float64, x float64, y float64) *GeomUtil_AffineTransformation {
-	this.SetToRotation_double_double_double_double(java.Math_sin(theta), java.Math_cos(theta), x, y)
+	this.SetToRotation_double_double_double_double(javaruntime.Math_sin(theta), javaruntime.Math_cos(theta), x, y)
 	return this
 }
 func (this *GeomUtil_AffineTransformation) SetToRotation_double_double_double_double(sinTheta float64, cosTheta float64, x float64, y float64) *GeomUtil_AffineTransformation {
@@ -367,7 +367,7 @@ func (this *GeomUtil_AffineTransformation) Transform_Coordinate_Coordinate(src *
 }
 func (this *GeomUtil_AffineTransformation) Transform_Geometry(g *Geom_Geometry) *Geom_Geometry {
 	var g2 *Geom_Geometry = g.Copy()
-	g2.Apply_CoordinateSequenceFilter(java.AnyTo[Geom_CoordinateSequenceFilter](java.Ref(this)))
+	g2.Apply_CoordinateSequenceFilter(javaruntime.AnyTo[Geom_CoordinateSequenceFilter](javaruntime.Ref(this)))
 	return g2
 }
 func (this *GeomUtil_AffineTransformation) Transform_CoordinateSequence_int(seq Geom_CoordinateSequence, i int32) {
@@ -403,35 +403,35 @@ func (this *GeomUtil_AffineTransformation) HashCode() int32 {
 	_ = prime
 	var result int32 = int32(1)
 	var temp int64
-	temp = java.Double_doubleToLongBits(this.m00)
+	temp = javaruntime.Double_doubleToLongBits(this.m00)
 	result = ((int32(31) * result) + int32((temp ^ (int64(uint64(temp) >> (int32(32) & 63))))))
-	temp = java.Double_doubleToLongBits(this.m01)
+	temp = javaruntime.Double_doubleToLongBits(this.m01)
 	result = ((int32(31) * result) + int32((temp ^ (int64(uint64(temp) >> (int32(32) & 63))))))
-	temp = java.Double_doubleToLongBits(this.m02)
+	temp = javaruntime.Double_doubleToLongBits(this.m02)
 	result = ((int32(31) * result) + int32((temp ^ (int64(uint64(temp) >> (int32(32) & 63))))))
-	temp = java.Double_doubleToLongBits(this.m10)
+	temp = javaruntime.Double_doubleToLongBits(this.m10)
 	result = ((int32(31) * result) + int32((temp ^ (int64(uint64(temp) >> (int32(32) & 63))))))
-	temp = java.Double_doubleToLongBits(this.m11)
+	temp = javaruntime.Double_doubleToLongBits(this.m11)
 	result = ((int32(31) * result) + int32((temp ^ (int64(uint64(temp) >> (int32(32) & 63))))))
-	temp = java.Double_doubleToLongBits(this.m12)
+	temp = javaruntime.Double_doubleToLongBits(this.m12)
 	result = ((int32(31) * result) + int32((temp ^ (int64(uint64(temp) >> (int32(32) & 63))))))
 	return result
 }
-func (this *GeomUtil_AffineTransformation) ToString() *java.String {
-	return java.Concat(jlit_116, java.StrOfDouble(this.m00), jlit_47, java.StrOfDouble(this.m01), jlit_47, java.StrOfDouble(this.m02), jlit_117, java.StrOfDouble(this.m10), jlit_47, java.StrOfDouble(this.m11), jlit_47, java.StrOfDouble(this.m12), jlit_118)
+func (this *GeomUtil_AffineTransformation) ToString() *javaruntime.String {
+	return javaruntime.Concat(jlit_116, javaruntime.StrOfDouble(this.m00), jlit_47, javaruntime.StrOfDouble(this.m01), jlit_47, javaruntime.StrOfDouble(this.m02), jlit_117, javaruntime.StrOfDouble(this.m10), jlit_47, javaruntime.StrOfDouble(this.m11), jlit_47, javaruntime.StrOfDouble(this.m12), jlit_118)
 }
 func (this *GeomUtil_AffineTransformation) Clone() any {
 	var jret any
 	_ = jret
-	if jf := java.Try(func() int {
+	if jf := javaruntime.Try(func() int {
 		{
-			jret = java.ObjectImpl_Clone(java.Ref(this))
+			jret = javaruntime.ObjectImpl_Clone(javaruntime.Ref(this))
 			return 1
 		}
 		return 0
 	}, func(jex any) (int, bool) {
-		if java.Exception_isInstance(jex) {
-			var ex *java.Exception = java.Exception_fromAny(jex)
+		if javaruntime.Exception_isInstance(jex) {
+			var ex *javaruntime.Exception = javaruntime.Exception_fromAny(jex)
 			_ = ex
 			{
 				Util_Assert_shouldNeverReachHere()

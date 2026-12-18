@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -108,7 +108,7 @@ func Algorithm_NonRobustCGAlgorithms_isCCW(ring []*Geom_Coordinate) bool {
 	var prev *Geom_Coordinate = ring[iPrev]
 	var next *Geom_Coordinate = ring[iNext]
 	if (prev.Equals_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(hip)))) || next.Equals_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(hip))))) || prev.Equals_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(next)))) {
-		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_643)))
+		panic(javaruntime.Ref(javaruntime.IllegalArgumentException_new_String(jlit_643)))
 	}
 	var prev2x float64 = (prev.x - hip.x)
 	var prev2y float64 = (prev.y - hip.y)
@@ -148,12 +148,12 @@ func Algorithm_NonRobustCGAlgorithms_distanceLineLine(A *Geom_Coordinate, B *Geo
 	var s_top float64 = (float64((A.y-C.y)*(B.x-A.x)) - float64((A.x-C.x)*(B.y-A.y)))
 	var s_bot float64 = (float64((B.x-A.x)*(D.y-C.y)) - float64((B.y-A.y)*(D.x-C.x)))
 	if (r_bot == float64(int32(0))) || (s_bot == float64(int32(0))) {
-		return java.Math_min_double_double(Algorithm_Distance_pointToSegment(A, C, D), java.Math_min_double_double(Algorithm_Distance_pointToSegment(B, C, D), java.Math_min_double_double(Algorithm_Distance_pointToSegment(C, A, B), Algorithm_Distance_pointToSegment(D, A, B))))
+		return javaruntime.Math_min_double_double(Algorithm_Distance_pointToSegment(A, C, D), javaruntime.Math_min_double_double(Algorithm_Distance_pointToSegment(B, C, D), javaruntime.Math_min_double_double(Algorithm_Distance_pointToSegment(C, A, B), Algorithm_Distance_pointToSegment(D, A, B))))
 	}
 	var s float64 = (s_top / s_bot)
 	var r float64 = (r_top / r_bot)
 	if (((r < float64(int32(0))) || (r > float64(int32(1)))) || (s < float64(int32(0)))) || (s > float64(int32(1))) {
-		return java.Math_min_double_double(Algorithm_Distance_pointToSegment(A, C, D), java.Math_min_double_double(Algorithm_Distance_pointToSegment(B, C, D), java.Math_min_double_double(Algorithm_Distance_pointToSegment(C, A, B), Algorithm_Distance_pointToSegment(D, A, B))))
+		return javaruntime.Math_min_double_double(Algorithm_Distance_pointToSegment(A, C, D), javaruntime.Math_min_double_double(Algorithm_Distance_pointToSegment(B, C, D), javaruntime.Math_min_double_double(Algorithm_Distance_pointToSegment(C, A, B), Algorithm_Distance_pointToSegment(D, A, B))))
 	}
 	return float64(0.0)
 }

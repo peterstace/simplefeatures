@@ -3,14 +3,14 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
 // org.locationtech.jts.geomgraph.NodeMap
 type Geomgraph_NodeMap struct {
 	jhash_   int32
-	nodeMap  java.Map
+	nodeMap  javaruntime.Map
 	nodeFact *Geomgraph_NodeFactory
 }
 
@@ -39,7 +39,7 @@ func Geomgraph_NodeMap_new(nodeFact *Geomgraph_NodeFactory) *Geomgraph_NodeMap {
 	return this
 }
 func (this *Geomgraph_NodeMap) Geomgraph_NodeMap_init(nodeFact *Geomgraph_NodeFactory) {
-	this.nodeMap = java.AnyTo[java.Map](java.Ref(java.TreeMap_new()))
+	this.nodeMap = javaruntime.AnyTo[javaruntime.Map](javaruntime.Ref(javaruntime.TreeMap_new()))
 
 	this.nodeFact = nodeFact
 }
@@ -68,16 +68,16 @@ func (this *Geomgraph_NodeMap) Add_EdgeEnd(e *Geomgraph_EdgeEnd) {
 func (this *Geomgraph_NodeMap) Find_Coordinate(coord *Geom_Coordinate) *Geomgraph_Node {
 	return Geomgraph_Node_fromAny(this.nodeMap.Get_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(coord)))))
 }
-func (this *Geomgraph_NodeMap) Iterator() java.Iterator {
+func (this *Geomgraph_NodeMap) Iterator() javaruntime.Iterator {
 	return this.nodeMap.Values().Iterator()
 }
-func (this *Geomgraph_NodeMap) Values() java.Collection {
+func (this *Geomgraph_NodeMap) Values() javaruntime.Collection {
 	return this.nodeMap.Values()
 }
-func (this *Geomgraph_NodeMap) GetBoundaryNodes_int(geomIndex int32) java.Collection {
-	var bdyNodes java.Collection = java.AnyTo[java.Collection](java.Ref(java.ArrayList_new()))
+func (this *Geomgraph_NodeMap) GetBoundaryNodes_int(geomIndex int32) javaruntime.Collection {
+	var bdyNodes javaruntime.Collection = javaruntime.AnyTo[javaruntime.Collection](javaruntime.Ref(javaruntime.ArrayList_new()))
 	{
-		var i java.Iterator = this.Iterator()
+		var i javaruntime.Iterator = this.Iterator()
 		for i.HasNext() {
 			var node *Geomgraph_Node = Geomgraph_Node_fromAny(i.Next())
 			if node.GetLabel().GetLocation_int(geomIndex) == int32(1) {
@@ -87,9 +87,9 @@ func (this *Geomgraph_NodeMap) GetBoundaryNodes_int(geomIndex int32) java.Collec
 	}
 	return bdyNodes
 }
-func (this *Geomgraph_NodeMap) Print_PrintStream(out *java.PrintStream) {
+func (this *Geomgraph_NodeMap) Print_PrintStream(out *javaruntime.PrintStream) {
 	{
-		var it java.Iterator = this.Iterator()
+		var it javaruntime.Iterator = this.Iterator()
 		for it.HasNext() {
 			var n *Geomgraph_Node = Geomgraph_Node_fromAny(it.Next())
 			n.Print_PrintStream(out)

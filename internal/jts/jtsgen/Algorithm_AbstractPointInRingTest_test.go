@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -40,15 +40,15 @@ func Algorithm_AbstractPointInRingTest_downcast(p *Testjts_GeometryTestCase) *Al
 		return nil
 	}
 	if p.jkind_ < 198 || p.jkind_ > 203 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.algorithm.AbstractPointInRingTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.algorithm.AbstractPointInRingTest"))
 	}
 	return (*Algorithm_AbstractPointInRingTest)(unsafe.Pointer(p))
 }
 
-var Algorithm_AbstractPointInRingTest_comb *java.String = jlit_456
-var Algorithm_AbstractPointInRingTest_repeatedPts *java.String = jlit_457
+var Algorithm_AbstractPointInRingTest_comb *javaruntime.String = jlit_456
+var Algorithm_AbstractPointInRingTest_repeatedPts *javaruntime.String = jlit_457
 
-func (this *Algorithm_AbstractPointInRingTest) Algorithm_AbstractPointInRingTest_init(name *java.String) {
+func (this *Algorithm_AbstractPointInRingTest) Algorithm_AbstractPointInRingTest_init(name *javaruntime.String) {
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *Algorithm_AbstractPointInRingTest) TestBox() {
@@ -88,7 +88,7 @@ func (this *Algorithm_AbstractPointInRingTest) TestRobustStressTriangles() {
 func (this *Algorithm_AbstractPointInRingTest) TestRobustTriangle() {
 	this.RunPtInRing_int_Coordinate_String(int32(2), Geom_Coordinate_new_double_double(float64(3.166572116932842), float64(48.5390194687463)), jlit_462)
 }
-func (this *Algorithm_AbstractPointInRingTest) RunPtInRing_int_Coordinate_String(a0 int32, a1 *Geom_Coordinate, a2 *java.String) {
+func (this *Algorithm_AbstractPointInRingTest) RunPtInRing_int_Coordinate_String(a0 int32, a1 *Geom_Coordinate, a2 *javaruntime.String) {
 	switch this.jkind_ {
 	case 199:
 		(*AlgorithmLocate_IndexedPointInAreaLocatorTest)(unsafe.Pointer(this)).RunPtInRing_int_Coordinate_String_impl(a0, a1, a2)
@@ -106,5 +106,5 @@ func (this *Algorithm_AbstractPointInRingTest) RunPtInRing_int_Coordinate_String
 		(*Algorithm_RayCrossingCounterTest)(unsafe.Pointer(this)).RunPtInRing_int_Coordinate_String_impl(a0, a1, a2)
 		return
 	}
-	panic(java.AbstractMethodError("org.locationtech.jts.algorithm.AbstractPointInRingTest.RunPtInRing_int_Coordinate_String"))
+	panic(javaruntime.AbstractMethodError("org.locationtech.jts.algorithm.AbstractPointInRingTest.RunPtInRing_int_Coordinate_String"))
 }

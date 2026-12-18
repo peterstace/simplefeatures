@@ -3,14 +3,14 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
 // org.locationtech.jts.geom.util.LineStringExtracter
 type GeomUtil_LineStringExtracter struct {
 	jhash_ int32
-	comps  java.List
+	comps  javaruntime.List
 }
 
 func (this *GeomUtil_LineStringExtracter) JClass_GeomUtil_LineStringExtracter() *GeomUtil_LineStringExtracter {
@@ -38,30 +38,30 @@ func GeomUtil_LineStringExtracter_isInstance(o any) bool {
 	})
 	return ok
 }
-func GeomUtil_LineStringExtracter_new(comps java.List) *GeomUtil_LineStringExtracter {
+func GeomUtil_LineStringExtracter_new(comps javaruntime.List) *GeomUtil_LineStringExtracter {
 	this := &GeomUtil_LineStringExtracter{}
 	this.GeomUtil_LineStringExtracter_init(comps)
 	return this
 }
-func (this *GeomUtil_LineStringExtracter) GeomUtil_LineStringExtracter_init(comps java.List) {
+func (this *GeomUtil_LineStringExtracter) GeomUtil_LineStringExtracter_init(comps javaruntime.List) {
 
 	this.comps = comps
 }
-func GeomUtil_LineStringExtracter_getLines_Geometry_List(geom *Geom_Geometry, lines java.List) java.List {
+func GeomUtil_LineStringExtracter_getLines_Geometry_List(geom *Geom_Geometry, lines javaruntime.List) javaruntime.List {
 	if Geom_LineString_isKind((*Geom_Geometry)(unsafe.Pointer(geom))) {
 		lines.Add_Object(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(geom))))
 	} else {
 		if Geom_GeometryCollection_isKind((*Geom_Geometry)(unsafe.Pointer(geom))) {
-			geom.Apply_GeometryFilter(java.AnyTo[Geom_GeometryFilter](java.Ref(GeomUtil_LineStringExtracter_new(lines))))
+			geom.Apply_GeometryFilter(javaruntime.AnyTo[Geom_GeometryFilter](javaruntime.Ref(GeomUtil_LineStringExtracter_new(lines))))
 		}
 	}
 	return lines
 }
-func GeomUtil_LineStringExtracter_getLines_Geometry(geom *Geom_Geometry) java.List {
-	return GeomUtil_LineStringExtracter_getLines_Geometry_List(geom, java.AnyTo[java.List](java.Ref(java.ArrayList_new())))
+func GeomUtil_LineStringExtracter_getLines_Geometry(geom *Geom_Geometry) javaruntime.List {
+	return GeomUtil_LineStringExtracter_getLines_Geometry_List(geom, javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new())))
 }
 func GeomUtil_LineStringExtracter_getGeometry(geom *Geom_Geometry) *Geom_Geometry {
-	return geom.GetFactory().BuildGeometry_Collection(java.AnyTo[java.Collection](GeomUtil_LineStringExtracter_getLines_Geometry(geom)))
+	return geom.GetFactory().BuildGeometry_Collection(javaruntime.AnyTo[javaruntime.Collection](GeomUtil_LineStringExtracter_getLines_Geometry(geom)))
 }
 func (this *GeomUtil_LineStringExtracter) Filter_Geometry(geom *Geom_Geometry) {
 	if Geom_LineString_isKind((*Geom_Geometry)(unsafe.Pointer(geom))) {

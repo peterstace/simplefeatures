@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.index.quadtree.QuadtreeCorrectTest
@@ -55,14 +55,14 @@ func (this *IndexQuadtree_QuadtreeCorrectTest) IndexQuadtree_QuadtreeCorrectTest
 }
 func (this *IndexQuadtree_QuadtreeCorrectTest) Run() {
 	this.Fill()
-	java.System_out.Println_String(java.Concat(jlit_2249, java.StrOfInt(int32(this.q.Depth())), jlit_2250, java.StrOfInt(int32(this.q.Size()))))
+	javaruntime.System_out.Println_String(javaruntime.Concat(jlit_2249, javaruntime.StrOfInt(int32(this.q.Depth())), jlit_2250, javaruntime.StrOfInt(int32(this.q.Size()))))
 	this.RunQueries()
 }
 func (this *IndexQuadtree_QuadtreeCorrectTest) Fill() {
 	this.CreateGrid_int(int32(2000))
 }
 func (this *IndexQuadtree_QuadtreeCorrectTest) CreateGrid_int(nGridCells int32) {
-	var gridSize int32 = java.F2I(java.Math_sqrt(float64(nGridCells)))
+	var gridSize int32 = javaruntime.F2I(javaruntime.Math_sqrt(float64(nGridCells)))
 	gridSize = (gridSize + int32(1))
 	var extent float64 = float64(2000.0)
 	var gridInc float64 = (extent / float64(gridSize))
@@ -76,7 +76,7 @@ func (this *IndexQuadtree_QuadtreeCorrectTest) CreateGrid_int(nGridCells int32) 
 					var x float64 = (float64(-1000.0) + float64(gridInc*float64(i)))
 					var y float64 = (float64(-1000.0) + float64(gridInc*float64(j)))
 					var env *Geom_Envelope = Geom_Envelope_new_double_double_double_double(x, (x + cellSize), y, (y + cellSize))
-					this.q.Insert_Envelope_Object(env, java.Ref(env))
+					this.q.Insert_Envelope_Object(env, javaruntime.Ref(env))
 					this.envList.Add_Envelope(env)
 				}
 			}
@@ -85,7 +85,7 @@ func (this *IndexQuadtree_QuadtreeCorrectTest) CreateGrid_int(nGridCells int32) 
 }
 func (this *IndexQuadtree_QuadtreeCorrectTest) RunQueries() {
 	var nGridCells int32 = int32(100)
-	var cellSize int32 = java.F2I(java.Math_sqrt(float64(2000.0)))
+	var cellSize int32 = javaruntime.F2I(javaruntime.Math_sqrt(float64(2000.0)))
 	var extent float64 = float64(2000.0)
 	var queryCellSize float64 = (float64(float64(2.0)*extent) / float64(cellSize))
 	this.QueryGrid_int_double(nGridCells, queryCellSize)
@@ -93,7 +93,7 @@ func (this *IndexQuadtree_QuadtreeCorrectTest) RunQueries() {
 func (this *IndexQuadtree_QuadtreeCorrectTest) QueryGrid_int_double(nGridCells int32, cellSize float64) {
 	var sw *Util_Stopwatch = Util_Stopwatch_new()
 	sw.Start()
-	var gridSize int32 = java.F2I(java.Math_sqrt(float64(nGridCells)))
+	var gridSize int32 = javaruntime.F2I(javaruntime.Math_sqrt(float64(nGridCells)))
 	gridSize = (gridSize + int32(1))
 	var extent float64 = float64(2000.0)
 	var gridInc float64 = (extent / float64(gridSize))
@@ -111,28 +111,28 @@ func (this *IndexQuadtree_QuadtreeCorrectTest) QueryGrid_int_double(nGridCells i
 			}
 		}
 	}
-	java.System_out.Println_String(java.Concat(jlit_2251, sw.GetTimeString()))
+	javaruntime.System_out.Println_String(javaruntime.Concat(jlit_2251, sw.GetTimeString()))
 }
 func (this *IndexQuadtree_QuadtreeCorrectTest) QueryTime_Envelope(env *Geom_Envelope) {
-	var eList java.List = this.envList.Query_Envelope(env)
+	var eList javaruntime.List = this.envList.Query_Envelope(env)
 	_ = eList
 }
 func (this *IndexQuadtree_QuadtreeCorrectTest) QueryTest_Envelope(env *Geom_Envelope) {
-	var candidateList java.List = this.q.Query_Envelope(env)
-	var finalList java.List = this.getOverlapping_List_Envelope(candidateList, env)
-	var eList java.List = this.envList.Query_Envelope(env)
+	var candidateList javaruntime.List = this.q.Query_Envelope(env)
+	var finalList javaruntime.List = this.getOverlapping_List_Envelope(candidateList, env)
+	var eList javaruntime.List = this.envList.Query_Envelope(env)
 	if finalList.Size() != eList.Size() {
-		panic(java.Ref(java.RuntimeException_new_String(jlit_2252)))
+		panic(javaruntime.Ref(javaruntime.RuntimeException_new_String(jlit_2252)))
 	}
 }
-func (this *IndexQuadtree_QuadtreeCorrectTest) getOverlapping_List_Envelope(items java.List, searchEnv *Geom_Envelope) java.List {
-	var result java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+func (this *IndexQuadtree_QuadtreeCorrectTest) getOverlapping_List_Envelope(items javaruntime.List, searchEnv *Geom_Envelope) javaruntime.List {
+	var result javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	{
 		var i int32 = int32(0)
 		for ; i < items.Size(); i++ {
 			var env *Geom_Envelope = Geom_Envelope_fromAny(items.Get_int(i))
 			if env.Intersects_Envelope(searchEnv) {
-				result.Add_Object(java.Ref(env))
+				result.Add_Object(javaruntime.Ref(env))
 			}
 		}
 	}

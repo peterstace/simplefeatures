@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 )
@@ -36,19 +36,19 @@ func Algorithm_OrientationIndexFailureTest_isInstance(o any) bool {
 	})
 	return ok
 }
-func Algorithm_OrientationIndexFailureTest_new(name *java.String) *Algorithm_OrientationIndexFailureTest {
+func Algorithm_OrientationIndexFailureTest_new(name *javaruntime.String) *Algorithm_OrientationIndexFailureTest {
 	this := &Algorithm_OrientationIndexFailureTest{}
 	this.JSetSelf(this)
 	this.Algorithm_OrientationIndexFailureTest_init(name)
 	return this
 }
-func (this *Algorithm_OrientationIndexFailureTest) Algorithm_OrientationIndexFailureTest_init(name *java.String) {
+func (this *Algorithm_OrientationIndexFailureTest) Algorithm_OrientationIndexFailureTest_init(name *javaruntime.String) {
 	this.TestCase.TestCase_init_String(name)
 }
 func Algorithm_OrientationIndexFailureTest_isAllOrientationsEqual(p0x float64, p0y float64, p1x float64, p1y float64, p2x float64, p2y float64) bool {
 	var pts []*Geom_Coordinate = []*Geom_Coordinate{Geom_Coordinate_new_double_double(p0x, p0y), Geom_Coordinate_new_double_double(p1x, p1y), Geom_Coordinate_new_double_double(p2x, p2y)}
 	if !Algorithm_OrientationIndexFailureTest_isAllOrientationsEqualDD(pts) {
-		panic(java.Ref(java.IllegalStateException_new_String(jlit_646)))
+		panic(javaruntime.Ref(javaruntime.IllegalStateException_new_String(jlit_646)))
 	}
 	return Algorithm_OrientationIndexTest_isAllOrientationsEqual_CoordinateArr(pts)
 }

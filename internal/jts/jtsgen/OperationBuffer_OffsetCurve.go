@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -67,7 +67,7 @@ func (this *OperationBuffer_OffsetCurve) OperationBuffer_OffsetCurve_init_Geomet
 
 	this.inputGeom = geom
 	this.distance = distance
-	this.matchDistance = (java.Math_abs_double(distance) / float64(int32(10000)))
+	this.matchDistance = (javaruntime.Math_abs_double(distance) / float64(int32(10000)))
 	this.geomFactory = this.inputGeom.GetFactory()
 	this.bufferParams = OperationBuffer_BufferParameters_new()
 	if bufParams != nil {
@@ -122,7 +122,7 @@ func OperationBuffer_OffsetCurve_rawOffset_LineString_double(line *Geom_LineStri
 	return OperationBuffer_OffsetCurve_rawOffset_LineString_double_BufferParameters(line, distance, OperationBuffer_BufferParameters_new())
 }
 func OperationBuffer_OffsetCurve_getBufferOriented(geom *Geom_LineString, distance float64, bufParams *OperationBuffer_BufferParameters) *Geom_Polygon {
-	var buffer *Geom_Geometry = OperationBuffer_BufferOp_bufferOp_Geometry_double_BufferParameters((*Geom_Geometry)(unsafe.Pointer(geom)), java.Math_abs_double(distance), bufParams)
+	var buffer *Geom_Geometry = OperationBuffer_BufferOp_bufferOp_Geometry_double_BufferParameters((*Geom_Geometry)(unsafe.Pointer(geom)), javaruntime.Math_abs_double(distance), bufParams)
 	var bufferPoly *Geom_Polygon = OperationBuffer_OffsetCurve_extractMaxAreaPolygon(buffer)
 	if distance < float64(int32(0)) {
 		bufferPoly = Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(bufferPoly.Reverse_impl())))
@@ -170,7 +170,7 @@ func (this *OperationBuffer_OffsetCurve) SetJoined_boolean(isJoined bool) {
 	this.isJoined = isJoined
 }
 func (this *OperationBuffer_OffsetCurve) GetCurve() *Geom_Geometry {
-	return GeomUtil_GeometryMapper_flatMap_Geometry_int_MapOp(this.inputGeom, int32(1), java.AnyTo[GeomUtil_GeometryMapper_MapOp](java.Ref(OperationBuffer_OffsetCurve_1_new(this))))
+	return GeomUtil_GeometryMapper_flatMap_Geometry_int_MapOp(this.inputGeom, int32(1), javaruntime.AnyTo[GeomUtil_GeometryMapper_MapOp](javaruntime.Ref(OperationBuffer_OffsetCurve_1_new(this))))
 }
 func (this *OperationBuffer_OffsetCurve) computePolygonCurve_Polygon_double(poly *Geom_Polygon, distance float64) *Geom_Geometry {
 	var buffer *Geom_Geometry
@@ -191,7 +191,7 @@ func (this *OperationBuffer_OffsetCurve) computeCurve_LineString_double(lineGeom
 	if lineGeom.GetNumPoints_impl() == int32(2) {
 		return (*Geom_Geometry)(unsafe.Pointer(this.offsetSegment_CoordinateArr_double(lineGeom.GetCoordinates_impl(), distance)))
 	}
-	var sections java.List = this.computeSections_LineString_double(lineGeom, distance)
+	var sections javaruntime.List = this.computeSections_LineString_double(lineGeom, distance)
 	var offsetCurve *Geom_Geometry
 	if this.isJoined {
 		offsetCurve = OperationBuffer_OffsetCurveSection_toLine(sections, this.geomFactory)
@@ -200,9 +200,9 @@ func (this *OperationBuffer_OffsetCurve) computeCurve_LineString_double(lineGeom
 	}
 	return offsetCurve
 }
-func (this *OperationBuffer_OffsetCurve) computeSections_LineString_double(lineGeom *Geom_LineString, distance float64) java.List {
+func (this *OperationBuffer_OffsetCurve) computeSections_LineString_double(lineGeom *Geom_LineString, distance float64) javaruntime.List {
 	var rawCurve []*Geom_Coordinate = OperationBuffer_OffsetCurve_rawOffset_LineString_double_BufferParameters(lineGeom, distance, this.bufferParams)
-	var sections java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	var sections javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	if int32(len(rawCurve)) == int32(0) {
 		return sections
 	}
@@ -222,7 +222,7 @@ func (this *OperationBuffer_OffsetCurve) offsetSegment_CoordinateArr_double(pts 
 	var offsetSeg *Geom_LineSegment = (Geom_LineSegment_new_Coordinate_Coordinate(pts[int32(0)], pts[int32(1)])).Offset_double(distance)
 	return this.geomFactory.CreateLineString_CoordinateArr([]*Geom_Coordinate{offsetSeg.p0, offsetSeg.p1})
 }
-func (this *OperationBuffer_OffsetCurve) computeCurveSections_CoordinateArr_CoordinateArr_List(bufferRingPts []*Geom_Coordinate, rawCurve []*Geom_Coordinate, sections java.List) {
+func (this *OperationBuffer_OffsetCurve) computeCurveSections_CoordinateArr_CoordinateArr_List(bufferRingPts []*Geom_Coordinate, rawCurve []*Geom_Coordinate, sections javaruntime.List) {
 	var rawPosition []float64 = make([]float64, (int32(len(bufferRingPts)) - int32(1)))
 	{
 		var i int32 = int32(0)
@@ -258,7 +258,7 @@ func (this *OperationBuffer_OffsetCurve) matchSegments_Coordinate_Coordinate_int
 	bufferSegIndex.Query_Envelope_MonotoneChainSelectAction(matchEnv, (*IndexChain_MonotoneChainSelectAction)(unsafe.Pointer(matchAction)))
 	return matchAction.GetBufferMinIndex()
 }
-func (this *OperationBuffer_OffsetCurve) extractSections_CoordinateArr_doubleArr_int_List(ringPts []*Geom_Coordinate, rawCurveLoc []float64, startIndex int32, sections java.List) {
+func (this *OperationBuffer_OffsetCurve) extractSections_CoordinateArr_doubleArr_int_List(ringPts []*Geom_Coordinate, rawCurveLoc []float64, startIndex int32, sections javaruntime.List) {
 	var sectionStart int32 = startIndex
 	var sectionCount int32 = int32(0)
 	var sectionEnd int32
@@ -268,9 +268,9 @@ func (this *OperationBuffer_OffsetCurve) extractSections_CoordinateArr_doubleArr
 		var lastIndex int32 = OperationBuffer_OffsetCurve_prev(sectionEnd, int32(len(rawCurveLoc)))
 		var lastLoc float64 = rawCurveLoc[lastIndex]
 		var section *OperationBuffer_OffsetCurveSection = OperationBuffer_OffsetCurveSection_create(ringPts, sectionStart, sectionEnd, location, lastLoc)
-		sections.Add_Object(java.Ref(section))
+		sections.Add_Object(javaruntime.Ref(section))
 		sectionStart = this.findSectionStart_doubleArr_int(rawCurveLoc, sectionEnd)
-		if java.PostInc(&sectionCount) > int32(len(ringPts)) {
+		if javaruntime.PostInc(&sectionCount) > int32(len(ringPts)) {
 			Util_Assert_shouldNeverReachHere_String(jlit_277)
 		}
 	}
@@ -288,7 +288,7 @@ func (this *OperationBuffer_OffsetCurve) findSectionStart_doubleArr_int(loc []fl
 			return start
 		}
 		if this.isJoined {
-			var locDelta float64 = java.Math_abs_double((loc[start] - loc[prev]))
+			var locDelta float64 = javaruntime.Math_abs_double((loc[start] - loc[prev]))
 			if locDelta > float64(int32(1)) {
 				return start
 			}
@@ -306,7 +306,7 @@ func (this *OperationBuffer_OffsetCurve) findSectionEnd_doubleArr_int_int(loc []
 			return next
 		}
 		if this.isJoined {
-			var locDelta float64 = java.Math_abs_double((loc[next] - loc[end]))
+			var locDelta float64 = javaruntime.Math_abs_double((loc[next] - loc[end]))
 			if locDelta > float64(int32(1)) {
 				return next
 			}
@@ -415,7 +415,7 @@ func OperationBuffer_OffsetCurve_MatchCurveSegmentAction_downcast(p *IndexChain_
 		return nil
 	}
 	if p.jkind_ < 122 || p.jkind_ > 122 {
-		panic(java.ClassCastError(IndexChain_MonotoneChainSelectAction_toAny(p), "org.locationtech.jts.operation.buffer.OffsetCurve$MatchCurveSegmentAction"))
+		panic(javaruntime.ClassCastError(IndexChain_MonotoneChainSelectAction_toAny(p), "org.locationtech.jts.operation.buffer.OffsetCurve$MatchCurveSegmentAction"))
 	}
 	return (*OperationBuffer_OffsetCurve_MatchCurveSegmentAction)(unsafe.Pointer(p))
 }

@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 )
@@ -36,22 +36,22 @@ func Util_PriorityQueueTest_isInstance(o any) bool {
 	})
 	return ok
 }
-func Util_PriorityQueueTest_new(name *java.String) *Util_PriorityQueueTest {
+func Util_PriorityQueueTest_new(name *javaruntime.String) *Util_PriorityQueueTest {
 	this := &Util_PriorityQueueTest{}
 	this.JSetSelf(this)
 	this.Util_PriorityQueueTest_init(name)
 	return this
 }
-func (this *Util_PriorityQueueTest) Util_PriorityQueueTest_init(name *java.String) {
+func (this *Util_PriorityQueueTest) Util_PriorityQueueTest_init(name *javaruntime.String) {
 	this.TestCase.TestCase_init_String(name)
 }
 func (this *Util_PriorityQueueTest) TestOrder1() {
 	var q *Util_PriorityQueue = Util_PriorityQueue_new()
-	q.Add_Comparable(java.Integer_valueOf_int(int32(1)))
-	q.Add_Comparable(java.Integer_valueOf_int(int32(10)))
-	q.Add_Comparable(java.Integer_valueOf_int(int32(5)))
-	q.Add_Comparable(java.Integer_valueOf_int(int32(8)))
-	q.Add_Comparable(java.Integer_valueOf_int(int32(-1)))
+	q.Add_Comparable(javaruntime.Integer_valueOf_int(int32(1)))
+	q.Add_Comparable(javaruntime.Integer_valueOf_int(int32(10)))
+	q.Add_Comparable(javaruntime.Integer_valueOf_int(int32(5)))
+	q.Add_Comparable(javaruntime.Integer_valueOf_int(int32(8)))
+	q.Add_Comparable(javaruntime.Integer_valueOf_int(int32(-1)))
 	this.checkOrder_PriorityQueue(q)
 }
 func (this *Util_PriorityQueueTest) TestOrderRandom1() {
@@ -63,7 +63,7 @@ func (this *Util_PriorityQueueTest) addRandomItems_PriorityQueue_int(q *Util_Pri
 	{
 		var i int32 = int32(0)
 		for ; i < num; i++ {
-			q.Add_Comparable(java.Integer_valueOf_int(java.F2I((float64(float64(num) * java.Math_random())))))
+			q.Add_Comparable(javaruntime.Integer_valueOf_int(javaruntime.F2I((float64(float64(num) * javaruntime.Math_random())))))
 		}
 	}
 }
@@ -74,7 +74,7 @@ func (this *Util_PriorityQueueTest) checkOrder_PriorityQueue(q *Util_PriorityQue
 		if curr == nil {
 			curr = next
 		} else {
-			junit.TestCase_assertTrue_boolean((java.Comparable_CompareTo_Object(next, curr) >= int32(0)))
+			junit.TestCase_assertTrue_boolean((javaruntime.Comparable_CompareTo_Object(next, curr) >= int32(0)))
 		}
 	}
 }

@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.index.bintree.Key
@@ -69,6 +69,6 @@ func (this *IndexBintree_Key) ComputeKey_Interval(itemInterval *IndexBintree_Int
 }
 func (this *IndexBintree_Key) computeInterval_int_Interval(level int32, itemInterval *IndexBintree_Interval) {
 	var size float64 = IndexQuadtree_DoubleBits_powerOf2(level)
-	this.pt = float64(java.Math_floor((itemInterval.GetMin() / size)) * size)
+	this.pt = float64(javaruntime.Math_floor((itemInterval.GetMin() / size)) * size)
 	this.interval.Init_double_double(this.pt, (this.pt + size))
 }

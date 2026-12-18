@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"sync"
 	"sync/atomic"
 	"unsafe"
@@ -60,7 +60,7 @@ func (this *AlgorithmLocate_IndexedPointInAreaLocator) Locate_Coordinate(p *Geom
 	}
 	var rcc *Algorithm_RayCrossingCounter = Algorithm_RayCrossingCounter_new(p)
 	var visitor *AlgorithmLocate_IndexedPointInAreaLocator_SegmentVisitor = AlgorithmLocate_IndexedPointInAreaLocator_SegmentVisitor_new(rcc)
-	this.index.Load().Query_double_double_ItemVisitor(p.y, p.y, java.AnyTo[Index_ItemVisitor](java.Ref(visitor)))
+	this.index.Load().Query_double_double_ItemVisitor(p.y, p.y, javaruntime.AnyTo[Index_ItemVisitor](javaruntime.Ref(visitor)))
 	return rcc.GetLocation()
 }
 func (this *AlgorithmLocate_IndexedPointInAreaLocator) createIndex() {
@@ -172,9 +172,9 @@ func (this *AlgorithmLocate_IndexedPointInAreaLocator_IntervalIndexedGeometry) A
 	}
 }
 func (this *AlgorithmLocate_IndexedPointInAreaLocator_IntervalIndexedGeometry) init_Geometry(geom *Geom_Geometry) {
-	var lines java.List = GeomUtil_LinearComponentExtracter_getLines_Geometry(geom)
+	var lines javaruntime.List = GeomUtil_LinearComponentExtracter_getLines_Geometry(geom)
 	{
-		var i java.Iterator = lines.Iterator()
+		var i javaruntime.Iterator = lines.Iterator()
 		for i.HasNext() {
 			var line *Geom_LineString = Geom_LineString_fromAny(i.Next())
 			if !line.IsClosed() {
@@ -190,19 +190,19 @@ func (this *AlgorithmLocate_IndexedPointInAreaLocator_IntervalIndexedGeometry) a
 		var i int32 = int32(1)
 		for ; i < int32(len(pts)); i++ {
 			var seg *Geom_LineSegment = Geom_LineSegment_new_Coordinate_Coordinate(pts[(i-int32(1))], pts[i])
-			var min_ float64 = java.Math_min_double_double(seg.p0.y, seg.p1.y)
-			var max_ float64 = java.Math_max_double_double(seg.p0.y, seg.p1.y)
+			var min_ float64 = javaruntime.Math_min_double_double(seg.p0.y, seg.p1.y)
+			var max_ float64 = javaruntime.Math_max_double_double(seg.p0.y, seg.p1.y)
 			this.index.Insert_double_double_Object(min_, max_, Geom_LineSegment_toAny((*Geom_LineSegment)(unsafe.Pointer(seg))))
 		}
 	}
 }
-func (this *AlgorithmLocate_IndexedPointInAreaLocator_IntervalIndexedGeometry) Query_double_double(min_ float64, max_ float64) java.List {
+func (this *AlgorithmLocate_IndexedPointInAreaLocator_IntervalIndexedGeometry) Query_double_double(min_ float64, max_ float64) javaruntime.List {
 	if this.isEmpty {
-		return java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+		return javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	}
 	var visitor *Index_ArrayListVisitor = Index_ArrayListVisitor_new()
-	this.index.Query_double_double_ItemVisitor(min_, max_, java.AnyTo[Index_ItemVisitor](java.Ref(visitor)))
-	return java.AnyTo[java.List](java.Ref(visitor.GetItems()))
+	this.index.Query_double_double_ItemVisitor(min_, max_, javaruntime.AnyTo[Index_ItemVisitor](javaruntime.Ref(visitor)))
+	return javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(visitor.GetItems()))
 }
 func (this *AlgorithmLocate_IndexedPointInAreaLocator_IntervalIndexedGeometry) Query_double_double_ItemVisitor(min_ float64, max_ float64, visitor Index_ItemVisitor) {
 	if this.isEmpty {

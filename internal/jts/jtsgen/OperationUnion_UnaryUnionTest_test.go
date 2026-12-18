@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -48,42 +48,42 @@ func OperationUnion_UnaryUnionTest_downcast(p *Testjts_GeometryTestCase) *Operat
 		return nil
 	}
 	if p.jkind_ < 302 || p.jkind_ > 302 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.union.UnaryUnionTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.union.UnaryUnionTest"))
 	}
 	return (*OperationUnion_UnaryUnionTest)(unsafe.Pointer(p))
 }
-func OperationUnion_UnaryUnionTest_new(name *java.String) *OperationUnion_UnaryUnionTest {
+func OperationUnion_UnaryUnionTest_new(name *javaruntime.String) *OperationUnion_UnaryUnionTest {
 	this := &OperationUnion_UnaryUnionTest{}
 	this.jkind_ = 302
 	this.JSetSelf(this)
 	this.OperationUnion_UnaryUnionTest_init(name)
 	return this
 }
-func (this *OperationUnion_UnaryUnionTest) OperationUnion_UnaryUnionTest_init(name *java.String) {
+func (this *OperationUnion_UnaryUnionTest) OperationUnion_UnaryUnionTest_init(name *javaruntime.String) {
 	this.geomFact = Geom_GeometryFactory_new()
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *OperationUnion_UnaryUnionTest) TestEmptyCollection() {
-	this.doTest_StringArr_String([]*java.String{}, jlit_1412)
+	this.doTest_StringArr_String([]*javaruntime.String{}, jlit_1412)
 }
 func (this *OperationUnion_UnaryUnionTest) TestEmptyPolygon() {
 	this.doTest_String_String(jlit_548, jlit_548)
 }
 func (this *OperationUnion_UnaryUnionTest) TestEmptyPointWithLine() {
-	this.doTest_StringArr_String([]*java.String{jlit_580, jlit_481}, jlit_481)
+	this.doTest_StringArr_String([]*javaruntime.String{jlit_580, jlit_481}, jlit_481)
 }
 func (this *OperationUnion_UnaryUnionTest) TestPoints() {
-	this.doTest_StringArr_String([]*java.String{jlit_550, jlit_4771}, jlit_4772)
+	this.doTest_StringArr_String([]*javaruntime.String{jlit_550, jlit_4771}, jlit_4772)
 }
 func (this *OperationUnion_UnaryUnionTest) TestLineNoding() {
-	this.doTest_StringArr_String([]*java.String{jlit_4773}, jlit_4774)
+	this.doTest_StringArr_String([]*javaruntime.String{jlit_4773}, jlit_4774)
 }
 func (this *OperationUnion_UnaryUnionTest) TestAll() {
-	this.doTest_StringArr_String([]*java.String{jlit_4775}, jlit_4776)
+	this.doTest_StringArr_String([]*javaruntime.String{jlit_4775}, jlit_4776)
 }
-func (this *OperationUnion_UnaryUnionTest) doTest_StringArr_String(inputWKT []*java.String, expectedWKT *java.String) {
+func (this *OperationUnion_UnaryUnionTest) doTest_StringArr_String(inputWKT []*javaruntime.String, expectedWKT *javaruntime.String) {
 	var result *Geom_Geometry
-	var geoms java.Collection = java.AnyTo[java.Collection](this.ReadList_StringArr(inputWKT))
+	var geoms javaruntime.Collection = javaruntime.AnyTo[javaruntime.Collection](this.ReadList_StringArr(inputWKT))
 	if geoms.Size() == int32(0) {
 		result = OperationUnion_UnaryUnionOp_union_Collection_GeometryFactory(geoms, this.geomFact)
 	} else {
@@ -91,7 +91,7 @@ func (this *OperationUnion_UnaryUnionTest) doTest_StringArr_String(inputWKT []*j
 	}
 	this.CheckEqual_Geometry_Geometry(this.Read_String(expectedWKT), result)
 }
-func (this *OperationUnion_UnaryUnionTest) doTest_String_String(inputWKT *java.String, expectedWKT *java.String) {
+func (this *OperationUnion_UnaryUnionTest) doTest_String_String(inputWKT *javaruntime.String, expectedWKT *javaruntime.String) {
 	var geom *Geom_Geometry = this.Read_String(inputWKT)
 	var result *Geom_Geometry = OperationUnion_UnaryUnionOp_union_Geometry(geom)
 	this.CheckEqual_Geometry_Geometry(this.Read_String(expectedWKT), result)

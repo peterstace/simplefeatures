@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"math"
 	"unsafe"
 )
@@ -39,14 +39,14 @@ func Io_WKTReader_isInstance(o any) bool {
 	return ok
 }
 
-var Io_WKTReader_COMMA *java.String = jlit_59
-var Io_WKTReader_L_PAREN *java.String = jlit_55
-var Io_WKTReader_R_PAREN *java.String = jlit_48
-var Io_WKTReader_NAN_SYMBOL *java.String = jlit_182
-var Io_WKTReader_INF_SYMBOL *java.String = jlit_180
-var Io_WKTReader_NEG_INF_SYMBOL *java.String = jlit_181
-var Io_WKTReader_csFactoryXYZM Geom_CoordinateSequenceFactory = java.StaticInit(func() Geom_CoordinateSequenceFactory {
-	return java.AnyTo[Geom_CoordinateSequenceFactory](java.Ref(GeomImpl_CoordinateArraySequenceFactory_instance()))
+var Io_WKTReader_COMMA *javaruntime.String = jlit_59
+var Io_WKTReader_L_PAREN *javaruntime.String = jlit_55
+var Io_WKTReader_R_PAREN *javaruntime.String = jlit_48
+var Io_WKTReader_NAN_SYMBOL *javaruntime.String = jlit_182
+var Io_WKTReader_INF_SYMBOL *javaruntime.String = jlit_180
+var Io_WKTReader_NEG_INF_SYMBOL *javaruntime.String = jlit_181
+var Io_WKTReader_csFactoryXYZM Geom_CoordinateSequenceFactory = javaruntime.StaticInit(func() Geom_CoordinateSequenceFactory {
+	return javaruntime.AnyTo[Geom_CoordinateSequenceFactory](javaruntime.Ref(GeomImpl_CoordinateArraySequenceFactory_instance()))
 })
 
 const Io_WKTReader_ALLOW_OLD_JTS_COORDINATE_SYNTAX bool = true
@@ -77,8 +77,8 @@ func (this *Io_WKTReader) Io_WKTReader_init_GeometryFactory(geometryFactory *Geo
 	this.csFactory = geometryFactory.GetCoordinateSequenceFactory()
 	this.precisionModel = geometryFactory.GetPrecisionModel()
 }
-func Io_WKTReader_createTokenizer(reader *java.Reader) *java.StreamTokenizer {
-	var tokenizer *java.StreamTokenizer = java.StreamTokenizer_new_Reader(reader)
+func Io_WKTReader_createTokenizer(reader *javaruntime.Reader) *javaruntime.StreamTokenizer {
+	var tokenizer *javaruntime.StreamTokenizer = javaruntime.StreamTokenizer_new_Reader(reader)
 	tokenizer.ResetSyntax()
 	tokenizer.WordChars_int_int(int32(uint16(97)), int32(uint16(122)))
 	tokenizer.WordChars_int_int(int32(uint16(65)), int32(uint16(90)))
@@ -91,7 +91,7 @@ func Io_WKTReader_createTokenizer(reader *java.Reader) *java.StreamTokenizer {
 	tokenizer.CommentChar_int(int32(uint16(35)))
 	return tokenizer
 }
-func Io_WKTReader_fixStructure(coords java.List, minSize int32, isRing bool) {
+func Io_WKTReader_fixStructure(coords javaruntime.List, minSize int32, isRing bool) {
 	if coords.Size() == int32(0) {
 		return
 	}
@@ -102,7 +102,7 @@ func Io_WKTReader_fixStructure(coords java.List, minSize int32, isRing bool) {
 		coords.Add_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(Geom_Coordinate_fromAny(coords.Get_int((coords.Size() - int32(1)))).Copy()))))
 	}
 }
-func Io_WKTReader_isClosed(coords java.List) bool {
+func Io_WKTReader_isClosed(coords javaruntime.List) bool {
 	if coords.Size() == int32(0) {
 		return true
 	}
@@ -111,18 +111,18 @@ func Io_WKTReader_isClosed(coords java.List) bool {
 	}
 	return true
 }
-func Io_WKTReader_isNumberNext(tokenizer *java.StreamTokenizer) bool {
+func Io_WKTReader_isNumberNext(tokenizer *javaruntime.StreamTokenizer) bool {
 	var type_ int32 = tokenizer.NextToken()
 	tokenizer.PushBack()
 	return (type_ == int32(-3))
 }
-func Io_WKTReader_isOpenerNext(tokenizer *java.StreamTokenizer) bool {
+func Io_WKTReader_isOpenerNext(tokenizer *javaruntime.StreamTokenizer) bool {
 	var type_ int32 = tokenizer.NextToken()
 	tokenizer.PushBack()
 	return (type_ == int32(uint16(40)))
 }
-func Io_WKTReader_getNextEmptyOrOpener(tokenizer *java.StreamTokenizer) *java.String {
-	var nextWord *java.String = Io_WKTReader_getNextWord(tokenizer)
+func Io_WKTReader_getNextEmptyOrOpener(tokenizer *javaruntime.StreamTokenizer) *javaruntime.String {
+	var nextWord *javaruntime.String = Io_WKTReader_getNextWord(tokenizer)
 	if nextWord.EqualsIgnoreCase_String(jlit_214) {
 		nextWord = Io_WKTReader_getNextWord(tokenizer)
 	} else {
@@ -134,47 +134,47 @@ func Io_WKTReader_getNextEmptyOrOpener(tokenizer *java.StreamTokenizer) *java.St
 			}
 		}
 	}
-	if nextWord.Equals_Object(java.Ref(jlit_212)) || nextWord.Equals_Object(java.Ref(jlit_55)) {
+	if nextWord.Equals_Object(javaruntime.Ref(jlit_212)) || nextWord.Equals_Object(javaruntime.Ref(jlit_55)) {
 		return nextWord
 	}
-	panic(java.Ref(Io_WKTReader_parseErrorExpected(tokenizer, jlit_216)))
+	panic(javaruntime.Ref(Io_WKTReader_parseErrorExpected(tokenizer, jlit_216)))
 }
-func Io_WKTReader_getNextOrdinateFlags(tokenizer *java.StreamTokenizer) *java.EnumSet {
-	var result *java.EnumSet = java.EnumSet_of_Enum_Enum((*java.Enum)(unsafe.Pointer(Io_Ordinate_X)), (*java.Enum)(unsafe.Pointer(Io_Ordinate_Y)))
-	var nextWord *java.String = Io_WKTReader_lookAheadWord(tokenizer).ToUpperCase_Locale(java.Locale_ROOT)
+func Io_WKTReader_getNextOrdinateFlags(tokenizer *javaruntime.StreamTokenizer) *javaruntime.EnumSet {
+	var result *javaruntime.EnumSet = javaruntime.EnumSet_of_Enum_Enum((*javaruntime.Enum)(unsafe.Pointer(Io_Ordinate_X)), (*javaruntime.Enum)(unsafe.Pointer(Io_Ordinate_Y)))
+	var nextWord *javaruntime.String = Io_WKTReader_lookAheadWord(tokenizer).ToUpperCase_Locale(javaruntime.Locale_ROOT)
 	if nextWord.EqualsIgnoreCase_String(jlit_214) {
 		tokenizer.NextToken()
-		result.Add_Object(java.Ref(Io_Ordinate_Z))
+		result.Add_Object(javaruntime.Ref(Io_Ordinate_Z))
 	} else {
 		if nextWord.EqualsIgnoreCase_String(jlit_213) {
 			tokenizer.NextToken()
-			result.Add_Object(java.Ref(Io_Ordinate_M))
+			result.Add_Object(javaruntime.Ref(Io_Ordinate_M))
 		} else {
 			if nextWord.EqualsIgnoreCase_String(jlit_215) {
 				tokenizer.NextToken()
-				result.Add_Object(java.Ref(Io_Ordinate_Z))
-				result.Add_Object(java.Ref(Io_Ordinate_M))
+				result.Add_Object(javaruntime.Ref(Io_Ordinate_Z))
+				result.Add_Object(javaruntime.Ref(Io_Ordinate_M))
 			}
 		}
 	}
 	return result
 }
-func Io_WKTReader_lookAheadWord(tokenizer *java.StreamTokenizer) *java.String {
-	var nextWord *java.String = Io_WKTReader_getNextWord(tokenizer)
+func Io_WKTReader_lookAheadWord(tokenizer *javaruntime.StreamTokenizer) *javaruntime.String {
+	var nextWord *javaruntime.String = Io_WKTReader_getNextWord(tokenizer)
 	tokenizer.PushBack()
 	return nextWord
 }
-func Io_WKTReader_getNextCloserOrComma(tokenizer *java.StreamTokenizer) *java.String {
-	var nextWord *java.String = Io_WKTReader_getNextWord(tokenizer)
-	if nextWord.Equals_Object(java.Ref(jlit_59)) || nextWord.Equals_Object(java.Ref(jlit_48)) {
+func Io_WKTReader_getNextCloserOrComma(tokenizer *javaruntime.StreamTokenizer) *javaruntime.String {
+	var nextWord *javaruntime.String = Io_WKTReader_getNextWord(tokenizer)
+	if nextWord.Equals_Object(javaruntime.Ref(jlit_59)) || nextWord.Equals_Object(javaruntime.Ref(jlit_48)) {
 		return nextWord
 	}
-	panic(java.Ref(Io_WKTReader_parseErrorExpected(tokenizer, jlit_217)))
+	panic(javaruntime.Ref(Io_WKTReader_parseErrorExpected(tokenizer, jlit_217)))
 }
-func Io_WKTReader_getNextWord(tokenizer *java.StreamTokenizer) *java.String {
+func Io_WKTReader_getNextWord(tokenizer *javaruntime.StreamTokenizer) *javaruntime.String {
 	var type_ int32 = tokenizer.NextToken()
 	{
-		var word *java.String
+		var word *javaruntime.String
 		switch type_ {
 		case int32(-3):
 			word = tokenizer.F_sval
@@ -190,22 +190,22 @@ func Io_WKTReader_getNextWord(tokenizer *java.StreamTokenizer) *java.String {
 			return jlit_59
 		}
 	}
-	panic(java.Ref(Io_WKTReader_parseErrorExpected(tokenizer, jlit_218)))
+	panic(javaruntime.Ref(Io_WKTReader_parseErrorExpected(tokenizer, jlit_218)))
 }
-func Io_WKTReader_parseErrorExpected(tokenizer *java.StreamTokenizer, expected *java.String) *Io_ParseException {
+func Io_WKTReader_parseErrorExpected(tokenizer *javaruntime.StreamTokenizer, expected *javaruntime.String) *Io_ParseException {
 	if tokenizer.F_ttype == int32(-2) {
 		Util_Assert_shouldNeverReachHere_String(jlit_219)
 	}
 	if tokenizer.F_ttype == int32(10) {
 		Util_Assert_shouldNeverReachHere_String(jlit_220)
 	}
-	var tokenStr *java.String = Io_WKTReader_tokenString(tokenizer)
-	return Io_WKTReader_parseErrorWithLine(tokenizer, java.Concat(jlit_221, expected, jlit_222, tokenStr))
+	var tokenStr *javaruntime.String = Io_WKTReader_tokenString(tokenizer)
+	return Io_WKTReader_parseErrorWithLine(tokenizer, javaruntime.Concat(jlit_221, expected, jlit_222, tokenStr))
 }
-func Io_WKTReader_parseErrorWithLine(tokenizer *java.StreamTokenizer, msg *java.String) *Io_ParseException {
-	return Io_ParseException_new_String(java.Concat(msg, jlit_223, java.StrOfInt(int32(tokenizer.Lineno())), jlit_48))
+func Io_WKTReader_parseErrorWithLine(tokenizer *javaruntime.StreamTokenizer, msg *javaruntime.String) *Io_ParseException {
+	return Io_ParseException_new_String(javaruntime.Concat(msg, jlit_223, javaruntime.StrOfInt(int32(tokenizer.Lineno())), jlit_48))
 }
-func Io_WKTReader_tokenString(tokenizer *java.StreamTokenizer) *java.String {
+func Io_WKTReader_tokenString(tokenizer *javaruntime.StreamTokenizer) *javaruntime.String {
 	{
 		switch tokenizer.F_ttype {
 		case int32(-2):
@@ -215,10 +215,10 @@ func Io_WKTReader_tokenString(tokenizer *java.StreamTokenizer) *java.String {
 		case int32(-1):
 			return jlit_226
 		case int32(-3):
-			return java.Concat(jlit_191, tokenizer.F_sval, jlit_191)
+			return javaruntime.Concat(jlit_191, tokenizer.F_sval, jlit_191)
 		}
 	}
-	return java.Concat(jlit_191, java.StrOfChar(uint16(tokenizer.F_ttype)), jlit_191)
+	return javaruntime.Concat(jlit_191, javaruntime.StrOfChar(uint16(tokenizer.F_ttype)), jlit_191)
 }
 func (this *Io_WKTReader) SetIsOldJtsCoordinateSyntaxAllowed_boolean(value bool) {
 	this.isAllowOldJtsCoordinateSyntax = value
@@ -229,13 +229,13 @@ func (this *Io_WKTReader) SetIsOldJtsMultiPointSyntaxAllowed_boolean(value bool)
 func (this *Io_WKTReader) SetFixStructure_boolean(isFixStructure bool) {
 	this.isFixStructure = isFixStructure
 }
-func (this *Io_WKTReader) Read_String(wellKnownText *java.String) *Geom_Geometry {
+func (this *Io_WKTReader) Read_String(wellKnownText *javaruntime.String) *Geom_Geometry {
 	var jret *Geom_Geometry
 	_ = jret
-	var reader *java.StringReader = java.StringReader_new(wellKnownText)
-	if jf := java.Try(func() int {
+	var reader *javaruntime.StringReader = javaruntime.StringReader_new(wellKnownText)
+	if jf := javaruntime.Try(func() int {
 		{
-			jret = this.Read_Reader((*java.Reader)(unsafe.Pointer(reader)))
+			jret = this.Read_Reader((*javaruntime.Reader)(unsafe.Pointer(reader)))
 			return 1
 		}
 		return 0
@@ -251,21 +251,21 @@ func (this *Io_WKTReader) Read_String(wellKnownText *java.String) *Geom_Geometry
 	}
 	panic("unreachable")
 }
-func (this *Io_WKTReader) Read_Reader(reader *java.Reader) *Geom_Geometry {
+func (this *Io_WKTReader) Read_Reader(reader *javaruntime.Reader) *Geom_Geometry {
 	var jret *Geom_Geometry
 	_ = jret
-	var tokenizer *java.StreamTokenizer = Io_WKTReader_createTokenizer(reader)
-	if jf := java.Try(func() int {
+	var tokenizer *javaruntime.StreamTokenizer = Io_WKTReader_createTokenizer(reader)
+	if jf := javaruntime.Try(func() int {
 		{
 			jret = this.readGeometryTaggedText_StreamTokenizer_int(tokenizer, int32(0))
 			return 1
 		}
 		return 0
 	}, func(jex any) (int, bool) {
-		if java.IOException_isInstance(jex) {
-			var e *java.IOException = java.IOException_fromAny(jex)
+		if javaruntime.IOException_isInstance(jex) {
+			var e *javaruntime.IOException = javaruntime.IOException_fromAny(jex)
 			{
-				panic(java.Ref(Io_ParseException_new_String(e.ToString())))
+				panic(javaruntime.Ref(Io_ParseException_new_String(e.ToString())))
 			}
 			return 0, true
 		}
@@ -277,14 +277,14 @@ func (this *Io_WKTReader) Read_Reader(reader *java.Reader) *Geom_Geometry {
 	}
 	panic("unreachable")
 }
-func (this *Io_WKTReader) getCoordinate_StreamTokenizer_EnumSet_boolean(tokenizer *java.StreamTokenizer, ordinateFlags *java.EnumSet, tryParen bool) *Geom_Coordinate {
+func (this *Io_WKTReader) getCoordinate_StreamTokenizer_EnumSet_boolean(tokenizer *javaruntime.StreamTokenizer, ordinateFlags *javaruntime.EnumSet, tryParen bool) *Geom_Coordinate {
 	var opened bool = false
 	if tryParen && Io_WKTReader_isOpenerNext(tokenizer) {
 		tokenizer.NextToken()
 		opened = true
 	}
 	var offsetM int32 = func() int32 {
-		if ordinateFlags.Contains_Object(java.Ref(Io_Ordinate_Z)) {
+		if ordinateFlags.Contains_Object(javaruntime.Ref(Io_Ordinate_Z)) {
 			return int32(1)
 		}
 		return int32(0)
@@ -292,10 +292,10 @@ func (this *Io_WKTReader) getCoordinate_StreamTokenizer_EnumSet_boolean(tokenize
 	var coord *Geom_Coordinate = this.createCoordinate_EnumSet(ordinateFlags)
 	coord.SetOrdinate_int_double(int32(0), this.precisionModel.MakePrecise_double(this.getNextNumber_StreamTokenizer(tokenizer)))
 	coord.SetOrdinate_int_double(int32(1), this.precisionModel.MakePrecise_double(this.getNextNumber_StreamTokenizer(tokenizer)))
-	if ordinateFlags.Contains_Object(java.Ref(Io_Ordinate_Z)) {
+	if ordinateFlags.Contains_Object(javaruntime.Ref(Io_Ordinate_Z)) {
 		coord.SetOrdinate_int_double(int32(2), this.getNextNumber_StreamTokenizer(tokenizer))
 	}
-	if ordinateFlags.Contains_Object(java.Ref(Io_Ordinate_M)) {
+	if ordinateFlags.Contains_Object(javaruntime.Ref(Io_Ordinate_M)) {
 		coord.SetOrdinate_int_double((int32(2) + offsetM), this.getNextNumber_StreamTokenizer(tokenizer))
 	}
 	if ((ordinateFlags.Size() == int32(2)) && this.isAllowOldJtsCoordinateSyntax) && Io_WKTReader_isNumberNext(tokenizer) {
@@ -306,9 +306,9 @@ func (this *Io_WKTReader) getCoordinate_StreamTokenizer_EnumSet_boolean(tokenize
 	}
 	return coord
 }
-func (this *Io_WKTReader) createCoordinate_EnumSet(ordinateFlags *java.EnumSet) *Geom_Coordinate {
-	var hasZ bool = ordinateFlags.Contains_Object(java.Ref(Io_Ordinate_Z))
-	var hasM bool = ordinateFlags.Contains_Object(java.Ref(Io_Ordinate_M))
+func (this *Io_WKTReader) createCoordinate_EnumSet(ordinateFlags *javaruntime.EnumSet) *Geom_Coordinate {
+	var hasZ bool = ordinateFlags.Contains_Object(javaruntime.Ref(Io_Ordinate_Z))
+	var hasM bool = ordinateFlags.Contains_Object(javaruntime.Ref(Io_Ordinate_M))
 	if hasZ && hasM {
 		return (*Geom_Coordinate)(unsafe.Pointer(Geom_CoordinateXYZM_new()))
 	}
@@ -320,42 +320,42 @@ func (this *Io_WKTReader) createCoordinate_EnumSet(ordinateFlags *java.EnumSet) 
 	}
 	return (*Geom_Coordinate)(unsafe.Pointer(Geom_CoordinateXY_new()))
 }
-func (this *Io_WKTReader) getCoordinateSequence_StreamTokenizer_EnumSet_int_boolean(tokenizer *java.StreamTokenizer, ordinateFlags *java.EnumSet, minSize int32, isRing bool) Geom_CoordinateSequence {
-	if Io_WKTReader_getNextEmptyOrOpener(tokenizer).Equals_Object(java.Ref(jlit_212)) {
+func (this *Io_WKTReader) getCoordinateSequence_StreamTokenizer_EnumSet_int_boolean(tokenizer *javaruntime.StreamTokenizer, ordinateFlags *javaruntime.EnumSet, minSize int32, isRing bool) Geom_CoordinateSequence {
+	if Io_WKTReader_getNextEmptyOrOpener(tokenizer).Equals_Object(javaruntime.Ref(jlit_212)) {
 		return this.createCoordinateSequenceEmpty_EnumSet(ordinateFlags)
 	}
-	var coordinates java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
-	for jfirst := true; jfirst || (Io_WKTReader_getNextCloserOrComma(tokenizer).Equals_Object(java.Ref(jlit_59))); jfirst = false {
+	var coordinates javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
+	for jfirst := true; jfirst || (Io_WKTReader_getNextCloserOrComma(tokenizer).Equals_Object(javaruntime.Ref(jlit_59))); jfirst = false {
 		coordinates.Add_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(this.getCoordinate_StreamTokenizer_EnumSet_boolean(tokenizer, ordinateFlags, false)))))
 	}
 	if this.isFixStructure {
 		Io_WKTReader_fixStructure(coordinates, minSize, isRing)
 	}
-	var coordArray []*Geom_Coordinate = java.AnyTo[[]*Geom_Coordinate](coordinates.ToArray_ObjectArr(java.ArrRef(make([]*Geom_Coordinate, int32(0)))))
+	var coordArray []*Geom_Coordinate = javaruntime.AnyTo[[]*Geom_Coordinate](coordinates.ToArray_ObjectArr(javaruntime.ArrRef(make([]*Geom_Coordinate, int32(0)))))
 	return this.csFactory.Create_CoordinateArr(coordArray)
 }
-func (this *Io_WKTReader) createCoordinateSequenceEmpty_EnumSet(ordinateFlags *java.EnumSet) Geom_CoordinateSequence {
+func (this *Io_WKTReader) createCoordinateSequenceEmpty_EnumSet(ordinateFlags *javaruntime.EnumSet) Geom_CoordinateSequence {
 	return this.csFactory.Create_int_int_int(int32(0), this.toDimension_EnumSet(ordinateFlags), func() int32 {
-		if ordinateFlags.Contains_Object(java.Ref(Io_Ordinate_M)) {
+		if ordinateFlags.Contains_Object(javaruntime.Ref(Io_Ordinate_M)) {
 			return int32(1)
 		}
 		return int32(0)
 	}())
 }
-func (this *Io_WKTReader) getCoordinateSequenceOldMultiPoint_StreamTokenizer_EnumSet(tokenizer *java.StreamTokenizer, ordinateFlags *java.EnumSet) Geom_CoordinateSequence {
-	var coordinates java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
-	for jfirst := true; jfirst || (Io_WKTReader_getNextCloserOrComma(tokenizer).Equals_Object(java.Ref(jlit_59))); jfirst = false {
+func (this *Io_WKTReader) getCoordinateSequenceOldMultiPoint_StreamTokenizer_EnumSet(tokenizer *javaruntime.StreamTokenizer, ordinateFlags *javaruntime.EnumSet) Geom_CoordinateSequence {
+	var coordinates javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
+	for jfirst := true; jfirst || (Io_WKTReader_getNextCloserOrComma(tokenizer).Equals_Object(javaruntime.Ref(jlit_59))); jfirst = false {
 		coordinates.Add_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(this.getCoordinate_StreamTokenizer_EnumSet_boolean(tokenizer, ordinateFlags, true)))))
 	}
-	var coordArray []*Geom_Coordinate = java.AnyTo[[]*Geom_Coordinate](coordinates.ToArray_ObjectArr(java.ArrRef(make([]*Geom_Coordinate, int32(0)))))
+	var coordArray []*Geom_Coordinate = javaruntime.AnyTo[[]*Geom_Coordinate](coordinates.ToArray_ObjectArr(javaruntime.ArrRef(make([]*Geom_Coordinate, int32(0)))))
 	return this.csFactory.Create_CoordinateArr(coordArray)
 }
-func (this *Io_WKTReader) toDimension_EnumSet(ordinateFlags *java.EnumSet) int32 {
+func (this *Io_WKTReader) toDimension_EnumSet(ordinateFlags *javaruntime.EnumSet) int32 {
 	var dimension int32 = int32(2)
-	if ordinateFlags.Contains_Object(java.Ref(Io_Ordinate_Z)) {
+	if ordinateFlags.Contains_Object(javaruntime.Ref(Io_Ordinate_Z)) {
 		dimension++
 	}
-	if ordinateFlags.Contains_Object(java.Ref(Io_Ordinate_M)) {
+	if ordinateFlags.Contains_Object(javaruntime.Ref(Io_Ordinate_M)) {
 		dimension++
 	}
 	if (dimension == int32(2)) && this.isAllowOldJtsCoordinateSyntax {
@@ -363,7 +363,7 @@ func (this *Io_WKTReader) toDimension_EnumSet(ordinateFlags *java.EnumSet) int32
 	}
 	return dimension
 }
-func (this *Io_WKTReader) getNextNumber_StreamTokenizer(tokenizer *java.StreamTokenizer) float64 {
+func (this *Io_WKTReader) getNextNumber_StreamTokenizer(tokenizer *javaruntime.StreamTokenizer) float64 {
 	var jret float64
 	_ = jret
 	var type_ int32 = tokenizer.NextToken()
@@ -380,18 +380,18 @@ func (this *Io_WKTReader) getNextNumber_StreamTokenizer(tokenizer *java.StreamTo
 				if tokenizer.F_sval.EqualsIgnoreCase_String(jlit_181) {
 					return math.Inf(-1)
 				} else {
-					if jf := java.Try(func() int {
+					if jf := javaruntime.Try(func() int {
 						{
-							jret = java.Double_parseDouble(tokenizer.F_sval)
+							jret = javaruntime.Double_parseDouble(tokenizer.F_sval)
 							return 1
 						}
 						return 0
 					}, func(jex any) (int, bool) {
-						if java.NumberFormatException_isInstance(jex) {
-							var ex *java.NumberFormatException = java.NumberFormatException_fromAny(jex)
+						if javaruntime.NumberFormatException_isInstance(jex) {
+							var ex *javaruntime.NumberFormatException = javaruntime.NumberFormatException_fromAny(jex)
 							_ = ex
 							{
-								panic(java.Ref(Io_WKTReader_parseErrorWithLine(tokenizer, java.Concat(jlit_227, tokenizer.F_sval))))
+								panic(javaruntime.Ref(Io_WKTReader_parseErrorWithLine(tokenizer, javaruntime.Concat(jlit_227, tokenizer.F_sval))))
 							}
 							return 0, true
 						}
@@ -405,46 +405,46 @@ func (this *Io_WKTReader) getNextNumber_StreamTokenizer(tokenizer *java.StreamTo
 			}
 		}
 	}
-	panic(java.Ref(Io_WKTReader_parseErrorExpected(tokenizer, jlit_228)))
+	panic(javaruntime.Ref(Io_WKTReader_parseErrorExpected(tokenizer, jlit_228)))
 }
-func (this *Io_WKTReader) getNextCloser_StreamTokenizer(tokenizer *java.StreamTokenizer) *java.String {
-	var nextWord *java.String = Io_WKTReader_getNextWord(tokenizer)
-	if nextWord.Equals_Object(java.Ref(jlit_48)) {
+func (this *Io_WKTReader) getNextCloser_StreamTokenizer(tokenizer *javaruntime.StreamTokenizer) *javaruntime.String {
+	var nextWord *javaruntime.String = Io_WKTReader_getNextWord(tokenizer)
+	if nextWord.Equals_Object(javaruntime.Ref(jlit_48)) {
 		return nextWord
 	}
-	panic(java.Ref(Io_WKTReader_parseErrorExpected(tokenizer, jlit_48)))
+	panic(javaruntime.Ref(Io_WKTReader_parseErrorExpected(tokenizer, jlit_48)))
 }
-func (this *Io_WKTReader) readGeometryTaggedText_StreamTokenizer_int(tokenizer *java.StreamTokenizer, nestingDepth int32) *Geom_Geometry {
+func (this *Io_WKTReader) readGeometryTaggedText_StreamTokenizer_int(tokenizer *javaruntime.StreamTokenizer, nestingDepth int32) *Geom_Geometry {
 	if nestingDepth > Io_WKBReader_MAX_DEPTH {
-		panic(java.Ref(Io_WKTReader_parseErrorWithLine(tokenizer, java.Concat(jlit_194, java.StrOfInt(int32(Io_WKBReader_MAX_DEPTH))))))
+		panic(javaruntime.Ref(Io_WKTReader_parseErrorWithLine(tokenizer, javaruntime.Concat(jlit_194, javaruntime.StrOfInt(int32(Io_WKBReader_MAX_DEPTH))))))
 	}
-	var type_ *java.String
-	var ordinateFlags *java.EnumSet = java.EnumSet_of_Enum_Enum((*java.Enum)(unsafe.Pointer(Io_Ordinate_X)), (*java.Enum)(unsafe.Pointer(Io_Ordinate_Y)))
-	type_ = Io_WKTReader_getNextWord(tokenizer).ToUpperCase_Locale(java.Locale_ROOT)
+	var type_ *javaruntime.String
+	var ordinateFlags *javaruntime.EnumSet = javaruntime.EnumSet_of_Enum_Enum((*javaruntime.Enum)(unsafe.Pointer(Io_Ordinate_X)), (*javaruntime.Enum)(unsafe.Pointer(Io_Ordinate_Y)))
+	type_ = Io_WKTReader_getNextWord(tokenizer).ToUpperCase_Locale(javaruntime.Locale_ROOT)
 	if type_.EndsWith_String(jlit_215) {
-		ordinateFlags.Add_Object(java.Ref(Io_Ordinate_Z))
-		ordinateFlags.Add_Object(java.Ref(Io_Ordinate_M))
+		ordinateFlags.Add_Object(javaruntime.Ref(Io_Ordinate_Z))
+		ordinateFlags.Add_Object(javaruntime.Ref(Io_Ordinate_M))
 	} else {
 		if type_.EndsWith_String(jlit_214) {
-			ordinateFlags.Add_Object(java.Ref(Io_Ordinate_Z))
+			ordinateFlags.Add_Object(javaruntime.Ref(Io_Ordinate_Z))
 		} else {
 			if type_.EndsWith_String(jlit_213) {
-				ordinateFlags.Add_Object(java.Ref(Io_Ordinate_M))
+				ordinateFlags.Add_Object(javaruntime.Ref(Io_Ordinate_M))
 			}
 		}
 	}
 	return this.readGeometryTaggedText_StreamTokenizer_String_EnumSet_int(tokenizer, type_, ordinateFlags, nestingDepth)
 }
-func (this *Io_WKTReader) readGeometryTaggedText_StreamTokenizer_String_EnumSet_int(tokenizer *java.StreamTokenizer, type_ *java.String, ordinateFlags *java.EnumSet, nestingDepth int32) *Geom_Geometry {
+func (this *Io_WKTReader) readGeometryTaggedText_StreamTokenizer_String_EnumSet_int(tokenizer *javaruntime.StreamTokenizer, type_ *javaruntime.String, ordinateFlags *javaruntime.EnumSet, nestingDepth int32) *Geom_Geometry {
 	var jret *Geom_Geometry
 	_ = jret
 	if ordinateFlags.Size() == int32(2) {
 		ordinateFlags = Io_WKTReader_getNextOrdinateFlags(tokenizer)
 	}
-	java.Try(func() int {
+	javaruntime.Try(func() int {
 		{
 			this.csFactory.Create_int_int_int(int32(0), this.toDimension_EnumSet(ordinateFlags), func() int32 {
-				if ordinateFlags.Contains_Object(java.Ref(Io_Ordinate_M)) {
+				if ordinateFlags.Contains_Object(javaruntime.Ref(Io_Ordinate_M)) {
 					return int32(1)
 				}
 				return int32(0)
@@ -452,8 +452,8 @@ func (this *Io_WKTReader) readGeometryTaggedText_StreamTokenizer_String_EnumSet_
 		}
 		return 0
 	}, func(jex any) (int, bool) {
-		if java.Exception_isInstance(jex) {
-			var e *java.Exception = java.Exception_fromAny(jex)
+		if javaruntime.Exception_isInstance(jex) {
+			var e *javaruntime.Exception = javaruntime.Exception_fromAny(jex)
 			_ = e
 			{
 				this.geometryFactory = Geom_GeometryFactory_new_PrecisionModel_int_CoordinateSequenceFactory(this.geometryFactory.GetPrecisionModel(), this.geometryFactory.GetSRID(), Io_WKTReader_csFactoryXYZM)
@@ -493,107 +493,107 @@ func (this *Io_WKTReader) readGeometryTaggedText_StreamTokenizer_String_EnumSet_
 			}
 		}
 	}
-	panic(java.Ref(Io_WKTReader_parseErrorWithLine(tokenizer, java.Concat(jlit_229, type_))))
+	panic(javaruntime.Ref(Io_WKTReader_parseErrorWithLine(tokenizer, javaruntime.Concat(jlit_229, type_))))
 }
-func (this *Io_WKTReader) isTypeName_StreamTokenizer_String_String(tokenizer *java.StreamTokenizer, type_ *java.String, typeName *java.String) bool {
+func (this *Io_WKTReader) isTypeName_StreamTokenizer_String_String(tokenizer *javaruntime.StreamTokenizer, type_ *javaruntime.String, typeName *javaruntime.String) bool {
 	if !type_.StartsWith_String(typeName) {
 		return false
 	}
-	var modifiers *java.String = type_.Substring_int(typeName.Length())
-	var isValidMod bool = ((modifiers.Length() <= int32(2)) && ((((modifiers.Length() == int32(0)) || modifiers.Equals_Object(java.Ref(jlit_214))) || modifiers.Equals_Object(java.Ref(jlit_213))) || modifiers.Equals_Object(java.Ref(jlit_215))))
+	var modifiers *javaruntime.String = type_.Substring_int(typeName.Length())
+	var isValidMod bool = ((modifiers.Length() <= int32(2)) && ((((modifiers.Length() == int32(0)) || modifiers.Equals_Object(javaruntime.Ref(jlit_214))) || modifiers.Equals_Object(javaruntime.Ref(jlit_213))) || modifiers.Equals_Object(javaruntime.Ref(jlit_215))))
 	if !isValidMod {
-		panic(java.Ref(Io_WKTReader_parseErrorWithLine(tokenizer, java.Concat(jlit_230, type_))))
+		panic(javaruntime.Ref(Io_WKTReader_parseErrorWithLine(tokenizer, javaruntime.Concat(jlit_230, type_))))
 	}
 	return true
 }
-func (this *Io_WKTReader) readPointText_StreamTokenizer_EnumSet(tokenizer *java.StreamTokenizer, ordinateFlags *java.EnumSet) *Geom_Point {
+func (this *Io_WKTReader) readPointText_StreamTokenizer_EnumSet(tokenizer *javaruntime.StreamTokenizer, ordinateFlags *javaruntime.EnumSet) *Geom_Point {
 	var point *Geom_Point = this.geometryFactory.CreatePoint_CoordinateSequence(this.getCoordinateSequence_StreamTokenizer_EnumSet_int_boolean(tokenizer, ordinateFlags, int32(1), false))
 	return point
 }
-func (this *Io_WKTReader) readLineStringText_StreamTokenizer_EnumSet(tokenizer *java.StreamTokenizer, ordinateFlags *java.EnumSet) *Geom_LineString {
+func (this *Io_WKTReader) readLineStringText_StreamTokenizer_EnumSet(tokenizer *javaruntime.StreamTokenizer, ordinateFlags *javaruntime.EnumSet) *Geom_LineString {
 	return this.geometryFactory.CreateLineString_CoordinateSequence(this.getCoordinateSequence_StreamTokenizer_EnumSet_int_boolean(tokenizer, ordinateFlags, int32(2), false))
 }
-func (this *Io_WKTReader) readLinearRingText_StreamTokenizer_EnumSet(tokenizer *java.StreamTokenizer, ordinateFlags *java.EnumSet) *Geom_LinearRing {
+func (this *Io_WKTReader) readLinearRingText_StreamTokenizer_EnumSet(tokenizer *javaruntime.StreamTokenizer, ordinateFlags *javaruntime.EnumSet) *Geom_LinearRing {
 	return this.geometryFactory.CreateLinearRing_CoordinateSequence(this.getCoordinateSequence_StreamTokenizer_EnumSet_int_boolean(tokenizer, ordinateFlags, int32(3), true))
 }
-func (this *Io_WKTReader) readMultiPointText_StreamTokenizer_EnumSet(tokenizer *java.StreamTokenizer, ordinateFlags *java.EnumSet) *Geom_MultiPoint {
-	var nextToken *java.String = Io_WKTReader_getNextEmptyOrOpener(tokenizer)
-	if nextToken.Equals_Object(java.Ref(jlit_212)) {
+func (this *Io_WKTReader) readMultiPointText_StreamTokenizer_EnumSet(tokenizer *javaruntime.StreamTokenizer, ordinateFlags *javaruntime.EnumSet) *Geom_MultiPoint {
+	var nextToken *javaruntime.String = Io_WKTReader_getNextEmptyOrOpener(tokenizer)
+	if nextToken.Equals_Object(javaruntime.Ref(jlit_212)) {
 		return this.geometryFactory.CreateMultiPoint_PointArr(make([]*Geom_Point, int32(0)))
 	}
 	if this.isAllowOldJtsMultipointSyntax {
-		var nextWord *java.String = Io_WKTReader_lookAheadWord(tokenizer)
+		var nextWord *javaruntime.String = Io_WKTReader_lookAheadWord(tokenizer)
 		if (nextWord != jlit_55) && (nextWord != jlit_212) {
 			return this.geometryFactory.CreateMultiPoint_CoordinateSequence(this.getCoordinateSequenceOldMultiPoint_StreamTokenizer_EnumSet(tokenizer, ordinateFlags))
 		}
 	}
-	var points java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	var points javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	var point *Geom_Point = this.readPointText_StreamTokenizer_EnumSet(tokenizer, ordinateFlags)
 	points.Add_Object(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(point))))
 	nextToken = Io_WKTReader_getNextCloserOrComma(tokenizer)
-	for nextToken.Equals_Object(java.Ref(jlit_59)) {
+	for nextToken.Equals_Object(javaruntime.Ref(jlit_59)) {
 		point = this.readPointText_StreamTokenizer_EnumSet(tokenizer, ordinateFlags)
 		points.Add_Object(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(point))))
 		nextToken = Io_WKTReader_getNextCloserOrComma(tokenizer)
 	}
 	var array []*Geom_Point = make([]*Geom_Point, points.Size())
-	return this.geometryFactory.CreateMultiPoint_PointArr(java.AnyTo[[]*Geom_Point](points.ToArray_ObjectArr(java.ArrRef(array))))
+	return this.geometryFactory.CreateMultiPoint_PointArr(javaruntime.AnyTo[[]*Geom_Point](points.ToArray_ObjectArr(javaruntime.ArrRef(array))))
 }
-func (this *Io_WKTReader) readPolygonText_StreamTokenizer_EnumSet(tokenizer *java.StreamTokenizer, ordinateFlags *java.EnumSet) *Geom_Polygon {
-	var nextToken *java.String = Io_WKTReader_getNextEmptyOrOpener(tokenizer)
-	if nextToken.Equals_Object(java.Ref(jlit_212)) {
+func (this *Io_WKTReader) readPolygonText_StreamTokenizer_EnumSet(tokenizer *javaruntime.StreamTokenizer, ordinateFlags *javaruntime.EnumSet) *Geom_Polygon {
+	var nextToken *javaruntime.String = Io_WKTReader_getNextEmptyOrOpener(tokenizer)
+	if nextToken.Equals_Object(javaruntime.Ref(jlit_212)) {
 		return this.geometryFactory.CreatePolygon_CoordinateSequence(this.createCoordinateSequenceEmpty_EnumSet(ordinateFlags))
 	}
-	var holes java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	var holes javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	var shell *Geom_LinearRing = this.readLinearRingText_StreamTokenizer_EnumSet(tokenizer, ordinateFlags)
 	nextToken = Io_WKTReader_getNextCloserOrComma(tokenizer)
-	for nextToken.Equals_Object(java.Ref(jlit_59)) {
+	for nextToken.Equals_Object(javaruntime.Ref(jlit_59)) {
 		var hole *Geom_LinearRing = this.readLinearRingText_StreamTokenizer_EnumSet(tokenizer, ordinateFlags)
 		holes.Add_Object(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(hole))))
 		nextToken = Io_WKTReader_getNextCloserOrComma(tokenizer)
 	}
 	var array []*Geom_LinearRing = make([]*Geom_LinearRing, holes.Size())
-	return this.geometryFactory.CreatePolygon_LinearRing_LinearRingArr(shell, java.AnyTo[[]*Geom_LinearRing](holes.ToArray_ObjectArr(java.ArrRef(array))))
+	return this.geometryFactory.CreatePolygon_LinearRing_LinearRingArr(shell, javaruntime.AnyTo[[]*Geom_LinearRing](holes.ToArray_ObjectArr(javaruntime.ArrRef(array))))
 }
-func (this *Io_WKTReader) readMultiLineStringText_StreamTokenizer_EnumSet(tokenizer *java.StreamTokenizer, ordinateFlags *java.EnumSet) *Geom_MultiLineString {
-	var nextToken *java.String = Io_WKTReader_getNextEmptyOrOpener(tokenizer)
-	if nextToken.Equals_Object(java.Ref(jlit_212)) {
+func (this *Io_WKTReader) readMultiLineStringText_StreamTokenizer_EnumSet(tokenizer *javaruntime.StreamTokenizer, ordinateFlags *javaruntime.EnumSet) *Geom_MultiLineString {
+	var nextToken *javaruntime.String = Io_WKTReader_getNextEmptyOrOpener(tokenizer)
+	if nextToken.Equals_Object(javaruntime.Ref(jlit_212)) {
 		return this.geometryFactory.CreateMultiLineString()
 	}
-	var lineStrings java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
-	for jfirst := true; jfirst || (nextToken.Equals_Object(java.Ref(jlit_59))); jfirst = false {
+	var lineStrings javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
+	for jfirst := true; jfirst || (nextToken.Equals_Object(javaruntime.Ref(jlit_59))); jfirst = false {
 		var lineString *Geom_LineString = this.readLineStringText_StreamTokenizer_EnumSet(tokenizer, ordinateFlags)
 		lineStrings.Add_Object(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(lineString))))
 		nextToken = Io_WKTReader_getNextCloserOrComma(tokenizer)
 	}
 	var array []*Geom_LineString = make([]*Geom_LineString, lineStrings.Size())
-	return this.geometryFactory.CreateMultiLineString_LineStringArr(java.AnyTo[[]*Geom_LineString](lineStrings.ToArray_ObjectArr(java.ArrRef(array))))
+	return this.geometryFactory.CreateMultiLineString_LineStringArr(javaruntime.AnyTo[[]*Geom_LineString](lineStrings.ToArray_ObjectArr(javaruntime.ArrRef(array))))
 }
-func (this *Io_WKTReader) readMultiPolygonText_StreamTokenizer_EnumSet(tokenizer *java.StreamTokenizer, ordinateFlags *java.EnumSet) *Geom_MultiPolygon {
-	var nextToken *java.String = Io_WKTReader_getNextEmptyOrOpener(tokenizer)
-	if nextToken.Equals_Object(java.Ref(jlit_212)) {
+func (this *Io_WKTReader) readMultiPolygonText_StreamTokenizer_EnumSet(tokenizer *javaruntime.StreamTokenizer, ordinateFlags *javaruntime.EnumSet) *Geom_MultiPolygon {
+	var nextToken *javaruntime.String = Io_WKTReader_getNextEmptyOrOpener(tokenizer)
+	if nextToken.Equals_Object(javaruntime.Ref(jlit_212)) {
 		return this.geometryFactory.CreateMultiPolygon()
 	}
-	var polygons java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
-	for jfirst := true; jfirst || (nextToken.Equals_Object(java.Ref(jlit_59))); jfirst = false {
+	var polygons javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
+	for jfirst := true; jfirst || (nextToken.Equals_Object(javaruntime.Ref(jlit_59))); jfirst = false {
 		var polygon *Geom_Polygon = this.readPolygonText_StreamTokenizer_EnumSet(tokenizer, ordinateFlags)
 		polygons.Add_Object(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(polygon))))
 		nextToken = Io_WKTReader_getNextCloserOrComma(tokenizer)
 	}
 	var array []*Geom_Polygon = make([]*Geom_Polygon, polygons.Size())
-	return this.geometryFactory.CreateMultiPolygon_PolygonArr(java.AnyTo[[]*Geom_Polygon](polygons.ToArray_ObjectArr(java.ArrRef(array))))
+	return this.geometryFactory.CreateMultiPolygon_PolygonArr(javaruntime.AnyTo[[]*Geom_Polygon](polygons.ToArray_ObjectArr(javaruntime.ArrRef(array))))
 }
-func (this *Io_WKTReader) readGeometryCollectionText_StreamTokenizer_EnumSet_int(tokenizer *java.StreamTokenizer, ordinateFlags *java.EnumSet, nestingDepth int32) *Geom_GeometryCollection {
-	var nextToken *java.String = Io_WKTReader_getNextEmptyOrOpener(tokenizer)
-	if nextToken.Equals_Object(java.Ref(jlit_212)) {
+func (this *Io_WKTReader) readGeometryCollectionText_StreamTokenizer_EnumSet_int(tokenizer *javaruntime.StreamTokenizer, ordinateFlags *javaruntime.EnumSet, nestingDepth int32) *Geom_GeometryCollection {
+	var nextToken *javaruntime.String = Io_WKTReader_getNextEmptyOrOpener(tokenizer)
+	if nextToken.Equals_Object(javaruntime.Ref(jlit_212)) {
 		return this.geometryFactory.CreateGeometryCollection()
 	}
-	var geometries java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
-	for jfirst := true; jfirst || (nextToken.Equals_Object(java.Ref(jlit_59))); jfirst = false {
+	var geometries javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
+	for jfirst := true; jfirst || (nextToken.Equals_Object(javaruntime.Ref(jlit_59))); jfirst = false {
 		var geometry *Geom_Geometry = this.readGeometryTaggedText_StreamTokenizer_int(tokenizer, (nestingDepth + int32(1)))
 		geometries.Add_Object(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(geometry))))
 		nextToken = Io_WKTReader_getNextCloserOrComma(tokenizer)
 	}
 	var array []*Geom_Geometry = make([]*Geom_Geometry, geometries.Size())
-	return this.geometryFactory.CreateGeometryCollection_GeometryArr(java.AnyTo[[]*Geom_Geometry](geometries.ToArray_ObjectArr(java.ArrRef(array))))
+	return this.geometryFactory.CreateGeometryCollection_GeometryArr(javaruntime.AnyTo[[]*Geom_Geometry](geometries.ToArray_ObjectArr(javaruntime.ArrRef(array))))
 }

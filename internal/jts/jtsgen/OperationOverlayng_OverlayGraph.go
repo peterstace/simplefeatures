@@ -3,15 +3,15 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
 // org.locationtech.jts.operation.overlayng.OverlayGraph
 type OperationOverlayng_OverlayGraph struct {
 	jhash_  int32
-	edges   java.List
-	nodeMap java.Map
+	edges   javaruntime.List
+	nodeMap javaruntime.Map
 }
 
 func (this *OperationOverlayng_OverlayGraph) JClass_OperationOverlayng_OverlayGraph() *OperationOverlayng_OverlayGraph {
@@ -45,21 +45,21 @@ func OperationOverlayng_OverlayGraph_new() *OperationOverlayng_OverlayGraph {
 	return this
 }
 func (this *OperationOverlayng_OverlayGraph) OperationOverlayng_OverlayGraph_init() {
-	this.edges = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
-	this.nodeMap = java.AnyTo[java.Map](java.Ref(java.HashMap_new()))
+	this.edges = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
+	this.nodeMap = javaruntime.AnyTo[javaruntime.Map](javaruntime.Ref(javaruntime.HashMap_new()))
 
 }
-func (this *OperationOverlayng_OverlayGraph) GetEdges() java.Collection {
-	return java.AnyTo[java.Collection](this.edges)
+func (this *OperationOverlayng_OverlayGraph) GetEdges() javaruntime.Collection {
+	return javaruntime.AnyTo[javaruntime.Collection](this.edges)
 }
-func (this *OperationOverlayng_OverlayGraph) GetNodeEdges() java.Collection {
+func (this *OperationOverlayng_OverlayGraph) GetNodeEdges() javaruntime.Collection {
 	return this.nodeMap.Values()
 }
 func (this *OperationOverlayng_OverlayGraph) GetNodeEdge_Coordinate(nodePt *Geom_Coordinate) *OperationOverlayng_OverlayEdge {
 	return OperationOverlayng_OverlayEdge_fromAny(this.nodeMap.Get_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(nodePt)))))
 }
-func (this *OperationOverlayng_OverlayGraph) GetResultAreaEdges() java.List {
-	var resultEdges java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+func (this *OperationOverlayng_OverlayGraph) GetResultAreaEdges() javaruntime.List {
+	var resultEdges javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	for jt0 := this.GetEdges().Iterator(); jt0.HasNext(); {
 		var edge *OperationOverlayng_OverlayEdge = OperationOverlayng_OverlayEdge_fromAny(jt0.Next())
 		if edge.IsInResultArea() {

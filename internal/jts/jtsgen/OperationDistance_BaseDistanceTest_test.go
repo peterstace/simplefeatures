@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"unsafe"
 )
@@ -41,14 +41,14 @@ func OperationDistance_BaseDistanceTest_downcast(p *Testjts_GeometryTestCase) *O
 		return nil
 	}
 	if p.jkind_ < 261 || p.jkind_ > 263 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.distance.BaseDistanceTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.distance.BaseDistanceTest"))
 	}
 	return (*OperationDistance_BaseDistanceTest)(unsafe.Pointer(p))
 }
 
 const OperationDistance_BaseDistanceTest_TOLERANCE float64 = float64(1.0e-10)
 
-func (this *OperationDistance_BaseDistanceTest) OperationDistance_BaseDistanceTest_init(name *java.String) {
+func (this *OperationDistance_BaseDistanceTest) OperationDistance_BaseDistanceTest_init(name *javaruntime.String) {
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *OperationDistance_BaseDistanceTest) TestDisjointCollinearSegments() {
@@ -104,7 +104,7 @@ func (this *OperationDistance_BaseDistanceTest) TestClosestPoints6() {
 func (this *OperationDistance_BaseDistanceTest) TestClosestPoints7_impl() {
 	this.checkDistanceNearestPoints_String_String_double_Coordinate_Coordinate(jlit_3497, jlit_3499, float64(0.0), Geom_Coordinate_new_double_double(float64(int32(120)), float64(int32(215))), Geom_Coordinate_new_double_double(float64(int32(120)), float64(int32(215))))
 }
-func (this *OperationDistance_BaseDistanceTest) checkDistanceNearestPoints_String_String_double_Coordinate_Coordinate(wkt0 *java.String, wkt1 *java.String, distance float64, p0 *Geom_Coordinate, p1 *Geom_Coordinate) {
+func (this *OperationDistance_BaseDistanceTest) checkDistanceNearestPoints_String_String_double_Coordinate_Coordinate(wkt0 *javaruntime.String, wkt1 *javaruntime.String, distance float64, p0 *Geom_Coordinate, p1 *Geom_Coordinate) {
 	var g0 *Geom_Geometry = this.Read_String(wkt0)
 	var g1 *Geom_Geometry = this.Read_String(wkt1)
 	var nearestPoints []*Geom_Coordinate = this.NearestPoints_Geometry_Geometry(g0, g1)
@@ -121,7 +121,7 @@ func (this *OperationDistance_BaseDistanceTest) Distance_Geometry_Geometry(a0 *G
 	case 263:
 		return (*OperationDistance_IndexedFacetDistanceTest)(unsafe.Pointer(this)).Distance_Geometry_Geometry_impl(a0, a1)
 	}
-	panic(java.AbstractMethodError("org.locationtech.jts.operation.distance.BaseDistanceTest.Distance_Geometry_Geometry"))
+	panic(javaruntime.AbstractMethodError("org.locationtech.jts.operation.distance.BaseDistanceTest.Distance_Geometry_Geometry"))
 }
 func (this *OperationDistance_BaseDistanceTest) IsWithinDistance_Geometry_Geometry_double(a0 *Geom_Geometry, a1 *Geom_Geometry, a2 float64) bool {
 	switch this.jkind_ {
@@ -130,7 +130,7 @@ func (this *OperationDistance_BaseDistanceTest) IsWithinDistance_Geometry_Geomet
 	case 263:
 		return (*OperationDistance_IndexedFacetDistanceTest)(unsafe.Pointer(this)).IsWithinDistance_Geometry_Geometry_double_impl(a0, a1, a2)
 	}
-	panic(java.AbstractMethodError("org.locationtech.jts.operation.distance.BaseDistanceTest.IsWithinDistance_Geometry_Geometry_double"))
+	panic(javaruntime.AbstractMethodError("org.locationtech.jts.operation.distance.BaseDistanceTest.IsWithinDistance_Geometry_Geometry_double"))
 }
 func (this *OperationDistance_BaseDistanceTest) NearestPoints_Geometry_Geometry(a0 *Geom_Geometry, a1 *Geom_Geometry) []*Geom_Coordinate {
 	switch this.jkind_ {
@@ -139,7 +139,7 @@ func (this *OperationDistance_BaseDistanceTest) NearestPoints_Geometry_Geometry(
 	case 263:
 		return (*OperationDistance_IndexedFacetDistanceTest)(unsafe.Pointer(this)).NearestPoints_Geometry_Geometry_impl(a0, a1)
 	}
-	panic(java.AbstractMethodError("org.locationtech.jts.operation.distance.BaseDistanceTest.NearestPoints_Geometry_Geometry"))
+	panic(javaruntime.AbstractMethodError("org.locationtech.jts.operation.distance.BaseDistanceTest.NearestPoints_Geometry_Geometry"))
 }
 func (this *OperationDistance_BaseDistanceTest) TestClosestPoints7() {
 	switch this.jkind_ {

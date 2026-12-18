@@ -23,11 +23,11 @@ issues:
     # The JTS runtime's names are dictated by the code generated from Java
     # (Math_abs_double, Add_Object, and so on), and its methods use "this" as
     # the receiver, as the generated code and the Java it ports do.
-    - path: internal/jts/(java|junit)/
+    - path: internal/jts/(javaruntime|junit)/
       text: "(var-naming|receiver-naming):"
       linters:
         - revive
-    - path: internal/jts/(java|junit)/
+    - path: internal/jts/(javaruntime|junit)/
       text: "(ST1003|ST1006):"
       linters:
         - stylecheck

@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // test.jts.util.SerializationUtil
@@ -45,8 +45,8 @@ func (this *TestjtsUtil_SerializationUtil) TestjtsUtil_SerializationUtil_init() 
 
 }
 func TestjtsUtil_SerializationUtil_serialize(obj any) []int8 {
-	panic(java.Unsupported("runtime java.ObjectOutputStream_new_OutputStream"))
+	panic(javaruntime.Unsupported("runtime javaruntime.ObjectOutputStream_new_OutputStream"))
 }
 func TestjtsUtil_SerializationUtil_deserialize(data []int8) any {
-	panic(java.Unsupported("runtime java.ObjectInputStream_new_InputStream"))
+	panic(javaruntime.Unsupported("runtime javaruntime.ObjectInputStream_new_InputStream"))
 }

@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.operation.overlayng.EdgeSourceInfo
@@ -80,6 +80,6 @@ func (this *OperationOverlayng_EdgeSourceInfo) GetDepthDelta() int32 {
 func (this *OperationOverlayng_EdgeSourceInfo) IsHole() bool {
 	return this.isHole
 }
-func (this *OperationOverlayng_EdgeSourceInfo) ToString() *java.String {
+func (this *OperationOverlayng_EdgeSourceInfo) ToString() *javaruntime.String {
 	return OperationOverlayng_Edge_infoString(this.index, this.dim, this.isHole, this.depthDelta)
 }

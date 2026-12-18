@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.algorithm.Orientation
@@ -52,7 +52,7 @@ func Algorithm_Orientation_index(p1 *Geom_Coordinate, p2 *Geom_Coordinate, q *Ge
 	return Algorithm_CGAlgorithmsDD_orientationIndex_Coordinate_Coordinate_Coordinate(p1, p2, q)
 }
 func Algorithm_Orientation_isCCW_CoordinateArr(ring []*Geom_Coordinate) bool {
-	return Algorithm_Orientation_isCCW_CoordinateSequence(java.AnyTo[Geom_CoordinateSequence](java.Ref(GeomImpl_CoordinateArraySequence_new_CoordinateArr_int_int(ring, int32(2), int32(0)))))
+	return Algorithm_Orientation_isCCW_CoordinateSequence(javaruntime.AnyTo[Geom_CoordinateSequence](javaruntime.Ref(GeomImpl_CoordinateArraySequence_new_CoordinateArr_int_int(ring, int32(2), int32(0)))))
 }
 func Algorithm_Orientation_isCCW_CoordinateSequence(ring Geom_CoordinateSequence) bool {
 	var nPts int32 = (ring.Size() - int32(1))

@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -65,56 +65,56 @@ func (this *TestjtsGeom_CoordinateSequenceExperiment2) Run_int(nPts int32) {
 	var size float64 = float64(100.0)
 	var armLen float64 = float64(50.0)
 	var nArms int32 = int32(10)
-	var startTime int64 = java.System_currentTimeMillis()
+	var startTime int64 = javaruntime.System_currentTimeMillis()
 	var poly *Geom_Polygon = TestjtsGeom_GeometryTestFactory_createSineStar_GeometryFactory_double_double_double_double_int_int(this.fact, float64(0.0), float64(0.0), size, armLen, nArms, nPts)
-	var endTime int64 = java.System_currentTimeMillis()
+	var endTime int64 = javaruntime.System_currentTimeMillis()
 	var totalTime int64 = (endTime - startTime)
-	var totalTimeStr *java.String = func() *java.String {
+	var totalTimeStr *javaruntime.String = func() *javaruntime.String {
 		if totalTime < int64(int32(10000)) {
-			return java.Concat(java.StrOfLong(totalTime), jlit_452)
+			return javaruntime.Concat(javaruntime.StrOfLong(totalTime), jlit_452)
 		}
-		return java.Concat(java.StrOfDouble((float64(totalTime) / float64(1000.0))), jlit_453)
+		return javaruntime.Concat(javaruntime.StrOfDouble((float64(totalTime) / float64(1000.0))), jlit_453)
 	}()
-	java.System_out.Println_String(java.Concat(jlit_5326, totalTimeStr))
+	javaruntime.System_out.Println_String(javaruntime.Concat(jlit_5326, totalTimeStr))
 	var box *Geom_Polygon = TestjtsGeom_GeometryTestFactory_createBox_GeometryFactory_double_double_int_double(this.fact, float64(int32(0)), float64(int32(0)), int32(1), float64(100.0))
-	startTime = java.System_currentTimeMillis()
+	startTime = javaruntime.System_currentTimeMillis()
 	poly.Intersects_Geometry((*Geom_Geometry)(unsafe.Pointer(box)))
-	endTime = java.System_currentTimeMillis()
+	endTime = javaruntime.System_currentTimeMillis()
 	totalTime = (endTime - startTime)
-	totalTimeStr = func() *java.String {
+	totalTimeStr = func() *javaruntime.String {
 		if totalTime < int64(int32(10000)) {
-			return java.Concat(java.StrOfLong(totalTime), jlit_452)
+			return javaruntime.Concat(javaruntime.StrOfLong(totalTime), jlit_452)
 		}
-		return java.Concat(java.StrOfDouble((float64(totalTime) / float64(1000.0))), jlit_453)
+		return javaruntime.Concat(javaruntime.StrOfDouble((float64(totalTime) / float64(1000.0))), jlit_453)
 	}()
-	java.System_out.Println_String(java.Concat(jlit_5327, java.StrOfInt(int32(nPts)), jlit_5328, totalTimeStr))
+	javaruntime.System_out.Println_String(javaruntime.Concat(jlit_5327, javaruntime.StrOfInt(int32(nPts)), jlit_5328, totalTimeStr))
 }
 func (this *TestjtsGeom_CoordinateSequenceExperiment2) Run2_int(nPts int32) {
 	var size float64 = float64(100.0)
 	var armLen float64 = float64(50.0)
 	var nArms int32 = int32(10)
-	var startTime int64 = java.System_currentTimeMillis()
+	var startTime int64 = javaruntime.System_currentTimeMillis()
 	var poly *Geom_Polygon = TestjtsGeom_GeometryTestFactory_createSineStar_GeometryFactory_double_double_double_double_int_int(this.fact, float64(0.0), float64(0.0), size, armLen, nArms, nPts)
 	var box *Geom_Polygon = TestjtsGeom_GeometryTestFactory_createSineStar_GeometryFactory_double_double_double_double_int_int(this.fact, float64(0.0), (size / float64(int32(2))), size, armLen, nArms, nPts)
-	var endTime int64 = java.System_currentTimeMillis()
+	var endTime int64 = javaruntime.System_currentTimeMillis()
 	var totalTime int64 = (endTime - startTime)
-	var totalTimeStr *java.String = func() *java.String {
+	var totalTimeStr *javaruntime.String = func() *javaruntime.String {
 		if totalTime < int64(int32(10000)) {
-			return java.Concat(java.StrOfLong(totalTime), jlit_452)
+			return javaruntime.Concat(javaruntime.StrOfLong(totalTime), jlit_452)
 		}
-		return java.Concat(java.StrOfDouble((float64(totalTime) / float64(1000.0))), jlit_453)
+		return javaruntime.Concat(javaruntime.StrOfDouble((float64(totalTime) / float64(1000.0))), jlit_453)
 	}()
-	java.System_out.Println_String(java.Concat(jlit_5326, totalTimeStr))
-	java.System_out.Println_String(java.Concat(jlit_5327, java.StrOfInt(int32(nPts))))
-	startTime = java.System_currentTimeMillis()
+	javaruntime.System_out.Println_String(javaruntime.Concat(jlit_5326, totalTimeStr))
+	javaruntime.System_out.Println_String(javaruntime.Concat(jlit_5327, javaruntime.StrOfInt(int32(nPts))))
+	startTime = javaruntime.System_currentTimeMillis()
 	poly.Intersects_Geometry((*Geom_Geometry)(unsafe.Pointer(box)))
-	endTime = java.System_currentTimeMillis()
+	endTime = javaruntime.System_currentTimeMillis()
 	totalTime = (endTime - startTime)
-	totalTimeStr = func() *java.String {
+	totalTimeStr = func() *javaruntime.String {
 		if totalTime < int64(int32(10000)) {
-			return java.Concat(java.StrOfLong(totalTime), jlit_452)
+			return javaruntime.Concat(javaruntime.StrOfLong(totalTime), jlit_452)
 		}
-		return java.Concat(java.StrOfDouble((float64(totalTime) / float64(1000.0))), jlit_453)
+		return javaruntime.Concat(javaruntime.StrOfDouble((float64(totalTime) / float64(1000.0))), jlit_453)
 	}()
-	java.System_out.Println_String(java.Concat(jlit_5328, totalTimeStr))
+	javaruntime.System_out.Println_String(javaruntime.Concat(jlit_5328, totalTimeStr))
 }

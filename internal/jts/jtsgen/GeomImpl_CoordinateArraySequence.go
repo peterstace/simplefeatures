@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"math"
 	"unsafe"
 )
@@ -211,7 +211,7 @@ func (this *GeomImpl_CoordinateArraySequence) GetOrdinate_int_int(index int32, o
 	panic("unreachable")
 }
 func (this *GeomImpl_CoordinateArraySequence) Clone() any {
-	return java.Ref(GeomImpl_CoordinateArraySequence_fromAny(this.Copy()))
+	return javaruntime.Ref(GeomImpl_CoordinateArraySequence_fromAny(this.Copy()))
 }
 func (this *GeomImpl_CoordinateArraySequence) Copy() Geom_CoordinateSequence {
 	var cloneCoordinates []*Geom_Coordinate = make([]*Geom_Coordinate, this.Size())
@@ -223,7 +223,7 @@ func (this *GeomImpl_CoordinateArraySequence) Copy() Geom_CoordinateSequence {
 			cloneCoordinates[i] = duplicate
 		}
 	}
-	return java.AnyTo[Geom_CoordinateSequence](java.Ref(GeomImpl_CoordinateArraySequence_new_CoordinateArr_int_int(cloneCoordinates, this.dimension, this.measures)))
+	return javaruntime.AnyTo[Geom_CoordinateSequence](javaruntime.Ref(GeomImpl_CoordinateArraySequence_new_CoordinateArr_int_int(cloneCoordinates, this.dimension, this.measures)))
 }
 func (this *GeomImpl_CoordinateArraySequence) Size() int32 {
 	return int32(len(this.coordinates))
@@ -252,9 +252,9 @@ func (this *GeomImpl_CoordinateArraySequence) ExpandEnvelope_Envelope(env *Geom_
 	}
 	return env
 }
-func (this *GeomImpl_CoordinateArraySequence) ToString() *java.String {
+func (this *GeomImpl_CoordinateArraySequence) ToString() *javaruntime.String {
 	if int32(len(this.coordinates)) > int32(0) {
-		var strBuilder *java.StringBuilder = java.StringBuilder_new_int((int32(17) * int32(len(this.coordinates))))
+		var strBuilder *javaruntime.StringBuilder = javaruntime.StringBuilder_new_int((int32(17) * int32(len(this.coordinates))))
 		strBuilder.Append_char(uint16(40))
 		strBuilder.Append_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(this.coordinates[int32(0)]))))
 		{
@@ -272,12 +272,12 @@ func (this *GeomImpl_CoordinateArraySequence) ToString() *java.String {
 	panic("unreachable")
 }
 func (this *GeomImpl_CoordinateArraySequence) CreateCoordinate() *Geom_Coordinate {
-	return Geom_CoordinateSequence_default_CreateCoordinate(java.AnyTo[Geom_CoordinateSequence](java.Ref(this)))
+	return Geom_CoordinateSequence_default_CreateCoordinate(javaruntime.AnyTo[Geom_CoordinateSequence](javaruntime.Ref(this)))
 }
 func (this *GeomImpl_CoordinateArraySequence) HasM() bool {
-	return Geom_CoordinateSequence_default_HasM(java.AnyTo[Geom_CoordinateSequence](java.Ref(this)))
+	return Geom_CoordinateSequence_default_HasM(javaruntime.AnyTo[Geom_CoordinateSequence](javaruntime.Ref(this)))
 }
 func (this *GeomImpl_CoordinateArraySequence) HasZ() bool {
-	return Geom_CoordinateSequence_default_HasZ(java.AnyTo[Geom_CoordinateSequence](java.Ref(this)))
+	return Geom_CoordinateSequence_default_HasZ(javaruntime.AnyTo[Geom_CoordinateSequence](javaruntime.Ref(this)))
 }
 func (this *GeomImpl_CoordinateArraySequence) JIface_Geom_CoordinateSequence() {}

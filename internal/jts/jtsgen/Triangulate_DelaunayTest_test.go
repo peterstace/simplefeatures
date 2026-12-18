@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -48,98 +48,98 @@ func Triangulate_DelaunayTest_downcast(p *Testjts_GeometryTestCase) *Triangulate
 		return nil
 	}
 	if p.jkind_ < 321 || p.jkind_ > 321 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.triangulate.DelaunayTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.triangulate.DelaunayTest"))
 	}
 	return (*Triangulate_DelaunayTest)(unsafe.Pointer(p))
 }
 
 const Triangulate_DelaunayTest_COMPARISON_TOLERANCE float64 = float64(1.0e-7)
 
-func Triangulate_DelaunayTest_new(name *java.String) *Triangulate_DelaunayTest {
+func Triangulate_DelaunayTest_new(name *javaruntime.String) *Triangulate_DelaunayTest {
 	this := &Triangulate_DelaunayTest{}
 	this.jkind_ = 321
 	this.JSetSelf(this)
 	this.Triangulate_DelaunayTest_init(name)
 	return this
 }
-func (this *Triangulate_DelaunayTest) Triangulate_DelaunayTest_init(name *java.String) {
+func (this *Triangulate_DelaunayTest) Triangulate_DelaunayTest_init(name *javaruntime.String) {
 	this.geomFact = Geom_GeometryFactory_new()
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *Triangulate_DelaunayTest) TestTriangle() {
-	var wkt *java.String = jlit_5180
-	var expected *java.String = jlit_5181
+	var wkt *javaruntime.String = jlit_5180
+	var expected *javaruntime.String = jlit_5181
 	this.CheckDelaunayEdges_String_String(wkt, expected)
-	var expectedTri *java.String = jlit_5182
+	var expectedTri *javaruntime.String = jlit_5182
 	this.CheckDelaunay_String_boolean_String(wkt, true, expectedTri)
 }
 func (this *Triangulate_DelaunayTest) TestRandom() {
-	var wkt *java.String = jlit_5183
-	var expected *java.String = jlit_5184
+	var wkt *javaruntime.String = jlit_5183
+	var expected *javaruntime.String = jlit_5184
 	this.CheckDelaunayEdges_String_String(wkt, expected)
-	var expectedTri *java.String = jlit_5185
+	var expectedTri *javaruntime.String = jlit_5185
 	this.CheckDelaunay_String_boolean_String(wkt, true, expectedTri)
 }
 func (this *Triangulate_DelaunayTest) TestGrid() {
-	var wkt *java.String = jlit_5186
-	var expected *java.String = jlit_5187
+	var wkt *javaruntime.String = jlit_5186
+	var expected *javaruntime.String = jlit_5187
 	this.CheckDelaunayEdges_String_String(wkt, expected)
-	var expectedTri *java.String = jlit_5188
+	var expectedTri *javaruntime.String = jlit_5188
 	this.CheckDelaunay_String_boolean_String(wkt, true, expectedTri)
 }
 func (this *Triangulate_DelaunayTest) TestCircle() {
-	var wkt *java.String = jlit_5189
-	var expected *java.String = jlit_5190
+	var wkt *javaruntime.String = jlit_5189
+	var expected *javaruntime.String = jlit_5190
 	this.CheckDelaunayEdges_String_String(wkt, expected)
 }
 func (this *Triangulate_DelaunayTest) TestPolygonWithChevronHoles() {
-	var wkt *java.String = jlit_5191
-	var expected *java.String = jlit_5192
+	var wkt *javaruntime.String = jlit_5191
+	var expected *javaruntime.String = jlit_5192
 	this.CheckDelaunayEdges_String_String(wkt, expected)
 }
 func (this *Triangulate_DelaunayTest) TestFrameTooSmallBug() {
-	var wkt *java.String = jlit_5193
-	var expected *java.String = jlit_5194
+	var wkt *javaruntime.String = jlit_5193
+	var expected *javaruntime.String = jlit_5194
 	this.CheckDelaunay_String_boolean_String(wkt, true, expected)
 }
 func (this *Triangulate_DelaunayTest) TestNarrow_GEOS_719() {
-	var wkt *java.String = jlit_5195
-	var expected *java.String = jlit_5196
+	var wkt *javaruntime.String = jlit_5195
+	var expected *javaruntime.String = jlit_5196
 	this.CheckDelaunay_String_boolean_String(wkt, true, expected)
 }
 func (this *Triangulate_DelaunayTest) TestNarrowTriangle() {
-	var wkt *java.String = jlit_5197
-	var expected *java.String = jlit_5198
+	var wkt *javaruntime.String = jlit_5197
+	var expected *javaruntime.String = jlit_5198
 	this.CheckDelaunay_String_boolean_String(wkt, true, expected)
 }
 func (this *Triangulate_DelaunayTest) TestNarrow_GH477_1() {
-	var wkt *java.String = jlit_5199
-	var expected *java.String = jlit_5200
+	var wkt *javaruntime.String = jlit_5199
+	var expected *javaruntime.String = jlit_5200
 	this.CheckDelaunay_String_boolean_String(wkt, true, expected)
 }
 func (this *Triangulate_DelaunayTest) TestNarrow_GH477_2() {
-	var wkt *java.String = jlit_5201
-	var expected *java.String = jlit_5202
+	var wkt *javaruntime.String = jlit_5201
+	var expected *javaruntime.String = jlit_5202
 	this.CheckDelaunay_String_boolean_String(wkt, true, expected)
 }
 func (this *Triangulate_DelaunayTest) TestNarrow_GEOS_946() {
-	var wkt *java.String = jlit_1113
-	var expected *java.String = jlit_5203
+	var wkt *javaruntime.String = jlit_1113
+	var expected *javaruntime.String = jlit_5203
 	this.CheckDelaunay_String_boolean_String(wkt, true, expected)
 }
 func (this *Triangulate_DelaunayTest) TestNarrow_Shapely_1873() {
-	var wkt *java.String = jlit_1115
-	var expected *java.String = jlit_5204
+	var wkt *javaruntime.String = jlit_1115
+	var expected *javaruntime.String = jlit_5204
 	this.CheckDelaunay_String_boolean_String(wkt, true, expected)
 }
 func (this *Triangulate_DelaunayTest) TestNarrowPoints() {
-	var wkt *java.String = jlit_5205
+	var wkt *javaruntime.String = jlit_5205
 	this.CheckDelaunayHull_String(wkt)
 }
-func (this *Triangulate_DelaunayTest) CheckDelaunayEdges_String_String(sitesWKT *java.String, expectedWKT *java.String) {
+func (this *Triangulate_DelaunayTest) CheckDelaunayEdges_String_String(sitesWKT *javaruntime.String, expectedWKT *javaruntime.String) {
 	this.CheckDelaunay_String_boolean_String(sitesWKT, false, expectedWKT)
 }
-func (this *Triangulate_DelaunayTest) CheckDelaunay_String_boolean_String(sitesWKT *java.String, computeTriangles bool, expectedWKT *java.String) {
+func (this *Triangulate_DelaunayTest) CheckDelaunay_String_boolean_String(sitesWKT *javaruntime.String, computeTriangles bool, expectedWKT *javaruntime.String) {
 	var sites *Geom_Geometry = this.Read_String(sitesWKT)
 	var builder *Triangulate_DelaunayTriangulationBuilder = Triangulate_DelaunayTriangulationBuilder_new()
 	builder.SetSites_Geometry(sites)
@@ -154,7 +154,7 @@ func (this *Triangulate_DelaunayTest) CheckDelaunay_String_boolean_String(sitesW
 	expected.Normalize()
 	this.CheckEqual_Geometry_Geometry_double(expected, result, float64(1.0e-7))
 }
-func (this *Triangulate_DelaunayTest) CheckDelaunayHull_String(sitesWKT *java.String) {
+func (this *Triangulate_DelaunayTest) CheckDelaunayHull_String(sitesWKT *javaruntime.String) {
 	var sites *Geom_Geometry = this.Read_String(sitesWKT)
 	var builder *Triangulate_DelaunayTriangulationBuilder = Triangulate_DelaunayTriangulationBuilder_new()
 	builder.SetSites_Geometry(sites)

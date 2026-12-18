@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -53,7 +53,7 @@ func (this *NodingSnapround_MCIndexPointSnapper) NodingSnapround_MCIndexPointSna
 func (this *NodingSnapround_MCIndexPointSnapper) Snap_HotPixel_SegmentString_int(hotPixel *NodingSnapround_HotPixel, parentEdge Noding_SegmentString, hotPixelVertexIndex int32) bool {
 	var pixelEnv *Geom_Envelope = this.GetSafeEnvelope_HotPixel(hotPixel)
 	var hotPixelSnapAction *NodingSnapround_MCIndexPointSnapper_HotPixelSnapAction = NodingSnapround_MCIndexPointSnapper_HotPixelSnapAction_new(hotPixel, parentEdge, hotPixelVertexIndex)
-	this.index.Query_Envelope_ItemVisitor(pixelEnv, java.AnyTo[Index_ItemVisitor](java.Ref(NodingSnapround_MCIndexPointSnapper_1_new(this, pixelEnv, hotPixelSnapAction))))
+	this.index.Query_Envelope_ItemVisitor(pixelEnv, javaruntime.AnyTo[Index_ItemVisitor](javaruntime.Ref(NodingSnapround_MCIndexPointSnapper_1_new(this, pixelEnv, hotPixelSnapAction))))
 	return hotPixelSnapAction.IsNodeAdded()
 }
 func (this *NodingSnapround_MCIndexPointSnapper) Snap_HotPixel(hotPixel *NodingSnapround_HotPixel) bool {
@@ -159,7 +159,7 @@ func NodingSnapround_MCIndexPointSnapper_HotPixelSnapAction_downcast(p *IndexCha
 		return nil
 	}
 	if p.jkind_ < 121 || p.jkind_ > 121 {
-		panic(java.ClassCastError(IndexChain_MonotoneChainSelectAction_toAny(p), "org.locationtech.jts.noding.snapround.MCIndexPointSnapper$HotPixelSnapAction"))
+		panic(javaruntime.ClassCastError(IndexChain_MonotoneChainSelectAction_toAny(p), "org.locationtech.jts.noding.snapround.MCIndexPointSnapper$HotPixelSnapAction"))
 	}
 	return (*NodingSnapround_MCIndexPointSnapper_HotPixelSnapAction)(unsafe.Pointer(p))
 }
@@ -181,12 +181,12 @@ func (this *NodingSnapround_MCIndexPointSnapper_HotPixelSnapAction) IsNodeAdded(
 }
 func (this *NodingSnapround_MCIndexPointSnapper_HotPixelSnapAction) Select_MonotoneChain_int_impl(mc *IndexChain_MonotoneChain, startIndex int32) {
 	var ss *Noding_NodedSegmentString = Noding_NodedSegmentString_fromAny(mc.GetContext())
-	if (this.parentEdge != nil) && java.Same(java.Ref(ss), this.parentEdge) {
+	if (this.parentEdge != nil) && javaruntime.Same(javaruntime.Ref(ss), this.parentEdge) {
 		if (startIndex == this.hotPixelVertexIndex) || ((startIndex + int32(1)) == this.hotPixelVertexIndex) {
 			return
 		}
 	}
-	this.isNodeAdded = java.BoolOr(this.isNodeAdded, this.AddSnappedNode_HotPixel_NodedSegmentString_int(this.hotPixel, ss, startIndex))
+	this.isNodeAdded = javaruntime.BoolOr(this.isNodeAdded, this.AddSnappedNode_HotPixel_NodedSegmentString_int(this.hotPixel, ss, startIndex))
 }
 func (this *NodingSnapround_MCIndexPointSnapper_HotPixelSnapAction) AddSnappedNode_HotPixel_NodedSegmentString_int(hotPixel *NodingSnapround_HotPixel, segStr *Noding_NodedSegmentString, segIndex int32) bool {
 	var p0 *Geom_Coordinate = segStr.GetCoordinate_int(segIndex)

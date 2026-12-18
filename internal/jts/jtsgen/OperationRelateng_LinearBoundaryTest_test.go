@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -47,18 +47,18 @@ func OperationRelateng_LinearBoundaryTest_downcast(p *Testjts_GeometryTestCase) 
 		return nil
 	}
 	if p.jkind_ < 292 || p.jkind_ > 292 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.relateng.LinearBoundaryTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.relateng.LinearBoundaryTest"))
 	}
 	return (*OperationRelateng_LinearBoundaryTest)(unsafe.Pointer(p))
 }
-func OperationRelateng_LinearBoundaryTest_new(name *java.String) *OperationRelateng_LinearBoundaryTest {
+func OperationRelateng_LinearBoundaryTest_new(name *javaruntime.String) *OperationRelateng_LinearBoundaryTest {
 	this := &OperationRelateng_LinearBoundaryTest{}
 	this.jkind_ = 292
 	this.JSetSelf(this)
 	this.OperationRelateng_LinearBoundaryTest_init(name)
 	return this
 }
-func (this *OperationRelateng_LinearBoundaryTest) OperationRelateng_LinearBoundaryTest_init(name *java.String) {
+func (this *OperationRelateng_LinearBoundaryTest) OperationRelateng_LinearBoundaryTest_init(name *javaruntime.String) {
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *OperationRelateng_LinearBoundaryTest) TestLineMod2() {
@@ -73,7 +73,7 @@ func (this *OperationRelateng_LinearBoundaryTest) TestLines3Mod2() {
 func (this *OperationRelateng_LinearBoundaryTest) TestLines3Monvalent() {
 	this.checkLinearBoundary_String_BoundaryNodeRule_String(jlit_4396, Algorithm_BoundaryNodeRule_MONOVALENT_ENDPOINT_BOUNDARY_RULE, jlit_4398)
 }
-func (this *OperationRelateng_LinearBoundaryTest) checkLinearBoundary_String_BoundaryNodeRule_String(wkt *java.String, bnr Algorithm_BoundaryNodeRule, wktBdyExpected *java.String) {
+func (this *OperationRelateng_LinearBoundaryTest) checkLinearBoundary_String_BoundaryNodeRule_String(wkt *javaruntime.String, bnr Algorithm_BoundaryNodeRule, wktBdyExpected *javaruntime.String) {
 	var geom *Geom_Geometry = this.Read_String(wkt)
 	var lb *OperationRelateng_LinearBoundary = OperationRelateng_LinearBoundary_new(this.extractLines_Geometry(geom), bnr)
 	var hasBoundaryExpected bool = func() bool {
@@ -85,8 +85,8 @@ func (this *OperationRelateng_LinearBoundaryTest) checkLinearBoundary_String_Bou
 	junit.TestCase_assertEquals_String_boolean_boolean(jlit_4399, hasBoundaryExpected, lb.HasBoundary())
 	this.checkBoundaryPoints_LinearBoundary_Geometry_String(lb, geom, wktBdyExpected)
 }
-func (this *OperationRelateng_LinearBoundaryTest) checkBoundaryPoints_LinearBoundary_Geometry_String(lb *OperationRelateng_LinearBoundary, geom *Geom_Geometry, wktBdyExpected *java.String) {
-	var bdySet java.Set = this.extractPoints_String(wktBdyExpected)
+func (this *OperationRelateng_LinearBoundaryTest) checkBoundaryPoints_LinearBoundary_Geometry_String(lb *OperationRelateng_LinearBoundary, geom *Geom_Geometry, wktBdyExpected *javaruntime.String) {
+	var bdySet javaruntime.Set = this.extractPoints_String(wktBdyExpected)
 	for jt0 := bdySet.Iterator(); jt0.HasNext(); {
 		var p *Geom_Coordinate = Geom_Coordinate_fromAny(jt0.Next())
 		junit.TestCase_assertTrue_boolean(lb.IsBoundary_Coordinate(p))
@@ -99,8 +99,8 @@ func (this *OperationRelateng_LinearBoundaryTest) checkBoundaryPoints_LinearBoun
 		}
 	}
 }
-func (this *OperationRelateng_LinearBoundaryTest) extractPoints_String(wkt *java.String) java.Set {
-	var ptSet java.Set = java.AnyTo[java.Set](java.Ref(java.HashSet_new()))
+func (this *OperationRelateng_LinearBoundaryTest) extractPoints_String(wkt *javaruntime.String) javaruntime.Set {
+	var ptSet javaruntime.Set = javaruntime.AnyTo[javaruntime.Set](javaruntime.Ref(javaruntime.HashSet_new()))
 	if wkt == nil {
 		return ptSet
 	}
@@ -111,7 +111,7 @@ func (this *OperationRelateng_LinearBoundaryTest) extractPoints_String(wkt *java
 	}
 	return ptSet
 }
-func (this *OperationRelateng_LinearBoundaryTest) extractLines_Geometry(geom *Geom_Geometry) java.List {
+func (this *OperationRelateng_LinearBoundaryTest) extractLines_Geometry(geom *Geom_Geometry) javaruntime.List {
 	return GeomUtil_LineStringExtracter_getLines_Geometry(geom)
 }
 func TestOperationRelateng_LinearBoundaryTest_testLineMod2(t *testing.T) {

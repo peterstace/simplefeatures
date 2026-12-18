@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -13,7 +13,7 @@ type OperationBuffer_BufferCurveSetBuilder struct {
 	inputGeom           *Geom_Geometry
 	distance            float64
 	curveBuilder        *OperationBuffer_OffsetCurveBuilder
-	curveList           java.List
+	curveList           javaruntime.List
 	isInvertOrientation bool
 }
 
@@ -53,7 +53,7 @@ func OperationBuffer_BufferCurveSetBuilder_new(inputGeom *Geom_Geometry, distanc
 	return this
 }
 func (this *OperationBuffer_BufferCurveSetBuilder) OperationBuffer_BufferCurveSetBuilder_init(inputGeom *Geom_Geometry, distance float64, precisionModel *Geom_PrecisionModel, bufParams *OperationBuffer_BufferParameters) {
-	this.curveList = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	this.curveList = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	this.isInvertOrientation = false
 
 	this.inputGeom = inputGeom
@@ -82,7 +82,7 @@ func OperationBuffer_BufferCurveSetBuilder_isRingCurveInverted(inputRing []*Geom
 	return true
 }
 func OperationBuffer_BufferCurveSetBuilder_hasPointOnBuffer(inputRing []*Geom_Coordinate, distance float64, curveRing []*Geom_Coordinate) bool {
-	var distTol float64 = float64(float64(0.99) * java.Math_abs_double(distance))
+	var distTol float64 = float64(float64(0.99) * javaruntime.Math_abs_double(distance))
 	{
 		var i int32 = int32(0)
 		for ; i < (int32(len(curveRing)) - int32(1)); i++ {
@@ -119,8 +119,8 @@ func OperationBuffer_BufferCurveSetBuilder_isRingFullyEroded_CoordinateArr_Envel
 	}
 	var isErodable bool = ((isHole && (bufferDistance > float64(int32(0)))) || ((!isHole) && (bufferDistance < float64(int32(0)))))
 	if isErodable {
-		var envMinDimension float64 = java.Math_min_double_double(ringEnv.GetHeight(), ringEnv.GetWidth())
-		if float64(float64(int32(2))*java.Math_abs_double(bufferDistance)) > envMinDimension {
+		var envMinDimension float64 = javaruntime.Math_min_double_double(ringEnv.GetHeight(), ringEnv.GetWidth())
+		if float64(float64(int32(2))*javaruntime.Math_abs_double(bufferDistance)) > envMinDimension {
 			return true
 		}
 	}
@@ -130,7 +130,7 @@ func OperationBuffer_BufferCurveSetBuilder_isTriangleErodedCompletely(triangleCo
 	var tri *Geom_Triangle = Geom_Triangle_new(triangleCoord[int32(0)], triangleCoord[int32(1)], triangleCoord[int32(2)])
 	var inCentre *Geom_Coordinate = tri.InCentre()
 	var distToCentre float64 = Algorithm_Distance_pointToSegment(inCentre, tri.p0, tri.p1)
-	return (distToCentre < java.Math_abs_double(bufferDistance))
+	return (distToCentre < javaruntime.Math_abs_double(bufferDistance))
 }
 func (this *OperationBuffer_BufferCurveSetBuilder) SetInvertOrientation_boolean(isInvertOrientation bool) {
 	this.isInvertOrientation = isInvertOrientation
@@ -142,7 +142,7 @@ func (this *OperationBuffer_BufferCurveSetBuilder) isRingCCW_CoordinateArr(coord
 	}
 	return isCCW
 }
-func (this *OperationBuffer_BufferCurveSetBuilder) GetCurves() java.List {
+func (this *OperationBuffer_BufferCurveSetBuilder) GetCurves() javaruntime.List {
 	this.add_Geometry(this.inputGeom)
 	return this.curveList
 }
@@ -150,7 +150,7 @@ func (this *OperationBuffer_BufferCurveSetBuilder) addCurve_CoordinateArr_int_in
 	if (coord == nil) || (int32(len(coord)) < int32(2)) {
 		return
 	}
-	var e Noding_SegmentString = java.AnyTo[Noding_SegmentString](java.Ref(Noding_NodedSegmentString_new_CoordinateArr_Object(coord, java.Ref(Geomgraph_Label_new_int_int_int_int(int32(0), int32(1), leftLoc, rightLoc)))))
+	var e Noding_SegmentString = javaruntime.AnyTo[Noding_SegmentString](javaruntime.Ref(Noding_NodedSegmentString_new_CoordinateArr_Object(coord, javaruntime.Ref(Geomgraph_Label_new_int_int_int_int(int32(0), int32(1), leftLoc, rightLoc)))))
 	this.curveList.Add_Object(e)
 }
 func (this *OperationBuffer_BufferCurveSetBuilder) add_Geometry(g *Geom_Geometry) {
@@ -178,7 +178,7 @@ func (this *OperationBuffer_BufferCurveSetBuilder) add_Geometry(g *Geom_Geometry
 							if Geom_GeometryCollection_isKind((*Geom_Geometry)(unsafe.Pointer(g))) {
 								this.addCollection_GeometryCollection(Geom_GeometryCollection_downcast((*Geom_Geometry)(unsafe.Pointer(g))))
 							} else {
-								panic(java.Ref(java.UnsupportedOperationException_new_String(java.ObjectImpl_GetClass(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(g)))).GetName())))
+								panic(javaruntime.Ref(javaruntime.UnsupportedOperationException_new_String(javaruntime.ObjectImpl_GetClass(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(g)))).GetName())))
 							}
 						}
 					}

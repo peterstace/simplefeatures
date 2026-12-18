@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.operation.overlay.snap.SnapIfNeededOverlayOp
@@ -69,8 +69,8 @@ func (this *OperationOverlaySnap_SnapIfNeededOverlayOp) GetResultGeometry_int(op
 	_ = jret
 	var result *Geom_Geometry = nil
 	var isSuccess bool = false
-	var savedException *java.RuntimeException = nil
-	java.Try(func() int {
+	var savedException *javaruntime.RuntimeException = nil
+	javaruntime.Try(func() int {
 		{
 			result = OperationOverlay_OverlayOp_overlayOp(this.geom[int32(0)], this.geom[int32(1)], opCode)
 			var isValid bool = true
@@ -80,8 +80,8 @@ func (this *OperationOverlaySnap_SnapIfNeededOverlayOp) GetResultGeometry_int(op
 		}
 		return 0
 	}, func(jex any) (int, bool) {
-		if java.RuntimeException_isInstance(jex) {
-			var ex *java.RuntimeException = java.RuntimeException_fromAny(jex)
+		if javaruntime.RuntimeException_isInstance(jex) {
+			var ex *javaruntime.RuntimeException = javaruntime.RuntimeException_fromAny(jex)
 			{
 				savedException = ex
 			}
@@ -90,17 +90,17 @@ func (this *OperationOverlaySnap_SnapIfNeededOverlayOp) GetResultGeometry_int(op
 		return 0, false
 	}, nil)
 	if !isSuccess {
-		java.Try(func() int {
+		javaruntime.Try(func() int {
 			{
 				result = OperationOverlaySnap_SnapOverlayOp_overlayOp(this.geom[int32(0)], this.geom[int32(1)], opCode)
 			}
 			return 0
 		}, func(jex any) (int, bool) {
-			if java.RuntimeException_isInstance(jex) {
-				var ex *java.RuntimeException = java.RuntimeException_fromAny(jex)
+			if javaruntime.RuntimeException_isInstance(jex) {
+				var ex *javaruntime.RuntimeException = javaruntime.RuntimeException_fromAny(jex)
 				_ = ex
 				{
-					panic(java.Ref(savedException))
+					panic(javaruntime.Ref(savedException))
 				}
 				return 0, true
 			}

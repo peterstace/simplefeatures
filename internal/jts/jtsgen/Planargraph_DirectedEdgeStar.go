@@ -3,14 +3,14 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
 // org.locationtech.jts.planargraph.DirectedEdgeStar
 type Planargraph_DirectedEdgeStar struct {
 	jhash_   int32
-	outEdges java.List
+	outEdges javaruntime.List
 	sorted   bool
 }
 
@@ -45,7 +45,7 @@ func Planargraph_DirectedEdgeStar_new() *Planargraph_DirectedEdgeStar {
 	return this
 }
 func (this *Planargraph_DirectedEdgeStar) Planargraph_DirectedEdgeStar_init() {
-	this.outEdges = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	this.outEdges = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	this.sorted = false
 
 }
@@ -56,7 +56,7 @@ func (this *Planargraph_DirectedEdgeStar) Add_DirectedEdge(de *Planargraph_Direc
 func (this *Planargraph_DirectedEdgeStar) Remove_DirectedEdge(de *Planargraph_DirectedEdge) {
 	this.outEdges.Remove_Object(Planargraph_GraphComponent_toAny((*Planargraph_GraphComponent)(unsafe.Pointer(de))))
 }
-func (this *Planargraph_DirectedEdgeStar) Iterator() java.Iterator {
+func (this *Planargraph_DirectedEdgeStar) Iterator() javaruntime.Iterator {
 	this.sortEdges()
 	return this.outEdges.Iterator()
 }
@@ -64,20 +64,20 @@ func (this *Planargraph_DirectedEdgeStar) GetDegree() int32 {
 	return this.outEdges.Size()
 }
 func (this *Planargraph_DirectedEdgeStar) GetCoordinate() *Geom_Coordinate {
-	var it java.Iterator = this.Iterator()
+	var it javaruntime.Iterator = this.Iterator()
 	if !it.HasNext() {
 		return nil
 	}
 	var e *Planargraph_DirectedEdge = Planargraph_DirectedEdge_fromAny(it.Next())
 	return e.GetCoordinate()
 }
-func (this *Planargraph_DirectedEdgeStar) GetEdges() java.List {
+func (this *Planargraph_DirectedEdgeStar) GetEdges() javaruntime.List {
 	this.sortEdges()
 	return this.outEdges
 }
 func (this *Planargraph_DirectedEdgeStar) sortEdges() {
 	if !this.sorted {
-		java.Collections_sort_List(this.outEdges)
+		javaruntime.Collections_sort_List(this.outEdges)
 		this.sorted = true
 	}
 }

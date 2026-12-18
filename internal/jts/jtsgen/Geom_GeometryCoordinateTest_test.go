@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -47,18 +47,18 @@ func Geom_GeometryCoordinateTest_downcast(p *Testjts_GeometryTestCase) *Geom_Geo
 		return nil
 	}
 	if p.jkind_ < 235 || p.jkind_ > 235 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.geom.GeometryCoordinateTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.geom.GeometryCoordinateTest"))
 	}
 	return (*Geom_GeometryCoordinateTest)(unsafe.Pointer(p))
 }
-func Geom_GeometryCoordinateTest_new(name *java.String) *Geom_GeometryCoordinateTest {
+func Geom_GeometryCoordinateTest_new(name *javaruntime.String) *Geom_GeometryCoordinateTest {
 	this := &Geom_GeometryCoordinateTest{}
 	this.jkind_ = 235
 	this.JSetSelf(this)
 	this.Geom_GeometryCoordinateTest_init(name)
 	return this
 }
-func (this *Geom_GeometryCoordinateTest) Geom_GeometryCoordinateTest_init(name *java.String) {
+func (this *Geom_GeometryCoordinateTest) Geom_GeometryCoordinateTest_init(name *javaruntime.String) {
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *Geom_GeometryCoordinateTest) TestPoint() {
@@ -82,14 +82,14 @@ func (this *Geom_GeometryCoordinateTest) TestEmptyFirstElement() {
 func (this *Geom_GeometryCoordinateTest) TestEmptySecondElement() {
 	this.checkCoordinate_String_int_int(jlit_1694, int32(1), int32(1))
 }
-func (this *Geom_GeometryCoordinateTest) checkCoordinate_String_int_int(wkt *java.String, x int32, y int32) {
+func (this *Geom_GeometryCoordinateTest) checkCoordinate_String_int_int(wkt *javaruntime.String, x int32, y int32) {
 	this.checkCoordinate_Geometry_Coordinate(this.Read_String(wkt), Geom_Coordinate_new_double_double(float64(x), float64(y)))
 }
 func (this *Geom_GeometryCoordinateTest) checkCoordinate_Geometry_Coordinate(g *Geom_Geometry, expected *Geom_Coordinate) {
 	var actual *Geom_Coordinate = g.GetCoordinate()
 	this.CheckEqualXY_Coordinate_Coordinate(expected, actual)
 }
-func (this *Geom_GeometryCoordinateTest) checkCoordinate_String(wkt *java.String) {
+func (this *Geom_GeometryCoordinateTest) checkCoordinate_String(wkt *javaruntime.String) {
 	var g *Geom_Geometry = this.Read_String(wkt)
 	var actual *Geom_Coordinate = g.GetCoordinate()
 	junit.TestCase_assertNull_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(actual))))

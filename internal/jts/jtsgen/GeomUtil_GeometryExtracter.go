@@ -3,15 +3,15 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
 // org.locationtech.jts.geom.util.GeometryExtracter
 type GeomUtil_GeometryExtracter struct {
 	jhash_       int32
-	geometryType *java.String
-	comps        java.List
+	geometryType *javaruntime.String
+	comps        javaruntime.List
 }
 
 func (this *GeomUtil_GeometryExtracter) JClass_GeomUtil_GeometryExtracter() *GeomUtil_GeometryExtracter {
@@ -39,49 +39,49 @@ func GeomUtil_GeometryExtracter_isInstance(o any) bool {
 	})
 	return ok
 }
-func GeomUtil_GeometryExtracter_new_Class_List(clz *java.Class, comps java.List) *GeomUtil_GeometryExtracter {
+func GeomUtil_GeometryExtracter_new_Class_List(clz *javaruntime.Class, comps javaruntime.List) *GeomUtil_GeometryExtracter {
 	this := &GeomUtil_GeometryExtracter{}
 	this.GeomUtil_GeometryExtracter_init_Class_List(clz, comps)
 	return this
 }
-func (this *GeomUtil_GeometryExtracter) GeomUtil_GeometryExtracter_init_Class_List(clz *java.Class, comps java.List) {
+func (this *GeomUtil_GeometryExtracter) GeomUtil_GeometryExtracter_init_Class_List(clz *javaruntime.Class, comps javaruntime.List) {
 
 	this.geometryType = GeomUtil_GeometryExtracter_toGeometryType(clz)
 	this.comps = comps
 }
-func GeomUtil_GeometryExtracter_new_String_List(geometryType *java.String, comps java.List) *GeomUtil_GeometryExtracter {
+func GeomUtil_GeometryExtracter_new_String_List(geometryType *javaruntime.String, comps javaruntime.List) *GeomUtil_GeometryExtracter {
 	this := &GeomUtil_GeometryExtracter{}
 	this.GeomUtil_GeometryExtracter_init_String_List(geometryType, comps)
 	return this
 }
-func (this *GeomUtil_GeometryExtracter) GeomUtil_GeometryExtracter_init_String_List(geometryType *java.String, comps java.List) {
+func (this *GeomUtil_GeometryExtracter) GeomUtil_GeometryExtracter_init_String_List(geometryType *javaruntime.String, comps javaruntime.List) {
 
 	this.geometryType = geometryType
 	this.comps = comps
 }
-func GeomUtil_GeometryExtracter_extract_Geometry_Class_List(geom *Geom_Geometry, clz *java.Class, list java.List) java.List {
+func GeomUtil_GeometryExtracter_extract_Geometry_Class_List(geom *Geom_Geometry, clz *javaruntime.Class, list javaruntime.List) javaruntime.List {
 	return GeomUtil_GeometryExtracter_extract_Geometry_String_List(geom, GeomUtil_GeometryExtracter_toGeometryType(clz), list)
 }
-func GeomUtil_GeometryExtracter_toGeometryType(clz *java.Class) *java.String {
-	panic(java.Unsupported("runtime java.Class.IsAssignableFrom_Class"))
+func GeomUtil_GeometryExtracter_toGeometryType(clz *javaruntime.Class) *javaruntime.String {
+	panic(javaruntime.Unsupported("runtime javaruntime.Class.IsAssignableFrom_Class"))
 }
-func GeomUtil_GeometryExtracter_extract_Geometry_String_List(geom *Geom_Geometry, geometryType *java.String, list java.List) java.List {
+func GeomUtil_GeometryExtracter_extract_Geometry_String_List(geom *Geom_Geometry, geometryType *javaruntime.String, list javaruntime.List) javaruntime.List {
 	if geom.GetGeometryType() == geometryType {
 		list.Add_Object(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(geom))))
 	} else {
 		if Geom_GeometryCollection_isKind((*Geom_Geometry)(unsafe.Pointer(geom))) {
-			geom.Apply_GeometryFilter(java.AnyTo[Geom_GeometryFilter](java.Ref(GeomUtil_GeometryExtracter_new_String_List(geometryType, list))))
+			geom.Apply_GeometryFilter(javaruntime.AnyTo[Geom_GeometryFilter](javaruntime.Ref(GeomUtil_GeometryExtracter_new_String_List(geometryType, list))))
 		}
 	}
 	return list
 }
-func GeomUtil_GeometryExtracter_extract_Geometry_Class(geom *Geom_Geometry, clz *java.Class) java.List {
-	return GeomUtil_GeometryExtracter_extract_Geometry_Class_List(geom, clz, java.AnyTo[java.List](java.Ref(java.ArrayList_new())))
+func GeomUtil_GeometryExtracter_extract_Geometry_Class(geom *Geom_Geometry, clz *javaruntime.Class) javaruntime.List {
+	return GeomUtil_GeometryExtracter_extract_Geometry_Class_List(geom, clz, javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new())))
 }
-func GeomUtil_GeometryExtracter_extract_Geometry_String(geom *Geom_Geometry, geometryType *java.String) java.List {
-	return GeomUtil_GeometryExtracter_extract_Geometry_String_List(geom, geometryType, java.AnyTo[java.List](java.Ref(java.ArrayList_new())))
+func GeomUtil_GeometryExtracter_extract_Geometry_String(geom *Geom_Geometry, geometryType *javaruntime.String) javaruntime.List {
+	return GeomUtil_GeometryExtracter_extract_Geometry_String_List(geom, geometryType, javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new())))
 }
-func GeomUtil_GeometryExtracter_isOfType(geom *Geom_Geometry, geometryType *java.String) bool {
+func GeomUtil_GeometryExtracter_isOfType(geom *Geom_Geometry, geometryType *javaruntime.String) bool {
 	if geom.GetGeometryType() == geometryType {
 		return true
 	}

@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -47,7 +47,7 @@ func OperationPolygonize_PolygonizeGraph_downcast(p *Planargraph_PlanarGraph) *O
 		return nil
 	}
 	if p.jkind_ < 179 || p.jkind_ > 179 {
-		panic(java.ClassCastError(Planargraph_PlanarGraph_toAny(p), "org.locationtech.jts.operation.polygonize.PolygonizeGraph"))
+		panic(javaruntime.ClassCastError(Planargraph_PlanarGraph_toAny(p), "org.locationtech.jts.operation.polygonize.PolygonizeGraph"))
 	}
 	return (*OperationPolygonize_PolygonizeGraph)(unsafe.Pointer(p))
 }
@@ -62,10 +62,10 @@ func (this *OperationPolygonize_PolygonizeGraph) OperationPolygonize_PolygonizeG
 	this.factory = factory
 }
 func OperationPolygonize_PolygonizeGraph_getDegreeNonDeleted(node *Planargraph_Node) int32 {
-	var edges java.List = node.GetOutEdges().GetEdges()
+	var edges javaruntime.List = node.GetOutEdges().GetEdges()
 	var degree int32 = int32(0)
 	{
-		var i java.Iterator = edges.Iterator()
+		var i javaruntime.Iterator = edges.Iterator()
 		for i.HasNext() {
 			var de *OperationPolygonize_PolygonizeDirectedEdge = OperationPolygonize_PolygonizeDirectedEdge_fromAny(i.Next())
 			if !de.IsMarked() {
@@ -76,10 +76,10 @@ func OperationPolygonize_PolygonizeGraph_getDegreeNonDeleted(node *Planargraph_N
 	return degree
 }
 func OperationPolygonize_PolygonizeGraph_getDegree(node *Planargraph_Node, label int64) int32 {
-	var edges java.List = node.GetOutEdges().GetEdges()
+	var edges javaruntime.List = node.GetOutEdges().GetEdges()
 	var degree int32 = int32(0)
 	{
-		var i java.Iterator = edges.Iterator()
+		var i javaruntime.Iterator = edges.Iterator()
 		for i.HasNext() {
 			var de *OperationPolygonize_PolygonizeDirectedEdge = OperationPolygonize_PolygonizeDirectedEdge_fromAny(i.Next())
 			if de.GetLabel() == label {
@@ -90,9 +90,9 @@ func OperationPolygonize_PolygonizeGraph_getDegree(node *Planargraph_Node, label
 	return degree
 }
 func OperationPolygonize_PolygonizeGraph_deleteAllEdges(node *Planargraph_Node) {
-	var edges java.List = node.GetOutEdges().GetEdges()
+	var edges javaruntime.List = node.GetOutEdges().GetEdges()
 	{
-		var i java.Iterator = edges.Iterator()
+		var i javaruntime.Iterator = edges.Iterator()
 		for i.HasNext() {
 			var de *OperationPolygonize_PolygonizeDirectedEdge = OperationPolygonize_PolygonizeDirectedEdge_fromAny(i.Next())
 			de.SetMarked_boolean(true)
@@ -103,14 +103,14 @@ func OperationPolygonize_PolygonizeGraph_deleteAllEdges(node *Planargraph_Node) 
 		}
 	}
 }
-func OperationPolygonize_PolygonizeGraph_findIntersectionNodes(startDE *OperationPolygonize_PolygonizeDirectedEdge, label int64) java.List {
+func OperationPolygonize_PolygonizeGraph_findIntersectionNodes(startDE *OperationPolygonize_PolygonizeDirectedEdge, label int64) javaruntime.List {
 	var de *OperationPolygonize_PolygonizeDirectedEdge = startDE
-	var intNodes java.List = nil
+	var intNodes javaruntime.List = nil
 	for jfirst := true; jfirst || (unsafe.Pointer(de) != unsafe.Pointer(startDE)); jfirst = false {
 		var node *Planargraph_Node = de.GetFromNode()
 		if OperationPolygonize_PolygonizeGraph_getDegree(node, label) > int32(1) {
 			if intNodes == nil {
-				intNodes = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+				intNodes = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 			}
 			intNodes.Add_Object(Planargraph_GraphComponent_toAny((*Planargraph_GraphComponent)(unsafe.Pointer(node))))
 		}
@@ -120,11 +120,11 @@ func OperationPolygonize_PolygonizeGraph_findIntersectionNodes(startDE *Operatio
 	}
 	return intNodes
 }
-func OperationPolygonize_PolygonizeGraph_findLabeledEdgeRings(dirEdges java.Collection) java.List {
-	var edgeRingStarts java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+func OperationPolygonize_PolygonizeGraph_findLabeledEdgeRings(dirEdges javaruntime.Collection) javaruntime.List {
+	var edgeRingStarts javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	var currLabel int64 = int64(int32(1))
 	{
-		var i java.Iterator = dirEdges.Iterator()
+		var i javaruntime.Iterator = dirEdges.Iterator()
 		for i.HasNext() {
 			var de *OperationPolygonize_PolygonizeDirectedEdge = OperationPolygonize_PolygonizeDirectedEdge_fromAny(i.Next())
 			if de.IsMarked() {
@@ -134,16 +134,16 @@ func OperationPolygonize_PolygonizeGraph_findLabeledEdgeRings(dirEdges java.Coll
 				continue
 			}
 			edgeRingStarts.Add_Object(Planargraph_GraphComponent_toAny((*Planargraph_GraphComponent)(unsafe.Pointer(de))))
-			var edges java.List = OperationPolygonize_EdgeRing_findDirEdgesInRing(de)
-			OperationPolygonize_PolygonizeGraph_label(java.AnyTo[java.Collection](edges), currLabel)
+			var edges javaruntime.List = OperationPolygonize_EdgeRing_findDirEdgesInRing(de)
+			OperationPolygonize_PolygonizeGraph_label(javaruntime.AnyTo[javaruntime.Collection](edges), currLabel)
 			currLabel++
 		}
 	}
 	return edgeRingStarts
 }
-func OperationPolygonize_PolygonizeGraph_label(dirEdges java.Collection, label int64) {
+func OperationPolygonize_PolygonizeGraph_label(dirEdges javaruntime.Collection, label int64) {
 	{
-		var i java.Iterator = dirEdges.Iterator()
+		var i javaruntime.Iterator = dirEdges.Iterator()
 		for i.HasNext() {
 			var de *OperationPolygonize_PolygonizeDirectedEdge = OperationPolygonize_PolygonizeDirectedEdge_fromAny(i.Next())
 			de.SetLabel_long(label)
@@ -155,7 +155,7 @@ func OperationPolygonize_PolygonizeGraph_computeNextCWEdges(node *Planargraph_No
 	var startDE *OperationPolygonize_PolygonizeDirectedEdge = nil
 	var prevDE *OperationPolygonize_PolygonizeDirectedEdge = nil
 	{
-		var i java.Iterator = deStar.GetEdges().Iterator()
+		var i javaruntime.Iterator = deStar.GetEdges().Iterator()
 		for i.HasNext() {
 			var outDE *OperationPolygonize_PolygonizeDirectedEdge = OperationPolygonize_PolygonizeDirectedEdge_fromAny(i.Next())
 			if outDE.IsMarked() {
@@ -180,7 +180,7 @@ func OperationPolygonize_PolygonizeGraph_computeNextCCWEdges(node *Planargraph_N
 	var deStar *Planargraph_DirectedEdgeStar = node.GetOutEdges()
 	var firstOutDE *OperationPolygonize_PolygonizeDirectedEdge = nil
 	var prevInDE *OperationPolygonize_PolygonizeDirectedEdge = nil
-	var edges java.List = deStar.GetEdges()
+	var edges javaruntime.List = deStar.GetEdges()
 	{
 		var i int32 = (edges.Size() - int32(1))
 		for ; i >= int32(0); i-- {
@@ -244,18 +244,18 @@ func (this *OperationPolygonize_PolygonizeGraph) getNode_Coordinate(pt *Geom_Coo
 }
 func (this *OperationPolygonize_PolygonizeGraph) computeNextCWEdges() {
 	{
-		var iNode java.Iterator = this.NodeIterator()
+		var iNode javaruntime.Iterator = this.NodeIterator()
 		for iNode.HasNext() {
 			var node *Planargraph_Node = Planargraph_Node_fromAny(iNode.Next())
 			OperationPolygonize_PolygonizeGraph_computeNextCWEdges(node)
 		}
 	}
 }
-func (this *OperationPolygonize_PolygonizeGraph) convertMaximalToMinimalEdgeRings_List(ringEdges java.List) {
+func (this *OperationPolygonize_PolygonizeGraph) convertMaximalToMinimalEdgeRings_List(ringEdges javaruntime.List) {
 	for jt0 := ringEdges.Iterator(); jt0.HasNext(); {
 		var de *OperationPolygonize_PolygonizeDirectedEdge = OperationPolygonize_PolygonizeDirectedEdge_fromAny(jt0.Next())
 		var label int64 = de.GetLabel()
-		var intNodes java.List = OperationPolygonize_PolygonizeGraph_findIntersectionNodes(de, label)
+		var intNodes javaruntime.List = OperationPolygonize_PolygonizeGraph_findIntersectionNodes(de, label)
 		if intNodes == nil {
 			continue
 		}
@@ -265,14 +265,14 @@ func (this *OperationPolygonize_PolygonizeGraph) convertMaximalToMinimalEdgeRing
 		}
 	}
 }
-func (this *OperationPolygonize_PolygonizeGraph) GetEdgeRings() java.List {
+func (this *OperationPolygonize_PolygonizeGraph) GetEdgeRings() javaruntime.List {
 	this.computeNextCWEdges()
-	OperationPolygonize_PolygonizeGraph_label(java.AnyTo[java.Collection](this.dirEdges), int64(int32(-1)))
-	var maximalRings java.List = OperationPolygonize_PolygonizeGraph_findLabeledEdgeRings(java.AnyTo[java.Collection](this.dirEdges))
+	OperationPolygonize_PolygonizeGraph_label(javaruntime.AnyTo[javaruntime.Collection](this.dirEdges), int64(int32(-1)))
+	var maximalRings javaruntime.List = OperationPolygonize_PolygonizeGraph_findLabeledEdgeRings(javaruntime.AnyTo[javaruntime.Collection](this.dirEdges))
 	this.convertMaximalToMinimalEdgeRings_List(maximalRings)
-	var edgeRingList java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	var edgeRingList javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	{
-		var i java.Iterator = this.dirEdges.Iterator()
+		var i javaruntime.Iterator = this.dirEdges.Iterator()
 		for i.HasNext() {
 			var de *OperationPolygonize_PolygonizeDirectedEdge = OperationPolygonize_PolygonizeDirectedEdge_fromAny(i.Next())
 			if de.IsMarked() {
@@ -282,17 +282,17 @@ func (this *OperationPolygonize_PolygonizeGraph) GetEdgeRings() java.List {
 				continue
 			}
 			var er *OperationPolygonize_EdgeRing = this.findEdgeRing_PolygonizeDirectedEdge(de)
-			edgeRingList.Add_Object(java.Ref(er))
+			edgeRingList.Add_Object(javaruntime.Ref(er))
 		}
 	}
 	return edgeRingList
 }
-func (this *OperationPolygonize_PolygonizeGraph) DeleteCutEdges() java.List {
+func (this *OperationPolygonize_PolygonizeGraph) DeleteCutEdges() javaruntime.List {
 	this.computeNextCWEdges()
-	OperationPolygonize_PolygonizeGraph_findLabeledEdgeRings(java.AnyTo[java.Collection](this.dirEdges))
-	var cutLines java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	OperationPolygonize_PolygonizeGraph_findLabeledEdgeRings(javaruntime.AnyTo[javaruntime.Collection](this.dirEdges))
+	var cutLines javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	{
-		var i java.Iterator = this.dirEdges.Iterator()
+		var i javaruntime.Iterator = this.dirEdges.Iterator()
 		for i.HasNext() {
 			var de *OperationPolygonize_PolygonizeDirectedEdge = OperationPolygonize_PolygonizeDirectedEdge_fromAny(i.Next())
 			if de.IsMarked() {
@@ -314,12 +314,12 @@ func (this *OperationPolygonize_PolygonizeGraph) findEdgeRing_PolygonizeDirected
 	er.Build_PolygonizeDirectedEdge(startDE)
 	return er
 }
-func (this *OperationPolygonize_PolygonizeGraph) DeleteDangles() java.List {
-	var nodesToRemove java.List = this.FindNodesOfDegree_int(int32(1))
-	var dangleLines java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
-	var nodeStack *java.Stack = java.Stack_new()
+func (this *OperationPolygonize_PolygonizeGraph) DeleteDangles() javaruntime.List {
+	var nodesToRemove javaruntime.List = this.FindNodesOfDegree_int(int32(1))
+	var dangleLines javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
+	var nodeStack *javaruntime.Stack = javaruntime.Stack_new()
 	{
-		var i java.Iterator = nodesToRemove.Iterator()
+		var i javaruntime.Iterator = nodesToRemove.Iterator()
 		for i.HasNext() {
 			nodeStack.Push_Object(Planargraph_GraphComponent_toAny((*Planargraph_GraphComponent)(unsafe.Pointer(Planargraph_Node_fromAny(i.Next())))))
 		}
@@ -327,9 +327,9 @@ func (this *OperationPolygonize_PolygonizeGraph) DeleteDangles() java.List {
 	for !nodeStack.IsEmpty() {
 		var node *Planargraph_Node = Planargraph_Node_fromAny(nodeStack.Pop())
 		OperationPolygonize_PolygonizeGraph_deleteAllEdges(node)
-		var nodeOutEdges java.List = node.GetOutEdges().GetEdges()
+		var nodeOutEdges javaruntime.List = node.GetOutEdges().GetEdges()
 		{
-			var i java.Iterator = nodeOutEdges.Iterator()
+			var i javaruntime.Iterator = nodeOutEdges.Iterator()
 			for i.HasNext() {
 				var de *OperationPolygonize_PolygonizeDirectedEdge = OperationPolygonize_PolygonizeDirectedEdge_fromAny(i.Next())
 				de.SetMarked_boolean(true)

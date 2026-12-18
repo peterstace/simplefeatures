@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -11,7 +11,7 @@ import (
 type OperationOverlayng_EdgeNodingBuilder struct {
 	jhash_      int32
 	pm          *Geom_PrecisionModel
-	inputEdges  java.List
+	inputEdges  javaruntime.List
 	customNoder Noding_Noder
 	clipEnv     *Geom_Envelope
 	clipper     *OperationOverlayng_RingClipper
@@ -54,7 +54,7 @@ func OperationOverlayng_EdgeNodingBuilder_new(pm *Geom_PrecisionModel, noder Nod
 	return this
 }
 func (this *OperationOverlayng_EdgeNodingBuilder) OperationOverlayng_EdgeNodingBuilder_init(pm *Geom_PrecisionModel, noder Noding_Noder) {
-	this.inputEdges = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	this.inputEdges = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	this.clipEnv = nil
 	this.hasEdges = make([]bool, int32(2))
 
@@ -62,16 +62,16 @@ func (this *OperationOverlayng_EdgeNodingBuilder) OperationOverlayng_EdgeNodingB
 	this.customNoder = noder
 }
 func OperationOverlayng_EdgeNodingBuilder_createFixedPrecisionNoder(pm *Geom_PrecisionModel) Noding_Noder {
-	var noder Noding_Noder = java.AnyTo[Noding_Noder](java.Ref(NodingSnapround_SnapRoundingNoder_new(pm)))
+	var noder Noding_Noder = javaruntime.AnyTo[Noding_Noder](javaruntime.Ref(NodingSnapround_SnapRoundingNoder_new(pm)))
 	return noder
 }
 func OperationOverlayng_EdgeNodingBuilder_createFloatingPrecisionNoder(doValidation bool) Noding_Noder {
 	var mcNoder *Noding_MCIndexNoder = Noding_MCIndexNoder_new()
 	var li *Algorithm_LineIntersector = (*Algorithm_LineIntersector)(unsafe.Pointer(Algorithm_RobustLineIntersector_new()))
-	mcNoder.SetSegmentIntersector_SegmentIntersector(java.AnyTo[Noding_SegmentIntersector](java.Ref(Noding_IntersectionAdder_new(li))))
-	var noder Noding_Noder = java.AnyTo[Noding_Noder](Noding_SinglePassNoder_toAny((*Noding_SinglePassNoder)(unsafe.Pointer(mcNoder))))
+	mcNoder.SetSegmentIntersector_SegmentIntersector(javaruntime.AnyTo[Noding_SegmentIntersector](javaruntime.Ref(Noding_IntersectionAdder_new(li))))
+	var noder Noding_Noder = javaruntime.AnyTo[Noding_Noder](Noding_SinglePassNoder_toAny((*Noding_SinglePassNoder)(unsafe.Pointer(mcNoder))))
 	if doValidation {
-		noder = java.AnyTo[Noding_Noder](java.Ref(Noding_ValidatingNoder_new(java.AnyTo[Noding_Noder](Noding_SinglePassNoder_toAny((*Noding_SinglePassNoder)(unsafe.Pointer(mcNoder)))))))
+		noder = javaruntime.AnyTo[Noding_Noder](javaruntime.Ref(Noding_ValidatingNoder_new(javaruntime.AnyTo[Noding_Noder](Noding_SinglePassNoder_toAny((*Noding_SinglePassNoder)(unsafe.Pointer(mcNoder)))))))
 	}
 	return noder
 }
@@ -112,31 +112,31 @@ func (this *OperationOverlayng_EdgeNodingBuilder) SetClipEnvelope_Envelope(clipE
 func (this *OperationOverlayng_EdgeNodingBuilder) HasEdgesFor_int(geomIndex int32) bool {
 	return this.hasEdges[geomIndex]
 }
-func (this *OperationOverlayng_EdgeNodingBuilder) Build_Geometry_Geometry(geom0 *Geom_Geometry, geom1 *Geom_Geometry) java.List {
+func (this *OperationOverlayng_EdgeNodingBuilder) Build_Geometry_Geometry(geom0 *Geom_Geometry, geom1 *Geom_Geometry) javaruntime.List {
 	this.add_Geometry_int(geom0, int32(0))
 	this.add_Geometry_int(geom1, int32(1))
-	var nodedEdges java.List = this.node_List(this.inputEdges)
-	var mergedEdges java.List = OperationOverlayng_EdgeMerger_merge(nodedEdges)
+	var nodedEdges javaruntime.List = this.node_List(this.inputEdges)
+	var mergedEdges javaruntime.List = OperationOverlayng_EdgeMerger_merge(nodedEdges)
 	return mergedEdges
 }
-func (this *OperationOverlayng_EdgeNodingBuilder) node_List(segStrings java.List) java.List {
+func (this *OperationOverlayng_EdgeNodingBuilder) node_List(segStrings javaruntime.List) javaruntime.List {
 	var noder Noding_Noder = this.getNoder()
-	noder.ComputeNodes_Collection(java.AnyTo[java.Collection](segStrings))
-	var nodedSS java.Collection = noder.GetNodedSubstrings()
-	var edges java.List = this.createEdges_Collection(nodedSS)
+	noder.ComputeNodes_Collection(javaruntime.AnyTo[javaruntime.Collection](segStrings))
+	var nodedSS javaruntime.Collection = noder.GetNodedSubstrings()
+	var edges javaruntime.List = this.createEdges_Collection(nodedSS)
 	return edges
 }
-func (this *OperationOverlayng_EdgeNodingBuilder) createEdges_Collection(segStrings java.Collection) java.List {
-	var edges java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+func (this *OperationOverlayng_EdgeNodingBuilder) createEdges_Collection(segStrings javaruntime.Collection) javaruntime.List {
+	var edges javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	for jt0 := segStrings.Iterator(); jt0.HasNext(); {
-		var ss Noding_SegmentString = java.AnyTo[Noding_SegmentString](jt0.Next())
+		var ss Noding_SegmentString = javaruntime.AnyTo[Noding_SegmentString](jt0.Next())
 		var pts []*Geom_Coordinate = ss.GetCoordinates()
 		if OperationOverlayng_Edge_isCollapsed(pts) {
 			continue
 		}
 		var info *OperationOverlayng_EdgeSourceInfo = OperationOverlayng_EdgeSourceInfo_fromAny(ss.GetData())
 		this.hasEdges[info.GetIndex()] = true
-		edges.Add_Object(java.Ref(OperationOverlayng_Edge_new(ss.GetCoordinates(), info)))
+		edges.Add_Object(javaruntime.Ref(OperationOverlayng_Edge_new(ss.GetCoordinates(), info)))
 	}
 	return edges
 }
@@ -182,7 +182,7 @@ func (this *OperationOverlayng_EdgeNodingBuilder) addGeometryCollection_Geometry
 		for ; i < gc.GetNumGeometries_impl(); i++ {
 			var g *Geom_Geometry = gc.GetGeometryN_int_impl(i)
 			if g.GetDimension() != expectedDim {
-				panic(java.Ref(java.IllegalArgumentException_new_String(jlit_321)))
+				panic(javaruntime.Ref(javaruntime.IllegalArgumentException_new_String(jlit_321)))
 			}
 			this.add_Geometry_int(g, geomIndex)
 		}
@@ -236,9 +236,9 @@ func (this *OperationOverlayng_EdgeNodingBuilder) addLine_LineString_int(line *G
 		return
 	}
 	if this.isToBeLimited_LineString(line) {
-		var sections java.List = this.limit_LineString(line)
+		var sections javaruntime.List = this.limit_LineString(line)
 		for jt0 := sections.Iterator(); jt0.HasNext(); {
-			var pts []*Geom_Coordinate = java.AnyTo[[]*Geom_Coordinate](jt0.Next())
+			var pts []*Geom_Coordinate = javaruntime.AnyTo[[]*Geom_Coordinate](jt0.Next())
 			this.addLine_CoordinateArr_int(pts, geomIndex)
 		}
 	} else {
@@ -254,8 +254,8 @@ func (this *OperationOverlayng_EdgeNodingBuilder) addLine_CoordinateArr_int(pts 
 	this.addEdge_CoordinateArr_EdgeSourceInfo(pts, info)
 }
 func (this *OperationOverlayng_EdgeNodingBuilder) addEdge_CoordinateArr_EdgeSourceInfo(pts []*Geom_Coordinate, info *OperationOverlayng_EdgeSourceInfo) {
-	var ss *Noding_NodedSegmentString = Noding_NodedSegmentString_new_CoordinateArr_Object(pts, java.Ref(info))
-	this.inputEdges.Add_Object(java.Ref(ss))
+	var ss *Noding_NodedSegmentString = Noding_NodedSegmentString_new_CoordinateArr_Object(pts, javaruntime.Ref(info))
+	this.inputEdges.Add_Object(javaruntime.Ref(ss))
 }
 func (this *OperationOverlayng_EdgeNodingBuilder) isToBeLimited_LineString(line *Geom_LineString) bool {
 	var pts []*Geom_Coordinate = line.GetCoordinates_impl()
@@ -268,7 +268,7 @@ func (this *OperationOverlayng_EdgeNodingBuilder) isToBeLimited_LineString(line 
 	}
 	return true
 }
-func (this *OperationOverlayng_EdgeNodingBuilder) limit_LineString(line *Geom_LineString) java.List {
+func (this *OperationOverlayng_EdgeNodingBuilder) limit_LineString(line *Geom_LineString) javaruntime.List {
 	var pts []*Geom_Coordinate = line.GetCoordinates_impl()
 	return this.limiter.Limit_CoordinateArr(pts)
 }

@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.index.hprtree.HilbertEncoder
@@ -49,7 +49,7 @@ func IndexHprtree_HilbertEncoder_new(level int32, extent *Geom_Envelope) *IndexH
 func (this *IndexHprtree_HilbertEncoder) IndexHprtree_HilbertEncoder_init(level int32, extent *Geom_Envelope) {
 
 	this.level = level
-	var hside int32 = (java.F2I(java.Math_pow(float64(int32(2)), float64(level))) - int32(1))
+	var hside int32 = (javaruntime.F2I(javaruntime.Math_pow(float64(int32(2)), float64(level))) - int32(1))
 	this.minx = extent.GetMinX()
 	this.strideX = (extent.GetWidth() / float64(hside))
 	this.miny = extent.GetMinY()
@@ -57,8 +57,8 @@ func (this *IndexHprtree_HilbertEncoder) IndexHprtree_HilbertEncoder_init(level 
 }
 func (this *IndexHprtree_HilbertEncoder) Encode_Envelope(env *Geom_Envelope) int32 {
 	var midx float64 = ((env.GetWidth() / float64(int32(2))) + env.GetMinX())
-	var x int32 = java.F2I(((midx - this.minx) / this.strideX))
+	var x int32 = javaruntime.F2I(((midx - this.minx) / this.strideX))
 	var midy float64 = ((env.GetHeight() / float64(int32(2))) + env.GetMinY())
-	var y int32 = java.F2I(((midy - this.miny) / this.strideY))
+	var y int32 = javaruntime.F2I(((midy - this.miny) / this.strideY))
 	return ShapeFractal_HilbertCode_encode(this.level, x, y)
 }

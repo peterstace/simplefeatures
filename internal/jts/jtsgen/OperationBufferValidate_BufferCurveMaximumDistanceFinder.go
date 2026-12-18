@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.operation.buffer.validate.BufferCurveMaximumDistanceFinder
@@ -60,12 +60,12 @@ func (this *OperationBufferValidate_BufferCurveMaximumDistanceFinder) GetDistanc
 }
 func (this *OperationBufferValidate_BufferCurveMaximumDistanceFinder) computeMaxVertexDistance_Geometry(curve *Geom_Geometry) {
 	var distFilter *OperationBufferValidate_BufferCurveMaximumDistanceFinder_MaxPointDistanceFilter = OperationBufferValidate_BufferCurveMaximumDistanceFinder_MaxPointDistanceFilter_new(this.inputGeom)
-	curve.Apply_CoordinateFilter(java.AnyTo[Geom_CoordinateFilter](java.Ref(distFilter)))
+	curve.Apply_CoordinateFilter(javaruntime.AnyTo[Geom_CoordinateFilter](javaruntime.Ref(distFilter)))
 	this.maxPtDist.SetMaximum_PointPairDistance(distFilter.GetMaxPointDistance())
 }
 func (this *OperationBufferValidate_BufferCurveMaximumDistanceFinder) computeMaxMidpointDistance_Geometry(curve *Geom_Geometry) {
 	var distFilter *OperationBufferValidate_BufferCurveMaximumDistanceFinder_MaxMidpointDistanceFilter = OperationBufferValidate_BufferCurveMaximumDistanceFinder_MaxMidpointDistanceFilter_new(this.inputGeom)
-	curve.Apply_CoordinateSequenceFilter(java.AnyTo[Geom_CoordinateSequenceFilter](java.Ref(distFilter)))
+	curve.Apply_CoordinateSequenceFilter(javaruntime.AnyTo[Geom_CoordinateSequenceFilter](javaruntime.Ref(distFilter)))
 	this.maxPtDist.SetMaximum_PointPairDistance(distFilter.GetMaxPointDistance())
 }
 

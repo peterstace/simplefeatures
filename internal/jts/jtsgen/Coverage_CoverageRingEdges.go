@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -11,8 +11,8 @@ import (
 type Coverage_CoverageRingEdges struct {
 	jhash_       int32
 	coverage     []*Geom_Geometry
-	ringEdgesMap java.Map
-	edges        java.List
+	ringEdgesMap javaruntime.Map
+	edges        javaruntime.List
 }
 
 func (this *Coverage_CoverageRingEdges) JClass_Coverage_CoverageRingEdges() *Coverage_CoverageRingEdges {
@@ -48,8 +48,8 @@ func Coverage_CoverageRingEdges_new(coverage []*Geom_Geometry) *Coverage_Coverag
 func (this *Coverage_CoverageRingEdges) Coverage_CoverageRingEdges_init(coverage []*Geom_Geometry) {
 
 	this.coverage = coverage
-	this.ringEdgesMap = java.AnyTo[java.Map](java.Ref(java.HashMap_new()))
-	this.edges = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	this.ringEdgesMap = javaruntime.AnyTo[javaruntime.Map](javaruntime.Ref(javaruntime.HashMap_new()))
+	this.edges = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	this.build()
 }
 func Coverage_CoverageRingEdges_create(coverage []*Geom_Geometry) *Coverage_CoverageRingEdges {
@@ -63,14 +63,14 @@ func Coverage_CoverageRingEdges_next(index int32, ring []*Geom_Coordinate) int32
 	}
 	return index
 }
-func (this *Coverage_CoverageRingEdges) GetEdges() java.List {
+func (this *Coverage_CoverageRingEdges) GetEdges() javaruntime.List {
 	return this.edges
 }
 func (this *Coverage_CoverageRingEdges) build() {
-	var nodes java.Set = this.findMultiRingNodes_GeometryArr(this.coverage)
-	var boundarySegs java.Set = Coverage_CoverageBoundarySegmentFinder_findBoundarySegments(this.coverage)
-	nodes.AddAll_Collection(java.AnyTo[java.Collection](this.findBoundaryNodes_Set(boundarySegs)))
-	var uniqueEdgeMap *java.HashMap = java.HashMap_new()
+	var nodes javaruntime.Set = this.findMultiRingNodes_GeometryArr(this.coverage)
+	var boundarySegs javaruntime.Set = Coverage_CoverageBoundarySegmentFinder_findBoundarySegments(this.coverage)
+	nodes.AddAll_Collection(javaruntime.AnyTo[javaruntime.Collection](this.findBoundaryNodes_Set(boundarySegs)))
+	var uniqueEdgeMap *javaruntime.HashMap = javaruntime.HashMap_new()
 	{
 		var i int32 = int32(0)
 		for ; i < int32(len(this.coverage)); i++ {
@@ -120,14 +120,14 @@ func (this *Coverage_CoverageRingEdges) findLargestPolygonIndex_Geometry(geom *G
 	}
 	return indexLargest
 }
-func (this *Coverage_CoverageRingEdges) addRingEdges_int_LinearRing_boolean_Set_Set_HashMap(index int32, ring *Geom_LinearRing, isPrimary bool, nodes java.Set, boundarySegs java.Set, uniqueEdgeMap *java.HashMap) {
+func (this *Coverage_CoverageRingEdges) addRingEdges_int_LinearRing_boolean_Set_Set_HashMap(index int32, ring *Geom_LinearRing, isPrimary bool, nodes javaruntime.Set, boundarySegs javaruntime.Set, uniqueEdgeMap *javaruntime.HashMap) {
 	this.addBoundaryInnerNodes_LinearRing_Set_Set(ring, boundarySegs, nodes)
-	var ringEdges java.List = this.extractRingEdges_int_LinearRing_boolean_HashMap_Set(index, ring, isPrimary, uniqueEdgeMap, nodes)
+	var ringEdges javaruntime.List = this.extractRingEdges_int_LinearRing_boolean_HashMap_Set(index, ring, isPrimary, uniqueEdgeMap, nodes)
 	if ringEdges != nil {
 		this.ringEdgesMap.Put_Object_Object(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(ring))), ringEdges)
 	}
 }
-func (this *Coverage_CoverageRingEdges) addBoundaryInnerNodes_LinearRing_Set_Set(ring *Geom_LinearRing, boundarySegs java.Set, nodes java.Set) {
+func (this *Coverage_CoverageRingEdges) addBoundaryInnerNodes_LinearRing_Set_Set(ring *Geom_LinearRing, boundarySegs javaruntime.Set, nodes javaruntime.Set) {
 	var seq Geom_CoordinateSequence = ring.GetCoordinateSequence()
 	var isBdyLast bool = Coverage_CoverageBoundarySegmentFinder_isBoundarySegment(boundarySegs, seq, (seq.Size() - int32(2)))
 	var isBdyPrev bool = isBdyLast
@@ -143,8 +143,8 @@ func (this *Coverage_CoverageRingEdges) addBoundaryInnerNodes_LinearRing_Set_Set
 		}
 	}
 }
-func (this *Coverage_CoverageRingEdges) extractRingEdges_int_LinearRing_boolean_HashMap_Set(index int32, ring *Geom_LinearRing, isPrimary bool, uniqueEdgeMap *java.HashMap, nodes java.Set) java.List {
-	var ringEdges java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+func (this *Coverage_CoverageRingEdges) extractRingEdges_int_LinearRing_boolean_HashMap_Set(index int32, ring *Geom_LinearRing, isPrimary bool, uniqueEdgeMap *javaruntime.HashMap, nodes javaruntime.Set) javaruntime.List {
+	var ringEdges javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	var pts []*Geom_Coordinate = ring.GetCoordinates_impl()
 	pts = Geom_CoordinateArrays_removeRepeatedPoints(pts)
 	if int32(len(pts)) < int32(3) {
@@ -153,7 +153,7 @@ func (this *Coverage_CoverageRingEdges) extractRingEdges_int_LinearRing_boolean_
 	var first int32 = this.findNextNodeIndex_CoordinateArr_int_Set(pts, int32(-1), nodes)
 	if first < int32(0) {
 		var edge *Coverage_CoverageEdge = this.createEdge_CoordinateArr_int_int_int_boolean_HashMap(pts, int32(-1), int32(-1), index, isPrimary, uniqueEdgeMap)
-		ringEdges.Add_Object(java.Ref(edge))
+		ringEdges.Add_Object(javaruntime.Ref(edge))
 	} else {
 		var start int32 = first
 		var end int32 = start
@@ -164,13 +164,13 @@ func (this *Coverage_CoverageRingEdges) extractRingEdges_int_LinearRing_boolean_
 				isEdgePrimary = isPrimary
 			}
 			var edge *Coverage_CoverageEdge = this.createEdge_CoordinateArr_int_int_int_boolean_HashMap(pts, start, end, index, isEdgePrimary, uniqueEdgeMap)
-			ringEdges.Add_Object(java.Ref(edge))
+			ringEdges.Add_Object(javaruntime.Ref(edge))
 			start = end
 		}
 	}
 	return ringEdges
 }
-func (this *Coverage_CoverageRingEdges) createEdge_CoordinateArr_int_int_int_boolean_HashMap(ring []*Geom_Coordinate, start int32, end int32, index int32, isPrimary bool, uniqueEdgeMap *java.HashMap) *Coverage_CoverageEdge {
+func (this *Coverage_CoverageRingEdges) createEdge_CoordinateArr_int_int_int_boolean_HashMap(ring []*Geom_Coordinate, start int32, end int32, index int32, isPrimary bool, uniqueEdgeMap *javaruntime.HashMap) *Coverage_CoverageEdge {
 	var edge *Coverage_CoverageEdge
 	var edgeKey *Geom_LineSegment = func() *Geom_LineSegment {
 		if end == start {
@@ -187,14 +187,14 @@ func (this *Coverage_CoverageRingEdges) createEdge_CoordinateArr_int_int_int_boo
 		} else {
 			edge = Coverage_CoverageEdge_createEdge_CoordinateArr_int_int_boolean(ring, start, end, isPrimary)
 		}
-		uniqueEdgeMap.Put_Object_Object(Geom_LineSegment_toAny((*Geom_LineSegment)(unsafe.Pointer(edgeKey))), java.Ref(edge))
-		this.edges.Add_Object(java.Ref(edge))
+		uniqueEdgeMap.Put_Object_Object(Geom_LineSegment_toAny((*Geom_LineSegment)(unsafe.Pointer(edgeKey))), javaruntime.Ref(edge))
+		this.edges.Add_Object(javaruntime.Ref(edge))
 	}
 	edge.AddIndex_int(index)
 	edge.IncRingCount()
 	return edge
 }
-func (this *Coverage_CoverageRingEdges) findNextNodeIndex_CoordinateArr_int_Set(ring []*Geom_Coordinate, start int32, nodes java.Set) int32 {
+func (this *Coverage_CoverageRingEdges) findNextNodeIndex_CoordinateArr_int_Set(ring []*Geom_Coordinate, start int32, nodes javaruntime.Set) int32 {
 	var index int32 = start
 	var isScanned0 bool = false
 	for jfirst := true; jfirst || (index != start); jfirst = false {
@@ -212,9 +212,9 @@ func (this *Coverage_CoverageRingEdges) findNextNodeIndex_CoordinateArr_int_Set(
 	}
 	return int32(-1)
 }
-func (this *Coverage_CoverageRingEdges) findMultiRingNodes_GeometryArr(coverage []*Geom_Geometry) java.Set {
-	var vertexRingCount java.Map = Coverage_VertexRingCounter_count(coverage)
-	var nodes java.Set = java.AnyTo[java.Set](java.Ref(java.HashSet_new()))
+func (this *Coverage_CoverageRingEdges) findMultiRingNodes_GeometryArr(coverage []*Geom_Geometry) javaruntime.Set {
+	var vertexRingCount javaruntime.Map = Coverage_VertexRingCounter_count(coverage)
+	var nodes javaruntime.Set = javaruntime.AnyTo[javaruntime.Set](javaruntime.Ref(javaruntime.HashSet_new()))
 	for jt0 := vertexRingCount.KeySet().Iterator(); jt0.HasNext(); {
 		var v *Geom_Coordinate = Geom_Coordinate_fromAny(jt0.Next())
 		if (vertexRingCount.Get_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(v))))).(int32) >= int32(3) {
@@ -223,11 +223,11 @@ func (this *Coverage_CoverageRingEdges) findMultiRingNodes_GeometryArr(coverage 
 	}
 	return nodes
 }
-func (this *Coverage_CoverageRingEdges) findBoundaryNodes_Set(boundarySegments java.Set) java.Set {
-	var counter java.Map = java.AnyTo[java.Map](java.Ref(java.HashMap_new()))
+func (this *Coverage_CoverageRingEdges) findBoundaryNodes_Set(boundarySegments javaruntime.Set) javaruntime.Set {
+	var counter javaruntime.Map = javaruntime.AnyTo[javaruntime.Map](javaruntime.Ref(javaruntime.HashMap_new()))
 	for jt0 := boundarySegments.Iterator(); jt0.HasNext(); {
 		var seg *Geom_LineSegment = Geom_LineSegment_fromAny(jt0.Next())
-		java.Map_default_Compute_Object_BiFunction(counter, Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(seg.p0))), java.BiFunctionFunc(func(jl0 any, jl1 any) any {
+		javaruntime.Map_default_Compute_Object_BiFunction(counter, Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(seg.p0))), javaruntime.BiFunctionFunc(func(jl0 any, jl1 any) any {
 			var key *Geom_Coordinate = Geom_Coordinate_fromAny(jl0)
 			_ = key
 			var value any = jl1
@@ -238,7 +238,7 @@ func (this *Coverage_CoverageRingEdges) findBoundaryNodes_Set(boundarySegments j
 				return ((value).(int32) + int32(1))
 			}()))
 		}))
-		java.Map_default_Compute_Object_BiFunction(counter, Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(seg.p1))), java.BiFunctionFunc(func(jl0 any, jl1 any) any {
+		javaruntime.Map_default_Compute_Object_BiFunction(counter, Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(seg.p1))), javaruntime.BiFunctionFunc(func(jl0 any, jl1 any) any {
 			var key *Geom_Coordinate = Geom_Coordinate_fromAny(jl0)
 			_ = key
 			var value any = jl1
@@ -250,10 +250,10 @@ func (this *Coverage_CoverageRingEdges) findBoundaryNodes_Set(boundarySegments j
 			}()))
 		}))
 	}
-	return java.AnyTo[java.Set](java.Collection_default_Stream(counter.EntrySet()).Filter_Predicate(java.PredicateFunc(func(jl0 any) bool {
-		var e java.Map_Entry = java.AnyTo[java.Map_Entry](jl0)
+	return javaruntime.AnyTo[javaruntime.Set](javaruntime.Collection_default_Stream(counter.EntrySet()).Filter_Predicate(javaruntime.PredicateFunc(func(jl0 any) bool {
+		var e javaruntime.Map_Entry = javaruntime.AnyTo[javaruntime.Map_Entry](jl0)
 		return ((e.GetValue()).(int32) > int32(2))
-	})).Map_Function(java.FunctionFunc(func(jl0 any) any { return java.AnyTo[java.Map_Entry](jl0).GetKey() })).Collect_Collector(java.Collectors_toSet()))
+	})).Map_Function(javaruntime.FunctionFunc(func(jl0 any) any { return javaruntime.AnyTo[javaruntime.Map_Entry](jl0).GetKey() })).Collect_Collector(javaruntime.Collectors_toSet()))
 }
 func (this *Coverage_CoverageRingEdges) BuildCoverage() []*Geom_Geometry {
 	var result []*Geom_Geometry = make([]*Geom_Geometry, int32(len(this.coverage)))
@@ -274,7 +274,7 @@ func (this *Coverage_CoverageRingEdges) buildPolygonal_Geometry(geom *Geom_Geome
 	panic("unreachable")
 }
 func (this *Coverage_CoverageRingEdges) buildMultiPolygon_MultiPolygon(geom *Geom_MultiPolygon) *Geom_Geometry {
-	var polyList java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	var polyList javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	{
 		var i int32 = int32(0)
 		for ; i < geom.GetNumGeometries_impl(); i++ {
@@ -287,7 +287,7 @@ func (this *Coverage_CoverageRingEdges) buildMultiPolygon_MultiPolygon(geom *Geo
 	if polyList.Size() == int32(1) {
 		return (*Geom_Geometry)(unsafe.Pointer(Geom_Polygon_fromAny(polyList.Get_int(int32(0)))))
 	}
-	var polys []*Geom_Polygon = Geom_GeometryFactory_toPolygonArray(java.AnyTo[java.Collection](polyList))
+	var polys []*Geom_Polygon = Geom_GeometryFactory_toPolygonArray(javaruntime.AnyTo[javaruntime.Collection](polyList))
 	return (*Geom_Geometry)(unsafe.Pointer(geom.GetFactory().CreateMultiPolygon_PolygonArr(polys)))
 }
 func (this *Coverage_CoverageRingEdges) buildPolygon_Polygon(polygon *Geom_Polygon) *Geom_Polygon {
@@ -298,7 +298,7 @@ func (this *Coverage_CoverageRingEdges) buildPolygon_Polygon(polygon *Geom_Polyg
 	if polygon.GetNumInteriorRing() == int32(0) {
 		return polygon.GetFactory().CreatePolygon_LinearRing(shell)
 	}
-	var holeList java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	var holeList javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	{
 		var i int32 = int32(0)
 		for ; i < polygon.GetNumInteriorRing(); i++ {
@@ -309,11 +309,11 @@ func (this *Coverage_CoverageRingEdges) buildPolygon_Polygon(polygon *Geom_Polyg
 			}
 		}
 	}
-	var holes []*Geom_LinearRing = Geom_GeometryFactory_toLinearRingArray(java.AnyTo[java.Collection](holeList))
+	var holes []*Geom_LinearRing = Geom_GeometryFactory_toLinearRingArray(javaruntime.AnyTo[javaruntime.Collection](holeList))
 	return polygon.GetFactory().CreatePolygon_LinearRing_LinearRingArr(shell, holes)
 }
 func (this *Coverage_CoverageRingEdges) buildRing_LinearRing(ring *Geom_LinearRing) *Geom_LinearRing {
-	var ringEdges java.List = java.AnyTo[java.List](this.ringEdgesMap.Get_Object(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(ring)))))
+	var ringEdges javaruntime.List = javaruntime.AnyTo[javaruntime.List](this.ringEdgesMap.Get_Object(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(ring)))))
 	if ringEdges == nil {
 		return Geom_LinearRing_downcast((*Geom_Geometry)(unsafe.Pointer(ring.Copy())))
 	}
@@ -338,7 +338,7 @@ func (this *Coverage_CoverageRingEdges) buildRing_LinearRing(ring *Geom_LinearRi
 	var pts []*Geom_Coordinate = ptsList.ToCoordinateArray()
 	return ring.GetFactory().CreateLinearRing_CoordinateArr(pts)
 }
-func (this *Coverage_CoverageRingEdges) isEdgeDirForward_List_int_Coordinate(ringEdges java.List, index int32, prevPt *Geom_Coordinate) bool {
+func (this *Coverage_CoverageRingEdges) isEdgeDirForward_List_int_Coordinate(ringEdges javaruntime.List, index int32, prevPt *Geom_Coordinate) bool {
 	var size int32 = ringEdges.Size()
 	if size <= int32(1) {
 		return true

@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -40,12 +40,12 @@ func IndexQuadtree_Root_downcast(p *IndexQuadtree_NodeBase) *IndexQuadtree_Root 
 		return nil
 	}
 	if p.jkind_ < 128 || p.jkind_ > 128 {
-		panic(java.ClassCastError(IndexQuadtree_NodeBase_toAny(p), "org.locationtech.jts.index.quadtree.Root"))
+		panic(javaruntime.ClassCastError(IndexQuadtree_NodeBase_toAny(p), "org.locationtech.jts.index.quadtree.Root"))
 	}
 	return (*IndexQuadtree_Root)(unsafe.Pointer(p))
 }
 
-var IndexQuadtree_Root_origin *Geom_Coordinate = java.StaticInit(func() *Geom_Coordinate { return Geom_Coordinate_new_double_double(float64(0.0), float64(0.0)) })
+var IndexQuadtree_Root_origin *Geom_Coordinate = javaruntime.StaticInit(func() *Geom_Coordinate { return Geom_Coordinate_new_double_double(float64(0.0), float64(0.0)) })
 
 func IndexQuadtree_Root_new() *IndexQuadtree_Root {
 	this := &IndexQuadtree_Root{}

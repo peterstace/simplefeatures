@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // test.jts.geom.GeometryTestFactory
@@ -55,7 +55,7 @@ func TestjtsGeom_GeometryTestFactory_createBox_double_double_int_double(minx flo
 		for ; i < nSide; i++ {
 			var x float64 = (minx + float64(float64(i)*segLen))
 			var y float64 = miny
-			pts[java.PostInc(&ipt)] = Geom_Coordinate_new_double_double(x, y)
+			pts[javaruntime.PostInc(&ipt)] = Geom_Coordinate_new_double_double(x, y)
 		}
 	}
 	{
@@ -63,7 +63,7 @@ func TestjtsGeom_GeometryTestFactory_createBox_double_double_int_double(minx flo
 		for ; i < nSide; i++ {
 			var x float64 = maxx
 			var y float64 = (miny + float64(float64(i)*segLen))
-			pts[java.PostInc(&ipt)] = Geom_Coordinate_new_double_double(x, y)
+			pts[javaruntime.PostInc(&ipt)] = Geom_Coordinate_new_double_double(x, y)
 		}
 	}
 	{
@@ -71,7 +71,7 @@ func TestjtsGeom_GeometryTestFactory_createBox_double_double_int_double(minx flo
 		for ; i < nSide; i++ {
 			var x float64 = (maxx - float64(float64(i)*segLen))
 			var y float64 = maxy
-			pts[java.PostInc(&ipt)] = Geom_Coordinate_new_double_double(x, y)
+			pts[javaruntime.PostInc(&ipt)] = Geom_Coordinate_new_double_double(x, y)
 		}
 	}
 	{
@@ -79,10 +79,10 @@ func TestjtsGeom_GeometryTestFactory_createBox_double_double_int_double(minx flo
 		for ; i < nSide; i++ {
 			var x float64 = minx
 			var y float64 = (maxy - float64(float64(i)*segLen))
-			pts[java.PostInc(&ipt)] = Geom_Coordinate_new_double_double(x, y)
+			pts[javaruntime.PostInc(&ipt)] = Geom_Coordinate_new_double_double(x, y)
 		}
 	}
-	pts[java.PostInc(&ipt)] = Geom_Coordinate_new_Coordinate(pts[int32(0)])
+	pts[javaruntime.PostInc(&ipt)] = Geom_Coordinate_new_Coordinate(pts[int32(0)])
 	return pts
 }
 func TestjtsGeom_GeometryTestFactory_createCircle_GeometryFactory_double_double_double_int(fact *Geom_GeometryFactory, basex float64, basey float64, size float64, nPts int32) *Geom_Polygon {
@@ -99,10 +99,10 @@ func TestjtsGeom_GeometryTestFactory_createCircle_double_double_double_int(basex
 		var i int32 = int32(0)
 		for ; i < nPts; i++ {
 			var ang float64 = float64(float64(i) * (float64(6.283185307179586) / float64(nPts)))
-			var x float64 = (float64(len_*java.Math_cos(ang)) + basex)
-			var y float64 = (float64(len_*java.Math_sin(ang)) + basey)
+			var x float64 = (float64(len_*javaruntime.Math_cos(ang)) + basex)
+			var y float64 = (float64(len_*javaruntime.Math_sin(ang)) + basey)
 			var pt *Geom_Coordinate = Geom_Coordinate_new_double_double(x, y)
-			pts[java.PostInc(&iPt)] = pt
+			pts[javaruntime.PostInc(&iPt)] = pt
 		}
 	}
 	pts[iPt] = pts[int32(0)]
@@ -135,11 +135,11 @@ func TestjtsGeom_GeometryTestFactory_createSineStar_double_double_double_double_
 				var iArmPt int32 = int32(0)
 				for ; iArmPt < nArmPt; iArmPt++ {
 					var ang float64 = float64(float64(iArmPt) * (float64(6.283185307179586) / float64(nArmPt)))
-					var len_ float64 = (float64(armLen*(float64(int32(1))-(java.Math_cos(ang)/float64(int32(2))))) + armBaseLen)
-					var x float64 = (float64(len_*java.Math_cos((starAng+(float64(float64(iArmPt)*angInc)/float64(nArmPt))))) + basex)
-					var y float64 = (float64(len_*java.Math_sin((starAng+(float64(float64(iArmPt)*angInc)/float64(nArmPt))))) + basey)
+					var len_ float64 = (float64(armLen*(float64(int32(1))-(javaruntime.Math_cos(ang)/float64(int32(2))))) + armBaseLen)
+					var x float64 = (float64(len_*javaruntime.Math_cos((starAng+(float64(float64(iArmPt)*angInc)/float64(nArmPt))))) + basex)
+					var y float64 = (float64(len_*javaruntime.Math_sin((starAng+(float64(float64(iArmPt)*angInc)/float64(nArmPt))))) + basey)
 					var pt *Geom_Coordinate = Geom_Coordinate_new_double_double(x, y)
-					pts[java.PostInc(&iPt)] = pt
+					pts[javaruntime.PostInc(&iPt)] = pt
 				}
 			}
 			starAng = (starAng + angInc)

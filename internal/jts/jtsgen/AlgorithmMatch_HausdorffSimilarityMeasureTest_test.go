@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -47,18 +47,18 @@ func AlgorithmMatch_HausdorffSimilarityMeasureTest_downcast(p *Testjts_GeometryT
 		return nil
 	}
 	if p.jkind_ < 197 || p.jkind_ > 197 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.algorithm.match.HausdorffSimilarityMeasureTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.algorithm.match.HausdorffSimilarityMeasureTest"))
 	}
 	return (*AlgorithmMatch_HausdorffSimilarityMeasureTest)(unsafe.Pointer(p))
 }
-func AlgorithmMatch_HausdorffSimilarityMeasureTest_new(name *java.String) *AlgorithmMatch_HausdorffSimilarityMeasureTest {
+func AlgorithmMatch_HausdorffSimilarityMeasureTest_new(name *javaruntime.String) *AlgorithmMatch_HausdorffSimilarityMeasureTest {
 	this := &AlgorithmMatch_HausdorffSimilarityMeasureTest{}
 	this.jkind_ = 197
 	this.JSetSelf(this)
 	this.AlgorithmMatch_HausdorffSimilarityMeasureTest_init(name)
 	return this
 }
-func (this *AlgorithmMatch_HausdorffSimilarityMeasureTest) AlgorithmMatch_HausdorffSimilarityMeasureTest_init(name *java.String) {
+func (this *AlgorithmMatch_HausdorffSimilarityMeasureTest) AlgorithmMatch_HausdorffSimilarityMeasureTest_init(name *javaruntime.String) {
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *AlgorithmMatch_HausdorffSimilarityMeasureTest) TestEqualGeometriesReturn1() {
@@ -76,7 +76,7 @@ func (this *AlgorithmMatch_HausdorffSimilarityMeasureTest) TestGreaterHausdorffD
 	var g1 *Geom_Geometry = this.Read_String(jlit_1142)
 	var g2 *Geom_Geometry = this.Read_String(jlit_1143)
 	var g3 *Geom_Geometry = this.Read_String(jlit_1144)
-	var sm AlgorithmMatch_SimilarityMeasure = java.AnyTo[AlgorithmMatch_SimilarityMeasure](java.Ref(AlgorithmMatch_HausdorffSimilarityMeasure_new()))
+	var sm AlgorithmMatch_SimilarityMeasure = javaruntime.AnyTo[AlgorithmMatch_SimilarityMeasure](javaruntime.Ref(AlgorithmMatch_HausdorffSimilarityMeasure_new()))
 	var m12 float64 = sm.Measure_Geometry_Geometry(g1, g2)
 	var m13 float64 = sm.Measure_Geometry_Geometry(g1, g3)
 	junit.TestCase_assertTrue_String_boolean(jlit_1145, (m13 < m12))

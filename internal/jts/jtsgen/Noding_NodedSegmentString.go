@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -62,12 +62,12 @@ func (this *Noding_NodedSegmentString) Noding_NodedSegmentString_init_SegmentStr
 	this.pts = ss.GetCoordinates()
 	this.data = ss.GetData()
 }
-func Noding_NodedSegmentString_getNodedSubstrings_Collection(segStrings java.Collection) java.List {
-	var resultEdgelist java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
-	Noding_NodedSegmentString_getNodedSubstrings_Collection_Collection(segStrings, java.AnyTo[java.Collection](resultEdgelist))
+func Noding_NodedSegmentString_getNodedSubstrings_Collection(segStrings javaruntime.Collection) javaruntime.List {
+	var resultEdgelist javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
+	Noding_NodedSegmentString_getNodedSubstrings_Collection_Collection(segStrings, javaruntime.AnyTo[javaruntime.Collection](resultEdgelist))
 	return resultEdgelist
 }
-func Noding_NodedSegmentString_getNodedSubstrings_Collection_Collection(segStrings java.Collection, resultEdgelist java.Collection) {
+func Noding_NodedSegmentString_getNodedSubstrings_Collection_Collection(segStrings javaruntime.Collection, resultEdgelist javaruntime.Collection) {
 	for jt0 := segStrings.Iterator(); jt0.HasNext(); {
 		var segString any = jt0.Next()
 		var ss *Noding_NodedSegmentString = Noding_NodedSegmentString_fromAny(segString)
@@ -140,14 +140,14 @@ func (this *Noding_NodedSegmentString) AddIntersectionNode_Coordinate_int(intPt 
 	var ei *Noding_SegmentNode = this.nodeList.Add_Coordinate_int(intPt, normalizedSegmentIndex)
 	return ei
 }
-func (this *Noding_NodedSegmentString) ToString() *java.String {
-	return Io_WKTWriter_toLineString_CoordinateSequence(java.AnyTo[Geom_CoordinateSequence](java.Ref(GeomImpl_CoordinateArraySequence_new_CoordinateArr(this.pts))))
+func (this *Noding_NodedSegmentString) ToString() *javaruntime.String {
+	return Io_WKTWriter_toLineString_CoordinateSequence(javaruntime.AnyTo[Geom_CoordinateSequence](javaruntime.Ref(GeomImpl_CoordinateArraySequence_new_CoordinateArr(this.pts))))
 }
 func (this *Noding_NodedSegmentString) NextInRing_int(a0 int32) *Geom_Coordinate {
-	return Noding_SegmentString_default_NextInRing_int(java.AnyTo[Noding_SegmentString](java.Ref(this)), a0)
+	return Noding_SegmentString_default_NextInRing_int(javaruntime.AnyTo[Noding_SegmentString](javaruntime.Ref(this)), a0)
 }
 func (this *Noding_NodedSegmentString) PrevInRing_int(a0 int32) *Geom_Coordinate {
-	return Noding_SegmentString_default_PrevInRing_int(java.AnyTo[Noding_SegmentString](java.Ref(this)), a0)
+	return Noding_SegmentString_default_PrevInRing_int(javaruntime.AnyTo[Noding_SegmentString](javaruntime.Ref(this)), a0)
 }
 func (this *Noding_NodedSegmentString) JIface_Noding_NodableSegmentString() {}
 func (this *Noding_NodedSegmentString) JIface_Noding_SegmentString()        {}

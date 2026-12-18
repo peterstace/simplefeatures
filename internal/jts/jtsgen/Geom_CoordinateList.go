@@ -3,13 +3,13 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
 // org.locationtech.jts.geom.CoordinateList
 type Geom_CoordinateList struct {
-	java.ArrayList
+	javaruntime.ArrayList
 }
 
 func (this *Geom_CoordinateList) JClass_Geom_CoordinateList() *Geom_CoordinateList { return this }
@@ -140,10 +140,10 @@ func (this *Geom_CoordinateList) Add_int_Coordinate_boolean(i int32, coord *Geom
 	}
 	this.ArrayList.Add_int_Object(i, Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(coord))))
 }
-func (this *Geom_CoordinateList) AddAll_Collection_boolean(coll java.Collection, allowRepeated bool) bool {
+func (this *Geom_CoordinateList) AddAll_Collection_boolean(coll javaruntime.Collection, allowRepeated bool) bool {
 	var isChanged bool = false
 	{
-		var i java.Iterator = coll.Iterator()
+		var i javaruntime.Iterator = coll.Iterator()
 		for i.HasNext() {
 			this.Add_Coordinate_boolean(Geom_Coordinate_fromAny(i.Next()), allowRepeated)
 			isChanged = true
@@ -158,11 +158,11 @@ func (this *Geom_CoordinateList) CloseRing() {
 	}
 }
 func (this *Geom_CoordinateList) ToCoordinateArray() []*Geom_Coordinate {
-	return java.AnyTo[[]*Geom_Coordinate](this.ToArray_ObjectArr(java.ArrRef(Geom_CoordinateList_coordArrayType)))
+	return javaruntime.AnyTo[[]*Geom_Coordinate](this.ToArray_ObjectArr(javaruntime.ArrRef(Geom_CoordinateList_coordArrayType)))
 }
 func (this *Geom_CoordinateList) ToCoordinateArray_boolean(isForward bool) []*Geom_Coordinate {
 	if isForward {
-		return java.AnyTo[[]*Geom_Coordinate](this.ToArray_ObjectArr(java.ArrRef(Geom_CoordinateList_coordArrayType)))
+		return javaruntime.AnyTo[[]*Geom_Coordinate](this.ToArray_ObjectArr(javaruntime.ArrRef(Geom_CoordinateList_coordArrayType)))
 	}
 	var size int32 = this.Size()
 	var pts []*Geom_Coordinate = make([]*Geom_Coordinate, size)
@@ -182,5 +182,5 @@ func (this *Geom_CoordinateList) Clone() any {
 			clone.Set_int_Object(i, Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(Geom_Coordinate_fromAny(Geom_Coordinate_fromAny(this.Get_int(i)).Clone())))))
 		}
 	}
-	return java.Ref(clone)
+	return javaruntime.Ref(clone)
 }

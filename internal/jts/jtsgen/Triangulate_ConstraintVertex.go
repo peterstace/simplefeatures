@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -48,7 +48,7 @@ func Triangulate_ConstraintVertex_downcast(p *TriangulateQuadedge_Vertex) *Trian
 		return nil
 	}
 	if p.jkind_ < 326 || p.jkind_ > 326 {
-		panic(java.ClassCastError(TriangulateQuadedge_Vertex_toAny(p), "org.locationtech.jts.triangulate.ConstraintVertex"))
+		panic(javaruntime.ClassCastError(TriangulateQuadedge_Vertex_toAny(p), "org.locationtech.jts.triangulate.ConstraintVertex"))
 	}
 	return (*Triangulate_ConstraintVertex)(unsafe.Pointer(p))
 }

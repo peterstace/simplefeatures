@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -43,7 +43,7 @@ func OperationRelateng_BasicPredicate_downcast(p *OperationRelateng_BasicPredica
 		return nil
 	}
 	if p.jkind_ < 152 || p.jkind_ > 165 {
-		panic(java.ClassCastError(OperationRelateng_BasicPredicate_toAny(p), "org.locationtech.jts.operation.relateng.BasicPredicate"))
+		panic(javaruntime.ClassCastError(OperationRelateng_BasicPredicate_toAny(p), "org.locationtech.jts.operation.relateng.BasicPredicate"))
 	}
 	return (*OperationRelateng_BasicPredicate)(unsafe.Pointer(p))
 }
@@ -151,7 +151,7 @@ func (this *OperationRelateng_BasicPredicate) Finish() {
 		(*OperationRelateng_RelatePredicate_2)(unsafe.Pointer(this)).Finish_impl()
 		return
 	}
-	panic(java.AbstractMethodError("org.locationtech.jts.operation.relateng.BasicPredicate.Finish"))
+	panic(javaruntime.AbstractMethodError("org.locationtech.jts.operation.relateng.BasicPredicate.Finish"))
 }
 func (this *OperationRelateng_BasicPredicate) Init_Envelope_Envelope(a0 *Geom_Envelope, a1 *Geom_Envelope) {
 	switch this.jkind_ {
@@ -214,7 +214,7 @@ func (this *OperationRelateng_BasicPredicate) Init_int_int(a0 int32, a1 int32) {
 	}
 	this.Init_int_int_impl(a0, a1)
 }
-func (this *OperationRelateng_BasicPredicate) Name() *java.String {
+func (this *OperationRelateng_BasicPredicate) Name() *javaruntime.String {
 	switch this.jkind_ {
 	case 154:
 		return (*OperationRelateng_IMPatternMatcher)(unsafe.Pointer(this)).Name_impl()
@@ -241,7 +241,7 @@ func (this *OperationRelateng_BasicPredicate) Name() *java.String {
 	case 165:
 		return (*OperationRelateng_RelatePredicate_2)(unsafe.Pointer(this)).Name_impl()
 	}
-	panic(java.AbstractMethodError("org.locationtech.jts.operation.relateng.BasicPredicate.Name"))
+	panic(javaruntime.AbstractMethodError("org.locationtech.jts.operation.relateng.BasicPredicate.Name"))
 }
 func (this *OperationRelateng_BasicPredicate) RequireCovers_boolean(a0 bool) bool {
 	switch this.jkind_ {
@@ -295,7 +295,7 @@ func (this *OperationRelateng_BasicPredicate) RequireSelfNoding() bool {
 	}
 	return this.RequireSelfNoding_impl()
 }
-func (this *OperationRelateng_BasicPredicate) ToString() *java.String {
+func (this *OperationRelateng_BasicPredicate) ToString() *javaruntime.String {
 	switch this.jkind_ {
 	case 154:
 		return (*OperationRelateng_IMPatternMatcher)(unsafe.Pointer(this)).ToString_impl()
@@ -316,27 +316,27 @@ func (this *OperationRelateng_BasicPredicate) UpdateDimension_int_int_int(a0 int
 		(*OperationRelateng_RelatePredicate_2)(unsafe.Pointer(this)).UpdateDimension_int_int_int_impl(a0, a1, a2)
 		return
 	}
-	panic(java.AbstractMethodError("org.locationtech.jts.operation.relateng.BasicPredicate.UpdateDimension_int_int_int"))
+	panic(javaruntime.AbstractMethodError("org.locationtech.jts.operation.relateng.BasicPredicate.UpdateDimension_int_int_int"))
 }
 func (this *OperationRelateng_BasicPredicate) Init_Envelope_Envelope_impl(a0 *Geom_Envelope, a1 *Geom_Envelope) {
-	OperationRelateng_TopologyPredicate_default_Init_Envelope_Envelope(java.AnyTo[OperationRelateng_TopologyPredicate](OperationRelateng_BasicPredicate_toAny((*OperationRelateng_BasicPredicate)(unsafe.Pointer(this)))), a0, a1)
+	OperationRelateng_TopologyPredicate_default_Init_Envelope_Envelope(javaruntime.AnyTo[OperationRelateng_TopologyPredicate](OperationRelateng_BasicPredicate_toAny((*OperationRelateng_BasicPredicate)(unsafe.Pointer(this)))), a0, a1)
 }
 func (this *OperationRelateng_BasicPredicate) Init_int_int_impl(a0 int32, a1 int32) {
-	OperationRelateng_TopologyPredicate_default_Init_int_int(java.AnyTo[OperationRelateng_TopologyPredicate](OperationRelateng_BasicPredicate_toAny((*OperationRelateng_BasicPredicate)(unsafe.Pointer(this)))), a0, a1)
+	OperationRelateng_TopologyPredicate_default_Init_int_int(javaruntime.AnyTo[OperationRelateng_TopologyPredicate](OperationRelateng_BasicPredicate_toAny((*OperationRelateng_BasicPredicate)(unsafe.Pointer(this)))), a0, a1)
 }
 func (this *OperationRelateng_BasicPredicate) RequireCovers_boolean_impl(a0 bool) bool {
-	return OperationRelateng_TopologyPredicate_default_RequireCovers_boolean(java.AnyTo[OperationRelateng_TopologyPredicate](OperationRelateng_BasicPredicate_toAny((*OperationRelateng_BasicPredicate)(unsafe.Pointer(this)))), a0)
+	return OperationRelateng_TopologyPredicate_default_RequireCovers_boolean(javaruntime.AnyTo[OperationRelateng_TopologyPredicate](OperationRelateng_BasicPredicate_toAny((*OperationRelateng_BasicPredicate)(unsafe.Pointer(this)))), a0)
 }
 func (this *OperationRelateng_BasicPredicate) RequireExteriorCheck_boolean_impl(a0 bool) bool {
-	return OperationRelateng_TopologyPredicate_default_RequireExteriorCheck_boolean(java.AnyTo[OperationRelateng_TopologyPredicate](OperationRelateng_BasicPredicate_toAny((*OperationRelateng_BasicPredicate)(unsafe.Pointer(this)))), a0)
+	return OperationRelateng_TopologyPredicate_default_RequireExteriorCheck_boolean(javaruntime.AnyTo[OperationRelateng_TopologyPredicate](OperationRelateng_BasicPredicate_toAny((*OperationRelateng_BasicPredicate)(unsafe.Pointer(this)))), a0)
 }
 func (this *OperationRelateng_BasicPredicate) RequireInteraction_impl() bool {
-	return OperationRelateng_TopologyPredicate_default_RequireInteraction(java.AnyTo[OperationRelateng_TopologyPredicate](OperationRelateng_BasicPredicate_toAny((*OperationRelateng_BasicPredicate)(unsafe.Pointer(this)))))
+	return OperationRelateng_TopologyPredicate_default_RequireInteraction(javaruntime.AnyTo[OperationRelateng_TopologyPredicate](OperationRelateng_BasicPredicate_toAny((*OperationRelateng_BasicPredicate)(unsafe.Pointer(this)))))
 }
 func (this *OperationRelateng_BasicPredicate) RequireSelfNoding_impl() bool {
-	return OperationRelateng_TopologyPredicate_default_RequireSelfNoding(java.AnyTo[OperationRelateng_TopologyPredicate](OperationRelateng_BasicPredicate_toAny((*OperationRelateng_BasicPredicate)(unsafe.Pointer(this)))))
+	return OperationRelateng_TopologyPredicate_default_RequireSelfNoding(javaruntime.AnyTo[OperationRelateng_TopologyPredicate](OperationRelateng_BasicPredicate_toAny((*OperationRelateng_BasicPredicate)(unsafe.Pointer(this)))))
 }
-func (this *OperationRelateng_BasicPredicate) ToString_impl() *java.String {
-	return java.ObjectImpl_ToString(OperationRelateng_BasicPredicate_toAny((*OperationRelateng_BasicPredicate)(unsafe.Pointer(this))))
+func (this *OperationRelateng_BasicPredicate) ToString_impl() *javaruntime.String {
+	return javaruntime.ObjectImpl_ToString(OperationRelateng_BasicPredicate_toAny((*OperationRelateng_BasicPredicate)(unsafe.Pointer(this))))
 }
 func (this *OperationRelateng_BasicPredicate) JIface_OperationRelateng_TopologyPredicate() {}

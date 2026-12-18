@@ -84,7 +84,7 @@ public final class Main {
             model.addUnit(u, !excluded, test);
             relPaths.put(u, rel);
         }
-        Runtime rt = Runtime.scan(out.resolveSibling("java"), out.resolveSibling("junit"));
+        Runtime rt = Runtime.scan(out.resolveSibling("javaruntime"), out.resolveSibling("junit"));
         model.runtimeInterfaceHas = (c, n) -> {
             String q = Runtime.qualifiedName(c);
             return q != null && rt.hasMethod(q, n);
@@ -176,14 +176,15 @@ public final class Main {
         StringBuilder testLits = new StringBuilder();
         for (Map.Entry<String, Integer> e : tr.literals.entrySet()) {
             (tr.mainLiterals.contains(e.getKey()) ? mainLits : testLits)
-                    .append("var jlit_").append(e.getValue()).append(" = java.Lit(")
+                    .append("var jlit_").append(e.getValue()).append(" = javaruntime.Lit(")
                     .append(Translator.goQuote(e.getKey())).append(")\n");
         }
         write(out.resolve("jts_strings.go"), mainLits.toString());
         write(out.resolve("jts_strings_test.go"), testLits.toString());
         write(out.resolve("jts_layout_test.go"),
                 "func TestLayout(t *testing.T) {\n" + layout + "}\n\n"
-                        + "func TestStaticInit(t *testing.T) {\nfor _, f := range java.StaticInitFailures {\nt.Error(f)\n}\n}\n");
+                        + "func TestStaticInit(t *testing.T) {\n"
+                        + "for _, f := range javaruntime.StaticInitFailures {\nt.Error(f)\n}\n}\n");
 
         writeReports(tr, reports);
 
@@ -219,8 +220,8 @@ public final class Main {
             IMPORTS.put(pkg, Pattern.compile("(?<![\\w.\"])" + pkg + "\\."));
         }
         IMPORTS.put("sync/atomic", Pattern.compile("(?<![\\w.\"])atomic\\."));
-        IMPORTS.put("github.com/peterstace/simplefeatures/internal/jts/java",
-                Pattern.compile("(?<![\\w.\"])java\\."));
+        IMPORTS.put("github.com/peterstace/simplefeatures/internal/jts/javaruntime",
+                Pattern.compile("(?<![\\w.\"])javaruntime\\."));
         IMPORTS.put("github.com/peterstace/simplefeatures/internal/jts/junit",
                 Pattern.compile("(?<![\\w.\"])junit\\."));
     }

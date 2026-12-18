@@ -12,7 +12,7 @@ import (
 	"testing"
 	"unsafe"
 
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/jtsgen"
 )
 
@@ -191,7 +191,7 @@ func geomFromWKB(g *jtsgen.Geom_Geometry) (Geometry, error) {
 func captureJTS(f func() string) (reply string) {
 	defer func() {
 		if r := recover(); r != nil {
-			reply = "exception " + jtsClassName(java.Throwable_ofPanic(r))
+			reply = "exception " + jtsClassName(javaruntime.Throwable_ofPanic(r))
 		}
 	}()
 	return f()

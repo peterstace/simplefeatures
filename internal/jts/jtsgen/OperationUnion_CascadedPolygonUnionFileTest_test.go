@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 )
@@ -37,17 +37,17 @@ func OperationUnion_CascadedPolygonUnionFileTest_isInstance(o any) bool {
 	return ok
 }
 
-var OperationUnion_CascadedPolygonUnionFileTest_tester *OperationUnion_CascadedPolygonUnionTester = java.StaticInit(func() *OperationUnion_CascadedPolygonUnionTester {
+var OperationUnion_CascadedPolygonUnionFileTest_tester *OperationUnion_CascadedPolygonUnionTester = javaruntime.StaticInit(func() *OperationUnion_CascadedPolygonUnionTester {
 	return OperationUnion_CascadedPolygonUnionTester_new()
 })
 
-func OperationUnion_CascadedPolygonUnionFileTest_new(name *java.String) *OperationUnion_CascadedPolygonUnionFileTest {
+func OperationUnion_CascadedPolygonUnionFileTest_new(name *javaruntime.String) *OperationUnion_CascadedPolygonUnionFileTest {
 	this := &OperationUnion_CascadedPolygonUnionFileTest{}
 	this.JSetSelf(this)
 	this.OperationUnion_CascadedPolygonUnionFileTest_init(name)
 	return this
 }
-func (this *OperationUnion_CascadedPolygonUnionFileTest) OperationUnion_CascadedPolygonUnionFileTest_init(name *java.String) {
+func (this *OperationUnion_CascadedPolygonUnionFileTest) OperationUnion_CascadedPolygonUnionFileTest_init(name *javaruntime.String) {
 	this.TestCase.TestCase_init_String(name)
 }
 func (this *OperationUnion_CascadedPolygonUnionFileTest) TestAfrica2() {
@@ -56,12 +56,12 @@ func (this *OperationUnion_CascadedPolygonUnionFileTest) TestAfrica2() {
 func (this *OperationUnion_CascadedPolygonUnionFileTest) XtestEurope() {
 	this.runTestResource_String_double(jlit_4754, float64(0.999999))
 }
-func (this *OperationUnion_CascadedPolygonUnionFileTest) runTest_String_double(filename *java.String, minimumMeasure float64) {
-	var geoms java.Collection = java.AnyTo[java.Collection](TestjtsUtil_IOUtil_readWKTFile_String(filename))
+func (this *OperationUnion_CascadedPolygonUnionFileTest) runTest_String_double(filename *javaruntime.String, minimumMeasure float64) {
+	var geoms javaruntime.Collection = javaruntime.AnyTo[javaruntime.Collection](TestjtsUtil_IOUtil_readWKTFile_String(filename))
 	junit.TestCase_assertTrue_boolean(OperationUnion_CascadedPolygonUnionFileTest_tester.Test_Collection_double(geoms, minimumMeasure))
 }
-func (this *OperationUnion_CascadedPolygonUnionFileTest) runTestResource_String_double(resource *java.String, minimumMeasure float64) {
-	panic(java.Unsupported("runtime java.Class.GetResourceAsStream_String"))
+func (this *OperationUnion_CascadedPolygonUnionFileTest) runTestResource_String_double(resource *javaruntime.String, minimumMeasure float64) {
+	panic(javaruntime.Unsupported("runtime javaruntime.Class.GetResourceAsStream_String"))
 }
 func TestOperationUnion_CascadedPolygonUnionFileTest_testAfrica2(t *testing.T) {
 	junit.Run(t, func() {

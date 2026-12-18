@@ -3,14 +3,14 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
 // org.locationtech.jts.triangulate.tri.TriangulationBuilder
 type TriangulateTri_TriangulationBuilder struct {
 	jhash_ int32
-	triMap *java.HashMap
+	triMap *javaruntime.HashMap
 }
 
 func (this *TriangulateTri_TriangulationBuilder) JClass_TriangulateTri_TriangulationBuilder() *TriangulateTri_TriangulationBuilder {
@@ -38,25 +38,25 @@ func TriangulateTri_TriangulationBuilder_isInstance(o any) bool {
 	})
 	return ok
 }
-func TriangulateTri_TriangulationBuilder_new(triList java.List) *TriangulateTri_TriangulationBuilder {
+func TriangulateTri_TriangulationBuilder_new(triList javaruntime.List) *TriangulateTri_TriangulationBuilder {
 	this := &TriangulateTri_TriangulationBuilder{}
 	this.TriangulateTri_TriangulationBuilder_init(triList)
 	return this
 }
-func (this *TriangulateTri_TriangulationBuilder) TriangulateTri_TriangulationBuilder_init(triList java.List) {
+func (this *TriangulateTri_TriangulationBuilder) TriangulateTri_TriangulationBuilder_init(triList javaruntime.List) {
 
-	this.triMap = java.HashMap_new()
+	this.triMap = javaruntime.HashMap_new()
 	for jt0 := triList.Iterator(); jt0.HasNext(); {
 		var tri *TriangulateTri_Tri = TriangulateTri_Tri_fromAny(jt0.Next())
 		this.add_Tri(tri)
 	}
 }
-func TriangulateTri_TriangulationBuilder_build(triList java.List) {
+func TriangulateTri_TriangulationBuilder_build(triList javaruntime.List) {
 	_ = TriangulateTri_TriangulationBuilder_new(triList)
 }
 func (this *TriangulateTri_TriangulationBuilder) find_Coordinate_Coordinate(p0 *Geom_Coordinate, p1 *Geom_Coordinate) *TriangulateTri_Tri {
 	var e *TriangulateTri_TriEdge = TriangulateTri_TriEdge_new(p0, p1)
-	return TriangulateTri_Tri_fromAny(this.triMap.Get_Object(java.Ref(e)))
+	return TriangulateTri_Tri_fromAny(this.triMap.Get_Object(javaruntime.Ref(e)))
 }
 func (this *TriangulateTri_TriangulationBuilder) add_Tri(tri *TriangulateTri_Tri) {
 	var p0 *Geom_Coordinate = tri.GetCoordinate_int(int32(0))
@@ -72,7 +72,7 @@ func (this *TriangulateTri_TriangulationBuilder) add_Tri(tri *TriangulateTri_Tri
 }
 func (this *TriangulateTri_TriangulationBuilder) addAdjacent_Tri_Tri_Coordinate_Coordinate(tri *TriangulateTri_Tri, adj *TriangulateTri_Tri, p0 *Geom_Coordinate, p1 *Geom_Coordinate) {
 	if adj == nil {
-		this.triMap.Put_Object_Object(java.Ref(TriangulateTri_TriEdge_new(p0, p1)), TriangulateTri_Tri_toAny((*TriangulateTri_Tri)(unsafe.Pointer(tri))))
+		this.triMap.Put_Object_Object(javaruntime.Ref(TriangulateTri_TriEdge_new(p0, p1)), TriangulateTri_Tri_toAny((*TriangulateTri_Tri)(unsafe.Pointer(tri))))
 		return
 	}
 	adj.SetAdjacent_Coordinate_Tri(p1, tri)

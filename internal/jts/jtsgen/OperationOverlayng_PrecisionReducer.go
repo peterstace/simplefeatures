@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.operation.overlayng.PrecisionReducer
@@ -51,7 +51,7 @@ func OperationOverlayng_PrecisionReducer_reducePrecision(geom *Geom_Geometry, pm
 	if geom.GetDimension() == int32(2) {
 		ov.SetAreaResultOnly_boolean(true)
 	}
-	if jf := java.Try(func() int {
+	if jf := javaruntime.Try(func() int {
 		{
 			var reduced *Geom_Geometry = ov.GetResult()
 			jret = reduced
@@ -63,7 +63,7 @@ func OperationOverlayng_PrecisionReducer_reducePrecision(geom *Geom_Geometry, pm
 			var ex *Geom_TopologyException = Geom_TopologyException_fromAny(jex)
 			_ = ex
 			{
-				panic(java.Ref(java.IllegalArgumentException_new_String(jlit_344)))
+				panic(javaruntime.Ref(javaruntime.IllegalArgumentException_new_String(jlit_344)))
 			}
 			return 0, true
 		}

@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -47,18 +47,18 @@ func Algorithm_DistanceTest_downcast(p *Testjts_GeometryTestCase) *Algorithm_Dis
 		return nil
 	}
 	if p.jkind_ < 206 || p.jkind_ > 206 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.algorithm.DistanceTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.algorithm.DistanceTest"))
 	}
 	return (*Algorithm_DistanceTest)(unsafe.Pointer(p))
 }
-func Algorithm_DistanceTest_new(name *java.String) *Algorithm_DistanceTest {
+func Algorithm_DistanceTest_new(name *javaruntime.String) *Algorithm_DistanceTest {
 	this := &Algorithm_DistanceTest{}
 	this.jkind_ = 206
 	this.JSetSelf(this)
 	this.Algorithm_DistanceTest_init(name)
 	return this
 }
-func (this *Algorithm_DistanceTest) Algorithm_DistanceTest_init(name *java.String) {
+func (this *Algorithm_DistanceTest) Algorithm_DistanceTest_init(name *javaruntime.String) {
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *Algorithm_DistanceTest) TestDistancePointLinePerpendicular() {

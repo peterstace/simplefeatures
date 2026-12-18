@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.simplify.TaggedLinesSimplifier
@@ -53,16 +53,16 @@ func (this *Simplify_TaggedLinesSimplifier) Simplify_TaggedLinesSimplifier_init(
 func (this *Simplify_TaggedLinesSimplifier) SetDistanceTolerance_double(distanceTolerance float64) {
 	this.distanceTolerance = distanceTolerance
 }
-func (this *Simplify_TaggedLinesSimplifier) Simplify_Collection(taggedLines java.Collection) {
+func (this *Simplify_TaggedLinesSimplifier) Simplify_Collection(taggedLines javaruntime.Collection) {
 	var jumpChecker *Simplify_ComponentJumpChecker = Simplify_ComponentJumpChecker_new(taggedLines)
 	{
-		var i java.Iterator = taggedLines.Iterator()
+		var i javaruntime.Iterator = taggedLines.Iterator()
 		for i.HasNext() {
 			this.inputIndex.Add_TaggedLineString(Simplify_TaggedLineString_fromAny(i.Next()))
 		}
 	}
 	{
-		var i java.Iterator = taggedLines.Iterator()
+		var i javaruntime.Iterator = taggedLines.Iterator()
 		for i.HasNext() {
 			var tlss *Simplify_TaggedLineStringSimplifier = Simplify_TaggedLineStringSimplifier_new(this.inputIndex, this.outputIndex, jumpChecker)
 			tlss.Simplify_TaggedLineString_double(Simplify_TaggedLineString_fromAny(i.Next()), this.distanceTolerance)

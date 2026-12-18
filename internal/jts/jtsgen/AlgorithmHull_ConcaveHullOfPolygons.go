@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -17,9 +17,9 @@ type AlgorithmHull_ConcaveHullOfPolygons struct {
 	isTight            bool
 	geomFactory        *Geom_GeometryFactory
 	polygonRings       []*Geom_LinearRing
-	hullTris           java.Set
-	borderTriQue       *java.ArrayDeque
-	borderEdgeMap      java.Map
+	hullTris           javaruntime.Set
+	borderTriQue       *javaruntime.ArrayDeque
+	borderEdgeMap      javaruntime.Map
 }
 
 func (this *AlgorithmHull_ConcaveHullOfPolygons) JClass_AlgorithmHull_ConcaveHullOfPolygons() *AlgorithmHull_ConcaveHullOfPolygons {
@@ -62,10 +62,10 @@ func (this *AlgorithmHull_ConcaveHullOfPolygons) AlgorithmHull_ConcaveHullOfPoly
 	this.maxEdgeLengthRatio = float64(int32(-1))
 	this.isHolesAllowed = false
 	this.isTight = false
-	this.borderEdgeMap = java.AnyTo[java.Map](java.Ref(java.HashMap_new()))
+	this.borderEdgeMap = javaruntime.AnyTo[javaruntime.Map](javaruntime.Ref(javaruntime.HashMap_new()))
 
 	if !(Geom_Polygon_isKind((*Geom_Geometry)(unsafe.Pointer(polygons))) || Geom_MultiPolygon_isKind((*Geom_Geometry)(unsafe.Pointer(polygons)))) {
-		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_35)))
+		panic(javaruntime.Ref(javaruntime.IllegalArgumentException_new_String(jlit_35)))
 	}
 	this.inputPolygons = polygons
 	this.geomFactory = this.inputPolygons.GetFactory()
@@ -100,7 +100,7 @@ func AlgorithmHull_ConcaveHullOfPolygons_concaveFillByLengthRatio(polygons *Geom
 	hull.SetMaximumEdgeLengthRatio_double(lengthRatio)
 	return hull.GetFill()
 }
-func AlgorithmHull_ConcaveHullOfPolygons_computeTargetEdgeLength(triList java.List, frameCorners []*Geom_Coordinate, edgeLengthRatio float64) float64 {
+func AlgorithmHull_ConcaveHullOfPolygons_computeTargetEdgeLength(triList javaruntime.List, frameCorners []*Geom_Coordinate, edgeLengthRatio float64) float64 {
 	if edgeLengthRatio == float64(int32(0)) {
 		return float64(int32(0))
 	}
@@ -186,14 +186,14 @@ func AlgorithmHull_ConcaveHullOfPolygons_envelope(tri *TriangulateTri_Tri) *Geom
 }
 func (this *AlgorithmHull_ConcaveHullOfPolygons) SetMaximumEdgeLength_double(edgeLength float64) {
 	if edgeLength < float64(int32(0)) {
-		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_33)))
+		panic(javaruntime.Ref(javaruntime.IllegalArgumentException_new_String(jlit_33)))
 	}
 	this.maxEdgeLength = edgeLength
 	this.maxEdgeLengthRatio = float64(int32(-1))
 }
 func (this *AlgorithmHull_ConcaveHullOfPolygons) SetMaximumEdgeLengthRatio_double(edgeLengthRatio float64) {
 	if (edgeLengthRatio < float64(int32(0))) || (edgeLengthRatio > float64(int32(1))) {
-		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_34)))
+		panic(javaruntime.Ref(javaruntime.IllegalArgumentException_new_String(jlit_34)))
 	}
 	this.maxEdgeLengthRatio = edgeLengthRatio
 }
@@ -227,7 +227,7 @@ func (this *AlgorithmHull_ConcaveHullOfPolygons) buildHullTris() {
 	this.polygonRings = AlgorithmHull_OuterShellsExtracter_extractShells(this.inputPolygons)
 	var frame *Geom_Polygon = AlgorithmHull_ConcaveHullOfPolygons_createFrame(this.inputPolygons.GetEnvelopeInternal(), this.polygonRings, this.geomFactory)
 	var cdt *TriangulatePolygon_ConstrainedDelaunayTriangulator = TriangulatePolygon_ConstrainedDelaunayTriangulator_new((*Geom_Geometry)(unsafe.Pointer(frame)))
-	var tris java.List = cdt.GetTriangles()
+	var tris javaruntime.List = cdt.GetTriangles()
 	var framePts []*Geom_Coordinate = frame.GetExteriorRing().GetCoordinates_impl()
 	if this.maxEdgeLengthRatio >= float64(int32(0)) {
 		this.maxEdgeLength = AlgorithmHull_ConcaveHullOfPolygons_computeTargetEdgeLength(tris, framePts, this.maxEdgeLengthRatio)
@@ -238,9 +238,9 @@ func (this *AlgorithmHull_ConcaveHullOfPolygons) buildHullTris() {
 		this.removeHoleTris()
 	}
 }
-func (this *AlgorithmHull_ConcaveHullOfPolygons) removeFrameCornerTris_List_CoordinateArr(tris java.List, frameCorners []*Geom_Coordinate) java.Set {
-	var hullTris java.Set = java.AnyTo[java.Set](java.Ref(java.HashSet_new()))
-	this.borderTriQue = java.ArrayDeque_new()
+func (this *AlgorithmHull_ConcaveHullOfPolygons) removeFrameCornerTris_List_CoordinateArr(tris javaruntime.List, frameCorners []*Geom_Coordinate) javaruntime.Set {
+	var hullTris javaruntime.Set = javaruntime.AnyTo[javaruntime.Set](javaruntime.Ref(javaruntime.HashSet_new()))
+	this.borderTriQue = javaruntime.ArrayDeque_new()
 	for jt0 := tris.Iterator(); jt0.HasNext(); {
 		var tri *TriangulateTri_Tri = TriangulateTri_Tri_fromAny(jt0.Next())
 		var index int32 = AlgorithmHull_ConcaveHullOfPolygons_vertexIndex(tri, frameCorners)
@@ -282,7 +282,7 @@ func (this *AlgorithmHull_ConcaveHullOfPolygons) removeHoleTris() {
 		this.removeBorderTris()
 	}
 }
-func (this *AlgorithmHull_ConcaveHullOfPolygons) findHoleSeedTri_Set(tris java.Set) *TriangulateTri_Tri {
+func (this *AlgorithmHull_ConcaveHullOfPolygons) findHoleSeedTri_Set(tris javaruntime.Set) *TriangulateTri_Tri {
 	for jt0 := tris.Iterator(); jt0.HasNext(); {
 		var tri *TriangulateTri_Tri = TriangulateTri_Tri_fromAny(jt0.Next())
 		if this.isHoleSeedTri_Tri(tri) {
@@ -360,11 +360,11 @@ func (this *AlgorithmHull_ConcaveHullOfPolygons) removeBorderTri_Tri(tri *Triang
 	this.hullTris.Remove_Object(TriangulateTri_Tri_toAny((*TriangulateTri_Tri)(unsafe.Pointer(tri))))
 	this.borderEdgeMap.Remove_Object(TriangulateTri_Tri_toAny((*TriangulateTri_Tri)(unsafe.Pointer(tri))))
 }
-func (this *AlgorithmHull_ConcaveHullOfPolygons) createHullGeometry_Set_boolean(hullTris java.Set, isIncludeInput bool) *Geom_Geometry {
+func (this *AlgorithmHull_ConcaveHullOfPolygons) createHullGeometry_Set_boolean(hullTris javaruntime.Set, isIncludeInput bool) *Geom_Geometry {
 	if (!isIncludeInput) && hullTris.IsEmpty() {
 		return this.createEmptyHull()
 	}
-	var triCoverage *Geom_Geometry = TriangulateTri_Tri_toGeometry(java.AnyTo[java.Collection](hullTris), this.geomFactory)
+	var triCoverage *Geom_Geometry = TriangulateTri_Tri_toGeometry(javaruntime.AnyTo[javaruntime.Collection](hullTris), this.geomFactory)
 	var fillGeometry *Geom_Geometry = OperationOverlayng_CoverageUnion_union(triCoverage)
 	if !isIncludeInput {
 		return fillGeometry

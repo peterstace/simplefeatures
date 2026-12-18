@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -38,13 +38,13 @@ func Geom_BidirectionalComparatorTest_isInstance(o any) bool {
 	})
 	return ok
 }
-func Geom_BidirectionalComparatorTest_new(name *java.String) *Geom_BidirectionalComparatorTest {
+func Geom_BidirectionalComparatorTest_new(name *javaruntime.String) *Geom_BidirectionalComparatorTest {
 	this := &Geom_BidirectionalComparatorTest{}
 	this.JSetSelf(this)
 	this.Geom_BidirectionalComparatorTest_init(name)
 	return this
 }
-func (this *Geom_BidirectionalComparatorTest) Geom_BidirectionalComparatorTest_init(name *java.String) {
+func (this *Geom_BidirectionalComparatorTest) Geom_BidirectionalComparatorTest_init(name *javaruntime.String) {
 	this.rdr = Io_WKTReader_new()
 	this.TestCase.TestCase_init_String(name)
 }
@@ -54,13 +54,13 @@ func (this *Geom_BidirectionalComparatorTest) TestLineString1() {
 func (this *Geom_BidirectionalComparatorTest) TestLineString2() {
 	junit.TestCase_assertTrue_boolean((int32(0) == this.CompareBiDir_String_String(jlit_1569, jlit_1570)))
 }
-func (this *Geom_BidirectionalComparatorTest) CompareBiDir_String_String(wkt0 *java.String, wkt1 *java.String) int32 {
+func (this *Geom_BidirectionalComparatorTest) CompareBiDir_String_String(wkt0 *javaruntime.String, wkt1 *javaruntime.String) int32 {
 	var g0 *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.rdr.Read_String(wkt0))))
 	var g1 *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.rdr.Read_String(wkt1))))
 	var pts0 []*Geom_Coordinate = g0.GetCoordinates_impl()
 	var pts1 []*Geom_Coordinate = g1.GetCoordinates_impl()
-	var comp java.Comparator = java.AnyTo[java.Comparator](java.Ref(Geom_CoordinateArrays_BidirectionalComparator_new()))
-	return comp.Compare_Object_Object(java.ArrRef(pts0), java.ArrRef(pts1))
+	var comp javaruntime.Comparator = javaruntime.AnyTo[javaruntime.Comparator](javaruntime.Ref(Geom_CoordinateArrays_BidirectionalComparator_new()))
+	return comp.Compare_Object_Object(javaruntime.ArrRef(pts0), javaruntime.ArrRef(pts1))
 }
 func TestGeom_BidirectionalComparatorTest_testLineString1(t *testing.T) {
 	junit.Run(t, func() {

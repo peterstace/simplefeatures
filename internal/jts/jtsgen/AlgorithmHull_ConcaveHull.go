@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -66,7 +66,7 @@ func (this *AlgorithmHull_ConcaveHull) AlgorithmHull_ConcaveHull_init(geom *Geom
 func AlgorithmHull_ConcaveHull_uniformGridEdgeLength(geom *Geom_Geometry) float64 {
 	var areaCH float64 = geom.ConvexHull().GetArea()
 	var numPts int32 = geom.GetNumPoints()
-	return java.Math_sqrt((areaCH / float64(numPts)))
+	return javaruntime.Math_sqrt((areaCH / float64(numPts)))
 }
 func AlgorithmHull_ConcaveHull_concaveHullByLength_Geometry_double(geom *Geom_Geometry, maxLength float64) *Geom_Geometry {
 	return AlgorithmHull_ConcaveHull_concaveHullByLength_Geometry_double_boolean(geom, maxLength, false)
@@ -92,7 +92,7 @@ func AlgorithmHull_ConcaveHull_alphaShape(geom *Geom_Geometry, alpha float64, is
 	hull.SetHolesAllowed_boolean(isHolesAllowed)
 	return hull.GetHull()
 }
-func AlgorithmHull_ConcaveHull_computeTargetEdgeLength(triList java.List, edgeLengthRatio float64) float64 {
+func AlgorithmHull_ConcaveHull_computeTargetEdgeLength(triList javaruntime.List, edgeLengthRatio float64) float64 {
 	if edgeLengthRatio == float64(int32(0)) {
 		return float64(int32(0))
 	}
@@ -118,8 +118,8 @@ func AlgorithmHull_ConcaveHull_computeTargetEdgeLength(triList java.List, edgeLe
 	}
 	return (float64(edgeLengthRatio*(maxEdgeLen-minEdgeLen)) + minEdgeLen)
 }
-func AlgorithmHull_ConcaveHull_findCandidateHoles(triList java.List, maxSizeInHull float64) java.List {
-	var candidates java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+func AlgorithmHull_ConcaveHull_findCandidateHoles(triList javaruntime.List, maxSizeInHull float64) javaruntime.List {
+	var candidates javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	for jt0 := triList.Iterator(); jt0.HasNext(); {
 		var tri *AlgorithmHull_HullTri = AlgorithmHull_HullTri_fromAny(jt0.Next())
 		if tri.GetSize() < maxSizeInHull {
@@ -135,7 +135,7 @@ func AlgorithmHull_ConcaveHull_findCandidateHoles(triList java.List, maxSizeInHu
 }
 func (this *AlgorithmHull_ConcaveHull) SetMaximumEdgeLength_double(edgeLength float64) {
 	if edgeLength < float64(int32(0)) {
-		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_33)))
+		panic(javaruntime.Ref(javaruntime.IllegalArgumentException_new_String(jlit_33)))
 	}
 	this.maxSizeInHull = edgeLength
 	this.maxEdgeLengthRatio = float64(int32(-1))
@@ -143,7 +143,7 @@ func (this *AlgorithmHull_ConcaveHull) SetMaximumEdgeLength_double(edgeLength fl
 }
 func (this *AlgorithmHull_ConcaveHull) SetMaximumEdgeLengthRatio_double(edgeLengthRatio float64) {
 	if (edgeLengthRatio < float64(int32(0))) || (edgeLengthRatio > float64(int32(1))) {
-		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_34)))
+		panic(javaruntime.Ref(javaruntime.IllegalArgumentException_new_String(jlit_34)))
 	}
 	this.maxEdgeLengthRatio = edgeLengthRatio
 	this.criteriaType = AlgorithmHull_ConcaveHull_PARAM_EDGE_LENGTH
@@ -160,7 +160,7 @@ func (this *AlgorithmHull_ConcaveHull) GetHull() *Geom_Geometry {
 	if this.inputGeometry.IsEmpty() {
 		return (*Geom_Geometry)(unsafe.Pointer(this.geomFactory.CreatePolygon()))
 	}
-	var triList java.List = AlgorithmHull_HullTriangulation_createDelaunayTriangulation(this.inputGeometry)
+	var triList javaruntime.List = AlgorithmHull_HullTriangulation_createDelaunayTriangulation(this.inputGeometry)
 	this.setSize_List(triList)
 	if this.maxEdgeLengthRatio >= float64(int32(0)) {
 		this.maxSizeInHull = AlgorithmHull_ConcaveHull_computeTargetEdgeLength(triList, this.maxEdgeLengthRatio)
@@ -172,7 +172,7 @@ func (this *AlgorithmHull_ConcaveHull) GetHull() *Geom_Geometry {
 	var hull *Geom_Geometry = this.toGeometry_List_GeometryFactory(triList, this.geomFactory)
 	return hull
 }
-func (this *AlgorithmHull_ConcaveHull) setSize_List(triList java.List) {
+func (this *AlgorithmHull_ConcaveHull) setSize_List(triList javaruntime.List) {
 	for jt0 := triList.Iterator(); jt0.HasNext(); {
 		var tri *AlgorithmHull_HullTri = AlgorithmHull_HullTri_fromAny(jt0.Next())
 		if this.criteriaType == AlgorithmHull_ConcaveHull_PARAM_EDGE_LENGTH {
@@ -182,14 +182,14 @@ func (this *AlgorithmHull_ConcaveHull) setSize_List(triList java.List) {
 		}
 	}
 }
-func (this *AlgorithmHull_ConcaveHull) computeHull_List(triList java.List) {
+func (this *AlgorithmHull_ConcaveHull) computeHull_List(triList javaruntime.List) {
 	this.computeHullBorder_List(triList)
 	if this.isHolesAllowed {
 		this.computeHullHoles_List(triList)
 	}
 }
-func (this *AlgorithmHull_ConcaveHull) computeHullBorder_List(triList java.List) {
-	var queue *java.PriorityQueue = this.createBorderQueue_List(triList)
+func (this *AlgorithmHull_ConcaveHull) computeHullBorder_List(triList javaruntime.List) {
+	var queue *javaruntime.PriorityQueue = this.createBorderQueue_List(triList)
 	for !queue.IsEmpty() {
 		var tri *AlgorithmHull_HullTri = AlgorithmHull_HullTri_fromAny(queue.Poll())
 		if this.isInHull_HullTri(tri) {
@@ -206,15 +206,15 @@ func (this *AlgorithmHull_ConcaveHull) computeHullBorder_List(triList java.List)
 		}
 	}
 }
-func (this *AlgorithmHull_ConcaveHull) createBorderQueue_List(triList java.List) *java.PriorityQueue {
-	var queue *java.PriorityQueue = java.PriorityQueue_new()
+func (this *AlgorithmHull_ConcaveHull) createBorderQueue_List(triList javaruntime.List) *javaruntime.PriorityQueue {
+	var queue *javaruntime.PriorityQueue = javaruntime.PriorityQueue_new()
 	for jt0 := triList.Iterator(); jt0.HasNext(); {
 		var tri *AlgorithmHull_HullTri = AlgorithmHull_HullTri_fromAny(jt0.Next())
 		this.addBorderTri_HullTri_PriorityQueue(tri, queue)
 	}
 	return queue
 }
-func (this *AlgorithmHull_ConcaveHull) addBorderTri_HullTri_PriorityQueue(tri *AlgorithmHull_HullTri, queue *java.PriorityQueue) {
+func (this *AlgorithmHull_ConcaveHull) addBorderTri_HullTri_PriorityQueue(tri *AlgorithmHull_HullTri, queue *javaruntime.PriorityQueue) {
 	if tri == nil {
 		return
 	}
@@ -234,8 +234,8 @@ func (this *AlgorithmHull_ConcaveHull) setSize_HullTri(tri *AlgorithmHull_HullTr
 func (this *AlgorithmHull_ConcaveHull) isInHull_HullTri(tri *AlgorithmHull_HullTri) bool {
 	return (tri.GetSize() < this.maxSizeInHull)
 }
-func (this *AlgorithmHull_ConcaveHull) computeHullHoles_List(triList java.List) {
-	var candidateHoles java.List = AlgorithmHull_ConcaveHull_findCandidateHoles(triList, this.maxSizeInHull)
+func (this *AlgorithmHull_ConcaveHull) computeHullHoles_List(triList javaruntime.List) {
+	var candidateHoles javaruntime.List = AlgorithmHull_ConcaveHull_findCandidateHoles(triList, this.maxSizeInHull)
 	for jt0 := candidateHoles.Iterator(); jt0.HasNext(); {
 		var tri *AlgorithmHull_HullTri = AlgorithmHull_HullTri_fromAny(jt0.Next())
 		if (tri.IsRemoved() || tri.IsBorder()) || tri.HasBoundaryTouch() {
@@ -244,8 +244,8 @@ func (this *AlgorithmHull_ConcaveHull) computeHullHoles_List(triList java.List) 
 		this.removeHole_List_HullTri(triList, tri)
 	}
 }
-func (this *AlgorithmHull_ConcaveHull) removeHole_List_HullTri(triList java.List, triHole *AlgorithmHull_HullTri) {
-	var queue *java.PriorityQueue = java.PriorityQueue_new()
+func (this *AlgorithmHull_ConcaveHull) removeHole_List_HullTri(triList javaruntime.List, triHole *AlgorithmHull_HullTri) {
+	var queue *javaruntime.PriorityQueue = javaruntime.PriorityQueue_new()
 	queue.Add_Object(TriangulateTri_Tri_toAny((*TriangulateTri_Tri)(unsafe.Pointer(triHole))))
 	for !queue.IsEmpty() {
 		var tri *AlgorithmHull_HullTri = AlgorithmHull_HullTri_fromAny(queue.Poll())
@@ -275,7 +275,7 @@ func (this *AlgorithmHull_ConcaveHull) isRemovableHole_HullTri(tri *AlgorithmHul
 	}
 	return (!tri.HasBoundaryTouch())
 }
-func (this *AlgorithmHull_ConcaveHull) toGeometry_List_GeometryFactory(triList java.List, geomFactory *Geom_GeometryFactory) *Geom_Geometry {
+func (this *AlgorithmHull_ConcaveHull) toGeometry_List_GeometryFactory(triList javaruntime.List, geomFactory *Geom_GeometryFactory) *Geom_Geometry {
 	if !this.isHolesAllowed {
 		return AlgorithmHull_HullTriangulation_traceBoundaryPolygon(triList, geomFactory)
 	}

@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"math"
 	"testing"
@@ -37,38 +37,38 @@ func Geomgraph_EdgeIntersectionTest_isInstance(o any) bool {
 	})
 	return ok
 }
-func Geomgraph_EdgeIntersectionTest_new(name *java.String) *Geomgraph_EdgeIntersectionTest {
+func Geomgraph_EdgeIntersectionTest_new(name *javaruntime.String) *Geomgraph_EdgeIntersectionTest {
 	this := &Geomgraph_EdgeIntersectionTest{}
 	this.JSetSelf(this)
 	this.Geomgraph_EdgeIntersectionTest_init(name)
 	return this
 }
-func (this *Geomgraph_EdgeIntersectionTest) Geomgraph_EdgeIntersectionTest_init(name *java.String) {
+func (this *Geomgraph_EdgeIntersectionTest) Geomgraph_EdgeIntersectionTest_init(name *javaruntime.String) {
 	this.TestCase.TestCase_init_String(name)
 }
 func (this *Geomgraph_EdgeIntersectionTest) TestEqualsValuesConsistentWithCompareTo() {
 	var ei *Geomgraph_EdgeIntersection = Geomgraph_EdgeIntersection_new(Geom_Coordinate_new_double_double(float64(int32(1)), float64(int32(2))), int32(3), float64(0.5))
 	var eiSame *Geomgraph_EdgeIntersection = Geomgraph_EdgeIntersection_new(Geom_Coordinate_new_double_double(float64(int32(1)), float64(int32(2))), int32(3), float64(0.5))
-	junit.TestCase_assertTrue_boolean((ei.CompareTo_Object(java.Ref(eiSame)) == int32(0)))
-	junit.TestCase_assertEquals_Object_Object(java.Ref(ei), java.Ref(eiSame))
+	junit.TestCase_assertTrue_boolean((ei.CompareTo_Object(javaruntime.Ref(eiSame)) == int32(0)))
+	junit.TestCase_assertEquals_Object_Object(javaruntime.Ref(ei), javaruntime.Ref(eiSame))
 }
 func (this *Geomgraph_EdgeIntersectionTest) TestEqualsHashCodeContract() {
 	var ei *Geomgraph_EdgeIntersection = Geomgraph_EdgeIntersection_new(Geom_Coordinate_new_double_double(float64(int32(1)), float64(int32(2))), int32(3), float64(0.5))
 	var eiSame *Geomgraph_EdgeIntersection = Geomgraph_EdgeIntersection_new(Geom_Coordinate_new_double_double(float64(int32(1)), float64(int32(2))), int32(3), float64(0.5))
 	junit.TestCase_assertEquals_int_int(ei.HashCode(), eiSame.HashCode())
-	var set java.Set = java.AnyTo[java.Set](java.Ref(java.HashSet_new()))
-	set.Add_Object(java.Ref(ei))
-	set.Add_Object(java.Ref(eiSame))
+	var set javaruntime.Set = javaruntime.AnyTo[javaruntime.Set](javaruntime.Ref(javaruntime.HashSet_new()))
+	set.Add_Object(javaruntime.Ref(ei))
+	set.Add_Object(javaruntime.Ref(eiSame))
 	junit.TestCase_assertEquals_int_int(int32(1), set.Size())
 }
 func (this *Geomgraph_EdgeIntersectionTest) TestEqualsHashCodeConsistentWithNaN() {
 	var zero *Geomgraph_EdgeIntersection = Geomgraph_EdgeIntersection_new(Geom_Coordinate_new_double_double(float64(int32(1)), float64(int32(2))), int32(0), float64(0.0))
 	var nan *Geomgraph_EdgeIntersection = Geomgraph_EdgeIntersection_new(Geom_Coordinate_new_double_double(float64(int32(1)), float64(int32(2))), int32(0), math.Float64frombits(0x7ff8000000000000))
 	var half *Geomgraph_EdgeIntersection = Geomgraph_EdgeIntersection_new(Geom_Coordinate_new_double_double(float64(int32(1)), float64(int32(2))), int32(0), float64(0.5))
-	junit.TestCase_assertFalse_boolean(zero.Equals_Object(java.Ref(nan)))
-	junit.TestCase_assertFalse_boolean(nan.Equals_Object(java.Ref(half)))
-	junit.TestCase_assertFalse_boolean(zero.Equals_Object(java.Ref(half)))
-	junit.TestCase_assertEquals_Object_Object(java.Ref(nan), java.Ref(Geomgraph_EdgeIntersection_new(Geom_Coordinate_new_double_double(float64(int32(1)), float64(int32(2))), int32(0), math.Float64frombits(0x7ff8000000000000))))
+	junit.TestCase_assertFalse_boolean(zero.Equals_Object(javaruntime.Ref(nan)))
+	junit.TestCase_assertFalse_boolean(nan.Equals_Object(javaruntime.Ref(half)))
+	junit.TestCase_assertFalse_boolean(zero.Equals_Object(javaruntime.Ref(half)))
+	junit.TestCase_assertEquals_Object_Object(javaruntime.Ref(nan), javaruntime.Ref(Geomgraph_EdgeIntersection_new(Geom_Coordinate_new_double_double(float64(int32(1)), float64(int32(2))), int32(0), math.Float64frombits(0x7ff8000000000000))))
 	junit.TestCase_assertEquals_int_int(nan.HashCode(), Geomgraph_EdgeIntersection_new(Geom_Coordinate_new_double_double(float64(int32(1)), float64(int32(2))), int32(0), math.Float64frombits(0x7ff8000000000000)).HashCode())
 }
 func TestGeomgraph_EdgeIntersectionTest_testEqualsHashCodeConsistentWithNaN(t *testing.T) {

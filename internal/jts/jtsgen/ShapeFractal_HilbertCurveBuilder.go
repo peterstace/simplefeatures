@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -47,7 +47,7 @@ func ShapeFractal_HilbertCurveBuilder_downcast(p *Shape_GeometricShapeBuilder) *
 		return nil
 	}
 	if p.jkind_ < 181 || p.jkind_ > 181 {
-		panic(java.ClassCastError(Shape_GeometricShapeBuilder_toAny(p), "org.locationtech.jts.shape.fractal.HilbertCurveBuilder"))
+		panic(javaruntime.ClassCastError(Shape_GeometricShapeBuilder_toAny(p), "org.locationtech.jts.shape.fractal.HilbertCurveBuilder"))
 	}
 	return (*ShapeFractal_HilbertCurveBuilder)(unsafe.Pointer(p))
 }

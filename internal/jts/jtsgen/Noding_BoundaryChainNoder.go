@@ -3,14 +3,14 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
 // org.locationtech.jts.noding.BoundaryChainNoder
 type Noding_BoundaryChainNoder struct {
 	jhash_    int32
-	chainList java.List
+	chainList javaruntime.List
 }
 
 func (this *Noding_BoundaryChainNoder) JClass_Noding_BoundaryChainNoder() *Noding_BoundaryChainNoder {
@@ -46,16 +46,16 @@ func Noding_BoundaryChainNoder_new() *Noding_BoundaryChainNoder {
 func (this *Noding_BoundaryChainNoder) Noding_BoundaryChainNoder_init() {
 
 }
-func Noding_BoundaryChainNoder_addSegments_Collection_HashSet_BoundaryChainMapArr(segStrings java.Collection, segSet *java.HashSet, boundaryChains []*Noding_BoundaryChainNoder_BoundaryChainMap) {
+func Noding_BoundaryChainNoder_addSegments_Collection_HashSet_BoundaryChainMapArr(segStrings javaruntime.Collection, segSet *javaruntime.HashSet, boundaryChains []*Noding_BoundaryChainNoder_BoundaryChainMap) {
 	var i int32 = int32(0)
 	for jt0 := segStrings.Iterator(); jt0.HasNext(); {
-		var ss Noding_SegmentString = java.AnyTo[Noding_SegmentString](jt0.Next())
+		var ss Noding_SegmentString = javaruntime.AnyTo[Noding_SegmentString](jt0.Next())
 		var chainMap *Noding_BoundaryChainNoder_BoundaryChainMap = Noding_BoundaryChainNoder_BoundaryChainMap_new(ss)
-		boundaryChains[java.PostInc(&i)] = chainMap
+		boundaryChains[javaruntime.PostInc(&i)] = chainMap
 		Noding_BoundaryChainNoder_addSegments_SegmentString_BoundaryChainMap_HashSet(ss, chainMap, segSet)
 	}
 }
-func Noding_BoundaryChainNoder_addSegments_SegmentString_BoundaryChainMap_HashSet(segString Noding_SegmentString, chainMap *Noding_BoundaryChainNoder_BoundaryChainMap, segSet *java.HashSet) {
+func Noding_BoundaryChainNoder_addSegments_SegmentString_BoundaryChainMap_HashSet(segString Noding_SegmentString, chainMap *Noding_BoundaryChainNoder_BoundaryChainMap, segSet *javaruntime.HashSet) {
 	{
 		var i int32 = int32(0)
 		for ; i < (segString.Size() - int32(1)); i++ {
@@ -70,36 +70,36 @@ func Noding_BoundaryChainNoder_addSegments_SegmentString_BoundaryChainMap_HashSe
 		}
 	}
 }
-func Noding_BoundaryChainNoder_markBoundarySegments(segSet *java.HashSet) {
+func Noding_BoundaryChainNoder_markBoundarySegments(segSet *javaruntime.HashSet) {
 	for jt0 := segSet.Iterator(); jt0.HasNext(); {
 		var seg *Noding_BoundaryChainNoder_Segment = Noding_BoundaryChainNoder_Segment_fromAny(jt0.Next())
 		seg.MarkBoundary()
 	}
 }
-func Noding_BoundaryChainNoder_extractChains(boundaryChains []*Noding_BoundaryChainNoder_BoundaryChainMap) java.List {
-	var chainList java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+func Noding_BoundaryChainNoder_extractChains(boundaryChains []*Noding_BoundaryChainNoder_BoundaryChainMap) javaruntime.List {
+	var chainList javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	for _, jv := range boundaryChains {
 		var chainMap *Noding_BoundaryChainNoder_BoundaryChainMap = jv
 		chainMap.CreateChains_List(chainList)
 	}
 	return chainList
 }
-func (this *Noding_BoundaryChainNoder) ComputeNodes_Collection(segStrings java.Collection) {
-	var boundarySegSet *java.HashSet = java.HashSet_new()
+func (this *Noding_BoundaryChainNoder) ComputeNodes_Collection(segStrings javaruntime.Collection) {
+	var boundarySegSet *javaruntime.HashSet = javaruntime.HashSet_new()
 	var boundaryChains []*Noding_BoundaryChainNoder_BoundaryChainMap = make([]*Noding_BoundaryChainNoder_BoundaryChainMap, segStrings.Size())
 	Noding_BoundaryChainNoder_addSegments_Collection_HashSet_BoundaryChainMapArr(segStrings, boundarySegSet, boundaryChains)
 	Noding_BoundaryChainNoder_markBoundarySegments(boundarySegSet)
 	this.chainList = Noding_BoundaryChainNoder_extractChains(boundaryChains)
-	var nodePts java.Set = this.findNodePts_List(this.chainList)
+	var nodePts javaruntime.Set = this.findNodePts_List(this.chainList)
 	if nodePts.Size() > int32(0) {
 		this.chainList = this.nodeChains_List_Set(this.chainList, nodePts)
 	}
 }
-func (this *Noding_BoundaryChainNoder) findNodePts_List(segStrings java.List) java.Set {
-	var interorVertices java.Set = java.AnyTo[java.Set](java.Ref(java.HashSet_new()))
-	var nodes java.Set = java.AnyTo[java.Set](java.Ref(java.HashSet_new()))
+func (this *Noding_BoundaryChainNoder) findNodePts_List(segStrings javaruntime.List) javaruntime.Set {
+	var interorVertices javaruntime.Set = javaruntime.AnyTo[javaruntime.Set](javaruntime.Ref(javaruntime.HashSet_new()))
+	var nodes javaruntime.Set = javaruntime.AnyTo[javaruntime.Set](javaruntime.Ref(javaruntime.HashSet_new()))
 	for jt0 := segStrings.Iterator(); jt0.HasNext(); {
-		var ss Noding_SegmentString = java.AnyTo[Noding_SegmentString](jt0.Next())
+		var ss Noding_SegmentString = javaruntime.AnyTo[Noding_SegmentString](jt0.Next())
 		nodes.Add_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(ss.GetCoordinate_int(int32(0))))))
 		nodes.Add_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(ss.GetCoordinate_int((ss.Size() - int32(1)))))))
 		{
@@ -115,15 +115,15 @@ func (this *Noding_BoundaryChainNoder) findNodePts_List(segStrings java.List) ja
 	}
 	return nodes
 }
-func (this *Noding_BoundaryChainNoder) nodeChains_List_Set(chains java.List, nodePts java.Set) java.List {
-	var nodedChains java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+func (this *Noding_BoundaryChainNoder) nodeChains_List_Set(chains javaruntime.List, nodePts javaruntime.Set) javaruntime.List {
+	var nodedChains javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	for jt0 := chains.Iterator(); jt0.HasNext(); {
-		var chain Noding_SegmentString = java.AnyTo[Noding_SegmentString](jt0.Next())
+		var chain Noding_SegmentString = javaruntime.AnyTo[Noding_SegmentString](jt0.Next())
 		this.nodeChain_SegmentString_Set_List(chain, nodePts, nodedChains)
 	}
 	return nodedChains
 }
-func (this *Noding_BoundaryChainNoder) nodeChain_SegmentString_Set_List(chain Noding_SegmentString, nodePts java.Set, nodedChains java.List) {
+func (this *Noding_BoundaryChainNoder) nodeChain_SegmentString_Set_List(chain Noding_SegmentString, nodePts javaruntime.Set, nodedChains javaruntime.List) {
 	var start int32 = int32(0)
 	for start < (chain.Size() - int32(1)) {
 		var end int32 = this.findNodeIndex_SegmentString_int_Set(chain, start, nodePts)
@@ -135,7 +135,7 @@ func (this *Noding_BoundaryChainNoder) nodeChain_SegmentString_Set_List(chain No
 		start = end
 	}
 }
-func (this *Noding_BoundaryChainNoder) findNodeIndex_SegmentString_int_Set(chain Noding_SegmentString, start int32, nodePts java.Set) int32 {
+func (this *Noding_BoundaryChainNoder) findNodeIndex_SegmentString_int_Set(chain Noding_SegmentString, start int32, nodePts javaruntime.Set) int32 {
 	{
 		var i int32 = (start + int32(1))
 		for ; i < chain.Size(); i++ {
@@ -146,8 +146,8 @@ func (this *Noding_BoundaryChainNoder) findNodeIndex_SegmentString_int_Set(chain
 	}
 	return (chain.Size() - int32(1))
 }
-func (this *Noding_BoundaryChainNoder) GetNodedSubstrings() java.Collection {
-	return java.AnyTo[java.Collection](this.chainList)
+func (this *Noding_BoundaryChainNoder) GetNodedSubstrings() javaruntime.Collection {
+	return javaruntime.AnyTo[javaruntime.Collection](this.chainList)
 }
 func (this *Noding_BoundaryChainNoder) JIface_Noding_Noder() {}
 
@@ -199,15 +199,15 @@ func Noding_BoundaryChainNoder_BoundaryChainMap_createChain(segString Noding_Seg
 	{
 		var i int32 = startIndex
 		for ; i < (endIndex + int32(1)); i++ {
-			pts[java.PostInc(&ipts)] = segString.GetCoordinate_int(i).Copy()
+			pts[javaruntime.PostInc(&ipts)] = segString.GetCoordinate_int(i).Copy()
 		}
 	}
-	return java.AnyTo[Noding_SegmentString](Noding_BasicSegmentString_toAny((*Noding_BasicSegmentString)(unsafe.Pointer(Noding_BasicSegmentString_new(pts, segString.GetData())))))
+	return javaruntime.AnyTo[Noding_SegmentString](Noding_BasicSegmentString_toAny((*Noding_BasicSegmentString)(unsafe.Pointer(Noding_BasicSegmentString_new(pts, segString.GetData())))))
 }
 func (this *Noding_BoundaryChainNoder_BoundaryChainMap) SetBoundarySegment_int(index int32) {
 	this.isBoundary[index] = true
 }
-func (this *Noding_BoundaryChainNoder_BoundaryChainMap) CreateChains_List(chainList java.List) {
+func (this *Noding_BoundaryChainNoder_BoundaryChainMap) CreateChains_List(chainList javaruntime.List) {
 	var endIndex int32 = int32(0)
 	for true {
 		var startIndex int32 = this.findChainStart_int(endIndex)
@@ -273,7 +273,7 @@ func Noding_BoundaryChainNoder_Segment_downcast(p *Geom_LineSegment) *Noding_Bou
 		return nil
 	}
 	if p.jkind_ < 85 || p.jkind_ > 85 {
-		panic(java.ClassCastError(Geom_LineSegment_toAny(p), "org.locationtech.jts.noding.BoundaryChainNoder$Segment"))
+		panic(javaruntime.ClassCastError(Geom_LineSegment_toAny(p), "org.locationtech.jts.noding.BoundaryChainNoder$Segment"))
 	}
 	return (*Noding_BoundaryChainNoder_Segment)(unsafe.Pointer(p))
 }

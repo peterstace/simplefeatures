@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.geomgraph.Label
@@ -172,8 +172,8 @@ func (this *Geomgraph_Label) ToLine_int(geomIndex int32) {
 		this.elt[geomIndex] = Geomgraph_TopologyLocation_new_int(this.elt[geomIndex].location[int32(0)])
 	}
 }
-func (this *Geomgraph_Label) ToString() *java.String {
-	var buf *java.StringBuffer = java.StringBuffer_new()
+func (this *Geomgraph_Label) ToString() *javaruntime.String {
+	var buf *javaruntime.StringBuffer = javaruntime.StringBuffer_new()
 	if this.elt[int32(0)] != nil {
 		buf.Append_String(jlit_160)
 		buf.Append_String(this.elt[int32(0)].ToString())

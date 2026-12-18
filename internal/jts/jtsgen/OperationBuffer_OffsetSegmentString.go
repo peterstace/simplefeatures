@@ -3,14 +3,14 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
 // org.locationtech.jts.operation.buffer.OffsetSegmentString
 type OperationBuffer_OffsetSegmentString struct {
 	jhash_                int32
-	ptList                *java.ArrayList
+	ptList                *javaruntime.ArrayList
 	precisionModel        *Geom_PrecisionModel
 	minimimVertexDistance float64
 }
@@ -52,7 +52,7 @@ func (this *OperationBuffer_OffsetSegmentString) OperationBuffer_OffsetSegmentSt
 	this.precisionModel = nil
 	this.minimimVertexDistance = float64(0.0)
 
-	this.ptList = java.ArrayList_new()
+	this.ptList = javaruntime.ArrayList_new()
 }
 func (this *OperationBuffer_OffsetSegmentString) SetPrecisionModel_PrecisionModel(precisionModel *Geom_PrecisionModel) {
 	this.precisionModel = precisionModel
@@ -110,10 +110,10 @@ func (this *OperationBuffer_OffsetSegmentString) CloseRing() {
 func (this *OperationBuffer_OffsetSegmentString) Reverse() {
 }
 func (this *OperationBuffer_OffsetSegmentString) GetCoordinates() []*Geom_Coordinate {
-	var coord []*Geom_Coordinate = java.AnyTo[[]*Geom_Coordinate](this.ptList.ToArray_ObjectArr(java.ArrRef(OperationBuffer_OffsetSegmentString_COORDINATE_ARRAY_TYPE)))
+	var coord []*Geom_Coordinate = javaruntime.AnyTo[[]*Geom_Coordinate](this.ptList.ToArray_ObjectArr(javaruntime.ArrRef(OperationBuffer_OffsetSegmentString_COORDINATE_ARRAY_TYPE)))
 	return coord
 }
-func (this *OperationBuffer_OffsetSegmentString) ToString() *java.String {
+func (this *OperationBuffer_OffsetSegmentString) ToString() *javaruntime.String {
 	var fact *Geom_GeometryFactory = Geom_GeometryFactory_new()
 	var line *Geom_LineString = fact.CreateLineString_CoordinateArr(this.GetCoordinates())
 	return line.ToString()

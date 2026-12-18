@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -46,7 +46,7 @@ func GeomPrep_PreparedPolygonCovers_downcast(p *GeomPrep_PreparedPolygonPredicat
 		return nil
 	}
 	if p.jkind_ < 37 || p.jkind_ > 37 {
-		panic(java.ClassCastError(GeomPrep_PreparedPolygonPredicate_toAny(p), "org.locationtech.jts.geom.prep.PreparedPolygonCovers"))
+		panic(javaruntime.ClassCastError(GeomPrep_PreparedPolygonPredicate_toAny(p), "org.locationtech.jts.geom.prep.PreparedPolygonCovers"))
 	}
 	return (*GeomPrep_PreparedPolygonCovers)(unsafe.Pointer(p))
 }

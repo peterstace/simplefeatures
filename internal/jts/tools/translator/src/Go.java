@@ -16,5 +16,5 @@ final class Go {
             "recover", "rune", "string", "true", "uint", "uint16", "uint32", "uint64", "uint8", "uintptr");
 
     /** Package names and identifiers that generated code relies on. */
-    static final Set<String> RESERVED_LOCALS = Set.of("java", "junit", "unsafe", "math", "testing", "this", "t");
+    static final Set<String> RESERVED_LOCALS = Set.of("javaruntime", "junit", "unsafe", "math", "testing", "this", "t");
 }

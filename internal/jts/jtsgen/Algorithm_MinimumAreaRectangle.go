@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -63,7 +63,7 @@ func Algorithm_MinimumAreaRectangle_getMinimumRectangle(geom *Geom_Geometry) *Ge
 func Algorithm_MinimumAreaRectangle_orientedDistance(seg *Geom_LineSegment, p *Geom_Coordinate, orient int32) float64 {
 	var dist float64 = seg.DistancePerpendicularOriented_Coordinate(p)
 	if orient == int32(0) {
-		return java.Math_abs_double(dist)
+		return javaruntime.Math_abs_double(dist)
 	}
 	return dist
 }
@@ -190,12 +190,12 @@ func (this *Algorithm_MinimumAreaRectangle) isFurtherOrEqual_double_double_int(d
 	{
 		switch orient {
 		case int32(0):
-			return (java.Math_abs_double(d1) >= java.Math_abs_double(d2))
+			return (javaruntime.Math_abs_double(d1) >= javaruntime.Math_abs_double(d2))
 		case int32(1):
 			return (d1 >= d2)
 		case int32(-1):
 			return (d1 <= d2)
 		}
 	}
-	panic(java.Ref(java.IllegalArgumentException_new_String(java.Concat(jlit_17, java.StrOfInt(int32(orient))))))
+	panic(javaruntime.Ref(javaruntime.IllegalArgumentException_new_String(javaruntime.Concat(jlit_17, javaruntime.StrOfInt(int32(orient))))))
 }

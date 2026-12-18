@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.operation.union.CascadedPolygonUnionTester
@@ -40,11 +40,11 @@ func OperationUnion_CascadedPolygonUnionTester_isInstance(o any) bool {
 
 const OperationUnion_CascadedPolygonUnionTester_MIN_SIMILARITY_MEAURE float64 = float64(0.999999)
 
-var OperationUnion_CascadedPolygonUnionTester_pm *Geom_PrecisionModel = java.StaticInit(func() *Geom_PrecisionModel { return Geom_PrecisionModel_new() })
-var OperationUnion_CascadedPolygonUnionTester_fact *Geom_GeometryFactory = java.StaticInit(func() *Geom_GeometryFactory {
+var OperationUnion_CascadedPolygonUnionTester_pm *Geom_PrecisionModel = javaruntime.StaticInit(func() *Geom_PrecisionModel { return Geom_PrecisionModel_new() })
+var OperationUnion_CascadedPolygonUnionTester_fact *Geom_GeometryFactory = javaruntime.StaticInit(func() *Geom_GeometryFactory {
 	return Geom_GeometryFactory_new_PrecisionModel_int(OperationUnion_CascadedPolygonUnionTester_pm, int32(0))
 })
-var OperationUnion_CascadedPolygonUnionTester_wktRdr *Io_WKTReader = java.StaticInit(func() *Io_WKTReader {
+var OperationUnion_CascadedPolygonUnionTester_wktRdr *Io_WKTReader = javaruntime.StaticInit(func() *Io_WKTReader {
 	return Io_WKTReader_new_GeometryFactory(OperationUnion_CascadedPolygonUnionTester_fact)
 })
 
@@ -57,7 +57,7 @@ func (this *OperationUnion_CascadedPolygonUnionTester) OperationUnion_CascadedPo
 	this.geomFact = Geom_GeometryFactory_new()
 
 }
-func (this *OperationUnion_CascadedPolygonUnionTester) Test_Collection_double(geoms java.Collection, minimumMeasure float64) bool {
+func (this *OperationUnion_CascadedPolygonUnionTester) Test_Collection_double(geoms javaruntime.Collection, minimumMeasure float64) bool {
 	var union1 *Geom_Geometry = this.UnionIterated_Collection(geoms)
 	var union2 *Geom_Geometry = this.UnionCascaded_Collection(geoms)
 	var areaMeasure float64 = (AlgorithmMatch_AreaSimilarityMeasure_new()).Measure_Geometry_Geometry(union1, union2)
@@ -65,11 +65,11 @@ func (this *OperationUnion_CascadedPolygonUnionTester) Test_Collection_double(ge
 	var overallMeasure float64 = AlgorithmMatch_SimilarityMeasureCombiner_combine(areaMeasure, hausMeasure)
 	return (overallMeasure > minimumMeasure)
 }
-func (this *OperationUnion_CascadedPolygonUnionTester) UnionIterated_Collection(geoms java.Collection) *Geom_Geometry {
+func (this *OperationUnion_CascadedPolygonUnionTester) UnionIterated_Collection(geoms javaruntime.Collection) *Geom_Geometry {
 	var unionAll *Geom_Geometry = nil
 	var count int32 = int32(0)
 	{
-		var i java.Iterator = geoms.Iterator()
+		var i javaruntime.Iterator = geoms.Iterator()
 		for i.HasNext() {
 			var geom *Geom_Geometry = Geom_Geometry_fromAny(i.Next())
 			if unionAll == nil {
@@ -79,12 +79,12 @@ func (this *OperationUnion_CascadedPolygonUnionTester) UnionIterated_Collection(
 			}
 			count++
 			if (count % int32(100)) == int32(0) {
-				java.System_out.Print_String(jlit_254)
+				javaruntime.System_out.Print_String(jlit_254)
 			}
 		}
 	}
 	return unionAll
 }
-func (this *OperationUnion_CascadedPolygonUnionTester) UnionCascaded_Collection(geoms java.Collection) *Geom_Geometry {
+func (this *OperationUnion_CascadedPolygonUnionTester) UnionCascaded_Collection(geoms javaruntime.Collection) *Geom_Geometry {
 	return OperationUnion_CascadedPolygonUnion_union_Collection(geoms)
 }

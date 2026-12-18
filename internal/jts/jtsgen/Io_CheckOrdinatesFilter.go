@@ -3,15 +3,15 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
 // org.locationtech.jts.io.CheckOrdinatesFilter
 type Io_CheckOrdinatesFilter struct {
 	jhash_             int32
-	checkOrdinateFlags *java.EnumSet
-	outputOrdinates    *java.EnumSet
+	checkOrdinateFlags *javaruntime.EnumSet
+	outputOrdinates    *javaruntime.EnumSet
 }
 
 func (this *Io_CheckOrdinatesFilter) JClass_Io_CheckOrdinatesFilter() *Io_CheckOrdinatesFilter {
@@ -39,25 +39,25 @@ func Io_CheckOrdinatesFilter_isInstance(o any) bool {
 	})
 	return ok
 }
-func Io_CheckOrdinatesFilter_new(checkOrdinateFlags *java.EnumSet) *Io_CheckOrdinatesFilter {
+func Io_CheckOrdinatesFilter_new(checkOrdinateFlags *javaruntime.EnumSet) *Io_CheckOrdinatesFilter {
 	this := &Io_CheckOrdinatesFilter{}
 	this.Io_CheckOrdinatesFilter_init(checkOrdinateFlags)
 	return this
 }
-func (this *Io_CheckOrdinatesFilter) Io_CheckOrdinatesFilter_init(checkOrdinateFlags *java.EnumSet) {
+func (this *Io_CheckOrdinatesFilter) Io_CheckOrdinatesFilter_init(checkOrdinateFlags *javaruntime.EnumSet) {
 
-	this.outputOrdinates = java.EnumSet_of_Enum_Enum((*java.Enum)(unsafe.Pointer(Io_Ordinate_X)), (*java.Enum)(unsafe.Pointer(Io_Ordinate_Y)))
+	this.outputOrdinates = javaruntime.EnumSet_of_Enum_Enum((*javaruntime.Enum)(unsafe.Pointer(Io_Ordinate_X)), (*javaruntime.Enum)(unsafe.Pointer(Io_Ordinate_Y)))
 	this.checkOrdinateFlags = checkOrdinateFlags
 }
 func (this *Io_CheckOrdinatesFilter) Filter_CoordinateSequence_int(seq Geom_CoordinateSequence, i int32) {
-	if this.checkOrdinateFlags.Contains_Object(java.Ref(Io_Ordinate_Z)) && (!this.outputOrdinates.Contains_Object(java.Ref(Io_Ordinate_Z))) {
-		if !java.Double_isNaN(seq.GetZ_int(i)) {
-			this.outputOrdinates.Add_Object(java.Ref(Io_Ordinate_Z))
+	if this.checkOrdinateFlags.Contains_Object(javaruntime.Ref(Io_Ordinate_Z)) && (!this.outputOrdinates.Contains_Object(javaruntime.Ref(Io_Ordinate_Z))) {
+		if !javaruntime.Double_isNaN(seq.GetZ_int(i)) {
+			this.outputOrdinates.Add_Object(javaruntime.Ref(Io_Ordinate_Z))
 		}
 	}
-	if this.checkOrdinateFlags.Contains_Object(java.Ref(Io_Ordinate_M)) && (!this.outputOrdinates.Contains_Object(java.Ref(Io_Ordinate_M))) {
-		if !java.Double_isNaN(seq.GetM_int(i)) {
-			this.outputOrdinates.Add_Object(java.Ref(Io_Ordinate_M))
+	if this.checkOrdinateFlags.Contains_Object(javaruntime.Ref(Io_Ordinate_M)) && (!this.outputOrdinates.Contains_Object(javaruntime.Ref(Io_Ordinate_M))) {
+		if !javaruntime.Double_isNaN(seq.GetM_int(i)) {
+			this.outputOrdinates.Add_Object(javaruntime.Ref(Io_Ordinate_M))
 		}
 	}
 }
@@ -65,9 +65,9 @@ func (this *Io_CheckOrdinatesFilter) IsGeometryChanged() bool {
 	return false
 }
 func (this *Io_CheckOrdinatesFilter) IsDone() bool {
-	return this.outputOrdinates.Equals_Object(java.Ref(this.checkOrdinateFlags))
+	return this.outputOrdinates.Equals_Object(javaruntime.Ref(this.checkOrdinateFlags))
 }
-func (this *Io_CheckOrdinatesFilter) GetOutputOrdinates() *java.EnumSet {
+func (this *Io_CheckOrdinatesFilter) GetOutputOrdinates() *javaruntime.EnumSet {
 	return this.outputOrdinates
 }
 func (this *Io_CheckOrdinatesFilter) JIface_Geom_CoordinateSequenceFilter() {}

@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -88,9 +88,9 @@ func (this *Geom_GeometryCollectionIterator) Next() any {
 		}
 	}
 	if this.index >= this.max {
-		panic(java.Ref(java.NoSuchElementException_new()))
+		panic(javaruntime.Ref(javaruntime.NoSuchElementException_new()))
 	}
-	var obj *Geom_Geometry = this.parent.GetGeometryN_int(java.PostInc(&this.index))
+	var obj *Geom_Geometry = this.parent.GetGeometryN_int(javaruntime.PostInc(&this.index))
 	if Geom_GeometryCollection_isKind((*Geom_Geometry)(unsafe.Pointer(obj))) {
 		this.subcollectionIterator = Geom_GeometryCollectionIterator_new((*Geom_Geometry)(unsafe.Pointer(Geom_GeometryCollection_downcast((*Geom_Geometry)(unsafe.Pointer(obj))))))
 		return this.subcollectionIterator.Next()
@@ -98,5 +98,5 @@ func (this *Geom_GeometryCollectionIterator) Next() any {
 	return Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(obj)))
 }
 func (this *Geom_GeometryCollectionIterator) Remove() {
-	panic(java.Ref(java.UnsupportedOperationException_new_String(java.ObjectImpl_GetClass(java.Ref(this)).GetName())))
+	panic(javaruntime.Ref(javaruntime.UnsupportedOperationException_new_String(javaruntime.ObjectImpl_GetClass(javaruntime.Ref(this)).GetName())))
 }

@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -13,13 +13,13 @@ type Geomgraph_EdgeRing struct {
 	jhash_          int32
 	startDe         *Geomgraph_DirectedEdge
 	maxNodeDegree   int32
-	edges           java.List
-	pts             java.List
+	edges           javaruntime.List
+	pts             javaruntime.List
 	label           *Geomgraph_Label
 	ring            *Geom_LinearRing
 	isHole          bool
 	shell           *Geomgraph_EdgeRing
-	holes           *java.ArrayList
+	holes           *javaruntime.ArrayList
 	geometryFactory *Geom_GeometryFactory
 }
 
@@ -44,7 +44,7 @@ func Geomgraph_EdgeRing_downcast(p *Geomgraph_EdgeRing) *Geomgraph_EdgeRing {
 		return nil
 	}
 	if p.jkind_ < 98 || p.jkind_ > 102 {
-		panic(java.ClassCastError(Geomgraph_EdgeRing_toAny(p), "org.locationtech.jts.geomgraph.EdgeRing"))
+		panic(javaruntime.ClassCastError(Geomgraph_EdgeRing_toAny(p), "org.locationtech.jts.geomgraph.EdgeRing"))
 	}
 	return (*Geomgraph_EdgeRing)(unsafe.Pointer(p))
 }
@@ -67,10 +67,10 @@ func Geomgraph_EdgeRing_toAny(p *Geomgraph_EdgeRing) any {
 }
 func (this *Geomgraph_EdgeRing) Geomgraph_EdgeRing_init(start *Geomgraph_DirectedEdge, geometryFactory *Geom_GeometryFactory) {
 	this.maxNodeDegree = int32(-1)
-	this.edges = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
-	this.pts = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	this.edges = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
+	this.pts = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	this.label = Geomgraph_Label_new_int(int32(-1))
-	this.holes = java.ArrayList_new()
+	this.holes = javaruntime.ArrayList_new()
 
 	this.geometryFactory = geometryFactory
 	this.ComputePoints_DirectedEdge(start)
@@ -131,7 +131,7 @@ func (this *Geomgraph_EdgeRing) ComputeRing() {
 	this.ring = this.geometryFactory.CreateLinearRing_CoordinateArr(coord)
 	this.isHole = Algorithm_Orientation_isCCW_CoordinateArr(this.ring.GetCoordinates_impl())
 }
-func (this *Geomgraph_EdgeRing) GetEdges() java.List {
+func (this *Geomgraph_EdgeRing) GetEdges() javaruntime.List {
 	return this.edges
 }
 func (this *Geomgraph_EdgeRing) ComputePoints_DirectedEdge(start *Geomgraph_DirectedEdge) {
@@ -140,10 +140,10 @@ func (this *Geomgraph_EdgeRing) ComputePoints_DirectedEdge(start *Geomgraph_Dire
 	var isFirstEdge bool = true
 	for jfirst := true; jfirst || (unsafe.Pointer(de) != unsafe.Pointer(this.startDe)); jfirst = false {
 		if de == nil {
-			panic(java.Ref(Geom_TopologyException_new_String(jlit_156)))
+			panic(javaruntime.Ref(Geom_TopologyException_new_String(jlit_156)))
 		}
 		if unsafe.Pointer(de.GetEdgeRing()) == unsafe.Pointer(this) {
-			panic(java.Ref(Geom_TopologyException_new_String(java.Concat(jlit_157, java.StrOfObject(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(de.GetCoordinate()))))))))
+			panic(javaruntime.Ref(Geom_TopologyException_new_String(javaruntime.Concat(jlit_157, javaruntime.StrOfObject(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(de.GetCoordinate()))))))))
 		}
 		this.edges.Add_Object(Geomgraph_EdgeEnd_toAny((*Geomgraph_EdgeEnd)(unsafe.Pointer(de))))
 		var label *Geomgraph_Label = de.GetLabel_impl()
@@ -231,7 +231,7 @@ func (this *Geomgraph_EdgeRing) ContainsPoint_Coordinate(p *Geom_Coordinate) boo
 		return false
 	}
 	{
-		var i java.Iterator = this.holes.Iterator()
+		var i javaruntime.Iterator = this.holes.Iterator()
 		for i.HasNext() {
 			var hole *Geomgraph_EdgeRing = Geomgraph_EdgeRing_fromAny(i.Next())
 			if hole.ContainsPoint_Coordinate(p) {
@@ -252,7 +252,7 @@ func (this *Geomgraph_EdgeRing) GetNext_DirectedEdge(a0 *Geomgraph_DirectedEdge)
 	case 102:
 		return (*OperationOverlay_MinimalEdgeRing)(unsafe.Pointer(this)).GetNext_DirectedEdge_impl(a0)
 	}
-	panic(java.AbstractMethodError("org.locationtech.jts.geomgraph.EdgeRing.GetNext_DirectedEdge"))
+	panic(javaruntime.AbstractMethodError("org.locationtech.jts.geomgraph.EdgeRing.GetNext_DirectedEdge"))
 }
 func (this *Geomgraph_EdgeRing) SetEdgeRing_DirectedEdge_EdgeRing(a0 *Geomgraph_DirectedEdge, a1 *Geomgraph_EdgeRing) {
 	switch this.jkind_ {
@@ -269,5 +269,5 @@ func (this *Geomgraph_EdgeRing) SetEdgeRing_DirectedEdge_EdgeRing(a0 *Geomgraph_
 		(*OperationOverlay_MinimalEdgeRing)(unsafe.Pointer(this)).SetEdgeRing_DirectedEdge_EdgeRing_impl(a0, a1)
 		return
 	}
-	panic(java.AbstractMethodError("org.locationtech.jts.geomgraph.EdgeRing.SetEdgeRing_DirectedEdge_EdgeRing"))
+	panic(javaruntime.AbstractMethodError("org.locationtech.jts.geomgraph.EdgeRing.SetEdgeRing_DirectedEdge_EdgeRing"))
 }

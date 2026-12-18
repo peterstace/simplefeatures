@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"math"
 	"sync"
 	"unsafe"
@@ -43,17 +43,21 @@ func IndexStrtree_STRtree_downcast(p *IndexStrtree_AbstractSTRtree) *IndexStrtre
 		return nil
 	}
 	if p.jkind_ < 135 || p.jkind_ > 136 {
-		panic(java.ClassCastError(IndexStrtree_AbstractSTRtree_toAny(p), "org.locationtech.jts.index.strtree.STRtree"))
+		panic(javaruntime.ClassCastError(IndexStrtree_AbstractSTRtree_toAny(p), "org.locationtech.jts.index.strtree.STRtree"))
 	}
 	return (*IndexStrtree_STRtree)(unsafe.Pointer(p))
 }
 
 const IndexStrtree_STRtree_serialVersionUID int64 = int64(259274702368956900)
 
-var IndexStrtree_STRtree_xComparator java.Comparator = java.StaticInit(func() java.Comparator { return java.AnyTo[java.Comparator](java.Ref(IndexStrtree_STRtree_1_new())) })
-var IndexStrtree_STRtree_yComparator java.Comparator = java.StaticInit(func() java.Comparator { return java.AnyTo[java.Comparator](java.Ref(IndexStrtree_STRtree_2_new())) })
-var IndexStrtree_STRtree_intersectsOp IndexStrtree_AbstractSTRtree_IntersectsOp = java.StaticInit(func() IndexStrtree_AbstractSTRtree_IntersectsOp {
-	return java.AnyTo[IndexStrtree_AbstractSTRtree_IntersectsOp](java.Ref(IndexStrtree_STRtree_3_new()))
+var IndexStrtree_STRtree_xComparator javaruntime.Comparator = javaruntime.StaticInit(func() javaruntime.Comparator {
+	return javaruntime.AnyTo[javaruntime.Comparator](javaruntime.Ref(IndexStrtree_STRtree_1_new()))
+})
+var IndexStrtree_STRtree_yComparator javaruntime.Comparator = javaruntime.StaticInit(func() javaruntime.Comparator {
+	return javaruntime.AnyTo[javaruntime.Comparator](javaruntime.Ref(IndexStrtree_STRtree_2_new()))
+})
+var IndexStrtree_STRtree_intersectsOp IndexStrtree_AbstractSTRtree_IntersectsOp = javaruntime.StaticInit(func() IndexStrtree_AbstractSTRtree_IntersectsOp {
+	return javaruntime.AnyTo[IndexStrtree_AbstractSTRtree_IntersectsOp](javaruntime.Ref(IndexStrtree_STRtree_3_new()))
 })
 
 const IndexStrtree_STRtree_DEFAULT_NODE_CAPACITY int32 = int32(10)
@@ -85,13 +89,13 @@ func IndexStrtree_STRtree_new_int_STRtreeNode(nodeCapacity int32, root *IndexStr
 func (this *IndexStrtree_STRtree) IndexStrtree_STRtree_init_int_STRtreeNode(nodeCapacity int32, root *IndexStrtree_STRtree_STRtreeNode) {
 	this.IndexStrtree_AbstractSTRtree.IndexStrtree_AbstractSTRtree_init_int_AbstractNode(nodeCapacity, (*IndexStrtree_AbstractNode)(unsafe.Pointer(root)))
 }
-func IndexStrtree_STRtree_new_int_ArrayList(nodeCapacity int32, itemBoundables *java.ArrayList) *IndexStrtree_STRtree {
+func IndexStrtree_STRtree_new_int_ArrayList(nodeCapacity int32, itemBoundables *javaruntime.ArrayList) *IndexStrtree_STRtree {
 	this := &IndexStrtree_STRtree{}
 	this.jkind_ = 135
 	this.IndexStrtree_STRtree_init_int_ArrayList(nodeCapacity, itemBoundables)
 	return this
 }
-func (this *IndexStrtree_STRtree) IndexStrtree_STRtree_init_int_ArrayList(nodeCapacity int32, itemBoundables *java.ArrayList) {
+func (this *IndexStrtree_STRtree) IndexStrtree_STRtree_init_int_ArrayList(nodeCapacity int32, itemBoundables *javaruntime.ArrayList) {
 	this.IndexStrtree_AbstractSTRtree.IndexStrtree_AbstractSTRtree_init_int_ArrayList(nodeCapacity, itemBoundables)
 }
 func IndexStrtree_STRtree_centreX(e *Geom_Envelope) float64 {
@@ -103,7 +107,7 @@ func IndexStrtree_STRtree_centreY(e *Geom_Envelope) float64 {
 func IndexStrtree_STRtree_avg(a float64, b float64) float64 {
 	return ((a + b) / float64(2.0))
 }
-func IndexStrtree_STRtree_getItems(kNearestNeighbors *java.PriorityQueue) []any {
+func IndexStrtree_STRtree_getItems(kNearestNeighbors *javaruntime.PriorityQueue) []any {
 	var items []any = make([]any, kNearestNeighbors.Size())
 	var count int32 = int32(0)
 	for !kNearestNeighbors.IsEmpty() {
@@ -113,39 +117,39 @@ func IndexStrtree_STRtree_getItems(kNearestNeighbors *java.PriorityQueue) []any 
 	}
 	return items
 }
-func (this *IndexStrtree_STRtree) CreateParentBoundables_List_int_impl(childBoundables java.List, newLevel int32) java.List {
+func (this *IndexStrtree_STRtree) CreateParentBoundables_List_int_impl(childBoundables javaruntime.List, newLevel int32) javaruntime.List {
 	Util_Assert_isTrue_boolean((!childBoundables.IsEmpty()))
-	var minLeafCount int32 = java.F2I(java.Math_ceil((float64(childBoundables.Size()) / float64(this.GetNodeCapacity()))))
-	var sortedChildBoundables *java.ArrayList = java.ArrayList_new_Collection(java.AnyTo[java.Collection](childBoundables))
-	java.Collections_sort_List_Comparator(java.AnyTo[java.List](java.Ref(sortedChildBoundables)), IndexStrtree_STRtree_xComparator)
-	var verticalSlices []java.List = this.VerticalSlices_List_int(java.AnyTo[java.List](java.Ref(sortedChildBoundables)), java.F2I(java.Math_ceil(java.Math_sqrt(float64(minLeafCount)))))
+	var minLeafCount int32 = javaruntime.F2I(javaruntime.Math_ceil((float64(childBoundables.Size()) / float64(this.GetNodeCapacity()))))
+	var sortedChildBoundables *javaruntime.ArrayList = javaruntime.ArrayList_new_Collection(javaruntime.AnyTo[javaruntime.Collection](childBoundables))
+	javaruntime.Collections_sort_List_Comparator(javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(sortedChildBoundables)), IndexStrtree_STRtree_xComparator)
+	var verticalSlices []javaruntime.List = this.VerticalSlices_List_int(javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(sortedChildBoundables)), javaruntime.F2I(javaruntime.Math_ceil(javaruntime.Math_sqrt(float64(minLeafCount)))))
 	return this.createParentBoundablesFromVerticalSlices_ListArr_int(verticalSlices, newLevel)
 }
-func (this *IndexStrtree_STRtree) createParentBoundablesFromVerticalSlices_ListArr_int(verticalSlices []java.List, newLevel int32) java.List {
+func (this *IndexStrtree_STRtree) createParentBoundablesFromVerticalSlices_ListArr_int(verticalSlices []javaruntime.List, newLevel int32) javaruntime.List {
 	Util_Assert_isTrue_boolean((int32(len(verticalSlices)) > int32(0)))
-	var parentBoundables java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	var parentBoundables javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	{
 		var i int32 = int32(0)
 		for ; i < int32(len(verticalSlices)); i++ {
-			parentBoundables.AddAll_Collection(java.AnyTo[java.Collection](this.CreateParentBoundablesFromVerticalSlice_List_int(verticalSlices[i], newLevel)))
+			parentBoundables.AddAll_Collection(javaruntime.AnyTo[javaruntime.Collection](this.CreateParentBoundablesFromVerticalSlice_List_int(verticalSlices[i], newLevel)))
 		}
 	}
 	return parentBoundables
 }
-func (this *IndexStrtree_STRtree) CreateParentBoundablesFromVerticalSlice_List_int_impl(childBoundables java.List, newLevel int32) java.List {
+func (this *IndexStrtree_STRtree) CreateParentBoundablesFromVerticalSlice_List_int_impl(childBoundables javaruntime.List, newLevel int32) javaruntime.List {
 	return this.IndexStrtree_AbstractSTRtree.CreateParentBoundables_List_int_impl(childBoundables, newLevel)
 }
-func (this *IndexStrtree_STRtree) VerticalSlices_List_int_impl(childBoundables java.List, sliceCount int32) []java.List {
-	var sliceCapacity int32 = java.F2I(java.Math_ceil((float64(childBoundables.Size()) / float64(sliceCount))))
-	var slices []java.List = make([]java.List, sliceCount)
-	var i java.Iterator = childBoundables.Iterator()
+func (this *IndexStrtree_STRtree) VerticalSlices_List_int_impl(childBoundables javaruntime.List, sliceCount int32) []javaruntime.List {
+	var sliceCapacity int32 = javaruntime.F2I(javaruntime.Math_ceil((float64(childBoundables.Size()) / float64(sliceCount))))
+	var slices []javaruntime.List = make([]javaruntime.List, sliceCount)
+	var i javaruntime.Iterator = childBoundables.Iterator()
 	{
 		var j int32 = int32(0)
 		for ; j < sliceCount; j++ {
-			slices[j] = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+			slices[j] = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 			var boundablesAddedToSlice int32 = int32(0)
 			for i.HasNext() && (boundablesAddedToSlice < sliceCapacity) {
-				var childBoundable IndexStrtree_Boundable = java.AnyTo[IndexStrtree_Boundable](i.Next())
+				var childBoundable IndexStrtree_Boundable = javaruntime.AnyTo[IndexStrtree_Boundable](i.Next())
 				slices[j].Add_Object(childBoundable)
 				boundablesAddedToSlice++
 			}
@@ -163,16 +167,16 @@ func (this *IndexStrtree_STRtree) Insert_Envelope_Object(itemEnv *Geom_Envelope,
 	if itemEnv.IsNull() {
 		return
 	}
-	this.IndexStrtree_AbstractSTRtree.Insert_Object_Object(java.Ref(itemEnv), item)
+	this.IndexStrtree_AbstractSTRtree.Insert_Object_Object(javaruntime.Ref(itemEnv), item)
 }
-func (this *IndexStrtree_STRtree) Query_Envelope(searchEnv *Geom_Envelope) java.List {
-	return this.IndexStrtree_AbstractSTRtree.Query_Object(java.Ref(searchEnv))
+func (this *IndexStrtree_STRtree) Query_Envelope(searchEnv *Geom_Envelope) javaruntime.List {
+	return this.IndexStrtree_AbstractSTRtree.Query_Object(javaruntime.Ref(searchEnv))
 }
 func (this *IndexStrtree_STRtree) Query_Envelope_ItemVisitor(searchEnv *Geom_Envelope, visitor Index_ItemVisitor) {
-	this.IndexStrtree_AbstractSTRtree.Query_Object_ItemVisitor(java.Ref(searchEnv), visitor)
+	this.IndexStrtree_AbstractSTRtree.Query_Object_ItemVisitor(javaruntime.Ref(searchEnv), visitor)
 }
 func (this *IndexStrtree_STRtree) Remove_Envelope_Object(itemEnv *Geom_Envelope, item any) bool {
-	return this.IndexStrtree_AbstractSTRtree.Remove_Object_Object(java.Ref(itemEnv), item)
+	return this.IndexStrtree_AbstractSTRtree.Remove_Object_Object(javaruntime.Ref(itemEnv), item)
 }
 func (this *IndexStrtree_STRtree) Size_impl() int32 {
 	return this.IndexStrtree_AbstractSTRtree.Size_impl()
@@ -180,36 +184,36 @@ func (this *IndexStrtree_STRtree) Size_impl() int32 {
 func (this *IndexStrtree_STRtree) Depth_impl() int32 {
 	return this.IndexStrtree_AbstractSTRtree.Depth_impl()
 }
-func (this *IndexStrtree_STRtree) GetComparator_impl() java.Comparator {
+func (this *IndexStrtree_STRtree) GetComparator_impl() javaruntime.Comparator {
 	return IndexStrtree_STRtree_yComparator
 }
 func (this *IndexStrtree_STRtree) NearestNeighbour_ItemDistance(itemDist IndexStrtree_ItemDistance) []any {
 	if this.IsEmpty() {
 		return nil
 	}
-	var bp *IndexStrtree_BoundablePair = IndexStrtree_BoundablePair_new(java.AnyTo[IndexStrtree_Boundable](IndexStrtree_AbstractNode_toAny((*IndexStrtree_AbstractNode)(unsafe.Pointer(this.GetRoot())))), java.AnyTo[IndexStrtree_Boundable](IndexStrtree_AbstractNode_toAny((*IndexStrtree_AbstractNode)(unsafe.Pointer(this.GetRoot())))), itemDist)
+	var bp *IndexStrtree_BoundablePair = IndexStrtree_BoundablePair_new(javaruntime.AnyTo[IndexStrtree_Boundable](IndexStrtree_AbstractNode_toAny((*IndexStrtree_AbstractNode)(unsafe.Pointer(this.GetRoot())))), javaruntime.AnyTo[IndexStrtree_Boundable](IndexStrtree_AbstractNode_toAny((*IndexStrtree_AbstractNode)(unsafe.Pointer(this.GetRoot())))), itemDist)
 	return this.nearestNeighbour_BoundablePair(bp)
 }
 func (this *IndexStrtree_STRtree) NearestNeighbour_Envelope_Object_ItemDistance(env *Geom_Envelope, item any, itemDist IndexStrtree_ItemDistance) any {
 	if this.IsEmpty() {
 		return nil
 	}
-	var bnd IndexStrtree_Boundable = java.AnyTo[IndexStrtree_Boundable](java.Ref(IndexStrtree_ItemBoundable_new(java.Ref(env), item)))
-	var bp *IndexStrtree_BoundablePair = IndexStrtree_BoundablePair_new(java.AnyTo[IndexStrtree_Boundable](IndexStrtree_AbstractNode_toAny((*IndexStrtree_AbstractNode)(unsafe.Pointer(this.GetRoot())))), bnd, itemDist)
+	var bnd IndexStrtree_Boundable = javaruntime.AnyTo[IndexStrtree_Boundable](javaruntime.Ref(IndexStrtree_ItemBoundable_new(javaruntime.Ref(env), item)))
+	var bp *IndexStrtree_BoundablePair = IndexStrtree_BoundablePair_new(javaruntime.AnyTo[IndexStrtree_Boundable](IndexStrtree_AbstractNode_toAny((*IndexStrtree_AbstractNode)(unsafe.Pointer(this.GetRoot())))), bnd, itemDist)
 	return this.nearestNeighbour_BoundablePair(bp)[int32(0)]
 }
 func (this *IndexStrtree_STRtree) NearestNeighbour_STRtree_ItemDistance(tree *IndexStrtree_STRtree, itemDist IndexStrtree_ItemDistance) []any {
 	if this.IsEmpty() || tree.IsEmpty() {
 		return nil
 	}
-	var bp *IndexStrtree_BoundablePair = IndexStrtree_BoundablePair_new(java.AnyTo[IndexStrtree_Boundable](IndexStrtree_AbstractNode_toAny((*IndexStrtree_AbstractNode)(unsafe.Pointer(this.GetRoot())))), java.AnyTo[IndexStrtree_Boundable](IndexStrtree_AbstractNode_toAny((*IndexStrtree_AbstractNode)(unsafe.Pointer(tree.GetRoot())))), itemDist)
+	var bp *IndexStrtree_BoundablePair = IndexStrtree_BoundablePair_new(javaruntime.AnyTo[IndexStrtree_Boundable](IndexStrtree_AbstractNode_toAny((*IndexStrtree_AbstractNode)(unsafe.Pointer(this.GetRoot())))), javaruntime.AnyTo[IndexStrtree_Boundable](IndexStrtree_AbstractNode_toAny((*IndexStrtree_AbstractNode)(unsafe.Pointer(tree.GetRoot())))), itemDist)
 	return this.nearestNeighbour_BoundablePair(bp)
 }
 func (this *IndexStrtree_STRtree) nearestNeighbour_BoundablePair(initBndPair *IndexStrtree_BoundablePair) []any {
 	var distanceLowerBound float64 = math.Inf(1)
 	var minPair *IndexStrtree_BoundablePair = nil
-	var priQ *java.PriorityQueue = java.PriorityQueue_new()
-	priQ.Add_Object(java.Ref(initBndPair))
+	var priQ *javaruntime.PriorityQueue = javaruntime.PriorityQueue_new()
+	priQ.Add_Object(javaruntime.Ref(initBndPair))
 	for (!priQ.IsEmpty()) && (distanceLowerBound > float64(0.0)) {
 		var bndPair *IndexStrtree_BoundablePair = IndexStrtree_BoundablePair_fromAny(priQ.Poll())
 		var pairDistance float64 = bndPair.GetDistance()
@@ -229,13 +233,13 @@ func (this *IndexStrtree_STRtree) nearestNeighbour_BoundablePair(initBndPair *In
 	return []any{(IndexStrtree_ItemBoundable_fromAny(minPair.GetBoundable_int(int32(0)))).GetItem(), (IndexStrtree_ItemBoundable_fromAny(minPair.GetBoundable_int(int32(1)))).GetItem()}
 }
 func (this *IndexStrtree_STRtree) IsWithinDistance_STRtree_ItemDistance_double(tree *IndexStrtree_STRtree, itemDist IndexStrtree_ItemDistance, maxDistance float64) bool {
-	var bp *IndexStrtree_BoundablePair = IndexStrtree_BoundablePair_new(java.AnyTo[IndexStrtree_Boundable](IndexStrtree_AbstractNode_toAny((*IndexStrtree_AbstractNode)(unsafe.Pointer(this.GetRoot())))), java.AnyTo[IndexStrtree_Boundable](IndexStrtree_AbstractNode_toAny((*IndexStrtree_AbstractNode)(unsafe.Pointer(tree.GetRoot())))), itemDist)
+	var bp *IndexStrtree_BoundablePair = IndexStrtree_BoundablePair_new(javaruntime.AnyTo[IndexStrtree_Boundable](IndexStrtree_AbstractNode_toAny((*IndexStrtree_AbstractNode)(unsafe.Pointer(this.GetRoot())))), javaruntime.AnyTo[IndexStrtree_Boundable](IndexStrtree_AbstractNode_toAny((*IndexStrtree_AbstractNode)(unsafe.Pointer(tree.GetRoot())))), itemDist)
 	return this.isWithinDistance_BoundablePair_double(bp, maxDistance)
 }
 func (this *IndexStrtree_STRtree) isWithinDistance_BoundablePair_double(initBndPair *IndexStrtree_BoundablePair, maxDistance float64) bool {
 	var distanceUpperBound float64 = math.Inf(1)
-	var priQ *java.PriorityQueue = java.PriorityQueue_new()
-	priQ.Add_Object(java.Ref(initBndPair))
+	var priQ *javaruntime.PriorityQueue = javaruntime.PriorityQueue_new()
+	priQ.Add_Object(javaruntime.Ref(initBndPair))
 	for !priQ.IsEmpty() {
 		var bndPair *IndexStrtree_BoundablePair = IndexStrtree_BoundablePair_fromAny(priQ.Poll())
 		var pairDistance float64 = bndPair.GetDistance()
@@ -260,8 +264,8 @@ func (this *IndexStrtree_STRtree) NearestNeighbour_Envelope_Object_ItemDistance_
 	if this.IsEmpty() {
 		return make([]any, int32(0))
 	}
-	var bnd IndexStrtree_Boundable = java.AnyTo[IndexStrtree_Boundable](java.Ref(IndexStrtree_ItemBoundable_new(java.Ref(env), item)))
-	var bp *IndexStrtree_BoundablePair = IndexStrtree_BoundablePair_new(java.AnyTo[IndexStrtree_Boundable](IndexStrtree_AbstractNode_toAny((*IndexStrtree_AbstractNode)(unsafe.Pointer(this.GetRoot())))), bnd, itemDist)
+	var bnd IndexStrtree_Boundable = javaruntime.AnyTo[IndexStrtree_Boundable](javaruntime.Ref(IndexStrtree_ItemBoundable_new(javaruntime.Ref(env), item)))
+	var bp *IndexStrtree_BoundablePair = IndexStrtree_BoundablePair_new(javaruntime.AnyTo[IndexStrtree_Boundable](IndexStrtree_AbstractNode_toAny((*IndexStrtree_AbstractNode)(unsafe.Pointer(this.GetRoot())))), bnd, itemDist)
 	return this.nearestNeighbourK_BoundablePair_int(bp, k)
 }
 func (this *IndexStrtree_STRtree) nearestNeighbourK_BoundablePair_int(initBndPair *IndexStrtree_BoundablePair, k int32) []any {
@@ -269,9 +273,9 @@ func (this *IndexStrtree_STRtree) nearestNeighbourK_BoundablePair_int(initBndPai
 }
 func (this *IndexStrtree_STRtree) nearestNeighbourK_BoundablePair_double_int(initBndPair *IndexStrtree_BoundablePair, maxDistance float64, k int32) []any {
 	var distanceLowerBound float64 = maxDistance
-	var priQ *java.PriorityQueue = java.PriorityQueue_new()
-	priQ.Add_Object(java.Ref(initBndPair))
-	var kNearestNeighbors *java.PriorityQueue = java.PriorityQueue_new()
+	var priQ *javaruntime.PriorityQueue = javaruntime.PriorityQueue_new()
+	priQ.Add_Object(javaruntime.Ref(initBndPair))
+	var kNearestNeighbors *javaruntime.PriorityQueue = javaruntime.PriorityQueue_new()
 	for (!priQ.IsEmpty()) && (distanceLowerBound >= float64(0.0)) {
 		var bndPair *IndexStrtree_BoundablePair = IndexStrtree_BoundablePair_fromAny(priQ.Poll())
 		var pairDistance float64 = bndPair.GetDistance()
@@ -280,12 +284,12 @@ func (this *IndexStrtree_STRtree) nearestNeighbourK_BoundablePair_double_int(ini
 		}
 		if bndPair.IsLeaves() {
 			if kNearestNeighbors.Size() < k {
-				kNearestNeighbors.Add_Object(java.Ref(bndPair))
+				kNearestNeighbors.Add_Object(javaruntime.Ref(bndPair))
 			} else {
 				var bp1 *IndexStrtree_BoundablePair = IndexStrtree_BoundablePair_fromAny(kNearestNeighbors.Peek())
 				if bp1.GetDistance() > pairDistance {
 					kNearestNeighbors.Poll()
-					kNearestNeighbors.Add_Object(java.Ref(bndPair))
+					kNearestNeighbors.Add_Object(javaruntime.Ref(bndPair))
 				}
 				var bp2 *IndexStrtree_BoundablePair = IndexStrtree_BoundablePair_fromAny(kNearestNeighbors.Peek())
 				distanceLowerBound = bp2.GetDistance()
@@ -296,14 +300,14 @@ func (this *IndexStrtree_STRtree) nearestNeighbourK_BoundablePair_double_int(ini
 	}
 	return IndexStrtree_STRtree_getItems(kNearestNeighbors)
 }
-func (this *IndexStrtree_STRtree) CreateParentBoundablesFromVerticalSlice_List_int(a0 java.List, a1 int32) java.List {
+func (this *IndexStrtree_STRtree) CreateParentBoundablesFromVerticalSlice_List_int(a0 javaruntime.List, a1 int32) javaruntime.List {
 	switch this.jkind_ {
 	case 136:
 		return (*TestjtsIndex_STRtreeDemo_TestTree)(unsafe.Pointer(this)).CreateParentBoundablesFromVerticalSlice_List_int_impl(a0, a1)
 	}
 	return this.CreateParentBoundablesFromVerticalSlice_List_int_impl(a0, a1)
 }
-func (this *IndexStrtree_STRtree) VerticalSlices_List_int(a0 java.List, a1 int32) []java.List {
+func (this *IndexStrtree_STRtree) VerticalSlices_List_int(a0 javaruntime.List, a1 int32) []javaruntime.List {
 	switch this.jkind_ {
 	case 136:
 		return (*TestjtsIndex_STRtreeDemo_TestTree)(unsafe.Pointer(this)).VerticalSlices_List_int_impl(a0, a1)
@@ -351,7 +355,7 @@ func IndexStrtree_STRtree_STRtreeNode_downcast(p *IndexStrtree_AbstractNode) *In
 		return nil
 	}
 	if p.jkind_ < 131 || p.jkind_ > 131 {
-		panic(java.ClassCastError(IndexStrtree_AbstractNode_toAny(p), "org.locationtech.jts.index.strtree.STRtree$STRtreeNode"))
+		panic(javaruntime.ClassCastError(IndexStrtree_AbstractNode_toAny(p), "org.locationtech.jts.index.strtree.STRtree$STRtreeNode"))
 	}
 	return (*IndexStrtree_STRtree_STRtreeNode)(unsafe.Pointer(p))
 }
@@ -367,9 +371,9 @@ func (this *IndexStrtree_STRtree_STRtreeNode) IndexStrtree_STRtree_STRtreeNode_i
 func (this *IndexStrtree_STRtree_STRtreeNode) ComputeBounds_impl() any {
 	var bounds *Geom_Envelope = nil
 	{
-		var i java.Iterator = this.GetChildBoundables().Iterator()
+		var i javaruntime.Iterator = this.GetChildBoundables().Iterator()
 		for i.HasNext() {
-			var childBoundable IndexStrtree_Boundable = java.AnyTo[IndexStrtree_Boundable](i.Next())
+			var childBoundable IndexStrtree_Boundable = javaruntime.AnyTo[IndexStrtree_Boundable](i.Next())
 			if bounds == nil {
 				bounds = Geom_Envelope_new_Envelope(Geom_Envelope_fromAny(childBoundable.GetBounds()))
 			} else {
@@ -377,7 +381,7 @@ func (this *IndexStrtree_STRtree_STRtreeNode) ComputeBounds_impl() any {
 			}
 		}
 	}
-	return java.Ref(bounds)
+	return javaruntime.Ref(bounds)
 }
 
 // org.locationtech.jts.index.strtree.STRtree$1
@@ -419,7 +423,7 @@ func (this *IndexStrtree_STRtree_1) IndexStrtree_STRtree_1_init() {
 
 }
 func (this *IndexStrtree_STRtree_1) Compare_Object_Object(o1 any, o2 any) int32 {
-	return IndexStrtree_AbstractSTRtree_compareDoubles(IndexStrtree_STRtree_centreX(Geom_Envelope_fromAny((java.AnyTo[IndexStrtree_Boundable](o1)).GetBounds())), IndexStrtree_STRtree_centreX(Geom_Envelope_fromAny((java.AnyTo[IndexStrtree_Boundable](o2)).GetBounds())))
+	return IndexStrtree_AbstractSTRtree_compareDoubles(IndexStrtree_STRtree_centreX(Geom_Envelope_fromAny((javaruntime.AnyTo[IndexStrtree_Boundable](o1)).GetBounds())), IndexStrtree_STRtree_centreX(Geom_Envelope_fromAny((javaruntime.AnyTo[IndexStrtree_Boundable](o2)).GetBounds())))
 }
 
 // org.locationtech.jts.index.strtree.STRtree$2
@@ -461,7 +465,7 @@ func (this *IndexStrtree_STRtree_2) IndexStrtree_STRtree_2_init() {
 
 }
 func (this *IndexStrtree_STRtree_2) Compare_Object_Object(o1 any, o2 any) int32 {
-	return IndexStrtree_AbstractSTRtree_compareDoubles(IndexStrtree_STRtree_centreY(Geom_Envelope_fromAny((java.AnyTo[IndexStrtree_Boundable](o1)).GetBounds())), IndexStrtree_STRtree_centreY(Geom_Envelope_fromAny((java.AnyTo[IndexStrtree_Boundable](o2)).GetBounds())))
+	return IndexStrtree_AbstractSTRtree_compareDoubles(IndexStrtree_STRtree_centreY(Geom_Envelope_fromAny((javaruntime.AnyTo[IndexStrtree_Boundable](o1)).GetBounds())), IndexStrtree_STRtree_centreY(Geom_Envelope_fromAny((javaruntime.AnyTo[IndexStrtree_Boundable](o2)).GetBounds())))
 }
 
 // org.locationtech.jts.index.strtree.STRtree$3

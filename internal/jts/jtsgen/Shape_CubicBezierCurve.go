@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -152,14 +152,14 @@ func Shape_CubicBezierCurve_controlPoints_CoordinateArr_boolean_double_double(co
 			var v1 *Geom_Coordinate = coords[i]
 			var v2 *Geom_Coordinate = coords[(i + int32(1))]
 			var interiorAng float64 = Algorithm_Angle_angleBetweenOriented(v0, v1, v2)
-			var orient float64 = java.Math_signum_double(interiorAng)
+			var orient float64 = javaruntime.Math_signum_double(interiorAng)
 			var angBisect float64 = Algorithm_Angle_bisector(v0, v1, v2)
 			var ang0 float64 = (angBisect - float64(orient*float64(1.5707963267948966)))
 			var ang1 float64 = (angBisect + float64(orient*float64(1.5707963267948966)))
 			var dist0 float64 = v1.Distance_Coordinate(v0)
 			var dist1 float64 = v1.Distance_Coordinate(v2)
-			var lenBase float64 = java.Math_min_double_double(dist0, dist1)
-			var intAngAbs float64 = java.Math_abs_double(interiorAng)
+			var lenBase float64 = javaruntime.Math_min_double_double(dist0, dist1)
+			var intAngAbs float64 = javaruntime.Math_abs_double(interiorAng)
 			var sharpnessFactor float64 = func() float64 {
 				if intAngAbs >= float64(1.5707963267948966) {
 					return float64(int32(1))
@@ -170,7 +170,7 @@ func Shape_CubicBezierCurve_controlPoints_CoordinateArr_boolean_double_double(co
 			var stretch0 float64 = float64(int32(1))
 			var stretch1 float64 = float64(int32(1))
 			if skew != float64(int32(0)) {
-				var stretch float64 = (java.Math_abs_double((dist0 - dist1)) / java.Math_max_double_double(dist0, dist1))
+				var stretch float64 = (javaruntime.Math_abs_double((dist0 - dist1)) / javaruntime.Math_max_double_double(dist0, dist1))
 				var skewIndex int32 = func() int32 {
 					if dist0 > dist1 {
 						return int32(0)
@@ -181,9 +181,9 @@ func Shape_CubicBezierCurve_controlPoints_CoordinateArr_boolean_double_double(co
 					skewIndex = (int32(1) - skewIndex)
 				}
 				if skewIndex == int32(0) {
-					stretch0 = (stretch0 + float64(java.Math_abs_double(skew)*stretch))
+					stretch0 = (stretch0 + float64(javaruntime.Math_abs_double(skew)*stretch))
 				} else {
-					stretch1 = (stretch1 + float64(java.Math_abs_double(skew)*stretch))
+					stretch1 = (stretch1 + float64(javaruntime.Math_abs_double(skew)*stretch))
 				}
 			}
 			var ctl0 *Geom_Coordinate = Algorithm_Angle_project(v1, ang0, float64(stretch0*len_))
@@ -234,7 +234,7 @@ func Shape_CubicBezierCurve_reflectPointInLine(p *Geom_Coordinate, p0 *Geom_Coor
 	return Geom_Coordinate_new_double_double(rx, ry)
 }
 func Shape_CubicBezierCurve_computeInterpolationParameters(n int32) [][]float64 {
-	var param [][]float64 = java.NewArray2[float64](n, int32(4))
+	var param [][]float64 = javaruntime.NewArray2[float64](n, int32(4))
 	{
 		var i int32 = int32(0)
 		for ; i < n; i++ {
@@ -251,12 +251,12 @@ func Shape_CubicBezierCurve_computeInterpolationParameters(n int32) [][]float64 
 func (this *Shape_CubicBezierCurve) GetResult() *Geom_Geometry {
 	this.bezierCurvePts = make([]*Geom_Coordinate, this.numVerticesPerSegment)
 	this.interpolationParam = Shape_CubicBezierCurve_computeInterpolationParameters(this.numVerticesPerSegment)
-	return GeomUtil_GeometryMapper_flatMap_Geometry_int_MapOp(this.inputGeom, int32(1), java.AnyTo[GeomUtil_GeometryMapper_MapOp](java.Ref(Shape_CubicBezierCurve_1_new(this))))
+	return GeomUtil_GeometryMapper_flatMap_Geometry_int_MapOp(this.inputGeom, int32(1), javaruntime.AnyTo[GeomUtil_GeometryMapper_MapOp](javaruntime.Ref(Shape_CubicBezierCurve_1_new(this))))
 }
 func (this *Shape_CubicBezierCurve) GetControlPoints() *Geom_Geometry {
 	this.bezierCurvePts = make([]*Geom_Coordinate, this.numVerticesPerSegment)
 	this.interpolationParam = Shape_CubicBezierCurve_computeInterpolationParameters(this.numVerticesPerSegment)
-	return GeomUtil_GeometryMapper_flatMap_Geometry_int_MapOp(this.inputGeom, int32(1), java.AnyTo[GeomUtil_GeometryMapper_MapOp](java.Ref(Shape_CubicBezierCurve_2_new(this))))
+	return GeomUtil_GeometryMapper_flatMap_Geometry_int_MapOp(this.inputGeom, int32(1), javaruntime.AnyTo[GeomUtil_GeometryMapper_MapOp](javaruntime.Ref(Shape_CubicBezierCurve_2_new(this))))
 }
 func (this *Shape_CubicBezierCurve) bezierLine_LineString(ls *Geom_LineString) *Geom_LineString {
 	if ls.GetNumPoints_impl() <= int32(2) {
@@ -305,9 +305,9 @@ func (this *Shape_CubicBezierCurve) bezierCurve_CoordinateArr_boolean(coords []*
 func (this *Shape_CubicBezierCurve) controlPoints_CoordinateArr_boolean(coords []*Geom_Coordinate, isRing bool) []*Geom_Coordinate {
 	if this.controlPoints != nil {
 		if this.controlPointIndex >= this.controlPoints.GetNumGeometries() {
-			panic(java.Ref(java.IllegalArgumentException_new_String(jlit_408)))
+			panic(javaruntime.Ref(javaruntime.IllegalArgumentException_new_String(jlit_408)))
 		}
-		var ctrlPtsGeom *Geom_Geometry = this.controlPoints.GetGeometryN_int(java.PostInc(&this.controlPointIndex))
+		var ctrlPtsGeom *Geom_Geometry = this.controlPoints.GetGeometryN_int(javaruntime.PostInc(&this.controlPointIndex))
 		var ctrlPts []*Geom_Coordinate = ctrlPtsGeom.GetCoordinates()
 		var expectedNum1 int32 = ((int32(2) * int32(len(coords))) - int32(2))
 		var expectedNum2 int32 = func() int32 {
@@ -317,7 +317,7 @@ func (this *Shape_CubicBezierCurve) controlPoints_CoordinateArr_boolean(coords [
 			return int32(len(coords))
 		}()
 		if (expectedNum1 != int32(len(ctrlPts))) && (expectedNum2 != int32(len(ctrlPts))) {
-			panic(java.Ref(java.IllegalArgumentException_new_String(java.String_format_String_ObjectArr(jlit_409, []any{any(int32((this.controlPointIndex - int32(1)))), any(int32(expectedNum1)), any(int32(expectedNum2)), any(int32(len(ctrlPts)))}))))
+			panic(javaruntime.Ref(javaruntime.IllegalArgumentException_new_String(javaruntime.String_format_String_ObjectArr(jlit_409, []any{any(int32((this.controlPointIndex - int32(1)))), any(int32(expectedNum1)), any(int32(expectedNum2)), any(int32(len(ctrlPts)))}))))
 		}
 		return ctrlPts
 	}

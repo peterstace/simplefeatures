@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"sync/atomic"
 	"unsafe"
 )
@@ -12,9 +12,9 @@ import (
 type OperationUnion_InputExtracter struct {
 	jhash_      int32
 	geomFactory atomic.Pointer[Geom_GeometryFactory]
-	polygons    java.List
-	lines       java.List
-	points      java.List
+	polygons    javaruntime.List
+	lines       javaruntime.List
+	points      javaruntime.List
 	dimension   int32
 }
 
@@ -50,13 +50,13 @@ func OperationUnion_InputExtracter_new() *OperationUnion_InputExtracter {
 }
 func (this *OperationUnion_InputExtracter) OperationUnion_InputExtracter_init() {
 	this.geomFactory.Store(nil)
-	this.polygons = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
-	this.lines = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
-	this.points = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	this.polygons = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
+	this.lines = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
+	this.points = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	this.dimension = int32(-1)
 
 }
-func OperationUnion_InputExtracter_extract_Collection(geoms java.Collection) *OperationUnion_InputExtracter {
+func OperationUnion_InputExtracter_extract_Collection(geoms javaruntime.Collection) *OperationUnion_InputExtracter {
 	var extracter *OperationUnion_InputExtracter = OperationUnion_InputExtracter_new()
 	extracter.add_Collection(geoms)
 	return extracter
@@ -75,7 +75,7 @@ func (this *OperationUnion_InputExtracter) GetDimension() int32 {
 func (this *OperationUnion_InputExtracter) GetFactory() *Geom_GeometryFactory {
 	return this.geomFactory.Load()
 }
-func (this *OperationUnion_InputExtracter) GetExtract_int(dim int32) java.List {
+func (this *OperationUnion_InputExtracter) GetExtract_int(dim int32) javaruntime.List {
 	{
 		switch dim {
 		case int32(0):
@@ -86,10 +86,10 @@ func (this *OperationUnion_InputExtracter) GetExtract_int(dim int32) java.List {
 			return this.polygons
 		}
 	}
-	Util_Assert_shouldNeverReachHere_String(java.Concat(jlit_78, java.StrOfInt(int32(dim))))
+	Util_Assert_shouldNeverReachHere_String(javaruntime.Concat(jlit_78, javaruntime.StrOfInt(int32(dim))))
 	return nil
 }
-func (this *OperationUnion_InputExtracter) add_Collection(geoms java.Collection) {
+func (this *OperationUnion_InputExtracter) add_Collection(geoms javaruntime.Collection) {
 	for jt0 := geoms.Iterator(); jt0.HasNext(); {
 		var geom *Geom_Geometry = Geom_Geometry_fromAny(jt0.Next())
 		this.add_Geometry(geom)
@@ -99,7 +99,7 @@ func (this *OperationUnion_InputExtracter) add_Geometry(geom *Geom_Geometry) {
 	if this.geomFactory.Load() == nil {
 		this.geomFactory.Store(geom.GetFactory())
 	}
-	geom.Apply_GeometryFilter(java.AnyTo[Geom_GeometryFilter](java.Ref(this)))
+	geom.Apply_GeometryFilter(javaruntime.AnyTo[Geom_GeometryFilter](javaruntime.Ref(this)))
 }
 func (this *OperationUnion_InputExtracter) Filter_Geometry(geom *Geom_Geometry) {
 	this.recordDimension_int(geom.GetDimension())
@@ -123,7 +123,7 @@ func (this *OperationUnion_InputExtracter) Filter_Geometry(geom *Geom_Geometry) 
 			}
 		}
 	}
-	Util_Assert_shouldNeverReachHere_String(java.Concat(jlit_391, geom.GetGeometryType()))
+	Util_Assert_shouldNeverReachHere_String(javaruntime.Concat(jlit_391, geom.GetGeometryType()))
 }
 func (this *OperationUnion_InputExtracter) recordDimension_int(dim int32) {
 	if dim > this.dimension {

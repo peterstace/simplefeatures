@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -45,7 +45,7 @@ func Generator_GeometryGenerator_downcast(p *Generator_GeometryGenerator) *Gener
 		return nil
 	}
 	if p.jkind_ < 16 || p.jkind_ > 21 {
-		panic(java.ClassCastError(Generator_GeometryGenerator_toAny(p), "org.locationtech.jts.generator.GeometryGenerator"))
+		panic(javaruntime.ClassCastError(Generator_GeometryGenerator_toAny(p), "org.locationtech.jts.generator.GeometryGenerator"))
 	}
 	return (*Generator_GeometryGenerator)(unsafe.Pointer(p))
 }
@@ -117,7 +117,7 @@ func (this *Generator_GeometryGenerator) GetDimensions() int32 {
 }
 func (this *Generator_GeometryGenerator) SetDimensions_int_impl(dimensions int32) {
 	this.dimensions = dimensions
-	panic(java.Ref(java.RuntimeException_new_String(jlit_1549)))
+	panic(javaruntime.Ref(javaruntime.RuntimeException_new_String(jlit_1549)))
 }
 func (this *Generator_GeometryGenerator) GetGeometryFactory() *Geom_GeometryFactory {
 	return this.geometryFactory
@@ -138,7 +138,7 @@ func (this *Generator_GeometryGenerator) Create() *Geom_Geometry {
 	case 21:
 		return (*Generator_PolygonGenerator)(unsafe.Pointer(this)).Create_impl()
 	}
-	panic(java.AbstractMethodError("org.locationtech.jts.generator.GeometryGenerator.Create"))
+	panic(javaruntime.AbstractMethodError("org.locationtech.jts.generator.GeometryGenerator.Create"))
 }
 func (this *Generator_GeometryGenerator) SetBoundingBox_Envelope(a0 *Geom_Envelope) {
 	switch this.jkind_ {

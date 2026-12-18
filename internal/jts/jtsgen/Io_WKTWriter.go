@@ -3,20 +3,20 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
 // org.locationtech.jts.io.WKTWriter
 type Io_WKTWriter struct {
 	jhash_          int32
-	outputOrdinates *java.EnumSet
+	outputOrdinates *javaruntime.EnumSet
 	outputDimension int32
 	precisionModel  *Geom_PrecisionModel
 	ordinateFormat  *Io_OrdinateFormat
 	isFormatted     bool
 	coordsPerLine   int32
-	indentTabStr    *java.String
+	indentTabStr    *javaruntime.String
 }
 
 func (this *Io_WKTWriter) JClass_Io_WKTWriter() *Io_WKTWriter { return this }
@@ -68,21 +68,21 @@ func (this *Io_WKTWriter) Io_WKTWriter_init_int(outputDimension int32) {
 	this.SetTab_int(int32(2))
 	this.outputDimension = outputDimension
 	if (outputDimension < int32(2)) || (outputDimension > int32(4)) {
-		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_231)))
+		panic(javaruntime.Ref(javaruntime.IllegalArgumentException_new_String(jlit_231)))
 	}
-	this.outputOrdinates = java.EnumSet_of_Enum_Enum((*java.Enum)(unsafe.Pointer(Io_Ordinate_X)), (*java.Enum)(unsafe.Pointer(Io_Ordinate_Y)))
+	this.outputOrdinates = javaruntime.EnumSet_of_Enum_Enum((*javaruntime.Enum)(unsafe.Pointer(Io_Ordinate_X)), (*javaruntime.Enum)(unsafe.Pointer(Io_Ordinate_Y)))
 	if outputDimension > int32(2) {
-		this.outputOrdinates.Add_Object(java.Ref(Io_Ordinate_Z))
+		this.outputOrdinates.Add_Object(javaruntime.Ref(Io_Ordinate_Z))
 	}
 	if outputDimension > int32(3) {
-		this.outputOrdinates.Add_Object(java.Ref(Io_Ordinate_M))
+		this.outputOrdinates.Add_Object(javaruntime.Ref(Io_Ordinate_M))
 	}
 }
-func Io_WKTWriter_toPoint(p0 *Geom_Coordinate) *java.String {
-	return java.Concat(jlit_232, Io_WKTWriter_format_Coordinate(p0), jlit_104)
+func Io_WKTWriter_toPoint(p0 *Geom_Coordinate) *javaruntime.String {
+	return javaruntime.Concat(jlit_232, Io_WKTWriter_format_Coordinate(p0), jlit_104)
 }
-func Io_WKTWriter_toLineString_CoordinateSequence(seq Geom_CoordinateSequence) *java.String {
-	var buf *java.StringBuilder = java.StringBuilder_new()
+func Io_WKTWriter_toLineString_CoordinateSequence(seq Geom_CoordinateSequence) *javaruntime.String {
+	var buf *javaruntime.StringBuilder = javaruntime.StringBuilder_new()
 	buf.Append_String(jlit_206)
 	buf.Append_String(jlit_2)
 	if seq.Size() == int32(0) {
@@ -102,8 +102,8 @@ func Io_WKTWriter_toLineString_CoordinateSequence(seq Geom_CoordinateSequence) *
 	}
 	return buf.ToString()
 }
-func Io_WKTWriter_toLineString_CoordinateArr(coord []*Geom_Coordinate) *java.String {
-	var buf *java.StringBuilder = java.StringBuilder_new()
+func Io_WKTWriter_toLineString_CoordinateArr(coord []*Geom_Coordinate) *javaruntime.String {
+	var buf *javaruntime.StringBuilder = javaruntime.StringBuilder_new()
 	buf.Append_String(jlit_206)
 	buf.Append_String(jlit_2)
 	if int32(len(coord)) == int32(0) {
@@ -123,20 +123,20 @@ func Io_WKTWriter_toLineString_CoordinateArr(coord []*Geom_Coordinate) *java.Str
 	}
 	return buf.ToString()
 }
-func Io_WKTWriter_toLineString_Coordinate_Coordinate(p0 *Geom_Coordinate, p1 *Geom_Coordinate) *java.String {
-	return java.Concat(jlit_233, Io_WKTWriter_format_Coordinate(p0), jlit_47, Io_WKTWriter_format_Coordinate(p1), jlit_104)
+func Io_WKTWriter_toLineString_Coordinate_Coordinate(p0 *Geom_Coordinate, p1 *Geom_Coordinate) *javaruntime.String {
+	return javaruntime.Concat(jlit_233, Io_WKTWriter_format_Coordinate(p0), jlit_47, Io_WKTWriter_format_Coordinate(p1), jlit_104)
 }
-func Io_WKTWriter_format_Coordinate(p *Geom_Coordinate) *java.String {
+func Io_WKTWriter_format_Coordinate(p *Geom_Coordinate) *javaruntime.String {
 	return Io_WKTWriter_format_double_double(p.x, p.y)
 }
-func Io_WKTWriter_format_double_double(x float64, y float64) *java.String {
-	return java.Concat(Io_OrdinateFormat_DEFAULT.Format_double(x), jlit_2, Io_OrdinateFormat_DEFAULT.Format_double(y))
+func Io_WKTWriter_format_double_double(x float64, y float64) *javaruntime.String {
+	return javaruntime.Concat(Io_OrdinateFormat_DEFAULT.Format_double(x), jlit_2, Io_OrdinateFormat_DEFAULT.Format_double(y))
 }
 func Io_WKTWriter_createFormatter(precisionModel *Geom_PrecisionModel) *Io_OrdinateFormat {
 	return Io_OrdinateFormat_create(precisionModel.GetMaximumSignificantDigits())
 }
-func Io_WKTWriter_stringOfChar(ch uint16, count int32) *java.String {
-	var buf *java.StringBuilder = java.StringBuilder_new_int(count)
+func Io_WKTWriter_stringOfChar(ch uint16, count int32) *javaruntime.String {
+	var buf *javaruntime.StringBuilder = javaruntime.StringBuilder_new_int(count)
 	{
 		var i int32 = int32(0)
 		for ; i < count; i++ {
@@ -145,7 +145,7 @@ func Io_WKTWriter_stringOfChar(ch uint16, count int32) *java.String {
 	}
 	return buf.ToString()
 }
-func Io_WKTWriter_writeNumber(d float64, formatter *Io_OrdinateFormat) *java.String {
+func Io_WKTWriter_writeNumber(d float64, formatter *Io_OrdinateFormat) *javaruntime.String {
 	return formatter.Format_double(d)
 }
 func (this *Io_WKTWriter) SetFormatted_boolean(isFormatted bool) {
@@ -156,50 +156,50 @@ func (this *Io_WKTWriter) SetMaxCoordinatesPerLine_int(coordsPerLine int32) {
 }
 func (this *Io_WKTWriter) SetTab_int(size int32) {
 	if size <= int32(0) {
-		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_234)))
+		panic(javaruntime.Ref(javaruntime.IllegalArgumentException_new_String(jlit_234)))
 	}
 	this.indentTabStr = Io_WKTWriter_stringOfChar(uint16(32), size)
 }
-func (this *Io_WKTWriter) SetOutputOrdinates_EnumSet(outputOrdinates *java.EnumSet) {
-	this.outputOrdinates.Remove_Object(java.Ref(Io_Ordinate_Z))
-	this.outputOrdinates.Remove_Object(java.Ref(Io_Ordinate_M))
+func (this *Io_WKTWriter) SetOutputOrdinates_EnumSet(outputOrdinates *javaruntime.EnumSet) {
+	this.outputOrdinates.Remove_Object(javaruntime.Ref(Io_Ordinate_Z))
+	this.outputOrdinates.Remove_Object(javaruntime.Ref(Io_Ordinate_M))
 	if this.outputDimension == int32(3) {
-		if outputOrdinates.Contains_Object(java.Ref(Io_Ordinate_Z)) {
-			this.outputOrdinates.Add_Object(java.Ref(Io_Ordinate_Z))
+		if outputOrdinates.Contains_Object(javaruntime.Ref(Io_Ordinate_Z)) {
+			this.outputOrdinates.Add_Object(javaruntime.Ref(Io_Ordinate_Z))
 		} else {
-			if outputOrdinates.Contains_Object(java.Ref(Io_Ordinate_M)) {
-				this.outputOrdinates.Add_Object(java.Ref(Io_Ordinate_M))
+			if outputOrdinates.Contains_Object(javaruntime.Ref(Io_Ordinate_M)) {
+				this.outputOrdinates.Add_Object(javaruntime.Ref(Io_Ordinate_M))
 			}
 		}
 	}
 	if this.outputDimension == int32(4) {
-		if outputOrdinates.Contains_Object(java.Ref(Io_Ordinate_Z)) {
-			this.outputOrdinates.Add_Object(java.Ref(Io_Ordinate_Z))
+		if outputOrdinates.Contains_Object(javaruntime.Ref(Io_Ordinate_Z)) {
+			this.outputOrdinates.Add_Object(javaruntime.Ref(Io_Ordinate_Z))
 		}
-		if outputOrdinates.Contains_Object(java.Ref(Io_Ordinate_M)) {
-			this.outputOrdinates.Add_Object(java.Ref(Io_Ordinate_M))
+		if outputOrdinates.Contains_Object(javaruntime.Ref(Io_Ordinate_M)) {
+			this.outputOrdinates.Add_Object(javaruntime.Ref(Io_Ordinate_M))
 		}
 	}
 }
-func (this *Io_WKTWriter) GetOutputOrdinates() *java.EnumSet {
+func (this *Io_WKTWriter) GetOutputOrdinates() *javaruntime.EnumSet {
 	return this.outputOrdinates
 }
 func (this *Io_WKTWriter) SetPrecisionModel_PrecisionModel(precisionModel *Geom_PrecisionModel) {
 	this.precisionModel = precisionModel
 	this.ordinateFormat = Io_OrdinateFormat_create(precisionModel.GetMaximumSignificantDigits())
 }
-func (this *Io_WKTWriter) Write_Geometry(geometry *Geom_Geometry) *java.String {
-	var jret *java.String
+func (this *Io_WKTWriter) Write_Geometry(geometry *Geom_Geometry) *javaruntime.String {
+	var jret *javaruntime.String
 	_ = jret
-	var sw *java.Writer = (*java.Writer)(unsafe.Pointer(java.StringWriter_new()))
-	java.Try(func() int {
+	var sw *javaruntime.Writer = (*javaruntime.Writer)(unsafe.Pointer(javaruntime.StringWriter_new()))
+	javaruntime.Try(func() int {
 		{
 			this.writeFormatted_Geometry_boolean_Writer(geometry, false, sw)
 		}
 		return 0
 	}, func(jex any) (int, bool) {
-		if java.IOException_isInstance(jex) {
-			var ex *java.IOException = java.IOException_fromAny(jex)
+		if javaruntime.IOException_isInstance(jex) {
+			var ex *javaruntime.IOException = javaruntime.IOException_fromAny(jex)
 			_ = ex
 			{
 				Util_Assert_shouldNeverReachHere()
@@ -210,21 +210,21 @@ func (this *Io_WKTWriter) Write_Geometry(geometry *Geom_Geometry) *java.String {
 	}, nil)
 	return sw.ToString()
 }
-func (this *Io_WKTWriter) Write_Geometry_Writer(geometry *Geom_Geometry, writer *java.Writer) {
+func (this *Io_WKTWriter) Write_Geometry_Writer(geometry *Geom_Geometry, writer *javaruntime.Writer) {
 	this.writeFormatted_Geometry_boolean_Writer(geometry, this.isFormatted, writer)
 }
-func (this *Io_WKTWriter) WriteFormatted_Geometry(geometry *Geom_Geometry) *java.String {
-	var jret *java.String
+func (this *Io_WKTWriter) WriteFormatted_Geometry(geometry *Geom_Geometry) *javaruntime.String {
+	var jret *javaruntime.String
 	_ = jret
-	var sw *java.Writer = (*java.Writer)(unsafe.Pointer(java.StringWriter_new()))
-	java.Try(func() int {
+	var sw *javaruntime.Writer = (*javaruntime.Writer)(unsafe.Pointer(javaruntime.StringWriter_new()))
+	javaruntime.Try(func() int {
 		{
 			this.writeFormatted_Geometry_boolean_Writer(geometry, true, sw)
 		}
 		return 0
 	}, func(jex any) (int, bool) {
-		if java.IOException_isInstance(jex) {
-			var ex *java.IOException = java.IOException_fromAny(jex)
+		if javaruntime.IOException_isInstance(jex) {
+			var ex *javaruntime.IOException = javaruntime.IOException_fromAny(jex)
 			_ = ex
 			{
 				Util_Assert_shouldNeverReachHere()
@@ -235,10 +235,10 @@ func (this *Io_WKTWriter) WriteFormatted_Geometry(geometry *Geom_Geometry) *java
 	}, nil)
 	return sw.ToString()
 }
-func (this *Io_WKTWriter) WriteFormatted_Geometry_Writer(geometry *Geom_Geometry, writer *java.Writer) {
+func (this *Io_WKTWriter) WriteFormatted_Geometry_Writer(geometry *Geom_Geometry, writer *javaruntime.Writer) {
 	this.writeFormatted_Geometry_boolean_Writer(geometry, true, writer)
 }
-func (this *Io_WKTWriter) writeFormatted_Geometry_boolean_Writer(geometry *Geom_Geometry, useFormatting bool, writer *java.Writer) {
+func (this *Io_WKTWriter) writeFormatted_Geometry_boolean_Writer(geometry *Geom_Geometry, useFormatting bool, writer *javaruntime.Writer) {
 	var formatter *Io_OrdinateFormat = this.getFormatter_Geometry(geometry)
 	this.appendGeometryTaggedText_Geometry_boolean_Writer_OrdinateFormat(geometry, useFormatting, writer, formatter)
 }
@@ -250,12 +250,12 @@ func (this *Io_WKTWriter) getFormatter_Geometry(geometry *Geom_Geometry) *Io_Ord
 	var formatter *Io_OrdinateFormat = Io_WKTWriter_createFormatter(pm)
 	return formatter
 }
-func (this *Io_WKTWriter) appendGeometryTaggedText_Geometry_boolean_Writer_OrdinateFormat(geometry *Geom_Geometry, useFormatting bool, writer *java.Writer, formatter *Io_OrdinateFormat) {
+func (this *Io_WKTWriter) appendGeometryTaggedText_Geometry_boolean_Writer_OrdinateFormat(geometry *Geom_Geometry, useFormatting bool, writer *javaruntime.Writer, formatter *Io_OrdinateFormat) {
 	var cof *Io_CheckOrdinatesFilter = Io_CheckOrdinatesFilter_new(this.outputOrdinates)
-	geometry.Apply_CoordinateSequenceFilter(java.AnyTo[Geom_CoordinateSequenceFilter](java.Ref(cof)))
+	geometry.Apply_CoordinateSequenceFilter(javaruntime.AnyTo[Geom_CoordinateSequenceFilter](javaruntime.Ref(cof)))
 	this.appendGeometryTaggedText_Geometry_EnumSet_boolean_int_Writer_OrdinateFormat(geometry, cof.GetOutputOrdinates(), useFormatting, int32(0), writer, formatter)
 }
-func (this *Io_WKTWriter) appendGeometryTaggedText_Geometry_EnumSet_boolean_int_Writer_OrdinateFormat(geometry *Geom_Geometry, outputOrdinates *java.EnumSet, useFormatting bool, level int32, writer *java.Writer, formatter *Io_OrdinateFormat) {
+func (this *Io_WKTWriter) appendGeometryTaggedText_Geometry_EnumSet_boolean_int_Writer_OrdinateFormat(geometry *Geom_Geometry, outputOrdinates *javaruntime.EnumSet, useFormatting bool, level int32, writer *javaruntime.Writer, formatter *Io_OrdinateFormat) {
 	this.indent_boolean_int_Writer(useFormatting, level, writer)
 	if Geom_Point_isKind((*Geom_Geometry)(unsafe.Pointer(geometry))) {
 		this.appendPointTaggedText_Point_EnumSet_boolean_int_Writer_OrdinateFormat(Geom_Point_downcast((*Geom_Geometry)(unsafe.Pointer(geometry))), outputOrdinates, useFormatting, level, writer, formatter)
@@ -281,7 +281,7 @@ func (this *Io_WKTWriter) appendGeometryTaggedText_Geometry_EnumSet_boolean_int_
 								if Geom_GeometryCollection_isKind((*Geom_Geometry)(unsafe.Pointer(geometry))) {
 									this.appendGeometryCollectionTaggedText_GeometryCollection_EnumSet_boolean_int_Writer_OrdinateFormat(Geom_GeometryCollection_downcast((*Geom_Geometry)(unsafe.Pointer(geometry))), outputOrdinates, useFormatting, level, writer, formatter)
 								} else {
-									Util_Assert_shouldNeverReachHere_String(java.Concat(jlit_235, java.StrOfObject(java.Ref(java.ObjectImpl_GetClass(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(geometry))))))))
+									Util_Assert_shouldNeverReachHere_String(javaruntime.Concat(jlit_235, javaruntime.StrOfObject(javaruntime.Ref(javaruntime.ObjectImpl_GetClass(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(geometry))))))))
 								}
 							}
 						}
@@ -291,74 +291,74 @@ func (this *Io_WKTWriter) appendGeometryTaggedText_Geometry_EnumSet_boolean_int_
 		}
 	}
 }
-func (this *Io_WKTWriter) appendPointTaggedText_Point_EnumSet_boolean_int_Writer_OrdinateFormat(point *Geom_Point, outputOrdinates *java.EnumSet, useFormatting bool, level int32, writer *java.Writer, formatter *Io_OrdinateFormat) {
+func (this *Io_WKTWriter) appendPointTaggedText_Point_EnumSet_boolean_int_Writer_OrdinateFormat(point *Geom_Point, outputOrdinates *javaruntime.EnumSet, useFormatting bool, level int32, writer *javaruntime.Writer, formatter *Io_OrdinateFormat) {
 	writer.Write_String(jlit_210)
 	writer.Write_String(jlit_2)
 	this.appendOrdinateText_EnumSet_Writer(outputOrdinates, writer)
 	this.appendSequenceText_CoordinateSequence_EnumSet_boolean_int_boolean_Writer_OrdinateFormat(point.GetCoordinateSequence(), outputOrdinates, useFormatting, level, false, writer, formatter)
 }
-func (this *Io_WKTWriter) appendLineStringTaggedText_LineString_EnumSet_boolean_int_Writer_OrdinateFormat(lineString *Geom_LineString, outputOrdinates *java.EnumSet, useFormatting bool, level int32, writer *java.Writer, formatter *Io_OrdinateFormat) {
+func (this *Io_WKTWriter) appendLineStringTaggedText_LineString_EnumSet_boolean_int_Writer_OrdinateFormat(lineString *Geom_LineString, outputOrdinates *javaruntime.EnumSet, useFormatting bool, level int32, writer *javaruntime.Writer, formatter *Io_OrdinateFormat) {
 	writer.Write_String(jlit_206)
 	writer.Write_String(jlit_2)
 	this.appendOrdinateText_EnumSet_Writer(outputOrdinates, writer)
 	this.appendSequenceText_CoordinateSequence_EnumSet_boolean_int_boolean_Writer_OrdinateFormat(lineString.GetCoordinateSequence(), outputOrdinates, useFormatting, level, false, writer, formatter)
 }
-func (this *Io_WKTWriter) appendLinearRingTaggedText_LinearRing_EnumSet_boolean_int_Writer_OrdinateFormat(linearRing *Geom_LinearRing, outputOrdinates *java.EnumSet, useFormatting bool, level int32, writer *java.Writer, formatter *Io_OrdinateFormat) {
+func (this *Io_WKTWriter) appendLinearRingTaggedText_LinearRing_EnumSet_boolean_int_Writer_OrdinateFormat(linearRing *Geom_LinearRing, outputOrdinates *javaruntime.EnumSet, useFormatting bool, level int32, writer *javaruntime.Writer, formatter *Io_OrdinateFormat) {
 	writer.Write_String(jlit_205)
 	writer.Write_String(jlit_2)
 	this.appendOrdinateText_EnumSet_Writer(outputOrdinates, writer)
 	this.appendSequenceText_CoordinateSequence_EnumSet_boolean_int_boolean_Writer_OrdinateFormat(linearRing.GetCoordinateSequence(), outputOrdinates, useFormatting, level, false, writer, formatter)
 }
-func (this *Io_WKTWriter) appendPolygonTaggedText_Polygon_EnumSet_boolean_int_Writer_OrdinateFormat(polygon *Geom_Polygon, outputOrdinates *java.EnumSet, useFormatting bool, level int32, writer *java.Writer, formatter *Io_OrdinateFormat) {
+func (this *Io_WKTWriter) appendPolygonTaggedText_Polygon_EnumSet_boolean_int_Writer_OrdinateFormat(polygon *Geom_Polygon, outputOrdinates *javaruntime.EnumSet, useFormatting bool, level int32, writer *javaruntime.Writer, formatter *Io_OrdinateFormat) {
 	writer.Write_String(jlit_211)
 	writer.Write_String(jlit_2)
 	this.appendOrdinateText_EnumSet_Writer(outputOrdinates, writer)
 	this.appendPolygonText_Polygon_EnumSet_boolean_int_boolean_Writer_OrdinateFormat(polygon, outputOrdinates, useFormatting, level, false, writer, formatter)
 }
-func (this *Io_WKTWriter) appendMultiPointTaggedText_MultiPoint_EnumSet_boolean_int_Writer_OrdinateFormat(multipoint *Geom_MultiPoint, outputOrdinates *java.EnumSet, useFormatting bool, level int32, writer *java.Writer, formatter *Io_OrdinateFormat) {
+func (this *Io_WKTWriter) appendMultiPointTaggedText_MultiPoint_EnumSet_boolean_int_Writer_OrdinateFormat(multipoint *Geom_MultiPoint, outputOrdinates *javaruntime.EnumSet, useFormatting bool, level int32, writer *javaruntime.Writer, formatter *Io_OrdinateFormat) {
 	writer.Write_String(jlit_209)
 	writer.Write_String(jlit_2)
 	this.appendOrdinateText_EnumSet_Writer(outputOrdinates, writer)
 	this.appendMultiPointText_MultiPoint_EnumSet_boolean_int_Writer_OrdinateFormat(multipoint, outputOrdinates, useFormatting, level, writer, formatter)
 }
-func (this *Io_WKTWriter) appendMultiLineStringTaggedText_MultiLineString_EnumSet_boolean_int_Writer_OrdinateFormat(multiLineString *Geom_MultiLineString, outputOrdinates *java.EnumSet, useFormatting bool, level int32, writer *java.Writer, formatter *Io_OrdinateFormat) {
+func (this *Io_WKTWriter) appendMultiLineStringTaggedText_MultiLineString_EnumSet_boolean_int_Writer_OrdinateFormat(multiLineString *Geom_MultiLineString, outputOrdinates *javaruntime.EnumSet, useFormatting bool, level int32, writer *javaruntime.Writer, formatter *Io_OrdinateFormat) {
 	writer.Write_String(jlit_208)
 	writer.Write_String(jlit_2)
 	this.appendOrdinateText_EnumSet_Writer(outputOrdinates, writer)
 	this.appendMultiLineStringText_MultiLineString_EnumSet_boolean_int_Writer_OrdinateFormat(multiLineString, outputOrdinates, useFormatting, level, writer, formatter)
 }
-func (this *Io_WKTWriter) appendMultiPolygonTaggedText_MultiPolygon_EnumSet_boolean_int_Writer_OrdinateFormat(multiPolygon *Geom_MultiPolygon, outputOrdinates *java.EnumSet, useFormatting bool, level int32, writer *java.Writer, formatter *Io_OrdinateFormat) {
+func (this *Io_WKTWriter) appendMultiPolygonTaggedText_MultiPolygon_EnumSet_boolean_int_Writer_OrdinateFormat(multiPolygon *Geom_MultiPolygon, outputOrdinates *javaruntime.EnumSet, useFormatting bool, level int32, writer *javaruntime.Writer, formatter *Io_OrdinateFormat) {
 	writer.Write_String(jlit_207)
 	writer.Write_String(jlit_2)
 	this.appendOrdinateText_EnumSet_Writer(outputOrdinates, writer)
 	this.appendMultiPolygonText_MultiPolygon_EnumSet_boolean_int_Writer_OrdinateFormat(multiPolygon, outputOrdinates, useFormatting, level, writer, formatter)
 }
-func (this *Io_WKTWriter) appendGeometryCollectionTaggedText_GeometryCollection_EnumSet_boolean_int_Writer_OrdinateFormat(geometryCollection *Geom_GeometryCollection, outputOrdinates *java.EnumSet, useFormatting bool, level int32, writer *java.Writer, formatter *Io_OrdinateFormat) {
+func (this *Io_WKTWriter) appendGeometryCollectionTaggedText_GeometryCollection_EnumSet_boolean_int_Writer_OrdinateFormat(geometryCollection *Geom_GeometryCollection, outputOrdinates *javaruntime.EnumSet, useFormatting bool, level int32, writer *javaruntime.Writer, formatter *Io_OrdinateFormat) {
 	writer.Write_String(jlit_204)
 	writer.Write_String(jlit_2)
 	this.appendOrdinateText_EnumSet_Writer(outputOrdinates, writer)
 	this.appendGeometryCollectionText_GeometryCollection_EnumSet_boolean_int_Writer_OrdinateFormat(geometryCollection, outputOrdinates, useFormatting, level, writer, formatter)
 }
-func (this *Io_WKTWriter) appendCoordinate_CoordinateSequence_EnumSet_int_Writer_OrdinateFormat(seq Geom_CoordinateSequence, outputOrdinates *java.EnumSet, i int32, writer *java.Writer, formatter *Io_OrdinateFormat) {
-	writer.Write_String(java.Concat(Io_WKTWriter_writeNumber(seq.GetX_int(i), formatter), jlit_2, Io_WKTWriter_writeNumber(seq.GetY_int(i), formatter)))
-	if outputOrdinates.Contains_Object(java.Ref(Io_Ordinate_Z)) {
+func (this *Io_WKTWriter) appendCoordinate_CoordinateSequence_EnumSet_int_Writer_OrdinateFormat(seq Geom_CoordinateSequence, outputOrdinates *javaruntime.EnumSet, i int32, writer *javaruntime.Writer, formatter *Io_OrdinateFormat) {
+	writer.Write_String(javaruntime.Concat(Io_WKTWriter_writeNumber(seq.GetX_int(i), formatter), jlit_2, Io_WKTWriter_writeNumber(seq.GetY_int(i), formatter)))
+	if outputOrdinates.Contains_Object(javaruntime.Ref(Io_Ordinate_Z)) {
 		writer.Write_String(jlit_2)
 		writer.Write_String(Io_WKTWriter_writeNumber(seq.GetZ_int(i), formatter))
 	}
-	if outputOrdinates.Contains_Object(java.Ref(Io_Ordinate_M)) {
+	if outputOrdinates.Contains_Object(javaruntime.Ref(Io_Ordinate_M)) {
 		writer.Write_String(jlit_2)
 		writer.Write_String(Io_WKTWriter_writeNumber(seq.GetM_int(i), formatter))
 	}
 }
-func (this *Io_WKTWriter) appendOrdinateText_EnumSet_Writer(outputOrdinates *java.EnumSet, writer *java.Writer) {
-	if outputOrdinates.Contains_Object(java.Ref(Io_Ordinate_Z)) {
-		writer.Append_CharSequence(java.Ref(jlit_214))
+func (this *Io_WKTWriter) appendOrdinateText_EnumSet_Writer(outputOrdinates *javaruntime.EnumSet, writer *javaruntime.Writer) {
+	if outputOrdinates.Contains_Object(javaruntime.Ref(Io_Ordinate_Z)) {
+		writer.Append_CharSequence(javaruntime.Ref(jlit_214))
 	}
-	if outputOrdinates.Contains_Object(java.Ref(Io_Ordinate_M)) {
-		writer.Append_CharSequence(java.Ref(jlit_213))
+	if outputOrdinates.Contains_Object(javaruntime.Ref(Io_Ordinate_M)) {
+		writer.Append_CharSequence(javaruntime.Ref(jlit_213))
 	}
 }
-func (this *Io_WKTWriter) appendSequenceText_CoordinateSequence_EnumSet_boolean_int_boolean_Writer_OrdinateFormat(seq Geom_CoordinateSequence, outputOrdinates *java.EnumSet, useFormatting bool, level int32, indentFirst bool, writer *java.Writer, formatter *Io_OrdinateFormat) {
+func (this *Io_WKTWriter) appendSequenceText_CoordinateSequence_EnumSet_boolean_int_boolean_Writer_OrdinateFormat(seq Geom_CoordinateSequence, outputOrdinates *javaruntime.EnumSet, useFormatting bool, level int32, indentFirst bool, writer *javaruntime.Writer, formatter *Io_OrdinateFormat) {
 	if seq.Size() == int32(0) {
 		writer.Write_String(jlit_212)
 	} else {
@@ -381,7 +381,7 @@ func (this *Io_WKTWriter) appendSequenceText_CoordinateSequence_EnumSet_boolean_
 		writer.Write_String(jlit_48)
 	}
 }
-func (this *Io_WKTWriter) appendPolygonText_Polygon_EnumSet_boolean_int_boolean_Writer_OrdinateFormat(polygon *Geom_Polygon, outputOrdinates *java.EnumSet, useFormatting bool, level int32, indentFirst bool, writer *java.Writer, formatter *Io_OrdinateFormat) {
+func (this *Io_WKTWriter) appendPolygonText_Polygon_EnumSet_boolean_int_boolean_Writer_OrdinateFormat(polygon *Geom_Polygon, outputOrdinates *javaruntime.EnumSet, useFormatting bool, level int32, indentFirst bool, writer *javaruntime.Writer, formatter *Io_OrdinateFormat) {
 	if polygon.IsEmpty_impl() {
 		writer.Write_String(jlit_212)
 	} else {
@@ -400,7 +400,7 @@ func (this *Io_WKTWriter) appendPolygonText_Polygon_EnumSet_boolean_int_boolean_
 		writer.Write_String(jlit_48)
 	}
 }
-func (this *Io_WKTWriter) appendMultiPointText_MultiPoint_EnumSet_boolean_int_Writer_OrdinateFormat(multiPoint *Geom_MultiPoint, outputOrdinates *java.EnumSet, useFormatting bool, level int32, writer *java.Writer, formatter *Io_OrdinateFormat) {
+func (this *Io_WKTWriter) appendMultiPointText_MultiPoint_EnumSet_boolean_int_Writer_OrdinateFormat(multiPoint *Geom_MultiPoint, outputOrdinates *javaruntime.EnumSet, useFormatting bool, level int32, writer *javaruntime.Writer, formatter *Io_OrdinateFormat) {
 	if multiPoint.GetNumGeometries_impl() == int32(0) {
 		writer.Write_String(jlit_212)
 	} else {
@@ -418,7 +418,7 @@ func (this *Io_WKTWriter) appendMultiPointText_MultiPoint_EnumSet_boolean_int_Wr
 		writer.Write_String(jlit_48)
 	}
 }
-func (this *Io_WKTWriter) appendMultiLineStringText_MultiLineString_EnumSet_boolean_int_Writer_OrdinateFormat(multiLineString *Geom_MultiLineString, outputOrdinates *java.EnumSet, useFormatting bool, level int32, writer *java.Writer, formatter *Io_OrdinateFormat) {
+func (this *Io_WKTWriter) appendMultiLineStringText_MultiLineString_EnumSet_boolean_int_Writer_OrdinateFormat(multiLineString *Geom_MultiLineString, outputOrdinates *javaruntime.EnumSet, useFormatting bool, level int32, writer *javaruntime.Writer, formatter *Io_OrdinateFormat) {
 	if multiLineString.GetNumGeometries_impl() == int32(0) {
 		writer.Write_String(jlit_212)
 	} else {
@@ -439,7 +439,7 @@ func (this *Io_WKTWriter) appendMultiLineStringText_MultiLineString_EnumSet_bool
 		writer.Write_String(jlit_48)
 	}
 }
-func (this *Io_WKTWriter) appendMultiPolygonText_MultiPolygon_EnumSet_boolean_int_Writer_OrdinateFormat(multiPolygon *Geom_MultiPolygon, outputOrdinates *java.EnumSet, useFormatting bool, level int32, writer *java.Writer, formatter *Io_OrdinateFormat) {
+func (this *Io_WKTWriter) appendMultiPolygonText_MultiPolygon_EnumSet_boolean_int_Writer_OrdinateFormat(multiPolygon *Geom_MultiPolygon, outputOrdinates *javaruntime.EnumSet, useFormatting bool, level int32, writer *javaruntime.Writer, formatter *Io_OrdinateFormat) {
 	if multiPolygon.GetNumGeometries_impl() == int32(0) {
 		writer.Write_String(jlit_212)
 	} else {
@@ -460,7 +460,7 @@ func (this *Io_WKTWriter) appendMultiPolygonText_MultiPolygon_EnumSet_boolean_in
 		writer.Write_String(jlit_48)
 	}
 }
-func (this *Io_WKTWriter) appendGeometryCollectionText_GeometryCollection_EnumSet_boolean_int_Writer_OrdinateFormat(geometryCollection *Geom_GeometryCollection, outputOrdinates *java.EnumSet, useFormatting bool, level int32, writer *java.Writer, formatter *Io_OrdinateFormat) {
+func (this *Io_WKTWriter) appendGeometryCollectionText_GeometryCollection_EnumSet_boolean_int_Writer_OrdinateFormat(geometryCollection *Geom_GeometryCollection, outputOrdinates *javaruntime.EnumSet, useFormatting bool, level int32, writer *javaruntime.Writer, formatter *Io_OrdinateFormat) {
 	if geometryCollection.GetNumGeometries_impl() == int32(0) {
 		writer.Write_String(jlit_212)
 	} else {
@@ -479,13 +479,13 @@ func (this *Io_WKTWriter) appendGeometryCollectionText_GeometryCollection_EnumSe
 		writer.Write_String(jlit_48)
 	}
 }
-func (this *Io_WKTWriter) indentCoords_boolean_int_int_Writer(useFormatting bool, coordIndex int32, level int32, writer *java.Writer) {
+func (this *Io_WKTWriter) indentCoords_boolean_int_int_Writer(useFormatting bool, coordIndex int32, level int32, writer *javaruntime.Writer) {
 	if (this.coordsPerLine <= int32(0)) || ((coordIndex % this.coordsPerLine) != int32(0)) {
 		return
 	}
 	this.indent_boolean_int_Writer(useFormatting, level, writer)
 }
-func (this *Io_WKTWriter) indent_boolean_int_Writer(useFormatting bool, level int32, writer *java.Writer) {
+func (this *Io_WKTWriter) indent_boolean_int_Writer(useFormatting bool, level int32, writer *javaruntime.Writer) {
 	if (!useFormatting) || (level <= int32(0)) {
 		return
 	}

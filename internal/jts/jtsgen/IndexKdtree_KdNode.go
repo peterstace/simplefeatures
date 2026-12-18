@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -95,17 +95,17 @@ func (this *IndexKdtree_KdNode) IsAxisX() bool {
 func (this *IndexKdtree_KdNode) IsRepeated() bool {
 	return (this.count > int32(1))
 }
-func (this *IndexKdtree_KdNode) ToString() *java.String {
-	return java.String_format_String_ObjectArr(jlit_170, []any{Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(this.p))), this.data, any(int32(this.count)), func() any {
+func (this *IndexKdtree_KdNode) ToString() *javaruntime.String {
+	return javaruntime.String_format_String_ObjectArr(jlit_170, []any{Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(this.p))), this.data, any(int32(this.count)), func() any {
 		if this.left != nil {
 			return Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(this.left.p)))
 		}
-		return java.Ref(jlit_171)
+		return javaruntime.Ref(jlit_171)
 	}(), func() any {
 		if this.right != nil {
 			return Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(this.right.p)))
 		}
-		return java.Ref(jlit_171)
+		return javaruntime.Ref(jlit_171)
 	}()})
 }
 func (this *IndexKdtree_KdNode) SetLeft_KdNode(_left *IndexKdtree_KdNode) {

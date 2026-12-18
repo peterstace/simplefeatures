@@ -3,13 +3,13 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.triangulate.quadedge.EdgeConnectedTriangleTraversal
 type TriangulateQuadedge_EdgeConnectedTriangleTraversal struct {
 	jhash_   int32
-	triQueue *java.LinkedList
+	triQueue *javaruntime.LinkedList
 }
 
 func (this *TriangulateQuadedge_EdgeConnectedTriangleTraversal) JClass_TriangulateQuadedge_EdgeConnectedTriangleTraversal() *TriangulateQuadedge_EdgeConnectedTriangleTraversal {
@@ -45,13 +45,13 @@ func TriangulateQuadedge_EdgeConnectedTriangleTraversal_new() *TriangulateQuaded
 	return this
 }
 func (this *TriangulateQuadedge_EdgeConnectedTriangleTraversal) TriangulateQuadedge_EdgeConnectedTriangleTraversal_init() {
-	this.triQueue = java.LinkedList_new()
+	this.triQueue = javaruntime.LinkedList_new()
 
 }
 func (this *TriangulateQuadedge_EdgeConnectedTriangleTraversal) Init_QuadEdgeTriangle(tri *TriangulateQuadedge_QuadEdgeTriangle) {
-	this.triQueue.AddLast_Object(java.Ref(tri))
+	this.triQueue.AddLast_Object(javaruntime.Ref(tri))
 }
-func (this *TriangulateQuadedge_EdgeConnectedTriangleTraversal) Init_Collection(tris java.Collection) {
+func (this *TriangulateQuadedge_EdgeConnectedTriangleTraversal) Init_Collection(tris javaruntime.Collection) {
 	this.triQueue.AddAll_Collection(tris)
 }
 func (this *TriangulateQuadedge_EdgeConnectedTriangleTraversal) VisitAll_TraversalVisitor(visitor TriangulateQuadedge_TraversalVisitor) {
@@ -70,7 +70,7 @@ func (this *TriangulateQuadedge_EdgeConnectedTriangleTraversal) process_QuadEdge
 				continue
 			}
 			if visitor.Visit_QuadEdgeTriangle_int_QuadEdgeTriangle(currTri, i, neighTri) {
-				this.triQueue.AddLast_Object(java.Ref(neighTri))
+				this.triQueue.AddLast_Object(javaruntime.Ref(neighTri))
 			}
 		}
 	}

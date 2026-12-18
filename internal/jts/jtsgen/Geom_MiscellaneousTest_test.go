@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"math"
 	"testing"
@@ -41,13 +41,13 @@ func Geom_MiscellaneousTest_isInstance(o any) bool {
 	})
 	return ok
 }
-func Geom_MiscellaneousTest_new(name *java.String) *Geom_MiscellaneousTest {
+func Geom_MiscellaneousTest_new(name *javaruntime.String) *Geom_MiscellaneousTest {
 	this := &Geom_MiscellaneousTest{}
 	this.JSetSelf(this)
 	this.Geom_MiscellaneousTest_init(name)
 	return this
 }
-func (this *Geom_MiscellaneousTest) Geom_MiscellaneousTest_init(name *java.String) {
+func (this *Geom_MiscellaneousTest) Geom_MiscellaneousTest_init(name *javaruntime.String) {
 	this.precisionModel = Geom_PrecisionModel_new_double(float64(int32(1)))
 	this.geometryFactory = Geom_GeometryFactory_new_PrecisionModel_int(this.precisionModel, int32(0))
 	this.reader = Io_WKTReader_new_GeometryFactory(this.geometryFactory)
@@ -105,22 +105,22 @@ func (this *Geom_MiscellaneousTest) TestCreateEmptyGeometry() {
 	junit.TestCase_assertEquals_int_int(int32(0), int32(len((this.geometryFactory.CreateMultiPoint_PointArr(nil)).GetCoordinates_impl())))
 }
 func (this *Geom_MiscellaneousTest) TestBoundaryOfEmptyGeometry() {
-	junit.TestCase_assertTrue_boolean((java.ObjectImpl_GetClass(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(this.geometryFactory.CreatePoint_Coordinate(nil).GetBoundary_impl())))) == java.ClassOf("org.locationtech.jts.geom.GeometryCollection")))
-	junit.TestCase_assertTrue_boolean((java.ObjectImpl_GetClass(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(this.geometryFactory.CreateLinearRing_CoordinateArr([]*Geom_Coordinate{}).GetBoundary_impl())))) == java.ClassOf("org.locationtech.jts.geom.MultiPoint")))
-	junit.TestCase_assertTrue_boolean((java.ObjectImpl_GetClass(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(this.geometryFactory.CreateLineString_CoordinateArr([]*Geom_Coordinate{}).GetBoundary_impl())))) == java.ClassOf("org.locationtech.jts.geom.MultiPoint")))
-	junit.TestCase_assertTrue_boolean((java.ObjectImpl_GetClass(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(this.geometryFactory.CreatePolygon_LinearRing_LinearRingArr(this.geometryFactory.CreateLinearRing_CoordinateArr([]*Geom_Coordinate{}), []*Geom_LinearRing{}).GetBoundary_impl())))) == java.ClassOf("org.locationtech.jts.geom.MultiLineString")))
-	junit.TestCase_assertTrue_boolean((java.ObjectImpl_GetClass(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(this.geometryFactory.CreateMultiPolygon_PolygonArr([]*Geom_Polygon{}).GetBoundary_impl())))) == java.ClassOf("org.locationtech.jts.geom.MultiLineString")))
-	junit.TestCase_assertTrue_boolean((java.ObjectImpl_GetClass(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(this.geometryFactory.CreateMultiLineString_LineStringArr([]*Geom_LineString{}).GetBoundary_impl())))) == java.ClassOf("org.locationtech.jts.geom.MultiPoint")))
-	junit.TestCase_assertTrue_boolean((java.ObjectImpl_GetClass(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(this.geometryFactory.CreateMultiPoint_PointArr([]*Geom_Point{}).GetBoundary_impl())))) == java.ClassOf("org.locationtech.jts.geom.GeometryCollection")))
-	java.Try(func() int {
+	junit.TestCase_assertTrue_boolean((javaruntime.ObjectImpl_GetClass(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(this.geometryFactory.CreatePoint_Coordinate(nil).GetBoundary_impl())))) == javaruntime.ClassOf("org.locationtech.jts.geom.GeometryCollection")))
+	junit.TestCase_assertTrue_boolean((javaruntime.ObjectImpl_GetClass(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(this.geometryFactory.CreateLinearRing_CoordinateArr([]*Geom_Coordinate{}).GetBoundary_impl())))) == javaruntime.ClassOf("org.locationtech.jts.geom.MultiPoint")))
+	junit.TestCase_assertTrue_boolean((javaruntime.ObjectImpl_GetClass(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(this.geometryFactory.CreateLineString_CoordinateArr([]*Geom_Coordinate{}).GetBoundary_impl())))) == javaruntime.ClassOf("org.locationtech.jts.geom.MultiPoint")))
+	junit.TestCase_assertTrue_boolean((javaruntime.ObjectImpl_GetClass(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(this.geometryFactory.CreatePolygon_LinearRing_LinearRingArr(this.geometryFactory.CreateLinearRing_CoordinateArr([]*Geom_Coordinate{}), []*Geom_LinearRing{}).GetBoundary_impl())))) == javaruntime.ClassOf("org.locationtech.jts.geom.MultiLineString")))
+	junit.TestCase_assertTrue_boolean((javaruntime.ObjectImpl_GetClass(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(this.geometryFactory.CreateMultiPolygon_PolygonArr([]*Geom_Polygon{}).GetBoundary_impl())))) == javaruntime.ClassOf("org.locationtech.jts.geom.MultiLineString")))
+	junit.TestCase_assertTrue_boolean((javaruntime.ObjectImpl_GetClass(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(this.geometryFactory.CreateMultiLineString_LineStringArr([]*Geom_LineString{}).GetBoundary_impl())))) == javaruntime.ClassOf("org.locationtech.jts.geom.MultiPoint")))
+	junit.TestCase_assertTrue_boolean((javaruntime.ObjectImpl_GetClass(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(this.geometryFactory.CreateMultiPoint_PointArr([]*Geom_Point{}).GetBoundary_impl())))) == javaruntime.ClassOf("org.locationtech.jts.geom.GeometryCollection")))
+	javaruntime.Try(func() int {
 		{
 			this.geometryFactory.CreateGeometryCollection_GeometryArr([]*Geom_Geometry{}).GetBoundary()
 			junit.TestCase_assertTrue_boolean(false)
 		}
 		return 0
 	}, func(jex any) (int, bool) {
-		if java.IllegalArgumentException_isInstance(jex) {
-			var e *java.IllegalArgumentException = java.IllegalArgumentException_fromAny(jex)
+		if javaruntime.IllegalArgumentException_isInstance(jex) {
+			var e *javaruntime.IllegalArgumentException = javaruntime.IllegalArgumentException_fromAny(jex)
 			_ = e
 			{
 			}
@@ -130,13 +130,13 @@ func (this *Geom_MiscellaneousTest) TestBoundaryOfEmptyGeometry() {
 	}, nil)
 }
 func (this *Geom_MiscellaneousTest) TestToPointArray() {
-	var list *java.ArrayList = java.ArrayList_new()
+	var list *javaruntime.ArrayList = javaruntime.ArrayList_new()
 	list.Add_Object(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(this.geometryFactory.CreatePoint_Coordinate(Geom_Coordinate_new_double_double(float64(int32(0)), float64(int32(0))))))))
 	list.Add_Object(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(this.geometryFactory.CreatePoint_Coordinate(Geom_Coordinate_new_double_double(float64(int32(10)), float64(int32(0))))))))
 	list.Add_Object(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(this.geometryFactory.CreatePoint_Coordinate(Geom_Coordinate_new_double_double(float64(int32(10)), float64(int32(10))))))))
 	list.Add_Object(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(this.geometryFactory.CreatePoint_Coordinate(Geom_Coordinate_new_double_double(float64(int32(0)), float64(int32(10))))))))
 	list.Add_Object(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(this.geometryFactory.CreatePoint_Coordinate(Geom_Coordinate_new_double_double(float64(int32(0)), float64(int32(0))))))))
-	var points []*Geom_Point = Geom_GeometryFactory_toPointArray(java.AnyTo[java.Collection](java.Ref(list)))
+	var points []*Geom_Point = Geom_GeometryFactory_toPointArray(javaruntime.AnyTo[javaruntime.Collection](javaruntime.Ref(list)))
 	junit.TestCase_assertEquals_double_double_double(float64(int32(10)), points[int32(1)].GetX(), float64(0.1))
 	junit.TestCase_assertEquals_double_double_double(float64(int32(0)), points[int32(1)].GetY(), float64(0.1))
 }
@@ -151,17 +151,17 @@ func (this *Geom_MiscellaneousTest) TestPolygonGetCoordinates() {
 func (this *Geom_MiscellaneousTest) TestEmptyPoint() {
 	var p *Geom_Point = this.geometryFactory.CreatePoint_Coordinate(nil)
 	junit.TestCase_assertEquals_int_int(int32(0), p.GetDimension_impl())
-	junit.TestCase_assertEquals_Object_Object(java.Ref(Geom_Envelope_new()), java.Ref(p.GetEnvelopeInternal()))
+	junit.TestCase_assertEquals_Object_Object(javaruntime.Ref(Geom_Envelope_new()), javaruntime.Ref(p.GetEnvelopeInternal()))
 	junit.TestCase_assertTrue_boolean(p.IsSimple_impl())
-	java.Try(func() int {
+	javaruntime.Try(func() int {
 		{
 			p.GetX()
 			junit.TestCase_assertTrue_boolean(false)
 		}
 		return 0
 	}, func(jex any) (int, bool) {
-		if java.IllegalStateException_isInstance(jex) {
-			var e1 *java.IllegalStateException = java.IllegalStateException_fromAny(jex)
+		if javaruntime.IllegalStateException_isInstance(jex) {
+			var e1 *javaruntime.IllegalStateException = javaruntime.IllegalStateException_fromAny(jex)
 			_ = e1
 			{
 			}
@@ -169,15 +169,15 @@ func (this *Geom_MiscellaneousTest) TestEmptyPoint() {
 		}
 		return 0, false
 	}, nil)
-	java.Try(func() int {
+	javaruntime.Try(func() int {
 		{
 			p.GetY()
 			junit.TestCase_assertTrue_boolean(false)
 		}
 		return 0
 	}, func(jex any) (int, bool) {
-		if java.IllegalStateException_isInstance(jex) {
-			var e2 *java.IllegalStateException = java.IllegalStateException_fromAny(jex)
+		if javaruntime.IllegalStateException_isInstance(jex) {
+			var e2 *javaruntime.IllegalStateException = javaruntime.IllegalStateException_fromAny(jex)
 			_ = e2
 			{
 			}
@@ -191,7 +191,7 @@ func (this *Geom_MiscellaneousTest) TestEmptyPoint() {
 func (this *Geom_MiscellaneousTest) TestEmptyLineString() {
 	var l *Geom_LineString = this.geometryFactory.CreateLineString_CoordinateArr(nil)
 	junit.TestCase_assertEquals_int_int(int32(1), l.GetDimension_impl())
-	junit.TestCase_assertEquals_Object_Object(java.Ref(Geom_Envelope_new()), java.Ref(l.GetEnvelopeInternal()))
+	junit.TestCase_assertEquals_Object_Object(javaruntime.Ref(Geom_Envelope_new()), javaruntime.Ref(l.GetEnvelopeInternal()))
 	junit.TestCase_assertEquals_Object_Object(nil, Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(l.GetStartPoint()))))
 	junit.TestCase_assertEquals_Object_Object(nil, Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(l.GetEndPoint()))))
 	junit.TestCase_assertTrue_boolean((!l.IsClosed()))
@@ -200,7 +200,7 @@ func (this *Geom_MiscellaneousTest) TestEmptyLineString() {
 func (this *Geom_MiscellaneousTest) TestEmptyLinearRing() {
 	var l *Geom_LineString = (*Geom_LineString)(unsafe.Pointer(this.geometryFactory.CreateLinearRing_CoordinateSequence(nil)))
 	junit.TestCase_assertEquals_int_int(int32(1), l.GetDimension_impl())
-	junit.TestCase_assertEquals_Object_Object(java.Ref(Geom_Envelope_new()), java.Ref(l.GetEnvelopeInternal()))
+	junit.TestCase_assertEquals_Object_Object(javaruntime.Ref(Geom_Envelope_new()), javaruntime.Ref(l.GetEnvelopeInternal()))
 	junit.TestCase_assertTrue_boolean(l.IsSimple_impl())
 	junit.TestCase_assertEquals_Object_Object(nil, Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(l.GetStartPoint()))))
 	junit.TestCase_assertEquals_Object_Object(nil, Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(l.GetEndPoint()))))
@@ -210,30 +210,30 @@ func (this *Geom_MiscellaneousTest) TestEmptyLinearRing() {
 func (this *Geom_MiscellaneousTest) TestEmptyPolygon() {
 	var p *Geom_Polygon = this.geometryFactory.CreatePolygon_LinearRing_LinearRingArr(nil, nil)
 	junit.TestCase_assertEquals_int_int(int32(2), p.GetDimension_impl())
-	junit.TestCase_assertEquals_Object_Object(java.Ref(Geom_Envelope_new()), java.Ref(p.GetEnvelopeInternal()))
+	junit.TestCase_assertEquals_Object_Object(javaruntime.Ref(Geom_Envelope_new()), javaruntime.Ref(p.GetEnvelopeInternal()))
 	junit.TestCase_assertTrue_boolean(p.IsSimple_impl())
 }
 func (this *Geom_MiscellaneousTest) TestEmptyGeometryCollection() {
 	var g *Geom_GeometryCollection = this.geometryFactory.CreateGeometryCollection_GeometryArr(nil)
 	junit.TestCase_assertEquals_int_int(int32(-1), g.GetDimension())
-	junit.TestCase_assertEquals_Object_Object(java.Ref(Geom_Envelope_new()), java.Ref(g.GetEnvelopeInternal()))
+	junit.TestCase_assertEquals_Object_Object(javaruntime.Ref(Geom_Envelope_new()), javaruntime.Ref(g.GetEnvelopeInternal()))
 	junit.TestCase_assertTrue_boolean(g.IsSimple_impl())
 }
 func (this *Geom_MiscellaneousTest) TestEmptyMultiPoint() {
 	var g *Geom_MultiPoint = this.geometryFactory.CreateMultiPoint_PointArr(nil)
 	junit.TestCase_assertEquals_int_int(int32(0), g.GetDimension_impl())
-	junit.TestCase_assertEquals_Object_Object(java.Ref(Geom_Envelope_new()), java.Ref(g.GetEnvelopeInternal()))
+	junit.TestCase_assertEquals_Object_Object(javaruntime.Ref(Geom_Envelope_new()), javaruntime.Ref(g.GetEnvelopeInternal()))
 }
 func (this *Geom_MiscellaneousTest) TestEmptyMultiLineString() {
 	var g *Geom_MultiLineString = this.geometryFactory.CreateMultiLineString_LineStringArr(nil)
 	junit.TestCase_assertEquals_int_int(int32(1), g.GetDimension_impl())
-	junit.TestCase_assertEquals_Object_Object(java.Ref(Geom_Envelope_new()), java.Ref(g.GetEnvelopeInternal()))
+	junit.TestCase_assertEquals_Object_Object(javaruntime.Ref(Geom_Envelope_new()), javaruntime.Ref(g.GetEnvelopeInternal()))
 	junit.TestCase_assertTrue_boolean((!g.IsClosed()))
 }
 func (this *Geom_MiscellaneousTest) TestEmptyMultiPolygon() {
 	var g *Geom_MultiPolygon = this.geometryFactory.CreateMultiPolygon_PolygonArr(nil)
 	junit.TestCase_assertEquals_int_int(int32(2), g.GetDimension_impl())
-	junit.TestCase_assertEquals_Object_Object(java.Ref(Geom_Envelope_new()), java.Ref(g.GetEnvelopeInternal()))
+	junit.TestCase_assertEquals_Object_Object(javaruntime.Ref(Geom_Envelope_new()), javaruntime.Ref(g.GetEnvelopeInternal()))
 	junit.TestCase_assertTrue_boolean(g.IsSimple_impl())
 }
 func (this *Geom_MiscellaneousTest) TestGetGeometryType() {
@@ -302,13 +302,13 @@ func (this *Geom_MiscellaneousTest) TestMultiLineStringGetBoundary2() {
 }
 func (this *Geom_MiscellaneousTest) TestCoordinateNaN() {
 	var c1 *Geom_Coordinate = Geom_Coordinate_new()
-	junit.TestCase_assertTrue_boolean((!java.Double_isNaN(c1.x)))
-	junit.TestCase_assertTrue_boolean((!java.Double_isNaN(c1.y)))
-	junit.TestCase_assertTrue_boolean(java.Double_isNaN(c1.GetZ()))
+	junit.TestCase_assertTrue_boolean((!javaruntime.Double_isNaN(c1.x)))
+	junit.TestCase_assertTrue_boolean((!javaruntime.Double_isNaN(c1.y)))
+	junit.TestCase_assertTrue_boolean(javaruntime.Double_isNaN(c1.GetZ()))
 	var c2 *Geom_Coordinate = Geom_Coordinate_new_double_double(float64(int32(3)), float64(int32(4)))
 	junit.TestCase_assertEquals_double_double_double(float64(int32(3)), c2.x, float64(1.0e-10))
 	junit.TestCase_assertEquals_double_double_double(float64(int32(4)), c2.y, float64(1.0e-10))
-	junit.TestCase_assertTrue_boolean(java.Double_isNaN(c2.GetZ()))
+	junit.TestCase_assertTrue_boolean(javaruntime.Double_isNaN(c2.GetZ()))
 	junit.TestCase_assertEquals_Object_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(c1))), Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(c1))))
 	junit.TestCase_assertEquals_Object_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(c2))), Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(c2))))
 	junit.TestCase_assertTrue_boolean((!c1.Equals_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(c2))))))

@@ -5,13 +5,13 @@ Stubbed members: 25
 | Count | Reason |
 | ----- | ------ |
 | 10 | runtime junit.TestSuite_new_Class |
-| 4 | runtime java.ObjectOutputStream_new_OutputStream |
-| 3 | runtime java.ObjectInputStream_new_InputStream |
-| 2 | runtime java.Class.GetClassLoader |
-| 2 | runtime java.Class.GetResourceAsStream_String |
-| 2 | runtime java.Method.Invoke_Object_ObjectArr |
-| 1 | runtime java.Class.GetMethod_String_ClassArr |
-| 1 | runtime java.Class.IsAssignableFrom_Class |
+| 4 | runtime javaruntime.ObjectOutputStream_new_OutputStream |
+| 3 | runtime javaruntime.ObjectInputStream_new_InputStream |
+| 2 | runtime javaruntime.Class.GetClassLoader |
+| 2 | runtime javaruntime.Class.GetResourceAsStream_String |
+| 2 | runtime javaruntime.Method.Invoke_Object_ObjectArr |
+| 1 | runtime javaruntime.Class.GetMethod_String_ClassArr |
+| 1 | runtime javaruntime.Class.IsAssignableFrom_Class |
 
 ## Details
 
@@ -28,38 +28,38 @@ Stubbed members: 25
 - org.locationtech.jts.io.WKTReaderTest.suite
 - org.locationtech.jts.io.WKTWriterTest.suite
 
-### runtime java.ObjectOutputStream_new_OutputStream
+### runtime javaruntime.ObjectOutputStream_new_OutputStream
 
 - org.locationtech.jts.geom.impl.CoordinateSequenceTestBase.serialize_CoordinateSequence
 - org.locationtech.jts.io.SerializabilityTest.testSerializable
 - test.jts.geom.TestSerializable.writeData_List
 - test.jts.util.SerializationUtil.serialize_Object
 
-### runtime java.ObjectInputStream_new_InputStream
+### runtime javaruntime.ObjectInputStream_new_InputStream
 
 - org.locationtech.jts.geom.impl.CoordinateSequenceTestBase.deserialize_byteArr
 - test.jts.geom.TestSerializable.readData_List
 - test.jts.util.SerializationUtil.deserialize_byteArr
 
-### runtime java.Class.GetClassLoader
+### runtime javaruntime.Class.GetClassLoader
 
 - org.locationtech.jts.util.TestBuilderProxy.init
 - test.jts.TestFiles.getResourceFilePath_String
 
-### runtime java.Class.GetResourceAsStream_String
+### runtime javaruntime.Class.GetResourceAsStream_String
 
 - org.locationtech.jts.algorithm.InteriorPointTest.checkInteriorPointResource_String
 - org.locationtech.jts.operation.union.CascadedPolygonUnionFileTest.runTestResource_String_double
 
-### runtime java.Method.Invoke_Object_ObjectArr
+### runtime javaruntime.Method.Invoke_Object_ObjectArr
 
 - org.locationtech.jts.util.TestBuilderProxy.showIndicator_Geometry
 - org.locationtech.jts.util.TestBuilderProxy.showIndicator_Geometry_Color
 
-### runtime java.Class.GetMethod_String_ClassArr
+### runtime javaruntime.Class.GetMethod_String_ClassArr
 
 - org.locationtech.jts.util.Debug.instancePrintObject_Object
 
-### runtime java.Class.IsAssignableFrom_Class
+### runtime javaruntime.Class.IsAssignableFrom_Class
 
 - org.locationtech.jts.geom.util.GeometryExtracter.toGeometryType_Class

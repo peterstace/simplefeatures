@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 )
@@ -38,13 +38,13 @@ func Precision_MinimumClearanceTest_isInstance(o any) bool {
 	})
 	return ok
 }
-func Precision_MinimumClearanceTest_new(name *java.String) *Precision_MinimumClearanceTest {
+func Precision_MinimumClearanceTest_new(name *javaruntime.String) *Precision_MinimumClearanceTest {
 	this := &Precision_MinimumClearanceTest{}
 	this.JSetSelf(this)
 	this.Precision_MinimumClearanceTest_init(name)
 	return this
 }
-func (this *Precision_MinimumClearanceTest) Precision_MinimumClearanceTest_init(name *java.String) {
+func (this *Precision_MinimumClearanceTest) Precision_MinimumClearanceTest_init(name *javaruntime.String) {
 	this.geomFact = Geom_GeometryFactory_new()
 	this.reader = Io_WKTReader_new()
 	this.TestCase.TestCase_init_String(name)
@@ -58,7 +58,7 @@ func (this *Precision_MinimumClearanceTest) Test3Points() {
 func (this *Precision_MinimumClearanceTest) TestTriangle() {
 	this.runTest_String_double(jlit_4993, float64(int32(100)))
 }
-func (this *Precision_MinimumClearanceTest) runTest_String_double(wkt *java.String, expectedValue float64) {
+func (this *Precision_MinimumClearanceTest) runTest_String_double(wkt *javaruntime.String, expectedValue float64) {
 	var g *Geom_Geometry = this.reader.Read_String(wkt)
 	var rp float64 = Precision_MinimumClearance_getDistance(g)
 	junit.TestCase_assertEquals_Object_Object(any(float64(expectedValue)), any(float64(rp)))

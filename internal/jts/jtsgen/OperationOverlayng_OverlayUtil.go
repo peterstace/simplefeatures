@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -90,9 +90,9 @@ func OperationOverlayng_OverlayUtil_safeEnv(env *Geom_Envelope, pm *Geom_Precisi
 func OperationOverlayng_OverlayUtil_safeExpandDistance(env *Geom_Envelope, pm *Geom_PrecisionModel) float64 {
 	var envExpandDist float64
 	if OperationOverlayng_OverlayUtil_isFloating(pm) {
-		var minSize float64 = java.Math_min_double_double(env.GetHeight(), env.GetWidth())
+		var minSize float64 = javaruntime.Math_min_double_double(env.GetHeight(), env.GetWidth())
 		if minSize <= float64(0.0) {
-			minSize = java.Math_max_double_double(env.GetHeight(), env.GetWidth())
+			minSize = javaruntime.Math_max_double_double(env.GetHeight(), env.GetWidth())
 		}
 		envExpandDist = float64(float64(0.1) * minSize)
 	} else {
@@ -172,32 +172,32 @@ func OperationOverlayng_OverlayUtil_resultDimension(opCode int32, dim0 int32, di
 	{
 		switch opCode {
 		case int32(1):
-			resultDimension = java.Math_min_int_int(dim0, dim1)
+			resultDimension = javaruntime.Math_min_int_int(dim0, dim1)
 		case int32(2):
-			resultDimension = java.Math_max_int_int(dim0, dim1)
+			resultDimension = javaruntime.Math_max_int_int(dim0, dim1)
 		case int32(3):
 			resultDimension = dim0
 		case int32(4):
-			resultDimension = java.Math_max_int_int(dim0, dim1)
+			resultDimension = javaruntime.Math_max_int_int(dim0, dim1)
 		}
 	}
 	return resultDimension
 }
-func OperationOverlayng_OverlayUtil_createResultGeometry(resultPolyList java.List, resultLineList java.List, resultPointList java.List, geometryFactory *Geom_GeometryFactory) *Geom_Geometry {
-	var geomList java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+func OperationOverlayng_OverlayUtil_createResultGeometry(resultPolyList javaruntime.List, resultLineList javaruntime.List, resultPointList javaruntime.List, geometryFactory *Geom_GeometryFactory) *Geom_Geometry {
+	var geomList javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	if resultPolyList != nil {
-		geomList.AddAll_Collection(java.AnyTo[java.Collection](resultPolyList))
+		geomList.AddAll_Collection(javaruntime.AnyTo[javaruntime.Collection](resultPolyList))
 	}
 	if resultLineList != nil {
-		geomList.AddAll_Collection(java.AnyTo[java.Collection](resultLineList))
+		geomList.AddAll_Collection(javaruntime.AnyTo[javaruntime.Collection](resultLineList))
 	}
 	if resultPointList != nil {
-		geomList.AddAll_Collection(java.AnyTo[java.Collection](resultPointList))
+		geomList.AddAll_Collection(javaruntime.AnyTo[javaruntime.Collection](resultPointList))
 	}
-	return geometryFactory.BuildGeometry_Collection(java.AnyTo[java.Collection](geomList))
+	return geometryFactory.BuildGeometry_Collection(javaruntime.AnyTo[javaruntime.Collection](geomList))
 }
 func OperationOverlayng_OverlayUtil_toLines(graph *OperationOverlayng_OverlayGraph, isOutputEdges bool, geomFact *Geom_GeometryFactory) *Geom_Geometry {
-	var lines java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	var lines javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	for jt0 := graph.GetEdges().Iterator(); jt0.HasNext(); {
 		var edge *OperationOverlayng_OverlayEdge = OperationOverlayng_OverlayEdge_fromAny(jt0.Next())
 		var includeEdge bool = (isOutputEdges || edge.IsInResultArea())
@@ -206,13 +206,13 @@ func OperationOverlayng_OverlayUtil_toLines(graph *OperationOverlayng_OverlayGra
 		}
 		var pts []*Geom_Coordinate = edge.GetCoordinatesOriented()
 		var line *Geom_LineString = geomFact.CreateLineString_CoordinateArr(pts)
-		line.SetUserData_Object(java.Ref(OperationOverlayng_OverlayUtil_labelForResult(edge)))
+		line.SetUserData_Object(javaruntime.Ref(OperationOverlayng_OverlayUtil_labelForResult(edge)))
 		lines.Add_Object(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(line))))
 	}
-	return geomFact.BuildGeometry_Collection(java.AnyTo[java.Collection](lines))
+	return geomFact.BuildGeometry_Collection(javaruntime.AnyTo[javaruntime.Collection](lines))
 }
-func OperationOverlayng_OverlayUtil_labelForResult(edge *OperationOverlayng_OverlayEdge) *java.String {
-	return java.Concat(edge.GetLabel().ToString_boolean(edge.IsForward()), (func() *java.String {
+func OperationOverlayng_OverlayUtil_labelForResult(edge *OperationOverlayng_OverlayEdge) *javaruntime.String {
+	return javaruntime.Concat(edge.GetLabel().ToString_boolean(edge.IsForward()), (func() *javaruntime.String {
 		if edge.IsInResultArea() {
 			return jlit_341
 		}

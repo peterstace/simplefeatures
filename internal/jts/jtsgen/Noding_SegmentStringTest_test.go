@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -47,18 +47,18 @@ func Noding_SegmentStringTest_downcast(p *Testjts_GeometryTestCase) *Noding_Segm
 		return nil
 	}
 	if p.jkind_ < 256 || p.jkind_ > 256 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.noding.SegmentStringTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.noding.SegmentStringTest"))
 	}
 	return (*Noding_SegmentStringTest)(unsafe.Pointer(p))
 }
-func Noding_SegmentStringTest_new(name *java.String) *Noding_SegmentStringTest {
+func Noding_SegmentStringTest_new(name *javaruntime.String) *Noding_SegmentStringTest {
 	this := &Noding_SegmentStringTest{}
 	this.jkind_ = 256
 	this.JSetSelf(this)
 	this.Noding_SegmentStringTest_init(name)
 	return this
 }
-func (this *Noding_SegmentStringTest) Noding_SegmentStringTest_init(name *java.String) {
+func (this *Noding_SegmentStringTest) Noding_SegmentStringTest_init(name *javaruntime.String) {
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *Noding_SegmentStringTest) TestNextInRing() {
@@ -77,9 +77,9 @@ func (this *Noding_SegmentStringTest) TestPrevInRing() {
 	this.CheckEqualXY_Coordinate_Coordinate(ss.PrevInRing_int(int32(2)), Geom_Coordinate_new_double_double(float64(int32(1)), float64(int32(2))))
 	this.CheckEqualXY_Coordinate_Coordinate(ss.PrevInRing_int(int32(3)), Geom_Coordinate_new_double_double(float64(int32(3)), float64(int32(1))))
 }
-func (this *Noding_SegmentStringTest) create_String(wkt *java.String) Noding_SegmentString {
+func (this *Noding_SegmentStringTest) create_String(wkt *javaruntime.String) Noding_SegmentString {
 	var geom *Geom_Geometry = this.Read_String(wkt)
-	return java.AnyTo[Noding_SegmentString](Noding_BasicSegmentString_toAny((*Noding_BasicSegmentString)(unsafe.Pointer(Noding_BasicSegmentString_new(geom.GetCoordinates(), nil)))))
+	return javaruntime.AnyTo[Noding_SegmentString](Noding_BasicSegmentString_toAny((*Noding_BasicSegmentString)(unsafe.Pointer(Noding_BasicSegmentString_new(geom.GetCoordinates(), nil)))))
 }
 func TestNoding_SegmentStringTest_testNextInRing(t *testing.T) {
 	junit.Run(t, func() {

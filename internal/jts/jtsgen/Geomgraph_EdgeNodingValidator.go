@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -38,23 +38,23 @@ func Geomgraph_EdgeNodingValidator_isInstance(o any) bool {
 	})
 	return ok
 }
-func Geomgraph_EdgeNodingValidator_new(edges java.Collection) *Geomgraph_EdgeNodingValidator {
+func Geomgraph_EdgeNodingValidator_new(edges javaruntime.Collection) *Geomgraph_EdgeNodingValidator {
 	this := &Geomgraph_EdgeNodingValidator{}
 	this.Geomgraph_EdgeNodingValidator_init(edges)
 	return this
 }
-func (this *Geomgraph_EdgeNodingValidator) Geomgraph_EdgeNodingValidator_init(edges java.Collection) {
+func (this *Geomgraph_EdgeNodingValidator) Geomgraph_EdgeNodingValidator_init(edges javaruntime.Collection) {
 
 	this.nv = Noding_FastNodingValidator_new(Geomgraph_EdgeNodingValidator_toSegmentStrings(edges))
 }
-func Geomgraph_EdgeNodingValidator_checkValid(edges java.Collection) {
+func Geomgraph_EdgeNodingValidator_checkValid(edges javaruntime.Collection) {
 	var validator *Geomgraph_EdgeNodingValidator = Geomgraph_EdgeNodingValidator_new(edges)
 	validator.CheckValid()
 }
-func Geomgraph_EdgeNodingValidator_toSegmentStrings(edges java.Collection) java.Collection {
-	var segStrings java.Collection = java.AnyTo[java.Collection](java.Ref(java.ArrayList_new()))
+func Geomgraph_EdgeNodingValidator_toSegmentStrings(edges javaruntime.Collection) javaruntime.Collection {
+	var segStrings javaruntime.Collection = javaruntime.AnyTo[javaruntime.Collection](javaruntime.Ref(javaruntime.ArrayList_new()))
 	{
-		var i java.Iterator = edges.Iterator()
+		var i javaruntime.Iterator = edges.Iterator()
 		for i.HasNext() {
 			var e *Geomgraph_Edge = Geomgraph_Edge_fromAny(i.Next())
 			segStrings.Add_Object(Noding_BasicSegmentString_toAny((*Noding_BasicSegmentString)(unsafe.Pointer(Noding_BasicSegmentString_new(e.GetCoordinates(), Geomgraph_GraphComponent_toAny((*Geomgraph_GraphComponent)(unsafe.Pointer(e))))))))

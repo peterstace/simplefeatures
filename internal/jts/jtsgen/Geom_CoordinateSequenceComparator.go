@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.geom.CoordinateSequenceComparator
@@ -62,20 +62,20 @@ func Geom_CoordinateSequenceComparator_compare(a float64, b float64) int32 {
 	if a > b {
 		return int32(1)
 	}
-	if java.Double_isNaN(a) {
-		if java.Double_isNaN(b) {
+	if javaruntime.Double_isNaN(a) {
+		if javaruntime.Double_isNaN(b) {
 			return int32(0)
 		}
 		return int32(-1)
 	}
-	if java.Double_isNaN(b) {
+	if javaruntime.Double_isNaN(b) {
 		return int32(1)
 	}
 	return int32(0)
 }
 func (this *Geom_CoordinateSequenceComparator) Compare_Object_Object(o1 any, o2 any) int32 {
-	var s1 Geom_CoordinateSequence = java.AnyTo[Geom_CoordinateSequence](o1)
-	var s2 Geom_CoordinateSequence = java.AnyTo[Geom_CoordinateSequence](o2)
+	var s1 Geom_CoordinateSequence = javaruntime.AnyTo[Geom_CoordinateSequence](o1)
+	var s2 Geom_CoordinateSequence = javaruntime.AnyTo[Geom_CoordinateSequence](o2)
 	var size1 int32 = s1.Size()
 	var size2 int32 = s2.Size()
 	var dim1 int32 = s1.GetDimension()

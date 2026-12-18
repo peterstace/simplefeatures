@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -39,7 +39,7 @@ func Planargraph_Edge_downcast(p *Planargraph_GraphComponent) *Planargraph_Edge 
 		return nil
 	}
 	if p.jkind_ < 173 || p.jkind_ > 175 {
-		panic(java.ClassCastError(Planargraph_GraphComponent_toAny(p), "org.locationtech.jts.planargraph.Edge"))
+		panic(javaruntime.ClassCastError(Planargraph_GraphComponent_toAny(p), "org.locationtech.jts.planargraph.Edge"))
 	}
 	return (*Planargraph_Edge)(unsafe.Pointer(p))
 }

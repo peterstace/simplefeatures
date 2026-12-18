@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -49,14 +49,14 @@ func GeomPrep_PreparedGeometryFactory_prepare(geom *Geom_Geometry) GeomPrep_Prep
 	return (GeomPrep_PreparedGeometryFactory_new()).Create_Geometry(geom)
 }
 func (this *GeomPrep_PreparedGeometryFactory) Create_Geometry(geom *Geom_Geometry) GeomPrep_PreparedGeometry {
-	if java.InstanceOf[Geom_Polygonal](Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(geom)))) {
-		return java.AnyTo[GeomPrep_PreparedGeometry](GeomPrep_BasicPreparedGeometry_toAny((*GeomPrep_BasicPreparedGeometry)(unsafe.Pointer(GeomPrep_PreparedPolygon_new(java.AnyTo[Geom_Polygonal](Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(geom)))))))))
+	if javaruntime.InstanceOf[Geom_Polygonal](Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(geom)))) {
+		return javaruntime.AnyTo[GeomPrep_PreparedGeometry](GeomPrep_BasicPreparedGeometry_toAny((*GeomPrep_BasicPreparedGeometry)(unsafe.Pointer(GeomPrep_PreparedPolygon_new(javaruntime.AnyTo[Geom_Polygonal](Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(geom)))))))))
 	}
-	if java.InstanceOf[Geom_Lineal](Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(geom)))) {
-		return java.AnyTo[GeomPrep_PreparedGeometry](GeomPrep_BasicPreparedGeometry_toAny((*GeomPrep_BasicPreparedGeometry)(unsafe.Pointer(GeomPrep_PreparedLineString_new(java.AnyTo[Geom_Lineal](Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(geom)))))))))
+	if javaruntime.InstanceOf[Geom_Lineal](Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(geom)))) {
+		return javaruntime.AnyTo[GeomPrep_PreparedGeometry](GeomPrep_BasicPreparedGeometry_toAny((*GeomPrep_BasicPreparedGeometry)(unsafe.Pointer(GeomPrep_PreparedLineString_new(javaruntime.AnyTo[Geom_Lineal](Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(geom)))))))))
 	}
-	if java.InstanceOf[Geom_Puntal](Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(geom)))) {
-		return java.AnyTo[GeomPrep_PreparedGeometry](GeomPrep_BasicPreparedGeometry_toAny((*GeomPrep_BasicPreparedGeometry)(unsafe.Pointer(GeomPrep_PreparedPoint_new(java.AnyTo[Geom_Puntal](Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(geom)))))))))
+	if javaruntime.InstanceOf[Geom_Puntal](Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(geom)))) {
+		return javaruntime.AnyTo[GeomPrep_PreparedGeometry](GeomPrep_BasicPreparedGeometry_toAny((*GeomPrep_BasicPreparedGeometry)(unsafe.Pointer(GeomPrep_PreparedPoint_new(javaruntime.AnyTo[Geom_Puntal](Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(geom)))))))))
 	}
-	return java.AnyTo[GeomPrep_PreparedGeometry](GeomPrep_BasicPreparedGeometry_toAny((*GeomPrep_BasicPreparedGeometry)(unsafe.Pointer(GeomPrep_BasicPreparedGeometry_new(geom)))))
+	return javaruntime.AnyTo[GeomPrep_PreparedGeometry](GeomPrep_BasicPreparedGeometry_toAny((*GeomPrep_BasicPreparedGeometry)(unsafe.Pointer(GeomPrep_BasicPreparedGeometry_new(geom)))))
 }

@@ -1,12 +1,12 @@
 /*
  * TextVectors writes test vectors for the Go implementation of the JDK's
- * text and number handling in internal/jts/java (the text_*.go files):
+ * text and number handling in internal/jts/javaruntime (the text_*.go files):
  * Double/Float toString and parsing, DecimalFormat, String.format, integer
  * parsing and formatting, Character properties, String case conversion and
  * regular expressions, StringBuilder, BigDecimal and Locale. Regenerate the
  * vectors from the repository root with:
  *
- *   java internal/jts/tools/jdkvectors/TextVectors.java internal/jts/java/testdata
+ *   java internal/jts/tools/jdkvectors/TextVectors.java internal/jts/javaruntime/testdata
  *
  * It writes text_tostring.txt, text_parse.txt, text_decimalformat.txt,
  * text_format.txt and text_misc.txt. An optional second argument multiplies

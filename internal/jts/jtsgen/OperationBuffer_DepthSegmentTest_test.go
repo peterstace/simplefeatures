@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 )
@@ -36,13 +36,13 @@ func OperationBuffer_DepthSegmentTest_isInstance(o any) bool {
 	})
 	return ok
 }
-func OperationBuffer_DepthSegmentTest_new(name *java.String) *OperationBuffer_DepthSegmentTest {
+func OperationBuffer_DepthSegmentTest_new(name *javaruntime.String) *OperationBuffer_DepthSegmentTest {
 	this := &OperationBuffer_DepthSegmentTest{}
 	this.JSetSelf(this)
 	this.OperationBuffer_DepthSegmentTest_init(name)
 	return this
 }
-func (this *OperationBuffer_DepthSegmentTest) OperationBuffer_DepthSegmentTest_init(name *java.String) {
+func (this *OperationBuffer_DepthSegmentTest) OperationBuffer_DepthSegmentTest_init(name *javaruntime.String) {
 	this.TestCase.TestCase_init_String(name)
 }
 func (this *OperationBuffer_DepthSegmentTest) TestCompareTipToTail() {
@@ -99,17 +99,17 @@ func (this *OperationBuffer_DepthSegmentTest) checkTransitive_DepthSegment_Depth
 	junit.TestCase_assertTrue_boolean(dsA.IsUpward())
 	junit.TestCase_assertTrue_boolean(dsB.IsUpward())
 	junit.TestCase_assertTrue_boolean(dsC.IsUpward())
-	var compAB int32 = dsA.CompareTo_Object(java.Ref(dsB))
-	var compBC int32 = dsB.CompareTo_Object(java.Ref(dsC))
-	var compAC int32 = dsA.CompareTo_Object(java.Ref(dsC))
+	var compAB int32 = dsA.CompareTo_Object(javaruntime.Ref(dsB))
+	var compBC int32 = dsB.CompareTo_Object(javaruntime.Ref(dsC))
+	var compAC int32 = dsA.CompareTo_Object(javaruntime.Ref(dsC))
 	junit.TestCase_assertEquals_String_int_int(jlit_3325, compAB, compBC)
 	junit.TestCase_assertEquals_String_int_int(jlit_3326, compAB, compAC)
 }
 func (this *OperationBuffer_DepthSegmentTest) checkCompare_DepthSegment_DepthSegment_int(ds0 *OperationBuffer_SubgraphDepthLocater_DepthSegment, ds1 *OperationBuffer_SubgraphDepthLocater_DepthSegment, expectedComp int32) {
 	junit.TestCase_assertTrue_boolean(ds0.IsUpward())
 	junit.TestCase_assertTrue_boolean(ds1.IsUpward())
-	var comp0 int32 = ds0.CompareTo_Object(java.Ref(ds1))
-	var comp1 int32 = ds1.CompareTo_Object(java.Ref(ds0))
+	var comp0 int32 = ds0.CompareTo_Object(javaruntime.Ref(ds1))
+	var comp1 int32 = ds1.CompareTo_Object(javaruntime.Ref(ds0))
 	junit.TestCase_assertEquals_String_int_int(jlit_3327, expectedComp, comp0)
 	junit.TestCase_assertTrue_String_boolean(jlit_3328, (comp0 == (-(comp1))))
 }

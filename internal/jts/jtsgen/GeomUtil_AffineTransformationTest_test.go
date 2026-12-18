@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 )
@@ -37,15 +37,15 @@ func GeomUtil_AffineTransformationTest_isInstance(o any) bool {
 	return ok
 }
 
-var GeomUtil_AffineTransformationTest_rdr *Io_WKTReader = java.StaticInit(func() *Io_WKTReader { return Io_WKTReader_new() })
+var GeomUtil_AffineTransformationTest_rdr *Io_WKTReader = javaruntime.StaticInit(func() *Io_WKTReader { return Io_WKTReader_new() })
 
-func GeomUtil_AffineTransformationTest_new(name *java.String) *GeomUtil_AffineTransformationTest {
+func GeomUtil_AffineTransformationTest_new(name *javaruntime.String) *GeomUtil_AffineTransformationTest {
 	this := &GeomUtil_AffineTransformationTest{}
 	this.JSetSelf(this)
 	this.GeomUtil_AffineTransformationTest_init(name)
 	return this
 }
-func (this *GeomUtil_AffineTransformationTest) GeomUtil_AffineTransformationTest_init(name *java.String) {
+func (this *GeomUtil_AffineTransformationTest) GeomUtil_AffineTransformationTest_init(name *javaruntime.String) {
 	this.TestCase.TestCase_init_String(name)
 }
 func (this *GeomUtil_AffineTransformationTest) TestRotate1() {
@@ -172,7 +172,7 @@ func (this *GeomUtil_AffineTransformationTest) CheckTransformation_double_double
 	trans.Transform_Coordinate_Coordinate(p, p2)
 	junit.TestCase_assertEquals_double_double_double(xp, p2.x, float64(5.0e-5))
 	junit.TestCase_assertEquals_double_double_double(yp, p2.y, float64(5.0e-5))
-	java.Try(func() int {
+	javaruntime.Try(func() int {
 		{
 			var invTrans *GeomUtil_AffineTransformation = trans.GetInverse()
 			var pInv *Geom_Coordinate = Geom_Coordinate_new()
@@ -195,13 +195,13 @@ func (this *GeomUtil_AffineTransformationTest) CheckTransformation_double_double
 		return 0, false
 	}, nil)
 }
-func (this *GeomUtil_AffineTransformationTest) CheckTransformation_String(geomStr *java.String) {
+func (this *GeomUtil_AffineTransformationTest) CheckTransformation_String(geomStr *javaruntime.String) {
 	var geom *Geom_Geometry = GeomUtil_AffineTransformationTest_rdr.Read_String(geomStr)
 	var trans *GeomUtil_AffineTransformation = GeomUtil_AffineTransformation_rotationInstance_double(float64(1.5707963267948966))
 	var inv *GeomUtil_AffineTransformation = trans.GetInverse()
 	var transGeom *Geom_Geometry = geom.Copy()
-	transGeom.Apply_CoordinateSequenceFilter(java.AnyTo[Geom_CoordinateSequenceFilter](java.Ref(trans)))
-	transGeom.Apply_CoordinateSequenceFilter(java.AnyTo[Geom_CoordinateSequenceFilter](java.Ref(inv)))
+	transGeom.Apply_CoordinateSequenceFilter(javaruntime.AnyTo[Geom_CoordinateSequenceFilter](javaruntime.Ref(trans)))
+	transGeom.Apply_CoordinateSequenceFilter(javaruntime.AnyTo[Geom_CoordinateSequenceFilter](javaruntime.Ref(inv)))
 	var isEqual bool = geom.EqualsExact_Geometry_double(transGeom, float64(5.0e-4))
 	junit.TestCase_assertTrue_boolean(isEqual)
 }

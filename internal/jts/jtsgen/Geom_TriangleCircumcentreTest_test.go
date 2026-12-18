@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -47,18 +47,18 @@ func Geom_TriangleCircumcentreTest_downcast(p *Testjts_GeometryTestCase) *Geom_T
 		return nil
 	}
 	if p.jkind_ < 244 || p.jkind_ > 244 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.geom.TriangleCircumcentreTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.geom.TriangleCircumcentreTest"))
 	}
 	return (*Geom_TriangleCircumcentreTest)(unsafe.Pointer(p))
 }
-func Geom_TriangleCircumcentreTest_new(name *java.String) *Geom_TriangleCircumcentreTest {
+func Geom_TriangleCircumcentreTest_new(name *javaruntime.String) *Geom_TriangleCircumcentreTest {
 	this := &Geom_TriangleCircumcentreTest{}
 	this.jkind_ = 244
 	this.JSetSelf(this)
 	this.Geom_TriangleCircumcentreTest_init(name)
 	return this
 }
-func (this *Geom_TriangleCircumcentreTest) Geom_TriangleCircumcentreTest_init(name *java.String) {
+func (this *Geom_TriangleCircumcentreTest) Geom_TriangleCircumcentreTest_init(name *javaruntime.String) {
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func Geom_TriangleCircumcentreTest_circumcentre(ax float64, ay float64, bx float64, by float64, cx float64, cy float64) *Geom_Coordinate {
@@ -81,9 +81,9 @@ func (this *Geom_TriangleCircumcentreTest) TestSquareDiagonalDD() {
 func (this *Geom_TriangleCircumcentreTest) checkCCEqual_Coordinate_Coordinate(cc1 *Geom_Coordinate, cc2 *Geom_Coordinate) {
 	var isEqual bool = cc1.Equals2D_Coordinate(cc2)
 	if !isEqual {
-		java.System_out.Println_String(jlit_2000)
-		java.System_out.Println_String(Io_WKTWriter_toPoint(cc1))
-		java.System_out.Println_String(Io_WKTWriter_toPoint(cc2))
+		javaruntime.System_out.Println_String(jlit_2000)
+		javaruntime.System_out.Println_String(Io_WKTWriter_toPoint(cc1))
+		javaruntime.System_out.Println_String(Io_WKTWriter_toPoint(cc2))
 	}
 	junit.TestCase_assertTrue_boolean(isEqual)
 }

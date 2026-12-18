@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -90,7 +90,7 @@ func OperationDistance_DistanceOp_closestPoints(g0 *Geom_Geometry, g1 *Geom_Geom
 }
 func (this *OperationDistance_DistanceOp) Distance() float64 {
 	if (this.geom[int32(0)] == nil) || (this.geom[int32(1)] == nil) {
-		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_301)))
+		panic(javaruntime.Ref(javaruntime.IllegalArgumentException_new_String(jlit_301)))
 	}
 	if this.geom[int32(0)].IsEmpty() || this.geom[int32(1)].IsEmpty() {
 		return float64(0.0)
@@ -153,9 +153,9 @@ func (this *OperationDistance_DistanceOp) computeContainmentDistance_int_Geometr
 		return
 	}
 	var locationsIndex int32 = (int32(1) - polyGeomIndex)
-	var polys java.List = GeomUtil_PolygonExtracter_getPolygons_Geometry(polyGeom)
+	var polys javaruntime.List = GeomUtil_PolygonExtracter_getPolygons_Geometry(polyGeom)
 	if polys.Size() > int32(0) {
-		var insideLocs java.List = OperationDistance_ConnectedElementLocationFilter_getLocations(this.geom[locationsIndex])
+		var insideLocs javaruntime.List = OperationDistance_ConnectedElementLocationFilter_getLocations(this.geom[locationsIndex])
 		this.computeContainmentDistance_List_List_GeometryLocationArr(insideLocs, polys, locPtPoly)
 		if this.minDistance <= this.terminateDistance {
 			this.minDistanceLocation[locationsIndex] = locPtPoly[int32(0)]
@@ -164,7 +164,7 @@ func (this *OperationDistance_DistanceOp) computeContainmentDistance_int_Geometr
 		}
 	}
 }
-func (this *OperationDistance_DistanceOp) computeContainmentDistance_List_List_GeometryLocationArr(locs java.List, polys java.List, locPtPoly []*OperationDistance_GeometryLocation) {
+func (this *OperationDistance_DistanceOp) computeContainmentDistance_List_List_GeometryLocationArr(locs javaruntime.List, polys javaruntime.List, locPtPoly []*OperationDistance_GeometryLocation) {
 	{
 		var i int32 = int32(0)
 		for ; i < locs.Size(); i++ {
@@ -192,10 +192,10 @@ func (this *OperationDistance_DistanceOp) computeContainmentDistance_GeometryLoc
 }
 func (this *OperationDistance_DistanceOp) computeFacetDistance() {
 	var locGeom []*OperationDistance_GeometryLocation = make([]*OperationDistance_GeometryLocation, int32(2))
-	var lines0 java.List = GeomUtil_LinearComponentExtracter_getLines_Geometry(this.geom[int32(0)])
-	var lines1 java.List = GeomUtil_LinearComponentExtracter_getLines_Geometry(this.geom[int32(1)])
-	var pts0 java.List = GeomUtil_PointExtracter_getPoints_Geometry(this.geom[int32(0)])
-	var pts1 java.List = GeomUtil_PointExtracter_getPoints_Geometry(this.geom[int32(1)])
+	var lines0 javaruntime.List = GeomUtil_LinearComponentExtracter_getLines_Geometry(this.geom[int32(0)])
+	var lines1 javaruntime.List = GeomUtil_LinearComponentExtracter_getLines_Geometry(this.geom[int32(1)])
+	var pts0 javaruntime.List = GeomUtil_PointExtracter_getPoints_Geometry(this.geom[int32(0)])
+	var pts1 javaruntime.List = GeomUtil_PointExtracter_getPoints_Geometry(this.geom[int32(1)])
 	this.computeMinDistanceLines_List_List_GeometryLocationArr(lines0, lines1, locGeom)
 	this.updateMinDistance_GeometryLocationArr_boolean(locGeom, false)
 	if this.minDistance <= this.terminateDistance {
@@ -220,7 +220,7 @@ func (this *OperationDistance_DistanceOp) computeFacetDistance() {
 	this.computeMinDistancePoints_List_List_GeometryLocationArr(pts0, pts1, locGeom)
 	this.updateMinDistance_GeometryLocationArr_boolean(locGeom, false)
 }
-func (this *OperationDistance_DistanceOp) computeMinDistanceLines_List_List_GeometryLocationArr(lines0 java.List, lines1 java.List, locGeom []*OperationDistance_GeometryLocation) {
+func (this *OperationDistance_DistanceOp) computeMinDistanceLines_List_List_GeometryLocationArr(lines0 javaruntime.List, lines1 javaruntime.List, locGeom []*OperationDistance_GeometryLocation) {
 	{
 		var i int32 = int32(0)
 		for ; i < lines0.Size(); i++ {
@@ -238,7 +238,7 @@ func (this *OperationDistance_DistanceOp) computeMinDistanceLines_List_List_Geom
 		}
 	}
 }
-func (this *OperationDistance_DistanceOp) computeMinDistancePoints_List_List_GeometryLocationArr(points0 java.List, points1 java.List, locGeom []*OperationDistance_GeometryLocation) {
+func (this *OperationDistance_DistanceOp) computeMinDistancePoints_List_List_GeometryLocationArr(points0 javaruntime.List, points1 javaruntime.List, locGeom []*OperationDistance_GeometryLocation) {
 	{
 		var i int32 = int32(0)
 		for ; i < points0.Size(); i++ {
@@ -267,7 +267,7 @@ func (this *OperationDistance_DistanceOp) computeMinDistancePoints_List_List_Geo
 		}
 	}
 }
-func (this *OperationDistance_DistanceOp) computeMinDistanceLinesPoints_List_List_GeometryLocationArr(lines java.List, points java.List, locGeom []*OperationDistance_GeometryLocation) {
+func (this *OperationDistance_DistanceOp) computeMinDistanceLinesPoints_List_List_GeometryLocationArr(lines javaruntime.List, points javaruntime.List, locGeom []*OperationDistance_GeometryLocation) {
 	{
 		var i int32 = int32(0)
 		for ; i < lines.Size(); i++ {

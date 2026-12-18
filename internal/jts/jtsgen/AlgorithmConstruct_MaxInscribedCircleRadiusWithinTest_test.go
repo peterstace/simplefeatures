@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -47,38 +47,38 @@ func AlgorithmConstruct_MaxInscribedCircleRadiusWithinTest_downcast(p *Testjts_G
 		return nil
 	}
 	if p.jkind_ < 189 || p.jkind_ > 189 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.algorithm.construct.MaxInscribedCircleRadiusWithinTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.algorithm.construct.MaxInscribedCircleRadiusWithinTest"))
 	}
 	return (*AlgorithmConstruct_MaxInscribedCircleRadiusWithinTest)(unsafe.Pointer(p))
 }
-func AlgorithmConstruct_MaxInscribedCircleRadiusWithinTest_new(name *java.String) *AlgorithmConstruct_MaxInscribedCircleRadiusWithinTest {
+func AlgorithmConstruct_MaxInscribedCircleRadiusWithinTest_new(name *javaruntime.String) *AlgorithmConstruct_MaxInscribedCircleRadiusWithinTest {
 	this := &AlgorithmConstruct_MaxInscribedCircleRadiusWithinTest{}
 	this.jkind_ = 189
 	this.JSetSelf(this)
 	this.AlgorithmConstruct_MaxInscribedCircleRadiusWithinTest_init(name)
 	return this
 }
-func (this *AlgorithmConstruct_MaxInscribedCircleRadiusWithinTest) AlgorithmConstruct_MaxInscribedCircleRadiusWithinTest_init(name *java.String) {
+func (this *AlgorithmConstruct_MaxInscribedCircleRadiusWithinTest) AlgorithmConstruct_MaxInscribedCircleRadiusWithinTest_init(name *javaruntime.String) {
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *AlgorithmConstruct_MaxInscribedCircleRadiusWithinTest) TestDiamond() {
-	var wkt *java.String = jlit_861
+	var wkt *javaruntime.String = jlit_861
 	this.checkRadiusWithin_String_double_boolean(wkt, float64(int32(0)), false)
 	this.checkRadiusWithin_String_double_boolean(wkt, float64(int32(70)), false)
 	this.checkRadiusWithin_String_double_boolean(wkt, float64(int32(71)), true)
 	this.checkRadiusWithin_String_double_boolean(wkt, float64(int32(1000)), true)
 }
 func (this *AlgorithmConstruct_MaxInscribedCircleRadiusWithinTest) TestIsland() {
-	var wkt *java.String = jlit_862
+	var wkt *javaruntime.String = jlit_862
 	this.checkRadiusWithin_String_double_boolean(wkt, float64(0.1), false)
 	this.checkRadiusWithin_String_double_boolean(wkt, float64(0.2), true)
 }
 func (this *AlgorithmConstruct_MaxInscribedCircleRadiusWithinTest) TestThinQuad() {
-	var wkt *java.String = jlit_863
+	var wkt *javaruntime.String = jlit_863
 	this.checkRadiusWithin_String_double_boolean(wkt, float64(1.0e-5), false)
 	this.checkRadiusWithin_String_double_boolean(wkt, float64(0.001), true)
 }
-func (this *AlgorithmConstruct_MaxInscribedCircleRadiusWithinTest) checkRadiusWithin_String_double_boolean(wkt *java.String, maxRadius float64, expected bool) {
+func (this *AlgorithmConstruct_MaxInscribedCircleRadiusWithinTest) checkRadiusWithin_String_double_boolean(wkt *javaruntime.String, maxRadius float64, expected bool) {
 	var geom *Geom_Geometry = this.Read_String(wkt)
 	var actual bool = AlgorithmConstruct_MaximumInscribedCircle_isRadiusWithin(geom, maxRadius)
 	junit.TestCase_assertEquals_boolean_boolean(expected, actual)

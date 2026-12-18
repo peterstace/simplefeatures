@@ -3,12 +3,12 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.algorithm.NotRepresentableException
 type Algorithm_NotRepresentableException struct {
-	java.Exception
+	javaruntime.Exception
 }
 
 func (this *Algorithm_NotRepresentableException) JClass_Algorithm_NotRepresentableException() *Algorithm_NotRepresentableException {

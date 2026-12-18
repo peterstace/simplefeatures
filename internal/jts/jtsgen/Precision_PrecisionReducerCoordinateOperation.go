@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -48,7 +48,7 @@ func Precision_PrecisionReducerCoordinateOperation_downcast(p *GeomUtil_Geometry
 		return nil
 	}
 	if p.jkind_ < 43 || p.jkind_ > 43 {
-		panic(java.ClassCastError(GeomUtil_GeometryEditor_CoordinateOperation_toAny(p), "org.locationtech.jts.precision.PrecisionReducerCoordinateOperation"))
+		panic(javaruntime.ClassCastError(GeomUtil_GeometryEditor_CoordinateOperation_toAny(p), "org.locationtech.jts.precision.PrecisionReducerCoordinateOperation"))
 	}
 	return (*Precision_PrecisionReducerCoordinateOperation)(unsafe.Pointer(p))
 }

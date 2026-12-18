@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -47,18 +47,18 @@ func OperationRelateng_PolygonNodeConverterTest_downcast(p *Testjts_GeometryTest
 		return nil
 	}
 	if p.jkind_ < 293 || p.jkind_ > 293 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.relateng.PolygonNodeConverterTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.relateng.PolygonNodeConverterTest"))
 	}
 	return (*OperationRelateng_PolygonNodeConverterTest)(unsafe.Pointer(p))
 }
-func OperationRelateng_PolygonNodeConverterTest_new(name *java.String) *OperationRelateng_PolygonNodeConverterTest {
+func OperationRelateng_PolygonNodeConverterTest_new(name *javaruntime.String) *OperationRelateng_PolygonNodeConverterTest {
 	this := &OperationRelateng_PolygonNodeConverterTest{}
 	this.jkind_ = 293
 	this.JSetSelf(this)
 	this.OperationRelateng_PolygonNodeConverterTest_init(name)
 	return this
 }
-func (this *OperationRelateng_PolygonNodeConverterTest) OperationRelateng_PolygonNodeConverterTest_init(name *java.String) {
+func (this *OperationRelateng_PolygonNodeConverterTest) OperationRelateng_PolygonNodeConverterTest_init(name *javaruntime.String) {
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *OperationRelateng_PolygonNodeConverterTest) TestShells() {
@@ -76,24 +76,24 @@ func (this *OperationRelateng_PolygonNodeConverterTest) TestShellAnd2Holes() {
 func (this *OperationRelateng_PolygonNodeConverterTest) TestHoles() {
 	this.checkConversion_List_List(this.collect_NodeSectionArr([]*OperationRelateng_NodeSection{this.sectionHole_double_double_double_double_double_double(float64(int32(7)), float64(int32(0)), float64(int32(5)), float64(int32(5)), float64(int32(6)), float64(int32(0))), this.sectionHole_double_double_double_double_double_double(float64(int32(4)), float64(int32(0)), float64(int32(5)), float64(int32(5)), float64(int32(3)), float64(int32(0)))}), this.collect_NodeSectionArr([]*OperationRelateng_NodeSection{this.sectionShell_double_double_double_double_double_double(float64(int32(4)), float64(int32(0)), float64(int32(5)), float64(int32(5)), float64(int32(6)), float64(int32(0))), this.sectionShell_double_double_double_double_double_double(float64(int32(7)), float64(int32(0)), float64(int32(5)), float64(int32(5)), float64(int32(3)), float64(int32(0)))}))
 }
-func (this *OperationRelateng_PolygonNodeConverterTest) checkConversion_List_List(input java.List, expected java.List) {
-	var actual java.List = OperationRelateng_PolygonNodeConverter_convert(input)
+func (this *OperationRelateng_PolygonNodeConverterTest) checkConversion_List_List(input javaruntime.List, expected javaruntime.List) {
+	var actual javaruntime.List = OperationRelateng_PolygonNodeConverter_convert(input)
 	var isEqual bool = this.checkSectionsEqual_List_List(actual, expected)
 	if !isEqual {
-		java.System_out.Println_String(java.Concat(jlit_4404, this.formatSections_List(expected)))
-		java.System_out.Println_String(java.Concat(jlit_4405, this.formatSections_List(actual)))
+		javaruntime.System_out.Println_String(javaruntime.Concat(jlit_4404, this.formatSections_List(expected)))
+		javaruntime.System_out.Println_String(javaruntime.Concat(jlit_4405, this.formatSections_List(actual)))
 	}
 	junit.TestCase_assertTrue_boolean(isEqual)
 }
-func (this *OperationRelateng_PolygonNodeConverterTest) formatSections_List(sections java.List) *java.String {
-	var sb *java.StringBuilder = java.StringBuilder_new()
+func (this *OperationRelateng_PolygonNodeConverterTest) formatSections_List(sections javaruntime.List) *javaruntime.String {
+	var sb *javaruntime.StringBuilder = javaruntime.StringBuilder_new()
 	for jt0 := sections.Iterator(); jt0.HasNext(); {
 		var ns *OperationRelateng_NodeSection = OperationRelateng_NodeSection_fromAny(jt0.Next())
-		sb.Append_String(java.Concat(java.StrOfObject(java.Ref(ns)), jlit_52))
+		sb.Append_String(javaruntime.Concat(javaruntime.StrOfObject(javaruntime.Ref(ns)), jlit_52))
 	}
 	return sb.ToString()
 }
-func (this *OperationRelateng_PolygonNodeConverterTest) checkSectionsEqual_List_List(ns1 java.List, ns2 java.List) bool {
+func (this *OperationRelateng_PolygonNodeConverterTest) checkSectionsEqual_List_List(ns1 javaruntime.List, ns2 javaruntime.List) bool {
 	if ns1.Size() != ns2.Size() {
 		return false
 	}
@@ -102,7 +102,7 @@ func (this *OperationRelateng_PolygonNodeConverterTest) checkSectionsEqual_List_
 	{
 		var i int32 = int32(0)
 		for ; i < ns1.Size(); i++ {
-			var comp int32 = OperationRelateng_NodeSection_fromAny(ns1.Get_int(i)).CompareTo_Object(java.Ref(OperationRelateng_NodeSection_fromAny(ns2.Get_int(i))))
+			var comp int32 = OperationRelateng_NodeSection_fromAny(ns1.Get_int(i)).CompareTo_Object(javaruntime.Ref(OperationRelateng_NodeSection_fromAny(ns2.Get_int(i))))
 			if comp != int32(0) {
 				return false
 			}
@@ -110,14 +110,14 @@ func (this *OperationRelateng_PolygonNodeConverterTest) checkSectionsEqual_List_
 	}
 	return true
 }
-func (this *OperationRelateng_PolygonNodeConverterTest) sort_List(ns java.List) {
-	ns.Sort_Comparator(java.AnyTo[java.Comparator](java.Ref(OperationRelateng_NodeSection_EdgeAngleComparator_new())))
+func (this *OperationRelateng_PolygonNodeConverterTest) sort_List(ns javaruntime.List) {
+	ns.Sort_Comparator(javaruntime.AnyTo[javaruntime.Comparator](javaruntime.Ref(OperationRelateng_NodeSection_EdgeAngleComparator_new())))
 }
-func (this *OperationRelateng_PolygonNodeConverterTest) collect_NodeSectionArr(sections []*OperationRelateng_NodeSection) java.List {
-	var sectionList java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+func (this *OperationRelateng_PolygonNodeConverterTest) collect_NodeSectionArr(sections []*OperationRelateng_NodeSection) javaruntime.List {
+	var sectionList javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	for _, jv := range sections {
 		var s *OperationRelateng_NodeSection = jv
-		sectionList.Add_Object(java.Ref(s))
+		sectionList.Add_Object(javaruntime.Ref(s))
 	}
 	return sectionList
 }

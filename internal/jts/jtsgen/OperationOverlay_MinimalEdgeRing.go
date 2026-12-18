@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -46,7 +46,7 @@ func OperationOverlay_MinimalEdgeRing_downcast(p *Geomgraph_EdgeRing) *Operation
 		return nil
 	}
 	if p.jkind_ < 102 || p.jkind_ > 102 {
-		panic(java.ClassCastError(Geomgraph_EdgeRing_toAny(p), "org.locationtech.jts.operation.overlay.MinimalEdgeRing"))
+		panic(javaruntime.ClassCastError(Geomgraph_EdgeRing_toAny(p), "org.locationtech.jts.operation.overlay.MinimalEdgeRing"))
 	}
 	return (*OperationOverlay_MinimalEdgeRing)(unsafe.Pointer(p))
 }

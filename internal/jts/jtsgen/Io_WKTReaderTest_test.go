@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"math"
 	"testing"
@@ -44,21 +44,21 @@ func Io_WKTReaderTest_downcast(p *Testjts_GeometryTestCase) *Io_WKTReaderTest {
 		return nil
 	}
 	if p.jkind_ < 249 || p.jkind_ > 249 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.io.WKTReaderTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.io.WKTReaderTest"))
 	}
 	return (*Io_WKTReaderTest)(unsafe.Pointer(p))
 }
 
 var Io_WKTReaderTest_mpCoords [][]float64 = [][]float64{[]float64{float64(int32(10)), float64(int32(10))}, []float64{float64(int32(20)), float64(int32(20))}}
 
-func Io_WKTReaderTest_new(name *java.String) *Io_WKTReaderTest {
+func Io_WKTReaderTest_new(name *javaruntime.String) *Io_WKTReaderTest {
 	this := &Io_WKTReaderTest{}
 	this.jkind_ = 249
 	this.JSetSelf(this)
 	this.Io_WKTReaderTest_init(name)
 	return this
 }
-func (this *Io_WKTReaderTest) Io_WKTReaderTest_init(name *java.String) {
+func (this *Io_WKTReaderTest) Io_WKTReaderTest_init(name *javaruntime.String) {
 	this.mLcoords = [][]float64{[]float64{float64(int32(10)), float64(int32(10)), float64(int32(20)), float64(int32(20))}, []float64{float64(int32(15)), float64(int32(15)), float64(int32(30)), float64(int32(15))}}
 	this.mAcoords = [][]float64{[]float64{float64(int32(10)), float64(int32(10)), float64(int32(10)), float64(int32(20)), float64(int32(20)), float64(int32(20)), float64(int32(20)), float64(int32(15)), float64(int32(10)), float64(int32(10))}, []float64{float64(int32(11)), float64(int32(11)), float64(int32(12)), float64(int32(11)), float64(int32(12)), float64(int32(12)), float64(int32(12)), float64(int32(11)), float64(int32(11)), float64(int32(11))}, []float64{float64(int32(60)), float64(int32(60)), float64(int32(70)), float64(int32(70)), float64(int32(80)), float64(int32(60)), float64(int32(60)), float64(int32(60))}}
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
@@ -73,9 +73,9 @@ func (this *Io_WKTReaderTest) Io_WKTReaderTest_init(name *java.String) {
 	this.readerXYZCloseRings.SetFixStructure_boolean(true)
 }
 func Io_WKTReaderTest_suite() junit.Test {
-	panic(java.Unsupported("runtime junit.TestSuite_new_Class"))
+	panic(javaruntime.Unsupported("runtime junit.TestSuite_new_Class"))
 }
-func Io_WKTReaderTest_createSequences(ordinateFlags *java.EnumSet, xyarray [][]float64) []Geom_CoordinateSequence {
+func Io_WKTReaderTest_createSequences(ordinateFlags *javaruntime.EnumSet, xyarray [][]float64) []Geom_CoordinateSequence {
 	var csarray []Geom_CoordinateSequence = make([]Geom_CoordinateSequence, int32(len(xyarray)))
 	{
 		var i int32 = int32(0)
@@ -85,11 +85,11 @@ func Io_WKTReaderTest_createSequences(ordinateFlags *java.EnumSet, xyarray [][]f
 	}
 	return csarray
 }
-func Io_WKTReaderTest_createSequence(ordinateFlags *java.EnumSet, xy []float64) Geom_CoordinateSequence {
+func Io_WKTReaderTest_createSequence(ordinateFlags *javaruntime.EnumSet, xy []float64) Geom_CoordinateSequence {
 	var dimension int32 = Io_WKTReaderTest_requiredDimension(ordinateFlags)
 	var ordinateValues []float64 = Io_WKTReaderTest_injectZM(ordinateFlags, xy)
 	if (int32(len(ordinateValues)) % dimension) != int32(0) {
-		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_2592)))
+		panic(javaruntime.Ref(javaruntime.IllegalArgumentException_new_String(jlit_2592)))
 	}
 	var size int32 = (int32(len(ordinateValues)) / dimension)
 	var res Geom_CoordinateSequence = Testjts_GeometryTestCase_getCSFactory(ordinateFlags).Create_int_int(size, Io_WKTReaderTest_requiredDimension(ordinateFlags))
@@ -108,10 +108,10 @@ func Io_WKTReaderTest_createSequence(ordinateFlags *java.EnumSet, xy []float64) 
 	}
 	return res
 }
-func Io_WKTReaderTest_requiredDimension(ordinateFlags *java.EnumSet) int32 {
+func Io_WKTReaderTest_requiredDimension(ordinateFlags *javaruntime.EnumSet) int32 {
 	return ordinateFlags.Size()
 }
-func Io_WKTReaderTest_injectZM(ordinateFlags *java.EnumSet, xy []float64) []float64 {
+func Io_WKTReaderTest_injectZM(ordinateFlags *javaruntime.EnumSet, xy []float64) []float64 {
 	var size int32 = (int32(len(xy)) / int32(2))
 	var dimension int32 = Io_WKTReaderTest_requiredDimension(ordinateFlags)
 	var res []float64 = make([]float64, (size * dimension))
@@ -119,13 +119,13 @@ func Io_WKTReaderTest_injectZM(ordinateFlags *java.EnumSet, xy []float64) []floa
 	{
 		var i int32 = int32(0)
 		for ; i < int32(len(xy)); i = (i + int32(2)) {
-			res[java.PostInc(&k)] = xy[i]
-			res[java.PostInc(&k)] = xy[(i + int32(1))]
-			if ordinateFlags.Contains_Object(java.Ref(Io_Ordinate_Z)) {
-				res[java.PostInc(&k)] = float64(int32(10))
+			res[javaruntime.PostInc(&k)] = xy[i]
+			res[javaruntime.PostInc(&k)] = xy[(i + int32(1))]
+			if ordinateFlags.Contains_Object(javaruntime.Ref(Io_Ordinate_Z)) {
+				res[javaruntime.PostInc(&k)] = float64(int32(10))
 			}
-			if ordinateFlags.Contains_Object(java.Ref(Io_Ordinate_M)) {
-				res[java.PostInc(&k)] = float64(int32(11))
+			if ordinateFlags.Contains_Object(javaruntime.Ref(Io_Ordinate_M)) {
+				res[javaruntime.PostInc(&k)] = float64(int32(11))
 			}
 		}
 	}
@@ -190,18 +190,18 @@ func (this *Io_WKTReaderTest) TestLinearRing() {
 	junit.TestCase_assertTrue_boolean(Testjts_GeometryTestCase_isEqual_CoordinateSequence_CoordinateSequence(seqLs3DM, ls3DM.GetCoordinateSequence()))
 }
 func (this *Io_WKTReaderTest) TestLinearRingNotClosed() {
-	java.Try(func() int {
+	javaruntime.Try(func() int {
 		{
 			this.readerXY.Read_String(jlit_2602)
 			junit.TestCase_fail()
 		}
 		return 0
 	}, func(jex any) (int, bool) {
-		if java.Throwable_isInstance(jex) {
-			var e *java.Throwable = java.Throwable_fromAny(jex)
+		if javaruntime.Throwable_isInstance(jex) {
+			var e *javaruntime.Throwable = javaruntime.Throwable_fromAny(jex)
 			{
-				junit.TestCase_assertTrue_boolean(java.IllegalArgumentException_isInstance(java.Ref(e)))
-				junit.TestCase_assertTrue_boolean(e.GetMessage().Contains_CharSequence(java.Ref(jlit_2603)))
+				junit.TestCase_assertTrue_boolean(javaruntime.IllegalArgumentException_isInstance(javaruntime.Ref(e)))
+				junit.TestCase_assertTrue_boolean(e.GetMessage().Contains_CharSequence(javaruntime.Ref(jlit_2603)))
 			}
 			return 0, true
 		}
@@ -422,10 +422,10 @@ func (this *Io_WKTReaderTest) TestLargeNumbers() {
 	junit.TestCase_assertEquals_double_double_double(point1.GetOrdinate_int_int(int32(0), int32(1)), point2.GetOrdinate_int_int(int32(0), int32(1)), float64(1.0e-7))
 }
 func (this *Io_WKTReaderTest) TestTurkishLocale() {
-	var original *java.Locale = java.Locale_getDefault()
-	java.Try(func() int {
+	var original *javaruntime.Locale = javaruntime.Locale_getDefault()
+	javaruntime.Try(func() int {
 		{
-			java.Locale_setDefault_Locale(java.Locale_forLanguageTag(jlit_2631))
+			javaruntime.Locale_setDefault_Locale(javaruntime.Locale_forLanguageTag(jlit_2631))
 			var point *Geom_Point = Geom_Point_downcast((*Geom_Geometry)(unsafe.Pointer(this.readerXY.Read_String(jlit_2632))))
 			junit.TestCase_assertEquals_double_double_double(float64(10.0), point.GetX(), float64(1.0e-7))
 			junit.TestCase_assertEquals_double_double_double(float64(20.0), point.GetY(), float64(1.0e-7))
@@ -433,7 +433,7 @@ func (this *Io_WKTReaderTest) TestTurkishLocale() {
 		return 0
 	}, nil, func() int {
 		{
-			java.Locale_setDefault_Locale(original)
+			javaruntime.Locale_setDefault_Locale(original)
 		}
 		return 0
 	})
@@ -448,7 +448,7 @@ func (this *Io_WKTReaderTest) extractCS_Geometry(geom *Geom_Geometry) Geom_Coord
 	if Geom_LineString_isKind((*Geom_Geometry)(unsafe.Pointer(geom))) {
 		return (Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(geom)))).GetCoordinateSequence()
 	}
-	panic(java.Ref(java.IllegalArgumentException_new_String(java.Concat(jlit_2633, geom.GetGeometryType()))))
+	panic(javaruntime.Ref(javaruntime.IllegalArgumentException_new_String(javaruntime.Concat(jlit_2633, geom.GetGeometryType()))))
 }
 func (this *Io_WKTReaderTest) checkEmpty_Geometry(geom *Geom_Geometry) {
 	junit.TestCase_assertTrue_boolean(geom.IsEmpty())

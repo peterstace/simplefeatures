@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -37,13 +37,13 @@ func Geom_GeometryImplTest_isInstance(o any) bool {
 	_, ok := o.(interface{ JClass_Geom_GeometryImplTest() *Geom_GeometryImplTest })
 	return ok
 }
-func Geom_GeometryImplTest_new(name *java.String) *Geom_GeometryImplTest {
+func Geom_GeometryImplTest_new(name *javaruntime.String) *Geom_GeometryImplTest {
 	this := &Geom_GeometryImplTest{}
 	this.JSetSelf(this)
 	this.Geom_GeometryImplTest_init(name)
 	return this
 }
-func (this *Geom_GeometryImplTest) Geom_GeometryImplTest_init(name *java.String) {
+func (this *Geom_GeometryImplTest) Geom_GeometryImplTest_init(name *javaruntime.String) {
 	this.precisionModel = Geom_PrecisionModel_new_double(float64(int32(1)))
 	this.geometryFactory = Geom_GeometryFactory_new_PrecisionModel_int(this.precisionModel, int32(0))
 	this.reader = Io_WKTReader_new_GeometryFactory(this.geometryFactory)
@@ -51,7 +51,7 @@ func (this *Geom_GeometryImplTest) Geom_GeometryImplTest_init(name *java.String)
 	this.TestCase.TestCase_init_String(name)
 }
 func Geom_GeometryImplTest_suite() junit.Test {
-	panic(java.Unsupported("runtime junit.TestSuite_new_Class"))
+	panic(javaruntime.Unsupported("runtime junit.TestSuite_new_Class"))
 }
 func (this *Geom_GeometryImplTest) TestComparable() {
 	var point *Geom_Geometry = this.reader.Read_String(jlit_580)
@@ -64,8 +64,8 @@ func (this *Geom_GeometryImplTest) TestComparable() {
 	var gc *Geom_Geometry = this.reader.Read_String(jlit_1412)
 	var geometries []*Geom_Geometry = []*Geom_Geometry{gc, mpolygon, mlineString, mpoint, polygon, linearRing, lineString, point}
 	var geometriesExpectedOrder []*Geom_Geometry = []*Geom_Geometry{point, mpoint, lineString, linearRing, mlineString, polygon, mpolygon, gc}
-	java.Arrays_sort_ObjectArr(java.ArrRef(geometries))
-	junit.TestCase_assertTrue_boolean(java.Arrays_equals_ObjectArr_ObjectArr(java.ArrRef(geometries), java.ArrRef(geometriesExpectedOrder)))
+	javaruntime.Arrays_sort_ObjectArr(javaruntime.ArrRef(geometries))
+	junit.TestCase_assertTrue_boolean(javaruntime.Arrays_equals_ObjectArr_ObjectArr(javaruntime.ArrRef(geometries), javaruntime.ArrRef(geometriesExpectedOrder)))
 }
 func (this *Geom_GeometryImplTest) TestPolygonRelate() {
 	var bigPolygon *Geom_Geometry = this.reader.Read_String(jlit_1715)
@@ -113,11 +113,11 @@ func (this *Geom_GeometryImplTest) doTestEquals_Geometry_Geometry_boolean_boolea
 }
 func (this *Geom_GeometryImplTest) TestInvalidateEnvelope() {
 	var g *Geom_Geometry = this.reader.Read_String(jlit_1715)
-	junit.TestCase_assertEquals_Object_Object(java.Ref(Geom_Envelope_new_double_double_double_double(float64(int32(0)), float64(int32(50)), float64(int32(0)), float64(int32(50)))), java.Ref(g.GetEnvelopeInternal()))
-	g.Apply_CoordinateFilter(java.AnyTo[Geom_CoordinateFilter](java.Ref(Geom_GeometryImplTest_1_new(this))))
-	junit.TestCase_assertEquals_Object_Object(java.Ref(Geom_Envelope_new_double_double_double_double(float64(int32(0)), float64(int32(50)), float64(int32(0)), float64(int32(50)))), java.Ref(g.GetEnvelopeInternal()))
+	junit.TestCase_assertEquals_Object_Object(javaruntime.Ref(Geom_Envelope_new_double_double_double_double(float64(int32(0)), float64(int32(50)), float64(int32(0)), float64(int32(50)))), javaruntime.Ref(g.GetEnvelopeInternal()))
+	g.Apply_CoordinateFilter(javaruntime.AnyTo[Geom_CoordinateFilter](javaruntime.Ref(Geom_GeometryImplTest_1_new(this))))
+	junit.TestCase_assertEquals_Object_Object(javaruntime.Ref(Geom_Envelope_new_double_double_double_double(float64(int32(0)), float64(int32(50)), float64(int32(0)), float64(int32(50)))), javaruntime.Ref(g.GetEnvelopeInternal()))
 	g.GeometryChanged()
-	junit.TestCase_assertEquals_Object_Object(java.Ref(Geom_Envelope_new_double_double_double_double(float64(int32(1)), float64(int32(51)), float64(int32(1)), float64(int32(51)))), java.Ref(g.GetEnvelopeInternal()))
+	junit.TestCase_assertEquals_Object_Object(javaruntime.Ref(Geom_Envelope_new_double_double_double_double(float64(int32(1)), float64(int32(51)), float64(int32(1)), float64(int32(51)))), javaruntime.Ref(g.GetEnvelopeInternal()))
 }
 func (this *Geom_GeometryImplTest) TestEquals1() {
 	var polygon1 *Geom_Geometry = this.reader.Read_String(jlit_1715)
@@ -136,7 +136,7 @@ func (this *Geom_GeometryImplTest) TestEqualsExactForLinearRings() {
 	var somethingNotEqualButSameClass *Geom_LinearRing = this.geometryFactory.CreateLinearRing_CoordinateArr([]*Geom_Coordinate{Geom_Coordinate_new_double_double(float64(int32(0)), float64(int32(0))), Geom_Coordinate_new_double_double(float64(int32(100)), float64(int32(0))), Geom_Coordinate_new_double_double(float64(int32(100)), float64(int32(555))), Geom_Coordinate_new_double_double(float64(int32(0)), float64(int32(0)))})
 	var sameClassButEmpty *Geom_LinearRing = this.geometryFactory.CreateLinearRing_CoordinateSequence(nil)
 	var anotherSameClassButEmpty *Geom_LinearRing = this.geometryFactory.CreateLinearRing_CoordinateSequence(nil)
-	var collectionFactory Geom_GeometryImplTest_CollectionFactory = java.AnyTo[Geom_GeometryImplTest_CollectionFactory](java.Ref(Geom_GeometryImplTest_2_new(this)))
+	var collectionFactory Geom_GeometryImplTest_CollectionFactory = javaruntime.AnyTo[Geom_GeometryImplTest_CollectionFactory](javaruntime.Ref(Geom_GeometryImplTest_2_new(this)))
 	this.doTestEqualsExact_Geometry_Geometry_Geometry_Geometry_Geometry_CollectionFactory((*Geom_Geometry)(unsafe.Pointer(x)), (*Geom_Geometry)(unsafe.Pointer(somethingExactlyEqual)), (*Geom_Geometry)(unsafe.Pointer(somethingNotEqualButSameClass)), (*Geom_Geometry)(unsafe.Pointer(sameClassButEmpty)), (*Geom_Geometry)(unsafe.Pointer(anotherSameClassButEmpty)), collectionFactory)
 }
 func (this *Geom_GeometryImplTest) TestEqualsExactForLineStrings() {
@@ -145,9 +145,9 @@ func (this *Geom_GeometryImplTest) TestEqualsExactForLineStrings() {
 	var somethingNotEqualButSameClass *Geom_LineString = this.geometryFactory.CreateLineString_CoordinateArr([]*Geom_Coordinate{Geom_Coordinate_new_double_double(float64(int32(0)), float64(int32(0))), Geom_Coordinate_new_double_double(float64(int32(100)), float64(int32(0))), Geom_Coordinate_new_double_double(float64(int32(100)), float64(int32(555)))})
 	var sameClassButEmpty *Geom_LineString = this.geometryFactory.CreateLineString_CoordinateArr(nil)
 	var anotherSameClassButEmpty *Geom_LineString = this.geometryFactory.CreateLineString_CoordinateArr(nil)
-	var collectionFactory Geom_GeometryImplTest_CollectionFactory = java.AnyTo[Geom_GeometryImplTest_CollectionFactory](java.Ref(Geom_GeometryImplTest_3_new(this)))
+	var collectionFactory Geom_GeometryImplTest_CollectionFactory = javaruntime.AnyTo[Geom_GeometryImplTest_CollectionFactory](javaruntime.Ref(Geom_GeometryImplTest_3_new(this)))
 	this.doTestEqualsExact_Geometry_Geometry_Geometry_Geometry_Geometry_CollectionFactory((*Geom_Geometry)(unsafe.Pointer(x)), (*Geom_Geometry)(unsafe.Pointer(somethingExactlyEqual)), (*Geom_Geometry)(unsafe.Pointer(somethingNotEqualButSameClass)), (*Geom_Geometry)(unsafe.Pointer(sameClassButEmpty)), (*Geom_Geometry)(unsafe.Pointer(anotherSameClassButEmpty)), collectionFactory)
-	var collectionFactory2 Geom_GeometryImplTest_CollectionFactory = java.AnyTo[Geom_GeometryImplTest_CollectionFactory](java.Ref(Geom_GeometryImplTest_4_new(this)))
+	var collectionFactory2 Geom_GeometryImplTest_CollectionFactory = javaruntime.AnyTo[Geom_GeometryImplTest_CollectionFactory](javaruntime.Ref(Geom_GeometryImplTest_4_new(this)))
 	this.doTestEqualsExact_Geometry_Geometry_Geometry_Geometry_Geometry_CollectionFactory((*Geom_Geometry)(unsafe.Pointer(x)), (*Geom_Geometry)(unsafe.Pointer(somethingExactlyEqual)), (*Geom_Geometry)(unsafe.Pointer(somethingNotEqualButSameClass)), (*Geom_Geometry)(unsafe.Pointer(sameClassButEmpty)), (*Geom_Geometry)(unsafe.Pointer(anotherSameClassButEmpty)), collectionFactory2)
 }
 func (this *Geom_GeometryImplTest) TestEqualsExactForPoints() {
@@ -156,7 +156,7 @@ func (this *Geom_GeometryImplTest) TestEqualsExactForPoints() {
 	var somethingNotEqualButSameClass *Geom_Point = this.geometryFactory.CreatePoint_Coordinate(Geom_Coordinate_new_double_double(float64(int32(999)), float64(int32(100))))
 	var sameClassButEmpty *Geom_Point = this.geometryFactory.CreatePoint_Coordinate(nil)
 	var anotherSameClassButEmpty *Geom_Point = this.geometryFactory.CreatePoint_Coordinate(nil)
-	var collectionFactory Geom_GeometryImplTest_CollectionFactory = java.AnyTo[Geom_GeometryImplTest_CollectionFactory](java.Ref(Geom_GeometryImplTest_5_new(this)))
+	var collectionFactory Geom_GeometryImplTest_CollectionFactory = javaruntime.AnyTo[Geom_GeometryImplTest_CollectionFactory](javaruntime.Ref(Geom_GeometryImplTest_5_new(this)))
 	this.doTestEqualsExact_Geometry_Geometry_Geometry_Geometry_Geometry_CollectionFactory((*Geom_Geometry)(unsafe.Pointer(x)), (*Geom_Geometry)(unsafe.Pointer(somethingExactlyEqual)), (*Geom_Geometry)(unsafe.Pointer(somethingNotEqualButSameClass)), (*Geom_Geometry)(unsafe.Pointer(sameClassButEmpty)), (*Geom_Geometry)(unsafe.Pointer(anotherSameClassButEmpty)), collectionFactory)
 }
 func (this *Geom_GeometryImplTest) TestEqualsExactForPolygons() {
@@ -165,7 +165,7 @@ func (this *Geom_GeometryImplTest) TestEqualsExactForPolygons() {
 	var somethingNotEqualButSameClass *Geom_Polygon = Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1724))))
 	var sameClassButEmpty *Geom_Polygon = Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_548))))
 	var anotherSameClassButEmpty *Geom_Polygon = Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_548))))
-	var collectionFactory Geom_GeometryImplTest_CollectionFactory = java.AnyTo[Geom_GeometryImplTest_CollectionFactory](java.Ref(Geom_GeometryImplTest_6_new(this)))
+	var collectionFactory Geom_GeometryImplTest_CollectionFactory = javaruntime.AnyTo[Geom_GeometryImplTest_CollectionFactory](javaruntime.Ref(Geom_GeometryImplTest_6_new(this)))
 	this.doTestEqualsExact_Geometry_Geometry_Geometry_Geometry_Geometry_CollectionFactory((*Geom_Geometry)(unsafe.Pointer(x)), (*Geom_Geometry)(unsafe.Pointer(somethingExactlyEqual)), (*Geom_Geometry)(unsafe.Pointer(somethingNotEqualButSameClass)), (*Geom_Geometry)(unsafe.Pointer(sameClassButEmpty)), (*Geom_Geometry)(unsafe.Pointer(anotherSameClassButEmpty)), collectionFactory)
 }
 func (this *Geom_GeometryImplTest) TestEqualsExactForGeometryCollections() {
@@ -176,7 +176,7 @@ func (this *Geom_GeometryImplTest) TestEqualsExactForGeometryCollections() {
 	var somethingNotEqualButSameClass *Geom_GeometryCollection = this.geometryFactory.CreateGeometryCollection_GeometryArr([]*Geom_Geometry{polygon2})
 	var sameClassButEmpty *Geom_GeometryCollection = this.geometryFactory.CreateGeometryCollection_GeometryArr(nil)
 	var anotherSameClassButEmpty *Geom_GeometryCollection = this.geometryFactory.CreateGeometryCollection_GeometryArr(nil)
-	var collectionFactory Geom_GeometryImplTest_CollectionFactory = java.AnyTo[Geom_GeometryImplTest_CollectionFactory](java.Ref(Geom_GeometryImplTest_7_new(this)))
+	var collectionFactory Geom_GeometryImplTest_CollectionFactory = javaruntime.AnyTo[Geom_GeometryImplTest_CollectionFactory](javaruntime.Ref(Geom_GeometryImplTest_7_new(this)))
 	this.doTestEqualsExact_Geometry_Geometry_Geometry_Geometry_Geometry_CollectionFactory((*Geom_Geometry)(unsafe.Pointer(x)), (*Geom_Geometry)(unsafe.Pointer(somethingExactlyEqual)), (*Geom_Geometry)(unsafe.Pointer(somethingNotEqualButSameClass)), (*Geom_Geometry)(unsafe.Pointer(sameClassButEmpty)), (*Geom_Geometry)(unsafe.Pointer(anotherSameClassButEmpty)), collectionFactory)
 }
 func (this *Geom_GeometryImplTest) TestGeometryCollectionIntersects1() {
@@ -472,7 +472,7 @@ func (this *Geom_GeometryImplTest_2) Geom_GeometryImplTest_2_init() {
 
 }
 func (this *Geom_GeometryImplTest_2) CreateCollection_GeometryArr(geometries []*Geom_Geometry) *Geom_Geometry {
-	return (*Geom_Geometry)(unsafe.Pointer(this.outer_.geometryFactory.CreateMultiLineString_LineStringArr(Geom_GeometryFactory_toLineStringArray(java.AnyTo[java.Collection](java.Arrays_asList(java.ArrRef(geometries)))))))
+	return (*Geom_Geometry)(unsafe.Pointer(this.outer_.geometryFactory.CreateMultiLineString_LineStringArr(Geom_GeometryFactory_toLineStringArray(javaruntime.AnyTo[javaruntime.Collection](javaruntime.Arrays_asList(javaruntime.ArrRef(geometries)))))))
 }
 func (this *Geom_GeometryImplTest_2) JIface_Geom_GeometryImplTest_CollectionFactory() {}
 
@@ -517,7 +517,7 @@ func (this *Geom_GeometryImplTest_3) Geom_GeometryImplTest_3_init() {
 
 }
 func (this *Geom_GeometryImplTest_3) CreateCollection_GeometryArr(geometries []*Geom_Geometry) *Geom_Geometry {
-	return (*Geom_Geometry)(unsafe.Pointer(this.outer_.geometryFactory.CreateMultiLineString_LineStringArr(Geom_GeometryFactory_toLineStringArray(java.AnyTo[java.Collection](java.Arrays_asList(java.ArrRef(geometries)))))))
+	return (*Geom_Geometry)(unsafe.Pointer(this.outer_.geometryFactory.CreateMultiLineString_LineStringArr(Geom_GeometryFactory_toLineStringArray(javaruntime.AnyTo[javaruntime.Collection](javaruntime.Arrays_asList(javaruntime.ArrRef(geometries)))))))
 }
 func (this *Geom_GeometryImplTest_3) JIface_Geom_GeometryImplTest_CollectionFactory() {}
 
@@ -562,7 +562,7 @@ func (this *Geom_GeometryImplTest_4) Geom_GeometryImplTest_4_init() {
 
 }
 func (this *Geom_GeometryImplTest_4) CreateCollection_GeometryArr(geometries []*Geom_Geometry) *Geom_Geometry {
-	return (*Geom_Geometry)(unsafe.Pointer(this.outer_.geometryFactory.CreateMultiLineString_LineStringArr(Geom_GeometryFactory_toLineStringArray(java.AnyTo[java.Collection](java.Arrays_asList(java.ArrRef(geometries)))))))
+	return (*Geom_Geometry)(unsafe.Pointer(this.outer_.geometryFactory.CreateMultiLineString_LineStringArr(Geom_GeometryFactory_toLineStringArray(javaruntime.AnyTo[javaruntime.Collection](javaruntime.Arrays_asList(javaruntime.ArrRef(geometries)))))))
 }
 func (this *Geom_GeometryImplTest_4) JIface_Geom_GeometryImplTest_CollectionFactory() {}
 
@@ -607,7 +607,7 @@ func (this *Geom_GeometryImplTest_5) Geom_GeometryImplTest_5_init() {
 
 }
 func (this *Geom_GeometryImplTest_5) CreateCollection_GeometryArr(geometries []*Geom_Geometry) *Geom_Geometry {
-	return (*Geom_Geometry)(unsafe.Pointer(this.outer_.geometryFactory.CreateMultiPoint_PointArr(Geom_GeometryFactory_toPointArray(java.AnyTo[java.Collection](java.Arrays_asList(java.ArrRef(geometries)))))))
+	return (*Geom_Geometry)(unsafe.Pointer(this.outer_.geometryFactory.CreateMultiPoint_PointArr(Geom_GeometryFactory_toPointArray(javaruntime.AnyTo[javaruntime.Collection](javaruntime.Arrays_asList(javaruntime.ArrRef(geometries)))))))
 }
 func (this *Geom_GeometryImplTest_5) JIface_Geom_GeometryImplTest_CollectionFactory() {}
 
@@ -652,7 +652,7 @@ func (this *Geom_GeometryImplTest_6) Geom_GeometryImplTest_6_init() {
 
 }
 func (this *Geom_GeometryImplTest_6) CreateCollection_GeometryArr(geometries []*Geom_Geometry) *Geom_Geometry {
-	return (*Geom_Geometry)(unsafe.Pointer(this.outer_.geometryFactory.CreateMultiPolygon_PolygonArr(Geom_GeometryFactory_toPolygonArray(java.AnyTo[java.Collection](java.Arrays_asList(java.ArrRef(geometries)))))))
+	return (*Geom_Geometry)(unsafe.Pointer(this.outer_.geometryFactory.CreateMultiPolygon_PolygonArr(Geom_GeometryFactory_toPolygonArray(javaruntime.AnyTo[javaruntime.Collection](javaruntime.Arrays_asList(javaruntime.ArrRef(geometries)))))))
 }
 func (this *Geom_GeometryImplTest_6) JIface_Geom_GeometryImplTest_CollectionFactory() {}
 

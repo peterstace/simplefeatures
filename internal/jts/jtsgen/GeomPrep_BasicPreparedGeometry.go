@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"sync"
 	"unsafe"
 )
@@ -14,7 +14,7 @@ type GeomPrep_BasicPreparedGeometry struct {
 	jhash_            int32
 	jmon_             sync.Mutex
 	baseGeom          *Geom_Geometry
-	representativePts java.List
+	representativePts javaruntime.List
 }
 
 func (this *GeomPrep_BasicPreparedGeometry) JClass_GeomPrep_BasicPreparedGeometry() *GeomPrep_BasicPreparedGeometry {
@@ -54,7 +54,7 @@ func GeomPrep_BasicPreparedGeometry_downcast(p *GeomPrep_BasicPreparedGeometry) 
 		return nil
 	}
 	if p.jkind_ < 30 || p.jkind_ > 33 {
-		panic(java.ClassCastError(GeomPrep_BasicPreparedGeometry_toAny(p), "org.locationtech.jts.geom.prep.BasicPreparedGeometry"))
+		panic(javaruntime.ClassCastError(GeomPrep_BasicPreparedGeometry_toAny(p), "org.locationtech.jts.geom.prep.BasicPreparedGeometry"))
 	}
 	return (*GeomPrep_BasicPreparedGeometry)(unsafe.Pointer(p))
 }
@@ -91,13 +91,13 @@ func (this *GeomPrep_BasicPreparedGeometry) GeomPrep_BasicPreparedGeometry_init(
 func (this *GeomPrep_BasicPreparedGeometry) GetGeometry() *Geom_Geometry {
 	return this.baseGeom
 }
-func (this *GeomPrep_BasicPreparedGeometry) GetRepresentativePoints() java.List {
+func (this *GeomPrep_BasicPreparedGeometry) GetRepresentativePoints() javaruntime.List {
 	return this.representativePts
 }
 func (this *GeomPrep_BasicPreparedGeometry) IsAnyTargetComponentInTest_Geometry(testGeom *Geom_Geometry) bool {
 	var locator *Algorithm_PointLocator = Algorithm_PointLocator_new()
 	{
-		var i java.Iterator = this.representativePts.Iterator()
+		var i javaruntime.Iterator = this.representativePts.Iterator()
 		for i.HasNext() {
 			var p *Geom_Coordinate = Geom_Coordinate_fromAny(i.Next())
 			if locator.Intersects_Coordinate_Geometry(p, testGeom) {
@@ -152,7 +152,7 @@ func (this *GeomPrep_BasicPreparedGeometry) Touches_Geometry(g *Geom_Geometry) b
 func (this *GeomPrep_BasicPreparedGeometry) Within_Geometry(g *Geom_Geometry) bool {
 	return this.baseGeom.Within_Geometry(g)
 }
-func (this *GeomPrep_BasicPreparedGeometry) ToString() *java.String {
+func (this *GeomPrep_BasicPreparedGeometry) ToString() *javaruntime.String {
 	return this.baseGeom.ToString()
 }
 func (this *GeomPrep_BasicPreparedGeometry) ContainsProperly_Geometry(a0 *Geom_Geometry) bool {

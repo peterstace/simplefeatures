@@ -3,14 +3,14 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.util.PriorityQueue
 type Util_PriorityQueue struct {
 	jhash_ int32
 	size   int32
-	items  *java.ArrayList
+	items  *javaruntime.ArrayList
 }
 
 func (this *Util_PriorityQueue) JClass_Util_PriorityQueue() *Util_PriorityQueue { return this }
@@ -40,7 +40,7 @@ func Util_PriorityQueue_new() *Util_PriorityQueue {
 func (this *Util_PriorityQueue) Util_PriorityQueue_init() {
 
 	this.size = int32(0)
-	this.items = java.ArrayList_new()
+	this.items = javaruntime.ArrayList_new()
 	this.items.Add_Object(nil)
 }
 func (this *Util_PriorityQueue) Add_Comparable(x any) {
@@ -49,7 +49,7 @@ func (this *Util_PriorityQueue) Add_Comparable(x any) {
 	var hole int32 = this.size
 	this.items.Set_int_Object(int32(0), x)
 	{
-		for ; java.Comparable_CompareTo_Object(x, this.items.Get_int((hole/int32(2)))) < int32(0); hole = (hole / int32(2)) {
+		for ; javaruntime.Comparable_CompareTo_Object(x, this.items.Get_int((hole/int32(2)))) < int32(0); hole = (hole / int32(2)) {
 			this.items.Set_int_Object(hole, this.items.Get_int((hole / int32(2))))
 		}
 	}
@@ -88,10 +88,10 @@ func (this *Util_PriorityQueue) reorder_int(hole int32) {
 	{
 		for ; (hole * int32(2)) <= this.size; hole = child {
 			child = (hole * int32(2))
-			if (child != this.size) && (java.Comparable_CompareTo_Object((this.items.Get_int((child + int32(1)))), this.items.Get_int(child)) < int32(0)) {
+			if (child != this.size) && (javaruntime.Comparable_CompareTo_Object((this.items.Get_int((child + int32(1)))), this.items.Get_int(child)) < int32(0)) {
 				child++
 			}
-			if java.Comparable_CompareTo_Object((this.items.Get_int(child)), tmp) < int32(0) {
+			if javaruntime.Comparable_CompareTo_Object((this.items.Get_int(child)), tmp) < int32(0) {
 				this.items.Set_int_Object(hole, this.items.Get_int(child))
 			} else {
 				break

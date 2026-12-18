@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -32,13 +32,13 @@ func Io_WKTWriterTest_isInstance(o any) bool {
 	_, ok := o.(interface{ JClass_Io_WKTWriterTest() *Io_WKTWriterTest })
 	return ok
 }
-func Io_WKTWriterTest_new(name *java.String) *Io_WKTWriterTest {
+func Io_WKTWriterTest_new(name *javaruntime.String) *Io_WKTWriterTest {
 	this := &Io_WKTWriterTest{}
 	this.JSetSelf(this)
 	this.Io_WKTWriterTest_init(name)
 	return this
 }
-func (this *Io_WKTWriterTest) Io_WKTWriterTest_init(name *java.String) {
+func (this *Io_WKTWriterTest) Io_WKTWriterTest_init(name *javaruntime.String) {
 	this.precisionModel = Geom_PrecisionModel_new_double(float64(int32(1)))
 	this.geometryFactory = Geom_GeometryFactory_new_PrecisionModel_int(this.precisionModel, int32(0))
 	this.writer = Io_WKTWriter_new()
@@ -48,24 +48,24 @@ func (this *Io_WKTWriterTest) Io_WKTWriterTest_init(name *java.String) {
 	this.writer2DM.SetOutputOrdinates_EnumSet(Io_Ordinate_createXYM())
 }
 func Io_WKTWriterTest_suite() junit.Test {
-	panic(java.Unsupported("runtime junit.TestSuite_new_Class"))
+	panic(javaruntime.Unsupported("runtime junit.TestSuite_new_Class"))
 }
 func (this *Io_WKTWriterTest) TestProperties() {
-	junit.TestCase_assertEquals_Object_Object(java.Ref(Io_Ordinate_createXY()), java.Ref(this.writer.GetOutputOrdinates()))
-	junit.TestCase_assertEquals_Object_Object(java.Ref(Io_Ordinate_createXYZ()), java.Ref(this.writer3D.GetOutputOrdinates()))
-	junit.TestCase_assertEquals_Object_Object(java.Ref(Io_Ordinate_createXYM()), java.Ref(this.writer2DM.GetOutputOrdinates()))
-	var gf *Geom_GeometryFactory = Geom_GeometryFactory_new_CoordinateSequenceFactory(java.AnyTo[Geom_CoordinateSequenceFactory](java.Ref(GeomImpl_PackedCoordinateSequenceFactory_DOUBLE_FACTORY)))
+	junit.TestCase_assertEquals_Object_Object(javaruntime.Ref(Io_Ordinate_createXY()), javaruntime.Ref(this.writer.GetOutputOrdinates()))
+	junit.TestCase_assertEquals_Object_Object(javaruntime.Ref(Io_Ordinate_createXYZ()), javaruntime.Ref(this.writer3D.GetOutputOrdinates()))
+	junit.TestCase_assertEquals_Object_Object(javaruntime.Ref(Io_Ordinate_createXYM()), javaruntime.Ref(this.writer2DM.GetOutputOrdinates()))
+	var gf *Geom_GeometryFactory = Geom_GeometryFactory_new_CoordinateSequenceFactory(javaruntime.AnyTo[Geom_CoordinateSequenceFactory](javaruntime.Ref(GeomImpl_PackedCoordinateSequenceFactory_DOUBLE_FACTORY)))
 	_ = gf
 	var writer3DM *Io_WKTWriter = Io_WKTWriter_new_int(int32(4))
-	junit.TestCase_assertEquals_Object_Object(java.Ref(Io_Ordinate_createXYZM()), java.Ref(writer3DM.GetOutputOrdinates()))
+	junit.TestCase_assertEquals_Object_Object(javaruntime.Ref(Io_Ordinate_createXYZM()), javaruntime.Ref(writer3DM.GetOutputOrdinates()))
 	writer3DM.SetOutputOrdinates_EnumSet(Io_Ordinate_createXY())
-	junit.TestCase_assertEquals_Object_Object(java.Ref(Io_Ordinate_createXY()), java.Ref(writer3DM.GetOutputOrdinates()))
+	junit.TestCase_assertEquals_Object_Object(javaruntime.Ref(Io_Ordinate_createXY()), javaruntime.Ref(writer3DM.GetOutputOrdinates()))
 	writer3DM.SetOutputOrdinates_EnumSet(Io_Ordinate_createXYZ())
-	junit.TestCase_assertEquals_Object_Object(java.Ref(Io_Ordinate_createXYZ()), java.Ref(writer3DM.GetOutputOrdinates()))
+	junit.TestCase_assertEquals_Object_Object(javaruntime.Ref(Io_Ordinate_createXYZ()), javaruntime.Ref(writer3DM.GetOutputOrdinates()))
 	writer3DM.SetOutputOrdinates_EnumSet(Io_Ordinate_createXYM())
-	junit.TestCase_assertEquals_Object_Object(java.Ref(Io_Ordinate_createXYM()), java.Ref(this.writer2DM.GetOutputOrdinates()))
+	junit.TestCase_assertEquals_Object_Object(javaruntime.Ref(Io_Ordinate_createXYM()), javaruntime.Ref(this.writer2DM.GetOutputOrdinates()))
 	writer3DM.SetOutputOrdinates_EnumSet(Io_Ordinate_createXYZM())
-	junit.TestCase_assertEquals_Object_Object(java.Ref(Io_Ordinate_createXYZM()), java.Ref(writer3DM.GetOutputOrdinates()))
+	junit.TestCase_assertEquals_Object_Object(javaruntime.Ref(Io_Ordinate_createXYZM()), javaruntime.Ref(writer3DM.GetOutputOrdinates()))
 }
 func (this *Io_WKTWriterTest) TestWritePoint() {
 	var point *Geom_Point = this.geometryFactory.CreatePoint_Coordinate(Geom_Coordinate_new_double_double(float64(int32(10)), float64(int32(10))))
@@ -137,7 +137,7 @@ func (this *Io_WKTWriterTest) TestWriteLargeNumbers3() {
 func (this *Io_WKTWriterTest) TestWrite3D() {
 	var geometryFactory *Geom_GeometryFactory = Geom_GeometryFactory_new()
 	var point *Geom_Point = geometryFactory.CreatePoint_Coordinate(Geom_Coordinate_new_double_double_double(float64(int32(1)), float64(int32(1)), float64(int32(1))))
-	var wkt *java.String = this.writer3D.Write_Geometry((*Geom_Geometry)(unsafe.Pointer(point)))
+	var wkt *javaruntime.String = this.writer3D.Write_Geometry((*Geom_Geometry)(unsafe.Pointer(point)))
 	junit.TestCase_assertEquals_String_String(jlit_2671, wkt)
 	wkt = this.writer2DM.Write_Geometry((*Geom_Geometry)(unsafe.Pointer(point)))
 	junit.TestCase_assertEquals_String_String(jlit_550, wkt)
@@ -146,14 +146,14 @@ func (this *Io_WKTWriterTest) TestWrite3D_withNaN() {
 	var geometryFactory *Geom_GeometryFactory = Geom_GeometryFactory_new()
 	var coordinates []*Geom_Coordinate = []*Geom_Coordinate{Geom_Coordinate_new_double_double(float64(int32(1)), float64(int32(1))), Geom_Coordinate_new_double_double_double(float64(int32(2)), float64(int32(2)), float64(int32(2)))}
 	var line *Geom_LineString = geometryFactory.CreateLineString_CoordinateArr(coordinates)
-	var wkt *java.String = this.writer3D.Write_Geometry((*Geom_Geometry)(unsafe.Pointer(line)))
+	var wkt *javaruntime.String = this.writer3D.Write_Geometry((*Geom_Geometry)(unsafe.Pointer(line)))
 	junit.TestCase_assertEquals_String_String(jlit_2672, wkt)
 	wkt = this.writer2DM.Write_Geometry((*Geom_Geometry)(unsafe.Pointer(line)))
 	junit.TestCase_assertEquals_String_String(jlit_1028, wkt)
 }
 func (this *Io_WKTWriterTest) TestWktLineStringZM() {
 	var lineZM *Geom_LineString = Geom_GeometryFactory_new().CreateLineString_CoordinateArr([]*Geom_Coordinate{(*Geom_Coordinate)(unsafe.Pointer(Geom_CoordinateXYZM_new_double_double_double_double(float64(int32(1)), float64(int32(2)), float64(int32(3)), float64(int32(4))))), (*Geom_Coordinate)(unsafe.Pointer(Geom_CoordinateXYZM_new_double_double_double_double(float64(int32(5)), float64(int32(6)), float64(int32(7)), float64(int32(8)))))})
-	var write *java.String = Io_WKTWriter_new_int(int32(4)).Write_Geometry((*Geom_Geometry)(unsafe.Pointer(lineZM)))
+	var write *javaruntime.String = Io_WKTWriter_new_int(int32(4)).Write_Geometry((*Geom_Geometry)(unsafe.Pointer(lineZM)))
 	var deserialisiert *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(Io_WKTReader_new().Read_String(write))))
 	junit.TestCase_assertEquals_Object_Object(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(lineZM))), Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(deserialisiert))))
 	junit.TestCase_assertEquals_Object_Object(any(float64(1.0)), any(float64(lineZM.GetPointN_int(int32(0)).GetCoordinate_impl().GetX())))

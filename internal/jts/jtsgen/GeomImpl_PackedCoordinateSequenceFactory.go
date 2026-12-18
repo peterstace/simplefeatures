@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -43,10 +43,10 @@ const GeomImpl_PackedCoordinateSequenceFactory_serialVersionUID int64 = int64(-3
 const GeomImpl_PackedCoordinateSequenceFactory_DOUBLE int32 = int32(0)
 const GeomImpl_PackedCoordinateSequenceFactory_FLOAT int32 = int32(1)
 
-var GeomImpl_PackedCoordinateSequenceFactory_DOUBLE_FACTORY *GeomImpl_PackedCoordinateSequenceFactory = java.StaticInit(func() *GeomImpl_PackedCoordinateSequenceFactory {
+var GeomImpl_PackedCoordinateSequenceFactory_DOUBLE_FACTORY *GeomImpl_PackedCoordinateSequenceFactory = javaruntime.StaticInit(func() *GeomImpl_PackedCoordinateSequenceFactory {
 	return GeomImpl_PackedCoordinateSequenceFactory_new_int(int32(0))
 })
-var GeomImpl_PackedCoordinateSequenceFactory_FLOAT_FACTORY *GeomImpl_PackedCoordinateSequenceFactory = java.StaticInit(func() *GeomImpl_PackedCoordinateSequenceFactory {
+var GeomImpl_PackedCoordinateSequenceFactory_FLOAT_FACTORY *GeomImpl_PackedCoordinateSequenceFactory = javaruntime.StaticInit(func() *GeomImpl_PackedCoordinateSequenceFactory {
 	return GeomImpl_PackedCoordinateSequenceFactory_new_int(int32(1))
 })
 
@@ -84,9 +84,9 @@ func (this *GeomImpl_PackedCoordinateSequenceFactory) Create_CoordinateArr(coord
 		measures = Geom_Coordinates_measures(first)
 	}
 	if this.type_ == int32(0) {
-		return java.AnyTo[Geom_CoordinateSequence](GeomImpl_PackedCoordinateSequence_toAny((*GeomImpl_PackedCoordinateSequence)(unsafe.Pointer(GeomImpl_PackedCoordinateSequence_Double_new_CoordinateArr_int_int(coordinates, dimension, measures)))))
+		return javaruntime.AnyTo[Geom_CoordinateSequence](GeomImpl_PackedCoordinateSequence_toAny((*GeomImpl_PackedCoordinateSequence)(unsafe.Pointer(GeomImpl_PackedCoordinateSequence_Double_new_CoordinateArr_int_int(coordinates, dimension, measures)))))
 	} else {
-		return java.AnyTo[Geom_CoordinateSequence](GeomImpl_PackedCoordinateSequence_toAny((*GeomImpl_PackedCoordinateSequence)(unsafe.Pointer(GeomImpl_PackedCoordinateSequence_Float_new_CoordinateArr_int_int(coordinates, dimension, measures)))))
+		return javaruntime.AnyTo[Geom_CoordinateSequence](GeomImpl_PackedCoordinateSequence_toAny((*GeomImpl_PackedCoordinateSequence)(unsafe.Pointer(GeomImpl_PackedCoordinateSequence_Float_new_CoordinateArr_int_int(coordinates, dimension, measures)))))
 	}
 	panic("unreachable")
 }
@@ -94,9 +94,9 @@ func (this *GeomImpl_PackedCoordinateSequenceFactory) Create_CoordinateSequence(
 	var dimension int32 = coordSeq.GetDimension()
 	var measures int32 = coordSeq.GetMeasures()
 	if this.type_ == int32(0) {
-		return java.AnyTo[Geom_CoordinateSequence](GeomImpl_PackedCoordinateSequence_toAny((*GeomImpl_PackedCoordinateSequence)(unsafe.Pointer(GeomImpl_PackedCoordinateSequence_Double_new_CoordinateArr_int_int(coordSeq.ToCoordinateArray(), dimension, measures)))))
+		return javaruntime.AnyTo[Geom_CoordinateSequence](GeomImpl_PackedCoordinateSequence_toAny((*GeomImpl_PackedCoordinateSequence)(unsafe.Pointer(GeomImpl_PackedCoordinateSequence_Double_new_CoordinateArr_int_int(coordSeq.ToCoordinateArray(), dimension, measures)))))
 	} else {
-		return java.AnyTo[Geom_CoordinateSequence](GeomImpl_PackedCoordinateSequence_toAny((*GeomImpl_PackedCoordinateSequence)(unsafe.Pointer(GeomImpl_PackedCoordinateSequence_Float_new_CoordinateArr_int_int(coordSeq.ToCoordinateArray(), dimension, measures)))))
+		return javaruntime.AnyTo[Geom_CoordinateSequence](GeomImpl_PackedCoordinateSequence_toAny((*GeomImpl_PackedCoordinateSequence)(unsafe.Pointer(GeomImpl_PackedCoordinateSequence_Float_new_CoordinateArr_int_int(coordSeq.ToCoordinateArray(), dimension, measures)))))
 	}
 	panic("unreachable")
 }
@@ -105,36 +105,36 @@ func (this *GeomImpl_PackedCoordinateSequenceFactory) Create_doubleArr_int(packe
 }
 func (this *GeomImpl_PackedCoordinateSequenceFactory) Create_doubleArr_int_int(packedCoordinates []float64, dimension int32, measures int32) Geom_CoordinateSequence {
 	if this.type_ == int32(0) {
-		return java.AnyTo[Geom_CoordinateSequence](GeomImpl_PackedCoordinateSequence_toAny((*GeomImpl_PackedCoordinateSequence)(unsafe.Pointer(GeomImpl_PackedCoordinateSequence_Double_new_doubleArr_int_int(packedCoordinates, dimension, measures)))))
+		return javaruntime.AnyTo[Geom_CoordinateSequence](GeomImpl_PackedCoordinateSequence_toAny((*GeomImpl_PackedCoordinateSequence)(unsafe.Pointer(GeomImpl_PackedCoordinateSequence_Double_new_doubleArr_int_int(packedCoordinates, dimension, measures)))))
 	} else {
-		return java.AnyTo[Geom_CoordinateSequence](GeomImpl_PackedCoordinateSequence_toAny((*GeomImpl_PackedCoordinateSequence)(unsafe.Pointer(GeomImpl_PackedCoordinateSequence_Float_new_doubleArr_int_int(packedCoordinates, dimension, measures)))))
+		return javaruntime.AnyTo[Geom_CoordinateSequence](GeomImpl_PackedCoordinateSequence_toAny((*GeomImpl_PackedCoordinateSequence)(unsafe.Pointer(GeomImpl_PackedCoordinateSequence_Float_new_doubleArr_int_int(packedCoordinates, dimension, measures)))))
 	}
 	panic("unreachable")
 }
 func (this *GeomImpl_PackedCoordinateSequenceFactory) Create_floatArr_int(packedCoordinates []float32, dimension int32) Geom_CoordinateSequence {
-	return this.Create_floatArr_int_int(packedCoordinates, dimension, java.Math_max_int_int(int32(0), (dimension-int32(3))))
+	return this.Create_floatArr_int_int(packedCoordinates, dimension, javaruntime.Math_max_int_int(int32(0), (dimension-int32(3))))
 }
 func (this *GeomImpl_PackedCoordinateSequenceFactory) Create_floatArr_int_int(packedCoordinates []float32, dimension int32, measures int32) Geom_CoordinateSequence {
 	if this.type_ == int32(0) {
-		return java.AnyTo[Geom_CoordinateSequence](GeomImpl_PackedCoordinateSequence_toAny((*GeomImpl_PackedCoordinateSequence)(unsafe.Pointer(GeomImpl_PackedCoordinateSequence_Double_new_floatArr_int_int(packedCoordinates, dimension, measures)))))
+		return javaruntime.AnyTo[Geom_CoordinateSequence](GeomImpl_PackedCoordinateSequence_toAny((*GeomImpl_PackedCoordinateSequence)(unsafe.Pointer(GeomImpl_PackedCoordinateSequence_Double_new_floatArr_int_int(packedCoordinates, dimension, measures)))))
 	} else {
-		return java.AnyTo[Geom_CoordinateSequence](GeomImpl_PackedCoordinateSequence_toAny((*GeomImpl_PackedCoordinateSequence)(unsafe.Pointer(GeomImpl_PackedCoordinateSequence_Float_new_floatArr_int_int(packedCoordinates, dimension, measures)))))
+		return javaruntime.AnyTo[Geom_CoordinateSequence](GeomImpl_PackedCoordinateSequence_toAny((*GeomImpl_PackedCoordinateSequence)(unsafe.Pointer(GeomImpl_PackedCoordinateSequence_Float_new_floatArr_int_int(packedCoordinates, dimension, measures)))))
 	}
 	panic("unreachable")
 }
 func (this *GeomImpl_PackedCoordinateSequenceFactory) Create_int_int(size int32, dimension int32) Geom_CoordinateSequence {
 	if this.type_ == int32(0) {
-		return java.AnyTo[Geom_CoordinateSequence](GeomImpl_PackedCoordinateSequence_toAny((*GeomImpl_PackedCoordinateSequence)(unsafe.Pointer(GeomImpl_PackedCoordinateSequence_Double_new_int_int_int(size, dimension, java.Math_max_int_int(int32(0), (dimension-int32(3))))))))
+		return javaruntime.AnyTo[Geom_CoordinateSequence](GeomImpl_PackedCoordinateSequence_toAny((*GeomImpl_PackedCoordinateSequence)(unsafe.Pointer(GeomImpl_PackedCoordinateSequence_Double_new_int_int_int(size, dimension, javaruntime.Math_max_int_int(int32(0), (dimension-int32(3))))))))
 	} else {
-		return java.AnyTo[Geom_CoordinateSequence](GeomImpl_PackedCoordinateSequence_toAny((*GeomImpl_PackedCoordinateSequence)(unsafe.Pointer(GeomImpl_PackedCoordinateSequence_Float_new_int_int_int(size, dimension, java.Math_max_int_int(int32(0), (dimension-int32(3))))))))
+		return javaruntime.AnyTo[Geom_CoordinateSequence](GeomImpl_PackedCoordinateSequence_toAny((*GeomImpl_PackedCoordinateSequence)(unsafe.Pointer(GeomImpl_PackedCoordinateSequence_Float_new_int_int_int(size, dimension, javaruntime.Math_max_int_int(int32(0), (dimension-int32(3))))))))
 	}
 	panic("unreachable")
 }
 func (this *GeomImpl_PackedCoordinateSequenceFactory) Create_int_int_int(size int32, dimension int32, measures int32) Geom_CoordinateSequence {
 	if this.type_ == int32(0) {
-		return java.AnyTo[Geom_CoordinateSequence](GeomImpl_PackedCoordinateSequence_toAny((*GeomImpl_PackedCoordinateSequence)(unsafe.Pointer(GeomImpl_PackedCoordinateSequence_Double_new_int_int_int(size, dimension, measures)))))
+		return javaruntime.AnyTo[Geom_CoordinateSequence](GeomImpl_PackedCoordinateSequence_toAny((*GeomImpl_PackedCoordinateSequence)(unsafe.Pointer(GeomImpl_PackedCoordinateSequence_Double_new_int_int_int(size, dimension, measures)))))
 	} else {
-		return java.AnyTo[Geom_CoordinateSequence](GeomImpl_PackedCoordinateSequence_toAny((*GeomImpl_PackedCoordinateSequence)(unsafe.Pointer(GeomImpl_PackedCoordinateSequence_Float_new_int_int_int(size, dimension, measures)))))
+		return javaruntime.AnyTo[Geom_CoordinateSequence](GeomImpl_PackedCoordinateSequence_toAny((*GeomImpl_PackedCoordinateSequence)(unsafe.Pointer(GeomImpl_PackedCoordinateSequence_Float_new_int_int_int(size, dimension, measures)))))
 	}
 	panic("unreachable")
 }

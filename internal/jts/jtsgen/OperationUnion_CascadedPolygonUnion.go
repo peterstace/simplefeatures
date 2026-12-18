@@ -3,14 +3,14 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
 // org.locationtech.jts.operation.union.CascadedPolygonUnion
 type OperationUnion_CascadedPolygonUnion struct {
 	jhash_         int32
-	inputPolys     java.AtomicRef[java.Collection]
+	inputPolys     javaruntime.AtomicRef[javaruntime.Collection]
 	geomFactory    *Geom_GeometryFactory
 	unionFun       OperationUnion_UnionStrategy
 	countRemainder int32
@@ -43,29 +43,29 @@ func OperationUnion_CascadedPolygonUnion_isInstance(o any) bool {
 	return ok
 }
 
-var OperationUnion_CascadedPolygonUnion_CLASSIC_UNION OperationUnion_UnionStrategy = java.StaticInit(func() OperationUnion_UnionStrategy {
-	return java.AnyTo[OperationUnion_UnionStrategy](java.Ref(OperationUnion_CascadedPolygonUnion_1_new()))
+var OperationUnion_CascadedPolygonUnion_CLASSIC_UNION OperationUnion_UnionStrategy = javaruntime.StaticInit(func() OperationUnion_UnionStrategy {
+	return javaruntime.AnyTo[OperationUnion_UnionStrategy](javaruntime.Ref(OperationUnion_CascadedPolygonUnion_1_new()))
 })
 
 const OperationUnion_CascadedPolygonUnion_STRTREE_NODE_CAPACITY int32 = int32(4)
 
-func OperationUnion_CascadedPolygonUnion_new_Collection(polys java.Collection) *OperationUnion_CascadedPolygonUnion {
+func OperationUnion_CascadedPolygonUnion_new_Collection(polys javaruntime.Collection) *OperationUnion_CascadedPolygonUnion {
 	this := &OperationUnion_CascadedPolygonUnion{}
 	this.OperationUnion_CascadedPolygonUnion_init_Collection(polys)
 	return this
 }
-func (this *OperationUnion_CascadedPolygonUnion) OperationUnion_CascadedPolygonUnion_init_Collection(polys java.Collection) {
+func (this *OperationUnion_CascadedPolygonUnion) OperationUnion_CascadedPolygonUnion_init_Collection(polys javaruntime.Collection) {
 	this.geomFactory = nil
 	this.countRemainder = int32(0)
 	this.countInput = int32(0)
 	this.OperationUnion_CascadedPolygonUnion_init_Collection_UnionStrategy(polys, OperationUnion_CascadedPolygonUnion_CLASSIC_UNION)
 }
-func OperationUnion_CascadedPolygonUnion_new_Collection_UnionStrategy(polys java.Collection, unionFun OperationUnion_UnionStrategy) *OperationUnion_CascadedPolygonUnion {
+func OperationUnion_CascadedPolygonUnion_new_Collection_UnionStrategy(polys javaruntime.Collection, unionFun OperationUnion_UnionStrategy) *OperationUnion_CascadedPolygonUnion {
 	this := &OperationUnion_CascadedPolygonUnion{}
 	this.OperationUnion_CascadedPolygonUnion_init_Collection_UnionStrategy(polys, unionFun)
 	return this
 }
-func (this *OperationUnion_CascadedPolygonUnion) OperationUnion_CascadedPolygonUnion_init_Collection_UnionStrategy(polys java.Collection, unionFun OperationUnion_UnionStrategy) {
+func (this *OperationUnion_CascadedPolygonUnion) OperationUnion_CascadedPolygonUnion_init_Collection_UnionStrategy(polys javaruntime.Collection, unionFun OperationUnion_UnionStrategy) {
 	this.geomFactory = nil
 	this.countRemainder = int32(0)
 	this.countInput = int32(0)
@@ -73,38 +73,38 @@ func (this *OperationUnion_CascadedPolygonUnion) OperationUnion_CascadedPolygonU
 	this.inputPolys.Store(polys)
 	this.unionFun = unionFun
 	if this.inputPolys.Load() == nil {
-		this.inputPolys.Store(java.AnyTo[java.Collection](java.Ref(java.ArrayList_new())))
+		this.inputPolys.Store(javaruntime.AnyTo[javaruntime.Collection](javaruntime.Ref(javaruntime.ArrayList_new())))
 	}
 	this.countInput = this.inputPolys.Load().Size()
 	this.countRemainder = this.countInput
 }
-func OperationUnion_CascadedPolygonUnion_union_Collection(polys java.Collection) *Geom_Geometry {
+func OperationUnion_CascadedPolygonUnion_union_Collection(polys javaruntime.Collection) *Geom_Geometry {
 	var op *OperationUnion_CascadedPolygonUnion = OperationUnion_CascadedPolygonUnion_new_Collection(polys)
 	return op.Union()
 }
-func OperationUnion_CascadedPolygonUnion_union_Collection_UnionStrategy(polys java.Collection, unionFun OperationUnion_UnionStrategy) *Geom_Geometry {
+func OperationUnion_CascadedPolygonUnion_union_Collection_UnionStrategy(polys javaruntime.Collection, unionFun OperationUnion_UnionStrategy) *Geom_Geometry {
 	var op *OperationUnion_CascadedPolygonUnion = OperationUnion_CascadedPolygonUnion_new_Collection_UnionStrategy(polys, unionFun)
 	return op.Union()
 }
-func OperationUnion_CascadedPolygonUnion_getGeometry(list java.List, index int32) *Geom_Geometry {
+func OperationUnion_CascadedPolygonUnion_getGeometry(list javaruntime.List, index int32) *Geom_Geometry {
 	if index >= list.Size() {
 		return nil
 	}
 	return Geom_Geometry_fromAny(list.Get_int(index))
 }
 func OperationUnion_CascadedPolygonUnion_restrictToPolygons(g *Geom_Geometry) *Geom_Geometry {
-	if java.InstanceOf[Geom_Polygonal](Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(g)))) {
+	if javaruntime.InstanceOf[Geom_Polygonal](Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(g)))) {
 		return g
 	}
-	var polygons java.List = GeomUtil_PolygonExtracter_getPolygons_Geometry(g)
+	var polygons javaruntime.List = GeomUtil_PolygonExtracter_getPolygons_Geometry(g)
 	if polygons.Size() == int32(1) {
 		return (*Geom_Geometry)(unsafe.Pointer(Geom_Polygon_fromAny(polygons.Get_int(int32(0)))))
 	}
-	return (*Geom_Geometry)(unsafe.Pointer(g.GetFactory().CreateMultiPolygon_PolygonArr(Geom_GeometryFactory_toPolygonArray(java.AnyTo[java.Collection](polygons)))))
+	return (*Geom_Geometry)(unsafe.Pointer(g.GetFactory().CreateMultiPolygon_PolygonArr(Geom_GeometryFactory_toPolygonArray(javaruntime.AnyTo[javaruntime.Collection](polygons)))))
 }
 func (this *OperationUnion_CascadedPolygonUnion) Union() *Geom_Geometry {
 	if this.inputPolys.Load() == nil {
-		panic(java.Ref(java.IllegalStateException_new_String(jlit_384)))
+		panic(javaruntime.Ref(javaruntime.IllegalStateException_new_String(jlit_384)))
 	}
 	if this.inputPolys.Load().IsEmpty() {
 		return nil
@@ -112,26 +112,26 @@ func (this *OperationUnion_CascadedPolygonUnion) Union() *Geom_Geometry {
 	this.geomFactory = (Geom_Geometry_fromAny(this.inputPolys.Load().Iterator().Next())).GetFactory()
 	var index *IndexStrtree_STRtree = IndexStrtree_STRtree_new_int(int32(4))
 	{
-		var i java.Iterator = this.inputPolys.Load().Iterator()
+		var i javaruntime.Iterator = this.inputPolys.Load().Iterator()
 		for i.HasNext() {
 			var item *Geom_Geometry = Geom_Geometry_fromAny(i.Next())
 			index.Insert_Envelope_Object(item.GetEnvelopeInternal(), Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(item))))
 		}
 	}
 	this.inputPolys.Store(nil)
-	var itemTree java.List = index.ItemsTree()
+	var itemTree javaruntime.List = index.ItemsTree()
 	var unionAll *Geom_Geometry = this.unionTree_List(itemTree)
 	return unionAll
 }
-func (this *OperationUnion_CascadedPolygonUnion) unionTree_List(geomTree java.List) *Geom_Geometry {
-	var geoms java.List = this.reduceToGeometries_List(geomTree)
+func (this *OperationUnion_CascadedPolygonUnion) unionTree_List(geomTree javaruntime.List) *Geom_Geometry {
+	var geoms javaruntime.List = this.reduceToGeometries_List(geomTree)
 	var union *Geom_Geometry = this.binaryUnion_List(geoms)
 	return union
 }
-func (this *OperationUnion_CascadedPolygonUnion) binaryUnion_List(geoms java.List) *Geom_Geometry {
+func (this *OperationUnion_CascadedPolygonUnion) binaryUnion_List(geoms javaruntime.List) *Geom_Geometry {
 	return this.binaryUnion_List_int_int(geoms, int32(0), geoms.Size())
 }
-func (this *OperationUnion_CascadedPolygonUnion) binaryUnion_List_int_int(geoms java.List, start int32, end int32) *Geom_Geometry {
+func (this *OperationUnion_CascadedPolygonUnion) binaryUnion_List_int_int(geoms javaruntime.List, start int32, end int32) *Geom_Geometry {
 	if (end - start) <= int32(1) {
 		var g0 *Geom_Geometry = OperationUnion_CascadedPolygonUnion_getGeometry(geoms, start)
 		return this.unionSafe_Geometry_Geometry(g0, nil)
@@ -147,15 +147,15 @@ func (this *OperationUnion_CascadedPolygonUnion) binaryUnion_List_int_int(geoms 
 	}
 	panic("unreachable")
 }
-func (this *OperationUnion_CascadedPolygonUnion) reduceToGeometries_List(geomTree java.List) java.List {
-	var geoms java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+func (this *OperationUnion_CascadedPolygonUnion) reduceToGeometries_List(geomTree javaruntime.List) javaruntime.List {
+	var geoms javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	{
-		var i java.Iterator = geomTree.Iterator()
+		var i javaruntime.Iterator = geomTree.Iterator()
 		for i.HasNext() {
 			var o any = i.Next()
 			var geom *Geom_Geometry = nil
-			if java.InstanceOf[java.List](o) {
-				geom = this.unionTree_List(java.AnyTo[java.List](o))
+			if javaruntime.InstanceOf[javaruntime.List](o) {
+				geom = this.unionTree_List(javaruntime.AnyTo[javaruntime.List](o))
 			} else {
 				if Geom_Geometry_isInstance(o) {
 					geom = Geom_Geometry_fromAny(o)
@@ -178,12 +178,12 @@ func (this *OperationUnion_CascadedPolygonUnion) unionSafe_Geometry_Geometry(g0 
 	}
 	this.countRemainder--
 	if Util_Debug_isDebugging() {
-		Util_Debug_println(java.Ref(java.Concat(jlit_385, java.StrOfInt(int32(this.countRemainder)), jlit_386, java.StrOfInt(int32(this.countInput)))))
-		Util_Debug_print_String(java.Concat(jlit_387, java.StrOfInt(int32(g0.GetNumPoints())), jlit_388, java.StrOfInt(int32(g1.GetNumPoints())), jlit_389))
+		Util_Debug_println(javaruntime.Ref(javaruntime.Concat(jlit_385, javaruntime.StrOfInt(int32(this.countRemainder)), jlit_386, javaruntime.StrOfInt(int32(this.countInput)))))
+		Util_Debug_print_String(javaruntime.Concat(jlit_387, javaruntime.StrOfInt(int32(g0.GetNumPoints())), jlit_388, javaruntime.StrOfInt(int32(g1.GetNumPoints())), jlit_389))
 	}
 	var union *Geom_Geometry = this.unionActual_Geometry_Geometry(g0, g1)
 	if Util_Debug_isDebugging() {
-		Util_Debug_println(java.Ref(java.Concat(jlit_390, java.StrOfInt(int32(union.GetNumPoints())))))
+		Util_Debug_println(javaruntime.Ref(javaruntime.Concat(jlit_390, javaruntime.StrOfInt(int32(union.GetNumPoints())))))
 	}
 	return union
 }
@@ -234,7 +234,7 @@ func (this *OperationUnion_CascadedPolygonUnion_1) OperationUnion_CascadedPolygo
 func (this *OperationUnion_CascadedPolygonUnion_1) Union_Geometry_Geometry(g0 *Geom_Geometry, g1 *Geom_Geometry) *Geom_Geometry {
 	var jret *Geom_Geometry
 	_ = jret
-	if jf := java.Try(func() int {
+	if jf := javaruntime.Try(func() int {
 		{
 			jret = OperationOverlaySnap_SnapIfNeededOverlayOp_union(g0, g1)
 			return 1

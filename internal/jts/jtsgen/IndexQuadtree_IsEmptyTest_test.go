@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 )
@@ -36,23 +36,23 @@ func IndexQuadtree_IsEmptyTest_isInstance(o any) bool {
 	})
 	return ok
 }
-func IndexQuadtree_IsEmptyTest_new(name *java.String) *IndexQuadtree_IsEmptyTest {
+func IndexQuadtree_IsEmptyTest_new(name *javaruntime.String) *IndexQuadtree_IsEmptyTest {
 	this := &IndexQuadtree_IsEmptyTest{}
 	this.JSetSelf(this)
 	this.IndexQuadtree_IsEmptyTest_init(name)
 	return this
 }
-func (this *IndexQuadtree_IsEmptyTest) IndexQuadtree_IsEmptyTest_init(name *java.String) {
+func (this *IndexQuadtree_IsEmptyTest) IndexQuadtree_IsEmptyTest_init(name *javaruntime.String) {
 	this.TestCase.TestCase_init_String(name)
 }
 func (this *IndexQuadtree_IsEmptyTest) TestSpatialIndex() {
 	var index *IndexQuadtree_Quadtree = IndexQuadtree_Quadtree_new()
 	junit.TestCase_assertTrue_boolean((index.Size() == int32(0)))
 	junit.TestCase_assertTrue_boolean(index.IsEmpty())
-	index.Insert_Envelope_Object(Geom_Envelope_new_double_double_double_double(float64(int32(0)), float64(int32(0)), float64(int32(1)), float64(int32(1))), java.Ref(jlit_2293))
+	index.Insert_Envelope_Object(Geom_Envelope_new_double_double_double_double(float64(int32(0)), float64(int32(0)), float64(int32(1)), float64(int32(1))), javaruntime.Ref(jlit_2293))
 	junit.TestCase_assertTrue_boolean((index.Size() == int32(1)))
 	junit.TestCase_assertTrue_boolean((!index.IsEmpty()))
-	index.Remove_Envelope_Object(Geom_Envelope_new_double_double_double_double(float64(int32(0)), float64(int32(0)), float64(int32(1)), float64(int32(1))), java.Ref(jlit_2293))
+	index.Remove_Envelope_Object(Geom_Envelope_new_double_double_double_double(float64(int32(0)), float64(int32(0)), float64(int32(1)), float64(int32(1))), javaruntime.Ref(jlit_2293))
 	junit.TestCase_assertTrue_boolean((index.Size() == int32(0)))
 	junit.TestCase_assertTrue_boolean(index.IsEmpty())
 }

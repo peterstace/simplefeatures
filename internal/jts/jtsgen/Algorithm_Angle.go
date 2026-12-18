@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.algorithm.Angle
@@ -55,10 +55,10 @@ func Algorithm_Angle_toRadians(angleDegrees float64) float64 {
 func Algorithm_Angle_angle_Coordinate_Coordinate(p0 *Geom_Coordinate, p1 *Geom_Coordinate) float64 {
 	var dx float64 = (p1.x - p0.x)
 	var dy float64 = (p1.y - p0.y)
-	return java.Math_atan2(dy, dx)
+	return javaruntime.Math_atan2(dy, dx)
 }
 func Algorithm_Angle_angle_Coordinate(p *Geom_Coordinate) float64 {
-	return java.Math_atan2(p.y, p.x)
+	return javaruntime.Math_atan2(p.y, p.x)
 }
 func Algorithm_Angle_isAcute(p0 *Geom_Coordinate, p1 *Geom_Coordinate, p2 *Geom_Coordinate) bool {
 	var dx0 float64 = (p0.x - p1.x)
@@ -104,7 +104,7 @@ func Algorithm_Angle_interiorAngle(p0 *Geom_Coordinate, p1 *Geom_Coordinate, p2 
 	return Algorithm_Angle_normalizePositive((angleNext - anglePrev))
 }
 func Algorithm_Angle_getTurn(ang1 float64, ang2 float64) int32 {
-	var crossproduct float64 = java.Math_sin((ang2 - ang1))
+	var crossproduct float64 = javaruntime.Math_sin((ang2 - ang1))
 	if crossproduct > float64(int32(0)) {
 		return int32(1)
 	}
@@ -153,15 +153,15 @@ func Algorithm_Angle_diff(ang1 float64, ang2 float64) float64 {
 	return delAngle
 }
 func Algorithm_Angle_sinSnap(ang float64) float64 {
-	var res float64 = java.Math_sin(ang)
-	if java.Math_abs_double(res) < float64(5.0e-16) {
+	var res float64 = javaruntime.Math_sin(ang)
+	if javaruntime.Math_abs_double(res) < float64(5.0e-16) {
 		return float64(0.0)
 	}
 	return res
 }
 func Algorithm_Angle_cosSnap(ang float64) float64 {
-	var res float64 = java.Math_cos(ang)
-	if java.Math_abs_double(res) < float64(5.0e-16) {
+	var res float64 = javaruntime.Math_cos(ang)
+	if javaruntime.Math_abs_double(res) < float64(5.0e-16) {
 		return float64(0.0)
 	}
 	return res

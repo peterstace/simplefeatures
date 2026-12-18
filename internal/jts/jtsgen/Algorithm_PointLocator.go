@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -58,7 +58,7 @@ func (this *Algorithm_PointLocator) Algorithm_PointLocator_init_BoundaryNodeRule
 	this.boundaryRule = Algorithm_BoundaryNodeRule_OGC_SFS_BOUNDARY_RULE
 
 	if boundaryRule == nil {
-		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_21)))
+		panic(javaruntime.Ref(javaruntime.IllegalArgumentException_new_String(jlit_21)))
 	}
 	this.boundaryRule = boundaryRule
 }
@@ -121,7 +121,7 @@ func (this *Algorithm_PointLocator) computeLocation_Coordinate_Geometry(p *Geom_
 					}
 				} else {
 					if Geom_GeometryCollection_isKind((*Geom_Geometry)(unsafe.Pointer(geom))) {
-						var geomi java.Iterator = java.AnyTo[java.Iterator](java.Ref(Geom_GeometryCollectionIterator_new((*Geom_Geometry)(unsafe.Pointer(Geom_GeometryCollection_downcast((*Geom_Geometry)(unsafe.Pointer(geom))))))))
+						var geomi javaruntime.Iterator = javaruntime.AnyTo[javaruntime.Iterator](javaruntime.Ref(Geom_GeometryCollectionIterator_new((*Geom_Geometry)(unsafe.Pointer(Geom_GeometryCollection_downcast((*Geom_Geometry)(unsafe.Pointer(geom))))))))
 						for geomi.HasNext() {
 							var g2 *Geom_Geometry = Geom_Geometry_fromAny(geomi.Next())
 							if unsafe.Pointer(g2) != unsafe.Pointer(geom) {

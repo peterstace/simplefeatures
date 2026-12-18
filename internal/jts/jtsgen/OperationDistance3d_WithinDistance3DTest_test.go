@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 )
@@ -11,7 +11,7 @@ import (
 // org.locationtech.jts.operation.distance3d.WithinDistance3DTest
 type OperationDistance3d_WithinDistance3DTest struct {
 	junit.TestCase
-	polyHoleFlat *java.String
+	polyHoleFlat *javaruntime.String
 }
 
 func (this *OperationDistance3d_WithinDistance3DTest) JClass_OperationDistance3d_WithinDistance3DTest() *OperationDistance3d_WithinDistance3DTest {
@@ -38,16 +38,16 @@ func OperationDistance3d_WithinDistance3DTest_isInstance(o any) bool {
 	return ok
 }
 
-var OperationDistance3d_WithinDistance3DTest_geomFact *Geom_GeometryFactory = java.StaticInit(func() *Geom_GeometryFactory { return Geom_GeometryFactory_new() })
-var OperationDistance3d_WithinDistance3DTest_rdr *Io_WKTReader = java.StaticInit(func() *Io_WKTReader { return Io_WKTReader_new() })
+var OperationDistance3d_WithinDistance3DTest_geomFact *Geom_GeometryFactory = javaruntime.StaticInit(func() *Geom_GeometryFactory { return Geom_GeometryFactory_new() })
+var OperationDistance3d_WithinDistance3DTest_rdr *Io_WKTReader = javaruntime.StaticInit(func() *Io_WKTReader { return Io_WKTReader_new() })
 
-func OperationDistance3d_WithinDistance3DTest_new(name *java.String) *OperationDistance3d_WithinDistance3DTest {
+func OperationDistance3d_WithinDistance3DTest_new(name *javaruntime.String) *OperationDistance3d_WithinDistance3DTest {
 	this := &OperationDistance3d_WithinDistance3DTest{}
 	this.JSetSelf(this)
 	this.OperationDistance3d_WithinDistance3DTest_init(name)
 	return this
 }
-func (this *OperationDistance3d_WithinDistance3DTest) OperationDistance3d_WithinDistance3DTest_init(name *java.String) {
+func (this *OperationDistance3d_WithinDistance3DTest) OperationDistance3d_WithinDistance3DTest_init(name *javaruntime.String) {
 	this.polyHoleFlat = jlit_3511
 	this.TestCase.TestCase_init_String(name)
 }
@@ -127,13 +127,13 @@ func (this *OperationDistance3d_WithinDistance3DTest) TestMultiLineString() {
 func (this *OperationDistance3d_WithinDistance3DTest) TestMultiPolygon() {
 	this.checkWithinDistance_String_String_double(jlit_3589, jlit_3590, float64(int32(10)))
 }
-func (this *OperationDistance3d_WithinDistance3DTest) checkWithinDistance_String_String_double(wkt1 *java.String, wkt2 *java.String, distance float64) {
+func (this *OperationDistance3d_WithinDistance3DTest) checkWithinDistance_String_String_double(wkt1 *javaruntime.String, wkt2 *javaruntime.String, distance float64) {
 	this.checkWithinDistance_String_String_double_boolean(wkt1, wkt2, distance, true)
 }
-func (this *OperationDistance3d_WithinDistance3DTest) checkWithinDistance_String_String_double_boolean(wkt1 *java.String, wkt2 *java.String, distance float64, expectedResult bool) {
+func (this *OperationDistance3d_WithinDistance3DTest) checkWithinDistance_String_String_double_boolean(wkt1 *javaruntime.String, wkt2 *javaruntime.String, distance float64, expectedResult bool) {
 	var g1 *Geom_Geometry
 	var g2 *Geom_Geometry
-	java.Try(func() int {
+	javaruntime.Try(func() int {
 		{
 			g1 = OperationDistance3d_WithinDistance3DTest_rdr.Read_String(wkt1)
 		}
@@ -142,13 +142,13 @@ func (this *OperationDistance3d_WithinDistance3DTest) checkWithinDistance_String
 		if Io_ParseException_isInstance(jex) {
 			var e *Io_ParseException = Io_ParseException_fromAny(jex)
 			{
-				panic(java.Ref(java.RuntimeException_new_String(java.ObjectImpl_ToString(java.Ref(e)))))
+				panic(javaruntime.Ref(javaruntime.RuntimeException_new_String(javaruntime.ObjectImpl_ToString(javaruntime.Ref(e)))))
 			}
 			return 0, true
 		}
 		return 0, false
 	}, nil)
-	java.Try(func() int {
+	javaruntime.Try(func() int {
 		{
 			g2 = OperationDistance3d_WithinDistance3DTest_rdr.Read_String(wkt2)
 		}
@@ -157,7 +157,7 @@ func (this *OperationDistance3d_WithinDistance3DTest) checkWithinDistance_String
 		if Io_ParseException_isInstance(jex) {
 			var e *Io_ParseException = Io_ParseException_fromAny(jex)
 			{
-				panic(java.Ref(java.RuntimeException_new_String(java.ObjectImpl_ToString(java.Ref(e)))))
+				panic(javaruntime.Ref(javaruntime.RuntimeException_new_String(javaruntime.ObjectImpl_ToString(javaruntime.Ref(e)))))
 			}
 			return 0, true
 		}

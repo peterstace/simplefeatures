@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // test.jts.TestFiles
@@ -38,6 +38,6 @@ func Testjts_TestFiles_new() *Testjts_TestFiles {
 func (this *Testjts_TestFiles) Testjts_TestFiles_init() {
 
 }
-func Testjts_TestFiles_getResourceFilePath(fileName *java.String) *java.String {
-	panic(java.Unsupported("runtime java.Class.GetClassLoader"))
+func Testjts_TestFiles_getResourceFilePath(fileName *javaruntime.String) *javaruntime.String {
+	panic(javaruntime.Unsupported("runtime javaruntime.Class.GetClassLoader"))
 }

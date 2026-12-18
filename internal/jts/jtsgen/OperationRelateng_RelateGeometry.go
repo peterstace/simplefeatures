@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"sync/atomic"
 	"unsafe"
 )
@@ -15,7 +15,7 @@ type OperationRelateng_RelateGeometry struct {
 	isPrepared       bool
 	geomEnv          *Geom_Envelope
 	geomDim          int32
-	uniquePoints     java.AtomicRef[java.Set]
+	uniquePoints     javaruntime.AtomicRef[javaruntime.Set]
 	boundaryNodeRule Algorithm_BoundaryNodeRule
 	locator          atomic.Pointer[OperationRelateng_RelatePointLocator]
 	hasPoints        bool
@@ -92,8 +92,8 @@ func (this *OperationRelateng_RelateGeometry) OperationRelateng_RelateGeometry_i
 	this.analyzeDimensions()
 	this.isLineZeroLen = this.isZeroLengthLine_Geometry(this.geom)
 }
-func OperationRelateng_RelateGeometry_name(isA bool) *java.String {
-	return func() *java.String {
+func OperationRelateng_RelateGeometry_name(isA bool) *javaruntime.String {
+	return func() *javaruntime.String {
 		if isA {
 			return jlit_360
 		}
@@ -101,7 +101,7 @@ func OperationRelateng_RelateGeometry_name(isA bool) *java.String {
 	}()
 }
 func OperationRelateng_RelateGeometry_isZeroLength_Geometry(geom *Geom_Geometry) bool {
-	var geomi java.Iterator = java.AnyTo[java.Iterator](java.Ref(Geom_GeometryCollectionIterator_new(geom)))
+	var geomi javaruntime.Iterator = javaruntime.AnyTo[javaruntime.Iterator](javaruntime.Ref(Geom_GeometryCollectionIterator_new(geom)))
 	for geomi.HasNext() {
 		var elem *Geom_Geometry = Geom_Geometry_fromAny(geomi.Next())
 		if Geom_LineString_isKind((*Geom_Geometry)(unsafe.Pointer(elem))) {
@@ -128,7 +128,7 @@ func OperationRelateng_RelateGeometry_isZeroLength_LineString(line *Geom_LineStr
 	return true
 }
 func OperationRelateng_RelateGeometry_isSinglePolygonNoHoles(geom *Geom_Geometry) bool {
-	if !(java.InstanceOf[Geom_Polygonal](Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(geom))))) {
+	if !(javaruntime.InstanceOf[Geom_Polygonal](Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(geom))))) {
 		return false
 	}
 	if geom.GetNumGeometries() > int32(1) {
@@ -141,7 +141,7 @@ func OperationRelateng_RelateGeometry_isSinglePolygonNoHoles(geom *Geom_Geometry
 func OperationRelateng_RelateGeometry_orient(pts []*Geom_Coordinate, orientCW bool) []*Geom_Coordinate {
 	var isFlipped bool = (orientCW == Algorithm_Orientation_isCCW_CoordinateArr(pts))
 	if isFlipped {
-		pts = java.AnyTo[[]*Geom_Coordinate](java.CloneSlice(pts))
+		pts = javaruntime.AnyTo[[]*Geom_Coordinate](javaruntime.CloneSlice(pts))
 		Geom_CoordinateArrays_reverse(pts)
 	}
 	return pts
@@ -171,7 +171,7 @@ func (this *OperationRelateng_RelateGeometry) analyzeDimensions() {
 		this.geomDim = int32(2)
 		return
 	}
-	var geomi java.Iterator = java.AnyTo[java.Iterator](java.Ref(Geom_GeometryCollectionIterator_new(this.geom)))
+	var geomi javaruntime.Iterator = javaruntime.AnyTo[javaruntime.Iterator](javaruntime.Ref(Geom_GeometryCollectionIterator_new(this.geom)))
 	for geomi.HasNext() {
 		var elem *Geom_Geometry = Geom_Geometry_fromAny(geomi.Next())
 		if elem.IsEmpty() {
@@ -284,24 +284,24 @@ func (this *OperationRelateng_RelateGeometry) IsEmpty() bool {
 func (this *OperationRelateng_RelateGeometry) HasBoundary() bool {
 	return this.getLocator().HasBoundary()
 }
-func (this *OperationRelateng_RelateGeometry) GetUniquePoints() java.Set {
+func (this *OperationRelateng_RelateGeometry) GetUniquePoints() javaruntime.Set {
 	if this.uniquePoints.Load() == nil {
 		this.uniquePoints.Store(this.createUniquePoints())
 	}
 	return this.uniquePoints.Load()
 }
-func (this *OperationRelateng_RelateGeometry) createUniquePoints() java.Set {
-	var pts java.List = GeomUtil_ComponentCoordinateExtracter_getCoordinates(this.geom)
-	var set java.Set = java.AnyTo[java.Set](java.Ref(java.HashSet_new()))
-	set.AddAll_Collection(java.AnyTo[java.Collection](pts))
+func (this *OperationRelateng_RelateGeometry) createUniquePoints() javaruntime.Set {
+	var pts javaruntime.List = GeomUtil_ComponentCoordinateExtracter_getCoordinates(this.geom)
+	var set javaruntime.Set = javaruntime.AnyTo[javaruntime.Set](javaruntime.Ref(javaruntime.HashSet_new()))
+	set.AddAll_Collection(javaruntime.AnyTo[javaruntime.Collection](pts))
 	return set
 }
-func (this *OperationRelateng_RelateGeometry) GetEffectivePoints() java.List {
-	var ptListAll java.List = GeomUtil_PointExtracter_getPoints_Geometry(this.geom)
+func (this *OperationRelateng_RelateGeometry) GetEffectivePoints() javaruntime.List {
+	var ptListAll javaruntime.List = GeomUtil_PointExtracter_getPoints_Geometry(this.geom)
 	if this.GetDimensionReal() <= int32(0) {
 		return ptListAll
 	}
-	var ptList java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	var ptList javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	for jt0 := ptListAll.Iterator(); jt0.HasNext(); {
 		var p *Geom_Point = Geom_Point_fromAny(jt0.Next())
 		if p.IsEmpty_impl() {
@@ -314,12 +314,12 @@ func (this *OperationRelateng_RelateGeometry) GetEffectivePoints() java.List {
 	}
 	return ptList
 }
-func (this *OperationRelateng_RelateGeometry) ExtractSegmentStrings_boolean_Envelope(isA bool, env *Geom_Envelope) java.List {
-	var segStrings java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+func (this *OperationRelateng_RelateGeometry) ExtractSegmentStrings_boolean_Envelope(isA bool, env *Geom_Envelope) javaruntime.List {
+	var segStrings javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	this.extractSegmentStrings_boolean_Envelope_Geometry_int_List(isA, env, this.geom, int32(0), segStrings)
 	return segStrings
 }
-func (this *OperationRelateng_RelateGeometry) extractSegmentStrings_boolean_Envelope_Geometry_int_List(isA bool, env *Geom_Envelope, geom *Geom_Geometry, elementId int32, segStrings java.List) int32 {
+func (this *OperationRelateng_RelateGeometry) extractSegmentStrings_boolean_Envelope_Geometry_int_List(isA bool, env *Geom_Envelope, geom *Geom_Geometry, elementId int32, segStrings javaruntime.List) int32 {
 	var parentPolygonal *Geom_MultiPolygon = nil
 	if Geom_MultiPolygon_isKind((*Geom_Geometry)(unsafe.Pointer(geom))) {
 		parentPolygonal = Geom_MultiPolygon_downcast((*Geom_Geometry)(unsafe.Pointer(geom)))
@@ -338,7 +338,7 @@ func (this *OperationRelateng_RelateGeometry) extractSegmentStrings_boolean_Enve
 	}
 	return elementId
 }
-func (this *OperationRelateng_RelateGeometry) extractSegmentStringsFromAtomic_boolean_Geometry_MultiPolygon_Envelope_int_List(isA bool, geom *Geom_Geometry, parentPolygonal *Geom_MultiPolygon, env *Geom_Envelope, elementId int32, segStrings java.List) {
+func (this *OperationRelateng_RelateGeometry) extractSegmentStringsFromAtomic_boolean_Geometry_MultiPolygon_Envelope_int_List(isA bool, geom *Geom_Geometry, parentPolygonal *Geom_MultiPolygon, env *Geom_Envelope, elementId int32, segStrings javaruntime.List) {
 	if geom.IsEmpty() {
 		return
 	}
@@ -368,7 +368,7 @@ func (this *OperationRelateng_RelateGeometry) extractSegmentStringsFromAtomic_bo
 		}
 	}
 }
-func (this *OperationRelateng_RelateGeometry) extractRingToSegmentString_boolean_LinearRing_int_Envelope_Geometry_int_List(isA bool, ring *Geom_LinearRing, ringId int32, env *Geom_Envelope, parentPoly *Geom_Geometry, elementId int32, segStrings java.List) {
+func (this *OperationRelateng_RelateGeometry) extractRingToSegmentString_boolean_LinearRing_int_Envelope_Geometry_int_List(isA bool, ring *Geom_LinearRing, ringId int32, env *Geom_Envelope, parentPoly *Geom_Geometry, elementId int32, segStrings javaruntime.List) {
 	if ring.IsEmpty_impl() {
 		return
 	}
@@ -380,6 +380,6 @@ func (this *OperationRelateng_RelateGeometry) extractRingToSegmentString_boolean
 	var ss *OperationRelateng_RelateSegmentString = OperationRelateng_RelateSegmentString_createRing(pts, isA, elementId, ringId, parentPoly, this)
 	segStrings.Add_Object(Noding_BasicSegmentString_toAny((*Noding_BasicSegmentString)(unsafe.Pointer(ss))))
 }
-func (this *OperationRelateng_RelateGeometry) ToString() *java.String {
+func (this *OperationRelateng_RelateGeometry) ToString() *javaruntime.String {
 	return this.geom.ToString()
 }

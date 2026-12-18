@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -47,103 +47,103 @@ func OperationValid_ValidSelfTouchingRingTest_downcast(p *Testjts_GeometryTestCa
 		return nil
 	}
 	if p.jkind_ < 305 || p.jkind_ > 305 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.valid.ValidSelfTouchingRingTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.valid.ValidSelfTouchingRingTest"))
 	}
 	return (*OperationValid_ValidSelfTouchingRingTest)(unsafe.Pointer(p))
 }
-func OperationValid_ValidSelfTouchingRingTest_new(name *java.String) *OperationValid_ValidSelfTouchingRingTest {
+func OperationValid_ValidSelfTouchingRingTest_new(name *javaruntime.String) *OperationValid_ValidSelfTouchingRingTest {
 	this := &OperationValid_ValidSelfTouchingRingTest{}
 	this.jkind_ = 305
 	this.JSetSelf(this)
 	this.OperationValid_ValidSelfTouchingRingTest_init(name)
 	return this
 }
-func (this *OperationValid_ValidSelfTouchingRingTest) OperationValid_ValidSelfTouchingRingTest_init(name *java.String) {
+func (this *OperationValid_ValidSelfTouchingRingTest) OperationValid_ValidSelfTouchingRingTest_init(name *javaruntime.String) {
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *OperationValid_ValidSelfTouchingRingTest) TestShellAndHoleSelfTouch() {
-	var wkt *java.String = jlit_4879
+	var wkt *javaruntime.String = jlit_4879
 	this.checkIsValidSTR_String_boolean(wkt, true)
 	this.checkIsValidOGC_String_boolean(wkt, false)
 }
 func (this *OperationValid_ValidSelfTouchingRingTest) TestShellTouchAtHole() {
-	var wkt *java.String = jlit_4880
+	var wkt *javaruntime.String = jlit_4880
 	this.checkIsValidSTR_String_boolean(wkt, true)
 	this.checkIsValidOGC_String_boolean(wkt, false)
 }
 func (this *OperationValid_ValidSelfTouchingRingTest) TestShellTouchInChain() {
-	var wkt *java.String = jlit_4881
+	var wkt *javaruntime.String = jlit_4881
 	this.checkIsValidSTR_String_boolean(wkt, true)
 	this.checkIsValidOGC_String_boolean(wkt, false)
 }
 func (this *OperationValid_ValidSelfTouchingRingTest) TestHoleTouchInChain() {
-	var wkt *java.String = jlit_4882
+	var wkt *javaruntime.String = jlit_4882
 	this.checkIsValidSTR_String_boolean(wkt, true)
 	this.checkIsValidOGC_String_boolean(wkt, false)
 }
 func (this *OperationValid_ValidSelfTouchingRingTest) TestShellHoleAndHoleHoleTouch() {
-	var wkt *java.String = jlit_4883
+	var wkt *javaruntime.String = jlit_4883
 	this.checkIsValidSTR_String_boolean(wkt, true)
 	this.checkIsValidOGC_String_boolean(wkt, true)
 }
 func (this *OperationValid_ValidSelfTouchingRingTest) TestShellSelfTouchHoleOverlappingHole() {
-	var wkt *java.String = jlit_4884
+	var wkt *javaruntime.String = jlit_4884
 	this.checkIsValidSTR_String_boolean(wkt, false)
 	this.checkIsValidOGC_String_boolean(wkt, false)
 }
 func (this *OperationValid_ValidSelfTouchingRingTest) TestDisconnectedInteriorShellSelfTouchAtNonVertex() {
-	var wkt *java.String = jlit_4885
+	var wkt *javaruntime.String = jlit_4885
 	this.checkIsValidSTR_String_boolean(wkt, false)
 	this.checkIsValidOGC_String_boolean(wkt, false)
 }
 func (this *OperationValid_ValidSelfTouchingRingTest) TestDisconnectedInteriorShellSelfTouchAtVertex() {
-	var wkt *java.String = jlit_4886
+	var wkt *javaruntime.String = jlit_4886
 	this.checkIsValidSTR_String_boolean(wkt, false)
 	this.checkIsValidOGC_String_boolean(wkt, false)
 }
 func (this *OperationValid_ValidSelfTouchingRingTest) TestDisconnectedInteriorShellTouchAtVertices() {
-	var wkt *java.String = jlit_4887
+	var wkt *javaruntime.String = jlit_4887
 	this.checkIsValidSTR_String_boolean(wkt, false)
 	this.checkIsValidOGC_String_boolean(wkt, false)
 }
 func (this *OperationValid_ValidSelfTouchingRingTest) TestDisconnectedInteriorHoleTouch() {
-	var wkt *java.String = jlit_4888
+	var wkt *javaruntime.String = jlit_4888
 	this.checkIsValidSTR_String_boolean(wkt, false)
 	this.checkIsValidOGC_String_boolean(wkt, false)
 }
 func (this *OperationValid_ValidSelfTouchingRingTest) TestShellCross() {
-	var wkt *java.String = jlit_4889
+	var wkt *javaruntime.String = jlit_4889
 	this.checkIsValidSTR_String_boolean(wkt, false)
 	this.checkIsValidOGC_String_boolean(wkt, false)
 }
 func (this *OperationValid_ValidSelfTouchingRingTest) TestShellCrossAndSTR() {
-	var wkt *java.String = jlit_4890
+	var wkt *javaruntime.String = jlit_4890
 	this.checkIsValidSTR_String_boolean(wkt, false)
 	this.checkIsValidOGC_String_boolean(wkt, false)
 }
 func (this *OperationValid_ValidSelfTouchingRingTest) TestExvertedHoleStarTouchHoleCycle() {
-	var wkt *java.String = jlit_4891
+	var wkt *javaruntime.String = jlit_4891
 	this.checkInvalidSTR_String_int(wkt, int32(4))
 }
 func (this *OperationValid_ValidSelfTouchingRingTest) TestExvertedHoleStarTouch() {
-	var wkt *java.String = jlit_4892
+	var wkt *javaruntime.String = jlit_4892
 	this.checkIsValidSTR_String_boolean(wkt, true)
 	this.checkIsValidOGC_String_boolean(wkt, false)
 }
-func (this *OperationValid_ValidSelfTouchingRingTest) checkInvalidSTR_String_int(wkt *java.String, exepctedErrType int32) {
+func (this *OperationValid_ValidSelfTouchingRingTest) checkInvalidSTR_String_int(wkt *javaruntime.String, exepctedErrType int32) {
 	var geom *Geom_Geometry = this.Read_String(wkt)
 	var validOp *OperationValid_IsValidOp = OperationValid_IsValidOp_new(geom)
 	validOp.SetSelfTouchingRingFormingHoleValid_boolean(true)
 	var err *OperationValid_TopologyValidationError = validOp.GetValidationError()
 	junit.TestCase_assertEquals_int_int(exepctedErrType, err.GetErrorType())
 }
-func (this *OperationValid_ValidSelfTouchingRingTest) checkIsValidOGC_String_boolean(wkt *java.String, expected bool) {
+func (this *OperationValid_ValidSelfTouchingRingTest) checkIsValidOGC_String_boolean(wkt *javaruntime.String, expected bool) {
 	var geom *Geom_Geometry = this.Read_String(wkt)
 	var validator *OperationValid_IsValidOp = OperationValid_IsValidOp_new(geom)
 	var isValid bool = validator.IsValid()
 	junit.TestCase_assertTrue_boolean((isValid == expected))
 }
-func (this *OperationValid_ValidSelfTouchingRingTest) checkIsValidSTR_String_boolean(wkt *java.String, expected bool) {
+func (this *OperationValid_ValidSelfTouchingRingTest) checkIsValidSTR_String_boolean(wkt *javaruntime.String, expected bool) {
 	var geom *Geom_Geometry = this.Read_String(wkt)
 	var validator *OperationValid_IsValidOp = OperationValid_IsValidOp_new(geom)
 	validator.SetSelfTouchingRingFormingHoleValid_boolean(true)

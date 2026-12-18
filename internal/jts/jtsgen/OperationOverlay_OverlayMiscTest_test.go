@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -47,24 +47,24 @@ func OperationOverlay_OverlayMiscTest_downcast(p *Testjts_GeometryTestCase) *Ope
 		return nil
 	}
 	if p.jkind_ < 264 || p.jkind_ > 264 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.overlay.OverlayMiscTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.overlay.OverlayMiscTest"))
 	}
 	return (*OperationOverlay_OverlayMiscTest)(unsafe.Pointer(p))
 }
-func OperationOverlay_OverlayMiscTest_new(name *java.String) *OperationOverlay_OverlayMiscTest {
+func OperationOverlay_OverlayMiscTest_new(name *javaruntime.String) *OperationOverlay_OverlayMiscTest {
 	this := &OperationOverlay_OverlayMiscTest{}
 	this.jkind_ = 264
 	this.JSetSelf(this)
 	this.OperationOverlay_OverlayMiscTest_init(name)
 	return this
 }
-func (this *OperationOverlay_OverlayMiscTest) OperationOverlay_OverlayMiscTest_init(name *java.String) {
+func (this *OperationOverlay_OverlayMiscTest) OperationOverlay_OverlayMiscTest_init(name *javaruntime.String) {
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *OperationOverlay_OverlayMiscTest) TestNoding() {
 	var a *Geom_Geometry = this.Read_String(jlit_3677)
 	var b *Geom_Geometry = this.Read_String(jlit_3678)
-	var lineStrings java.List = java.Arrays_asList(java.ArrRef([]any{Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(a))), Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(b)))}))
+	var lineStrings javaruntime.List = javaruntime.Arrays_asList(javaruntime.ArrRef([]any{Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(a))), Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(b)))}))
 	var nodedLineStrings *Geom_Geometry = (*Geom_Geometry)(unsafe.Pointer(Geom_LineString_fromAny(lineStrings.Get_int(int32(0)))))
 	{
 		var i int32 = int32(1)

@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -47,18 +47,18 @@ func GeomPrep_PreparedGeometryTest_downcast(p *Testjts_GeometryTestCase) *GeomPr
 		return nil
 	}
 	if p.jkind_ < 227 || p.jkind_ > 227 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.geom.prep.PreparedGeometryTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.geom.prep.PreparedGeometryTest"))
 	}
 	return (*GeomPrep_PreparedGeometryTest)(unsafe.Pointer(p))
 }
-func GeomPrep_PreparedGeometryTest_new(name *java.String) *GeomPrep_PreparedGeometryTest {
+func GeomPrep_PreparedGeometryTest_new(name *javaruntime.String) *GeomPrep_PreparedGeometryTest {
 	this := &GeomPrep_PreparedGeometryTest{}
 	this.jkind_ = 227
 	this.JSetSelf(this)
 	this.GeomPrep_PreparedGeometryTest_init(name)
 	return this
 }
-func (this *GeomPrep_PreparedGeometryTest) GeomPrep_PreparedGeometryTest_init(name *java.String) {
+func (this *GeomPrep_PreparedGeometryTest) GeomPrep_PreparedGeometryTest_init(name *javaruntime.String) {
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *GeomPrep_PreparedGeometryTest) TestEmptyElement() {

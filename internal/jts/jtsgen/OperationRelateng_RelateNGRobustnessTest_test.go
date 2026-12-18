@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -47,18 +47,18 @@ func OperationRelateng_RelateNGRobustnessTest_downcast(p *Testjts_GeometryTestCa
 		return nil
 	}
 	if p.jkind_ < 298 || p.jkind_ > 298 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.relateng.RelateNGRobustnessTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.relateng.RelateNGRobustnessTest"))
 	}
 	return (*OperationRelateng_RelateNGRobustnessTest)(unsafe.Pointer(p))
 }
-func OperationRelateng_RelateNGRobustnessTest_new(name *java.String) *OperationRelateng_RelateNGRobustnessTest {
+func OperationRelateng_RelateNGRobustnessTest_new(name *javaruntime.String) *OperationRelateng_RelateNGRobustnessTest {
 	this := &OperationRelateng_RelateNGRobustnessTest{}
 	this.jkind_ = 298
 	this.JSetSelf(this)
 	this.OperationRelateng_RelateNGRobustnessTest_init(name)
 	return this
 }
-func (this *OperationRelateng_RelateNGRobustnessTest) OperationRelateng_RelateNGRobustnessTest_init(name *java.String) {
+func (this *OperationRelateng_RelateNGRobustnessTest) OperationRelateng_RelateNGRobustnessTest_init(name *javaruntime.String) {
 	this.OperationRelateng_RelateNGTestCase.OperationRelateng_RelateNGTestCase_init(name)
 }
 func (this *OperationRelateng_RelateNGRobustnessTest) TestGEOS_1033() {
@@ -71,96 +71,96 @@ func (this *OperationRelateng_RelateNGRobustnessTest) TestGEOS_1022() {
 	this.CheckCrosses_String_String_boolean(jlit_4436, jlit_4437, false)
 }
 func (this *OperationRelateng_RelateNGRobustnessTest) TestGEOS_1011() {
-	var a *java.String = jlit_4503
-	var b *java.String = jlit_4504
+	var a *javaruntime.String = jlit_4503
+	var b *javaruntime.String = jlit_4504
 	this.CheckCoversCoveredBy_String_String_boolean(a, b, true)
 	this.CheckEquals_String_String_boolean(a, b, true)
 }
 func (this *OperationRelateng_RelateNGRobustnessTest) TestGEOS_983() {
-	var a *java.String = jlit_1728
-	var b *java.String = jlit_4505
+	var a *javaruntime.String = jlit_1728
+	var b *javaruntime.String = jlit_4505
 	this.CheckIntersectsDisjoint_String_String_boolean(a, b, false)
 }
 func (this *OperationRelateng_RelateNGRobustnessTest) TestGEOS_982() {
-	var a *java.String = jlit_1728
-	var b1 *java.String = jlit_4439
+	var a *javaruntime.String = jlit_1728
+	var b1 *javaruntime.String = jlit_4439
 	this.CheckContainsWithin_String_String_boolean(b1, a, false)
 	this.CheckCoversCoveredBy_String_String_boolean(b1, a, true)
-	var b2 *java.String = jlit_4506
+	var b2 *javaruntime.String = jlit_4506
 	this.CheckContainsWithin_String_String_boolean(b2, a, false)
 	this.CheckCoversCoveredBy_String_String_boolean(b2, a, true)
 }
 func (this *OperationRelateng_RelateNGRobustnessTest) TestGEOS_981() {
-	var a *java.String = jlit_1728
-	var b *java.String = jlit_4507
+	var a *javaruntime.String = jlit_1728
+	var b *javaruntime.String = jlit_4507
 	this.CheckRelateMatches_String_String_String_boolean(b, a, jlit_111, false)
 }
 func (this *OperationRelateng_RelateNGRobustnessTest) TestGEOS_1053() {
-	var a *java.String = jlit_4508
-	var b *java.String = jlit_4509
+	var a *javaruntime.String = jlit_4508
+	var b *javaruntime.String = jlit_4509
 	this.CheckRelate_String_String_String(a, b, jlit_4510)
 }
 func (this *OperationRelateng_RelateNGRobustnessTest) TestGEOS_968() {
-	var a2 *java.String = jlit_4511
-	var b2 *java.String = jlit_1824
+	var a2 *javaruntime.String = jlit_4511
+	var b2 *javaruntime.String = jlit_1824
 	this.CheckCoversCoveredBy_String_String_boolean(a2, b2, true)
 }
 func (this *OperationRelateng_RelateNGRobustnessTest) XtestGEOS_968_2() {
-	var a *java.String = jlit_4512
-	var b *java.String = jlit_4513
+	var a *javaruntime.String = jlit_4512
+	var b *javaruntime.String = jlit_4513
 	this.CheckCoversCoveredBy_String_String_boolean(a, b, true)
 }
 func (this *OperationRelateng_RelateNGRobustnessTest) TestGEOS_933() {
-	var a *java.String = jlit_481
-	var b *java.String = jlit_4514
+	var a *javaruntime.String = jlit_481
+	var b *javaruntime.String = jlit_4514
 	this.CheckCoversCoveredBy_String_String_boolean(a, b, true)
 }
 func (this *OperationRelateng_RelateNGRobustnessTest) TestGEOS_740() {
-	var a *java.String = jlit_4515
-	var b *java.String = jlit_4516
+	var a *javaruntime.String = jlit_4515
+	var b *javaruntime.String = jlit_4516
 	this.CheckContainsWithin_String_String_boolean(a, b, false)
 }
 func (this *OperationRelateng_RelateNGRobustnessTest) TestGEOS_766() {
-	var a *java.String = jlit_4517
-	var b *java.String = jlit_4518
+	var a *javaruntime.String = jlit_4517
+	var b *javaruntime.String = jlit_4518
 	this.CheckIntersectsDisjoint_String_String_boolean(a, b, true)
 }
 func (this *OperationRelateng_RelateNGRobustnessTest) TestGEOS_1026() {
-	var a *java.String = jlit_4519
-	var b *java.String = jlit_4520
+	var a *javaruntime.String = jlit_4519
+	var b *javaruntime.String = jlit_4520
 	this.CheckTouches_String_String_boolean(a, b, false)
 }
 func (this *OperationRelateng_RelateNGRobustnessTest) TestJTS_1051() {
-	var a *java.String = jlit_4521
-	var b *java.String = jlit_4522
+	var a *javaruntime.String = jlit_4521
+	var b *javaruntime.String = jlit_4522
 	this.CheckIntersectsDisjoint_String_String_boolean(a, b, true)
 }
 func (this *OperationRelateng_RelateNGRobustnessTest) TestPostGIS_5362() {
-	var a *java.String = jlit_4523
-	var b *java.String = jlit_4524
+	var a *javaruntime.String = jlit_4523
+	var b *javaruntime.String = jlit_4524
 	this.CheckRelate_String_String_String(a, b, jlit_4525)
 	this.CheckIntersectsDisjoint_String_String_boolean(a, b, true)
 }
 func (this *OperationRelateng_RelateNGRobustnessTest) TestGEOS_1064() {
-	var a *java.String = jlit_4526
-	var b *java.String = jlit_4527
+	var a *javaruntime.String = jlit_4526
+	var b *javaruntime.String = jlit_4527
 	this.CheckRelate_String_String_String(a, b, jlit_4349)
 }
 func (this *OperationRelateng_RelateNGRobustnessTest) TestJTS_396() {
-	var a *java.String = jlit_4340
-	var b *java.String = jlit_4341
+	var a *javaruntime.String = jlit_4340
+	var b *javaruntime.String = jlit_4341
 	this.CheckRelate_String_String_String(a, b, jlit_4366)
 	this.CheckCoversCoveredBy_String_String_boolean(a, b, true)
 }
 func (this *OperationRelateng_RelateNGRobustnessTest) TestJTS_270() {
-	var a *java.String = jlit_4528
-	var b *java.String = jlit_4529
+	var a *javaruntime.String = jlit_4528
+	var b *javaruntime.String = jlit_4529
 	this.CheckRelate_String_String_String(a, b, jlit_4372)
 	this.CheckIntersectsDisjoint_String_String_boolean(a, b, true)
 }
 func (this *OperationRelateng_RelateNGRobustnessTest) TestGISSE_484691() {
-	var a *java.String = jlit_4530
-	var b *java.String = jlit_4531
+	var a *javaruntime.String = jlit_4530
+	var b *javaruntime.String = jlit_4531
 	this.CheckRelateNoTranspose_String_String_String(a, b, jlit_4525)
 	this.CheckIntersectsDisjoint_String_String_boolean(a, b, true)
 }

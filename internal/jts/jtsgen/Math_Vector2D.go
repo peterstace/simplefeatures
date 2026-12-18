@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.math.Vector2D
@@ -140,7 +140,7 @@ func (this *Math_Vector2D) Dot_Vector2D(v *Math_Vector2D) float64 {
 	return (float64(this.x*v.x) + float64(this.y*v.y))
 }
 func (this *Math_Vector2D) Angle() float64 {
-	return java.Math_atan2(this.y, this.x)
+	return javaruntime.Math_atan2(this.y, this.x)
 }
 func (this *Math_Vector2D) Angle_Vector2D(v *Math_Vector2D) float64 {
 	return Algorithm_Angle_diff(v.Angle(), this.Angle())
@@ -158,8 +158,8 @@ func (this *Math_Vector2D) AngleTo_Vector2D(v *Math_Vector2D) float64 {
 	return angDel
 }
 func (this *Math_Vector2D) Rotate_double(angle float64) *Math_Vector2D {
-	var cos float64 = java.Math_cos(angle)
-	var sin float64 = java.Math_sin(angle)
+	var cos float64 = javaruntime.Math_cos(angle)
+	var sin float64 = javaruntime.Math_sin(angle)
 	return Math_Vector2D_create_double_double((float64(this.x*cos) - float64(this.y*sin)), (float64(this.x*sin) + float64(this.y*cos)))
 }
 func (this *Math_Vector2D) RotateByQuarterCircle_int(numQuarters int32) *Math_Vector2D {
@@ -192,10 +192,10 @@ func (this *Math_Vector2D) ToCoordinate() *Geom_Coordinate {
 	return Geom_Coordinate_new_double_double(this.x, this.y)
 }
 func (this *Math_Vector2D) Clone() any {
-	return java.Ref(Math_Vector2D_new_Vector2D(this))
+	return javaruntime.Ref(Math_Vector2D_new_Vector2D(this))
 }
-func (this *Math_Vector2D) ToString() *java.String {
-	return java.Concat(jlit_166, java.StrOfDouble(this.x), jlit_47, java.StrOfDouble(this.y), jlit_66)
+func (this *Math_Vector2D) ToString() *javaruntime.String {
+	return javaruntime.Concat(jlit_166, javaruntime.StrOfDouble(this.x), jlit_47, javaruntime.StrOfDouble(this.y), jlit_66)
 }
 func (this *Math_Vector2D) Equals_Object(o any) bool {
 	if !(Math_Vector2D_isInstance(o)) {

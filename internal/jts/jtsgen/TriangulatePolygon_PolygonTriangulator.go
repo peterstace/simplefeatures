@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.triangulate.polygon.PolygonTriangulator
@@ -11,7 +11,7 @@ type TriangulatePolygon_PolygonTriangulator struct {
 	jhash_    int32
 	geomFact  *Geom_GeometryFactory
 	inputGeom *Geom_Geometry
-	triList   java.List
+	triList   javaruntime.List
 }
 
 func (this *TriangulatePolygon_PolygonTriangulator) JClass_TriangulatePolygon_PolygonTriangulator() *TriangulatePolygon_PolygonTriangulator {
@@ -55,26 +55,26 @@ func TriangulatePolygon_PolygonTriangulator_triangulate(geom *Geom_Geometry) *Ge
 }
 func (this *TriangulatePolygon_PolygonTriangulator) GetResult() *Geom_Geometry {
 	this.compute()
-	return TriangulateTri_Tri_toGeometry(java.AnyTo[java.Collection](this.triList), this.geomFact)
+	return TriangulateTri_Tri_toGeometry(javaruntime.AnyTo[javaruntime.Collection](this.triList), this.geomFact)
 }
-func (this *TriangulatePolygon_PolygonTriangulator) GetTriangles() java.List {
+func (this *TriangulatePolygon_PolygonTriangulator) GetTriangles() javaruntime.List {
 	this.compute()
 	return this.triList
 }
 func (this *TriangulatePolygon_PolygonTriangulator) compute() {
-	var polys java.List = GeomUtil_PolygonExtracter_getPolygons_Geometry(this.inputGeom)
-	this.triList = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	var polys javaruntime.List = GeomUtil_PolygonExtracter_getPolygons_Geometry(this.inputGeom)
+	this.triList = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	for jt0 := polys.Iterator(); jt0.HasNext(); {
 		var poly *Geom_Polygon = Geom_Polygon_fromAny(jt0.Next())
 		if poly.IsEmpty_impl() {
 			continue
 		}
-		var polyTriList java.List = this.triangulatePolygon_Polygon(poly)
-		this.triList.AddAll_Collection(java.AnyTo[java.Collection](polyTriList))
+		var polyTriList javaruntime.List = this.triangulatePolygon_Polygon(poly)
+		this.triList.AddAll_Collection(javaruntime.AnyTo[javaruntime.Collection](polyTriList))
 	}
 }
-func (this *TriangulatePolygon_PolygonTriangulator) triangulatePolygon_Polygon(poly *Geom_Polygon) java.List {
+func (this *TriangulatePolygon_PolygonTriangulator) triangulatePolygon_Polygon(poly *Geom_Polygon) javaruntime.List {
 	var polyShell []*Geom_Coordinate = TriangulatePolygon_PolygonHoleJoiner_join(poly)
-	var triList java.List = TriangulatePolygon_PolygonEarClipper_triangulate(polyShell)
+	var triList javaruntime.List = TriangulatePolygon_PolygonEarClipper_triangulate(polyShell)
 	return triList
 }

@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -47,18 +47,18 @@ func OperationOverlayng_OverlayNGZTest_downcast(p *Testjts_GeometryTestCase) *Op
 		return nil
 	}
 	if p.jkind_ < 282 || p.jkind_ > 282 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.overlayng.OverlayNGZTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.overlayng.OverlayNGZTest"))
 	}
 	return (*OperationOverlayng_OverlayNGZTest)(unsafe.Pointer(p))
 }
-func OperationOverlayng_OverlayNGZTest_new(name *java.String) *OperationOverlayng_OverlayNGZTest {
+func OperationOverlayng_OverlayNGZTest_new(name *javaruntime.String) *OperationOverlayng_OverlayNGZTest {
 	this := &OperationOverlayng_OverlayNGZTest{}
 	this.jkind_ = 282
 	this.JSetSelf(this)
 	this.OperationOverlayng_OverlayNGZTest_init(name)
 	return this
 }
-func (this *OperationOverlayng_OverlayNGZTest) OperationOverlayng_OverlayNGZTest_init(name *java.String) {
+func (this *OperationOverlayng_OverlayNGZTest) OperationOverlayng_OverlayNGZTest_init(name *javaruntime.String) {
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *OperationOverlayng_OverlayNGZTest) TestPointXYPointDifference() {
@@ -109,16 +109,16 @@ func (this *OperationOverlayng_OverlayNGZTest) TestPolygonXYPolygonUnion() {
 func (this *OperationOverlayng_OverlayNGZTest) TestPolygonXYPolygonXYIntersection() {
 	this.checkIntersection_String_String_String(jlit_4152, jlit_834, jlit_4156)
 }
-func (this *OperationOverlayng_OverlayNGZTest) checkIntersection_String_String_String(wktA *java.String, wktB *java.String, wktExpected *java.String) {
+func (this *OperationOverlayng_OverlayNGZTest) checkIntersection_String_String_String(wktA *javaruntime.String, wktB *javaruntime.String, wktExpected *javaruntime.String) {
 	this.checkOverlay_int_String_String_String(int32(1), wktA, wktB, wktExpected)
 }
-func (this *OperationOverlayng_OverlayNGZTest) checkDifference_String_String_String(wktA *java.String, wktB *java.String, wktExpected *java.String) {
+func (this *OperationOverlayng_OverlayNGZTest) checkDifference_String_String_String(wktA *javaruntime.String, wktB *javaruntime.String, wktExpected *javaruntime.String) {
 	this.checkOverlay_int_String_String_String(int32(3), wktA, wktB, wktExpected)
 }
-func (this *OperationOverlayng_OverlayNGZTest) checkUnion_String_String_String(wktA *java.String, wktB *java.String, wktExpected *java.String) {
+func (this *OperationOverlayng_OverlayNGZTest) checkUnion_String_String_String(wktA *javaruntime.String, wktB *javaruntime.String, wktExpected *javaruntime.String) {
 	this.checkOverlay_int_String_String_String(int32(2), wktA, wktB, wktExpected)
 }
-func (this *OperationOverlayng_OverlayNGZTest) checkOverlay_int_String_String_String(opCode int32, wktA *java.String, wktB *java.String, wktExpected *java.String) {
+func (this *OperationOverlayng_OverlayNGZTest) checkOverlay_int_String_String_String(opCode int32, wktA *javaruntime.String, wktB *javaruntime.String, wktExpected *javaruntime.String) {
 	var a *Geom_Geometry = this.Read_String(wktA)
 	var b *Geom_Geometry = this.Read_String(wktB)
 	var result *Geom_Geometry = OperationOverlayng_OverlayNG_overlay_Geometry_Geometry_int(a, b, opCode)

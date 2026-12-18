@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -47,22 +47,22 @@ func Precision_CommonBitsOpTest_downcast(p *Testjts_GeometryTestCase) *Precision
 		return nil
 	}
 	if p.jkind_ < 307 || p.jkind_ > 307 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.precision.CommonBitsOpTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.precision.CommonBitsOpTest"))
 	}
 	return (*Precision_CommonBitsOpTest)(unsafe.Pointer(p))
 }
-func Precision_CommonBitsOpTest_new(name *java.String) *Precision_CommonBitsOpTest {
+func Precision_CommonBitsOpTest_new(name *javaruntime.String) *Precision_CommonBitsOpTest {
 	this := &Precision_CommonBitsOpTest{}
 	this.jkind_ = 307
 	this.JSetSelf(this)
 	this.Precision_CommonBitsOpTest_init(name)
 	return this
 }
-func (this *Precision_CommonBitsOpTest) Precision_CommonBitsOpTest_init(name *java.String) {
+func (this *Precision_CommonBitsOpTest) Precision_CommonBitsOpTest_init(name *javaruntime.String) {
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *Precision_CommonBitsOpTest) TestPackedCoordinateSequence() {
-	var pcsFactory *Geom_GeometryFactory = Geom_GeometryFactory_new_CoordinateSequenceFactory(java.AnyTo[Geom_CoordinateSequenceFactory](java.Ref(GeomImpl_PackedCoordinateSequenceFactory_DOUBLE_FACTORY)))
+	var pcsFactory *Geom_GeometryFactory = Geom_GeometryFactory_new_CoordinateSequenceFactory(javaruntime.AnyTo[Geom_CoordinateSequenceFactory](javaruntime.Ref(GeomImpl_PackedCoordinateSequenceFactory_DOUBLE_FACTORY)))
 	var geom0 *Geom_Geometry = Testjts_GeometryTestCase_read_GeometryFactory_String(pcsFactory, jlit_4909)
 	var geom1 *Geom_Geometry = this.Read_String(jlit_4910)
 	var cbo *Precision_CommonBitsOp = Precision_CommonBitsOp_new_boolean(true)

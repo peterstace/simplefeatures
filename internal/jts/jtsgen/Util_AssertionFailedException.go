@@ -3,12 +3,12 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.util.AssertionFailedException
 type Util_AssertionFailedException struct {
-	java.RuntimeException
+	javaruntime.RuntimeException
 }
 
 func (this *Util_AssertionFailedException) JClass_Util_AssertionFailedException() *Util_AssertionFailedException {
@@ -43,12 +43,12 @@ func Util_AssertionFailedException_new() *Util_AssertionFailedException {
 func (this *Util_AssertionFailedException) Util_AssertionFailedException_init() {
 	this.RuntimeException.RuntimeException_init()
 }
-func Util_AssertionFailedException_new_String(message *java.String) *Util_AssertionFailedException {
+func Util_AssertionFailedException_new_String(message *javaruntime.String) *Util_AssertionFailedException {
 	this := &Util_AssertionFailedException{}
 	this.JSetSelf(this)
 	this.Util_AssertionFailedException_init_String(message)
 	return this
 }
-func (this *Util_AssertionFailedException) Util_AssertionFailedException_init_String(message *java.String) {
+func (this *Util_AssertionFailedException) Util_AssertionFailedException_init_String(message *javaruntime.String) {
 	this.RuntimeException.RuntimeException_init_String(message)
 }

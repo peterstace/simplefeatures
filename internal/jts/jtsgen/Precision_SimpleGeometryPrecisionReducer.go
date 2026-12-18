@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -69,7 +69,7 @@ func (this *Precision_SimpleGeometryPrecisionReducer) Reduce_Geometry(geom *Geom
 	} else {
 		geomEdit = GeomUtil_GeometryEditor_new()
 	}
-	return geomEdit.Edit_Geometry_GeometryEditorOperation(geom, java.AnyTo[GeomUtil_GeometryEditor_GeometryEditorOperation](GeomUtil_GeometryEditor_CoordinateOperation_toAny((*GeomUtil_GeometryEditor_CoordinateOperation)(unsafe.Pointer(Precision_SimpleGeometryPrecisionReducer_PrecisionReducerCoordinateOperation_new(this))))))
+	return geomEdit.Edit_Geometry_GeometryEditorOperation(geom, javaruntime.AnyTo[GeomUtil_GeometryEditor_GeometryEditorOperation](GeomUtil_GeometryEditor_CoordinateOperation_toAny((*GeomUtil_GeometryEditor_CoordinateOperation)(unsafe.Pointer(Precision_SimpleGeometryPrecisionReducer_PrecisionReducerCoordinateOperation_new(this))))))
 }
 
 // org.locationtech.jts.precision.SimpleGeometryPrecisionReducer$PrecisionReducerCoordinateOperation
@@ -112,7 +112,7 @@ func Precision_SimpleGeometryPrecisionReducer_PrecisionReducerCoordinateOperatio
 		return nil
 	}
 	if p.jkind_ < 44 || p.jkind_ > 44 {
-		panic(java.ClassCastError(GeomUtil_GeometryEditor_CoordinateOperation_toAny(p), "org.locationtech.jts.precision.SimpleGeometryPrecisionReducer$PrecisionReducerCoordinateOperation"))
+		panic(javaruntime.ClassCastError(GeomUtil_GeometryEditor_CoordinateOperation_toAny(p), "org.locationtech.jts.precision.SimpleGeometryPrecisionReducer$PrecisionReducerCoordinateOperation"))
 	}
 	return (*Precision_SimpleGeometryPrecisionReducer_PrecisionReducerCoordinateOperation)(unsafe.Pointer(p))
 }

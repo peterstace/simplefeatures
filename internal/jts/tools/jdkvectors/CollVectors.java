@@ -1,11 +1,11 @@
 /*
  * CollVectors prints test vectors for the Go implementation of the
- * java.util collection classes in internal/jts/java (arraylist.go,
+ * java.util collection classes in internal/jts/javaruntime (arraylist.go,
  * linkedlist.go, vector.go, arraydeque.go, priorityqueue.go, treemap.go,
  * enumset.go, collections_util.go, arrays.go and timsort.go). Regenerate the
  * vectors from the repository root with:
  *
- *   java internal/jts/tools/jdkvectors/CollVectors.java internal/jts/java/testdata
+ *   java internal/jts/tools/jdkvectors/CollVectors.java internal/jts/javaruntime/testdata
  *
  * which writes coll_*.txt in that directory. The Go test
  * coll_internal_test.go replays them.

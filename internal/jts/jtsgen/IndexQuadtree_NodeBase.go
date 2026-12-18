@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -11,7 +11,7 @@ import (
 type IndexQuadtree_NodeBase struct {
 	jkind_  int32
 	jhash_  int32
-	items   java.List
+	items   javaruntime.List
 	subnode []*IndexQuadtree_Node
 }
 
@@ -44,7 +44,7 @@ func IndexQuadtree_NodeBase_downcast(p *IndexQuadtree_NodeBase) *IndexQuadtree_N
 		return nil
 	}
 	if p.jkind_ < 126 || p.jkind_ > 128 {
-		panic(java.ClassCastError(IndexQuadtree_NodeBase_toAny(p), "org.locationtech.jts.index.quadtree.NodeBase"))
+		panic(javaruntime.ClassCastError(IndexQuadtree_NodeBase_toAny(p), "org.locationtech.jts.index.quadtree.NodeBase"))
 	}
 	return (*IndexQuadtree_NodeBase)(unsafe.Pointer(p))
 }
@@ -62,7 +62,7 @@ func IndexQuadtree_NodeBase_toAny(p *IndexQuadtree_NodeBase) any {
 	panic("jts: bad kind")
 }
 func (this *IndexQuadtree_NodeBase) IndexQuadtree_NodeBase_init() {
-	this.items = java.Collections_synchronizedList(java.AnyTo[java.List](java.Ref(java.ArrayList_new())))
+	this.items = javaruntime.Collections_synchronizedList(javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new())))
 	this.subnode = make([]*IndexQuadtree_Node, int32(4))
 
 }
@@ -86,7 +86,7 @@ func IndexQuadtree_NodeBase_getSubnodeIndex(env *Geom_Envelope, centrex float64,
 	}
 	return subnodeIndex
 }
-func (this *IndexQuadtree_NodeBase) GetItems() java.List {
+func (this *IndexQuadtree_NodeBase) GetItems() javaruntime.List {
 	return this.items
 }
 func (this *IndexQuadtree_NodeBase) HasItems() bool {
@@ -153,8 +153,8 @@ func (this *IndexQuadtree_NodeBase) IsEmpty() bool {
 	}
 	return isEmpty
 }
-func (this *IndexQuadtree_NodeBase) AddAllItems_List(resultItems java.List) java.List {
-	resultItems.AddAll_Collection(java.AnyTo[java.Collection](this.items))
+func (this *IndexQuadtree_NodeBase) AddAllItems_List(resultItems javaruntime.List) javaruntime.List {
+	resultItems.AddAll_Collection(javaruntime.AnyTo[javaruntime.Collection](this.items))
 	{
 		var i int32 = int32(0)
 		for ; i < int32(4); i++ {
@@ -165,11 +165,11 @@ func (this *IndexQuadtree_NodeBase) AddAllItems_List(resultItems java.List) java
 	}
 	return resultItems
 }
-func (this *IndexQuadtree_NodeBase) AddAllItemsFromOverlapping_Envelope_List(searchEnv *Geom_Envelope, resultItems java.List) {
+func (this *IndexQuadtree_NodeBase) AddAllItemsFromOverlapping_Envelope_List(searchEnv *Geom_Envelope, resultItems javaruntime.List) {
 	if !this.IsSearchMatch_Envelope(searchEnv) {
 		return
 	}
-	resultItems.AddAll_Collection(java.AnyTo[java.Collection](this.items))
+	resultItems.AddAll_Collection(javaruntime.AnyTo[javaruntime.Collection](this.items))
 	{
 		var i int32 = int32(0)
 		for ; i < int32(4); i++ {
@@ -194,8 +194,8 @@ func (this *IndexQuadtree_NodeBase) Visit_Envelope_ItemVisitor(searchEnv *Geom_E
 	}
 }
 func (this *IndexQuadtree_NodeBase) visitItems_Envelope_ItemVisitor(searchEnv *Geom_Envelope, visitor Index_ItemVisitor) {
-	java.MonitorOf((this.items)).Lock()
-	java.Try(func() int {
+	javaruntime.MonitorOf((this.items)).Lock()
+	javaruntime.Try(func() int {
 		{
 			{
 				var i int32 = int32(0)
@@ -205,7 +205,7 @@ func (this *IndexQuadtree_NodeBase) visitItems_Envelope_ItemVisitor(searchEnv *G
 			}
 		}
 		return 0
-	}, nil, func() int { java.MonitorOf((this.items)).Unlock(); return 0 })
+	}, nil, func() int { javaruntime.MonitorOf((this.items)).Unlock(); return 0 })
 }
 func (this *IndexQuadtree_NodeBase) Depth() int32 {
 	var maxSubDepth int32 = int32(0)
@@ -253,5 +253,5 @@ func (this *IndexQuadtree_NodeBase) IsSearchMatch_Envelope(a0 *Geom_Envelope) bo
 	case 128:
 		return (*IndexQuadtree_Root)(unsafe.Pointer(this)).IsSearchMatch_Envelope_impl(a0)
 	}
-	panic(java.AbstractMethodError("org.locationtech.jts.index.quadtree.NodeBase.IsSearchMatch_Envelope"))
+	panic(javaruntime.AbstractMethodError("org.locationtech.jts.index.quadtree.NodeBase.IsSearchMatch_Envelope"))
 }

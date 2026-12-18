@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 )
@@ -38,26 +38,26 @@ func Geom_RectanglePredicateTest_isInstance(o any) bool {
 	})
 	return ok
 }
-func Geom_RectanglePredicateTest_new(name *java.String) *Geom_RectanglePredicateTest {
+func Geom_RectanglePredicateTest_new(name *javaruntime.String) *Geom_RectanglePredicateTest {
 	this := &Geom_RectanglePredicateTest{}
 	this.JSetSelf(this)
 	this.Geom_RectanglePredicateTest_init(name)
 	return this
 }
-func (this *Geom_RectanglePredicateTest) Geom_RectanglePredicateTest_init(name *java.String) {
+func (this *Geom_RectanglePredicateTest) Geom_RectanglePredicateTest_init(name *javaruntime.String) {
 	this.rdr = Io_WKTReader_new()
 	this.fact = Geom_GeometryFactory_new()
 	this.TestCase.TestCase_init_String(name)
 }
 func (this *Geom_RectanglePredicateTest) TestShortAngleOnBoundary() {
-	var onBoundary []*java.String = []*java.String{jlit_1995, jlit_1996}
+	var onBoundary []*javaruntime.String = []*javaruntime.String{jlit_1995, jlit_1996}
 	this.runRectanglePred_StringArr(onBoundary)
 }
 func (this *Geom_RectanglePredicateTest) TestAngleOnBoundary() {
-	var onBoundary []*java.String = []*java.String{jlit_1995, jlit_1997}
+	var onBoundary []*javaruntime.String = []*javaruntime.String{jlit_1995, jlit_1997}
 	this.runRectanglePred_StringArr(onBoundary)
 }
-func (this *Geom_RectanglePredicateTest) runRectanglePred_StringArr(wkt []*java.String) {
+func (this *Geom_RectanglePredicateTest) runRectanglePred_StringArr(wkt []*javaruntime.String) {
 	var rect *Geom_Geometry = this.rdr.Read_String(wkt[int32(0)])
 	var b *Geom_Geometry = this.rdr.Read_String(wkt[int32(1)])
 	this.runRectanglePred_Geometry_Geometry(rect, b)

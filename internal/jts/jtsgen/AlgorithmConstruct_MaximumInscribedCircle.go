@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -74,10 +74,10 @@ func (this *AlgorithmConstruct_MaximumInscribedCircle) AlgorithmConstruct_Maximu
 	this.maximumRadius = float64(int32(-1))
 
 	if !(Geom_Polygon_isKind((*Geom_Geometry)(unsafe.Pointer(polygonal))) || Geom_MultiPolygon_isKind((*Geom_Geometry)(unsafe.Pointer(polygonal)))) {
-		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_27)))
+		panic(javaruntime.Ref(javaruntime.IllegalArgumentException_new_String(jlit_27)))
 	}
 	if polygonal.IsEmpty() {
-		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_28)))
+		panic(javaruntime.Ref(javaruntime.IllegalArgumentException_new_String(jlit_28)))
 	}
 	this.inputGeom = polygonal
 	this.factory = polygonal.GetFactory()
@@ -112,7 +112,7 @@ func AlgorithmConstruct_MaximumInscribedCircle_computeMaximumIterations(geom *Ge
 		return toleranceDist
 	}()
 	var ncells float64 = (diam / tolDist)
-	var factor int32 = java.F2I(java.Math_log(ncells))
+	var factor int32 = javaruntime.F2I(javaruntime.Math_log(ncells))
 	if factor < int32(1) {
 		factor = int32(1)
 	}
@@ -120,7 +120,7 @@ func AlgorithmConstruct_MaximumInscribedCircle_computeMaximumIterations(geom *Ge
 }
 func (this *AlgorithmConstruct_MaximumInscribedCircle) IsRadiusWithin_double(maxRadius float64) bool {
 	if maxRadius < float64(int32(0)) {
-		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_29)))
+		panic(javaruntime.Ref(javaruntime.IllegalArgumentException_new_String(jlit_29)))
 	}
 	if maxRadius == float64(int32(0)) {
 		return false
@@ -186,11 +186,11 @@ func (this *AlgorithmConstruct_MaximumInscribedCircle) createResult_Coordinate_C
 }
 func (this *AlgorithmConstruct_MaximumInscribedCircle) computeApproximation() {
 	if this.tolerance < float64(int32(0)) {
-		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_30)))
+		panic(javaruntime.Ref(javaruntime.IllegalArgumentException_new_String(jlit_30)))
 	}
 	this.ptLocater = AlgorithmLocate_IndexedPointInAreaLocator_new(this.inputGeom)
 	this.indexedDistance = OperationDistance_IndexedFacetDistance_new(this.inputGeom.GetBoundary())
-	var cellQueue *java.PriorityQueue = java.PriorityQueue_new()
+	var cellQueue *javaruntime.PriorityQueue = javaruntime.PriorityQueue_new()
 	this.createInitialGrid_Envelope_PriorityQueue(this.inputGeom.GetEnvelopeInternal(), cellQueue)
 	var farthestCell *AlgorithmConstruct_MaximumInscribedCircle_Cell = this.createInterorPointCell_Geometry(this.inputGeom)
 	var maxIter int64 = AlgorithmConstruct_MaximumInscribedCircle_computeMaximumIterations(this.inputGeom, this.tolerance)
@@ -220,10 +220,10 @@ func (this *AlgorithmConstruct_MaximumInscribedCircle) computeApproximation() {
 			break
 		}
 		var h2 float64 = (cell.GetHSide() / float64(int32(2)))
-		cellQueue.Add_Object(java.Ref(this.createCell_double_double_double((cell.GetX() - h2), (cell.GetY() - h2), h2)))
-		cellQueue.Add_Object(java.Ref(this.createCell_double_double_double((cell.GetX() + h2), (cell.GetY() - h2), h2)))
-		cellQueue.Add_Object(java.Ref(this.createCell_double_double_double((cell.GetX() - h2), (cell.GetY() + h2), h2)))
-		cellQueue.Add_Object(java.Ref(this.createCell_double_double_double((cell.GetX() + h2), (cell.GetY() + h2), h2)))
+		cellQueue.Add_Object(javaruntime.Ref(this.createCell_double_double_double((cell.GetX() - h2), (cell.GetY() - h2), h2)))
+		cellQueue.Add_Object(javaruntime.Ref(this.createCell_double_double_double((cell.GetX() + h2), (cell.GetY() - h2), h2)))
+		cellQueue.Add_Object(javaruntime.Ref(this.createCell_double_double_double((cell.GetX() - h2), (cell.GetY() + h2), h2)))
+		cellQueue.Add_Object(javaruntime.Ref(this.createCell_double_double_double((cell.GetX() + h2), (cell.GetY() + h2), h2)))
 	}
 	this.centerCell = farthestCell
 	this.centerPt = Geom_Coordinate_new_double_double(this.centerCell.GetX(), this.centerCell.GetY())
@@ -232,14 +232,14 @@ func (this *AlgorithmConstruct_MaximumInscribedCircle) computeApproximation() {
 	this.radiusPt = nearestPts[int32(0)].Copy()
 	this.radiusPoint = this.factory.CreatePoint_Coordinate(this.radiusPt)
 }
-func (this *AlgorithmConstruct_MaximumInscribedCircle) createInitialGrid_Envelope_PriorityQueue(env *Geom_Envelope, cellQueue *java.PriorityQueue) {
-	var cellSize float64 = java.Math_max_double_double(env.GetWidth(), env.GetHeight())
+func (this *AlgorithmConstruct_MaximumInscribedCircle) createInitialGrid_Envelope_PriorityQueue(env *Geom_Envelope, cellQueue *javaruntime.PriorityQueue) {
+	var cellSize float64 = javaruntime.Math_max_double_double(env.GetWidth(), env.GetHeight())
 	var hSide float64 = (cellSize / float64(2.0))
 	if cellSize == float64(int32(0)) {
 		return
 	}
 	var centre *Geom_Coordinate = env.Centre()
-	cellQueue.Add_Object(java.Ref(this.createCell_double_double_double(centre.x, centre.y, hSide)))
+	cellQueue.Add_Object(javaruntime.Ref(this.createCell_double_double_double(centre.x, centre.y, hSide)))
 }
 func (this *AlgorithmConstruct_MaximumInscribedCircle) createCell_double_double_double(x float64, y float64, hSide float64) *AlgorithmConstruct_MaximumInscribedCircle_Cell {
 	return AlgorithmConstruct_MaximumInscribedCircle_Cell_new(x, y, hSide, this.distanceToBoundary_double_double(x, y))
@@ -327,5 +327,5 @@ func (this *AlgorithmConstruct_MaximumInscribedCircle_Cell) GetY() float64 {
 func (this *AlgorithmConstruct_MaximumInscribedCircle_Cell) CompareTo_Object(jp_o any) int32 {
 	var o *AlgorithmConstruct_MaximumInscribedCircle_Cell = AlgorithmConstruct_MaximumInscribedCircle_Cell_fromAny(jp_o)
 	_ = o
-	return (-(java.Double_compare(this.maxDist, o.maxDist)))
+	return (-(javaruntime.Double_compare(this.maxDist, o.maxDist)))
 }

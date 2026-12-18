@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.operation.relateng.TopologyPredicate
@@ -19,7 +19,7 @@ type OperationRelateng_TopologyPredicate interface {
 	RequireCovers_boolean(a0 bool) bool
 	RequireInteraction() bool
 	RequireSelfNoding() bool
-	Name() *java.String
+	Name() *javaruntime.String
 }
 
 func OperationRelateng_TopologyPredicate_default_RequireSelfNoding(this OperationRelateng_TopologyPredicate) bool {

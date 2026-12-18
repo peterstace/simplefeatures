@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -47,18 +47,18 @@ func OperationOverlayng_PrecisionUtilTest_downcast(p *Testjts_GeometryTestCase) 
 		return nil
 	}
 	if p.jkind_ < 284 || p.jkind_ > 284 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.overlayng.PrecisionUtilTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.overlayng.PrecisionUtilTest"))
 	}
 	return (*OperationOverlayng_PrecisionUtilTest)(unsafe.Pointer(p))
 }
-func OperationOverlayng_PrecisionUtilTest_new(name *java.String) *OperationOverlayng_PrecisionUtilTest {
+func OperationOverlayng_PrecisionUtilTest_new(name *javaruntime.String) *OperationOverlayng_PrecisionUtilTest {
 	this := &OperationOverlayng_PrecisionUtilTest{}
 	this.jkind_ = 284
 	this.JSetSelf(this)
 	this.OperationOverlayng_PrecisionUtilTest_init(name)
 	return this
 }
-func (this *OperationOverlayng_PrecisionUtilTest) OperationOverlayng_PrecisionUtilTest_init(name *java.String) {
+func (this *OperationOverlayng_PrecisionUtilTest) OperationOverlayng_PrecisionUtilTest_init(name *javaruntime.String) {
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *OperationOverlayng_PrecisionUtilTest) TestInts() {
@@ -97,7 +97,7 @@ func (this *OperationOverlayng_PrecisionUtilTest) TestMixedMagnitude() {
 func (this *OperationOverlayng_PrecisionUtilTest) TestInherentBelowSafe() {
 	this.checkRobustScale_String_String_double_double_double(jlit_4221, jlit_4220, float64(1.0e7), float64(1.0e8), float64(1.0e7))
 }
-func (this *OperationOverlayng_PrecisionUtilTest) checkRobustScale_String_String_double_double_double(wktA *java.String, wktB *java.String, scaleExpected float64, safeScaleExpected float64, inherentScaleExpected float64) {
+func (this *OperationOverlayng_PrecisionUtilTest) checkRobustScale_String_String_double_double_double(wktA *javaruntime.String, wktB *javaruntime.String, scaleExpected float64, safeScaleExpected float64, inherentScaleExpected float64) {
 	var a *Geom_Geometry = this.Read_String(wktA)
 	var b *Geom_Geometry = nil
 	if wktB != nil {

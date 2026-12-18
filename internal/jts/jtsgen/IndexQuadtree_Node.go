@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -44,7 +44,7 @@ func IndexQuadtree_Node_downcast(p *IndexQuadtree_NodeBase) *IndexQuadtree_Node 
 		return nil
 	}
 	if p.jkind_ < 127 || p.jkind_ > 127 {
-		panic(java.ClassCastError(IndexQuadtree_NodeBase_toAny(p), "org.locationtech.jts.index.quadtree.Node"))
+		panic(javaruntime.ClassCastError(IndexQuadtree_NodeBase_toAny(p), "org.locationtech.jts.index.quadtree.Node"))
 	}
 	return (*IndexQuadtree_Node)(unsafe.Pointer(p))
 }

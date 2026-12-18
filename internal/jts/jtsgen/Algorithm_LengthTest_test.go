@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -41,24 +41,24 @@ func Algorithm_LengthTest_downcast(p *Testjts_GeometryTestCase) *Algorithm_Lengt
 		return nil
 	}
 	if p.jkind_ < 208 || p.jkind_ > 208 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.algorithm.LengthTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.algorithm.LengthTest"))
 	}
 	return (*Algorithm_LengthTest)(unsafe.Pointer(p))
 }
-func Algorithm_LengthTest_new(name *java.String) *Algorithm_LengthTest {
+func Algorithm_LengthTest_new(name *javaruntime.String) *Algorithm_LengthTest {
 	this := &Algorithm_LengthTest{}
 	this.jkind_ = 208
 	this.JSetSelf(this)
 	this.Algorithm_LengthTest_init(name)
 	return this
 }
-func (this *Algorithm_LengthTest) Algorithm_LengthTest_init(name *java.String) {
+func (this *Algorithm_LengthTest) Algorithm_LengthTest_init(name *javaruntime.String) {
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *Algorithm_LengthTest) TestArea() {
 	this.CheckLengthOfLine_String_double(jlit_541, float64(400.0))
 }
-func (this *Algorithm_LengthTest) CheckLengthOfLine_String_double(wkt *java.String, expectedLen float64) {
+func (this *Algorithm_LengthTest) CheckLengthOfLine_String_double(wkt *javaruntime.String, expectedLen float64) {
 	var ring *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.Read_String(wkt))))
 	var pts Geom_CoordinateSequence = ring.GetCoordinateSequence()
 	var actual float64 = Algorithm_Length_ofLine(pts)

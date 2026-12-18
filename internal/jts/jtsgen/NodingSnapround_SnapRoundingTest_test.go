@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -41,83 +41,83 @@ func NodingSnapround_SnapRoundingTest_isInstance(o any) bool {
 
 const NodingSnapround_SnapRoundingTest_SNAP_TOLERANCE float64 = float64(1.0)
 
-func NodingSnapround_SnapRoundingTest_new(name *java.String) *NodingSnapround_SnapRoundingTest {
+func NodingSnapround_SnapRoundingTest_new(name *javaruntime.String) *NodingSnapround_SnapRoundingTest {
 	this := &NodingSnapround_SnapRoundingTest{}
 	this.JSetSelf(this)
 	this.NodingSnapround_SnapRoundingTest_init(name)
 	return this
 }
-func (this *NodingSnapround_SnapRoundingTest) NodingSnapround_SnapRoundingTest_init(name *java.String) {
+func (this *NodingSnapround_SnapRoundingTest) NodingSnapround_SnapRoundingTest_init(name *javaruntime.String) {
 	this.rdr = Io_WKTReader_new()
 	this.TestCase.TestCase_init_String(name)
 }
 func (this *NodingSnapround_SnapRoundingTest) TestPolyWithCloseNode() {
-	var polyWithCloseNode []*java.String = []*java.String{jlit_3047}
+	var polyWithCloseNode []*javaruntime.String = []*javaruntime.String{jlit_3047}
 	this.CheckRounding_StringArr(polyWithCloseNode)
 }
 func (this *NodingSnapround_SnapRoundingTest) TestPolyWithCloseNodeFrac() {
-	var polyWithCloseNode []*java.String = []*java.String{jlit_3048}
+	var polyWithCloseNode []*javaruntime.String = []*javaruntime.String{jlit_3048}
 	this.CheckRounding_StringArr(polyWithCloseNode)
 }
 func (this *NodingSnapround_SnapRoundingTest) TestLineStringLongShort() {
-	var geoms []*java.String = []*java.String{jlit_915, jlit_3049}
+	var geoms []*javaruntime.String = []*javaruntime.String{jlit_915, jlit_3049}
 	this.CheckRounding_StringArr(geoms)
 }
 func (this *NodingSnapround_SnapRoundingTest) TestBadLines1() {
-	var badLines1 []*java.String = []*java.String{jlit_3050}
+	var badLines1 []*javaruntime.String = []*javaruntime.String{jlit_3050}
 	this.CheckRounding_StringArr(badLines1)
 }
 func (this *NodingSnapround_SnapRoundingTest) TestBadLines2() {
-	var badLines2 []*java.String = []*java.String{jlit_3051}
+	var badLines2 []*javaruntime.String = []*javaruntime.String{jlit_3051}
 	this.CheckRounding_StringArr(badLines2)
 }
 func (this *NodingSnapround_SnapRoundingTest) TestCollapse1() {
-	var collapse1 []*java.String = []*java.String{jlit_3052}
+	var collapse1 []*javaruntime.String = []*javaruntime.String{jlit_3052}
 	this.CheckRounding_StringArr(collapse1)
 }
 func (this *NodingSnapround_SnapRoundingTest) TestCollapse2() {
-	var collapse2 []*java.String = []*java.String{jlit_3053}
+	var collapse2 []*javaruntime.String = []*javaruntime.String{jlit_3053}
 	this.CheckRounding_StringArr(collapse2)
 }
 func (this *NodingSnapround_SnapRoundingTest) TestLineWithManySelfSnaps() {
-	var line []*java.String = []*java.String{jlit_3054}
+	var line []*javaruntime.String = []*javaruntime.String{jlit_3054}
 	this.CheckRounding_StringArr(line)
 }
 func (this *NodingSnapround_SnapRoundingTest) TestBadNoding1() {
-	var badNoding1 []*java.String = []*java.String{jlit_3055}
+	var badNoding1 []*javaruntime.String = []*javaruntime.String{jlit_3055}
 	this.CheckRounding_StringArr(badNoding1)
 }
 func (this *NodingSnapround_SnapRoundingTest) TestBadNoding1Extract() {
-	var badNoding1Extract []*java.String = []*java.String{jlit_3056, jlit_3057, jlit_3058}
+	var badNoding1Extract []*javaruntime.String = []*javaruntime.String{jlit_3056, jlit_3057, jlit_3058}
 	this.CheckRounding_StringArr(badNoding1Extract)
 }
 func (this *NodingSnapround_SnapRoundingTest) TestBadNoding1ExtractShift() {
-	var badNoding1ExtractShift []*java.String = []*java.String{jlit_3059, jlit_3060, jlit_3061}
+	var badNoding1ExtractShift []*javaruntime.String = []*javaruntime.String{jlit_3059, jlit_3060, jlit_3061}
 	this.CheckRounding_StringArr(badNoding1ExtractShift)
 }
-func (this *NodingSnapround_SnapRoundingTest) CheckRounding_StringArr(wkt []*java.String) {
-	var geoms java.List = this.FromWKT_StringArr(wkt)
+func (this *NodingSnapround_SnapRoundingTest) CheckRounding_StringArr(wkt []*javaruntime.String) {
+	var geoms javaruntime.List = this.FromWKT_StringArr(wkt)
 	var pm *Geom_PrecisionModel = Geom_PrecisionModel_new_double(float64(1.0))
 	var noder *NodingSnapround_GeometryNoder = NodingSnapround_GeometryNoder_new(pm)
 	noder.SetValidate_boolean(true)
-	var nodedLines java.List = noder.Node_Collection(java.AnyTo[java.Collection](geoms))
+	var nodedLines javaruntime.List = noder.Node_Collection(javaruntime.AnyTo[javaruntime.Collection](geoms))
 	junit.TestCase_assertTrue_boolean(this.IsSnapped_List_double(nodedLines, float64(1.0)))
 }
-func (this *NodingSnapround_SnapRoundingTest) FromWKT_StringArr(wkts []*java.String) java.List {
-	var jret java.List
+func (this *NodingSnapround_SnapRoundingTest) FromWKT_StringArr(wkts []*javaruntime.String) javaruntime.List {
+	var jret javaruntime.List
 	_ = jret
-	var geomList java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	var geomList javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	{
 		var i int32 = int32(0)
 		for ; i < int32(len(wkts)); i++ {
-			java.Try(func() int {
+			javaruntime.Try(func() int {
 				{
 					geomList.Add_Object(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(this.rdr.Read_String(wkts[i])))))
 				}
 				return 0
 			}, func(jex any) (int, bool) {
-				if java.Exception_isInstance(jex) {
-					var ex *java.Exception = java.Exception_fromAny(jex)
+				if javaruntime.Exception_isInstance(jex) {
+					var ex *javaruntime.Exception = javaruntime.Exception_fromAny(jex)
 					{
 						ex.PrintStackTrace()
 					}
@@ -129,7 +129,7 @@ func (this *NodingSnapround_SnapRoundingTest) FromWKT_StringArr(wkts []*java.Str
 	}
 	return geomList
 }
-func (this *NodingSnapround_SnapRoundingTest) IsSnapped_List_double(lines java.List, tol float64) bool {
+func (this *NodingSnapround_SnapRoundingTest) IsSnapped_List_double(lines javaruntime.List, tol float64) bool {
 	{
 		var i int32 = int32(0)
 		for ; i < lines.Size(); i++ {
@@ -147,7 +147,7 @@ func (this *NodingSnapround_SnapRoundingTest) IsSnapped_List_double(lines java.L
 	}
 	return true
 }
-func (this *NodingSnapround_SnapRoundingTest) isSnapped_Coordinate_List(v *Geom_Coordinate, lines java.List) bool {
+func (this *NodingSnapround_SnapRoundingTest) isSnapped_Coordinate_List(v *Geom_Coordinate, lines javaruntime.List) bool {
 	{
 		var i int32 = int32(0)
 		for ; i < lines.Size(); i++ {

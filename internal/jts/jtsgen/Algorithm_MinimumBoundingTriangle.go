@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -53,17 +53,17 @@ func (this *Algorithm_MinimumBoundingTriangle) Algorithm_MinimumBoundingTriangle
 	this.hull = shape.ConvexHull()
 	var dim int32 = this.hull.GetDimension()
 	if dim < int32(2) {
-		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_19)))
+		panic(javaruntime.Ref(javaruntime.IllegalArgumentException_new_String(jlit_19)))
 	}
-	this.points = java.AnyTo[[]*Geom_Coordinate](java.Arrays_copyOfRange_ObjectArr_int_int(java.ArrRef(this.hull.GetCoordinates()), int32(0), (int32(len(this.hull.GetCoordinates())) - int32(1))))
+	this.points = javaruntime.AnyTo[[]*Geom_Coordinate](javaruntime.Arrays_copyOfRange_ObjectArr_int_int(javaruntime.ArrRef(this.hull.GetCoordinates()), int32(0), (int32(len(this.hull.GetCoordinates())) - int32(1))))
 	this.n = int32(len(this.points))
 	var coordMag float64 = float64(0.0)
 	for _, jv := range this.points {
 		var c *Geom_Coordinate = jv
-		coordMag = java.Math_max_double_double(coordMag, java.Math_max_double_double(java.Math_abs_double(c.x), java.Math_abs_double(c.y)))
+		coordMag = javaruntime.Math_max_double_double(coordMag, javaruntime.Math_max_double_double(javaruntime.Math_abs_double(c.x), javaruntime.Math_abs_double(c.y)))
 	}
-	var eps float64 = java.Math_ulp_double(float64(1.0))
-	this.tol = float64(float64(float64(10.0)*eps) * java.Math_max_double_double(coordMag, float64(1.0)))
+	var eps float64 = javaruntime.Math_ulp_double(float64(1.0))
+	this.tol = float64(float64(float64(10.0)*eps) * javaruntime.Math_max_double_double(coordMag, float64(1.0)))
 }
 func (this *Algorithm_MinimumBoundingTriangle) GetTriangle() *Geom_Geometry {
 	if this.hull.GetNumPoints() <= int32(4) {
@@ -139,11 +139,11 @@ func Algorithm_MinimumBoundingTriangle_TriangleForIndex_new(outer_ *Algorithm_Mi
 }
 func (this *Algorithm_MinimumBoundingTriangle_TriangleForIndex) Algorithm_MinimumBoundingTriangle_TriangleForIndex_init(c int32, a int32, b int32) {
 
-	a = java.Math_floorMod_int_int(java.Math_max_int_int(a, (c+int32(1))), this.outer_.n)
-	b = java.Math_floorMod_int_int(java.Math_max_int_int(b, (c+int32(2))), this.outer_.n)
+	a = javaruntime.Math_floorMod_int_int(javaruntime.Math_max_int_int(a, (c+int32(1))), this.outer_.n)
+	b = javaruntime.Math_floorMod_int_int(javaruntime.Math_max_int_int(b, (c+int32(2))), this.outer_.n)
 	this.sideC = this.side_int(c)
 	for this.onLeftChain_int(b) {
-		b = java.Math_floorMod_int_int((b + int32(1)), this.outer_.n)
+		b = javaruntime.Math_floorMod_int_int((b + int32(1)), this.outer_.n)
 	}
 	for this.dist_int_Side(b, this.sideC) > (this.dist_int_Side(a, this.sideC) + this.outer_.tol) {
 		var ab []int32 = this.incrementLowHigh_int_int(a, b)
@@ -151,7 +151,7 @@ func (this *Algorithm_MinimumBoundingTriangle_TriangleForIndex) Algorithm_Minimu
 		b = ab[int32(1)]
 	}
 	for this.tangency_int_int(a, b) {
-		b = java.Math_floorMod_int_int((b + int32(1)), this.outer_.n)
+		b = javaruntime.Math_floorMod_int_int((b + int32(1)), this.outer_.n)
 	}
 	var gammaB *Geom_Coordinate = this.gamma_Coordinate_Side_Side(this.outer_.points[b], this.side_int(a), this.sideC)
 	if gammaB == nil {
@@ -160,7 +160,7 @@ func (this *Algorithm_MinimumBoundingTriangle_TriangleForIndex) Algorithm_Minimu
 		this.bOut = b
 		return
 	}
-	if this.low_int_Coordinate(b, gammaB) || (this.dist_int_Side(b, this.sideC) < (this.dist_int_Side(java.Math_floorMod_int_int((a-int32(1)), this.outer_.n), this.sideC) - this.outer_.tol)) {
+	if this.low_int_Coordinate(b, gammaB) || (this.dist_int_Side(b, this.sideC) < (this.dist_int_Side(javaruntime.Math_floorMod_int_int((a-int32(1)), this.outer_.n), this.sideC) - this.outer_.tol)) {
 		var tempSideB *Algorithm_MinimumBoundingTriangle_Side = this.side_int(b)
 		var tempSideA *Algorithm_MinimumBoundingTriangle_Side = this.side_int(a)
 		var iCB *Geom_Coordinate = this.sideC.intersection_Side(tempSideB)
@@ -173,19 +173,19 @@ func (this *Algorithm_MinimumBoundingTriangle_TriangleForIndex) Algorithm_Minimu
 		}
 		this.sideB = Algorithm_MinimumBoundingTriangle_Side_new(this.outer_, iCB, iAB)
 		this.sideA = tempSideA
-		if this.dist_Coordinate_Side(this.sideB.midpoint(), this.sideC) < (this.dist_int_Side(java.Math_floorMod_int_int((a-int32(1)), this.outer_.n), this.sideC) - this.outer_.tol) {
-			var gammaA *Geom_Coordinate = this.gamma_Coordinate_Side_Side(this.outer_.points[java.Math_floorMod_int_int((a-int32(1)), this.outer_.n)], this.sideB, this.sideC)
+		if this.dist_Coordinate_Side(this.sideB.midpoint(), this.sideC) < (this.dist_int_Side(javaruntime.Math_floorMod_int_int((a-int32(1)), this.outer_.n), this.sideC) - this.outer_.tol) {
+			var gammaA *Geom_Coordinate = this.gamma_Coordinate_Side_Side(this.outer_.points[javaruntime.Math_floorMod_int_int((a-int32(1)), this.outer_.n)], this.sideB, this.sideC)
 			if gammaA == nil {
 				this.triangle = nil
 				this.aOut = a
 				this.bOut = b
 				return
 			}
-			this.sideA = Algorithm_MinimumBoundingTriangle_Side_new(this.outer_, gammaA, this.outer_.points[java.Math_floorMod_int_int((a-int32(1)), this.outer_.n)])
+			this.sideA = Algorithm_MinimumBoundingTriangle_Side_new(this.outer_, gammaA, this.outer_.points[javaruntime.Math_floorMod_int_int((a-int32(1)), this.outer_.n)])
 		}
 	} else {
 		this.sideB = Algorithm_MinimumBoundingTriangle_Side_new(this.outer_, gammaB, this.outer_.points[b])
-		this.sideA = Algorithm_MinimumBoundingTriangle_Side_new(this.outer_, gammaB, this.outer_.points[java.Math_floorMod_int_int((a-int32(1)), this.outer_.n)])
+		this.sideA = Algorithm_MinimumBoundingTriangle_Side_new(this.outer_, gammaB, this.outer_.points[javaruntime.Math_floorMod_int_int((a-int32(1)), this.outer_.n)])
 	}
 	var vertexA *Geom_Coordinate = this.sideC.intersection_Side(this.sideB)
 	var vertexB *Geom_Coordinate = this.sideC.intersection_Side(this.sideA)
@@ -199,7 +199,7 @@ func (this *Algorithm_MinimumBoundingTriangle_TriangleForIndex) Algorithm_Minimu
 	this.bOut = b
 }
 func (this *Algorithm_MinimumBoundingTriangle_TriangleForIndex) dist_int_Side(point int32, side *Algorithm_MinimumBoundingTriangle_Side) float64 {
-	return side.distance_Coordinate(this.outer_.points[java.Math_floorMod_int_int(point, int32(len(this.outer_.points)))])
+	return side.distance_Coordinate(this.outer_.points[javaruntime.Math_floorMod_int_int(point, int32(len(this.outer_.points)))])
 }
 func (this *Algorithm_MinimumBoundingTriangle_TriangleForIndex) dist_Coordinate_Side(point *Geom_Coordinate, side *Algorithm_MinimumBoundingTriangle_Side) float64 {
 	return side.distance_Coordinate(point)
@@ -221,11 +221,11 @@ func (this *Algorithm_MinimumBoundingTriangle_TriangleForIndex) gamma_Coordinate
 	}
 	var signedP float64 = ((float64((point.x-base.p1.x)*nx) + float64((point.y-base.p1.y)*ny)) / nLen)
 	var denom float64 = ((float64(dxOn*nx) + float64(dyOn*ny)) / nLen)
-	if java.Math_abs_double(denom) > this.outer_.tol {
+	if javaruntime.Math_abs_double(denom) > this.outer_.tol {
 		var t_ float64 = ((float64(float64(2.0) * signedP)) / denom)
 		return Geom_Coordinate_new_double_double((I.x + float64(t_*dxOn)), (I.y + float64(t_*dyOn)))
 	}
-	var target float64 = float64(float64(2.0) * java.Math_abs_double(signedP))
+	var target float64 = float64(float64(2.0) * javaruntime.Math_abs_double(signedP))
 	if on.vertical {
 		var dd float64 = base.distance_Coordinate(Geom_Coordinate_new_double_double(I.x, (I.y + float64(int32(1)))))
 		if dd <= this.outer_.tol {
@@ -253,16 +253,16 @@ func (this *Algorithm_MinimumBoundingTriangle_TriangleForIndex) gamma_Coordinate
 	panic("unreachable")
 }
 func (this *Algorithm_MinimumBoundingTriangle_TriangleForIndex) onLeftChain_int(b int32) bool {
-	var dNext float64 = this.dist_int_Side(java.Math_floorMod_int_int((b+int32(1)), this.outer_.n), this.sideC)
+	var dNext float64 = this.dist_int_Side(javaruntime.Math_floorMod_int_int((b+int32(1)), this.outer_.n), this.sideC)
 	var dCurr float64 = this.dist_int_Side(b, this.sideC)
 	return (dNext >= (dCurr - this.outer_.tol))
 }
 func (this *Algorithm_MinimumBoundingTriangle_TriangleForIndex) incrementLowHigh_int_int(a int32, b int32) []int32 {
 	var gammaA *Geom_Coordinate = this.gamma_Coordinate_Side_Side(this.outer_.points[a], this.side_int(a), this.sideC)
 	if this.high_int_Coordinate(b, gammaA) {
-		b = java.Math_floorMod_int_int((b + int32(1)), this.outer_.n)
+		b = javaruntime.Math_floorMod_int_int((b + int32(1)), this.outer_.n)
 	} else {
-		a = java.Math_floorMod_int_int((a + int32(1)), this.outer_.n)
+		a = javaruntime.Math_floorMod_int_int((a + int32(1)), this.outer_.n)
 	}
 	return []int32{a, b}
 }
@@ -271,7 +271,7 @@ func (this *Algorithm_MinimumBoundingTriangle_TriangleForIndex) tangency_int_int
 	if gammaB == nil {
 		return false
 	}
-	return ((this.dist_int_Side(b, this.sideC) > this.dist_int_Side(java.Math_floorMod_int_int((a-int32(1)), this.outer_.n), this.sideC)) && this.high_int_Coordinate(b, gammaB))
+	return ((this.dist_int_Side(b, this.sideC) > this.dist_int_Side(javaruntime.Math_floorMod_int_int((a-int32(1)), this.outer_.n), this.sideC)) && this.high_int_Coordinate(b, gammaB))
 }
 func (this *Algorithm_MinimumBoundingTriangle_TriangleForIndex) ccw_Coordinate_Coordinate_Coordinate(a *Geom_Coordinate, b *Geom_Coordinate, c *Geom_Coordinate) bool {
 	return (Algorithm_Orientation_index(a, b, c) == int32(1))
@@ -280,8 +280,8 @@ func (this *Algorithm_MinimumBoundingTriangle_TriangleForIndex) high_int_Coordin
 	if gammaB == nil {
 		return false
 	}
-	var bm1 int32 = java.Math_floorMod_int_int((b - int32(1)), this.outer_.n)
-	var bp1 int32 = java.Math_floorMod_int_int((b + int32(1)), this.outer_.n)
+	var bm1 int32 = javaruntime.Math_floorMod_int_int((b - int32(1)), this.outer_.n)
+	var bp1 int32 = javaruntime.Math_floorMod_int_int((b + int32(1)), this.outer_.n)
 	var s1 bool = this.ccw_Coordinate_Coordinate_Coordinate(gammaB, this.outer_.points[b], this.outer_.points[bm1])
 	var s2 bool = this.ccw_Coordinate_Coordinate_Coordinate(gammaB, this.outer_.points[b], this.outer_.points[bp1])
 	if s1 == s2 {
@@ -300,8 +300,8 @@ func (this *Algorithm_MinimumBoundingTriangle_TriangleForIndex) low_int_Coordina
 	if gammaB == nil {
 		return false
 	}
-	var bm1 int32 = java.Math_floorMod_int_int((b - int32(1)), this.outer_.n)
-	var bp1 int32 = java.Math_floorMod_int_int((b + int32(1)), this.outer_.n)
+	var bm1 int32 = javaruntime.Math_floorMod_int_int((b - int32(1)), this.outer_.n)
+	var bp1 int32 = javaruntime.Math_floorMod_int_int((b + int32(1)), this.outer_.n)
 	var s1 bool = this.ccw_Coordinate_Coordinate_Coordinate(gammaB, this.outer_.points[b], this.outer_.points[bm1])
 	var s2 bool = this.ccw_Coordinate_Coordinate_Coordinate(gammaB, this.outer_.points[b], this.outer_.points[bp1])
 	if s1 == s2 {
@@ -331,7 +331,7 @@ func (this *Algorithm_MinimumBoundingTriangle_TriangleForIndex) validateMidpoint
 	return (d <= this.outer_.tol)
 }
 func (this *Algorithm_MinimumBoundingTriangle_TriangleForIndex) side_int(i int32) *Algorithm_MinimumBoundingTriangle_Side {
-	return Algorithm_MinimumBoundingTriangle_Side_new(this.outer_, this.outer_.points[java.Math_floorMod_int_int((i-int32(1)), this.outer_.n)], this.outer_.points[i])
+	return Algorithm_MinimumBoundingTriangle_Side_new(this.outer_, this.outer_.points[javaruntime.Math_floorMod_int_int((i-int32(1)), this.outer_.n)], this.outer_.points[i])
 }
 func (this *Algorithm_MinimumBoundingTriangle_TriangleForIndex) midpoint_Coordinate_Coordinate(a *Geom_Coordinate, b *Geom_Coordinate) *Geom_Coordinate {
 	return Geom_Coordinate_new_double_double(((a.x + b.x) / float64(int32(2))), ((a.y + b.y) / float64(int32(2))))
@@ -400,11 +400,11 @@ func (this *Algorithm_MinimumBoundingTriangle_Side) atX_double(x float64) *Geom_
 	return Geom_Coordinate_new_double_double(x, (float64(this.slope*x) + this.intercept))
 }
 func (this *Algorithm_MinimumBoundingTriangle_Side) distance_Coordinate(p *Geom_Coordinate) float64 {
-	return java.Math_sqrt(this.sqrDistance_Coordinate(p))
+	return javaruntime.Math_sqrt(this.sqrDistance_Coordinate(p))
 }
 func (this *Algorithm_MinimumBoundingTriangle_Side) intersection_Side(that *Algorithm_MinimumBoundingTriangle_Side) *Geom_Coordinate {
 	var c *Geom_Coordinate = Algorithm_Intersection_intersection(this.p1, this.p2, that.p1, that.p2)
-	if ((c == nil) || (!java.Double_isFinite(c.x))) || (!java.Double_isFinite(c.y)) {
+	if ((c == nil) || (!javaruntime.Double_isFinite(c.x))) || (!javaruntime.Double_isFinite(c.y)) {
 		return nil
 	}
 	return c

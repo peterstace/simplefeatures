@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -11,7 +11,7 @@ import (
 type Noding_NodingValidator struct {
 	jhash_     int32
 	li         *Algorithm_LineIntersector
-	segStrings java.Collection
+	segStrings javaruntime.Collection
 }
 
 func (this *Noding_NodingValidator) JClass_Noding_NodingValidator() *Noding_NodingValidator {
@@ -40,14 +40,14 @@ func Noding_NodingValidator_isInstance(o any) bool {
 	return ok
 }
 
-var Noding_NodingValidator_fact *Geom_GeometryFactory = java.StaticInit(func() *Geom_GeometryFactory { return Geom_GeometryFactory_new() })
+var Noding_NodingValidator_fact *Geom_GeometryFactory = javaruntime.StaticInit(func() *Geom_GeometryFactory { return Geom_GeometryFactory_new() })
 
-func Noding_NodingValidator_new(segStrings java.Collection) *Noding_NodingValidator {
+func Noding_NodingValidator_new(segStrings javaruntime.Collection) *Noding_NodingValidator {
 	this := &Noding_NodingValidator{}
 	this.Noding_NodingValidator_init(segStrings)
 	return this
 }
-func (this *Noding_NodingValidator) Noding_NodingValidator_init(segStrings java.Collection) {
+func (this *Noding_NodingValidator) Noding_NodingValidator_init(segStrings javaruntime.Collection) {
 	this.li = (*Algorithm_LineIntersector)(unsafe.Pointer(Algorithm_RobustLineIntersector_new()))
 
 	this.segStrings = segStrings
@@ -59,9 +59,9 @@ func (this *Noding_NodingValidator) CheckValid() {
 }
 func (this *Noding_NodingValidator) checkCollapses() {
 	{
-		var i java.Iterator = this.segStrings.Iterator()
+		var i javaruntime.Iterator = this.segStrings.Iterator()
 		for i.HasNext() {
-			var ss Noding_SegmentString = java.AnyTo[Noding_SegmentString](i.Next())
+			var ss Noding_SegmentString = javaruntime.AnyTo[Noding_SegmentString](i.Next())
 			this.checkCollapses_SegmentString(ss)
 		}
 	}
@@ -77,18 +77,18 @@ func (this *Noding_NodingValidator) checkCollapses_SegmentString(ss Noding_Segme
 }
 func (this *Noding_NodingValidator) checkCollapse_Coordinate_Coordinate_Coordinate(p0 *Geom_Coordinate, p1 *Geom_Coordinate, p2 *Geom_Coordinate) {
 	if p0.Equals_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(p2)))) {
-		panic(java.Ref(java.RuntimeException_new_String(java.Concat(jlit_264, java.StrOfObject(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(Noding_NodingValidator_fact.CreateLineString_CoordinateArr([]*Geom_Coordinate{p0, p1, p2})))))))))
+		panic(javaruntime.Ref(javaruntime.RuntimeException_new_String(javaruntime.Concat(jlit_264, javaruntime.StrOfObject(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(Noding_NodingValidator_fact.CreateLineString_CoordinateArr([]*Geom_Coordinate{p0, p1, p2})))))))))
 	}
 }
 func (this *Noding_NodingValidator) checkInteriorIntersections() {
 	{
-		var i java.Iterator = this.segStrings.Iterator()
+		var i javaruntime.Iterator = this.segStrings.Iterator()
 		for i.HasNext() {
-			var ss0 Noding_SegmentString = java.AnyTo[Noding_SegmentString](i.Next())
+			var ss0 Noding_SegmentString = javaruntime.AnyTo[Noding_SegmentString](i.Next())
 			{
-				var j java.Iterator = this.segStrings.Iterator()
+				var j javaruntime.Iterator = this.segStrings.Iterator()
 				for j.HasNext() {
-					var ss1 Noding_SegmentString = java.AnyTo[Noding_SegmentString](j.Next())
+					var ss1 Noding_SegmentString = javaruntime.AnyTo[Noding_SegmentString](j.Next())
 					this.checkInteriorIntersections_SegmentString_SegmentString(ss0, ss1)
 				}
 			}
@@ -121,7 +121,7 @@ func (this *Noding_NodingValidator) checkInteriorIntersections_SegmentString_int
 	this.li.ComputeIntersection_Coordinate_Coordinate_Coordinate_Coordinate(p00, p01, p10, p11)
 	if this.li.HasIntersection() {
 		if (this.li.IsProper() || this.hasInteriorIntersection_LineIntersector_Coordinate_Coordinate(this.li, p00, p01)) || this.hasInteriorIntersection_LineIntersector_Coordinate_Coordinate(this.li, p10, p11) {
-			panic(java.Ref(java.RuntimeException_new_String(java.Concat(jlit_265, java.StrOfObject(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(p00)))), jlit_252, java.StrOfObject(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(p01)))), jlit_261, java.StrOfObject(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(p10)))), jlit_252, java.StrOfObject(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(p11))))))))
+			panic(javaruntime.Ref(javaruntime.RuntimeException_new_String(javaruntime.Concat(jlit_265, javaruntime.StrOfObject(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(p00)))), jlit_252, javaruntime.StrOfObject(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(p01)))), jlit_261, javaruntime.StrOfObject(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(p10)))), jlit_252, javaruntime.StrOfObject(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(p11))))))))
 		}
 	}
 }
@@ -139,26 +139,26 @@ func (this *Noding_NodingValidator) hasInteriorIntersection_LineIntersector_Coor
 }
 func (this *Noding_NodingValidator) checkEndPtVertexIntersections() {
 	{
-		var i java.Iterator = this.segStrings.Iterator()
+		var i javaruntime.Iterator = this.segStrings.Iterator()
 		for i.HasNext() {
-			var ss Noding_SegmentString = java.AnyTo[Noding_SegmentString](i.Next())
+			var ss Noding_SegmentString = javaruntime.AnyTo[Noding_SegmentString](i.Next())
 			var pts []*Geom_Coordinate = ss.GetCoordinates()
 			this.checkEndPtVertexIntersections_Coordinate_Collection(pts[int32(0)], this.segStrings)
 			this.checkEndPtVertexIntersections_Coordinate_Collection(pts[(int32(len(pts))-int32(1))], this.segStrings)
 		}
 	}
 }
-func (this *Noding_NodingValidator) checkEndPtVertexIntersections_Coordinate_Collection(testPt *Geom_Coordinate, segStrings java.Collection) {
+func (this *Noding_NodingValidator) checkEndPtVertexIntersections_Coordinate_Collection(testPt *Geom_Coordinate, segStrings javaruntime.Collection) {
 	{
-		var i java.Iterator = segStrings.Iterator()
+		var i javaruntime.Iterator = segStrings.Iterator()
 		for i.HasNext() {
-			var ss Noding_SegmentString = java.AnyTo[Noding_SegmentString](i.Next())
+			var ss Noding_SegmentString = javaruntime.AnyTo[Noding_SegmentString](i.Next())
 			var pts []*Geom_Coordinate = ss.GetCoordinates()
 			{
 				var j int32 = int32(1)
 				for ; j < (int32(len(pts)) - int32(1)); j++ {
 					if pts[j].Equals_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(testPt)))) {
-						panic(java.Ref(java.RuntimeException_new_String(java.Concat(jlit_266, java.StrOfInt(int32(j)), jlit_267, java.StrOfObject(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(testPt))))))))
+						panic(javaruntime.Ref(javaruntime.RuntimeException_new_String(javaruntime.Concat(jlit_266, javaruntime.StrOfInt(int32(j)), jlit_267, javaruntime.StrOfObject(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(testPt))))))))
 					}
 				}
 			}

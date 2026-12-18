@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -40,20 +40,20 @@ func Geom_MultiPointImplTest_isInstance(o any) bool {
 	})
 	return ok
 }
-func Geom_MultiPointImplTest_new(name *java.String) *Geom_MultiPointImplTest {
+func Geom_MultiPointImplTest_new(name *javaruntime.String) *Geom_MultiPointImplTest {
 	this := &Geom_MultiPointImplTest{}
 	this.JSetSelf(this)
 	this.Geom_MultiPointImplTest_init(name)
 	return this
 }
-func (this *Geom_MultiPointImplTest) Geom_MultiPointImplTest_init(name *java.String) {
+func (this *Geom_MultiPointImplTest) Geom_MultiPointImplTest_init(name *javaruntime.String) {
 	this.precisionModel = Geom_PrecisionModel_new_double(float64(int32(1000)))
 	this.geometryFactory = Geom_GeometryFactory_new_PrecisionModel_int(this.precisionModel, int32(0))
 	this.reader = Io_WKTReader_new_GeometryFactory(this.geometryFactory)
 	this.TestCase.TestCase_init_String(name)
 }
 func Geom_MultiPointImplTest_suite() junit.Test {
-	panic(java.Unsupported("runtime junit.TestSuite_new_Class"))
+	panic(javaruntime.Unsupported("runtime junit.TestSuite_new_Class"))
 }
 func (this *Geom_MultiPointImplTest) TestGetGeometryN() {
 	var m *Geom_MultiPoint = Geom_MultiPoint_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1926))))

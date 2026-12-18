@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -45,18 +45,18 @@ func OperationOverlayng_OverlayNGTestOne_downcast(p *Testjts_GeometryTestCase) *
 		return nil
 	}
 	if p.jkind_ < 281 || p.jkind_ > 281 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.overlayng.OverlayNGTestOne"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.overlayng.OverlayNGTestOne"))
 	}
 	return (*OperationOverlayng_OverlayNGTestOne)(unsafe.Pointer(p))
 }
-func OperationOverlayng_OverlayNGTestOne_new(name *java.String) *OperationOverlayng_OverlayNGTestOne {
+func OperationOverlayng_OverlayNGTestOne_new(name *javaruntime.String) *OperationOverlayng_OverlayNGTestOne {
 	this := &OperationOverlayng_OverlayNGTestOne{}
 	this.jkind_ = 281
 	this.JSetSelf(this)
 	this.OperationOverlayng_OverlayNGTestOne_init(name)
 	return this
 }
-func (this *OperationOverlayng_OverlayNGTestOne) OperationOverlayng_OverlayNGTestOne_init(name *java.String) {
+func (this *OperationOverlayng_OverlayNGTestOne) OperationOverlayng_OverlayNGTestOne_init(name *javaruntime.String) {
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func OperationOverlayng_OverlayNGTestOne_union(a *Geom_Geometry, b *Geom_Geometry, scaleFactor float64) *Geom_Geometry {

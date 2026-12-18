@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -47,23 +47,23 @@ func Geom_GeometryReverseTest_downcast(p *Testjts_GeometryTestCase) *Geom_Geomet
 		return nil
 	}
 	if p.jkind_ < 240 || p.jkind_ > 240 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.geom.GeometryReverseTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.geom.GeometryReverseTest"))
 	}
 	return (*Geom_GeometryReverseTest)(unsafe.Pointer(p))
 }
-func Geom_GeometryReverseTest_new(name *java.String) *Geom_GeometryReverseTest {
+func Geom_GeometryReverseTest_new(name *javaruntime.String) *Geom_GeometryReverseTest {
 	this := &Geom_GeometryReverseTest{}
 	this.jkind_ = 240
 	this.JSetSelf(this)
 	this.Geom_GeometryReverseTest_init(name)
 	return this
 }
-func (this *Geom_GeometryReverseTest) Geom_GeometryReverseTest_init(name *java.String) {
+func (this *Geom_GeometryReverseTest) Geom_GeometryReverseTest_init(name *javaruntime.String) {
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *Geom_GeometryReverseTest) TestReverse() {
 	for _, jv := range Testjts_GeometryTestData_WKT_ALL {
-		var wkt *java.String = jv
+		var wkt *javaruntime.String = jv
 		this.checkReverse_Geometry(this.Read_String(wkt))
 	}
 }
@@ -71,9 +71,9 @@ func (this *Geom_GeometryReverseTest) checkReverse_Geometry(g *Geom_Geometry) {
 	var SRID int32 = int32(123)
 	g.SetSRID_int(SRID)
 	var reverse *Geom_Geometry = g.Reverse()
-	junit.TestCase_assertTrue_String_boolean(java.Concat(g.GetGeometryType(), jlit_1771), (g.GetGeometryType() == reverse.GetGeometryType()))
-	junit.TestCase_assertEquals_String_int_int(java.Concat(g.GetGeometryType(), jlit_1772), g.GetSRID(), reverse.GetSRID())
-	junit.TestCase_assertTrue_String_boolean(java.Concat(g.GetGeometryType(), jlit_1773), this.checkSequences_Geometry_Geometry(g, reverse))
+	junit.TestCase_assertTrue_String_boolean(javaruntime.Concat(g.GetGeometryType(), jlit_1771), (g.GetGeometryType() == reverse.GetGeometryType()))
+	junit.TestCase_assertEquals_String_int_int(javaruntime.Concat(g.GetGeometryType(), jlit_1772), g.GetSRID(), reverse.GetSRID())
+	junit.TestCase_assertTrue_String_boolean(javaruntime.Concat(g.GetGeometryType(), jlit_1773), this.checkSequences_Geometry_Geometry(g, reverse))
 }
 func (this *Geom_GeometryReverseTest) checkSequences_Geometry_Geometry(g1 *Geom_Geometry, g2 *Geom_Geometry) bool {
 	var numGeometries int32 = g1.GetNumGeometries()
@@ -144,7 +144,7 @@ func (this *Geom_GeometryReverseTest) checkSequences_CoordinateSequence_Coordina
 				var k int32 = int32(0)
 				for ; k < c1.GetDimension(); k++ {
 					if c1.GetOrdinate_int_int(i, k) != c2.GetOrdinate_int_int(j, k) {
-						if !(java.Double_isNaN(c1.GetOrdinate_int_int(i, k)) && java.Double_isNaN(c2.GetOrdinate_int_int(j, k))) {
+						if !(javaruntime.Double_isNaN(c1.GetOrdinate_int_int(i, k)) && javaruntime.Double_isNaN(c2.GetOrdinate_int_int(j, k))) {
 							return false
 						}
 					}

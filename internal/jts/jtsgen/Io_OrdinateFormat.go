@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"sync"
 )
 
@@ -11,7 +11,7 @@ import (
 type Io_OrdinateFormat struct {
 	jhash_ int32
 	jmon_  sync.Mutex
-	format *java.DecimalFormat
+	format *javaruntime.DecimalFormat
 }
 
 func (this *Io_OrdinateFormat) JClass_Io_OrdinateFormat() *Io_OrdinateFormat { return this }
@@ -36,14 +36,14 @@ func Io_OrdinateFormat_isInstance(o any) bool {
 	return ok
 }
 
-var Io_OrdinateFormat_DECIMAL_PATTERN *java.String = jlit_179
-var Io_OrdinateFormat_REP_POS_INF *java.String = jlit_180
-var Io_OrdinateFormat_REP_NEG_INF *java.String = jlit_181
-var Io_OrdinateFormat_REP_NAN *java.String = jlit_182
+var Io_OrdinateFormat_DECIMAL_PATTERN *javaruntime.String = jlit_179
+var Io_OrdinateFormat_REP_POS_INF *javaruntime.String = jlit_180
+var Io_OrdinateFormat_REP_NEG_INF *javaruntime.String = jlit_181
+var Io_OrdinateFormat_REP_NAN *javaruntime.String = jlit_182
 
 const Io_OrdinateFormat_MAX_FRACTION_DIGITS int32 = int32(325)
 
-var Io_OrdinateFormat_DEFAULT *Io_OrdinateFormat = java.StaticInit(func() *Io_OrdinateFormat { return Io_OrdinateFormat_new() })
+var Io_OrdinateFormat_DEFAULT *Io_OrdinateFormat = javaruntime.StaticInit(func() *Io_OrdinateFormat { return Io_OrdinateFormat_new() })
 
 func Io_OrdinateFormat_new() *Io_OrdinateFormat {
 	this := &Io_OrdinateFormat{}
@@ -66,22 +66,22 @@ func (this *Io_OrdinateFormat) Io_OrdinateFormat_init_int(maximumFractionDigits 
 func Io_OrdinateFormat_create(maximumFractionDigits int32) *Io_OrdinateFormat {
 	return Io_OrdinateFormat_new_int(maximumFractionDigits)
 }
-func Io_OrdinateFormat_createFormat(maximumFractionDigits int32) *java.DecimalFormat {
-	var jret *java.DecimalFormat
+func Io_OrdinateFormat_createFormat(maximumFractionDigits int32) *javaruntime.DecimalFormat {
+	var jret *javaruntime.DecimalFormat
 	_ = jret
-	var nf *java.NumberFormat = java.NumberFormat_getInstance_Locale(java.Locale_US)
-	var format *java.DecimalFormat
-	java.Try(func() int {
+	var nf *javaruntime.NumberFormat = javaruntime.NumberFormat_getInstance_Locale(javaruntime.Locale_US)
+	var format *javaruntime.DecimalFormat
+	javaruntime.Try(func() int {
 		{
-			format = java.AnyTo[*java.DecimalFormat](java.Ref(nf))
+			format = javaruntime.AnyTo[*javaruntime.DecimalFormat](javaruntime.Ref(nf))
 		}
 		return 0
 	}, func(jex any) (int, bool) {
-		if java.ClassCastException_isInstance(jex) {
-			var ex *java.ClassCastException = java.ClassCastException_fromAny(jex)
+		if javaruntime.ClassCastException_isInstance(jex) {
+			var ex *javaruntime.ClassCastException = javaruntime.ClassCastException_fromAny(jex)
 			_ = ex
 			{
-				panic(java.Ref(java.RuntimeException_new_String(jlit_183)))
+				panic(javaruntime.Ref(javaruntime.RuntimeException_new_String(jlit_183)))
 			}
 			return 0, true
 		}
@@ -91,14 +91,14 @@ func Io_OrdinateFormat_createFormat(maximumFractionDigits int32) *java.DecimalFo
 	format.SetMaximumFractionDigits_int(maximumFractionDigits)
 	return format
 }
-func (this *Io_OrdinateFormat) Format_double(ord float64) *java.String {
+func (this *Io_OrdinateFormat) Format_double(ord float64) *javaruntime.String {
 	this.jmon_.Lock()
 	defer this.jmon_.Unlock()
-	if java.Double_isNaN(ord) {
+	if javaruntime.Double_isNaN(ord) {
 		return jlit_182
 	}
-	if java.Double_isInfinite(ord) {
-		return func() *java.String {
+	if javaruntime.Double_isInfinite(ord) {
+		return func() *javaruntime.String {
 			if ord > float64(int32(0)) {
 				return jlit_180
 			}

@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -38,46 +38,46 @@ func IndexHprtree_HPRtreeTest_isInstance(o any) bool {
 	})
 	return ok
 }
-func IndexHprtree_HPRtreeTest_new(name *java.String) *IndexHprtree_HPRtreeTest {
+func IndexHprtree_HPRtreeTest_new(name *javaruntime.String) *IndexHprtree_HPRtreeTest {
 	this := &IndexHprtree_HPRtreeTest{}
 	this.JSetSelf(this)
 	this.IndexHprtree_HPRtreeTest_init(name)
 	return this
 }
-func (this *IndexHprtree_HPRtreeTest) IndexHprtree_HPRtreeTest_init(name *java.String) {
+func (this *IndexHprtree_HPRtreeTest) IndexHprtree_HPRtreeTest_init(name *javaruntime.String) {
 	this.factory = Geom_GeometryFactory_new()
 	this.TestCase.TestCase_init_String(name)
 }
 func (this *IndexHprtree_HPRtreeTest) TestEmptyTreeUsingListQuery() {
 	var tree *IndexHprtree_HPRtree = IndexHprtree_HPRtree_new()
-	var list java.List = tree.Query_Envelope(Geom_Envelope_new_double_double_double_double(float64(int32(0)), float64(int32(0)), float64(int32(1)), float64(int32(1))))
+	var list javaruntime.List = tree.Query_Envelope(Geom_Envelope_new_double_double_double_double(float64(int32(0)), float64(int32(0)), float64(int32(1)), float64(int32(1))))
 	junit.TestCase_assertTrue_boolean(list.IsEmpty())
 }
 func (this *IndexHprtree_HPRtreeTest) TestEmptyTreeUsingItemVisitorQuery() {
 	var tree *IndexHprtree_HPRtree = IndexHprtree_HPRtree_new_int(int32(0))
-	tree.Query_Envelope_ItemVisitor(Geom_Envelope_new_double_double_double_double(float64(int32(0)), float64(int32(0)), float64(int32(1)), float64(int32(1))), java.AnyTo[Index_ItemVisitor](java.Ref(IndexHprtree_HPRtreeTest_1_new(this))))
+	tree.Query_Envelope_ItemVisitor(Geom_Envelope_new_double_double_double_double(float64(int32(0)), float64(int32(0)), float64(int32(1)), float64(int32(1))), javaruntime.AnyTo[Index_ItemVisitor](javaruntime.Ref(IndexHprtree_HPRtreeTest_1_new(this))))
 }
 func (this *IndexHprtree_HPRtreeTest) TestSpatialIndex() {
 	var tester *Index_SpatialIndexTester = Index_SpatialIndexTester_new()
-	tester.SetSpatialIndex_SpatialIndex(java.AnyTo[Index_SpatialIndex](java.Ref(IndexHprtree_HPRtree_new())))
+	tester.SetSpatialIndex_SpatialIndex(javaruntime.AnyTo[Index_SpatialIndex](javaruntime.Ref(IndexHprtree_HPRtree_new())))
 	tester.Init()
 	tester.Run()
 	junit.TestCase_assertTrue_boolean(tester.IsSuccess())
 }
 func (this *IndexHprtree_HPRtreeTest) TestDisallowedInserts() {
 	var t_ *IndexHprtree_HPRtree = IndexHprtree_HPRtree_new_int(int32(3))
-	t_.Insert_Envelope_Object(Geom_Envelope_new_double_double_double_double(float64(int32(0)), float64(int32(0)), float64(int32(0)), float64(int32(0))), java.Object_new())
-	t_.Insert_Envelope_Object(Geom_Envelope_new_double_double_double_double(float64(int32(0)), float64(int32(0)), float64(int32(0)), float64(int32(0))), java.Object_new())
+	t_.Insert_Envelope_Object(Geom_Envelope_new_double_double_double_double(float64(int32(0)), float64(int32(0)), float64(int32(0)), float64(int32(0))), javaruntime.Object_new())
+	t_.Insert_Envelope_Object(Geom_Envelope_new_double_double_double_double(float64(int32(0)), float64(int32(0)), float64(int32(0)), float64(int32(0))), javaruntime.Object_new())
 	t_.Query_Envelope(Geom_Envelope_new())
-	java.Try(func() int {
+	javaruntime.Try(func() int {
 		{
-			t_.Insert_Envelope_Object(Geom_Envelope_new_double_double_double_double(float64(int32(0)), float64(int32(0)), float64(int32(0)), float64(int32(0))), java.Object_new())
+			t_.Insert_Envelope_Object(Geom_Envelope_new_double_double_double_double(float64(int32(0)), float64(int32(0)), float64(int32(0)), float64(int32(0))), javaruntime.Object_new())
 			junit.TestCase_assertTrue_boolean(false)
 		}
 		return 0
 	}, func(jex any) (int, bool) {
-		if java.IllegalStateException_isInstance(jex) {
-			var e *java.IllegalStateException = java.IllegalStateException_fromAny(jex)
+		if javaruntime.IllegalStateException_isInstance(jex) {
+			var e *javaruntime.IllegalStateException = javaruntime.IllegalStateException_fromAny(jex)
 			_ = e
 			{
 				junit.TestCase_assertTrue_boolean(true)
@@ -88,20 +88,20 @@ func (this *IndexHprtree_HPRtreeTest) TestDisallowedInserts() {
 	}, nil)
 }
 func (this *IndexHprtree_HPRtreeTest) TestQuery() {
-	var geometries *java.ArrayList = java.ArrayList_new()
+	var geometries *javaruntime.ArrayList = javaruntime.ArrayList_new()
 	geometries.Add_Object(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(this.factory.CreateLineString_CoordinateArr([]*Geom_Coordinate{Geom_Coordinate_new_double_double(float64(int32(0)), float64(int32(0))), Geom_Coordinate_new_double_double(float64(int32(10)), float64(int32(10)))})))))
 	geometries.Add_Object(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(this.factory.CreateLineString_CoordinateArr([]*Geom_Coordinate{Geom_Coordinate_new_double_double(float64(int32(20)), float64(int32(20))), Geom_Coordinate_new_double_double(float64(int32(30)), float64(int32(30)))})))))
 	geometries.Add_Object(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(this.factory.CreateLineString_CoordinateArr([]*Geom_Coordinate{Geom_Coordinate_new_double_double(float64(int32(20)), float64(int32(20))), Geom_Coordinate_new_double_double(float64(int32(30)), float64(int32(30)))})))))
 	var t_ *IndexHprtree_HPRtree = IndexHprtree_HPRtree_new_int(int32(3))
 	{
-		var i java.Iterator = geometries.Iterator()
+		var i javaruntime.Iterator = geometries.Iterator()
 		for i.HasNext() {
 			var g *Geom_Geometry = Geom_Geometry_fromAny(i.Next())
-			t_.Insert_Envelope_Object(g.GetEnvelopeInternal(), java.Object_new())
+			t_.Insert_Envelope_Object(g.GetEnvelopeInternal(), javaruntime.Object_new())
 		}
 	}
 	t_.Query_Envelope(Geom_Envelope_new_double_double_double_double(float64(int32(5)), float64(int32(6)), float64(int32(5)), float64(int32(6))))
-	java.Try(func() int {
+	javaruntime.Try(func() int {
 		{
 			junit.TestCase_assertEquals_int_int(int32(1), t_.Query_Envelope(Geom_Envelope_new_double_double_double_double(float64(int32(5)), float64(int32(6)), float64(int32(5)), float64(int32(6)))).Size())
 			junit.TestCase_assertEquals_int_int(int32(0), t_.Query_Envelope(Geom_Envelope_new_double_double_double_double(float64(int32(20)), float64(int32(30)), float64(int32(0)), float64(int32(10)))).Size())
@@ -110,10 +110,10 @@ func (this *IndexHprtree_HPRtreeTest) TestQuery() {
 		}
 		return 0
 	}, func(jex any) (int, bool) {
-		if java.Throwable_isInstance(jex) {
-			var x *java.Throwable = java.Throwable_fromAny(jex)
+		if javaruntime.Throwable_isInstance(jex) {
+			var x *javaruntime.Throwable = javaruntime.Throwable_fromAny(jex)
 			{
-				panic(java.Ref(x))
+				panic(javaruntime.Ref(x))
 			}
 			return 0, true
 		}

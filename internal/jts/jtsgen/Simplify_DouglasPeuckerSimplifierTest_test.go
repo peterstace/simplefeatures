@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -47,18 +47,18 @@ func Simplify_DouglasPeuckerSimplifierTest_downcast(p *Testjts_GeometryTestCase)
 		return nil
 	}
 	if p.jkind_ < 313 || p.jkind_ > 313 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.simplify.DouglasPeuckerSimplifierTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.simplify.DouglasPeuckerSimplifierTest"))
 	}
 	return (*Simplify_DouglasPeuckerSimplifierTest)(unsafe.Pointer(p))
 }
-func Simplify_DouglasPeuckerSimplifierTest_new(name *java.String) *Simplify_DouglasPeuckerSimplifierTest {
+func Simplify_DouglasPeuckerSimplifierTest_new(name *javaruntime.String) *Simplify_DouglasPeuckerSimplifierTest {
 	this := &Simplify_DouglasPeuckerSimplifierTest{}
 	this.jkind_ = 313
 	this.JSetSelf(this)
 	this.Simplify_DouglasPeuckerSimplifierTest_init(name)
 	return this
 }
-func (this *Simplify_DouglasPeuckerSimplifierTest) Simplify_DouglasPeuckerSimplifierTest_init(name *java.String) {
+func (this *Simplify_DouglasPeuckerSimplifierTest) Simplify_DouglasPeuckerSimplifierTest_init(name *javaruntime.String) {
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *Simplify_DouglasPeuckerSimplifierTest) TestPoint() {
@@ -121,19 +121,19 @@ func (this *Simplify_DouglasPeuckerSimplifierTest) TestPolygonRemoveFlatEndpoint
 func (this *Simplify_DouglasPeuckerSimplifierTest) TestPolygonEndpointCollapse() {
 	this.checkDP_String_double_String(jlit_5056, float64(int32(1)), jlit_548)
 }
-func (this *Simplify_DouglasPeuckerSimplifierTest) checkDP_String_double_String(wkt *java.String, tolerance float64, wktExpected *java.String) {
+func (this *Simplify_DouglasPeuckerSimplifierTest) checkDP_String_double_String(wkt *javaruntime.String, tolerance float64, wktExpected *javaruntime.String) {
 	var geom *Geom_Geometry = this.Read_String(wkt)
 	var result *Geom_Geometry = Simplify_DouglasPeuckerSimplifier_simplify(geom, tolerance)
 	var expected *Geom_Geometry = this.Read_String(wktExpected)
 	this.CheckEqual_Geometry_Geometry(expected, result)
 }
-func (this *Simplify_DouglasPeuckerSimplifierTest) checkDPXYZM_String_double_String(wkt *java.String, tolerance float64, wktExpected *java.String) {
+func (this *Simplify_DouglasPeuckerSimplifierTest) checkDPXYZM_String_double_String(wkt *javaruntime.String, tolerance float64, wktExpected *javaruntime.String) {
 	var geom *Geom_Geometry = this.Read_String(wkt)
 	var result *Geom_Geometry = Simplify_DouglasPeuckerSimplifier_simplify(geom, tolerance)
 	var expected *Geom_Geometry = this.Read_String(wktExpected)
 	this.CheckEqualXYZM_Geometry_Geometry(expected, result)
 }
-func (this *Simplify_DouglasPeuckerSimplifierTest) checkDPNoChange_String_double(wkt *java.String, tolerance float64) {
+func (this *Simplify_DouglasPeuckerSimplifierTest) checkDPNoChange_String_double(wkt *javaruntime.String, tolerance float64) {
 	this.checkDP_String_double_String(wkt, tolerance, wkt)
 }
 func TestSimplify_DouglasPeuckerSimplifierTest_testGeometryCollection(t *testing.T) {

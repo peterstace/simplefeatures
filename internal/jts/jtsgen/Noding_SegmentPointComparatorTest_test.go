@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 )
@@ -36,13 +36,13 @@ func Noding_SegmentPointComparatorTest_isInstance(o any) bool {
 	})
 	return ok
 }
-func Noding_SegmentPointComparatorTest_new(name *java.String) *Noding_SegmentPointComparatorTest {
+func Noding_SegmentPointComparatorTest_new(name *javaruntime.String) *Noding_SegmentPointComparatorTest {
 	this := &Noding_SegmentPointComparatorTest{}
 	this.JSetSelf(this)
 	this.Noding_SegmentPointComparatorTest_init(name)
 	return this
 }
-func (this *Noding_SegmentPointComparatorTest) Noding_SegmentPointComparatorTest_init(name *java.String) {
+func (this *Noding_SegmentPointComparatorTest) Noding_SegmentPointComparatorTest_init(name *javaruntime.String) {
 	this.TestCase.TestCase_init_String(name)
 }
 func (this *Noding_SegmentPointComparatorTest) TestOctant0() {

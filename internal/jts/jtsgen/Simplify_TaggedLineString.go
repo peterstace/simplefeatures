@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -12,7 +12,7 @@ type Simplify_TaggedLineString struct {
 	jhash_      int32
 	parentLine  *Geom_LineString
 	segs        []*Simplify_TaggedLineSegment
-	resultSegs  java.List
+	resultSegs  javaruntime.List
 	minimumSize int32
 	isRing      bool
 }
@@ -48,7 +48,7 @@ func Simplify_TaggedLineString_new(parentLine *Geom_LineString, minimumSize int3
 	return this
 }
 func (this *Simplify_TaggedLineString) Simplify_TaggedLineString_init(parentLine *Geom_LineString, minimumSize int32, isRing bool) {
-	this.resultSegs = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	this.resultSegs = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	this.isRing = true
 
 	this.parentLine = parentLine
@@ -56,7 +56,7 @@ func (this *Simplify_TaggedLineString) Simplify_TaggedLineString_init(parentLine
 	this.isRing = isRing
 	this.init()
 }
-func Simplify_TaggedLineString_extractCoordinates(segs java.List) []*Geom_Coordinate {
+func Simplify_TaggedLineString_extractCoordinates(segs javaruntime.List) []*Geom_Coordinate {
 	var pts []*Geom_Coordinate = make([]*Geom_Coordinate, (segs.Size() + int32(1)))
 	var seg *Geom_LineSegment = nil
 	{

@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -98,7 +98,7 @@ func (this *Algorithm_Centroid) add_Geometry(geom *Geom_Geometry) {
 }
 func (this *Algorithm_Centroid) GetCentroid() *Geom_Coordinate {
 	var cent *Geom_Coordinate = Geom_Coordinate_new()
-	if java.Math_abs_double(this.areasum2) > float64(0.0) {
+	if javaruntime.Math_abs_double(this.areasum2) > float64(0.0) {
 		cent.x = ((this.cg3.x / float64(int32(3))) / this.areasum2)
 		cent.y = ((this.cg3.y / float64(int32(3))) / this.areasum2)
 	} else {

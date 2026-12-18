@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -47,21 +47,21 @@ func Algorithm_MinimumAreaRectanglelTest_downcast(p *Testjts_GeometryTestCase) *
 		return nil
 	}
 	if p.jkind_ < 209 || p.jkind_ > 209 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.algorithm.MinimumAreaRectanglelTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.algorithm.MinimumAreaRectanglelTest"))
 	}
 	return (*Algorithm_MinimumAreaRectanglelTest)(unsafe.Pointer(p))
 }
 
 const Algorithm_MinimumAreaRectanglelTest_TOL float64 = float64(1.0e-10)
 
-func Algorithm_MinimumAreaRectanglelTest_new(name *java.String) *Algorithm_MinimumAreaRectanglelTest {
+func Algorithm_MinimumAreaRectanglelTest_new(name *javaruntime.String) *Algorithm_MinimumAreaRectanglelTest {
 	this := &Algorithm_MinimumAreaRectanglelTest{}
 	this.jkind_ = 209
 	this.JSetSelf(this)
 	this.Algorithm_MinimumAreaRectanglelTest_init(name)
 	return this
 }
-func (this *Algorithm_MinimumAreaRectanglelTest) Algorithm_MinimumAreaRectanglelTest_init(name *java.String) {
+func (this *Algorithm_MinimumAreaRectanglelTest) Algorithm_MinimumAreaRectanglelTest_init(name *javaruntime.String) {
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *Algorithm_MinimumAreaRectanglelTest) TestEmpty() {
@@ -97,7 +97,7 @@ func (this *Algorithm_MinimumAreaRectanglelTest) TestFlatDiagonal() {
 func (this *Algorithm_MinimumAreaRectanglelTest) TestBadRectl() {
 	this.checkMinRectangle_String_String(jlit_567, jlit_568)
 }
-func (this *Algorithm_MinimumAreaRectanglelTest) checkMinRectangle_String_String(wkt *java.String, wktExpected *java.String) {
+func (this *Algorithm_MinimumAreaRectanglelTest) checkMinRectangle_String_String(wkt *javaruntime.String, wktExpected *javaruntime.String) {
 	var geom *Geom_Geometry = this.Read_String(wkt)
 	var actual *Geom_Geometry = Algorithm_MinimumAreaRectangle_getMinimumRectangle(geom)
 	var expected *Geom_Geometry = this.Read_String(wktExpected)

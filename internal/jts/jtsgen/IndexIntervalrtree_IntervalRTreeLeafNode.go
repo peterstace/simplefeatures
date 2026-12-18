@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -47,7 +47,7 @@ func IndexIntervalrtree_IntervalRTreeLeafNode_downcast(p *IndexIntervalrtree_Int
 		return nil
 	}
 	if p.jkind_ < 125 || p.jkind_ > 125 {
-		panic(java.ClassCastError(IndexIntervalrtree_IntervalRTreeNode_toAny(p), "org.locationtech.jts.index.intervalrtree.IntervalRTreeLeafNode"))
+		panic(javaruntime.ClassCastError(IndexIntervalrtree_IntervalRTreeNode_toAny(p), "org.locationtech.jts.index.intervalrtree.IntervalRTreeLeafNode"))
 	}
 	return (*IndexIntervalrtree_IntervalRTreeLeafNode)(unsafe.Pointer(p))
 }

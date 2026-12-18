@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"sync/atomic"
 	"unsafe"
 )
@@ -11,7 +11,7 @@ import (
 // org.locationtech.jts.triangulate.VoronoiDiagramBuilder
 type Triangulate_VoronoiDiagramBuilder struct {
 	jhash_     int32
-	siteCoords java.Collection
+	siteCoords javaruntime.Collection
 	tolerance  float64
 	subdiv     *TriangulateQuadedge_QuadEdgeSubdivision
 	clipEnv    *Geom_Envelope
@@ -60,7 +60,7 @@ func (this *Triangulate_VoronoiDiagramBuilder) Triangulate_VoronoiDiagramBuilder
 }
 func Triangulate_VoronoiDiagramBuilder_clipGeometryCollection(geom *Geom_Geometry, clipEnv *Geom_Envelope) *Geom_Geometry {
 	var clipPoly *Geom_Geometry = geom.GetFactory().ToGeometry_Envelope(clipEnv)
-	var clipped java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	var clipped javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	{
 		var i int32 = int32(0)
 		for ; i < geom.GetNumGeometries(); i++ {
@@ -79,7 +79,7 @@ func Triangulate_VoronoiDiagramBuilder_clipGeometryCollection(geom *Geom_Geometr
 			}
 		}
 	}
-	return (*Geom_Geometry)(unsafe.Pointer(geom.GetFactory().CreateGeometryCollection_GeometryArr(Geom_GeometryFactory_toGeometryArray(java.AnyTo[java.Collection](clipped)))))
+	return (*Geom_Geometry)(unsafe.Pointer(geom.GetFactory().CreateGeometryCollection_GeometryArr(Geom_GeometryFactory_toGeometryArray(javaruntime.AnyTo[javaruntime.Collection](clipped)))))
 }
 func Triangulate_VoronoiDiagramBuilder_hasInvalidPolygonWithShortEdge(polys *Geom_Geometry, segmentLenTolerance float64) bool {
 	{
@@ -112,7 +112,7 @@ func Triangulate_VoronoiDiagramBuilder_hasShortSegment(poly *Geom_Polygon, segme
 }
 func Triangulate_VoronoiDiagramBuilder_snap(polys *Geom_Geometry, snapTolerance float64) *Geom_Geometry {
 	var snapMap *NodingSnap_SnappingPointIndex = NodingSnap_SnappingPointIndex_new(snapTolerance)
-	var polysSnap java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	var polysSnap javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	{
 		var i int32 = int32(0)
 		for ; i < polys.GetNumGeometries(); i++ {
@@ -121,7 +121,7 @@ func Triangulate_VoronoiDiagramBuilder_snap(polys *Geom_Geometry, snapTolerance 
 		}
 	}
 	var geomFact *Geom_GeometryFactory = polys.GetFactory()
-	return (*Geom_Geometry)(unsafe.Pointer(geomFact.CreateGeometryCollection_GeometryArr(Geom_GeometryFactory_toGeometryArray(java.AnyTo[java.Collection](polysSnap)))))
+	return (*Geom_Geometry)(unsafe.Pointer(geomFact.CreateGeometryCollection_GeometryArr(Geom_GeometryFactory_toGeometryArray(javaruntime.AnyTo[javaruntime.Collection](polysSnap)))))
 }
 func Triangulate_VoronoiDiagramBuilder_snapPolygon(poly *Geom_Polygon, snapMap *NodingSnap_SnappingPointIndex) *Geom_Polygon {
 	var ptsSnap *Geom_CoordinateList = Geom_CoordinateList_new()
@@ -135,10 +135,10 @@ func Triangulate_VoronoiDiagramBuilder_snapPolygon(poly *Geom_Polygon, snapMap *
 	return polySnap
 }
 func (this *Triangulate_VoronoiDiagramBuilder) SetSites_Geometry(geom *Geom_Geometry) {
-	this.siteCoords = java.AnyTo[java.Collection](java.Ref(Triangulate_DelaunayTriangulationBuilder_extractUniqueCoordinates(geom)))
+	this.siteCoords = javaruntime.AnyTo[javaruntime.Collection](javaruntime.Ref(Triangulate_DelaunayTriangulationBuilder_extractUniqueCoordinates(geom)))
 }
-func (this *Triangulate_VoronoiDiagramBuilder) SetSites_Collection(coords java.Collection) {
-	this.siteCoords = java.AnyTo[java.Collection](java.Ref(Triangulate_DelaunayTriangulationBuilder_unique(Geom_CoordinateArrays_toCoordinateArray(coords))))
+func (this *Triangulate_VoronoiDiagramBuilder) SetSites_Collection(coords javaruntime.Collection) {
+	this.siteCoords = javaruntime.AnyTo[javaruntime.Collection](javaruntime.Ref(Triangulate_DelaunayTriangulationBuilder_unique(Geom_CoordinateArrays_toCoordinateArray(coords))))
 }
 func (this *Triangulate_VoronoiDiagramBuilder) SetClipEnvelope_Envelope(clipEnv *Geom_Envelope) {
 	this.clipEnv = clipEnv
@@ -158,11 +158,11 @@ func (this *Triangulate_VoronoiDiagramBuilder) create() {
 		lazy_diagramEnv.ExpandBy_double(expandBy)
 		this.diagramEnv.Store(lazy_diagramEnv)
 	}
-	var vertices java.List = Triangulate_DelaunayTriangulationBuilder_toVertices(this.siteCoords)
+	var vertices javaruntime.List = Triangulate_DelaunayTriangulationBuilder_toVertices(this.siteCoords)
 	this.subdiv = TriangulateQuadedge_QuadEdgeSubdivision_new(this.diagramEnv.Load(), this.tolerance)
 	var triangulator *Triangulate_IncrementalDelaunayTriangulator = Triangulate_IncrementalDelaunayTriangulator_new(this.subdiv)
 	triangulator.ForceConvex_boolean(false)
-	triangulator.InsertSites_Collection(java.AnyTo[java.Collection](vertices))
+	triangulator.InsertSites_Collection(javaruntime.AnyTo[javaruntime.Collection](vertices))
 }
 func (this *Triangulate_VoronoiDiagramBuilder) GetSubdivision() *TriangulateQuadedge_QuadEdgeSubdivision {
 	this.create()

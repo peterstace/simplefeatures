@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.util.CollectionUtil
@@ -40,31 +40,31 @@ func Util_CollectionUtil_new() *Util_CollectionUtil {
 func (this *Util_CollectionUtil) Util_CollectionUtil_init() {
 
 }
-func Util_CollectionUtil_transform(coll java.Collection, func_ Util_CollectionUtil_Function) java.List {
-	var result java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+func Util_CollectionUtil_transform(coll javaruntime.Collection, func_ Util_CollectionUtil_Function) javaruntime.List {
+	var result javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	{
-		var i java.Iterator = coll.Iterator()
+		var i javaruntime.Iterator = coll.Iterator()
 		for i.HasNext() {
 			result.Add_Object(func_.Execute_Object(i.Next()))
 		}
 	}
 	return result
 }
-func Util_CollectionUtil_apply(coll java.Collection, func_ Util_CollectionUtil_Function) {
+func Util_CollectionUtil_apply(coll javaruntime.Collection, func_ Util_CollectionUtil_Function) {
 	{
-		var i java.Iterator = coll.Iterator()
+		var i javaruntime.Iterator = coll.Iterator()
 		for i.HasNext() {
 			func_.Execute_Object(i.Next())
 		}
 	}
 }
-func Util_CollectionUtil_select(collection java.Collection, func_ Util_CollectionUtil_Function) java.List {
-	var result java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+func Util_CollectionUtil_select(collection javaruntime.Collection, func_ Util_CollectionUtil_Function) javaruntime.List {
+	var result javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	{
-		var i java.Iterator = collection.Iterator()
+		var i javaruntime.Iterator = collection.Iterator()
 		for i.HasNext() {
 			var item any = i.Next()
-			if java.Boolean_Equals_Object(java.Boolean_TRUE, func_.Execute_Object(item)) {
+			if javaruntime.Boolean_Equals_Object(javaruntime.Boolean_TRUE, func_.Execute_Object(item)) {
 				result.Add_Object(item)
 			}
 		}

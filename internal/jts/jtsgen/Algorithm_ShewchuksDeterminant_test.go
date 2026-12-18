@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.algorithm.ShewchuksDeterminant
@@ -54,7 +54,7 @@ var Algorithm_ShewchuksDeterminant_isperrboundB float64
 var Algorithm_ShewchuksDeterminant_isperrboundC float64
 
 func init() {
-	java.StaticInit(func() int {
+	javaruntime.StaticInit(func() int {
 		var epsilon_temp float64
 		var splitter_temp float64
 		var half float64
@@ -368,65 +368,65 @@ func Algorithm_ShewchuksDeterminant_fast_expansion_sum_zeroelim(elen int32, e []
 	var fnow float64
 	enow = e[int32(0)]
 	fnow = f[int32(0)]
-	eindex = java.Assign(&findex, int32(0))
+	eindex = javaruntime.Assign(&findex, int32(0))
 	if (fnow > enow) == (fnow > (-(enow))) {
 		Q = enow
-		enow = e[java.PostInc(&eindex)]
+		enow = e[javaruntime.PostInc(&eindex)]
 	} else {
 		Q = fnow
-		fnow = f[java.PostInc(&findex)]
+		fnow = f[javaruntime.PostInc(&findex)]
 	}
 	hindex = int32(0)
 	if (eindex < elen) && (findex < flen) {
 		if (fnow > enow) == (fnow > (-(enow))) {
 			Qnew = Algorithm_ShewchuksDeterminant_Fast_Two_Sum_Head(enow, Q)
 			hh = Algorithm_ShewchuksDeterminant_Fast_Two_Sum_Tail(enow, Q, Qnew)
-			enow = e[java.PostInc(&eindex)]
+			enow = e[javaruntime.PostInc(&eindex)]
 		} else {
 			Qnew = Algorithm_ShewchuksDeterminant_Fast_Two_Sum_Head(fnow, Q)
 			hh = Algorithm_ShewchuksDeterminant_Fast_Two_Sum_Tail(fnow, Q, Qnew)
-			fnow = f[java.PostInc(&findex)]
+			fnow = f[javaruntime.PostInc(&findex)]
 		}
 		Q = Qnew
 		if hh != float64(0.0) {
-			h[java.PostInc(&hindex)] = hh
+			h[javaruntime.PostInc(&hindex)] = hh
 		}
 		for (eindex < elen) && (findex < flen) {
 			if (fnow > enow) == (fnow > (-(enow))) {
 				Qnew = Algorithm_ShewchuksDeterminant_Two_Sum_Head(Q, enow)
 				hh = Algorithm_ShewchuksDeterminant_Two_Sum_Tail(Q, enow, Qnew)
-				enow = e[java.PostInc(&eindex)]
+				enow = e[javaruntime.PostInc(&eindex)]
 			} else {
 				Qnew = Algorithm_ShewchuksDeterminant_Two_Sum_Head(Q, fnow)
 				hh = Algorithm_ShewchuksDeterminant_Two_Sum_Tail(Q, fnow, Qnew)
-				fnow = f[java.PostInc(&findex)]
+				fnow = f[javaruntime.PostInc(&findex)]
 			}
 			Q = Qnew
 			if hh != float64(0.0) {
-				h[java.PostInc(&hindex)] = hh
+				h[javaruntime.PostInc(&hindex)] = hh
 			}
 		}
 	}
 	for eindex < elen {
 		Qnew = Algorithm_ShewchuksDeterminant_Two_Sum_Head(Q, enow)
 		hh = Algorithm_ShewchuksDeterminant_Two_Sum_Tail(Q, enow, Qnew)
-		enow = e[java.PostInc(&eindex)]
+		enow = e[javaruntime.PostInc(&eindex)]
 		Q = Qnew
 		if hh != float64(0.0) {
-			h[java.PostInc(&hindex)] = hh
+			h[javaruntime.PostInc(&hindex)] = hh
 		}
 	}
 	for findex < flen {
 		Qnew = Algorithm_ShewchuksDeterminant_Two_Sum_Head(Q, fnow)
 		hh = Algorithm_ShewchuksDeterminant_Two_Sum_Tail(Q, fnow, Qnew)
-		fnow = f[java.PostInc(&findex)]
+		fnow = f[javaruntime.PostInc(&findex)]
 		Q = Qnew
 		if hh != float64(0.0) {
-			h[java.PostInc(&hindex)] = hh
+			h[javaruntime.PostInc(&hindex)] = hh
 		}
 	}
 	if (Q != float64(0.0)) || (hindex == int32(0)) {
-		h[java.PostInc(&hindex)] = Q
+		h[javaruntime.PostInc(&hindex)] = Q
 	}
 	return hindex
 }

@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -49,18 +49,18 @@ func Io_WKTReaderFixStructureTest_downcast(p *Testjts_GeometryTestCase) *Io_WKTR
 		return nil
 	}
 	if p.jkind_ < 248 || p.jkind_ > 248 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.io.WKTReaderFixStructureTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.io.WKTReaderFixStructureTest"))
 	}
 	return (*Io_WKTReaderFixStructureTest)(unsafe.Pointer(p))
 }
-func Io_WKTReaderFixStructureTest_new(name *java.String) *Io_WKTReaderFixStructureTest {
+func Io_WKTReaderFixStructureTest_new(name *javaruntime.String) *Io_WKTReaderFixStructureTest {
 	this := &Io_WKTReaderFixStructureTest{}
 	this.jkind_ = 248
 	this.JSetSelf(this)
 	this.Io_WKTReaderFixStructureTest_init(name)
 	return this
 }
-func (this *Io_WKTReaderFixStructureTest) Io_WKTReaderFixStructureTest_init(name *java.String) {
+func (this *Io_WKTReaderFixStructureTest) Io_WKTReaderFixStructureTest_init(name *javaruntime.String) {
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 	this.reader = Io_WKTReader_new()
 	this.readerFix = Io_WKTReader_new()
@@ -87,23 +87,23 @@ func (this *Io_WKTReaderFixStructureTest) TestPolygonUnclosedHole() {
 func (this *Io_WKTReaderFixStructureTest) TestCollection() {
 	this.checkFixStructure_String(jlit_2519)
 }
-func (this *Io_WKTReaderFixStructureTest) checkFixStructure_String(wkt *java.String) {
+func (this *Io_WKTReaderFixStructureTest) checkFixStructure_String(wkt *javaruntime.String) {
 	this.checkHasBadStructure_String(wkt)
 	this.checkFixed_String(wkt)
 }
-func (this *Io_WKTReaderFixStructureTest) checkFixed_String(wkt *java.String) {
+func (this *Io_WKTReaderFixStructureTest) checkFixed_String(wkt *javaruntime.String) {
 	this.readerFix.Read_String(wkt)
 }
-func (this *Io_WKTReaderFixStructureTest) checkHasBadStructure_String(wkt *java.String) {
-	java.Try(func() int {
+func (this *Io_WKTReaderFixStructureTest) checkHasBadStructure_String(wkt *javaruntime.String) {
+	javaruntime.Try(func() int {
 		{
 			this.reader.Read_String(wkt)
 			junit.TestCase_fail_String(jlit_2520)
 		}
 		return 0
 	}, func(jex any) (int, bool) {
-		if java.IllegalArgumentException_isInstance(jex) {
-			var e *java.IllegalArgumentException = java.IllegalArgumentException_fromAny(jex)
+		if javaruntime.IllegalArgumentException_isInstance(jex) {
+			var e *javaruntime.IllegalArgumentException = javaruntime.IllegalArgumentException_fromAny(jex)
 			_ = e
 			{
 			}

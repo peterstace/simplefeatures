@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"sync/atomic"
 	"unsafe"
 )
@@ -12,8 +12,8 @@ import (
 type OperationBuffer_BufferSubgraph struct {
 	jhash_         int32
 	finder         *OperationBuffer_RightmostEdgeFinder
-	dirEdgeList    java.List
-	nodes          java.List
+	dirEdgeList    javaruntime.List
+	nodes          javaruntime.List
 	rightMostCoord *Geom_Coordinate
 	env            atomic.Pointer[Geom_Envelope]
 }
@@ -49,24 +49,24 @@ func OperationBuffer_BufferSubgraph_new() *OperationBuffer_BufferSubgraph {
 	return this
 }
 func (this *OperationBuffer_BufferSubgraph) OperationBuffer_BufferSubgraph_init() {
-	this.dirEdgeList = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
-	this.nodes = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	this.dirEdgeList = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
+	this.nodes = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	this.rightMostCoord = nil
 	this.env.Store(nil)
 
 	this.finder = OperationBuffer_RightmostEdgeFinder_new()
 }
-func (this *OperationBuffer_BufferSubgraph) GetDirectedEdges() java.List {
+func (this *OperationBuffer_BufferSubgraph) GetDirectedEdges() javaruntime.List {
 	return this.dirEdgeList
 }
-func (this *OperationBuffer_BufferSubgraph) GetNodes() java.List {
+func (this *OperationBuffer_BufferSubgraph) GetNodes() javaruntime.List {
 	return this.nodes
 }
 func (this *OperationBuffer_BufferSubgraph) GetEnvelope() *Geom_Envelope {
 	if this.env.Load() == nil {
 		var edgeEnv *Geom_Envelope = Geom_Envelope_new()
 		{
-			var it java.Iterator = this.dirEdgeList.Iterator()
+			var it javaruntime.Iterator = this.dirEdgeList.Iterator()
 			for it.HasNext() {
 				var dirEdge *Geomgraph_DirectedEdge = Geomgraph_DirectedEdge_fromAny(it.Next())
 				var pts []*Geom_Coordinate = dirEdge.GetEdge_impl().GetCoordinates()
@@ -91,18 +91,18 @@ func (this *OperationBuffer_BufferSubgraph) Create_Node(node *Geomgraph_Node) {
 	this.rightMostCoord = this.finder.GetCoordinate()
 }
 func (this *OperationBuffer_BufferSubgraph) addReachable_Node(startNode *Geomgraph_Node) {
-	var nodeStack *java.Stack = java.Stack_new()
+	var nodeStack *javaruntime.Stack = javaruntime.Stack_new()
 	nodeStack.Add_Object(Geomgraph_GraphComponent_toAny((*Geomgraph_GraphComponent)(unsafe.Pointer(startNode))))
 	for !nodeStack.Empty() {
 		var node *Geomgraph_Node = Geomgraph_Node_fromAny(nodeStack.Pop())
 		this.add_Node_Stack(node, nodeStack)
 	}
 }
-func (this *OperationBuffer_BufferSubgraph) add_Node_Stack(node *Geomgraph_Node, nodeStack *java.Stack) {
+func (this *OperationBuffer_BufferSubgraph) add_Node_Stack(node *Geomgraph_Node, nodeStack *javaruntime.Stack) {
 	node.SetVisited_boolean(true)
 	this.nodes.Add_Object(Geomgraph_GraphComponent_toAny((*Geomgraph_GraphComponent)(unsafe.Pointer(node))))
 	{
-		var i java.Iterator = (Geomgraph_DirectedEdgeStar_downcast((*Geomgraph_EdgeEndStar)(unsafe.Pointer(node.GetEdges())))).Iterator()
+		var i javaruntime.Iterator = (Geomgraph_DirectedEdgeStar_downcast((*Geomgraph_EdgeEndStar)(unsafe.Pointer(node.GetEdges())))).Iterator()
 		for i.HasNext() {
 			var de *Geomgraph_DirectedEdge = Geomgraph_DirectedEdge_fromAny(i.Next())
 			this.dirEdgeList.Add_Object(Geomgraph_EdgeEnd_toAny((*Geomgraph_EdgeEnd)(unsafe.Pointer(de))))
@@ -116,7 +116,7 @@ func (this *OperationBuffer_BufferSubgraph) add_Node_Stack(node *Geomgraph_Node,
 }
 func (this *OperationBuffer_BufferSubgraph) clearVisitedEdges() {
 	{
-		var it java.Iterator = this.dirEdgeList.Iterator()
+		var it javaruntime.Iterator = this.dirEdgeList.Iterator()
 		for it.HasNext() {
 			var de *Geomgraph_DirectedEdge = Geomgraph_DirectedEdge_fromAny(it.Next())
 			de.SetVisited_boolean(false)
@@ -135,8 +135,8 @@ func (this *OperationBuffer_BufferSubgraph) ComputeDepth_int(outsideDepth int32)
 	this.computeDepths_DirectedEdge(de)
 }
 func (this *OperationBuffer_BufferSubgraph) computeDepths_DirectedEdge(startEdge *Geomgraph_DirectedEdge) {
-	var nodesVisited java.Set = java.AnyTo[java.Set](java.Ref(java.HashSet_new()))
-	var nodeQueue *java.LinkedList = java.LinkedList_new()
+	var nodesVisited javaruntime.Set = javaruntime.AnyTo[javaruntime.Set](javaruntime.Ref(javaruntime.HashSet_new()))
+	var nodeQueue *javaruntime.LinkedList = javaruntime.LinkedList_new()
 	var startNode *Geomgraph_Node = startEdge.GetNode()
 	nodeQueue.AddLast_Object(Geomgraph_GraphComponent_toAny((*Geomgraph_GraphComponent)(unsafe.Pointer(startNode))))
 	nodesVisited.Add_Object(Geomgraph_GraphComponent_toAny((*Geomgraph_GraphComponent)(unsafe.Pointer(startNode))))
@@ -146,7 +146,7 @@ func (this *OperationBuffer_BufferSubgraph) computeDepths_DirectedEdge(startEdge
 		nodesVisited.Add_Object(Geomgraph_GraphComponent_toAny((*Geomgraph_GraphComponent)(unsafe.Pointer(n))))
 		this.computeNodeDepth_Node(n)
 		{
-			var i java.Iterator = (Geomgraph_DirectedEdgeStar_downcast((*Geomgraph_EdgeEndStar)(unsafe.Pointer(n.GetEdges())))).Iterator()
+			var i javaruntime.Iterator = (Geomgraph_DirectedEdgeStar_downcast((*Geomgraph_EdgeEndStar)(unsafe.Pointer(n.GetEdges())))).Iterator()
 			for i.HasNext() {
 				var de *Geomgraph_DirectedEdge = Geomgraph_DirectedEdge_fromAny(i.Next())
 				var sym *Geomgraph_DirectedEdge = de.GetSym()
@@ -165,7 +165,7 @@ func (this *OperationBuffer_BufferSubgraph) computeDepths_DirectedEdge(startEdge
 func (this *OperationBuffer_BufferSubgraph) computeNodeDepth_Node(n *Geomgraph_Node) {
 	var startEdge *Geomgraph_DirectedEdge = nil
 	{
-		var i java.Iterator = (Geomgraph_DirectedEdgeStar_downcast((*Geomgraph_EdgeEndStar)(unsafe.Pointer(n.GetEdges())))).Iterator()
+		var i javaruntime.Iterator = (Geomgraph_DirectedEdgeStar_downcast((*Geomgraph_EdgeEndStar)(unsafe.Pointer(n.GetEdges())))).Iterator()
 		for i.HasNext() {
 			var de *Geomgraph_DirectedEdge = Geomgraph_DirectedEdge_fromAny(i.Next())
 			if de.IsVisited() || de.GetSym().IsVisited() {
@@ -175,11 +175,11 @@ func (this *OperationBuffer_BufferSubgraph) computeNodeDepth_Node(n *Geomgraph_N
 		}
 	}
 	if startEdge == nil {
-		panic(java.Ref(Geom_TopologyException_new_String(java.Concat(jlit_276, java.StrOfObject(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(n.GetCoordinate_impl()))))))))
+		panic(javaruntime.Ref(Geom_TopologyException_new_String(javaruntime.Concat(jlit_276, javaruntime.StrOfObject(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(n.GetCoordinate_impl()))))))))
 	}
 	(Geomgraph_DirectedEdgeStar_downcast((*Geomgraph_EdgeEndStar)(unsafe.Pointer(n.GetEdges())))).ComputeDepths_DirectedEdge(startEdge)
 	{
-		var i java.Iterator = (Geomgraph_DirectedEdgeStar_downcast((*Geomgraph_EdgeEndStar)(unsafe.Pointer(n.GetEdges())))).Iterator()
+		var i javaruntime.Iterator = (Geomgraph_DirectedEdgeStar_downcast((*Geomgraph_EdgeEndStar)(unsafe.Pointer(n.GetEdges())))).Iterator()
 		for i.HasNext() {
 			var de *Geomgraph_DirectedEdge = Geomgraph_DirectedEdge_fromAny(i.Next())
 			de.SetVisited_boolean(true)
@@ -194,7 +194,7 @@ func (this *OperationBuffer_BufferSubgraph) copySymDepths_DirectedEdge(de *Geomg
 }
 func (this *OperationBuffer_BufferSubgraph) FindResultEdges() {
 	{
-		var it java.Iterator = this.dirEdgeList.Iterator()
+		var it javaruntime.Iterator = this.dirEdgeList.Iterator()
 		for it.HasNext() {
 			var de *Geomgraph_DirectedEdge = Geomgraph_DirectedEdge_fromAny(it.Next())
 			if ((de.GetDepth_int(int32(2)) >= int32(1)) && (de.GetDepth_int(int32(1)) <= int32(0))) && (!de.IsInteriorAreaEdge()) {

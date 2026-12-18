@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"sync/atomic"
 	"unsafe"
 )
@@ -12,11 +12,11 @@ import (
 type OperationPolygonize_EdgeRing struct {
 	jhash_        int32
 	factory       *Geom_GeometryFactory
-	deList        java.List
+	deList        javaruntime.List
 	ring          *Geom_LinearRing
 	locator       atomic.Pointer[AlgorithmLocate_IndexedPointInAreaLocator]
-	ringPts       java.AtomicRef[[]*Geom_Coordinate]
-	holes         java.AtomicRef[java.List]
+	ringPts       javaruntime.AtomicRef[[]*Geom_Coordinate]
+	holes         javaruntime.AtomicRef[javaruntime.List]
 	shell         *OperationPolygonize_EdgeRing
 	isHole        bool
 	isValid       bool
@@ -56,7 +56,7 @@ func OperationPolygonize_EdgeRing_new(factory *Geom_GeometryFactory) *OperationP
 	return this
 }
 func (this *OperationPolygonize_EdgeRing) OperationPolygonize_EdgeRing_init(factory *Geom_GeometryFactory) {
-	this.deList = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	this.deList = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	this.ring = nil
 	this.ringPts.Store(nil)
 	this.isValid = false
@@ -66,7 +66,7 @@ func (this *OperationPolygonize_EdgeRing) OperationPolygonize_EdgeRing_init(fact
 
 	this.factory = factory
 }
-func OperationPolygonize_EdgeRing_findEdgeRingContaining(testEr *OperationPolygonize_EdgeRing, erList java.List) *OperationPolygonize_EdgeRing {
+func OperationPolygonize_EdgeRing_findEdgeRingContaining(testEr *OperationPolygonize_EdgeRing, erList javaruntime.List) *OperationPolygonize_EdgeRing {
 	var minContainingRing *OperationPolygonize_EdgeRing = nil
 	for jt0 := erList.Iterator(); jt0.HasNext(); {
 		var edgeRing *OperationPolygonize_EdgeRing = OperationPolygonize_EdgeRing_fromAny(jt0.Next())
@@ -78,9 +78,9 @@ func OperationPolygonize_EdgeRing_findEdgeRingContaining(testEr *OperationPolygo
 	}
 	return minContainingRing
 }
-func OperationPolygonize_EdgeRing_findDirEdgesInRing(startDE *OperationPolygonize_PolygonizeDirectedEdge) java.List {
+func OperationPolygonize_EdgeRing_findDirEdgesInRing(startDE *OperationPolygonize_PolygonizeDirectedEdge) javaruntime.List {
 	var de *OperationPolygonize_PolygonizeDirectedEdge = startDE
-	var edges java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	var edges javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	for jfirst := true; jfirst || (unsafe.Pointer(de) != unsafe.Pointer(startDE)); jfirst = false {
 		edges.Add_Object(Planargraph_GraphComponent_toAny((*Planargraph_GraphComponent)(unsafe.Pointer(de))))
 		de = de.GetNext()
@@ -119,7 +119,7 @@ func (this *OperationPolygonize_EdgeRing) Build_PolygonizeDirectedEdge(startDE *
 func (this *OperationPolygonize_EdgeRing) add_DirectedEdge(de *Planargraph_DirectedEdge) {
 	this.deList.Add_Object(Planargraph_GraphComponent_toAny((*Planargraph_GraphComponent)(unsafe.Pointer(OperationPolygonize_PolygonizeDirectedEdge_downcast((*Planargraph_GraphComponent)(unsafe.Pointer(de)))))))
 }
-func (this *OperationPolygonize_EdgeRing) GetEdges() java.List {
+func (this *OperationPolygonize_EdgeRing) GetEdges() javaruntime.List {
 	return this.deList
 }
 func (this *OperationPolygonize_EdgeRing) IsHole() bool {
@@ -131,7 +131,7 @@ func (this *OperationPolygonize_EdgeRing) ComputeHole() {
 }
 func (this *OperationPolygonize_EdgeRing) AddHole_LinearRing(hole *Geom_LinearRing) {
 	if this.holes.Load() == nil {
-		this.holes.Store(java.AnyTo[java.List](java.Ref(java.ArrayList_new())))
+		this.holes.Store(javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new())))
 	}
 	this.holes.Load().Add_Object(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(hole))))
 }
@@ -139,7 +139,7 @@ func (this *OperationPolygonize_EdgeRing) AddHole_EdgeRing(holeER *OperationPoly
 	holeER.SetShell_EdgeRing(this)
 	var hole *Geom_LinearRing = holeER.GetRing()
 	if this.holes.Load() == nil {
-		this.holes.Store(java.AnyTo[java.List](java.Ref(java.ArrayList_new())))
+		this.holes.Store(javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new())))
 	}
 	this.holes.Load().Add_Object(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(hole))))
 }
@@ -183,7 +183,7 @@ func (this *OperationPolygonize_EdgeRing) getLocator() AlgorithmLocate_PointOnGe
 	if this.locator.Load() == nil {
 		this.locator.Store(AlgorithmLocate_IndexedPointInAreaLocator_new((*Geom_Geometry)(unsafe.Pointer(this.GetRing()))))
 	}
-	return java.AnyTo[AlgorithmLocate_PointOnGeometryLocator](java.Ref(this.locator.Load()))
+	return javaruntime.AnyTo[AlgorithmLocate_PointOnGeometryLocator](javaruntime.Ref(this.locator.Load()))
 }
 func (this *OperationPolygonize_EdgeRing) Locate_Coordinate(pt *Geom_Coordinate) int32 {
 	return this.getLocator().Locate_Coordinate(pt)
@@ -232,14 +232,14 @@ func (this *OperationPolygonize_EdgeRing) GetRing() *Geom_LinearRing {
 		return this.ring
 	}
 	this.getCoordinates()
-	java.Try(func() int {
+	javaruntime.Try(func() int {
 		{
 			this.ring = this.factory.CreateLinearRing_CoordinateArr(this.ringPts.Load())
 		}
 		return 0
 	}, func(jex any) (int, bool) {
-		if java.Exception_isInstance(jex) {
-			var ex *java.Exception = java.Exception_fromAny(jex)
+		if javaruntime.Exception_isInstance(jex) {
+			var ex *javaruntime.Exception = javaruntime.Exception_fromAny(jex)
 			_ = ex
 			{
 			}
@@ -305,8 +305,8 @@ func (this *OperationPolygonize_EdgeRing) UpdateIncluded() {
 		}
 	}
 }
-func (this *OperationPolygonize_EdgeRing) ToString() *java.String {
-	return Io_WKTWriter_toLineString_CoordinateSequence(java.AnyTo[Geom_CoordinateSequence](java.Ref(GeomImpl_CoordinateArraySequence_new_CoordinateArr(this.getCoordinates()))))
+func (this *OperationPolygonize_EdgeRing) ToString() *javaruntime.String {
+	return Io_WKTWriter_toLineString_CoordinateSequence(javaruntime.AnyTo[Geom_CoordinateSequence](javaruntime.Ref(GeomImpl_CoordinateArraySequence_new_CoordinateArr(this.getCoordinates()))))
 }
 func (this *OperationPolygonize_EdgeRing) IsProcessed() bool {
 	return this.isProcessed
@@ -408,5 +408,5 @@ func (this *OperationPolygonize_EdgeRing_EnvelopeAreaComparator) Compare_Object_
 	_ = r0
 	var r1 *OperationPolygonize_EdgeRing = OperationPolygonize_EdgeRing_fromAny(jp_r1)
 	_ = r1
-	return java.Double_compare(r0.GetRing().GetEnvelope().GetArea(), r1.GetRing().GetEnvelope().GetArea())
+	return javaruntime.Double_compare(r0.GetRing().GetEnvelope().GetArea(), r1.GetRing().GetEnvelope().GetArea())
 }

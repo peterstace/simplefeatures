@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.algorithm.HCoordinate
@@ -130,22 +130,22 @@ func Algorithm_HCoordinate_intersection(p1 *Geom_Coordinate, p2 *Geom_Coordinate
 	var w float64 = (float64(px*qy) - float64(qx*py))
 	var xInt float64 = (x / w)
 	var yInt float64 = (y / w)
-	if ((java.Double_isNaN(xInt)) || (java.Double_isInfinite(xInt) || java.Double_isNaN(yInt))) || (java.Double_isInfinite(yInt)) {
-		panic(java.Ref(Algorithm_NotRepresentableException_new()))
+	if ((javaruntime.Double_isNaN(xInt)) || (javaruntime.Double_isInfinite(xInt) || javaruntime.Double_isNaN(yInt))) || (javaruntime.Double_isInfinite(yInt)) {
+		panic(javaruntime.Ref(Algorithm_NotRepresentableException_new()))
 	}
 	return Geom_Coordinate_new_double_double(xInt, yInt)
 }
 func (this *Algorithm_HCoordinate) GetX() float64 {
 	var a float64 = (this.x / this.w)
-	if (java.Double_isNaN(a)) || (java.Double_isInfinite(a)) {
-		panic(java.Ref(Algorithm_NotRepresentableException_new()))
+	if (javaruntime.Double_isNaN(a)) || (javaruntime.Double_isInfinite(a)) {
+		panic(javaruntime.Ref(Algorithm_NotRepresentableException_new()))
 	}
 	return a
 }
 func (this *Algorithm_HCoordinate) GetY() float64 {
 	var a float64 = (this.y / this.w)
-	if (java.Double_isNaN(a)) || (java.Double_isInfinite(a)) {
-		panic(java.Ref(Algorithm_NotRepresentableException_new()))
+	if (javaruntime.Double_isNaN(a)) || (javaruntime.Double_isInfinite(a)) {
+		panic(javaruntime.Ref(Algorithm_NotRepresentableException_new()))
 	}
 	return a
 }

@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 )
@@ -37,19 +37,19 @@ func Io_SerializabilityTest_isInstance(o any) bool {
 	return ok
 }
 
-var Io_SerializabilityTest_fact *Geom_GeometryFactory = java.StaticInit(func() *Geom_GeometryFactory { return Geom_GeometryFactory_new() })
+var Io_SerializabilityTest_fact *Geom_GeometryFactory = javaruntime.StaticInit(func() *Geom_GeometryFactory { return Geom_GeometryFactory_new() })
 
-func Io_SerializabilityTest_new(name *java.String) *Io_SerializabilityTest {
+func Io_SerializabilityTest_new(name *javaruntime.String) *Io_SerializabilityTest {
 	this := &Io_SerializabilityTest{}
 	this.JSetSelf(this)
 	this.Io_SerializabilityTest_init(name)
 	return this
 }
-func (this *Io_SerializabilityTest) Io_SerializabilityTest_init(name *java.String) {
+func (this *Io_SerializabilityTest) Io_SerializabilityTest_init(name *javaruntime.String) {
 	this.TestCase.TestCase_init_String(name)
 }
 func (this *Io_SerializabilityTest) TestSerializable() {
-	panic(java.Unsupported("runtime java.ObjectOutputStream_new_OutputStream"))
+	panic(javaruntime.Unsupported("runtime javaruntime.ObjectOutputStream_new_OutputStream"))
 }
 func TestIo_SerializabilityTest_testSerializable(t *testing.T) {
 	junit.Run(t, func() {

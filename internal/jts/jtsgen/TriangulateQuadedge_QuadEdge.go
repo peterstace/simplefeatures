@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -185,7 +185,7 @@ func (this *TriangulateQuadedge_QuadEdge) EqualsOriented_QuadEdge(qe *Triangulat
 func (this *TriangulateQuadedge_QuadEdge) ToLineSegment() *Geom_LineSegment {
 	return Geom_LineSegment_new_Coordinate_Coordinate(this.vertex.GetCoordinate(), this.Dest().GetCoordinate())
 }
-func (this *TriangulateQuadedge_QuadEdge) ToString() *java.String {
+func (this *TriangulateQuadedge_QuadEdge) ToString() *javaruntime.String {
 	var p0 *Geom_Coordinate = this.vertex.GetCoordinate()
 	var p1 *Geom_Coordinate = this.Dest().GetCoordinate()
 	return Io_WKTWriter_toLineString_Coordinate_Coordinate(p0, p1)

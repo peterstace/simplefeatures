@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -67,13 +67,13 @@ func OperationBuffer_BufferBuilder_depthDelta(label *Geomgraph_Label) int32 {
 	}
 	return int32(0)
 }
-func OperationBuffer_BufferBuilder_keepLargestArea(polyList java.List) java.List {
+func OperationBuffer_BufferBuilder_keepLargestArea(polyList javaruntime.List) javaruntime.List {
 	var largest *Geom_Polygon = OperationBuffer_BufferBuilder_findLargestArea(polyList)
-	var largestPolyList java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	var largestPolyList javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	largestPolyList.Add_Object(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(largest))))
 	return largestPolyList
 }
-func OperationBuffer_BufferBuilder_findLargestArea(polyList java.List) *Geom_Polygon {
+func OperationBuffer_BufferBuilder_findLargestArea(polyList javaruntime.List) *Geom_Polygon {
 	var largestArea float64 = float64(int32(0))
 	var largest *Geom_Polygon = nil
 	for jt0 := polyList.Iterator(); jt0.HasNext(); {
@@ -86,15 +86,15 @@ func OperationBuffer_BufferBuilder_findLargestArea(polyList java.List) *Geom_Pol
 	}
 	return largest
 }
-func OperationBuffer_BufferBuilder_convertSegStrings(it java.Iterator) *Geom_Geometry {
+func OperationBuffer_BufferBuilder_convertSegStrings(it javaruntime.Iterator) *Geom_Geometry {
 	var fact *Geom_GeometryFactory = Geom_GeometryFactory_new()
-	var lines java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	var lines javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	for it.HasNext() {
-		var ss Noding_SegmentString = java.AnyTo[Noding_SegmentString](it.Next())
+		var ss Noding_SegmentString = javaruntime.AnyTo[Noding_SegmentString](it.Next())
 		var line *Geom_LineString = fact.CreateLineString_CoordinateArr(ss.GetCoordinates())
 		lines.Add_Object(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(line))))
 	}
-	return fact.BuildGeometry_Collection(java.AnyTo[java.Collection](lines))
+	return fact.BuildGeometry_Collection(javaruntime.AnyTo[javaruntime.Collection](lines))
 }
 func (this *OperationBuffer_BufferBuilder) SetWorkingPrecisionModel_PrecisionModel(pm *Geom_PrecisionModel) {
 	this.workingPrecisionModel = pm
@@ -113,7 +113,7 @@ func (this *OperationBuffer_BufferBuilder) Buffer_Geometry_double(g *Geom_Geomet
 	this.geomFact = g.GetFactory()
 	var curveSetBuilder *OperationBuffer_BufferCurveSetBuilder = OperationBuffer_BufferCurveSetBuilder_new(g, distance, precisionModel, this.bufParams)
 	curveSetBuilder.SetInvertOrientation_boolean(this.isInvertOrientation)
-	var bufferSegStrList java.List = curveSetBuilder.GetCurves()
+	var bufferSegStrList javaruntime.List = curveSetBuilder.GetCurves()
 	if bufferSegStrList.Size() <= int32(0) {
 		return this.createEmptyResultGeometry()
 	}
@@ -121,17 +121,17 @@ func (this *OperationBuffer_BufferBuilder) Buffer_Geometry_double(g *Geom_Geomet
 	this.computeNodedEdges_List_PrecisionModel_boolean(bufferSegStrList, precisionModel, isNodingValidated)
 	this.graph = Geomgraph_PlanarGraph_new_NodeFactory((*Geomgraph_NodeFactory)(unsafe.Pointer(OperationBuffer_BufferNodeFactory_new())))
 	this.graph.AddEdges_List(this.edgeList.GetEdges())
-	var subgraphList java.List = this.createSubgraphs_PlanarGraph(this.graph)
+	var subgraphList javaruntime.List = this.createSubgraphs_PlanarGraph(this.graph)
 	var polyBuilder *OperationBuffer_PolygonBuilder = OperationBuffer_PolygonBuilder_new(this.geomFact)
 	this.buildSubgraphs_List_PolygonBuilder(subgraphList, polyBuilder)
-	var resultPolyList java.List = polyBuilder.GetPolygons()
+	var resultPolyList javaruntime.List = polyBuilder.GetPolygons()
 	if resultPolyList.Size() <= int32(0) {
 		return this.createEmptyResultGeometry()
 	}
 	if ((distance > float64(int32(0))) && (g.GetNumGeometries() == int32(1))) && (resultPolyList.Size() > int32(1)) {
 		resultPolyList = OperationBuffer_BufferBuilder_keepLargestArea(resultPolyList)
 	}
-	var resultGeom *Geom_Geometry = this.geomFact.BuildGeometry_Collection(java.AnyTo[java.Collection](resultPolyList))
+	var resultGeom *Geom_Geometry = this.geomFact.BuildGeometry_Collection(javaruntime.AnyTo[javaruntime.Collection](resultPolyList))
 	return resultGeom
 }
 func (this *OperationBuffer_BufferBuilder) getNoder_PrecisionModel(precisionModel *Geom_PrecisionModel) Noding_Noder {
@@ -141,21 +141,21 @@ func (this *OperationBuffer_BufferBuilder) getNoder_PrecisionModel(precisionMode
 	var noder *Noding_MCIndexNoder = Noding_MCIndexNoder_new()
 	var li *Algorithm_LineIntersector = (*Algorithm_LineIntersector)(unsafe.Pointer(Algorithm_RobustLineIntersector_new()))
 	li.SetPrecisionModel_PrecisionModel(precisionModel)
-	noder.SetSegmentIntersector_SegmentIntersector(java.AnyTo[Noding_SegmentIntersector](java.Ref(Noding_IntersectionAdder_new(li))))
-	return java.AnyTo[Noding_Noder](Noding_SinglePassNoder_toAny((*Noding_SinglePassNoder)(unsafe.Pointer(noder))))
+	noder.SetSegmentIntersector_SegmentIntersector(javaruntime.AnyTo[Noding_SegmentIntersector](javaruntime.Ref(Noding_IntersectionAdder_new(li))))
+	return javaruntime.AnyTo[Noding_Noder](Noding_SinglePassNoder_toAny((*Noding_SinglePassNoder)(unsafe.Pointer(noder))))
 }
-func (this *OperationBuffer_BufferBuilder) computeNodedEdges_List_PrecisionModel_boolean(bufferSegStrList java.List, precisionModel *Geom_PrecisionModel, isNodingValidated bool) {
+func (this *OperationBuffer_BufferBuilder) computeNodedEdges_List_PrecisionModel_boolean(bufferSegStrList javaruntime.List, precisionModel *Geom_PrecisionModel, isNodingValidated bool) {
 	var noder Noding_Noder = this.getNoder_PrecisionModel(precisionModel)
-	noder.ComputeNodes_Collection(java.AnyTo[java.Collection](bufferSegStrList))
-	var nodedSegStrings java.Collection = noder.GetNodedSubstrings()
+	noder.ComputeNodes_Collection(javaruntime.AnyTo[javaruntime.Collection](bufferSegStrList))
+	var nodedSegStrings javaruntime.Collection = noder.GetNodedSubstrings()
 	if isNodingValidated {
 		var nv *Noding_FastNodingValidator = Noding_FastNodingValidator_new(nodedSegStrings)
 		nv.CheckValid()
 	}
 	{
-		var i java.Iterator = nodedSegStrings.Iterator()
+		var i javaruntime.Iterator = nodedSegStrings.Iterator()
 		for i.HasNext() {
-			var segStr Noding_SegmentString = java.AnyTo[Noding_SegmentString](i.Next())
+			var segStr Noding_SegmentString = javaruntime.AnyTo[Noding_SegmentString](i.Next())
 			var pts []*Geom_Coordinate = segStr.GetCoordinates()
 			if (int32(len(pts)) == int32(2)) && pts[int32(0)].Equals2D_Coordinate(pts[int32(1)]) {
 				continue
@@ -185,26 +185,26 @@ func (this *OperationBuffer_BufferBuilder) InsertUniqueEdge_Edge(e *Geomgraph_Ed
 		e.SetDepthDelta_int(OperationBuffer_BufferBuilder_depthDelta(e.GetLabel()))
 	}
 }
-func (this *OperationBuffer_BufferBuilder) createSubgraphs_PlanarGraph(graph *Geomgraph_PlanarGraph) java.List {
-	var subgraphList java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+func (this *OperationBuffer_BufferBuilder) createSubgraphs_PlanarGraph(graph *Geomgraph_PlanarGraph) javaruntime.List {
+	var subgraphList javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	{
-		var i java.Iterator = graph.GetNodes().Iterator()
+		var i javaruntime.Iterator = graph.GetNodes().Iterator()
 		for i.HasNext() {
 			var node *Geomgraph_Node = Geomgraph_Node_fromAny(i.Next())
 			if !node.IsVisited() {
 				var subgraph *OperationBuffer_BufferSubgraph = OperationBuffer_BufferSubgraph_new()
 				subgraph.Create_Node(node)
-				subgraphList.Add_Object(java.Ref(subgraph))
+				subgraphList.Add_Object(javaruntime.Ref(subgraph))
 			}
 		}
 	}
-	java.Collections_sort_List_Comparator(subgraphList, java.Collections_reverseOrder())
+	javaruntime.Collections_sort_List_Comparator(subgraphList, javaruntime.Collections_reverseOrder())
 	return subgraphList
 }
-func (this *OperationBuffer_BufferBuilder) buildSubgraphs_List_PolygonBuilder(subgraphList java.List, polyBuilder *OperationBuffer_PolygonBuilder) {
-	var processedGraphs java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+func (this *OperationBuffer_BufferBuilder) buildSubgraphs_List_PolygonBuilder(subgraphList javaruntime.List, polyBuilder *OperationBuffer_PolygonBuilder) {
+	var processedGraphs javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	{
-		var i java.Iterator = subgraphList.Iterator()
+		var i javaruntime.Iterator = subgraphList.Iterator()
 		for i.HasNext() {
 			var subgraph *OperationBuffer_BufferSubgraph = OperationBuffer_BufferSubgraph_fromAny(i.Next())
 			var p *Geom_Coordinate = subgraph.GetRightmostCoordinate()
@@ -212,8 +212,8 @@ func (this *OperationBuffer_BufferBuilder) buildSubgraphs_List_PolygonBuilder(su
 			var outsideDepth int32 = locater.GetDepth_Coordinate(p)
 			subgraph.ComputeDepth_int(outsideDepth)
 			subgraph.FindResultEdges()
-			processedGraphs.Add_Object(java.Ref(subgraph))
-			polyBuilder.Add_Collection_Collection(java.AnyTo[java.Collection](subgraph.GetDirectedEdges()), java.AnyTo[java.Collection](subgraph.GetNodes()))
+			processedGraphs.Add_Object(javaruntime.Ref(subgraph))
+			polyBuilder.Add_Collection_Collection(javaruntime.AnyTo[javaruntime.Collection](subgraph.GetDirectedEdges()), javaruntime.AnyTo[javaruntime.Collection](subgraph.GetNodes()))
 		}
 	}
 }

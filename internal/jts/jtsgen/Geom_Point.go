@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -32,7 +32,7 @@ func Geom_Point_downcast(p *Geom_Geometry) *Geom_Point {
 		return nil
 	}
 	if p.jkind_ < 71 || p.jkind_ > 71 {
-		panic(java.ClassCastError(Geom_Geometry_toAny(p), "org.locationtech.jts.geom.Point"))
+		panic(javaruntime.ClassCastError(Geom_Geometry_toAny(p), "org.locationtech.jts.geom.Point"))
 	}
 	return (*Geom_Point)(unsafe.Pointer(p))
 }
@@ -101,13 +101,13 @@ func (this *Geom_Point) GetBoundaryDimension_impl() int32 {
 }
 func (this *Geom_Point) GetX() float64 {
 	if this.GetCoordinate_impl() == nil {
-		panic(java.Ref(java.IllegalStateException_new_String(jlit_92)))
+		panic(javaruntime.Ref(javaruntime.IllegalStateException_new_String(jlit_92)))
 	}
 	return this.GetCoordinate_impl().x
 }
 func (this *Geom_Point) GetY() float64 {
 	if this.GetCoordinate_impl() == nil {
-		panic(java.Ref(java.IllegalStateException_new_String(jlit_93)))
+		panic(javaruntime.Ref(javaruntime.IllegalStateException_new_String(jlit_93)))
 	}
 	return this.GetCoordinate_impl().y
 }
@@ -119,7 +119,7 @@ func (this *Geom_Point) GetCoordinate_impl() *Geom_Coordinate {
 		return nil
 	}()
 }
-func (this *Geom_Point) GetGeometryType_impl() *java.String {
+func (this *Geom_Point) GetGeometryType_impl() *javaruntime.String {
 	return jlit_67
 }
 func (this *Geom_Point) GetBoundary_impl() *Geom_Geometry {

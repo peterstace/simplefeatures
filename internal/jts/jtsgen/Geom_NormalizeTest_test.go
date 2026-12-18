@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -34,13 +34,13 @@ func Geom_NormalizeTest_isInstance(o any) bool {
 	_, ok := o.(interface{ JClass_Geom_NormalizeTest() *Geom_NormalizeTest })
 	return ok
 }
-func Geom_NormalizeTest_new(Name_ *java.String) *Geom_NormalizeTest {
+func Geom_NormalizeTest_new(Name_ *javaruntime.String) *Geom_NormalizeTest {
 	this := &Geom_NormalizeTest{}
 	this.JSetSelf(this)
 	this.Geom_NormalizeTest_init(Name_)
 	return this
 }
-func (this *Geom_NormalizeTest) Geom_NormalizeTest_init(Name_ *java.String) {
+func (this *Geom_NormalizeTest) Geom_NormalizeTest_init(Name_ *javaruntime.String) {
 	this.precisionModel = Geom_PrecisionModel_new_double(float64(int32(1)))
 	this.geometryFactory = Geom_GeometryFactory_new_PrecisionModel_int(this.precisionModel, int32(0))
 	this.reader = Io_WKTReader_new_GeometryFactory(this.geometryFactory)
@@ -149,7 +149,7 @@ func (this *Geom_NormalizeTest) TestNormalizeGeometryCollection() {
 	this.assertEqualsExact_Geometry_Geometry((*Geom_Geometry)(unsafe.Pointer(expectedValue)), (*Geom_Geometry)(unsafe.Pointer(actualValue)))
 }
 func (this *Geom_NormalizeTest) TestNormalizePackedCoordinateSequence() {
-	var pcsFactory *Geom_GeometryFactory = Geom_GeometryFactory_new_CoordinateSequenceFactory(java.AnyTo[Geom_CoordinateSequenceFactory](java.Ref(GeomImpl_PackedCoordinateSequenceFactory_DOUBLE_FACTORY)))
+	var pcsFactory *Geom_GeometryFactory = Geom_GeometryFactory_new_CoordinateSequenceFactory(javaruntime.AnyTo[Geom_CoordinateSequenceFactory](javaruntime.Ref(GeomImpl_PackedCoordinateSequenceFactory_DOUBLE_FACTORY)))
 	var pcsReader *Io_WKTReader = Io_WKTReader_new_GeometryFactory(pcsFactory)
 	var geom *Geom_Geometry = pcsReader.Read_String(jlit_1949)
 	geom.Normalize()
@@ -157,7 +157,7 @@ func (this *Geom_NormalizeTest) TestNormalizePackedCoordinateSequence() {
 	this.assertEqualsExact_Geometry_Geometry(geom, clone)
 }
 func (this *Geom_NormalizeTest) assertEqualsExact_Geometry_Geometry(expectedValue *Geom_Geometry, actualValue *Geom_Geometry) {
-	junit.TestCase_assertTrue_String_boolean(java.Concat(jlit_221, java.StrOfObject(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(expectedValue)))), jlit_434, java.StrOfObject(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(actualValue))))), actualValue.EqualsExact_Geometry(expectedValue))
+	junit.TestCase_assertTrue_String_boolean(javaruntime.Concat(jlit_221, javaruntime.StrOfObject(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(expectedValue)))), jlit_434, javaruntime.StrOfObject(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(actualValue))))), actualValue.EqualsExact_Geometry(expectedValue))
 }
 func TestGeom_NormalizeTest_testCompareEmptyPoint(t *testing.T) {
 	junit.Run(t, func() {

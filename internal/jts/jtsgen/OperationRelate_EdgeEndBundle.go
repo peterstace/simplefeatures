@@ -3,14 +3,14 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
 // org.locationtech.jts.operation.relate.EdgeEndBundle
 type OperationRelate_EdgeEndBundle struct {
 	Geomgraph_EdgeEnd
-	edgeEnds java.List
+	edgeEnds javaruntime.List
 }
 
 func (this *OperationRelate_EdgeEndBundle) JClass_OperationRelate_EdgeEndBundle() *OperationRelate_EdgeEndBundle {
@@ -47,7 +47,7 @@ func OperationRelate_EdgeEndBundle_downcast(p *Geomgraph_EdgeEnd) *OperationRela
 		return nil
 	}
 	if p.jkind_ < 94 || p.jkind_ > 94 {
-		panic(java.ClassCastError(Geomgraph_EdgeEnd_toAny(p), "org.locationtech.jts.operation.relate.EdgeEndBundle"))
+		panic(javaruntime.ClassCastError(Geomgraph_EdgeEnd_toAny(p), "org.locationtech.jts.operation.relate.EdgeEndBundle"))
 	}
 	return (*OperationRelate_EdgeEndBundle)(unsafe.Pointer(p))
 }
@@ -58,7 +58,7 @@ func OperationRelate_EdgeEndBundle_new_BoundaryNodeRule_EdgeEnd(boundaryNodeRule
 	return this
 }
 func (this *OperationRelate_EdgeEndBundle) OperationRelate_EdgeEndBundle_init_BoundaryNodeRule_EdgeEnd(boundaryNodeRule Algorithm_BoundaryNodeRule, e *Geomgraph_EdgeEnd) {
-	this.edgeEnds = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	this.edgeEnds = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	this.Geomgraph_EdgeEnd.Geomgraph_EdgeEnd_init_Edge_Coordinate_Coordinate_Label(e.GetEdge(), e.GetCoordinate(), e.GetDirectedCoordinate(), Geomgraph_Label_new_Label(e.GetLabel()))
 	this.Insert_EdgeEnd(e)
 }
@@ -69,16 +69,16 @@ func OperationRelate_EdgeEndBundle_new_EdgeEnd(e *Geomgraph_EdgeEnd) *OperationR
 	return this
 }
 func (this *OperationRelate_EdgeEndBundle) OperationRelate_EdgeEndBundle_init_EdgeEnd(e *Geomgraph_EdgeEnd) {
-	this.edgeEnds = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	this.edgeEnds = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	this.OperationRelate_EdgeEndBundle_init_BoundaryNodeRule_EdgeEnd(nil, e)
 }
 func (this *OperationRelate_EdgeEndBundle) GetLabel_impl() *Geomgraph_Label {
 	return this.label
 }
-func (this *OperationRelate_EdgeEndBundle) Iterator() java.Iterator {
+func (this *OperationRelate_EdgeEndBundle) Iterator() javaruntime.Iterator {
 	return this.edgeEnds.Iterator()
 }
-func (this *OperationRelate_EdgeEndBundle) GetEdgeEnds() java.List {
+func (this *OperationRelate_EdgeEndBundle) GetEdgeEnds() javaruntime.List {
 	return this.edgeEnds
 }
 func (this *OperationRelate_EdgeEndBundle) Insert_EdgeEnd(e *Geomgraph_EdgeEnd) {
@@ -87,7 +87,7 @@ func (this *OperationRelate_EdgeEndBundle) Insert_EdgeEnd(e *Geomgraph_EdgeEnd) 
 func (this *OperationRelate_EdgeEndBundle) ComputeLabel_BoundaryNodeRule_impl(boundaryNodeRule Algorithm_BoundaryNodeRule) {
 	var isArea bool = false
 	{
-		var it java.Iterator = this.Iterator()
+		var it javaruntime.Iterator = this.Iterator()
 		for it.HasNext() {
 			var e *Geomgraph_EdgeEnd = Geomgraph_EdgeEnd_fromAny(it.Next())
 			if e.GetLabel().IsArea() {
@@ -114,7 +114,7 @@ func (this *OperationRelate_EdgeEndBundle) computeLabelOn_int_BoundaryNodeRule(g
 	var boundaryCount int32 = int32(0)
 	var foundInterior bool = false
 	{
-		var it java.Iterator = this.Iterator()
+		var it javaruntime.Iterator = this.Iterator()
 		for it.HasNext() {
 			var e *Geomgraph_EdgeEnd = Geomgraph_EdgeEnd_fromAny(it.Next())
 			var loc int32 = e.GetLabel().GetLocation_int(geomIndex)
@@ -141,7 +141,7 @@ func (this *OperationRelate_EdgeEndBundle) computeLabelSides_int(geomIndex int32
 }
 func (this *OperationRelate_EdgeEndBundle) computeLabelSide_int_int(geomIndex int32, side int32) {
 	{
-		var it java.Iterator = this.Iterator()
+		var it javaruntime.Iterator = this.Iterator()
 		for it.HasNext() {
 			var e *Geomgraph_EdgeEnd = Geomgraph_EdgeEnd_fromAny(it.Next())
 			if e.GetLabel().IsArea() {
@@ -161,10 +161,10 @@ func (this *OperationRelate_EdgeEndBundle) computeLabelSide_int_int(geomIndex in
 func (this *OperationRelate_EdgeEndBundle) UpdateIM_IntersectionMatrix(im *Geom_IntersectionMatrix) {
 	Geomgraph_Edge_updateIM(this.label, im)
 }
-func (this *OperationRelate_EdgeEndBundle) Print_PrintStream_impl(out *java.PrintStream) {
-	out.Println_String(java.Concat(jlit_347, java.StrOfObject(java.Ref(this.label))))
+func (this *OperationRelate_EdgeEndBundle) Print_PrintStream_impl(out *javaruntime.PrintStream) {
+	out.Println_String(javaruntime.Concat(jlit_347, javaruntime.StrOfObject(javaruntime.Ref(this.label))))
 	{
-		var it java.Iterator = this.Iterator()
+		var it javaruntime.Iterator = this.Iterator()
 		for it.HasNext() {
 			var ee *Geomgraph_EdgeEnd = Geomgraph_EdgeEnd_fromAny(it.Next())
 			ee.Print_PrintStream(out)

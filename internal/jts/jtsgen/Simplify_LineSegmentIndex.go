@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -63,11 +63,11 @@ func (this *Simplify_LineSegmentIndex) Add_LineSegment(seg *Geom_LineSegment) {
 func (this *Simplify_LineSegmentIndex) Remove_LineSegment(seg *Geom_LineSegment) {
 	this.index.Remove_Envelope_Object(Geom_Envelope_new_Coordinate_Coordinate(seg.p0, seg.p1), Geom_LineSegment_toAny((*Geom_LineSegment)(unsafe.Pointer(seg))))
 }
-func (this *Simplify_LineSegmentIndex) Query_LineSegment(querySeg *Geom_LineSegment) java.List {
+func (this *Simplify_LineSegmentIndex) Query_LineSegment(querySeg *Geom_LineSegment) javaruntime.List {
 	var env *Geom_Envelope = Geom_Envelope_new_Coordinate_Coordinate(querySeg.p0, querySeg.p1)
 	var visitor *Simplify_LineSegmentVisitor = Simplify_LineSegmentVisitor_new(querySeg)
-	this.index.Query_Envelope_ItemVisitor(env, java.AnyTo[Index_ItemVisitor](java.Ref(visitor)))
-	var itemsFound java.List = java.AnyTo[java.List](java.Ref(visitor.GetItems()))
+	this.index.Query_Envelope_ItemVisitor(env, javaruntime.AnyTo[Index_ItemVisitor](javaruntime.Ref(visitor)))
+	var itemsFound javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(visitor.GetItems()))
 	return itemsFound
 }
 
@@ -75,7 +75,7 @@ func (this *Simplify_LineSegmentIndex) Query_LineSegment(querySeg *Geom_LineSegm
 type Simplify_LineSegmentVisitor struct {
 	jhash_   int32
 	querySeg *Geom_LineSegment
-	items    *java.ArrayList
+	items    *javaruntime.ArrayList
 }
 
 func (this *Simplify_LineSegmentVisitor) JClass_Simplify_LineSegmentVisitor() *Simplify_LineSegmentVisitor {
@@ -109,7 +109,7 @@ func Simplify_LineSegmentVisitor_new(querySeg *Geom_LineSegment) *Simplify_LineS
 	return this
 }
 func (this *Simplify_LineSegmentVisitor) Simplify_LineSegmentVisitor_init(querySeg *Geom_LineSegment) {
-	this.items = java.ArrayList_new()
+	this.items = javaruntime.ArrayList_new()
 
 	this.querySeg = querySeg
 }
@@ -119,7 +119,7 @@ func (this *Simplify_LineSegmentVisitor) VisitItem_Object(item any) {
 		this.items.Add_Object(item)
 	}
 }
-func (this *Simplify_LineSegmentVisitor) GetItems() *java.ArrayList {
+func (this *Simplify_LineSegmentVisitor) GetItems() *javaruntime.ArrayList {
 	return this.items
 }
 func (this *Simplify_LineSegmentVisitor) JIface_Index_ItemVisitor() {}

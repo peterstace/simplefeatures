@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -17,7 +17,7 @@ type OperationOverlayng_LineBuilder struct {
 	hasResultArea        bool
 	isAllowMixedResult   bool
 	isAllowCollapseLines bool
-	lines                java.List
+	lines                javaruntime.List
 }
 
 func (this *OperationOverlayng_LineBuilder) JClass_OperationOverlayng_LineBuilder() *OperationOverlayng_LineBuilder {
@@ -53,7 +53,7 @@ func OperationOverlayng_LineBuilder_new(inputGeom *OperationOverlayng_InputGeome
 func (this *OperationOverlayng_LineBuilder) OperationOverlayng_LineBuilder_init(inputGeom *OperationOverlayng_InputGeometry, graph *OperationOverlayng_OverlayGraph, hasResultArea bool, opCode int32, geomFact *Geom_GeometryFactory) {
 	this.isAllowMixedResult = true
 	this.isAllowCollapseLines = true
-	this.lines = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	this.lines = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 
 	this.graph = graph
 	this.opCode = opCode
@@ -98,13 +98,13 @@ func (this *OperationOverlayng_LineBuilder) SetStrictMode_boolean(isStrictResult
 	this.isAllowCollapseLines = (!isStrictResultMode)
 	this.isAllowMixedResult = (!isStrictResultMode)
 }
-func (this *OperationOverlayng_LineBuilder) GetLines() java.List {
+func (this *OperationOverlayng_LineBuilder) GetLines() javaruntime.List {
 	this.markResultLines()
 	this.addResultLines()
 	return this.lines
 }
 func (this *OperationOverlayng_LineBuilder) markResultLines() {
-	var edges java.Collection = this.graph.GetEdges()
+	var edges javaruntime.Collection = this.graph.GetEdges()
 	for jt0 := edges.Iterator(); jt0.HasNext(); {
 		var edge *OperationOverlayng_OverlayEdge = OperationOverlayng_OverlayEdge_fromAny(jt0.Next())
 		if edge.IsInResultEither() {
@@ -142,7 +142,7 @@ func (this *OperationOverlayng_LineBuilder) isResultLine_OverlayLabel(lbl *Opera
 	return isInResult
 }
 func (this *OperationOverlayng_LineBuilder) addResultLines() {
-	var edges java.Collection = this.graph.GetEdges()
+	var edges javaruntime.Collection = this.graph.GetEdges()
 	for jt0 := edges.Iterator(); jt0.HasNext(); {
 		var edge *OperationOverlayng_OverlayEdge = OperationOverlayng_OverlayEdge_fromAny(jt0.Next())
 		if !edge.IsInResultLine() {
@@ -169,7 +169,7 @@ func (this *OperationOverlayng_LineBuilder) addResultLinesMerged() {
 	this.addResultLinesRings()
 }
 func (this *OperationOverlayng_LineBuilder) addResultLinesForNodes() {
-	var edges java.Collection = this.graph.GetEdges()
+	var edges javaruntime.Collection = this.graph.GetEdges()
 	for jt0 := edges.Iterator(); jt0.HasNext(); {
 		var edge *OperationOverlayng_OverlayEdge = OperationOverlayng_OverlayEdge_fromAny(jt0.Next())
 		if !edge.IsInResultLine() {
@@ -184,7 +184,7 @@ func (this *OperationOverlayng_LineBuilder) addResultLinesForNodes() {
 	}
 }
 func (this *OperationOverlayng_LineBuilder) addResultLinesRings() {
-	var edges java.Collection = this.graph.GetEdges()
+	var edges javaruntime.Collection = this.graph.GetEdges()
 	for jt0 := edges.Iterator(); jt0.HasNext(); {
 		var edge *OperationOverlayng_OverlayEdge = OperationOverlayng_OverlayEdge_fromAny(jt0.Next())
 		if !edge.IsInResultLine() {

@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -47,50 +47,50 @@ func OperationRelate_RelateTest_downcast(p *Testjts_GeometryTestCase) *Operation
 		return nil
 	}
 	if p.jkind_ < 290 || p.jkind_ > 290 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.relate.RelateTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.relate.RelateTest"))
 	}
 	return (*OperationRelate_RelateTest)(unsafe.Pointer(p))
 }
-func OperationRelate_RelateTest_new(name *java.String) *OperationRelate_RelateTest {
+func OperationRelate_RelateTest_new(name *javaruntime.String) *OperationRelate_RelateTest {
 	this := &OperationRelate_RelateTest{}
 	this.jkind_ = 290
 	this.JSetSelf(this)
 	this.OperationRelate_RelateTest_init(name)
 	return this
 }
-func (this *OperationRelate_RelateTest) OperationRelate_RelateTest_init(name *java.String) {
+func (this *OperationRelate_RelateTest) OperationRelate_RelateTest_init(name *javaruntime.String) {
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *OperationRelate_RelateTest) TestContainsNoding() {
-	var a *java.String = jlit_4340
-	var b *java.String = jlit_4341
+	var a *javaruntime.String = jlit_4340
+	var b *javaruntime.String = jlit_4341
 	this.RunRelateTest_String_String_String(a, b, jlit_4366)
 }
 func (this *OperationRelate_RelateTest) TestContainsNoding2() {
-	var a *java.String = jlit_4342
-	var b *java.String = jlit_481
+	var a *javaruntime.String = jlit_4342
+	var b *javaruntime.String = jlit_481
 	this.RunRelateTest_String_String_String(a, b, jlit_4367)
 }
 func (this *OperationRelate_RelateTest) TestIntersectsSnappedEndpoint1() {
-	var a *java.String = jlit_4368
-	var b *java.String = jlit_4369
+	var a *javaruntime.String = jlit_4368
+	var b *javaruntime.String = jlit_4369
 	this.RunRelateTest_String_String_String(a, b, jlit_4349)
 }
 func (this *OperationRelate_RelateTest) TestIntersectsSnappedEndpoint2() {
-	var a *java.String = jlit_4370
-	var b *java.String = jlit_4371
+	var a *javaruntime.String = jlit_4370
+	var b *javaruntime.String = jlit_4371
 	this.RunRelateTest_String_String_String(a, b, jlit_4372)
 }
 func (this *OperationRelate_RelateTest) TestMultiPointWithEmpty() {
-	var a *java.String = jlit_4373
-	var b *java.String = jlit_4374
+	var a *javaruntime.String = jlit_4373
+	var b *javaruntime.String = jlit_4374
 	this.RunRelateTest_String_String_String(a, b, jlit_4375)
 }
-func (this *OperationRelate_RelateTest) RunRelateTest_String_String_String(wkt1 *java.String, wkt2 *java.String, expectedIM *java.String) {
+func (this *OperationRelate_RelateTest) RunRelateTest_String_String_String(wkt1 *javaruntime.String, wkt2 *javaruntime.String, expectedIM *javaruntime.String) {
 	var g1 *Geom_Geometry = this.Read_String(wkt1)
 	var g2 *Geom_Geometry = this.Read_String(wkt2)
 	var im *Geom_IntersectionMatrix = OperationRelate_RelateOp_relate_Geometry_Geometry(g1, g2)
-	var imStr *java.String = im.ToString()
+	var imStr *javaruntime.String = im.ToString()
 	junit.TestCase_assertEquals_String_String(expectedIM, imStr)
 }
 func TestOperationRelate_RelateTest_testContainsNoding(t *testing.T) {

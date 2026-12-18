@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -47,18 +47,18 @@ func OperationOverlayng_OverlayNGEmptyDisjointTest_downcast(p *Testjts_GeometryT
 		return nil
 	}
 	if p.jkind_ < 277 || p.jkind_ > 277 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.overlayng.OverlayNGEmptyDisjointTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.overlayng.OverlayNGEmptyDisjointTest"))
 	}
 	return (*OperationOverlayng_OverlayNGEmptyDisjointTest)(unsafe.Pointer(p))
 }
-func OperationOverlayng_OverlayNGEmptyDisjointTest_new(name *java.String) *OperationOverlayng_OverlayNGEmptyDisjointTest {
+func OperationOverlayng_OverlayNGEmptyDisjointTest_new(name *javaruntime.String) *OperationOverlayng_OverlayNGEmptyDisjointTest {
 	this := &OperationOverlayng_OverlayNGEmptyDisjointTest{}
 	this.jkind_ = 277
 	this.JSetSelf(this)
 	this.OperationOverlayng_OverlayNGEmptyDisjointTest_init(name)
 	return this
 }
-func (this *OperationOverlayng_OverlayNGEmptyDisjointTest) OperationOverlayng_OverlayNGEmptyDisjointTest_init(name *java.String) {
+func (this *OperationOverlayng_OverlayNGEmptyDisjointTest) OperationOverlayng_OverlayNGEmptyDisjointTest_init(name *javaruntime.String) {
 	this.OperationOverlayng_OverlayNGTestCase.OperationOverlayng_OverlayNGTestCase_init(name)
 }
 func OperationOverlayng_OverlayNGEmptyDisjointTest_intersectionNoOpt(a *Geom_Geometry, b *Geom_Geometry, scaleFactor float64) *Geom_Geometry {

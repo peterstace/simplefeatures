@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 )
@@ -38,13 +38,13 @@ func Io_WKTReaderExpNotationTest_isInstance(o any) bool {
 	})
 	return ok
 }
-func Io_WKTReaderExpNotationTest_new(name *java.String) *Io_WKTReaderExpNotationTest {
+func Io_WKTReaderExpNotationTest_new(name *javaruntime.String) *Io_WKTReaderExpNotationTest {
 	this := &Io_WKTReaderExpNotationTest{}
 	this.JSetSelf(this)
 	this.Io_WKTReaderExpNotationTest_init(name)
 	return this
 }
-func (this *Io_WKTReaderExpNotationTest) Io_WKTReaderExpNotationTest_init(name *java.String) {
+func (this *Io_WKTReaderExpNotationTest) Io_WKTReaderExpNotationTest_init(name *javaruntime.String) {
 	this.fact = Geom_GeometryFactory_new()
 	this.rdr = Io_WKTReader_new_GeometryFactory(this.fact)
 	this.TestCase.TestCase_init_String(name)
@@ -64,15 +64,15 @@ func (this *Io_WKTReaderExpNotationTest) TestBadExpPlusSign() {
 func (this *Io_WKTReaderExpNotationTest) TestBadPlusSign() {
 	this.readBad_String(jlit_2507)
 }
-func (this *Io_WKTReaderExpNotationTest) readGoodCheckCoordinate_String_double_double(wkt *java.String, x float64, y float64) {
+func (this *Io_WKTReaderExpNotationTest) readGoodCheckCoordinate_String_double_double(wkt *javaruntime.String, x float64, y float64) {
 	var g *Geom_Geometry = this.rdr.Read_String(wkt)
 	var pt *Geom_Coordinate = g.GetCoordinate()
 	junit.TestCase_assertEquals_double_double_double(pt.x, x, float64(1.0e-4))
 	junit.TestCase_assertEquals_double_double_double(pt.y, y, float64(1.0e-4))
 }
-func (this *Io_WKTReaderExpNotationTest) readBad_String(wkt *java.String) {
+func (this *Io_WKTReaderExpNotationTest) readBad_String(wkt *javaruntime.String) {
 	var threwParseEx bool = false
-	java.Try(func() int {
+	javaruntime.Try(func() int {
 		{
 			var g *Geom_Geometry = this.rdr.Read_String(wkt)
 			_ = g

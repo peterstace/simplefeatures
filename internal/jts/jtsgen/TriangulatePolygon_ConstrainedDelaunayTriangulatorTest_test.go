@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -47,18 +47,18 @@ func TriangulatePolygon_ConstrainedDelaunayTriangulatorTest_downcast(p *Testjts_
 		return nil
 	}
 	if p.jkind_ < 317 || p.jkind_ > 317 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.triangulate.polygon.ConstrainedDelaunayTriangulatorTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.triangulate.polygon.ConstrainedDelaunayTriangulatorTest"))
 	}
 	return (*TriangulatePolygon_ConstrainedDelaunayTriangulatorTest)(unsafe.Pointer(p))
 }
-func TriangulatePolygon_ConstrainedDelaunayTriangulatorTest_new(name *java.String) *TriangulatePolygon_ConstrainedDelaunayTriangulatorTest {
+func TriangulatePolygon_ConstrainedDelaunayTriangulatorTest_new(name *javaruntime.String) *TriangulatePolygon_ConstrainedDelaunayTriangulatorTest {
 	this := &TriangulatePolygon_ConstrainedDelaunayTriangulatorTest{}
 	this.jkind_ = 317
 	this.JSetSelf(this)
 	this.TriangulatePolygon_ConstrainedDelaunayTriangulatorTest_init(name)
 	return this
 }
-func (this *TriangulatePolygon_ConstrainedDelaunayTriangulatorTest) TriangulatePolygon_ConstrainedDelaunayTriangulatorTest_init(name *java.String) {
+func (this *TriangulatePolygon_ConstrainedDelaunayTriangulatorTest) TriangulatePolygon_ConstrainedDelaunayTriangulatorTest_init(name *javaruntime.String) {
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *TriangulatePolygon_ConstrainedDelaunayTriangulatorTest) TestQuad() {
@@ -79,13 +79,13 @@ func (this *TriangulatePolygon_ConstrainedDelaunayTriangulatorTest) TestMultiPol
 func (this *TriangulatePolygon_ConstrainedDelaunayTriangulatorTest) TestFail() {
 	this.checkTri_String(jlit_5244)
 }
-func (this *TriangulatePolygon_ConstrainedDelaunayTriangulatorTest) checkTri_String_String(wkt *java.String, wktExpected *java.String) {
+func (this *TriangulatePolygon_ConstrainedDelaunayTriangulatorTest) checkTri_String_String(wkt *javaruntime.String, wktExpected *javaruntime.String) {
 	var geom *Geom_Geometry = this.Read_String(wkt)
 	var actual *Geom_Geometry = TriangulatePolygon_ConstrainedDelaunayTriangulator_triangulate(geom)
 	var expected *Geom_Geometry = this.Read_String(wktExpected)
 	this.CheckEqual_Geometry_Geometry(expected, actual)
 }
-func (this *TriangulatePolygon_ConstrainedDelaunayTriangulatorTest) checkTri_String(wkt *java.String) {
+func (this *TriangulatePolygon_ConstrainedDelaunayTriangulatorTest) checkTri_String(wkt *javaruntime.String) {
 	var geom *Geom_Geometry = this.Read_String(wkt)
 	var actual *Geom_Geometry = TriangulatePolygon_ConstrainedDelaunayTriangulator_triangulate(geom)
 	var actualUnion *Geom_Geometry = actual.Union()

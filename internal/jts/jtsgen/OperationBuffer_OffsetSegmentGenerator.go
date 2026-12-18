@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -115,8 +115,8 @@ func (this *OperationBuffer_OffsetSegmentGenerator) HasNarrowConcaveAngle() bool
 	return this.hasNarrowConcaveAngle
 }
 func (this *OperationBuffer_OffsetSegmentGenerator) init_double(distance float64) {
-	this.distance = java.Math_abs_double(distance)
-	this.maxCurveSegmentError = float64(this.distance * (float64(int32(1)) - java.Math_cos((this.filletAngleQuantum / float64(2.0)))))
+	this.distance = javaruntime.Math_abs_double(distance)
+	this.maxCurveSegmentError = float64(this.distance * (float64(int32(1)) - javaruntime.Math_cos((this.filletAngleQuantum / float64(2.0)))))
 	this.segList = OperationBuffer_OffsetSegmentString_new()
 	this.segList.SetPrecisionModel_PrecisionModel(this.precisionModel)
 	this.segList.SetMinimumVertexDistance_double(float64(this.distance * float64(1.0e-4)))
@@ -238,7 +238,7 @@ func (this *OperationBuffer_OffsetSegmentGenerator) AddLineEndCap_Coordinate_Coo
 	OperationBuffer_OffsetSegmentGenerator_computeOffsetSegment(seg, int32(2), this.distance, offsetR)
 	var dx float64 = (p1.x - p0.x)
 	var dy float64 = (p1.y - p0.y)
-	var angle float64 = java.Math_atan2(dy, dx)
+	var angle float64 = javaruntime.Math_atan2(dy, dx)
 	{
 		var squareCapSideOffset *Geom_Coordinate
 		var squareCapLOffset *Geom_Coordinate
@@ -253,8 +253,8 @@ func (this *OperationBuffer_OffsetSegmentGenerator) AddLineEndCap_Coordinate_Coo
 			this.segList.AddPt_Coordinate(offsetR.p1)
 		case int32(3):
 			squareCapSideOffset = Geom_Coordinate_new()
-			squareCapSideOffset.x = float64(java.Math_abs_double(this.distance) * Algorithm_Angle_cosSnap(angle))
-			squareCapSideOffset.y = float64(java.Math_abs_double(this.distance) * Algorithm_Angle_sinSnap(angle))
+			squareCapSideOffset.x = float64(javaruntime.Math_abs_double(this.distance) * Algorithm_Angle_cosSnap(angle))
+			squareCapSideOffset.y = float64(javaruntime.Math_abs_double(this.distance) * Algorithm_Angle_sinSnap(angle))
 			squareCapLOffset = Geom_Coordinate_new_double_double((offsetL.p1.x + squareCapSideOffset.x), (offsetL.p1.y + squareCapSideOffset.y))
 			squareCapROffset = Geom_Coordinate_new_double_double((offsetR.p1.x + squareCapSideOffset.x), (offsetR.p1.y + squareCapSideOffset.y))
 			this.segList.AddPt_Coordinate(squareCapLOffset)
@@ -302,10 +302,10 @@ func (this *OperationBuffer_OffsetSegmentGenerator) addBevelJoin_LineSegment_Lin
 func (this *OperationBuffer_OffsetSegmentGenerator) addCornerFillet_Coordinate_Coordinate_Coordinate_int_double(p *Geom_Coordinate, p0 *Geom_Coordinate, p1 *Geom_Coordinate, direction int32, radius float64) {
 	var dx0 float64 = (p0.x - p.x)
 	var dy0 float64 = (p0.y - p.y)
-	var startAngle float64 = java.Math_atan2(dy0, dx0)
+	var startAngle float64 = javaruntime.Math_atan2(dy0, dx0)
 	var dx1 float64 = (p1.x - p.x)
 	var dy1 float64 = (p1.y - p.y)
-	var endAngle float64 = java.Math_atan2(dy1, dx1)
+	var endAngle float64 = javaruntime.Math_atan2(dy1, dx1)
 	if direction == int32(-1) {
 		if startAngle <= endAngle {
 			startAngle = (startAngle + float64(6.283185307179586))
@@ -326,8 +326,8 @@ func (this *OperationBuffer_OffsetSegmentGenerator) addDirectedFillet_Coordinate
 		}
 		return int32(1)
 	}()
-	var totalAngle float64 = java.Math_abs_double((startAngle - endAngle))
-	var nSegs int32 = java.F2I(((totalAngle / this.filletAngleQuantum) + float64(0.5)))
+	var totalAngle float64 = javaruntime.Math_abs_double((startAngle - endAngle))
+	var nSegs int32 = javaruntime.F2I(((totalAngle / this.filletAngleQuantum) + float64(0.5)))
 	if nSegs < int32(1) {
 		return
 	}

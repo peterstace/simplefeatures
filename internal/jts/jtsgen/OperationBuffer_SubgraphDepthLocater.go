@@ -3,14 +3,14 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
 // org.locationtech.jts.operation.buffer.SubgraphDepthLocater
 type OperationBuffer_SubgraphDepthLocater struct {
 	jhash_    int32
-	subgraphs java.Collection
+	subgraphs javaruntime.Collection
 	seg       *Geom_LineSegment
 }
 
@@ -39,28 +39,28 @@ func OperationBuffer_SubgraphDepthLocater_isInstance(o any) bool {
 	})
 	return ok
 }
-func OperationBuffer_SubgraphDepthLocater_new(subgraphs java.List) *OperationBuffer_SubgraphDepthLocater {
+func OperationBuffer_SubgraphDepthLocater_new(subgraphs javaruntime.List) *OperationBuffer_SubgraphDepthLocater {
 	this := &OperationBuffer_SubgraphDepthLocater{}
 	this.OperationBuffer_SubgraphDepthLocater_init(subgraphs)
 	return this
 }
-func (this *OperationBuffer_SubgraphDepthLocater) OperationBuffer_SubgraphDepthLocater_init(subgraphs java.List) {
+func (this *OperationBuffer_SubgraphDepthLocater) OperationBuffer_SubgraphDepthLocater_init(subgraphs javaruntime.List) {
 	this.seg = Geom_LineSegment_new()
 
-	this.subgraphs = java.AnyTo[java.Collection](subgraphs)
+	this.subgraphs = javaruntime.AnyTo[javaruntime.Collection](subgraphs)
 }
 func (this *OperationBuffer_SubgraphDepthLocater) GetDepth_Coordinate(p *Geom_Coordinate) int32 {
-	var stabbedSegments java.List = this.findStabbedSegments_Coordinate(p)
+	var stabbedSegments javaruntime.List = this.findStabbedSegments_Coordinate(p)
 	if stabbedSegments.Size() == int32(0) {
 		return int32(0)
 	}
-	var ds *OperationBuffer_SubgraphDepthLocater_DepthSegment = OperationBuffer_SubgraphDepthLocater_DepthSegment_fromAny(java.Collections_min_Collection(java.AnyTo[java.Collection](stabbedSegments)))
+	var ds *OperationBuffer_SubgraphDepthLocater_DepthSegment = OperationBuffer_SubgraphDepthLocater_DepthSegment_fromAny(javaruntime.Collections_min_Collection(javaruntime.AnyTo[javaruntime.Collection](stabbedSegments)))
 	return ds.leftDepth
 }
-func (this *OperationBuffer_SubgraphDepthLocater) findStabbedSegments_Coordinate(stabbingRayLeftPt *Geom_Coordinate) java.List {
-	var stabbedSegments java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+func (this *OperationBuffer_SubgraphDepthLocater) findStabbedSegments_Coordinate(stabbingRayLeftPt *Geom_Coordinate) javaruntime.List {
+	var stabbedSegments javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	{
-		var i java.Iterator = this.subgraphs.Iterator()
+		var i javaruntime.Iterator = this.subgraphs.Iterator()
 		for i.HasNext() {
 			var bsg *OperationBuffer_BufferSubgraph = OperationBuffer_BufferSubgraph_fromAny(i.Next())
 			var env *Geom_Envelope = bsg.GetEnvelope()
@@ -72,9 +72,9 @@ func (this *OperationBuffer_SubgraphDepthLocater) findStabbedSegments_Coordinate
 	}
 	return stabbedSegments
 }
-func (this *OperationBuffer_SubgraphDepthLocater) findStabbedSegments_Coordinate_List_List(stabbingRayLeftPt *Geom_Coordinate, dirEdges java.List, stabbedSegments java.List) {
+func (this *OperationBuffer_SubgraphDepthLocater) findStabbedSegments_Coordinate_List_List(stabbingRayLeftPt *Geom_Coordinate, dirEdges javaruntime.List, stabbedSegments javaruntime.List) {
 	{
-		var i java.Iterator = dirEdges.Iterator()
+		var i javaruntime.Iterator = dirEdges.Iterator()
 		for i.HasNext() {
 			var de *Geomgraph_DirectedEdge = Geomgraph_DirectedEdge_fromAny(i.Next())
 			if !de.IsForward() {
@@ -84,7 +84,7 @@ func (this *OperationBuffer_SubgraphDepthLocater) findStabbedSegments_Coordinate
 		}
 	}
 }
-func (this *OperationBuffer_SubgraphDepthLocater) findStabbedSegments_Coordinate_DirectedEdge_List(stabbingRayLeftPt *Geom_Coordinate, dirEdge *Geomgraph_DirectedEdge, stabbedSegments java.List) {
+func (this *OperationBuffer_SubgraphDepthLocater) findStabbedSegments_Coordinate_DirectedEdge_List(stabbingRayLeftPt *Geom_Coordinate, dirEdge *Geomgraph_DirectedEdge, stabbedSegments javaruntime.List) {
 	var pts []*Geom_Coordinate = dirEdge.GetEdge_impl().GetCoordinates()
 	{
 		var i int32 = int32(0)
@@ -94,7 +94,7 @@ func (this *OperationBuffer_SubgraphDepthLocater) findStabbedSegments_Coordinate
 			if this.seg.p0.y > this.seg.p1.y {
 				this.seg.Reverse()
 			}
-			var maxx float64 = java.Math_max_double_double(this.seg.p0.x, this.seg.p1.x)
+			var maxx float64 = javaruntime.Math_max_double_double(this.seg.p0.x, this.seg.p1.x)
 			if maxx < stabbingRayLeftPt.x {
 				continue
 			}
@@ -112,7 +112,7 @@ func (this *OperationBuffer_SubgraphDepthLocater) findStabbedSegments_Coordinate
 				depth = dirEdge.GetDepth_int(int32(2))
 			}
 			var ds *OperationBuffer_SubgraphDepthLocater_DepthSegment = OperationBuffer_SubgraphDepthLocater_DepthSegment_new(this.seg, depth)
-			stabbedSegments.Add_Object(java.Ref(ds))
+			stabbedSegments.Add_Object(javaruntime.Ref(ds))
 		}
 	}
 }
@@ -224,6 +224,6 @@ func (this *OperationBuffer_SubgraphDepthLocater_DepthSegment) comparePointInYEx
 	}
 	return int32(0)
 }
-func (this *OperationBuffer_SubgraphDepthLocater_DepthSegment) ToString() *java.String {
+func (this *OperationBuffer_SubgraphDepthLocater_DepthSegment) ToString() *javaruntime.String {
 	return this.upwardSeg.ToString()
 }

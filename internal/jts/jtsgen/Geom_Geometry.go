@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"sync/atomic"
 	"unsafe"
 )
@@ -35,7 +35,7 @@ func Geom_Geometry_downcast(p *Geom_Geometry) *Geom_Geometry {
 		return nil
 	}
 	if p.jkind_ < 64 || p.jkind_ > 72 {
-		panic(java.ClassCastError(Geom_Geometry_toAny(p), "org.locationtech.jts.geom.Geometry"))
+		panic(javaruntime.ClassCastError(Geom_Geometry_toAny(p), "org.locationtech.jts.geom.Geometry"))
 	}
 	return (*Geom_Geometry)(unsafe.Pointer(p))
 }
@@ -75,16 +75,16 @@ const Geom_Geometry_TYPECODE_POLYGON int32 = int32(5)
 const Geom_Geometry_TYPECODE_MULTIPOLYGON int32 = int32(6)
 const Geom_Geometry_TYPECODE_GEOMETRYCOLLECTION int32 = int32(7)
 
-var Geom_Geometry_TYPENAME_POINT *java.String = jlit_67
-var Geom_Geometry_TYPENAME_MULTIPOINT *java.String = jlit_68
-var Geom_Geometry_TYPENAME_LINESTRING *java.String = jlit_69
-var Geom_Geometry_TYPENAME_LINEARRING *java.String = jlit_70
-var Geom_Geometry_TYPENAME_MULTILINESTRING *java.String = jlit_71
-var Geom_Geometry_TYPENAME_POLYGON *java.String = jlit_72
-var Geom_Geometry_TYPENAME_MULTIPOLYGON *java.String = jlit_73
-var Geom_Geometry_TYPENAME_GEOMETRYCOLLECTION *java.String = jlit_74
-var Geom_Geometry_geometryChangedFilter Geom_GeometryComponentFilter = java.StaticInit(func() Geom_GeometryComponentFilter {
-	return java.AnyTo[Geom_GeometryComponentFilter](java.Ref(Geom_Geometry_1_new()))
+var Geom_Geometry_TYPENAME_POINT *javaruntime.String = jlit_67
+var Geom_Geometry_TYPENAME_MULTIPOINT *javaruntime.String = jlit_68
+var Geom_Geometry_TYPENAME_LINESTRING *javaruntime.String = jlit_69
+var Geom_Geometry_TYPENAME_LINEARRING *javaruntime.String = jlit_70
+var Geom_Geometry_TYPENAME_MULTILINESTRING *javaruntime.String = jlit_71
+var Geom_Geometry_TYPENAME_POLYGON *javaruntime.String = jlit_72
+var Geom_Geometry_TYPENAME_MULTIPOLYGON *javaruntime.String = jlit_73
+var Geom_Geometry_TYPENAME_GEOMETRYCOLLECTION *javaruntime.String = jlit_74
+var Geom_Geometry_geometryChangedFilter Geom_GeometryComponentFilter = javaruntime.StaticInit(func() Geom_GeometryComponentFilter {
+	return javaruntime.AnyTo[Geom_GeometryComponentFilter](javaruntime.Ref(Geom_Geometry_1_new()))
 })
 
 func (this *Geom_Geometry) Geom_Geometry_init(factory *Geom_GeometryFactory) {
@@ -117,7 +117,7 @@ func Geom_Geometry_hasNullElements(array []any) bool {
 }
 func Geom_Geometry_checkNotGeometryCollection(g *Geom_Geometry) {
 	if g.IsGeometryCollection() {
-		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_75)))
+		panic(javaruntime.Ref(javaruntime.IllegalArgumentException_new_String(jlit_75)))
 	}
 }
 func (this *Geom_Geometry) GetSRID() int32 {
@@ -240,7 +240,7 @@ func (this *Geom_Geometry) Covers_Geometry(g *Geom_Geometry) bool {
 func (this *Geom_Geometry) CoveredBy_Geometry(g *Geom_Geometry) bool {
 	return Geom_GeometryRelate_coveredBy(this, g)
 }
-func (this *Geom_Geometry) Relate_Geometry_String(g *Geom_Geometry, intersectionPattern *java.String) bool {
+func (this *Geom_Geometry) Relate_Geometry_String(g *Geom_Geometry, intersectionPattern *javaruntime.String) bool {
 	return Geom_GeometryRelate_relate_Geometry_Geometry_String(this, g, intersectionPattern)
 }
 func (this *Geom_Geometry) Relate_Geometry(g *Geom_Geometry) *Geom_IntersectionMatrix {
@@ -265,10 +265,10 @@ func (this *Geom_Geometry) Equals_Object(o any) bool {
 func (this *Geom_Geometry) HashCode() int32 {
 	return this.GetEnvelopeInternal().HashCode()
 }
-func (this *Geom_Geometry) ToString() *java.String {
+func (this *Geom_Geometry) ToString() *javaruntime.String {
 	return this.ToText()
 }
-func (this *Geom_Geometry) ToText() *java.String {
+func (this *Geom_Geometry) ToText() *javaruntime.String {
 	var writer *Io_WKTWriter = Io_WKTWriter_new()
 	return writer.Write_Geometry(this)
 }
@@ -319,9 +319,9 @@ func (this *Geom_Geometry) EqualsNorm_Geometry(g *Geom_Geometry) bool {
 func (this *Geom_Geometry) Clone_impl() any {
 	var jret any
 	_ = jret
-	if jf := java.Try(func() int {
+	if jf := javaruntime.Try(func() int {
 		{
-			var clone *Geom_Geometry = Geom_Geometry_fromAny(java.ObjectImpl_Clone(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(this)))))
+			var clone *Geom_Geometry = Geom_Geometry_fromAny(javaruntime.ObjectImpl_Clone(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(this)))))
 			if clone.envelope.Load() != nil {
 				clone.envelope.Store(Geom_Envelope_new_Envelope(clone.envelope.Load()))
 			}
@@ -330,8 +330,8 @@ func (this *Geom_Geometry) Clone_impl() any {
 		}
 		return 0
 	}, func(jex any) (int, bool) {
-		if java.CloneNotSupportedException_isInstance(jex) {
-			var e *java.CloneNotSupportedException = java.CloneNotSupportedException_fromAny(jex)
+		if javaruntime.CloneNotSupportedException_isInstance(jex) {
+			var e *javaruntime.CloneNotSupportedException = javaruntime.CloneNotSupportedException_fromAny(jex)
 			_ = e
 			{
 				Util_Assert_shouldNeverReachHere()
@@ -398,18 +398,18 @@ func (this *Geom_Geometry) CompareTo_Object_CoordinateSequenceComparator(o any, 
 	return this.CompareToSameClass_Object_CoordinateSequenceComparator(o, comp)
 }
 func (this *Geom_Geometry) IsEquivalentClass_Geometry_impl(other *Geom_Geometry) bool {
-	return java.ObjectImpl_GetClass(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(this)))).GetName().Equals_Object(java.Ref(java.ObjectImpl_GetClass(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(other)))).GetName()))
+	return javaruntime.ObjectImpl_GetClass(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(this)))).GetName().Equals_Object(javaruntime.Ref(javaruntime.ObjectImpl_GetClass(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(other)))).GetName()))
 }
 func (this *Geom_Geometry) IsGeometryCollection() bool {
 	return (this.GetTypeCode() == int32(7))
 }
-func (this *Geom_Geometry) Compare_Collection_Collection(a java.Collection, b java.Collection) int32 {
-	var i java.Iterator = a.Iterator()
-	var j java.Iterator = b.Iterator()
+func (this *Geom_Geometry) Compare_Collection_Collection(a javaruntime.Collection, b javaruntime.Collection) int32 {
+	var i javaruntime.Iterator = a.Iterator()
+	var j javaruntime.Iterator = b.Iterator()
 	for i.HasNext() && j.HasNext() {
 		var aElement any = i.Next()
 		var bElement any = j.Next()
-		var comparison int32 = java.Comparable_CompareTo_Object(aElement, bElement)
+		var comparison int32 = javaruntime.Comparable_CompareTo_Object(aElement, bElement)
 		if comparison != int32(0) {
 			return comparison
 		}
@@ -450,7 +450,7 @@ func (this *Geom_Geometry) Apply_CoordinateFilter(a0 Geom_CoordinateFilter) {
 		(*Geom_Polygon)(unsafe.Pointer(this)).Apply_CoordinateFilter_impl(a0)
 		return
 	}
-	panic(java.AbstractMethodError("org.locationtech.jts.geom.Geometry.Apply_CoordinateFilter"))
+	panic(javaruntime.AbstractMethodError("org.locationtech.jts.geom.Geometry.Apply_CoordinateFilter"))
 }
 func (this *Geom_Geometry) Apply_CoordinateSequenceFilter(a0 Geom_CoordinateSequenceFilter) {
 	switch this.jkind_ {
@@ -467,7 +467,7 @@ func (this *Geom_Geometry) Apply_CoordinateSequenceFilter(a0 Geom_CoordinateSequ
 		(*Geom_Polygon)(unsafe.Pointer(this)).Apply_CoordinateSequenceFilter_impl(a0)
 		return
 	}
-	panic(java.AbstractMethodError("org.locationtech.jts.geom.Geometry.Apply_CoordinateSequenceFilter"))
+	panic(javaruntime.AbstractMethodError("org.locationtech.jts.geom.Geometry.Apply_CoordinateSequenceFilter"))
 }
 func (this *Geom_Geometry) Apply_GeometryComponentFilter(a0 Geom_GeometryComponentFilter) {
 	switch this.jkind_ {
@@ -484,7 +484,7 @@ func (this *Geom_Geometry) Apply_GeometryComponentFilter(a0 Geom_GeometryCompone
 		(*Geom_Polygon)(unsafe.Pointer(this)).Apply_GeometryComponentFilter_impl(a0)
 		return
 	}
-	panic(java.AbstractMethodError("org.locationtech.jts.geom.Geometry.Apply_GeometryComponentFilter"))
+	panic(javaruntime.AbstractMethodError("org.locationtech.jts.geom.Geometry.Apply_GeometryComponentFilter"))
 }
 func (this *Geom_Geometry) Apply_GeometryFilter(a0 Geom_GeometryFilter) {
 	switch this.jkind_ {
@@ -501,7 +501,7 @@ func (this *Geom_Geometry) Apply_GeometryFilter(a0 Geom_GeometryFilter) {
 		(*Geom_Polygon)(unsafe.Pointer(this)).Apply_GeometryFilter_impl(a0)
 		return
 	}
-	panic(java.AbstractMethodError("org.locationtech.jts.geom.Geometry.Apply_GeometryFilter"))
+	panic(javaruntime.AbstractMethodError("org.locationtech.jts.geom.Geometry.Apply_GeometryFilter"))
 }
 func (this *Geom_Geometry) Clone() any {
 	switch this.jkind_ {
@@ -527,7 +527,7 @@ func (this *Geom_Geometry) CompareToSameClass_Object(a0 any) int32 {
 	case 72:
 		return (*Geom_Polygon)(unsafe.Pointer(this)).CompareToSameClass_Object_impl(a0)
 	}
-	panic(java.AbstractMethodError("org.locationtech.jts.geom.Geometry.CompareToSameClass_Object"))
+	panic(javaruntime.AbstractMethodError("org.locationtech.jts.geom.Geometry.CompareToSameClass_Object"))
 }
 func (this *Geom_Geometry) CompareToSameClass_Object_CoordinateSequenceComparator(a0 any, a1 *Geom_CoordinateSequenceComparator) int32 {
 	switch this.jkind_ {
@@ -540,7 +540,7 @@ func (this *Geom_Geometry) CompareToSameClass_Object_CoordinateSequenceComparato
 	case 72:
 		return (*Geom_Polygon)(unsafe.Pointer(this)).CompareToSameClass_Object_CoordinateSequenceComparator_impl(a0, a1)
 	}
-	panic(java.AbstractMethodError("org.locationtech.jts.geom.Geometry.CompareToSameClass_Object_CoordinateSequenceComparator"))
+	panic(javaruntime.AbstractMethodError("org.locationtech.jts.geom.Geometry.CompareToSameClass_Object_CoordinateSequenceComparator"))
 }
 func (this *Geom_Geometry) ComputeEnvelopeInternal() *Geom_Envelope {
 	switch this.jkind_ {
@@ -553,7 +553,7 @@ func (this *Geom_Geometry) ComputeEnvelopeInternal() *Geom_Envelope {
 	case 72:
 		return (*Geom_Polygon)(unsafe.Pointer(this)).ComputeEnvelopeInternal_impl()
 	}
-	panic(java.AbstractMethodError("org.locationtech.jts.geom.Geometry.ComputeEnvelopeInternal"))
+	panic(javaruntime.AbstractMethodError("org.locationtech.jts.geom.Geometry.ComputeEnvelopeInternal"))
 }
 func (this *Geom_Geometry) ConvexHull() *Geom_Geometry {
 	switch this.jkind_ {
@@ -581,7 +581,7 @@ func (this *Geom_Geometry) CopyInternal() *Geom_Geometry {
 	case 72:
 		return (*Geom_Polygon)(unsafe.Pointer(this)).CopyInternal_impl()
 	}
-	panic(java.AbstractMethodError("org.locationtech.jts.geom.Geometry.CopyInternal"))
+	panic(javaruntime.AbstractMethodError("org.locationtech.jts.geom.Geometry.CopyInternal"))
 }
 func (this *Geom_Geometry) EqualsExact_Geometry_double(a0 *Geom_Geometry, a1 float64) bool {
 	switch this.jkind_ {
@@ -600,7 +600,7 @@ func (this *Geom_Geometry) EqualsExact_Geometry_double(a0 *Geom_Geometry, a1 flo
 	case 72:
 		return (*Geom_Polygon)(unsafe.Pointer(this)).EqualsExact_Geometry_double_impl(a0, a1)
 	}
-	panic(java.AbstractMethodError("org.locationtech.jts.geom.Geometry.EqualsExact_Geometry_double"))
+	panic(javaruntime.AbstractMethodError("org.locationtech.jts.geom.Geometry.EqualsExact_Geometry_double"))
 }
 func (this *Geom_Geometry) GetArea() float64 {
 	switch this.jkind_ {
@@ -628,7 +628,7 @@ func (this *Geom_Geometry) GetBoundary() *Geom_Geometry {
 	case 72:
 		return (*Geom_Polygon)(unsafe.Pointer(this)).GetBoundary_impl()
 	}
-	panic(java.AbstractMethodError("org.locationtech.jts.geom.Geometry.GetBoundary"))
+	panic(javaruntime.AbstractMethodError("org.locationtech.jts.geom.Geometry.GetBoundary"))
 }
 func (this *Geom_Geometry) GetBoundaryDimension() int32 {
 	switch this.jkind_ {
@@ -649,7 +649,7 @@ func (this *Geom_Geometry) GetBoundaryDimension() int32 {
 	case 72:
 		return (*Geom_Polygon)(unsafe.Pointer(this)).GetBoundaryDimension_impl()
 	}
-	panic(java.AbstractMethodError("org.locationtech.jts.geom.Geometry.GetBoundaryDimension"))
+	panic(javaruntime.AbstractMethodError("org.locationtech.jts.geom.Geometry.GetBoundaryDimension"))
 }
 func (this *Geom_Geometry) GetCoordinate() *Geom_Coordinate {
 	switch this.jkind_ {
@@ -662,7 +662,7 @@ func (this *Geom_Geometry) GetCoordinate() *Geom_Coordinate {
 	case 72:
 		return (*Geom_Polygon)(unsafe.Pointer(this)).GetCoordinate_impl()
 	}
-	panic(java.AbstractMethodError("org.locationtech.jts.geom.Geometry.GetCoordinate"))
+	panic(javaruntime.AbstractMethodError("org.locationtech.jts.geom.Geometry.GetCoordinate"))
 }
 func (this *Geom_Geometry) GetCoordinates() []*Geom_Coordinate {
 	switch this.jkind_ {
@@ -675,7 +675,7 @@ func (this *Geom_Geometry) GetCoordinates() []*Geom_Coordinate {
 	case 72:
 		return (*Geom_Polygon)(unsafe.Pointer(this)).GetCoordinates_impl()
 	}
-	panic(java.AbstractMethodError("org.locationtech.jts.geom.Geometry.GetCoordinates"))
+	panic(javaruntime.AbstractMethodError("org.locationtech.jts.geom.Geometry.GetCoordinates"))
 }
 func (this *Geom_Geometry) GetDimension() int32 {
 	switch this.jkind_ {
@@ -694,7 +694,7 @@ func (this *Geom_Geometry) GetDimension() int32 {
 	case 72:
 		return (*Geom_Polygon)(unsafe.Pointer(this)).GetDimension_impl()
 	}
-	panic(java.AbstractMethodError("org.locationtech.jts.geom.Geometry.GetDimension"))
+	panic(javaruntime.AbstractMethodError("org.locationtech.jts.geom.Geometry.GetDimension"))
 }
 func (this *Geom_Geometry) GetGeometryN_int(a0 int32) *Geom_Geometry {
 	switch this.jkind_ {
@@ -703,7 +703,7 @@ func (this *Geom_Geometry) GetGeometryN_int(a0 int32) *Geom_Geometry {
 	}
 	return this.GetGeometryN_int_impl(a0)
 }
-func (this *Geom_Geometry) GetGeometryType() *java.String {
+func (this *Geom_Geometry) GetGeometryType() *javaruntime.String {
 	switch this.jkind_ {
 	case 65:
 		return (*Geom_GeometryCollection)(unsafe.Pointer(this)).GetGeometryType_impl()
@@ -722,7 +722,7 @@ func (this *Geom_Geometry) GetGeometryType() *java.String {
 	case 72:
 		return (*Geom_Polygon)(unsafe.Pointer(this)).GetGeometryType_impl()
 	}
-	panic(java.AbstractMethodError("org.locationtech.jts.geom.Geometry.GetGeometryType"))
+	panic(javaruntime.AbstractMethodError("org.locationtech.jts.geom.Geometry.GetGeometryType"))
 }
 func (this *Geom_Geometry) GetLength() float64 {
 	switch this.jkind_ {
@@ -753,7 +753,7 @@ func (this *Geom_Geometry) GetNumPoints() int32 {
 	case 72:
 		return (*Geom_Polygon)(unsafe.Pointer(this)).GetNumPoints_impl()
 	}
-	panic(java.AbstractMethodError("org.locationtech.jts.geom.Geometry.GetNumPoints"))
+	panic(javaruntime.AbstractMethodError("org.locationtech.jts.geom.Geometry.GetNumPoints"))
 }
 func (this *Geom_Geometry) GetTypeCode() int32 {
 	switch this.jkind_ {
@@ -774,7 +774,7 @@ func (this *Geom_Geometry) GetTypeCode() int32 {
 	case 72:
 		return (*Geom_Polygon)(unsafe.Pointer(this)).GetTypeCode_impl()
 	}
-	panic(java.AbstractMethodError("org.locationtech.jts.geom.Geometry.GetTypeCode"))
+	panic(javaruntime.AbstractMethodError("org.locationtech.jts.geom.Geometry.GetTypeCode"))
 }
 func (this *Geom_Geometry) HasDimension_int(a0 int32) bool {
 	switch this.jkind_ {
@@ -800,7 +800,7 @@ func (this *Geom_Geometry) IsEmpty() bool {
 	case 72:
 		return (*Geom_Polygon)(unsafe.Pointer(this)).IsEmpty_impl()
 	}
-	panic(java.AbstractMethodError("org.locationtech.jts.geom.Geometry.IsEmpty"))
+	panic(javaruntime.AbstractMethodError("org.locationtech.jts.geom.Geometry.IsEmpty"))
 }
 func (this *Geom_Geometry) IsEquivalentClass_Geometry(a0 *Geom_Geometry) bool {
 	switch this.jkind_ {
@@ -838,7 +838,7 @@ func (this *Geom_Geometry) Normalize() {
 		(*Geom_Polygon)(unsafe.Pointer(this)).Normalize_impl()
 		return
 	}
-	panic(java.AbstractMethodError("org.locationtech.jts.geom.Geometry.Normalize"))
+	panic(javaruntime.AbstractMethodError("org.locationtech.jts.geom.Geometry.Normalize"))
 }
 func (this *Geom_Geometry) Reverse() *Geom_Geometry {
 	switch this.jkind_ {
@@ -880,7 +880,7 @@ func (this *Geom_Geometry) ReverseInternal() *Geom_Geometry {
 	case 72:
 		return (*Geom_Polygon)(unsafe.Pointer(this)).ReverseInternal_impl()
 	}
-	panic(java.AbstractMethodError("org.locationtech.jts.geom.Geometry.ReverseInternal"))
+	panic(javaruntime.AbstractMethodError("org.locationtech.jts.geom.Geometry.ReverseInternal"))
 }
 
 // org.locationtech.jts.geom.Geometry$1

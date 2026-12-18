@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -49,39 +49,39 @@ func OperationRelate_ContainsTest_downcast(p *Testjts_GeometryTestCase) *Operati
 		return nil
 	}
 	if p.jkind_ < 289 || p.jkind_ > 289 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.relate.ContainsTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.relate.ContainsTest"))
 	}
 	return (*OperationRelate_ContainsTest)(unsafe.Pointer(p))
 }
-func OperationRelate_ContainsTest_new(name *java.String) *OperationRelate_ContainsTest {
+func OperationRelate_ContainsTest_new(name *javaruntime.String) *OperationRelate_ContainsTest {
 	this := &OperationRelate_ContainsTest{}
 	this.jkind_ = 289
 	this.JSetSelf(this)
 	this.OperationRelate_ContainsTest_init(name)
 	return this
 }
-func (this *OperationRelate_ContainsTest) OperationRelate_ContainsTest_init(name *java.String) {
+func (this *OperationRelate_ContainsTest) OperationRelate_ContainsTest_init(name *javaruntime.String) {
 	this.fact = Geom_GeometryFactory_new()
 	this.rdr = Io_WKTReader_new_GeometryFactory(this.fact)
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *OperationRelate_ContainsTest) TestContainsIncorrect() {
-	var a *java.String = jlit_4340
-	var b *java.String = jlit_4341
+	var a *javaruntime.String = jlit_4340
+	var b *javaruntime.String = jlit_4341
 	this.checkContains_String_String(a, b)
 }
 func (this *OperationRelate_ContainsTest) TestContainsGEOS933() {
-	var a *java.String = jlit_4342
-	var b *java.String = jlit_481
+	var a *javaruntime.String = jlit_4342
+	var b *javaruntime.String = jlit_481
 	this.checkContains_String_String(a, b)
 }
-func (this *OperationRelate_ContainsTest) checkContains_String_String(wktA *java.String, wktB *java.String) {
+func (this *OperationRelate_ContainsTest) checkContains_String_String(wktA *javaruntime.String, wktB *javaruntime.String) {
 	var geomA *Geom_Geometry = this.Read_String(wktA)
 	var geomB *Geom_Geometry = this.Read_String(wktB)
 	var actual bool = geomA.Contains_Geometry(geomB)
 	junit.TestCase_assertTrue_boolean(actual)
 }
-func (this *OperationRelate_ContainsTest) checkContainsError_String_String(wktA *java.String, wktB *java.String) {
+func (this *OperationRelate_ContainsTest) checkContainsError_String_String(wktA *javaruntime.String, wktB *javaruntime.String) {
 	var geomA *Geom_Geometry = this.Read_String(wktA)
 	var geomB *Geom_Geometry = this.Read_String(wktB)
 	var actual bool = geomA.Contains_Geometry(geomB)

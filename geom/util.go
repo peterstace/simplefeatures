@@ -6,7 +6,7 @@ import (
 	"math"
 	"sort"
 
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // TODO: Remove these when we require Go 1.21 (the min/max builtins can be used instead).
@@ -156,8 +156,8 @@ func catch[T any](fn func() (T, error)) (result T, err error) {
 			switch {
 			case r == nil:
 				err = errors.New("panic: panic called with nil argument")
-			case java.Throwable_isInstance(r):
-				err = fmt.Errorf("panic: %s", java.Object_ToString(r).Go())
+			case javaruntime.Throwable_isInstance(r):
+				err = fmt.Errorf("panic: %s", javaruntime.Object_ToString(r).Go())
 			default:
 				err = fmt.Errorf("panic: %v", r)
 			}

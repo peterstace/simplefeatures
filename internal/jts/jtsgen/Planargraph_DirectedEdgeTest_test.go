@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -37,13 +37,13 @@ func Planargraph_DirectedEdgeTest_isInstance(o any) bool {
 	})
 	return ok
 }
-func Planargraph_DirectedEdgeTest_new(name *java.String) *Planargraph_DirectedEdgeTest {
+func Planargraph_DirectedEdgeTest_new(name *javaruntime.String) *Planargraph_DirectedEdgeTest {
 	this := &Planargraph_DirectedEdgeTest{}
 	this.JSetSelf(this)
 	this.Planargraph_DirectedEdgeTest_init(name)
 	return this
 }
-func (this *Planargraph_DirectedEdgeTest) Planargraph_DirectedEdgeTest_init(name *java.String) {
+func (this *Planargraph_DirectedEdgeTest) Planargraph_DirectedEdgeTest_init(name *javaruntime.String) {
 	this.TestCase.TestCase_init_String(name)
 }
 func (this *Planargraph_DirectedEdgeTest) TestDirectedEdgeComparator() {
@@ -54,7 +54,7 @@ func (this *Planargraph_DirectedEdgeTest) TestDirectedEdgeComparator() {
 func (this *Planargraph_DirectedEdgeTest) TestDirectedEdgeToEdges() {
 	var d1 *Planargraph_DirectedEdge = Planargraph_DirectedEdge_new(Planargraph_Node_new_Coordinate(Geom_Coordinate_new_double_double(float64(int32(0)), float64(int32(0)))), Planargraph_Node_new_Coordinate(Geom_Coordinate_new_double_double(float64(int32(10)), float64(int32(10)))), Geom_Coordinate_new_double_double(float64(int32(10)), float64(int32(10))), true)
 	var d2 *Planargraph_DirectedEdge = Planargraph_DirectedEdge_new(Planargraph_Node_new_Coordinate(Geom_Coordinate_new_double_double(float64(int32(20)), float64(int32(0)))), Planargraph_Node_new_Coordinate(Geom_Coordinate_new_double_double(float64(int32(20)), float64(int32(10)))), Geom_Coordinate_new_double_double(float64(int32(20)), float64(int32(10))), false)
-	var edges java.List = Planargraph_DirectedEdge_toEdges(java.AnyTo[java.Collection](java.Arrays_asList(java.ArrRef([]any{Planargraph_GraphComponent_toAny((*Planargraph_GraphComponent)(unsafe.Pointer(d1))), Planargraph_GraphComponent_toAny((*Planargraph_GraphComponent)(unsafe.Pointer(d2)))}))))
+	var edges javaruntime.List = Planargraph_DirectedEdge_toEdges(javaruntime.AnyTo[javaruntime.Collection](javaruntime.Arrays_asList(javaruntime.ArrRef([]any{Planargraph_GraphComponent_toAny((*Planargraph_GraphComponent)(unsafe.Pointer(d1))), Planargraph_GraphComponent_toAny((*Planargraph_GraphComponent)(unsafe.Pointer(d2)))}))))
 	junit.TestCase_assertEquals_int_int(int32(2), edges.Size())
 	junit.TestCase_assertNull_Object(edges.Get_int(int32(0)))
 	junit.TestCase_assertNull_Object(edges.Get_int(int32(1)))

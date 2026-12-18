@@ -3,14 +3,14 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
 // org.locationtech.jts.triangulate.VertexTaggedGeometryDataMapper
 type Triangulate_VertexTaggedGeometryDataMapper struct {
 	jhash_       int32
-	coordDataMap java.Map
+	coordDataMap javaruntime.Map
 }
 
 func (this *Triangulate_VertexTaggedGeometryDataMapper) JClass_Triangulate_VertexTaggedGeometryDataMapper() *Triangulate_VertexTaggedGeometryDataMapper {
@@ -44,12 +44,12 @@ func Triangulate_VertexTaggedGeometryDataMapper_new() *Triangulate_VertexTaggedG
 	return this
 }
 func (this *Triangulate_VertexTaggedGeometryDataMapper) Triangulate_VertexTaggedGeometryDataMapper_init() {
-	this.coordDataMap = java.AnyTo[java.Map](java.Ref(java.TreeMap_new()))
+	this.coordDataMap = javaruntime.AnyTo[javaruntime.Map](javaruntime.Ref(javaruntime.TreeMap_new()))
 
 }
-func (this *Triangulate_VertexTaggedGeometryDataMapper) LoadSourceGeometries_Collection(geoms java.Collection) {
+func (this *Triangulate_VertexTaggedGeometryDataMapper) LoadSourceGeometries_Collection(geoms javaruntime.Collection) {
 	{
-		var i java.Iterator = geoms.Iterator()
+		var i javaruntime.Iterator = geoms.Iterator()
 		for i.HasNext() {
 			var geom *Geom_Geometry = Geom_Geometry_fromAny(i.Next())
 			this.loadVertices_CoordinateArr_Object(geom.GetCoordinates(), geom.GetUserData())
@@ -73,8 +73,8 @@ func (this *Triangulate_VertexTaggedGeometryDataMapper) loadVertices_CoordinateA
 		}
 	}
 }
-func (this *Triangulate_VertexTaggedGeometryDataMapper) GetCoordinates() java.List {
-	return java.AnyTo[java.List](java.Ref(java.ArrayList_new_Collection(java.AnyTo[java.Collection](this.coordDataMap.KeySet()))))
+func (this *Triangulate_VertexTaggedGeometryDataMapper) GetCoordinates() javaruntime.List {
+	return javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new_Collection(javaruntime.AnyTo[javaruntime.Collection](this.coordDataMap.KeySet()))))
 }
 func (this *Triangulate_VertexTaggedGeometryDataMapper) TransferData_Geometry(targetGeom *Geom_Geometry) {
 	{

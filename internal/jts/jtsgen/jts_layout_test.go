@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"testing"
 	"unsafe"
 )
@@ -1182,7 +1182,7 @@ func TestLayout(t *testing.T) {
 }
 
 func TestStaticInit(t *testing.T) {
-	for _, f := range java.StaticInitFailures {
+	for _, f := range javaruntime.StaticInitFailures {
 		t.Error(f)
 	}
 }

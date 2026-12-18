@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -47,18 +47,18 @@ func OperationDistance_DistanceTest_downcast(p *Testjts_GeometryTestCase) *Opera
 		return nil
 	}
 	if p.jkind_ < 262 || p.jkind_ > 262 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.distance.DistanceTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.distance.DistanceTest"))
 	}
 	return (*OperationDistance_DistanceTest)(unsafe.Pointer(p))
 }
-func OperationDistance_DistanceTest_new(name *java.String) *OperationDistance_DistanceTest {
+func OperationDistance_DistanceTest_new(name *javaruntime.String) *OperationDistance_DistanceTest {
 	this := &OperationDistance_DistanceTest{}
 	this.jkind_ = 262
 	this.JSetSelf(this)
 	this.OperationDistance_DistanceTest_init(name)
 	return this
 }
-func (this *OperationDistance_DistanceTest) OperationDistance_DistanceTest_init(name *java.String) {
+func (this *OperationDistance_DistanceTest) OperationDistance_DistanceTest_init(name *javaruntime.String) {
 	this.OperationDistance_BaseDistanceTest.OperationDistance_BaseDistanceTest_init(name)
 }
 func (this *OperationDistance_DistanceTest) Distance_Geometry_Geometry_impl(g1 *Geom_Geometry, g2 *Geom_Geometry) float64 {

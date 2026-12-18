@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -47,21 +47,21 @@ func Algorithm_RectangleTest_downcast(p *Testjts_GeometryTestCase) *Algorithm_Re
 		return nil
 	}
 	if p.jkind_ < 216 || p.jkind_ > 216 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.algorithm.RectangleTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.algorithm.RectangleTest"))
 	}
 	return (*Algorithm_RectangleTest)(unsafe.Pointer(p))
 }
 
 const Algorithm_RectangleTest_TOL float64 = float64(1.0e-10)
 
-func Algorithm_RectangleTest_new(name *java.String) *Algorithm_RectangleTest {
+func Algorithm_RectangleTest_new(name *javaruntime.String) *Algorithm_RectangleTest {
 	this := &Algorithm_RectangleTest{}
 	this.jkind_ = 216
 	this.JSetSelf(this)
 	this.Algorithm_RectangleTest_init(name)
 	return this
 }
-func (this *Algorithm_RectangleTest) Algorithm_RectangleTest_init(name *java.String) {
+func (this *Algorithm_RectangleTest) Algorithm_RectangleTest_init(name *javaruntime.String) {
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *Algorithm_RectangleTest) TestOrthogonal() {
@@ -73,7 +73,7 @@ func (this *Algorithm_RectangleTest) Test45() {
 func (this *Algorithm_RectangleTest) TestCoincidentBaseSides() {
 	this.checkRectangle_String_String(jlit_742, jlit_743)
 }
-func (this *Algorithm_RectangleTest) checkRectangle_String_String(wkt *java.String, wktExpected *java.String) {
+func (this *Algorithm_RectangleTest) checkRectangle_String_String(wkt *javaruntime.String, wktExpected *javaruntime.String) {
 	var line *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.Read_String(wkt))))
 	var baseRightPt *Geom_Coordinate = line.GetCoordinateN_int(int32(0))
 	var baseLeftPt *Geom_Coordinate = line.GetCoordinateN_int(int32(1))

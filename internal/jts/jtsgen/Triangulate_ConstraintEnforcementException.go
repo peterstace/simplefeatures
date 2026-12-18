@@ -3,12 +3,12 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.triangulate.ConstraintEnforcementException
 type Triangulate_ConstraintEnforcementException struct {
-	java.RuntimeException
+	javaruntime.RuntimeException
 	pt *Geom_Coordinate
 }
 
@@ -38,30 +38,30 @@ func Triangulate_ConstraintEnforcementException_isInstance(o any) bool {
 
 const Triangulate_ConstraintEnforcementException_serialVersionUID int64 = int64(386496846550080140)
 
-func Triangulate_ConstraintEnforcementException_new_String(msg *java.String) *Triangulate_ConstraintEnforcementException {
+func Triangulate_ConstraintEnforcementException_new_String(msg *javaruntime.String) *Triangulate_ConstraintEnforcementException {
 	this := &Triangulate_ConstraintEnforcementException{}
 	this.JSetSelf(this)
 	this.Triangulate_ConstraintEnforcementException_init_String(msg)
 	return this
 }
-func (this *Triangulate_ConstraintEnforcementException) Triangulate_ConstraintEnforcementException_init_String(msg *java.String) {
+func (this *Triangulate_ConstraintEnforcementException) Triangulate_ConstraintEnforcementException_init_String(msg *javaruntime.String) {
 	this.pt = nil
 	this.RuntimeException.RuntimeException_init_String(msg)
 }
-func Triangulate_ConstraintEnforcementException_new_String_Coordinate(msg *java.String, pt *Geom_Coordinate) *Triangulate_ConstraintEnforcementException {
+func Triangulate_ConstraintEnforcementException_new_String_Coordinate(msg *javaruntime.String, pt *Geom_Coordinate) *Triangulate_ConstraintEnforcementException {
 	this := &Triangulate_ConstraintEnforcementException{}
 	this.JSetSelf(this)
 	this.Triangulate_ConstraintEnforcementException_init_String_Coordinate(msg, pt)
 	return this
 }
-func (this *Triangulate_ConstraintEnforcementException) Triangulate_ConstraintEnforcementException_init_String_Coordinate(msg *java.String, pt *Geom_Coordinate) {
+func (this *Triangulate_ConstraintEnforcementException) Triangulate_ConstraintEnforcementException_init_String_Coordinate(msg *javaruntime.String, pt *Geom_Coordinate) {
 	this.pt = nil
 	this.RuntimeException.RuntimeException_init_String(Triangulate_ConstraintEnforcementException_msgWithCoord(msg, pt))
 	this.pt = Geom_Coordinate_new_Coordinate(pt)
 }
-func Triangulate_ConstraintEnforcementException_msgWithCoord(msg *java.String, pt *Geom_Coordinate) *java.String {
+func Triangulate_ConstraintEnforcementException_msgWithCoord(msg *javaruntime.String, pt *Geom_Coordinate) *javaruntime.String {
 	if pt != nil {
-		return java.Concat(msg, jlit_106, Io_WKTWriter_toPoint(pt), jlit_107)
+		return javaruntime.Concat(msg, jlit_106, Io_WKTWriter_toPoint(pt), jlit_107)
 	}
 	return msg
 }

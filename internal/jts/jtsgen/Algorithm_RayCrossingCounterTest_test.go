@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -48,22 +48,22 @@ func Algorithm_RayCrossingCounterTest_downcast(p *Testjts_GeometryTestCase) *Alg
 		return nil
 	}
 	if p.jkind_ < 203 || p.jkind_ > 203 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.algorithm.RayCrossingCounterTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.algorithm.RayCrossingCounterTest"))
 	}
 	return (*Algorithm_RayCrossingCounterTest)(unsafe.Pointer(p))
 }
-func Algorithm_RayCrossingCounterTest_new(name *java.String) *Algorithm_RayCrossingCounterTest {
+func Algorithm_RayCrossingCounterTest_new(name *javaruntime.String) *Algorithm_RayCrossingCounterTest {
 	this := &Algorithm_RayCrossingCounterTest{}
 	this.jkind_ = 203
 	this.JSetSelf(this)
 	this.Algorithm_RayCrossingCounterTest_init(name)
 	return this
 }
-func (this *Algorithm_RayCrossingCounterTest) Algorithm_RayCrossingCounterTest_init(name *java.String) {
+func (this *Algorithm_RayCrossingCounterTest) Algorithm_RayCrossingCounterTest_init(name *javaruntime.String) {
 	this.reader = Io_WKTReader_new()
 	this.Algorithm_AbstractPointInRingTest.Algorithm_AbstractPointInRingTest_init(name)
 }
-func (this *Algorithm_RayCrossingCounterTest) RunPtInRing_int_Coordinate_String_impl(expectedLoc int32, pt *Geom_Coordinate, wkt *java.String) {
+func (this *Algorithm_RayCrossingCounterTest) RunPtInRing_int_Coordinate_String_impl(expectedLoc int32, pt *Geom_Coordinate, wkt *javaruntime.String) {
 	var geom *Geom_Geometry = this.reader.Read_String(wkt)
 	junit.TestCase_assertEquals_int_int(expectedLoc, Algorithm_RayCrossingCounter_locatePointInRing_Coordinate_CoordinateArr(pt, geom.GetCoordinates()))
 }

@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -14,7 +14,7 @@ type OperationValid_IsSimpleOp struct {
 	isClosedEndpointsInInterior bool
 	isFindAllLocations          bool
 	isSimple                    bool
-	nonSimplePts                java.List
+	nonSimplePts                javaruntime.List
 }
 
 func (this *OperationValid_IsSimpleOp) JClass_OperationValid_IsSimpleOp() *OperationValid_IsSimpleOp {
@@ -70,8 +70,8 @@ func OperationValid_IsSimpleOp_getNonSimpleLocation(geom *Geom_Geometry) *Geom_C
 	var op *OperationValid_IsSimpleOp = OperationValid_IsSimpleOp_new_Geometry(geom)
 	return op.GetNonSimpleLocation()
 }
-func OperationValid_IsSimpleOp_extractSegmentStrings(geom *Geom_Geometry) java.List {
-	var segStrings java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+func OperationValid_IsSimpleOp_extractSegmentStrings(geom *Geom_Geometry) javaruntime.List {
+	var segStrings javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	{
 		var i int32 = int32(0)
 		for ; i < geom.GetNumGeometries(); i++ {
@@ -101,7 +101,7 @@ func (this *OperationValid_IsSimpleOp) GetNonSimpleLocation() *Geom_Coordinate {
 	}
 	return Geom_Coordinate_fromAny(this.nonSimplePts.Get_int(int32(0)))
 }
-func (this *OperationValid_IsSimpleOp) GetNonSimpleLocations() java.List {
+func (this *OperationValid_IsSimpleOp) GetNonSimpleLocations() javaruntime.List {
 	this.compute()
 	return this.nonSimplePts
 }
@@ -109,7 +109,7 @@ func (this *OperationValid_IsSimpleOp) compute() {
 	if this.nonSimplePts != nil {
 		return
 	}
-	this.nonSimplePts = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	this.nonSimplePts = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	this.isSimple = this.computeSimple_Geometry(this.inputGeom)
 }
 func (this *OperationValid_IsSimpleOp) computeSimple_Geometry(geom *Geom_Geometry) bool {
@@ -128,7 +128,7 @@ func (this *OperationValid_IsSimpleOp) computeSimple_Geometry(geom *Geom_Geometr
 	if Geom_MultiPoint_isKind((*Geom_Geometry)(unsafe.Pointer(geom))) {
 		return this.isSimpleMultiPoint_MultiPoint(Geom_MultiPoint_downcast((*Geom_Geometry)(unsafe.Pointer(geom))))
 	}
-	if java.InstanceOf[Geom_Polygonal](Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(geom)))) {
+	if javaruntime.InstanceOf[Geom_Polygonal](Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(geom)))) {
 		return this.isSimplePolygonal_Geometry(geom)
 	}
 	if Geom_GeometryCollection_isKind((*Geom_Geometry)(unsafe.Pointer(geom))) {
@@ -141,7 +141,7 @@ func (this *OperationValid_IsSimpleOp) isSimpleMultiPoint_MultiPoint(mp *Geom_Mu
 		return true
 	}
 	var isSimple bool = true
-	var points java.Set = java.AnyTo[java.Set](java.Ref(java.HashSet_new()))
+	var points javaruntime.Set = javaruntime.AnyTo[javaruntime.Set](javaruntime.Ref(javaruntime.HashSet_new()))
 	{
 		var i int32 = int32(0)
 		for ; i < mp.GetNumGeometries_impl(); i++ {
@@ -165,7 +165,7 @@ func (this *OperationValid_IsSimpleOp) isSimpleMultiPoint_MultiPoint(mp *Geom_Mu
 }
 func (this *OperationValid_IsSimpleOp) isSimplePolygonal_Geometry(geom *Geom_Geometry) bool {
 	var isSimple bool = true
-	var rings java.List = GeomUtil_LinearComponentExtracter_getLines_Geometry(geom)
+	var rings javaruntime.List = GeomUtil_LinearComponentExtracter_getLines_Geometry(geom)
 	for jt0 := rings.Iterator(); jt0.HasNext(); {
 		var ring *Geom_Geometry = Geom_Geometry_fromAny(jt0.Next())
 		if !this.isSimpleLinearGeometry_Geometry(ring) {
@@ -197,11 +197,11 @@ func (this *OperationValid_IsSimpleOp) isSimpleLinearGeometry_Geometry(geom *Geo
 	if geom.IsEmpty() {
 		return true
 	}
-	var segStrings java.List = OperationValid_IsSimpleOp_extractSegmentStrings(geom)
+	var segStrings javaruntime.List = OperationValid_IsSimpleOp_extractSegmentStrings(geom)
 	var segInt *OperationValid_IsSimpleOp_NonSimpleIntersectionFinder = OperationValid_IsSimpleOp_NonSimpleIntersectionFinder_new(this.isClosedEndpointsInInterior, this.isFindAllLocations, this.nonSimplePts)
 	var noder *Noding_MCIndexNoder = Noding_MCIndexNoder_new()
-	noder.SetSegmentIntersector_SegmentIntersector(java.AnyTo[Noding_SegmentIntersector](java.Ref(segInt)))
-	noder.ComputeNodes_Collection_impl(java.AnyTo[java.Collection](segStrings))
+	noder.SetSegmentIntersector_SegmentIntersector(javaruntime.AnyTo[Noding_SegmentIntersector](javaruntime.Ref(segInt)))
+	noder.ComputeNodes_Collection_impl(javaruntime.AnyTo[javaruntime.Collection](segStrings))
 	if segInt.HasIntersection() {
 		return false
 	}
@@ -214,7 +214,7 @@ type OperationValid_IsSimpleOp_NonSimpleIntersectionFinder struct {
 	isClosedEndpointsInInterior bool
 	isFindAll                   bool
 	li                          *Algorithm_LineIntersector
-	intersectionPts             java.List
+	intersectionPts             javaruntime.List
 }
 
 func (this *OperationValid_IsSimpleOp_NonSimpleIntersectionFinder) JClass_OperationValid_IsSimpleOp_NonSimpleIntersectionFinder() *OperationValid_IsSimpleOp_NonSimpleIntersectionFinder {
@@ -244,12 +244,12 @@ func OperationValid_IsSimpleOp_NonSimpleIntersectionFinder_isInstance(o any) boo
 	})
 	return ok
 }
-func OperationValid_IsSimpleOp_NonSimpleIntersectionFinder_new(isClosedEndpointsInInterior bool, isFindAll bool, intersectionPts java.List) *OperationValid_IsSimpleOp_NonSimpleIntersectionFinder {
+func OperationValid_IsSimpleOp_NonSimpleIntersectionFinder_new(isClosedEndpointsInInterior bool, isFindAll bool, intersectionPts javaruntime.List) *OperationValid_IsSimpleOp_NonSimpleIntersectionFinder {
 	this := &OperationValid_IsSimpleOp_NonSimpleIntersectionFinder{}
 	this.OperationValid_IsSimpleOp_NonSimpleIntersectionFinder_init(isClosedEndpointsInInterior, isFindAll, intersectionPts)
 	return this
 }
-func (this *OperationValid_IsSimpleOp_NonSimpleIntersectionFinder) OperationValid_IsSimpleOp_NonSimpleIntersectionFinder_init(isClosedEndpointsInInterior bool, isFindAll bool, intersectionPts java.List) {
+func (this *OperationValid_IsSimpleOp_NonSimpleIntersectionFinder) OperationValid_IsSimpleOp_NonSimpleIntersectionFinder_init(isClosedEndpointsInInterior bool, isFindAll bool, intersectionPts javaruntime.List) {
 	this.li = (*Algorithm_LineIntersector)(unsafe.Pointer(Algorithm_RobustLineIntersector_new()))
 
 	this.isClosedEndpointsInInterior = isClosedEndpointsInInterior
@@ -307,7 +307,7 @@ func (this *OperationValid_IsSimpleOp_NonSimpleIntersectionFinder) findIntersect
 		return true
 	}
 	var isSameSegString bool = (ss0 == ss1)
-	var isAdjacentSegment bool = (isSameSegString && (java.Math_abs_int((segIndex1 - segIndex0)) <= int32(1)))
+	var isAdjacentSegment bool = (isSameSegString && (javaruntime.Math_abs_int((segIndex1 - segIndex0)) <= int32(1)))
 	if isAdjacentSegment {
 		return false
 	}

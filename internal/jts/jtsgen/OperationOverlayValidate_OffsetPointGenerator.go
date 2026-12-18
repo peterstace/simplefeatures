@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -57,11 +57,11 @@ func (this *OperationOverlayValidate_OffsetPointGenerator) SetSidesToGenerate_bo
 	this.doLeft = doLeft
 	this.doRight = doRight
 }
-func (this *OperationOverlayValidate_OffsetPointGenerator) GetPoints_double(offsetDistance float64) java.List {
-	var offsetPts java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
-	var lines java.List = GeomUtil_LinearComponentExtracter_getLines_Geometry(this.g)
+func (this *OperationOverlayValidate_OffsetPointGenerator) GetPoints_double(offsetDistance float64) javaruntime.List {
+	var offsetPts javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
+	var lines javaruntime.List = GeomUtil_LinearComponentExtracter_getLines_Geometry(this.g)
 	{
-		var i java.Iterator = lines.Iterator()
+		var i javaruntime.Iterator = lines.Iterator()
 		for i.HasNext() {
 			var line *Geom_LineString = Geom_LineString_fromAny(i.Next())
 			this.extractPoints_LineString_double_List(line, offsetDistance, offsetPts)
@@ -69,7 +69,7 @@ func (this *OperationOverlayValidate_OffsetPointGenerator) GetPoints_double(offs
 	}
 	return offsetPts
 }
-func (this *OperationOverlayValidate_OffsetPointGenerator) extractPoints_LineString_double_List(line *Geom_LineString, offsetDistance float64, offsetPts java.List) {
+func (this *OperationOverlayValidate_OffsetPointGenerator) extractPoints_LineString_double_List(line *Geom_LineString, offsetDistance float64, offsetPts javaruntime.List) {
 	var pts []*Geom_Coordinate = line.GetCoordinates_impl()
 	{
 		var i int32 = int32(0)
@@ -78,7 +78,7 @@ func (this *OperationOverlayValidate_OffsetPointGenerator) extractPoints_LineStr
 		}
 	}
 }
-func (this *OperationOverlayValidate_OffsetPointGenerator) computeOffsetPoints_Coordinate_Coordinate_double_List(p0 *Geom_Coordinate, p1 *Geom_Coordinate, offsetDistance float64, offsetPts java.List) {
+func (this *OperationOverlayValidate_OffsetPointGenerator) computeOffsetPoints_Coordinate_Coordinate_double_List(p0 *Geom_Coordinate, p1 *Geom_Coordinate, offsetDistance float64, offsetPts javaruntime.List) {
 	var dx float64 = (p1.x - p0.x)
 	var dy float64 = (p1.y - p0.y)
 	var len_ float64 = Math_MathUtil_hypot(dx, dy)

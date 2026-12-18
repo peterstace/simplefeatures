@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -47,21 +47,21 @@ func OperationBuffer_VariableBufferTest_downcast(p *Testjts_GeometryTestCase) *O
 		return nil
 	}
 	if p.jkind_ < 260 || p.jkind_ > 260 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.buffer.VariableBufferTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.buffer.VariableBufferTest"))
 	}
 	return (*OperationBuffer_VariableBufferTest)(unsafe.Pointer(p))
 }
 
 const OperationBuffer_VariableBufferTest_DEFAULT_TOLERANCE float64 = float64(0.01)
 
-func OperationBuffer_VariableBufferTest_new(name *java.String) *OperationBuffer_VariableBufferTest {
+func OperationBuffer_VariableBufferTest_new(name *javaruntime.String) *OperationBuffer_VariableBufferTest {
 	this := &OperationBuffer_VariableBufferTest{}
 	this.jkind_ = 260
 	this.JSetSelf(this)
 	this.OperationBuffer_VariableBufferTest_init(name)
 	return this
 }
-func (this *OperationBuffer_VariableBufferTest) OperationBuffer_VariableBufferTest_init(name *java.String) {
+func (this *OperationBuffer_VariableBufferTest) OperationBuffer_VariableBufferTest_init(name *javaruntime.String) {
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *OperationBuffer_VariableBufferTest) TestZeroWidth() {
@@ -100,17 +100,17 @@ func (this *OperationBuffer_VariableBufferTest) TestNoReverseSpike() {
 func (this *OperationBuffer_VariableBufferTest) TestNoShortCapSegments() {
 	this.checkBuffer_String_doubleArr_String(jlit_3475, []float64{float64(int32(5)), float64(int32(9))}, jlit_3476)
 }
-func (this *OperationBuffer_VariableBufferTest) checkBuffer_String_double_double_String(wkt *java.String, startDist float64, endDist float64, wktExpected *java.String) {
+func (this *OperationBuffer_VariableBufferTest) checkBuffer_String_double_double_String(wkt *javaruntime.String, startDist float64, endDist float64, wktExpected *javaruntime.String) {
 	var geom *Geom_Geometry = this.Read_String(wkt)
 	var result *Geom_Geometry = OperationBuffer_VariableBuffer_buffer_Geometry_double_double(geom, startDist, endDist)
 	this.checkBuffer_Geometry_String(result, wktExpected)
 }
-func (this *OperationBuffer_VariableBufferTest) checkBuffer_String_doubleArr_String(wkt *java.String, dist []float64, wktExpected *java.String) {
+func (this *OperationBuffer_VariableBufferTest) checkBuffer_String_doubleArr_String(wkt *javaruntime.String, dist []float64, wktExpected *javaruntime.String) {
 	var geom *Geom_Geometry = this.Read_String(wkt)
 	var result *Geom_Geometry = OperationBuffer_VariableBuffer_buffer_Geometry_doubleArr(geom, dist)
 	this.checkBuffer_Geometry_String(result, wktExpected)
 }
-func (this *OperationBuffer_VariableBufferTest) checkBuffer_Geometry_String(actual *Geom_Geometry, wktExpected *java.String) {
+func (this *OperationBuffer_VariableBufferTest) checkBuffer_Geometry_String(actual *Geom_Geometry, wktExpected *javaruntime.String) {
 	var expected *Geom_Geometry = this.Read_String(wktExpected)
 	this.CheckEqual_Geometry_Geometry_double(expected, actual, float64(0.01))
 }

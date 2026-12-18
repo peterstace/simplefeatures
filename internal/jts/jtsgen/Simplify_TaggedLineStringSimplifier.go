@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -187,9 +187,9 @@ func (this *Simplify_TaggedLineStringSimplifier) isCollinear_Coordinate_LineSegm
 	return (int32(0) == seg.OrientationIndex_Coordinate(pt))
 }
 func (this *Simplify_TaggedLineStringSimplifier) hasOutputIntersection_LineSegment(flatSeg *Geom_LineSegment) bool {
-	var querySegs java.List = this.outputIndex.Query_LineSegment(flatSeg)
+	var querySegs javaruntime.List = this.outputIndex.Query_LineSegment(flatSeg)
 	{
-		var i java.Iterator = querySegs.Iterator()
+		var i javaruntime.Iterator = querySegs.Iterator()
 		for i.HasNext() {
 			var querySeg *Geom_LineSegment = Geom_LineSegment_fromAny(i.Next())
 			if this.hasInvalidIntersection_LineSegment_LineSegment(querySeg, flatSeg) {
@@ -203,9 +203,9 @@ func (this *Simplify_TaggedLineStringSimplifier) hasInputIntersection_LineSegmen
 	return this.hasInputIntersection_TaggedLineString_int_int_LineSegment(nil, int32(-1), int32(-1), flatSeg)
 }
 func (this *Simplify_TaggedLineStringSimplifier) hasInputIntersection_TaggedLineString_int_int_LineSegment(line *Simplify_TaggedLineString, excludeStart int32, excludeEnd int32, flatSeg *Geom_LineSegment) bool {
-	var querySegs java.List = this.inputIndex.Query_LineSegment(flatSeg)
+	var querySegs javaruntime.List = this.inputIndex.Query_LineSegment(flatSeg)
 	{
-		var i java.Iterator = querySegs.Iterator()
+		var i javaruntime.Iterator = querySegs.Iterator()
 		for i.HasNext() {
 			var querySeg *Simplify_TaggedLineSegment = Simplify_TaggedLineSegment_fromAny(i.Next())
 			if this.hasInvalidIntersection_LineSegment_LineSegment((*Geom_LineSegment)(unsafe.Pointer(querySeg)), flatSeg) {

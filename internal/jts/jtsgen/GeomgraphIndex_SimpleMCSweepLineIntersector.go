@@ -3,14 +3,14 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
 // org.locationtech.jts.geomgraph.index.SimpleMCSweepLineIntersector
 type GeomgraphIndex_SimpleMCSweepLineIntersector struct {
 	GeomgraphIndex_EdgeSetIntersector
-	events    java.List
+	events    javaruntime.List
 	nOverlaps int32
 }
 
@@ -48,7 +48,7 @@ func GeomgraphIndex_SimpleMCSweepLineIntersector_downcast(p *GeomgraphIndex_Edge
 		return nil
 	}
 	if p.jkind_ < 90 || p.jkind_ > 90 {
-		panic(java.ClassCastError(GeomgraphIndex_EdgeSetIntersector_toAny(p), "org.locationtech.jts.geomgraph.index.SimpleMCSweepLineIntersector"))
+		panic(javaruntime.ClassCastError(GeomgraphIndex_EdgeSetIntersector_toAny(p), "org.locationtech.jts.geomgraph.index.SimpleMCSweepLineIntersector"))
 	}
 	return (*GeomgraphIndex_SimpleMCSweepLineIntersector)(unsafe.Pointer(p))
 }
@@ -59,10 +59,10 @@ func GeomgraphIndex_SimpleMCSweepLineIntersector_new() *GeomgraphIndex_SimpleMCS
 	return this
 }
 func (this *GeomgraphIndex_SimpleMCSweepLineIntersector) GeomgraphIndex_SimpleMCSweepLineIntersector_init() {
-	this.events = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	this.events = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	this.GeomgraphIndex_EdgeSetIntersector.GeomgraphIndex_EdgeSetIntersector_init()
 }
-func (this *GeomgraphIndex_SimpleMCSweepLineIntersector) ComputeIntersections_List_SegmentIntersector_boolean_impl(edges java.List, si *GeomgraphIndex_SegmentIntersector, testAllSegments bool) {
+func (this *GeomgraphIndex_SimpleMCSweepLineIntersector) ComputeIntersections_List_SegmentIntersector_boolean_impl(edges javaruntime.List, si *GeomgraphIndex_SegmentIntersector, testAllSegments bool) {
 	if testAllSegments {
 		this.addEdges_List_Object(edges, nil)
 	} else {
@@ -70,23 +70,23 @@ func (this *GeomgraphIndex_SimpleMCSweepLineIntersector) ComputeIntersections_Li
 	}
 	this.computeIntersections_SegmentIntersector(si)
 }
-func (this *GeomgraphIndex_SimpleMCSweepLineIntersector) ComputeIntersections_List_List_SegmentIntersector_impl(edges0 java.List, edges1 java.List, si *GeomgraphIndex_SegmentIntersector) {
+func (this *GeomgraphIndex_SimpleMCSweepLineIntersector) ComputeIntersections_List_List_SegmentIntersector_impl(edges0 javaruntime.List, edges1 javaruntime.List, si *GeomgraphIndex_SegmentIntersector) {
 	this.addEdges_List_Object(edges0, edges0)
 	this.addEdges_List_Object(edges1, edges1)
 	this.computeIntersections_SegmentIntersector(si)
 }
-func (this *GeomgraphIndex_SimpleMCSweepLineIntersector) addEdges_List(edges java.List) {
+func (this *GeomgraphIndex_SimpleMCSweepLineIntersector) addEdges_List(edges javaruntime.List) {
 	{
-		var i java.Iterator = edges.Iterator()
+		var i javaruntime.Iterator = edges.Iterator()
 		for i.HasNext() {
 			var edge *Geomgraph_Edge = Geomgraph_Edge_fromAny(i.Next())
 			this.addEdge_Edge_Object(edge, Geomgraph_GraphComponent_toAny((*Geomgraph_GraphComponent)(unsafe.Pointer(edge))))
 		}
 	}
 }
-func (this *GeomgraphIndex_SimpleMCSweepLineIntersector) addEdges_List_Object(edges java.List, edgeSet any) {
+func (this *GeomgraphIndex_SimpleMCSweepLineIntersector) addEdges_List_Object(edges javaruntime.List, edgeSet any) {
 	{
-		var i java.Iterator = edges.Iterator()
+		var i javaruntime.Iterator = edges.Iterator()
 		for i.HasNext() {
 			var edge *Geomgraph_Edge = Geomgraph_Edge_fromAny(i.Next())
 			this.addEdge_Edge_Object(edge, edgeSet)
@@ -100,14 +100,14 @@ func (this *GeomgraphIndex_SimpleMCSweepLineIntersector) addEdge_Edge_Object(edg
 		var i int32 = int32(0)
 		for ; i < (int32(len(startIndex)) - int32(1)); i++ {
 			var mc *GeomgraphIndex_MonotoneChain = GeomgraphIndex_MonotoneChain_new(mce, i)
-			var insertEvent *GeomgraphIndex_SweepLineEvent = GeomgraphIndex_SweepLineEvent_new_Object_double_Object(edgeSet, mce.GetMinX_int(i), java.Ref(mc))
-			this.events.Add_Object(java.Ref(insertEvent))
-			this.events.Add_Object(java.Ref(GeomgraphIndex_SweepLineEvent_new_double_SweepLineEvent(mce.GetMaxX_int(i), insertEvent)))
+			var insertEvent *GeomgraphIndex_SweepLineEvent = GeomgraphIndex_SweepLineEvent_new_Object_double_Object(edgeSet, mce.GetMinX_int(i), javaruntime.Ref(mc))
+			this.events.Add_Object(javaruntime.Ref(insertEvent))
+			this.events.Add_Object(javaruntime.Ref(GeomgraphIndex_SweepLineEvent_new_double_SweepLineEvent(mce.GetMaxX_int(i), insertEvent)))
 		}
 	}
 }
 func (this *GeomgraphIndex_SimpleMCSweepLineIntersector) prepareEvents() {
-	java.Collections_sort_List(this.events)
+	javaruntime.Collections_sort_List(this.events)
 	{
 		var i int32 = int32(0)
 		for ; i < this.events.Size(); i++ {

@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -54,18 +54,18 @@ func (this *Simplify_PolygonHullSimplifier) Simplify_PolygonHullSimplifier_init(
 	this.inputGeom = inputGeom
 	this.geomFactory = inputGeom.GetFactory()
 	this.isOuter = isOuter
-	if !(java.InstanceOf[Geom_Polygonal](Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(inputGeom))))) {
-		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_412)))
+	if !(javaruntime.InstanceOf[Geom_Polygonal](Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(inputGeom))))) {
+		panic(javaruntime.Ref(javaruntime.IllegalArgumentException_new_String(jlit_412)))
 	}
 }
 func Simplify_PolygonHullSimplifier_hull(geom *Geom_Geometry, isOuter bool, vertexNumFraction float64) *Geom_Geometry {
 	var hull *Simplify_PolygonHullSimplifier = Simplify_PolygonHullSimplifier_new(geom, isOuter)
-	hull.SetVertexNumFraction_double(java.Math_abs_double(vertexNumFraction))
+	hull.SetVertexNumFraction_double(javaruntime.Math_abs_double(vertexNumFraction))
 	return hull.GetResult()
 }
 func Simplify_PolygonHullSimplifier_hullByAreaDelta(geom *Geom_Geometry, isOuter bool, areaDeltaRatio float64) *Geom_Geometry {
 	var hull *Simplify_PolygonHullSimplifier = Simplify_PolygonHullSimplifier_new(geom, isOuter)
-	hull.SetAreaDeltaRatio_double(java.Math_abs_double(areaDeltaRatio))
+	hull.SetAreaDeltaRatio_double(javaruntime.Math_abs_double(areaDeltaRatio))
 	return hull.GetResult()
 }
 func (this *Simplify_PolygonHullSimplifier) SetVertexNumFraction_double(vertexNumFraction float64) {
@@ -91,21 +91,23 @@ func (this *Simplify_PolygonHullSimplifier) GetResult() *Geom_Geometry {
 			return (*Geom_Geometry)(unsafe.Pointer(this.computePolygon_Polygon(Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(this.inputGeom))))))
 		}
 	}
-	panic(java.Ref(java.IllegalArgumentException_new_String(jlit_413)))
+	panic(javaruntime.Ref(javaruntime.IllegalArgumentException_new_String(jlit_413)))
 }
 func (this *Simplify_PolygonHullSimplifier) computeMultiPolygonAll_MultiPolygon(multiPoly *Geom_MultiPolygon) *Geom_Geometry {
 	var hullIndex *Simplify_RingHullIndex = Simplify_RingHullIndex_new()
 	var nPoly int32 = multiPoly.GetNumGeometries_impl()
-	var polyHulls []java.List = java.MapSlice(make([]*java.ArrayList, nPoly), func(x *java.ArrayList) java.List { return java.AnyTo[java.List](java.Ref(x)) })
+	var polyHulls []javaruntime.List = javaruntime.MapSlice(make([]*javaruntime.ArrayList, nPoly), func(x *javaruntime.ArrayList) javaruntime.List {
+		return javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(x))
+	})
 	{
 		var i int32 = int32(0)
 		for ; i < multiPoly.GetNumGeometries_impl(); i++ {
 			var poly *Geom_Polygon = Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(multiPoly.GetGeometryN_int_impl(i))))
-			var ringHulls java.List = this.initPolygon_Polygon_RingHullIndex(poly, hullIndex)
+			var ringHulls javaruntime.List = this.initPolygon_Polygon_RingHullIndex(poly, hullIndex)
 			polyHulls[i] = ringHulls
 		}
 	}
-	var polys java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	var polys javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	{
 		var i int32 = int32(0)
 		for ; i < multiPoly.GetNumGeometries_impl(); i++ {
@@ -114,10 +116,10 @@ func (this *Simplify_PolygonHullSimplifier) computeMultiPolygonAll_MultiPolygon(
 			polys.Add_Object(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(hull))))
 		}
 	}
-	return (*Geom_Geometry)(unsafe.Pointer(this.geomFactory.CreateMultiPolygon_PolygonArr(Geom_GeometryFactory_toPolygonArray(java.AnyTo[java.Collection](polys)))))
+	return (*Geom_Geometry)(unsafe.Pointer(this.geomFactory.CreateMultiPolygon_PolygonArr(Geom_GeometryFactory_toPolygonArray(javaruntime.AnyTo[javaruntime.Collection](polys)))))
 }
 func (this *Simplify_PolygonHullSimplifier) computeMultiPolygonEach_MultiPolygon(multiPoly *Geom_MultiPolygon) *Geom_Geometry {
-	var polys java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	var polys javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	{
 		var i int32 = int32(0)
 		for ; i < multiPoly.GetNumGeometries_impl(); i++ {
@@ -126,7 +128,7 @@ func (this *Simplify_PolygonHullSimplifier) computeMultiPolygonEach_MultiPolygon
 			polys.Add_Object(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(hull))))
 		}
 	}
-	return (*Geom_Geometry)(unsafe.Pointer(this.geomFactory.CreateMultiPolygon_PolygonArr(Geom_GeometryFactory_toPolygonArray(java.AnyTo[java.Collection](polys)))))
+	return (*Geom_Geometry)(unsafe.Pointer(this.geomFactory.CreateMultiPolygon_PolygonArr(Geom_GeometryFactory_toPolygonArray(javaruntime.AnyTo[javaruntime.Collection](polys)))))
 }
 func (this *Simplify_PolygonHullSimplifier) computePolygon_Polygon(poly *Geom_Polygon) *Geom_Polygon {
 	var hullIndex *Simplify_RingHullIndex = nil
@@ -134,12 +136,12 @@ func (this *Simplify_PolygonHullSimplifier) computePolygon_Polygon(poly *Geom_Po
 	if isOverlapPossible {
 		hullIndex = Simplify_RingHullIndex_new()
 	}
-	var hulls java.List = this.initPolygon_Polygon_RingHullIndex(poly, hullIndex)
+	var hulls javaruntime.List = this.initPolygon_Polygon_RingHullIndex(poly, hullIndex)
 	var hull *Geom_Polygon = this.polygonHull_Polygon_List_RingHullIndex(poly, hulls, hullIndex)
 	return hull
 }
-func (this *Simplify_PolygonHullSimplifier) initPolygon_Polygon_RingHullIndex(poly *Geom_Polygon, hullIndex *Simplify_RingHullIndex) java.List {
-	var hulls java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+func (this *Simplify_PolygonHullSimplifier) initPolygon_Polygon_RingHullIndex(poly *Geom_Polygon, hullIndex *Simplify_RingHullIndex) javaruntime.List {
+	var hulls javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	if poly.IsEmpty_impl() {
 		return hulls
 	}
@@ -147,11 +149,11 @@ func (this *Simplify_PolygonHullSimplifier) initPolygon_Polygon_RingHullIndex(po
 	if this.areaDeltaRatio >= float64(int32(0)) {
 		areaTotal = this.ringArea_Polygon(poly)
 	}
-	hulls.Add_Object(java.Ref(this.createRingHull_LinearRing_boolean_double_RingHullIndex(poly.GetExteriorRing(), this.isOuter, areaTotal, hullIndex)))
+	hulls.Add_Object(javaruntime.Ref(this.createRingHull_LinearRing_boolean_double_RingHullIndex(poly.GetExteriorRing(), this.isOuter, areaTotal, hullIndex)))
 	{
 		var i int32 = int32(0)
 		for ; i < poly.GetNumInteriorRing(); i++ {
-			hulls.Add_Object(java.Ref(this.createRingHull_LinearRing_boolean_double_RingHullIndex(poly.GetInteriorRingN_int(i), (!this.isOuter), areaTotal, hullIndex)))
+			hulls.Add_Object(javaruntime.Ref(this.createRingHull_LinearRing_boolean_double_RingHullIndex(poly.GetInteriorRingN_int(i), (!this.isOuter), areaTotal, hullIndex)))
 		}
 	}
 	return hulls
@@ -169,7 +171,7 @@ func (this *Simplify_PolygonHullSimplifier) ringArea_Polygon(poly *Geom_Polygon)
 func (this *Simplify_PolygonHullSimplifier) createRingHull_LinearRing_boolean_double_RingHullIndex(ring *Geom_LinearRing, isOuter bool, areaTotal float64, hullIndex *Simplify_RingHullIndex) *Simplify_RingHull {
 	var ringHull *Simplify_RingHull = Simplify_RingHull_new(ring, isOuter)
 	if this.vertexNumFraction >= float64(int32(0)) {
-		var targetVertexCount int32 = java.F2I(java.Math_ceil(float64(this.vertexNumFraction * float64((ring.GetNumPoints_impl() - int32(1))))))
+		var targetVertexCount int32 = javaruntime.F2I(javaruntime.Math_ceil(float64(this.vertexNumFraction * float64((ring.GetNumPoints_impl() - int32(1))))))
 		ringHull.SetMinVertexNum_int(targetVertexCount)
 	} else {
 		if this.areaDeltaRatio >= float64(int32(0)) {
@@ -184,20 +186,20 @@ func (this *Simplify_PolygonHullSimplifier) createRingHull_LinearRing_boolean_do
 	}
 	return ringHull
 }
-func (this *Simplify_PolygonHullSimplifier) polygonHull_Polygon_List_RingHullIndex(poly *Geom_Polygon, ringHulls java.List, hullIndex *Simplify_RingHullIndex) *Geom_Polygon {
+func (this *Simplify_PolygonHullSimplifier) polygonHull_Polygon_List_RingHullIndex(poly *Geom_Polygon, ringHulls javaruntime.List, hullIndex *Simplify_RingHullIndex) *Geom_Polygon {
 	if poly.IsEmpty_impl() {
 		return this.geomFactory.CreatePolygon()
 	}
 	var ringIndex int32 = int32(0)
-	var shellHull *Geom_LinearRing = Simplify_RingHull_fromAny(ringHulls.Get_int(java.PostInc(&ringIndex))).GetHull_RingHullIndex(hullIndex)
-	var holeHulls java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	var shellHull *Geom_LinearRing = Simplify_RingHull_fromAny(ringHulls.Get_int(javaruntime.PostInc(&ringIndex))).GetHull_RingHullIndex(hullIndex)
+	var holeHulls javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	{
 		var i int32 = int32(0)
 		for ; i < poly.GetNumInteriorRing(); i++ {
-			var hull *Geom_LinearRing = Simplify_RingHull_fromAny(ringHulls.Get_int(java.PostInc(&ringIndex))).GetHull_RingHullIndex(hullIndex)
+			var hull *Geom_LinearRing = Simplify_RingHull_fromAny(ringHulls.Get_int(javaruntime.PostInc(&ringIndex))).GetHull_RingHullIndex(hullIndex)
 			holeHulls.Add_Object(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(hull))))
 		}
 	}
-	var resultHoles []*Geom_LinearRing = Geom_GeometryFactory_toLinearRingArray(java.AnyTo[java.Collection](holeHulls))
+	var resultHoles []*Geom_LinearRing = Geom_GeometryFactory_toLinearRingArray(javaruntime.AnyTo[javaruntime.Collection](holeHulls))
 	return this.geomFactory.CreatePolygon_LinearRing_LinearRingArr(shellHull, resultHoles)
 }

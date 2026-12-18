@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"sync/atomic"
 	"unsafe"
 )
@@ -48,7 +48,7 @@ func Geomgraph_GraphComponent_downcast(p *Geomgraph_GraphComponent) *Geomgraph_G
 		return nil
 	}
 	if p.jkind_ < 103 || p.jkind_ > 106 {
-		panic(java.ClassCastError(Geomgraph_GraphComponent_toAny(p), "org.locationtech.jts.geomgraph.GraphComponent"))
+		panic(javaruntime.ClassCastError(Geomgraph_GraphComponent_toAny(p), "org.locationtech.jts.geomgraph.GraphComponent"))
 	}
 	return (*Geomgraph_GraphComponent)(unsafe.Pointer(p))
 }
@@ -126,7 +126,7 @@ func (this *Geomgraph_GraphComponent) ComputeIM_IntersectionMatrix(a0 *Geom_Inte
 		(*OperationRelate_RelateNode)(unsafe.Pointer(this)).ComputeIM_IntersectionMatrix_impl(a0)
 		return
 	}
-	panic(java.AbstractMethodError("org.locationtech.jts.geomgraph.GraphComponent.ComputeIM_IntersectionMatrix"))
+	panic(javaruntime.AbstractMethodError("org.locationtech.jts.geomgraph.GraphComponent.ComputeIM_IntersectionMatrix"))
 }
 func (this *Geomgraph_GraphComponent) Equals_Object(a0 any) bool {
 	switch this.jkind_ {
@@ -142,7 +142,7 @@ func (this *Geomgraph_GraphComponent) GetCoordinate() *Geom_Coordinate {
 	case 105, 106:
 		return (*Geomgraph_Node)(unsafe.Pointer(this)).GetCoordinate_impl()
 	}
-	panic(java.AbstractMethodError("org.locationtech.jts.geomgraph.GraphComponent.GetCoordinate"))
+	panic(javaruntime.AbstractMethodError("org.locationtech.jts.geomgraph.GraphComponent.GetCoordinate"))
 }
 func (this *Geomgraph_GraphComponent) HashCode() int32 {
 	switch this.jkind_ {
@@ -158,9 +158,9 @@ func (this *Geomgraph_GraphComponent) IsIsolated() bool {
 	case 105, 106:
 		return (*Geomgraph_Node)(unsafe.Pointer(this)).IsIsolated_impl()
 	}
-	panic(java.AbstractMethodError("org.locationtech.jts.geomgraph.GraphComponent.IsIsolated"))
+	panic(javaruntime.AbstractMethodError("org.locationtech.jts.geomgraph.GraphComponent.IsIsolated"))
 }
-func (this *Geomgraph_GraphComponent) ToString() *java.String {
+func (this *Geomgraph_GraphComponent) ToString() *javaruntime.String {
 	switch this.jkind_ {
 	case 104:
 		return (*Geomgraph_Edge)(unsafe.Pointer(this)).ToString_impl()
@@ -170,11 +170,11 @@ func (this *Geomgraph_GraphComponent) ToString() *java.String {
 	return this.ToString_impl()
 }
 func (this *Geomgraph_GraphComponent) Equals_Object_impl(a0 any) bool {
-	return java.ObjectImpl_Equals_Object(Geomgraph_GraphComponent_toAny((*Geomgraph_GraphComponent)(unsafe.Pointer(this))), a0)
+	return javaruntime.ObjectImpl_Equals_Object(Geomgraph_GraphComponent_toAny((*Geomgraph_GraphComponent)(unsafe.Pointer(this))), a0)
 }
 func (this *Geomgraph_GraphComponent) HashCode_impl() int32 {
-	return java.ObjectImpl_HashCode(Geomgraph_GraphComponent_toAny((*Geomgraph_GraphComponent)(unsafe.Pointer(this))))
+	return javaruntime.ObjectImpl_HashCode(Geomgraph_GraphComponent_toAny((*Geomgraph_GraphComponent)(unsafe.Pointer(this))))
 }
-func (this *Geomgraph_GraphComponent) ToString_impl() *java.String {
-	return java.ObjectImpl_ToString(Geomgraph_GraphComponent_toAny((*Geomgraph_GraphComponent)(unsafe.Pointer(this))))
+func (this *Geomgraph_GraphComponent) ToString_impl() *javaruntime.String {
+	return javaruntime.ObjectImpl_ToString(Geomgraph_GraphComponent_toAny((*Geomgraph_GraphComponent)(unsafe.Pointer(this))))
 }

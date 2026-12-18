@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.util.IntArrayList
@@ -61,8 +61,8 @@ func (this *Util_IntArrayList) EnsureCapacity_int(capacity int32) {
 	if capacity <= int32(len(this.data)) {
 		return
 	}
-	var newLength int32 = java.Math_max_int_int(capacity, (int32(len(this.data)) * int32(2)))
-	this.data = java.Arrays_copyOf_intArr_int(this.data, newLength)
+	var newLength int32 = javaruntime.Math_max_int_int(capacity, (int32(len(this.data)) * int32(2)))
+	this.data = javaruntime.Arrays_copyOf_intArr_int(this.data, newLength)
 }
 func (this *Util_IntArrayList) Add_int(value int32) {
 	this.EnsureCapacity_int((this.size + int32(1)))
@@ -77,16 +77,16 @@ func (this *Util_IntArrayList) AddAll_intArr(values []int32) {
 		return
 	}
 	this.EnsureCapacity_int((this.size + int32(len(values))))
-	java.System_arraycopy(java.ArrRef(values), int32(0), java.ArrRef(this.data), this.size, int32(len(values)))
+	javaruntime.System_arraycopy(javaruntime.ArrRef(values), int32(0), javaruntime.ArrRef(this.data), this.size, int32(len(values)))
 	this.size = (this.size + int32(len(values)))
 }
 func (this *Util_IntArrayList) ToArray() []int32 {
 	var array []int32 = make([]int32, this.size)
-	java.System_arraycopy(java.ArrRef(this.data), int32(0), java.ArrRef(array), int32(0), this.size)
+	javaruntime.System_arraycopy(javaruntime.ArrRef(this.data), int32(0), javaruntime.ArrRef(array), int32(0), this.size)
 	return array
 }
-func (this *Util_IntArrayList) ToString() *java.String {
-	var s *java.StringBuilder = java.StringBuilder_new()
+func (this *Util_IntArrayList) ToString() *javaruntime.String {
+	var s *javaruntime.StringBuilder = javaruntime.StringBuilder_new()
 	s.Append_char(uint16(91))
 	{
 		var i int32 = int32(0)

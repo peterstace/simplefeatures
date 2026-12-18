@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -45,7 +45,7 @@ func GeomUtil_PolygonalExtracter_new() *GeomUtil_PolygonalExtracter {
 func (this *GeomUtil_PolygonalExtracter) GeomUtil_PolygonalExtracter_init() {
 
 }
-func GeomUtil_PolygonalExtracter_getPolygonals_Geometry_List(geom *Geom_Geometry, list java.List) java.List {
+func GeomUtil_PolygonalExtracter_getPolygonals_Geometry_List(geom *Geom_Geometry, list javaruntime.List) javaruntime.List {
 	if Geom_Polygon_isKind((*Geom_Geometry)(unsafe.Pointer(geom))) || Geom_MultiPolygon_isKind((*Geom_Geometry)(unsafe.Pointer(geom))) {
 		list.Add_Object(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(geom))))
 	} else {
@@ -60,6 +60,6 @@ func GeomUtil_PolygonalExtracter_getPolygonals_Geometry_List(geom *Geom_Geometry
 	}
 	return list
 }
-func GeomUtil_PolygonalExtracter_getPolygonals_Geometry(geom *Geom_Geometry) java.List {
-	return GeomUtil_PolygonalExtracter_getPolygonals_Geometry_List(geom, java.AnyTo[java.List](java.Ref(java.ArrayList_new())))
+func GeomUtil_PolygonalExtracter_getPolygonals_Geometry(geom *Geom_Geometry) javaruntime.List {
+	return GeomUtil_PolygonalExtracter_getPolygonals_Geometry_List(geom, javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new())))
 }

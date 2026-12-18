@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -47,13 +47,13 @@ func Geom_RectanglePredicateSyntheticTest_isInstance(o any) bool {
 	})
 	return ok
 }
-func Geom_RectanglePredicateSyntheticTest_new(name *java.String) *Geom_RectanglePredicateSyntheticTest {
+func Geom_RectanglePredicateSyntheticTest_new(name *javaruntime.String) *Geom_RectanglePredicateSyntheticTest {
 	this := &Geom_RectanglePredicateSyntheticTest{}
 	this.JSetSelf(this)
 	this.Geom_RectanglePredicateSyntheticTest_init(name)
 	return this
 }
-func (this *Geom_RectanglePredicateSyntheticTest) Geom_RectanglePredicateSyntheticTest_init(name *java.String) {
+func (this *Geom_RectanglePredicateSyntheticTest) Geom_RectanglePredicateSyntheticTest_init(name *javaruntime.String) {
 	this.rdr = Io_WKTReader_new()
 	this.fact = Geom_GeometryFactory_new()
 	this.baseX = float64(int32(10))
@@ -67,9 +67,9 @@ func (this *Geom_RectanglePredicateSyntheticTest) Geom_RectanglePredicateSynthet
 	this.TestCase.TestCase_init_String(name)
 }
 func (this *Geom_RectanglePredicateSyntheticTest) TestLines() {
-	var testGeoms java.List = this.getTestGeometries()
+	var testGeoms javaruntime.List = this.getTestGeometries()
 	{
-		var i java.Iterator = testGeoms.Iterator()
+		var i javaruntime.Iterator = testGeoms.Iterator()
 		for i.HasNext() {
 			var testGeom *Geom_Geometry = Geom_Geometry_fromAny(i.Next())
 			this.runRectanglePredicates_Geometry_Geometry(this.rect, testGeom)
@@ -77,9 +77,9 @@ func (this *Geom_RectanglePredicateSyntheticTest) TestLines() {
 	}
 }
 func (this *Geom_RectanglePredicateSyntheticTest) TestDenseLines() {
-	var testGeoms java.List = this.getTestGeometries()
+	var testGeoms javaruntime.List = this.getTestGeometries()
 	{
-		var i java.Iterator = testGeoms.Iterator()
+		var i javaruntime.Iterator = testGeoms.Iterator()
 		for i.HasNext() {
 			var testGeom *Geom_Geometry = Geom_Geometry_fromAny(i.Next())
 			var densifier *Geom_SegmentDensifier = Geom_SegmentDensifier_new(Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(testGeom))))
@@ -89,18 +89,18 @@ func (this *Geom_RectanglePredicateSyntheticTest) TestDenseLines() {
 	}
 }
 func (this *Geom_RectanglePredicateSyntheticTest) TestPolygons() {
-	var testGeoms java.List = this.getTestGeometries()
+	var testGeoms javaruntime.List = this.getTestGeometries()
 	{
-		var i java.Iterator = testGeoms.Iterator()
+		var i javaruntime.Iterator = testGeoms.Iterator()
 		for i.HasNext() {
 			var testGeom *Geom_Geometry = Geom_Geometry_fromAny(i.Next())
 			this.runRectanglePredicates_Geometry_Geometry(this.rect, testGeom.Buffer_double(this.bufferWidth))
 		}
 	}
 }
-func (this *Geom_RectanglePredicateSyntheticTest) getTestGeometries() java.List {
+func (this *Geom_RectanglePredicateSyntheticTest) getTestGeometries() javaruntime.List {
 	var testEnv *Geom_Envelope = Geom_Envelope_new_double_double_double_double((this.rectEnv.GetMinX() - this.bufSize), (this.rectEnv.GetMaxX() + this.bufSize), (this.rectEnv.GetMinY() - this.bufSize), (this.rectEnv.GetMaxY() + this.bufSize))
-	var testGeoms java.List = this.CreateTestGeometries_Envelope_double_double(testEnv, float64(int32(5)), this.testGeomSize)
+	var testGeoms javaruntime.List = this.CreateTestGeometries_Envelope_double_double(testEnv, float64(int32(5)), this.testGeomSize)
 	return testGeoms
 }
 func (this *Geom_RectanglePredicateSyntheticTest) runRectanglePredicates_Geometry_Geometry(rect *Geom_Geometry, testGeom *Geom_Geometry) {
@@ -111,13 +111,13 @@ func (this *Geom_RectanglePredicateSyntheticTest) runRectanglePredicates_Geometr
 	var relateContainsValue bool = rect.Relate_Geometry(testGeom).IsContains()
 	var containsOK bool = (containsValue == relateContainsValue)
 	if (!intersectsOK) || (!containsOK) {
-		java.System_out.Println_Object(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(testGeom))))
+		javaruntime.System_out.Println_Object(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(testGeom))))
 	}
 	junit.TestCase_assertTrue_boolean(intersectsOK)
 	junit.TestCase_assertTrue_boolean(containsOK)
 }
-func (this *Geom_RectanglePredicateSyntheticTest) CreateTestGeometries_Envelope_double_double(env *Geom_Envelope, inc float64, size float64) java.List {
-	var testGeoms java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+func (this *Geom_RectanglePredicateSyntheticTest) CreateTestGeometries_Envelope_double_double(env *Geom_Envelope, inc float64, size float64) javaruntime.List {
+	var testGeoms javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	{
 		var y float64 = env.GetMinY()
 		for ; y <= env.GetMaxY(); y = (y + inc) {

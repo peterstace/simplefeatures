@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -47,55 +47,55 @@ func Coverage_CoverageValidatorTest_downcast(p *Testjts_GeometryTestCase) *Cover
 		return nil
 	}
 	if p.jkind_ < 224 || p.jkind_ > 224 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.coverage.CoverageValidatorTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.coverage.CoverageValidatorTest"))
 	}
 	return (*Coverage_CoverageValidatorTest)(unsafe.Pointer(p))
 }
-func Coverage_CoverageValidatorTest_new(name *java.String) *Coverage_CoverageValidatorTest {
+func Coverage_CoverageValidatorTest_new(name *javaruntime.String) *Coverage_CoverageValidatorTest {
 	this := &Coverage_CoverageValidatorTest{}
 	this.jkind_ = 224
 	this.JSetSelf(this)
 	this.Coverage_CoverageValidatorTest_init(name)
 	return this
 }
-func (this *Coverage_CoverageValidatorTest) Coverage_CoverageValidatorTest_init(name *java.String) {
+func (this *Coverage_CoverageValidatorTest) Coverage_CoverageValidatorTest_init(name *javaruntime.String) {
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *Coverage_CoverageValidatorTest) TestCollinearUnmatchedEdge() {
-	this.checkInvalid_GeometryArr_GeometryArr(this.ReadArray_StringArr([]*java.String{jlit_670, jlit_1210}), this.ReadArray_StringArr([]*java.String{jlit_1211, jlit_1426}))
+	this.checkInvalid_GeometryArr_GeometryArr(this.ReadArray_StringArr([]*javaruntime.String{jlit_670, jlit_1210}), this.ReadArray_StringArr([]*javaruntime.String{jlit_1211, jlit_1426}))
 }
 func (this *Coverage_CoverageValidatorTest) TestOverlappingSquares() {
-	this.checkInvalid_GeometryArr_GeometryArr(this.ReadArray_StringArr([]*java.String{jlit_1427, jlit_1428}), this.ReadArray_StringArr([]*java.String{jlit_1429, jlit_1430}))
+	this.checkInvalid_GeometryArr_GeometryArr(this.ReadArray_StringArr([]*javaruntime.String{jlit_1427, jlit_1428}), this.ReadArray_StringArr([]*javaruntime.String{jlit_1429, jlit_1430}))
 }
 func (this *Coverage_CoverageValidatorTest) TestFullyCoveredTriangles() {
-	this.checkInvalid_GeometryArr_GeometryArr(this.ReadArray_StringArr([]*java.String{jlit_1431, jlit_1432, jlit_1433}), this.ReadArray_StringArr([]*java.String{jlit_1434, jlit_1435, jlit_1436}))
+	this.checkInvalid_GeometryArr_GeometryArr(this.ReadArray_StringArr([]*javaruntime.String{jlit_1431, jlit_1432, jlit_1433}), this.ReadArray_StringArr([]*javaruntime.String{jlit_1434, jlit_1435, jlit_1436}))
 }
 func (this *Coverage_CoverageValidatorTest) TestGap() {
-	this.checkInvalidWithGaps_GeometryArr_double_GeometryArr(this.ReadArray_StringArr([]*java.String{jlit_1255, jlit_1256, jlit_1437}), float64(0.5), this.ReadArray_StringArr([]*java.String{jlit_1257, jlit_1438, jlit_1439}))
+	this.checkInvalidWithGaps_GeometryArr_double_GeometryArr(this.ReadArray_StringArr([]*javaruntime.String{jlit_1255, jlit_1256, jlit_1437}), float64(0.5), this.ReadArray_StringArr([]*javaruntime.String{jlit_1257, jlit_1438, jlit_1439}))
 }
 func (this *Coverage_CoverageValidatorTest) TestGapDisjoint() {
-	this.checkInvalidWithGaps_GeometryArr_double_GeometryArr(this.ReadArray_StringArr([]*java.String{jlit_1255, jlit_1440, jlit_1441}), float64(0.5), this.ReadArray_StringArr([]*java.String{jlit_1257, jlit_1442, jlit_1443}))
+	this.checkInvalidWithGaps_GeometryArr_double_GeometryArr(this.ReadArray_StringArr([]*javaruntime.String{jlit_1255, jlit_1440, jlit_1441}), float64(0.5), this.ReadArray_StringArr([]*javaruntime.String{jlit_1257, jlit_1442, jlit_1443}))
 }
 func (this *Coverage_CoverageValidatorTest) TestGore() {
-	this.checkInvalidWithGaps_GeometryArr_double_GeometryArr(this.ReadArray_StringArr([]*java.String{jlit_1444, jlit_1445, jlit_1446}), float64(0.5), this.ReadArray_StringArr([]*java.String{jlit_901, jlit_1447, nil}))
+	this.checkInvalidWithGaps_GeometryArr_double_GeometryArr(this.ReadArray_StringArr([]*javaruntime.String{jlit_1444, jlit_1445, jlit_1446}), float64(0.5), this.ReadArray_StringArr([]*javaruntime.String{jlit_901, jlit_1447, nil}))
 }
 func (this *Coverage_CoverageValidatorTest) TestGrid() {
-	this.checkValid_GeometryArr(this.ReadArray_StringArr([]*java.String{jlit_1448, jlit_1449, jlit_1450, jlit_1451}))
+	this.checkValid_GeometryArr(this.ReadArray_StringArr([]*javaruntime.String{jlit_1448, jlit_1449, jlit_1450, jlit_1451}))
 }
 func (this *Coverage_CoverageValidatorTest) TestMultiPolygon() {
-	this.checkValid_GeometryArr(this.ReadArray_StringArr([]*java.String{jlit_1452, jlit_1453}))
+	this.checkValid_GeometryArr(this.ReadArray_StringArr([]*javaruntime.String{jlit_1452, jlit_1453}))
 }
 func (this *Coverage_CoverageValidatorTest) TestValidDuplicatePoints() {
-	this.checkValid_GeometryArr(this.ReadArray_StringArr([]*java.String{jlit_1454, jlit_1449, jlit_1450, jlit_1451}))
+	this.checkValid_GeometryArr(this.ReadArray_StringArr([]*javaruntime.String{jlit_1454, jlit_1449, jlit_1450, jlit_1451}))
 }
 func (this *Coverage_CoverageValidatorTest) TestRingCollapse() {
-	this.checkValid_GeometryArr(this.ReadArray_StringArr([]*java.String{jlit_1455, jlit_1449, jlit_1450, jlit_1451}))
+	this.checkValid_GeometryArr(this.ReadArray_StringArr([]*javaruntime.String{jlit_1455, jlit_1449, jlit_1450, jlit_1451}))
 }
 func (this *Coverage_CoverageValidatorTest) TestPolygonEmpty() {
-	this.checkValid_GeometryArr(this.ReadArray_StringArr([]*java.String{jlit_1448, jlit_1449, jlit_1450, jlit_548}))
+	this.checkValid_GeometryArr(this.ReadArray_StringArr([]*javaruntime.String{jlit_1448, jlit_1449, jlit_1450, jlit_548}))
 }
 func (this *Coverage_CoverageValidatorTest) TestMultiPolygonWithEmptyRing() {
-	this.checkValid_GeometryArr(this.ReadArray_StringArr([]*java.String{jlit_1456}))
+	this.checkValid_GeometryArr(this.ReadArray_StringArr([]*javaruntime.String{jlit_1456}))
 }
 func (this *Coverage_CoverageValidatorTest) checkValid_GeometryArr(coverage []*Geom_Geometry) {
 	junit.TestCase_assertTrue_boolean(Coverage_CoverageValidator_isValid_GeometryArr(coverage))

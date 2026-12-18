@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -47,24 +47,24 @@ func (this *OperationRelate_RelateNodeGraph) OperationRelate_RelateNodeGraph_ini
 	this.nodes = Geomgraph_NodeMap_new((*Geomgraph_NodeFactory)(unsafe.Pointer(OperationRelate_RelateNodeFactory_new())))
 
 }
-func (this *OperationRelate_RelateNodeGraph) GetNodeIterator() java.Iterator {
+func (this *OperationRelate_RelateNodeGraph) GetNodeIterator() javaruntime.Iterator {
 	return this.nodes.Iterator()
 }
 func (this *OperationRelate_RelateNodeGraph) Build_GeometryGraph(geomGraph *Geomgraph_GeometryGraph) {
 	this.ComputeIntersectionNodes_GeometryGraph_int(geomGraph, int32(0))
 	this.CopyNodesAndLabels_GeometryGraph_int(geomGraph, int32(0))
 	var eeBuilder *OperationRelate_EdgeEndBuilder = OperationRelate_EdgeEndBuilder_new()
-	var eeList java.List = eeBuilder.ComputeEdgeEnds_Iterator(geomGraph.GetEdgeIterator())
+	var eeList javaruntime.List = eeBuilder.ComputeEdgeEnds_Iterator(geomGraph.GetEdgeIterator())
 	this.InsertEdgeEnds_List(eeList)
 }
 func (this *OperationRelate_RelateNodeGraph) ComputeIntersectionNodes_GeometryGraph_int(geomGraph *Geomgraph_GeometryGraph, argIndex int32) {
 	{
-		var edgeIt java.Iterator = geomGraph.GetEdgeIterator()
+		var edgeIt javaruntime.Iterator = geomGraph.GetEdgeIterator()
 		for edgeIt.HasNext() {
 			var e *Geomgraph_Edge = Geomgraph_Edge_fromAny(edgeIt.Next())
 			var eLoc int32 = e.GetLabel().GetLocation_int(argIndex)
 			{
-				var eiIt java.Iterator = e.GetEdgeIntersectionList().Iterator()
+				var eiIt javaruntime.Iterator = e.GetEdgeIntersectionList().Iterator()
 				for eiIt.HasNext() {
 					var ei *Geomgraph_EdgeIntersection = Geomgraph_EdgeIntersection_fromAny(eiIt.Next())
 					var n *OperationRelate_RelateNode = OperationRelate_RelateNode_downcast((*Geomgraph_GraphComponent)(unsafe.Pointer(this.nodes.AddNode_Coordinate(ei.coord))))
@@ -82,7 +82,7 @@ func (this *OperationRelate_RelateNodeGraph) ComputeIntersectionNodes_GeometryGr
 }
 func (this *OperationRelate_RelateNodeGraph) CopyNodesAndLabels_GeometryGraph_int(geomGraph *Geomgraph_GeometryGraph, argIndex int32) {
 	{
-		var nodeIt java.Iterator = geomGraph.GetNodeIterator()
+		var nodeIt javaruntime.Iterator = geomGraph.GetNodeIterator()
 		for nodeIt.HasNext() {
 			var graphNode *Geomgraph_Node = Geomgraph_Node_fromAny(nodeIt.Next())
 			var newNode *Geomgraph_Node = this.nodes.AddNode_Coordinate(graphNode.GetCoordinate_impl())
@@ -90,9 +90,9 @@ func (this *OperationRelate_RelateNodeGraph) CopyNodesAndLabels_GeometryGraph_in
 		}
 	}
 }
-func (this *OperationRelate_RelateNodeGraph) InsertEdgeEnds_List(ee java.List) {
+func (this *OperationRelate_RelateNodeGraph) InsertEdgeEnds_List(ee javaruntime.List) {
 	{
-		var i java.Iterator = ee.Iterator()
+		var i javaruntime.Iterator = ee.Iterator()
 		for i.HasNext() {
 			var e *Geomgraph_EdgeEnd = Geomgraph_EdgeEnd_fromAny(i.Next())
 			this.nodes.Add_EdgeEnd(e)

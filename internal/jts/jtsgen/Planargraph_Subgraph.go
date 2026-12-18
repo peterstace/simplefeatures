@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -11,8 +11,8 @@ import (
 type Planargraph_Subgraph struct {
 	jhash_      int32
 	parentGraph *Planargraph_PlanarGraph
-	edges       java.Set
-	dirEdges    java.List
+	edges       javaruntime.Set
+	dirEdges    javaruntime.List
 	nodeMap     *Planargraph_NodeMap
 }
 
@@ -43,8 +43,8 @@ func Planargraph_Subgraph_new(parentGraph *Planargraph_PlanarGraph) *Planargraph
 	return this
 }
 func (this *Planargraph_Subgraph) Planargraph_Subgraph_init(parentGraph *Planargraph_PlanarGraph) {
-	this.edges = java.AnyTo[java.Set](java.Ref(java.HashSet_new()))
-	this.dirEdges = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	this.edges = javaruntime.AnyTo[javaruntime.Set](javaruntime.Ref(javaruntime.HashSet_new()))
+	this.dirEdges = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	this.nodeMap = Planargraph_NodeMap_new()
 
 	this.parentGraph = parentGraph
@@ -62,13 +62,13 @@ func (this *Planargraph_Subgraph) Add_Edge(e *Planargraph_Edge) {
 	this.nodeMap.Add_Node(e.GetDirEdge_int(int32(0)).GetFromNode())
 	this.nodeMap.Add_Node(e.GetDirEdge_int(int32(1)).GetFromNode())
 }
-func (this *Planargraph_Subgraph) DirEdgeIterator() java.Iterator {
+func (this *Planargraph_Subgraph) DirEdgeIterator() javaruntime.Iterator {
 	return this.dirEdges.Iterator()
 }
-func (this *Planargraph_Subgraph) EdgeIterator() java.Iterator {
+func (this *Planargraph_Subgraph) EdgeIterator() javaruntime.Iterator {
 	return this.edges.Iterator()
 }
-func (this *Planargraph_Subgraph) NodeIterator() java.Iterator {
+func (this *Planargraph_Subgraph) NodeIterator() javaruntime.Iterator {
 	return this.nodeMap.Iterator()
 }
 func (this *Planargraph_Subgraph) Contains_Edge(e *Planargraph_Edge) bool {

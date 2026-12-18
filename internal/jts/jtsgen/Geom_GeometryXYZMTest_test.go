@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -41,23 +41,23 @@ func Geom_GeometryXYZMTest_downcast(p *Testjts_GeometryTestCase) *Geom_GeometryX
 		return nil
 	}
 	if p.jkind_ < 241 || p.jkind_ > 241 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.geom.GeometryXYZMTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.geom.GeometryXYZMTest"))
 	}
 	return (*Geom_GeometryXYZMTest)(unsafe.Pointer(p))
 }
 
-var Geom_GeometryXYZMTest_geomFact *Geom_GeometryFactory = java.StaticInit(func() *Geom_GeometryFactory {
-	return Geom_GeometryFactory_new_CoordinateSequenceFactory(java.AnyTo[Geom_CoordinateSequenceFactory](java.Ref(GeomImpl_PackedCoordinateSequenceFactory_DOUBLE_FACTORY)))
+var Geom_GeometryXYZMTest_geomFact *Geom_GeometryFactory = javaruntime.StaticInit(func() *Geom_GeometryFactory {
+	return Geom_GeometryFactory_new_CoordinateSequenceFactory(javaruntime.AnyTo[Geom_CoordinateSequenceFactory](javaruntime.Ref(GeomImpl_PackedCoordinateSequenceFactory_DOUBLE_FACTORY)))
 })
 
-func Geom_GeometryXYZMTest_new(name *java.String) *Geom_GeometryXYZMTest {
+func Geom_GeometryXYZMTest_new(name *javaruntime.String) *Geom_GeometryXYZMTest {
 	this := &Geom_GeometryXYZMTest{}
 	this.jkind_ = 241
 	this.JSetSelf(this)
 	this.Geom_GeometryXYZMTest_init(name)
 	return this
 }
-func (this *Geom_GeometryXYZMTest) Geom_GeometryXYZMTest_init(name *java.String) {
+func (this *Geom_GeometryXYZMTest) Geom_GeometryXYZMTest_init(name *javaruntime.String) {
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *Geom_GeometryXYZMTest) TestArea() {

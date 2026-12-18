@@ -3,14 +3,14 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.operation.relateng.RelateNode
 type OperationRelateng_RelateNode struct {
 	jhash_ int32
 	nodePt *Geom_Coordinate
-	edges  *java.ArrayList
+	edges  *javaruntime.ArrayList
 }
 
 func (this *OperationRelateng_RelateNode) JClass_OperationRelateng_RelateNode() *OperationRelateng_RelateNode {
@@ -44,17 +44,17 @@ func OperationRelateng_RelateNode_new(pt *Geom_Coordinate) *OperationRelateng_Re
 	return this
 }
 func (this *OperationRelateng_RelateNode) OperationRelateng_RelateNode_init(pt *Geom_Coordinate) {
-	this.edges = java.ArrayList_new()
+	this.edges = javaruntime.ArrayList_new()
 
 	this.nodePt = pt
 }
-func OperationRelateng_RelateNode_prevIndex(list *java.ArrayList, index int32) int32 {
+func OperationRelateng_RelateNode_prevIndex(list *javaruntime.ArrayList, index int32) int32 {
 	if index > int32(0) {
 		return (index - int32(1))
 	}
 	return (list.Size() - int32(1))
 }
-func OperationRelateng_RelateNode_nextIndex(list java.List, i int32) int32 {
+func OperationRelateng_RelateNode_nextIndex(list javaruntime.List, i int32) int32 {
 	if i >= (list.Size() - int32(1)) {
 		return int32(0)
 	}
@@ -63,10 +63,10 @@ func OperationRelateng_RelateNode_nextIndex(list java.List, i int32) int32 {
 func (this *OperationRelateng_RelateNode) GetCoordinate() *Geom_Coordinate {
 	return this.nodePt
 }
-func (this *OperationRelateng_RelateNode) GetEdges() java.List {
-	return java.AnyTo[java.List](java.Ref(this.edges))
+func (this *OperationRelateng_RelateNode) GetEdges() javaruntime.List {
+	return javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(this.edges))
 }
-func (this *OperationRelateng_RelateNode) AddEdges_List(nss java.List) {
+func (this *OperationRelateng_RelateNode) AddEdges_List(nss javaruntime.List) {
 	for jt0 := nss.Iterator(); jt0.HasNext(); {
 		var ns *OperationRelateng_NodeSection = OperationRelateng_NodeSection_fromAny(jt0.Next())
 		this.AddEdges_NodeSection(ns)
@@ -85,8 +85,8 @@ func (this *OperationRelateng_RelateNode) AddEdges_NodeSection(ns *OperationRela
 		case int32(2):
 			e0 = this.addAreaEdge_boolean_Coordinate_boolean(ns.IsA(), ns.GetVertex_int(int32(0)), false)
 			e1 = this.addAreaEdge_boolean_Coordinate_boolean(ns.IsA(), ns.GetVertex_int(int32(1)), true)
-			index0 = this.edges.IndexOf_Object(java.Ref(e0))
-			index1 = this.edges.IndexOf_Object(java.Ref(e1))
+			index0 = this.edges.IndexOf_Object(javaruntime.Ref(e0))
+			index1 = this.edges.IndexOf_Object(javaruntime.Ref(e1))
 			this.updateEdgesInArea_boolean_int_int(ns.IsA(), index0, index1)
 			this.updateIfAreaPrev_boolean_int(ns.IsA(), index0)
 			this.updateIfAreaNext_boolean_int(ns.IsA(), index1)
@@ -94,11 +94,11 @@ func (this *OperationRelateng_RelateNode) AddEdges_NodeSection(ns *OperationRela
 	}
 }
 func (this *OperationRelateng_RelateNode) updateEdgesInArea_boolean_int_int(isA bool, indexFrom int32, indexTo int32) {
-	var index int32 = OperationRelateng_RelateNode_nextIndex(java.AnyTo[java.List](java.Ref(this.edges)), indexFrom)
+	var index int32 = OperationRelateng_RelateNode_nextIndex(javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(this.edges)), indexFrom)
 	for index != indexTo {
 		var edge *OperationRelateng_RelateEdge = OperationRelateng_RelateEdge_fromAny(this.edges.Get_int(index))
 		edge.SetAreaInterior_boolean(isA)
-		index = OperationRelateng_RelateNode_nextIndex(java.AnyTo[java.List](java.Ref(this.edges)), index)
+		index = OperationRelateng_RelateNode_nextIndex(javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(this.edges)), index)
 	}
 }
 func (this *OperationRelateng_RelateNode) updateIfAreaPrev_boolean_int(isA bool, index int32) {
@@ -110,7 +110,7 @@ func (this *OperationRelateng_RelateNode) updateIfAreaPrev_boolean_int(isA bool,
 	}
 }
 func (this *OperationRelateng_RelateNode) updateIfAreaNext_boolean_int(isA bool, index int32) {
-	var indexNext int32 = OperationRelateng_RelateNode_nextIndex(java.AnyTo[java.List](java.Ref(this.edges)), index)
+	var indexNext int32 = OperationRelateng_RelateNode_nextIndex(javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(this.edges)), index)
 	var edgeNext *OperationRelateng_RelateEdge = OperationRelateng_RelateEdge_fromAny(this.edges.Get_int(indexNext))
 	if edgeNext.IsInterior_boolean_int(isA, int32(2)) {
 		var edge *OperationRelateng_RelateEdge = OperationRelateng_RelateEdge_fromAny(this.edges.Get_int(index))
@@ -148,9 +148,9 @@ func (this *OperationRelateng_RelateNode) addEdge_boolean_Coordinate_int_boolean
 	}
 	var e *OperationRelateng_RelateEdge = OperationRelateng_RelateEdge_create(this, dirPt, isA, dim, isForward)
 	if insertIndex < int32(0) {
-		this.edges.Add_Object(java.Ref(e))
+		this.edges.Add_Object(javaruntime.Ref(e))
 	} else {
-		this.edges.Add_int_Object(insertIndex, java.Ref(e))
+		this.edges.Add_int_Object(insertIndex, javaruntime.Ref(e))
 	}
 	return e
 }
@@ -160,25 +160,25 @@ func (this *OperationRelateng_RelateNode) Finish_boolean_boolean(isAreaInteriorA
 }
 func (this *OperationRelateng_RelateNode) finishNode_boolean_boolean(isA bool, isAreaInterior bool) {
 	if isAreaInterior {
-		OperationRelateng_RelateEdge_setAreaInterior(java.AnyTo[java.List](java.Ref(this.edges)), isA)
+		OperationRelateng_RelateEdge_setAreaInterior(javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(this.edges)), isA)
 	} else {
-		var startIndex int32 = OperationRelateng_RelateEdge_findKnownEdgeIndex(java.AnyTo[java.List](java.Ref(this.edges)), isA)
+		var startIndex int32 = OperationRelateng_RelateEdge_findKnownEdgeIndex(javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(this.edges)), isA)
 		this.propagateSideLocations_boolean_int(isA, startIndex)
 	}
 }
 func (this *OperationRelateng_RelateNode) propagateSideLocations_boolean_int(isA bool, startIndex int32) {
 	var currLoc int32 = OperationRelateng_RelateEdge_fromAny(this.edges.Get_int(startIndex)).Location_boolean_int(isA, int32(1))
-	var index int32 = OperationRelateng_RelateNode_nextIndex(java.AnyTo[java.List](java.Ref(this.edges)), startIndex)
+	var index int32 = OperationRelateng_RelateNode_nextIndex(javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(this.edges)), startIndex)
 	for index != startIndex {
 		var e *OperationRelateng_RelateEdge = OperationRelateng_RelateEdge_fromAny(this.edges.Get_int(index))
 		e.SetUnknownLocations_boolean_int(isA, currLoc)
 		currLoc = e.Location_boolean_int(isA, int32(1))
-		index = OperationRelateng_RelateNode_nextIndex(java.AnyTo[java.List](java.Ref(this.edges)), index)
+		index = OperationRelateng_RelateNode_nextIndex(javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(this.edges)), index)
 	}
 }
-func (this *OperationRelateng_RelateNode) ToString() *java.String {
-	var buf *java.StringBuilder = java.StringBuilder_new()
-	buf.Append_String(java.Concat(jlit_363, Io_WKTWriter_toPoint(this.nodePt), jlit_364))
+func (this *OperationRelateng_RelateNode) ToString() *javaruntime.String {
+	var buf *javaruntime.StringBuilder = javaruntime.StringBuilder_new()
+	buf.Append_String(javaruntime.Concat(jlit_363, Io_WKTWriter_toPoint(this.nodePt), jlit_364))
 	buf.Append_String(jlit_52)
 	for jt0 := this.edges.Iterator(); jt0.HasNext(); {
 		var e *OperationRelateng_RelateEdge = OperationRelateng_RelateEdge_fromAny(jt0.Next())

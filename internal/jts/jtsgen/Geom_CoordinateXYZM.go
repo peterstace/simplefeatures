@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -40,7 +40,7 @@ func Geom_CoordinateXYZM_downcast(p *Geom_Coordinate) *Geom_CoordinateXYZM {
 		return nil
 	}
 	if p.jkind_ < 63 || p.jkind_ > 63 {
-		panic(java.ClassCastError(Geom_Coordinate_toAny(p), "org.locationtech.jts.geom.CoordinateXYZM"))
+		panic(javaruntime.ClassCastError(Geom_Coordinate_toAny(p), "org.locationtech.jts.geom.CoordinateXYZM"))
 	}
 	return (*Geom_CoordinateXYZM)(unsafe.Pointer(p))
 }
@@ -112,7 +112,7 @@ func (this *Geom_CoordinateXYZM) GetOrdinate_int_impl(ordinateIndex int32) float
 			return this.GetM_impl()
 		}
 	}
-	panic(java.Ref(java.IllegalArgumentException_new_String(java.Concat(jlit_54, java.StrOfInt(int32(ordinateIndex))))))
+	panic(javaruntime.Ref(javaruntime.IllegalArgumentException_new_String(javaruntime.Concat(jlit_54, javaruntime.StrOfInt(int32(ordinateIndex))))))
 }
 func (this *Geom_CoordinateXYZM) SetCoordinate_Coordinate_impl(other *Geom_Coordinate) {
 	this.x = other.x
@@ -132,10 +132,10 @@ func (this *Geom_CoordinateXYZM) SetOrdinate_int_double_impl(ordinateIndex int32
 		case int32(3):
 			this.m = value
 		default:
-			panic(java.Ref(java.IllegalArgumentException_new_String(java.Concat(jlit_54, java.StrOfInt(int32(ordinateIndex))))))
+			panic(javaruntime.Ref(javaruntime.IllegalArgumentException_new_String(javaruntime.Concat(jlit_54, javaruntime.StrOfInt(int32(ordinateIndex))))))
 		}
 	}
 }
-func (this *Geom_CoordinateXYZM) ToString_impl() *java.String {
-	return java.Concat(jlit_55, java.StrOfDouble(this.x), jlit_47, java.StrOfDouble(this.y), jlit_47, java.StrOfDouble(this.GetZ_impl()), jlit_61, java.StrOfDouble(this.GetM_impl()), jlit_48)
+func (this *Geom_CoordinateXYZM) ToString_impl() *javaruntime.String {
+	return javaruntime.Concat(jlit_55, javaruntime.StrOfDouble(this.x), jlit_47, javaruntime.StrOfDouble(this.y), jlit_47, javaruntime.StrOfDouble(this.GetZ_impl()), jlit_61, javaruntime.StrOfDouble(this.GetM_impl()), jlit_48)
 }

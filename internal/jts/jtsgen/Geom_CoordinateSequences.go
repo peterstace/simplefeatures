@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -80,7 +80,7 @@ func Geom_CoordinateSequences_copy(src Geom_CoordinateSequence, srcPos int32, de
 	}
 }
 func Geom_CoordinateSequences_copyCoord(src Geom_CoordinateSequence, srcPos int32, dest Geom_CoordinateSequence, destPos int32) {
-	var minDim int32 = java.Math_min_int_int(src.GetDimension(), dest.GetDimension())
+	var minDim int32 = javaruntime.Math_min_int_int(src.GetDimension(), dest.GetDimension())
 	{
 		var dim int32 = int32(0)
 		for ; dim < minDim; dim++ {
@@ -144,7 +144,7 @@ func Geom_CoordinateSequences_isEqual(cs1 Geom_CoordinateSequence, cs2 Geom_Coor
 	if cs1Size != cs2Size {
 		return false
 	}
-	var dim int32 = java.Math_min_int_int(cs1.GetDimension(), cs2.GetDimension())
+	var dim int32 = javaruntime.Math_min_int_int(cs1.GetDimension(), cs2.GetDimension())
 	{
 		var i int32 = int32(0)
 		for ; i < cs1Size; i++ {
@@ -156,7 +156,7 @@ func Geom_CoordinateSequences_isEqual(cs1 Geom_CoordinateSequence, cs2 Geom_Coor
 					if cs1.GetOrdinate_int_int(i, d) == cs2.GetOrdinate_int_int(i, d) {
 						continue
 					} else {
-						if java.Double_isNaN(v1) && java.Double_isNaN(v2) {
+						if javaruntime.Double_isNaN(v1) && javaruntime.Double_isNaN(v2) {
 							continue
 						} else {
 							return false
@@ -168,13 +168,13 @@ func Geom_CoordinateSequences_isEqual(cs1 Geom_CoordinateSequence, cs2 Geom_Coor
 	}
 	return true
 }
-func Geom_CoordinateSequences_toString(cs Geom_CoordinateSequence) *java.String {
+func Geom_CoordinateSequences_toString(cs Geom_CoordinateSequence) *javaruntime.String {
 	var size int32 = cs.Size()
 	if size == int32(0) {
 		return jlit_58
 	}
 	var dim int32 = cs.GetDimension()
-	var builder *java.StringBuilder = java.StringBuilder_new()
+	var builder *javaruntime.StringBuilder = javaruntime.StringBuilder_new()
 	builder.Append_char(uint16(40))
 	{
 		var i int32 = int32(0)

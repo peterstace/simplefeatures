@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.operation.overlayng.PrecisionUtil
@@ -61,40 +61,40 @@ func OperationOverlayng_PrecisionUtil_safeScale_Geometry_Geometry(a *Geom_Geomet
 	var maxBnd float64 = OperationOverlayng_PrecisionUtil_maxBoundMagnitude(a.GetEnvelopeInternal())
 	if b != nil {
 		var maxBndB float64 = OperationOverlayng_PrecisionUtil_maxBoundMagnitude(b.GetEnvelopeInternal())
-		maxBnd = java.Math_max_double_double(maxBnd, maxBndB)
+		maxBnd = javaruntime.Math_max_double_double(maxBnd, maxBndB)
 	}
 	var scale float64 = OperationOverlayng_PrecisionUtil_safeScale_double(maxBnd)
 	return scale
 }
 func OperationOverlayng_PrecisionUtil_maxBoundMagnitude(env *Geom_Envelope) float64 {
-	return Math_MathUtil_max_double_double_double_double(java.Math_abs_double(env.GetMaxX()), java.Math_abs_double(env.GetMaxY()), java.Math_abs_double(env.GetMinX()), java.Math_abs_double(env.GetMinY()))
+	return Math_MathUtil_max_double_double_double_double(javaruntime.Math_abs_double(env.GetMaxX()), javaruntime.Math_abs_double(env.GetMaxY()), javaruntime.Math_abs_double(env.GetMinX()), javaruntime.Math_abs_double(env.GetMinY()))
 }
 func OperationOverlayng_PrecisionUtil_precisionScale(value float64, precisionDigits int32) float64 {
-	var magnitude int32 = java.F2I(((java.Math_log(value) / java.Math_log(float64(int32(10)))) + float64(1.0)))
+	var magnitude int32 = javaruntime.F2I(((javaruntime.Math_log(value) / javaruntime.Math_log(float64(int32(10)))) + float64(1.0)))
 	var precDigits int32 = (precisionDigits - magnitude)
-	var scaleFactor float64 = java.Math_pow(float64(10.0), float64(precDigits))
+	var scaleFactor float64 = javaruntime.Math_pow(float64(10.0), float64(precDigits))
 	return scaleFactor
 }
 func OperationOverlayng_PrecisionUtil_inherentScale_double(value float64) float64 {
 	var numDec int32 = OperationOverlayng_PrecisionUtil_numberOfDecimals(value)
-	var scaleFactor float64 = java.Math_pow(float64(10.0), float64(numDec))
+	var scaleFactor float64 = javaruntime.Math_pow(float64(10.0), float64(numDec))
 	return scaleFactor
 }
 func OperationOverlayng_PrecisionUtil_inherentScale_Geometry(geom *Geom_Geometry) float64 {
 	var scaleFilter *OperationOverlayng_PrecisionUtil_InherentScaleFilter = OperationOverlayng_PrecisionUtil_InherentScaleFilter_new()
-	geom.Apply_CoordinateFilter(java.AnyTo[Geom_CoordinateFilter](java.Ref(scaleFilter)))
+	geom.Apply_CoordinateFilter(javaruntime.AnyTo[Geom_CoordinateFilter](javaruntime.Ref(scaleFilter)))
 	return scaleFilter.GetScale()
 }
 func OperationOverlayng_PrecisionUtil_inherentScale_Geometry_Geometry(a *Geom_Geometry, b *Geom_Geometry) float64 {
 	var scale float64 = OperationOverlayng_PrecisionUtil_inherentScale_Geometry(a)
 	if b != nil {
 		var scaleB float64 = OperationOverlayng_PrecisionUtil_inherentScale_Geometry(b)
-		scale = java.Math_max_double_double(scale, scaleB)
+		scale = javaruntime.Math_max_double_double(scale, scaleB)
 	}
 	return scale
 }
 func OperationOverlayng_PrecisionUtil_numberOfDecimals(value float64) int32 {
-	var s *java.String = Io_OrdinateFormat_DEFAULT.Format_double(value)
+	var s *javaruntime.String = Io_OrdinateFormat_DEFAULT.Format_double(value)
 	if s.EndsWith_String(jlit_251) {
 		return int32(0)
 	}

@@ -3,14 +3,14 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
 // org.locationtech.jts.triangulate.DelaunayTriangulationBuilder
 type Triangulate_DelaunayTriangulationBuilder struct {
 	jhash_     int32
-	siteCoords java.Collection
+	siteCoords javaruntime.Collection
 	tolerance  float64
 	subdiv     *TriangulateQuadedge_QuadEdgeSubdivision
 }
@@ -59,14 +59,14 @@ func Triangulate_DelaunayTriangulationBuilder_extractUniqueCoordinates(geom *Geo
 }
 func Triangulate_DelaunayTriangulationBuilder_unique(coords []*Geom_Coordinate) *Geom_CoordinateList {
 	var coordsCopy []*Geom_Coordinate = Geom_CoordinateArrays_copyDeep_CoordinateArr(coords)
-	java.Arrays_sort_ObjectArr(java.ArrRef(coordsCopy))
+	javaruntime.Arrays_sort_ObjectArr(javaruntime.ArrRef(coordsCopy))
 	var coordList *Geom_CoordinateList = Geom_CoordinateList_new_CoordinateArr_boolean(coordsCopy, false)
 	return coordList
 }
-func Triangulate_DelaunayTriangulationBuilder_toVertices(coords java.Collection) java.List {
-	var verts java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+func Triangulate_DelaunayTriangulationBuilder_toVertices(coords javaruntime.Collection) javaruntime.List {
+	var verts javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	{
-		var i java.Iterator = coords.Iterator()
+		var i javaruntime.Iterator = coords.Iterator()
 		for i.HasNext() {
 			var coord *Geom_Coordinate = Geom_Coordinate_fromAny(i.Next())
 			verts.Add_Object(TriangulateQuadedge_Vertex_toAny((*TriangulateQuadedge_Vertex)(unsafe.Pointer(TriangulateQuadedge_Vertex_new_Coordinate(coord)))))
@@ -74,10 +74,10 @@ func Triangulate_DelaunayTriangulationBuilder_toVertices(coords java.Collection)
 	}
 	return verts
 }
-func Triangulate_DelaunayTriangulationBuilder_envelope(coords java.Collection) *Geom_Envelope {
+func Triangulate_DelaunayTriangulationBuilder_envelope(coords javaruntime.Collection) *Geom_Envelope {
 	var env *Geom_Envelope = Geom_Envelope_new()
 	{
-		var i java.Iterator = coords.Iterator()
+		var i javaruntime.Iterator = coords.Iterator()
 		for i.HasNext() {
 			var coord *Geom_Coordinate = Geom_Coordinate_fromAny(i.Next())
 			env.ExpandToInclude_Coordinate(coord)
@@ -86,10 +86,10 @@ func Triangulate_DelaunayTriangulationBuilder_envelope(coords java.Collection) *
 	return env
 }
 func (this *Triangulate_DelaunayTriangulationBuilder) SetSites_Geometry(geom *Geom_Geometry) {
-	this.siteCoords = java.AnyTo[java.Collection](java.Ref(Triangulate_DelaunayTriangulationBuilder_extractUniqueCoordinates(geom)))
+	this.siteCoords = javaruntime.AnyTo[javaruntime.Collection](javaruntime.Ref(Triangulate_DelaunayTriangulationBuilder_extractUniqueCoordinates(geom)))
 }
-func (this *Triangulate_DelaunayTriangulationBuilder) SetSites_Collection(coords java.Collection) {
-	this.siteCoords = java.AnyTo[java.Collection](java.Ref(Triangulate_DelaunayTriangulationBuilder_unique(Geom_CoordinateArrays_toCoordinateArray(coords))))
+func (this *Triangulate_DelaunayTriangulationBuilder) SetSites_Collection(coords javaruntime.Collection) {
+	this.siteCoords = javaruntime.AnyTo[javaruntime.Collection](javaruntime.Ref(Triangulate_DelaunayTriangulationBuilder_unique(Geom_CoordinateArrays_toCoordinateArray(coords))))
 }
 func (this *Triangulate_DelaunayTriangulationBuilder) SetTolerance_double(tolerance float64) {
 	this.tolerance = tolerance
@@ -99,10 +99,10 @@ func (this *Triangulate_DelaunayTriangulationBuilder) create() {
 		return
 	}
 	var siteEnv *Geom_Envelope = Triangulate_DelaunayTriangulationBuilder_envelope(this.siteCoords)
-	var vertices java.List = Triangulate_DelaunayTriangulationBuilder_toVertices(this.siteCoords)
+	var vertices javaruntime.List = Triangulate_DelaunayTriangulationBuilder_toVertices(this.siteCoords)
 	this.subdiv = TriangulateQuadedge_QuadEdgeSubdivision_new(siteEnv, this.tolerance)
 	var triangulator *Triangulate_IncrementalDelaunayTriangulator = Triangulate_IncrementalDelaunayTriangulator_new(this.subdiv)
-	triangulator.InsertSites_Collection(java.AnyTo[java.Collection](vertices))
+	triangulator.InsertSites_Collection(javaruntime.AnyTo[javaruntime.Collection](vertices))
 }
 func (this *Triangulate_DelaunayTriangulationBuilder) GetSubdivision() *TriangulateQuadedge_QuadEdgeSubdivision {
 	this.create()

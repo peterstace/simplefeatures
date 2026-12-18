@@ -3,13 +3,13 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.index.bintree.IntervalList
 type IndexBintree_IntervalList struct {
 	jhash_ int32
-	list   java.List
+	list   javaruntime.List
 }
 
 func (this *IndexBintree_IntervalList) JClass_IndexBintree_IntervalList() *IndexBintree_IntervalList {
@@ -43,20 +43,20 @@ func IndexBintree_IntervalList_new() *IndexBintree_IntervalList {
 	return this
 }
 func (this *IndexBintree_IntervalList) IndexBintree_IntervalList_init() {
-	this.list = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	this.list = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 
 }
 func (this *IndexBintree_IntervalList) Add_Interval(interval *IndexBintree_Interval) {
-	this.list.Add_Object(java.Ref(interval))
+	this.list.Add_Object(javaruntime.Ref(interval))
 }
-func (this *IndexBintree_IntervalList) Query_Interval(searchInterval *IndexBintree_Interval) java.List {
-	var result java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+func (this *IndexBintree_IntervalList) Query_Interval(searchInterval *IndexBintree_Interval) javaruntime.List {
+	var result javaruntime.List = javaruntime.AnyTo[javaruntime.List](javaruntime.Ref(javaruntime.ArrayList_new()))
 	{
-		var i java.Iterator = this.list.Iterator()
+		var i javaruntime.Iterator = this.list.Iterator()
 		for i.HasNext() {
 			var interval *IndexBintree_Interval = IndexBintree_Interval_fromAny(i.Next())
 			if interval.Overlaps_Interval(searchInterval) {
-				result.Add_Object(java.Ref(interval))
+				result.Add_Object(javaruntime.Ref(interval))
 			}
 		}
 	}

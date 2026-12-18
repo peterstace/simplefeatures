@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -12,7 +12,7 @@ import (
 // org.locationtech.jts.operation.polygonize.PolygonizerTest
 type OperationPolygonize_PolygonizerTest struct {
 	Testjts_GeometryTestCase
-	LINES_CHECKERBOARD []*java.String
+	LINES_CHECKERBOARD []*javaruntime.String
 }
 
 func (this *OperationPolygonize_PolygonizerTest) JClass_OperationPolygonize_PolygonizerTest() *OperationPolygonize_PolygonizerTest {
@@ -48,47 +48,47 @@ func OperationPolygonize_PolygonizerTest_downcast(p *Testjts_GeometryTestCase) *
 		return nil
 	}
 	if p.jkind_ < 287 || p.jkind_ > 287 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.polygonize.PolygonizerTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.polygonize.PolygonizerTest"))
 	}
 	return (*OperationPolygonize_PolygonizerTest)(unsafe.Pointer(p))
 }
-func OperationPolygonize_PolygonizerTest_new(name *java.String) *OperationPolygonize_PolygonizerTest {
+func OperationPolygonize_PolygonizerTest_new(name *javaruntime.String) *OperationPolygonize_PolygonizerTest {
 	this := &OperationPolygonize_PolygonizerTest{}
 	this.jkind_ = 287
 	this.JSetSelf(this)
 	this.OperationPolygonize_PolygonizerTest_init(name)
 	return this
 }
-func (this *OperationPolygonize_PolygonizerTest) OperationPolygonize_PolygonizerTest_init(name *java.String) {
-	this.LINES_CHECKERBOARD = []*java.String{jlit_4261, jlit_4262, jlit_4263, jlit_4264, jlit_4265, jlit_4266, jlit_3917, jlit_4267, jlit_4268, jlit_4269, jlit_4270, jlit_4271, jlit_4272, jlit_4273, jlit_4274, jlit_4275, jlit_4276, jlit_4277, jlit_4278, jlit_4279}
+func (this *OperationPolygonize_PolygonizerTest) OperationPolygonize_PolygonizerTest_init(name *javaruntime.String) {
+	this.LINES_CHECKERBOARD = []*javaruntime.String{jlit_4261, jlit_4262, jlit_4263, jlit_4264, jlit_4265, jlit_4266, jlit_3917, jlit_4267, jlit_4268, jlit_4269, jlit_4270, jlit_4271, jlit_4272, jlit_4273, jlit_4274, jlit_4275, jlit_4276, jlit_4277, jlit_4278, jlit_4279}
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *OperationPolygonize_PolygonizerTest) TestEmptyInput() {
-	this.checkPolygonize_StringArr_StringArr([]*java.String{jlit_896, jlit_896}, []*java.String{})
+	this.checkPolygonize_StringArr_StringArr([]*javaruntime.String{jlit_896, jlit_896}, []*javaruntime.String{})
 }
 func (this *OperationPolygonize_PolygonizerTest) TestPolygonWithTouchingHole() {
-	this.checkPolygonize_StringArr_StringArr([]*java.String{jlit_4280, jlit_4281}, []*java.String{jlit_4282, jlit_4283})
+	this.checkPolygonize_StringArr_StringArr([]*javaruntime.String{jlit_4280, jlit_4281}, []*javaruntime.String{jlit_4282, jlit_4283})
 }
 func (this *OperationPolygonize_PolygonizerTest) TestPolygonWithTouchingHoleAndNotch() {
-	this.checkPolygonize_StringArr_StringArr([]*java.String{jlit_4284, jlit_4285, jlit_4286, jlit_4287, jlit_4288, jlit_4289}, []*java.String{jlit_4290, jlit_4291, jlit_4292})
+	this.checkPolygonize_StringArr_StringArr([]*javaruntime.String{jlit_4284, jlit_4285, jlit_4286, jlit_4287, jlit_4288, jlit_4289}, []*javaruntime.String{jlit_4290, jlit_4291, jlit_4292})
 }
 func (this *OperationPolygonize_PolygonizerTest) TestPolygonal1() {
-	this.checkPolygonize_boolean_StringArr_StringArr(true, []*java.String{jlit_4293, jlit_4294}, []*java.String{jlit_4295})
+	this.checkPolygonize_boolean_StringArr_StringArr(true, []*javaruntime.String{jlit_4293, jlit_4294}, []*javaruntime.String{jlit_4295})
 }
 func (this *OperationPolygonize_PolygonizerTest) TestPolygonal2() {
-	this.checkPolygonize_boolean_StringArr_StringArr(true, []*java.String{jlit_4296, jlit_4297, jlit_4298, jlit_4299, jlit_4300, jlit_4301, jlit_4302}, []*java.String{jlit_4303, jlit_4304})
+	this.checkPolygonize_boolean_StringArr_StringArr(true, []*javaruntime.String{jlit_4296, jlit_4297, jlit_4298, jlit_4299, jlit_4300, jlit_4301, jlit_4302}, []*javaruntime.String{jlit_4303, jlit_4304})
 }
 func (this *OperationPolygonize_PolygonizerTest) TestPolygonal_OuterOnly_1() {
-	this.checkPolygonize_boolean_StringArr_StringArr(true, []*java.String{jlit_4305, jlit_3917, jlit_4306, jlit_4307}, []*java.String{jlit_4308})
+	this.checkPolygonize_boolean_StringArr_StringArr(true, []*javaruntime.String{jlit_4305, jlit_3917, jlit_4306, jlit_4307}, []*javaruntime.String{jlit_4308})
 }
 func (this *OperationPolygonize_PolygonizerTest) TestPolygonal_OuterOnly_2() {
-	this.checkPolygonize_boolean_StringArr_StringArr(true, []*java.String{jlit_4309, jlit_4027, jlit_4310, jlit_4311, jlit_4312, jlit_4313, jlit_4314}, []*java.String{jlit_4315, jlit_4316})
+	this.checkPolygonize_boolean_StringArr_StringArr(true, []*javaruntime.String{jlit_4309, jlit_4027, jlit_4310, jlit_4311, jlit_4312, jlit_4313, jlit_4314}, []*javaruntime.String{jlit_4315, jlit_4316})
 }
 func (this *OperationPolygonize_PolygonizerTest) TestPolygonal_OuterOnly_Checkerboard() {
-	this.checkPolygonize_boolean_StringArr_StringArr(true, this.LINES_CHECKERBOARD, []*java.String{jlit_3915, jlit_4317, jlit_4318, jlit_4319, jlit_4320})
+	this.checkPolygonize_boolean_StringArr_StringArr(true, this.LINES_CHECKERBOARD, []*javaruntime.String{jlit_3915, jlit_4317, jlit_4318, jlit_4319, jlit_4320})
 }
 func (this *OperationPolygonize_PolygonizerTest) TestNonNodedWithHoleNotAssignable() {
-	this.checkPolygonizeNoError_StringArr([]*java.String{jlit_4321})
+	this.checkPolygonizeNoError_StringArr([]*javaruntime.String{jlit_4321})
 }
 func (this *OperationPolygonize_PolygonizerTest) TestUniqueInvalidRings() {
 	this.checkPolygonizeInvalidRings_String_String(jlit_4322, jlit_4323)
@@ -96,31 +96,31 @@ func (this *OperationPolygonize_PolygonizerTest) TestUniqueInvalidRings() {
 func (this *OperationPolygonize_PolygonizerTest) TestUniqueInvalidRings2() {
 	this.checkPolygonizeInvalidRings_String_String(jlit_4324, jlit_4325)
 }
-func (this *OperationPolygonize_PolygonizerTest) checkPolygonize_StringArr_StringArr(inputWKT []*java.String, expectedWKT []*java.String) {
+func (this *OperationPolygonize_PolygonizerTest) checkPolygonize_StringArr_StringArr(inputWKT []*javaruntime.String, expectedWKT []*javaruntime.String) {
 	this.checkPolygonize_boolean_StringArr_StringArr(false, inputWKT, expectedWKT)
 }
-func (this *OperationPolygonize_PolygonizerTest) checkPolygonize_String_StringArr(inputWKT *java.String, expectedWKT []*java.String) {
-	this.checkPolygonize_boolean_StringArr_StringArr(false, []*java.String{inputWKT}, expectedWKT)
+func (this *OperationPolygonize_PolygonizerTest) checkPolygonize_String_StringArr(inputWKT *javaruntime.String, expectedWKT []*javaruntime.String) {
+	this.checkPolygonize_boolean_StringArr_StringArr(false, []*javaruntime.String{inputWKT}, expectedWKT)
 }
-func (this *OperationPolygonize_PolygonizerTest) checkPolygonize_boolean_StringArr_StringArr(extractOnlyPolygonal bool, inputWKT []*java.String, expectedWKT []*java.String) {
+func (this *OperationPolygonize_PolygonizerTest) checkPolygonize_boolean_StringArr_StringArr(extractOnlyPolygonal bool, inputWKT []*javaruntime.String, expectedWKT []*javaruntime.String) {
 	var polygonizer *OperationPolygonize_Polygonizer = OperationPolygonize_Polygonizer_new_boolean(extractOnlyPolygonal)
-	polygonizer.Add_Collection(java.AnyTo[java.Collection](this.ReadList_StringArr(inputWKT)))
-	var expected java.List = this.ReadList_StringArr(expectedWKT)
-	var actual java.Collection = polygonizer.GetPolygons()
-	this.CheckEqual_Collection_Collection(java.AnyTo[java.Collection](expected), actual)
+	polygonizer.Add_Collection(javaruntime.AnyTo[javaruntime.Collection](this.ReadList_StringArr(inputWKT)))
+	var expected javaruntime.List = this.ReadList_StringArr(expectedWKT)
+	var actual javaruntime.Collection = polygonizer.GetPolygons()
+	this.CheckEqual_Collection_Collection(javaruntime.AnyTo[javaruntime.Collection](expected), actual)
 }
-func (this *OperationPolygonize_PolygonizerTest) checkPolygonizeNoError_StringArr(inputWKT []*java.String) {
+func (this *OperationPolygonize_PolygonizerTest) checkPolygonizeNoError_StringArr(inputWKT []*javaruntime.String) {
 	var polygonizer *OperationPolygonize_Polygonizer = OperationPolygonize_Polygonizer_new()
-	polygonizer.Add_Collection(java.AnyTo[java.Collection](this.ReadList_StringArr(inputWKT)))
-	java.Try(func() int {
+	polygonizer.Add_Collection(javaruntime.AnyTo[javaruntime.Collection](this.ReadList_StringArr(inputWKT)))
+	javaruntime.Try(func() int {
 		{
-			var actual java.Collection = polygonizer.GetPolygons()
+			var actual javaruntime.Collection = polygonizer.GetPolygons()
 			_ = actual
 		}
 		return 0
 	}, func(jex any) (int, bool) {
-		if java.Throwable_isInstance(jex) {
-			var ex *java.Throwable = java.Throwable_fromAny(jex)
+		if javaruntime.Throwable_isInstance(jex) {
+			var ex *javaruntime.Throwable = javaruntime.Throwable_fromAny(jex)
 			{
 				ex.PrintStackTrace()
 				junit.TestCase_fail_String(jlit_4326)
@@ -130,10 +130,10 @@ func (this *OperationPolygonize_PolygonizerTest) checkPolygonizeNoError_StringAr
 		return 0, false
 	}, nil)
 }
-func (this *OperationPolygonize_PolygonizerTest) checkPolygonizeInvalidRings_String_String(inputWKT *java.String, expectedWKT *java.String) {
+func (this *OperationPolygonize_PolygonizerTest) checkPolygonizeInvalidRings_String_String(inputWKT *javaruntime.String, expectedWKT *javaruntime.String) {
 	var polygonizer *OperationPolygonize_Polygonizer = OperationPolygonize_Polygonizer_new()
 	polygonizer.Add_Geometry(this.Read_String(inputWKT))
-	var actualList java.Collection = polygonizer.GetInvalidRingLines()
+	var actualList javaruntime.Collection = polygonizer.GetInvalidRingLines()
 	var expected *Geom_Geometry = this.Read_String(expectedWKT)
 	var actual *Geom_Geometry = expected.GetFactory().BuildGeometry_Collection(actualList)
 	var isSameLinework bool = expected.EqualsTopo_Geometry(actual)

@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -57,7 +57,7 @@ func OperationUnion_PointGeometryUnion_union(pointGeom Geom_Puntal, otherGeom *G
 }
 func (this *OperationUnion_PointGeometryUnion) Union() *Geom_Geometry {
 	var locater *Algorithm_PointLocator = Algorithm_PointLocator_new()
-	var exteriorCoords java.Set = java.AnyTo[java.Set](java.Ref(java.TreeSet_new()))
+	var exteriorCoords javaruntime.Set = javaruntime.AnyTo[javaruntime.Set](javaruntime.Ref(javaruntime.TreeSet_new()))
 	{
 		var i int32 = int32(0)
 		for ; i < this.pointGeom.GetNumGeometries(); i++ {
@@ -73,7 +73,7 @@ func (this *OperationUnion_PointGeometryUnion) Union() *Geom_Geometry {
 		return this.otherGeom
 	}
 	var ptComp *Geom_Geometry = nil
-	var coords []*Geom_Coordinate = Geom_CoordinateArrays_toCoordinateArray(java.AnyTo[java.Collection](exteriorCoords))
+	var coords []*Geom_Coordinate = Geom_CoordinateArrays_toCoordinateArray(javaruntime.AnyTo[javaruntime.Collection](exteriorCoords))
 	if int32(len(coords)) == int32(1) {
 		ptComp = (*Geom_Geometry)(unsafe.Pointer(this.geomFact.CreatePoint_Coordinate(coords[int32(0)])))
 	} else {

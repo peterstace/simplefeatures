@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 	"unsafe"
@@ -47,24 +47,24 @@ func Noding_NodedSegmentStringTest_downcast(p *Testjts_GeometryTestCase) *Noding
 		return nil
 	}
 	if p.jkind_ < 255 || p.jkind_ > 255 {
-		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.noding.NodedSegmentStringTest"))
+		panic(javaruntime.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.noding.NodedSegmentStringTest"))
 	}
 	return (*Noding_NodedSegmentStringTest)(unsafe.Pointer(p))
 }
-func Noding_NodedSegmentStringTest_new(name *java.String) *Noding_NodedSegmentStringTest {
+func Noding_NodedSegmentStringTest_new(name *javaruntime.String) *Noding_NodedSegmentStringTest {
 	this := &Noding_NodedSegmentStringTest{}
 	this.jkind_ = 255
 	this.JSetSelf(this)
 	this.Noding_NodedSegmentStringTest_init(name)
 	return this
 }
-func (this *Noding_NodedSegmentStringTest) Noding_NodedSegmentStringTest_init(name *java.String) {
+func (this *Noding_NodedSegmentStringTest) Noding_NodedSegmentStringTest_init(name *javaruntime.String) {
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *Noding_NodedSegmentStringTest) TestSegmentNodeOrderingForSnappedNodes() {
 	this.checkNoding_String_String_intArr_String(jlit_2926, jlit_2927, []int32{int32(0), int32(0), int32(1), int32(1)}, jlit_2928)
 }
-func (this *Noding_NodedSegmentStringTest) checkNoding_String_String_intArr_String(wktLine *java.String, wktNodes *java.String, segmentIndex []int32, wktExpected *java.String) {
+func (this *Noding_NodedSegmentStringTest) checkNoding_String_String_intArr_String(wktLine *javaruntime.String, wktNodes *javaruntime.String, segmentIndex []int32, wktExpected *javaruntime.String) {
 	var line *Geom_Geometry = this.Read_String(wktLine)
 	var pts *Geom_Geometry = this.Read_String(wktNodes)
 	var nss *Noding_NodedSegmentString = Noding_NodedSegmentString_new_CoordinateArr_Object(line.GetCoordinates(), nil)
@@ -75,8 +75,8 @@ func (this *Noding_NodedSegmentStringTest) checkNoding_String_String_intArr_Stri
 			nss.AddIntersection_Coordinate_int(node[i], segmentIndex[i])
 		}
 	}
-	var nodedSS java.List = Noding_NodingTestUtil_getNodedSubstrings(nss)
-	var result *Geom_Geometry = Noding_NodingTestUtil_toLines(java.AnyTo[java.Collection](nodedSS), line.GetFactory())
+	var nodedSS javaruntime.List = Noding_NodingTestUtil_getNodedSubstrings(nss)
+	var result *Geom_Geometry = Noding_NodingTestUtil_toLines(javaruntime.AnyTo[javaruntime.Collection](nodedSS), line.GetFactory())
 	var expected *Geom_Geometry = this.Read_String(wktExpected)
 	this.CheckEqual_Geometry_Geometry(expected, result)
 }

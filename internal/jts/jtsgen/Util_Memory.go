@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 )
 
 // org.locationtech.jts.util.Memory
@@ -44,44 +44,44 @@ func (this *Util_Memory) Util_Memory_init() {
 
 }
 func Util_Memory_used() int64 {
-	var runtime *java.Runtime = java.Runtime_getRuntime()
+	var runtime *javaruntime.Runtime = javaruntime.Runtime_getRuntime()
 	return (runtime.TotalMemory() - runtime.FreeMemory())
 }
-func Util_Memory_usedString() *java.String {
+func Util_Memory_usedString() *javaruntime.String {
 	return Util_Memory_format(Util_Memory_used())
 }
 func Util_Memory_free() int64 {
-	var runtime *java.Runtime = java.Runtime_getRuntime()
+	var runtime *javaruntime.Runtime = javaruntime.Runtime_getRuntime()
 	return runtime.FreeMemory()
 }
-func Util_Memory_freeString() *java.String {
+func Util_Memory_freeString() *javaruntime.String {
 	return Util_Memory_format(Util_Memory_free())
 }
 func Util_Memory_total() int64 {
-	var runtime *java.Runtime = java.Runtime_getRuntime()
+	var runtime *javaruntime.Runtime = javaruntime.Runtime_getRuntime()
 	return runtime.TotalMemory()
 }
-func Util_Memory_totalString() *java.String {
+func Util_Memory_totalString() *javaruntime.String {
 	return Util_Memory_format(Util_Memory_total())
 }
-func Util_Memory_usedTotalString() *java.String {
-	return java.Concat(jlit_445, Util_Memory_usedString(), jlit_446, Util_Memory_totalString())
+func Util_Memory_usedTotalString() *javaruntime.String {
+	return javaruntime.Concat(jlit_445, Util_Memory_usedString(), jlit_446, Util_Memory_totalString())
 }
-func Util_Memory_allString() *java.String {
-	return java.Concat(jlit_445, Util_Memory_usedString(), jlit_447, Util_Memory_freeString(), jlit_446, Util_Memory_totalString())
+func Util_Memory_allString() *javaruntime.String {
+	return javaruntime.Concat(jlit_445, Util_Memory_usedString(), jlit_447, Util_Memory_freeString(), jlit_446, Util_Memory_totalString())
 }
-func Util_Memory_format(mem int64) *java.String {
+func Util_Memory_format(mem int64) *javaruntime.String {
 	if float64(mem) < float64(2048.0) {
-		return java.Concat(java.StrOfLong(mem), jlit_448)
+		return javaruntime.Concat(javaruntime.StrOfLong(mem), jlit_448)
 	}
 	if float64(mem) < float64(2097152.0) {
-		return java.Concat(java.StrOfDouble(Util_Memory_round((float64(mem) / float64(1024.0)))), jlit_449)
+		return javaruntime.Concat(javaruntime.StrOfDouble(Util_Memory_round((float64(mem) / float64(1024.0)))), jlit_449)
 	}
 	if float64(mem) < float64(2.147483648e9) {
-		return java.Concat(java.StrOfDouble(Util_Memory_round((float64(mem) / float64(1048576.0)))), jlit_450)
+		return javaruntime.Concat(javaruntime.StrOfDouble(Util_Memory_round((float64(mem) / float64(1048576.0)))), jlit_450)
 	}
-	return java.Concat(java.StrOfDouble(Util_Memory_round((float64(mem) / float64(1.073741824e9)))), jlit_451)
+	return javaruntime.Concat(javaruntime.StrOfDouble(Util_Memory_round((float64(mem) / float64(1.073741824e9)))), jlit_451)
 }
 func Util_Memory_round(d float64) float64 {
-	return (java.Math_ceil(float64(d*float64(int32(100)))) / float64(int32(100)))
+	return (javaruntime.Math_ceil(float64(d*float64(int32(100)))) / float64(int32(100)))
 }

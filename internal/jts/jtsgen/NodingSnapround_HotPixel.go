@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -60,7 +60,7 @@ func (this *NodingSnapround_HotPixel) NodingSnapround_HotPixel_init(pt *Geom_Coo
 	this.originalPt = pt
 	this.scaleFactor = scaleFactor
 	if scaleFactor <= float64(int32(0)) {
-		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_274)))
+		panic(javaruntime.Ref(javaruntime.IllegalArgumentException_new_String(jlit_274)))
 	}
 	if scaleFactor != float64(1.0) {
 		this.hpx = this.scaleRound_double(pt.GetX())
@@ -86,7 +86,7 @@ func (this *NodingSnapround_HotPixel) SetToNode() {
 	this.isNode = true
 }
 func (this *NodingSnapround_HotPixel) scaleRound_double(val float64) float64 {
-	return float64(java.Math_round_double(float64(val * this.scaleFactor)))
+	return float64(javaruntime.Math_round_double(float64(val * this.scaleFactor)))
 }
 func (this *NodingSnapround_HotPixel) scale_double(val float64) float64 {
 	return float64(val * this.scaleFactor)
@@ -130,22 +130,22 @@ func (this *NodingSnapround_HotPixel) intersectsScaled_double_double_double_doub
 		qy = p0y
 	}
 	var maxx float64 = (this.hpx + float64(0.5))
-	var segMinx float64 = java.Math_min_double_double(px, qx)
+	var segMinx float64 = javaruntime.Math_min_double_double(px, qx)
 	if segMinx >= maxx {
 		return false
 	}
 	var minx float64 = (this.hpx - float64(0.5))
-	var segMaxx float64 = java.Math_max_double_double(px, qx)
+	var segMaxx float64 = javaruntime.Math_max_double_double(px, qx)
 	if segMaxx < minx {
 		return false
 	}
 	var maxy float64 = (this.hpy + float64(0.5))
-	var segMiny float64 = java.Math_min_double_double(py, qy)
+	var segMiny float64 = javaruntime.Math_min_double_double(py, qy)
 	if segMiny >= maxy {
 		return false
 	}
 	var miny float64 = (this.hpy - float64(0.5))
-	var segMaxy float64 = java.Math_max_double_double(py, qy)
+	var segMaxy float64 = javaruntime.Math_max_double_double(py, qy)
 	if segMaxy < miny {
 		return false
 	}
@@ -223,6 +223,6 @@ func (this *NodingSnapround_HotPixel) intersectsPixelClosure_Coordinate_Coordina
 	}
 	return false
 }
-func (this *NodingSnapround_HotPixel) ToString() *java.String {
-	return java.Concat(jlit_275, Io_WKTWriter_format_Coordinate(this.originalPt), jlit_48)
+func (this *NodingSnapround_HotPixel) ToString() *javaruntime.String {
+	return javaruntime.Concat(jlit_275, Io_WKTWriter_format_Coordinate(this.originalPt), jlit_48)
 }

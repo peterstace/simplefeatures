@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
 )
@@ -36,13 +36,13 @@ func Index_VertexSequencePackedRtreeTest_isInstance(o any) bool {
 	})
 	return ok
 }
-func Index_VertexSequencePackedRtreeTest_new(name *java.String) *Index_VertexSequencePackedRtreeTest {
+func Index_VertexSequencePackedRtreeTest_new(name *javaruntime.String) *Index_VertexSequencePackedRtreeTest {
 	this := &Index_VertexSequencePackedRtreeTest{}
 	this.JSetSelf(this)
 	this.Index_VertexSequencePackedRtreeTest_init(name)
 	return this
 }
-func (this *Index_VertexSequencePackedRtreeTest) Index_VertexSequencePackedRtreeTest_init(name *java.String) {
+func (this *Index_VertexSequencePackedRtreeTest) Index_VertexSequencePackedRtreeTest_init(name *javaruntime.String) {
 	this.TestCase.TestCase_init_String(name)
 }
 func (this *Index_VertexSequencePackedRtreeTest) Test1() {

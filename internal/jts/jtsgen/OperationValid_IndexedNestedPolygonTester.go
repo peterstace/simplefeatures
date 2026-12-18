@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -12,7 +12,7 @@ type OperationValid_IndexedNestedPolygonTester struct {
 	jhash_    int32
 	multiPoly *Geom_MultiPolygon
 	index     Index_SpatialIndex
-	locators  java.AtomicRef[[]*AlgorithmLocate_IndexedPointInAreaLocator]
+	locators  javaruntime.AtomicRef[[]*AlgorithmLocate_IndexedPointInAreaLocator]
 	nestedPt  *Geom_Coordinate
 }
 
@@ -71,7 +71,7 @@ func OperationValid_IndexedNestedPolygonTester_findIncidentSegmentNestedPoint(sh
 	return shell.GetCoordinateN_int(int32(0))
 }
 func (this *OperationValid_IndexedNestedPolygonTester) loadIndex() {
-	this.index = java.AnyTo[Index_SpatialIndex](IndexStrtree_AbstractSTRtree_toAny((*IndexStrtree_AbstractSTRtree)(unsafe.Pointer(IndexStrtree_STRtree_new()))))
+	this.index = javaruntime.AnyTo[Index_SpatialIndex](IndexStrtree_AbstractSTRtree_toAny((*IndexStrtree_AbstractSTRtree)(unsafe.Pointer(IndexStrtree_STRtree_new()))))
 	{
 		var i int32 = int32(0)
 		for ; i < this.multiPoly.GetNumGeometries_impl(); i++ {
@@ -101,7 +101,7 @@ func (this *OperationValid_IndexedNestedPolygonTester) IsNested() bool {
 		for ; i < this.multiPoly.GetNumGeometries_impl(); i++ {
 			var poly *Geom_Polygon = Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(this.multiPoly.GetGeometryN_int_impl(i))))
 			var shell *Geom_LinearRing = poly.GetExteriorRing()
-			var results java.List = this.index.Query_Envelope(poly.GetEnvelopeInternal())
+			var results javaruntime.List = this.index.Query_Envelope(poly.GetEnvelopeInternal())
 			for jt0 := results.Iterator(); jt0.HasNext(); {
 				var polyIndex any = jt0.Next()
 				var possibleOuterPoly *Geom_Polygon = Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(this.multiPoly.GetGeometryN_int_impl((polyIndex).(int32)))))

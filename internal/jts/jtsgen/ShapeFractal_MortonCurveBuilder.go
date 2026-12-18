@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -46,7 +46,7 @@ func ShapeFractal_MortonCurveBuilder_downcast(p *Shape_GeometricShapeBuilder) *S
 		return nil
 	}
 	if p.jkind_ < 183 || p.jkind_ > 183 {
-		panic(java.ClassCastError(Shape_GeometricShapeBuilder_toAny(p), "org.locationtech.jts.shape.fractal.MortonCurveBuilder"))
+		panic(javaruntime.ClassCastError(Shape_GeometricShapeBuilder_toAny(p), "org.locationtech.jts.shape.fractal.MortonCurveBuilder"))
 	}
 	return (*ShapeFractal_MortonCurveBuilder)(unsafe.Pointer(p))
 }

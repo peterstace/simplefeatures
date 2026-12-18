@@ -3,7 +3,7 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"github.com/peterstace/simplefeatures/internal/jts/javaruntime"
 	"unsafe"
 )
 
@@ -60,16 +60,16 @@ func OperationValid_IsValidOp_isValid_Geometry(geom *Geom_Geometry) bool {
 	return isValidOp.IsValid()
 }
 func OperationValid_IsValidOp_isValid_Coordinate(coord *Geom_Coordinate) bool {
-	if java.Double_isNaN(coord.x) {
+	if javaruntime.Double_isNaN(coord.x) {
 		return false
 	}
-	if java.Double_isInfinite(coord.x) {
+	if javaruntime.Double_isInfinite(coord.x) {
 		return false
 	}
-	if java.Double_isNaN(coord.y) {
+	if javaruntime.Double_isNaN(coord.y) {
 		return false
 	}
-	if java.Double_isInfinite(coord.y) {
+	if javaruntime.Double_isInfinite(coord.y) {
 		return false
 	}
 	return true
@@ -116,7 +116,7 @@ func (this *OperationValid_IsValidOp) isValidGeometry_Geometry(g *Geom_Geometry)
 	if Geom_GeometryCollection_isKind((*Geom_Geometry)(unsafe.Pointer(g))) {
 		return this.isValid_GeometryCollection(Geom_GeometryCollection_downcast((*Geom_Geometry)(unsafe.Pointer(g))))
 	}
-	panic(java.Ref(java.UnsupportedOperationException_new_String(java.ObjectImpl_GetClass(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(g)))).GetName())))
+	panic(javaruntime.Ref(javaruntime.UnsupportedOperationException_new_String(javaruntime.ObjectImpl_GetClass(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(g)))).GetName())))
 }
 func (this *OperationValid_IsValidOp) isValid_Point(g *Geom_Point) bool {
 	this.checkCoordinatesValid_CoordinateArr(g.GetCoordinates_impl())
