@@ -26,10 +26,14 @@ type PreparedGeometry struct {
 }
 
 // preparedRelate is a prepared RelateNG and the mutex that guards it. Unlike
-// the prepared predicates, every evaluation writes to the RelateNG: it numbers
-// the prepared geometry's elements from a counter it keeps, and fills in its
-// point locators as they are needed.
+// the prepared predicates, a prepared RelateNG isn't safe for concurrent use.
 type preparedRelate struct {
+	// TODO: Find a way for Relate calls on one PreparedGeometry to run in
+	// parallel, which the mutex prevents. JTS writes to the prepared RelateNG
+	// during evaluation: RelatePointLocator creates each entry of its
+	// polyLocator array the first time that entry is needed. Two options are
+	// to change the JTS source before it is translated, and to give each
+	// concurrent caller its own RelateNG.
 	mu sync.Mutex
 	ng *jtsgen.OperationRelateng_RelateNG
 }
