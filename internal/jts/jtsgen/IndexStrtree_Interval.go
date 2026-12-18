@@ -8,17 +8,20 @@ import (
 
 // org.locationtech.jts.index.strtree.Interval
 type IndexStrtree_Interval struct {
-	min float64
-	max float64
+	jhash_ int32
+	min    float64
+	max    float64
 }
 
 func (this *IndexStrtree_Interval) JClass_IndexStrtree_Interval() *IndexStrtree_Interval { return this }
 func (this *IndexStrtree_Interval) JClassName() string {
 	return "org.locationtech.jts.index.strtree.Interval"
 }
+func (this *IndexStrtree_Interval) JIdentityHash() *int32 { return &this.jhash_ }
 func (this *IndexStrtree_Interval) JShallowCopy() any {
 	c := new(IndexStrtree_Interval)
 	*c = *this
+	c.jhash_ = 0
 	return c
 }
 func IndexStrtree_Interval_fromAny(o any) *IndexStrtree_Interval {

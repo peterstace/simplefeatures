@@ -8,12 +8,13 @@ import (
 
 // org.locationtech.jts.geom.util.AffineTransformation
 type GeomUtil_AffineTransformation struct {
-	m00 float64
-	m01 float64
-	m02 float64
-	m10 float64
-	m11 float64
-	m12 float64
+	jhash_ int32
+	m00    float64
+	m01    float64
+	m02    float64
+	m10    float64
+	m11    float64
+	m12    float64
 }
 
 func (this *GeomUtil_AffineTransformation) JClass_GeomUtil_AffineTransformation() *GeomUtil_AffineTransformation {
@@ -22,9 +23,11 @@ func (this *GeomUtil_AffineTransformation) JClass_GeomUtil_AffineTransformation(
 func (this *GeomUtil_AffineTransformation) JClassName() string {
 	return "org.locationtech.jts.geom.util.AffineTransformation"
 }
+func (this *GeomUtil_AffineTransformation) JIdentityHash() *int32 { return &this.jhash_ }
 func (this *GeomUtil_AffineTransformation) JShallowCopy() any {
 	c := new(GeomUtil_AffineTransformation)
 	*c = *this
+	c.jhash_ = 0
 	return c
 }
 func GeomUtil_AffineTransformation_fromAny(o any) *GeomUtil_AffineTransformation {

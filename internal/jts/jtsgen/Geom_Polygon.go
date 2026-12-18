@@ -16,7 +16,12 @@ type Geom_Polygon struct {
 
 func (this *Geom_Polygon) JClass_Geom_Polygon() *Geom_Polygon { return this }
 func (this *Geom_Polygon) JClassName() string                 { return "org.locationtech.jts.geom.Polygon" }
-func (this *Geom_Polygon) JShallowCopy() any                  { c := new(Geom_Polygon); *c = *this; return c }
+func (this *Geom_Polygon) JShallowCopy() any {
+	c := new(Geom_Polygon)
+	*c = *this
+	c.jhash_ = 0
+	return c
+}
 func Geom_Polygon_fromAny(o any) *Geom_Polygon {
 	if o == nil {
 		return nil

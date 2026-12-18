@@ -9,6 +9,7 @@ import (
 
 // org.locationtech.jts.linearref.LinearLocation
 type Linearref_LinearLocation struct {
+	jhash_          int32
 	componentIndex  int32
 	segmentIndex    int32
 	segmentFraction float64
@@ -20,9 +21,11 @@ func (this *Linearref_LinearLocation) JClass_Linearref_LinearLocation() *Linearr
 func (this *Linearref_LinearLocation) JClassName() string {
 	return "org.locationtech.jts.linearref.LinearLocation"
 }
+func (this *Linearref_LinearLocation) JIdentityHash() *int32 { return &this.jhash_ }
 func (this *Linearref_LinearLocation) JShallowCopy() any {
 	c := new(Linearref_LinearLocation)
 	*c = *this
+	c.jhash_ = 0
 	return c
 }
 func Linearref_LinearLocation_fromAny(o any) *Linearref_LinearLocation {

@@ -20,6 +20,7 @@ func (this *Geom_CoordinateXYZM) JClassName() string {
 func (this *Geom_CoordinateXYZM) JShallowCopy() any {
 	c := new(Geom_CoordinateXYZM)
 	*c = *this
+	c.jhash_ = 0
 	return c
 }
 func Geom_CoordinateXYZM_fromAny(o any) *Geom_CoordinateXYZM {

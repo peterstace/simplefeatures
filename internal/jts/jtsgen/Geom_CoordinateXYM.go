@@ -19,6 +19,7 @@ func (this *Geom_CoordinateXYM) JClassName() string                             
 func (this *Geom_CoordinateXYM) JShallowCopy() any {
 	c := new(Geom_CoordinateXYM)
 	*c = *this
+	c.jhash_ = 0
 	return c
 }
 func Geom_CoordinateXYM_fromAny(o any) *Geom_CoordinateXYM {

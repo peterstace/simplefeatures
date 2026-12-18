@@ -10,6 +10,7 @@ import (
 
 // org.locationtech.jts.geom.PrecisionModel
 type Geom_PrecisionModel struct {
+	jhash_    int32
 	modelType *Geom_PrecisionModel_Type
 	scale     float64
 	gridSize  float64
@@ -19,9 +20,11 @@ func (this *Geom_PrecisionModel) JClass_Geom_PrecisionModel() *Geom_PrecisionMod
 func (this *Geom_PrecisionModel) JClassName() string {
 	return "org.locationtech.jts.geom.PrecisionModel"
 }
+func (this *Geom_PrecisionModel) JIdentityHash() *int32 { return &this.jhash_ }
 func (this *Geom_PrecisionModel) JShallowCopy() any {
 	c := new(Geom_PrecisionModel)
 	*c = *this
+	c.jhash_ = 0
 	return c
 }
 func Geom_PrecisionModel_fromAny(o any) *Geom_PrecisionModel {

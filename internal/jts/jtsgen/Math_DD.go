@@ -9,14 +9,16 @@ import (
 
 // org.locationtech.jts.math.DD
 type Math_DD struct {
-	hi float64
-	lo float64
+	jhash_ int32
+	hi     float64
+	lo     float64
 }
 
 func (this *Math_DD) JClass_Math_DD() *Math_DD { return this }
 func (this *Math_DD) JClassName() string       { return "org.locationtech.jts.math.DD" }
+func (this *Math_DD) JIdentityHash() *int32    { return &this.jhash_ }
 func (this *Math_DD) JComparableSelf() string  { return "org.locationtech.jts.math.DD" }
-func (this *Math_DD) JShallowCopy() any        { c := new(Math_DD); *c = *this; return c }
+func (this *Math_DD) JShallowCopy() any        { c := new(Math_DD); *c = *this; c.jhash_ = 0; return c }
 func Math_DD_fromAny(o any) *Math_DD {
 	if o == nil {
 		return nil

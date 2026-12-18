@@ -15,7 +15,7 @@ type Geom_Point struct {
 
 func (this *Geom_Point) JClass_Geom_Point() *Geom_Point { return this }
 func (this *Geom_Point) JClassName() string             { return "org.locationtech.jts.geom.Point" }
-func (this *Geom_Point) JShallowCopy() any              { c := new(Geom_Point); *c = *this; return c }
+func (this *Geom_Point) JShallowCopy() any              { c := new(Geom_Point); *c = *this; c.jhash_ = 0; return c }
 func Geom_Point_fromAny(o any) *Geom_Point {
 	if o == nil {
 		return nil

@@ -15,7 +15,12 @@ type Geom_CoordinateXY struct {
 
 func (this *Geom_CoordinateXY) JClass_Geom_CoordinateXY() *Geom_CoordinateXY { return this }
 func (this *Geom_CoordinateXY) JClassName() string                           { return "org.locationtech.jts.geom.CoordinateXY" }
-func (this *Geom_CoordinateXY) JShallowCopy() any                            { c := new(Geom_CoordinateXY); *c = *this; return c }
+func (this *Geom_CoordinateXY) JShallowCopy() any {
+	c := new(Geom_CoordinateXY)
+	*c = *this
+	c.jhash_ = 0
+	return c
+}
 func Geom_CoordinateXY_fromAny(o any) *Geom_CoordinateXY {
 	if o == nil {
 		return nil

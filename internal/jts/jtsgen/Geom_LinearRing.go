@@ -14,7 +14,12 @@ type Geom_LinearRing struct {
 
 func (this *Geom_LinearRing) JClass_Geom_LinearRing() *Geom_LinearRing { return this }
 func (this *Geom_LinearRing) JClassName() string                       { return "org.locationtech.jts.geom.LinearRing" }
-func (this *Geom_LinearRing) JShallowCopy() any                        { c := new(Geom_LinearRing); *c = *this; return c }
+func (this *Geom_LinearRing) JShallowCopy() any {
+	c := new(Geom_LinearRing)
+	*c = *this
+	c.jhash_ = 0
+	return c
+}
 func Geom_LinearRing_fromAny(o any) *Geom_LinearRing {
 	if o == nil {
 		return nil

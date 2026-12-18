@@ -11,6 +11,7 @@ import (
 // org.locationtech.jts.geom.Geometry
 type Geom_Geometry struct {
 	jkind_   int32
+	jhash_   int32
 	envelope atomic.Pointer[Geom_Envelope]
 	factory  *Geom_GeometryFactory
 	SRID     int32
@@ -19,6 +20,7 @@ type Geom_Geometry struct {
 
 func (this *Geom_Geometry) JClass_Geom_Geometry() *Geom_Geometry { return this }
 func (this *Geom_Geometry) JClassName() string                   { return "org.locationtech.jts.geom.Geometry" }
+func (this *Geom_Geometry) JIdentityHash() *int32                { return &this.jhash_ }
 func Geom_Geometry_fromAny(o any) *Geom_Geometry {
 	if o == nil {
 		return nil

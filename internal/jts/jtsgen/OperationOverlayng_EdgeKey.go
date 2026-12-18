@@ -8,10 +8,11 @@ import (
 
 // org.locationtech.jts.operation.overlayng.EdgeKey
 type OperationOverlayng_EdgeKey struct {
-	p0x float64
-	p0y float64
-	p1x float64
-	p1y float64
+	jhash_ int32
+	p0x    float64
+	p0y    float64
+	p1x    float64
+	p1y    float64
 }
 
 func (this *OperationOverlayng_EdgeKey) JClass_OperationOverlayng_EdgeKey() *OperationOverlayng_EdgeKey {
@@ -20,12 +21,14 @@ func (this *OperationOverlayng_EdgeKey) JClass_OperationOverlayng_EdgeKey() *Ope
 func (this *OperationOverlayng_EdgeKey) JClassName() string {
 	return "org.locationtech.jts.operation.overlayng.EdgeKey"
 }
+func (this *OperationOverlayng_EdgeKey) JIdentityHash() *int32 { return &this.jhash_ }
 func (this *OperationOverlayng_EdgeKey) JComparableSelf() string {
 	return "org.locationtech.jts.operation.overlayng.EdgeKey"
 }
 func (this *OperationOverlayng_EdgeKey) JShallowCopy() any {
 	c := new(OperationOverlayng_EdgeKey)
 	*c = *this
+	c.jhash_ = 0
 	return c
 }
 func OperationOverlayng_EdgeKey_fromAny(o any) *OperationOverlayng_EdgeKey {

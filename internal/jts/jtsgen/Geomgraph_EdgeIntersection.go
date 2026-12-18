@@ -9,6 +9,7 @@ import (
 
 // org.locationtech.jts.geomgraph.EdgeIntersection
 type Geomgraph_EdgeIntersection struct {
+	jhash_       int32
 	coord        *Geom_Coordinate
 	segmentIndex int32
 	dist         float64
@@ -20,9 +21,11 @@ func (this *Geomgraph_EdgeIntersection) JClass_Geomgraph_EdgeIntersection() *Geo
 func (this *Geomgraph_EdgeIntersection) JClassName() string {
 	return "org.locationtech.jts.geomgraph.EdgeIntersection"
 }
+func (this *Geomgraph_EdgeIntersection) JIdentityHash() *int32 { return &this.jhash_ }
 func (this *Geomgraph_EdgeIntersection) JShallowCopy() any {
 	c := new(Geomgraph_EdgeIntersection)
 	*c = *this
+	c.jhash_ = 0
 	return c
 }
 func Geomgraph_EdgeIntersection_fromAny(o any) *Geomgraph_EdgeIntersection {

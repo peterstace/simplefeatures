@@ -14,7 +14,12 @@ type Geom_MultiPolygon struct {
 
 func (this *Geom_MultiPolygon) JClass_Geom_MultiPolygon() *Geom_MultiPolygon { return this }
 func (this *Geom_MultiPolygon) JClassName() string                           { return "org.locationtech.jts.geom.MultiPolygon" }
-func (this *Geom_MultiPolygon) JShallowCopy() any                            { c := new(Geom_MultiPolygon); *c = *this; return c }
+func (this *Geom_MultiPolygon) JShallowCopy() any {
+	c := new(Geom_MultiPolygon)
+	*c = *this
+	c.jhash_ = 0
+	return c
+}
 func Geom_MultiPolygon_fromAny(o any) *Geom_MultiPolygon {
 	if o == nil {
 		return nil

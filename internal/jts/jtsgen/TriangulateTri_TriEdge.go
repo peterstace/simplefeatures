@@ -9,8 +9,9 @@ import (
 
 // org.locationtech.jts.triangulate.tri.TriEdge
 type TriangulateTri_TriEdge struct {
-	p0 *Geom_Coordinate
-	p1 *Geom_Coordinate
+	jhash_ int32
+	p0     *Geom_Coordinate
+	p1     *Geom_Coordinate
 }
 
 func (this *TriangulateTri_TriEdge) JClass_TriangulateTri_TriEdge() *TriangulateTri_TriEdge {
@@ -19,9 +20,11 @@ func (this *TriangulateTri_TriEdge) JClass_TriangulateTri_TriEdge() *Triangulate
 func (this *TriangulateTri_TriEdge) JClassName() string {
 	return "org.locationtech.jts.triangulate.tri.TriEdge"
 }
+func (this *TriangulateTri_TriEdge) JIdentityHash() *int32 { return &this.jhash_ }
 func (this *TriangulateTri_TriEdge) JShallowCopy() any {
 	c := new(TriangulateTri_TriEdge)
 	*c = *this
+	c.jhash_ = 0
 	return c
 }
 func TriangulateTri_TriEdge_fromAny(o any) *TriangulateTri_TriEdge {

@@ -221,6 +221,7 @@ func (this *Coverage_CoveragePolygonValidator_CoverageRingSegment) JClassName() 
 func (this *Coverage_CoveragePolygonValidator_CoverageRingSegment) JShallowCopy() any {
 	c := new(Coverage_CoveragePolygonValidator_CoverageRingSegment)
 	*c = *this
+	c.jhash_ = 0
 	return c
 }
 func Coverage_CoveragePolygonValidator_CoverageRingSegment_fromAny(o any) *Coverage_CoveragePolygonValidator_CoverageRingSegment {

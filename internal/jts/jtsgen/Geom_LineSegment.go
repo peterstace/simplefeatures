@@ -11,13 +11,20 @@ import (
 // org.locationtech.jts.geom.LineSegment
 type Geom_LineSegment struct {
 	jkind_ int32
+	jhash_ int32
 	p0     *Geom_Coordinate
 	p1     *Geom_Coordinate
 }
 
 func (this *Geom_LineSegment) JClass_Geom_LineSegment() *Geom_LineSegment { return this }
 func (this *Geom_LineSegment) JClassName() string                         { return "org.locationtech.jts.geom.LineSegment" }
-func (this *Geom_LineSegment) JShallowCopy() any                          { c := new(Geom_LineSegment); *c = *this; return c }
+func (this *Geom_LineSegment) JIdentityHash() *int32                      { return &this.jhash_ }
+func (this *Geom_LineSegment) JShallowCopy() any {
+	c := new(Geom_LineSegment)
+	*c = *this
+	c.jhash_ = 0
+	return c
+}
 func Geom_LineSegment_fromAny(o any) *Geom_LineSegment {
 	if o == nil {
 		return nil

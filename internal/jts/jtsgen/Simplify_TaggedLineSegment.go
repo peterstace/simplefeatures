@@ -23,6 +23,7 @@ func (this *Simplify_TaggedLineSegment) JClassName() string {
 func (this *Simplify_TaggedLineSegment) JShallowCopy() any {
 	c := new(Simplify_TaggedLineSegment)
 	*c = *this
+	c.jhash_ = 0
 	return c
 }
 func Simplify_TaggedLineSegment_fromAny(o any) *Simplify_TaggedLineSegment {

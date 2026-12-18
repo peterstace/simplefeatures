@@ -11,6 +11,7 @@ import (
 // org.locationtech.jts.geom.Coordinate
 type Geom_Coordinate struct {
 	jkind_ int32
+	jhash_ int32
 	x      float64
 	y      float64
 	z      float64
@@ -18,8 +19,14 @@ type Geom_Coordinate struct {
 
 func (this *Geom_Coordinate) JClass_Geom_Coordinate() *Geom_Coordinate { return this }
 func (this *Geom_Coordinate) JClassName() string                       { return "org.locationtech.jts.geom.Coordinate" }
+func (this *Geom_Coordinate) JIdentityHash() *int32                    { return &this.jhash_ }
 func (this *Geom_Coordinate) JComparableSelf() string                  { return "org.locationtech.jts.geom.Coordinate" }
-func (this *Geom_Coordinate) JShallowCopy() any                        { c := new(Geom_Coordinate); *c = *this; return c }
+func (this *Geom_Coordinate) JShallowCopy() any {
+	c := new(Geom_Coordinate)
+	*c = *this
+	c.jhash_ = 0
+	return c
+}
 func Geom_Coordinate_fromAny(o any) *Geom_Coordinate {
 	if o == nil {
 		return nil

@@ -249,6 +249,7 @@ func (this *Noding_BoundaryChainNoder_Segment) JClassName() string {
 func (this *Noding_BoundaryChainNoder_Segment) JShallowCopy() any {
 	c := new(Noding_BoundaryChainNoder_Segment)
 	*c = *this
+	c.jhash_ = 0
 	return c
 }
 func Noding_BoundaryChainNoder_Segment_fromAny(o any) *Noding_BoundaryChainNoder_Segment {

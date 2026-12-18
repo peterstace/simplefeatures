@@ -9,6 +9,7 @@ import (
 
 // org.locationtech.jts.noding.OrientedCoordinateArray
 type Noding_OrientedCoordinateArray struct {
+	jhash_      int32
 	pts         []*Geom_Coordinate
 	orientation bool
 }
@@ -19,9 +20,11 @@ func (this *Noding_OrientedCoordinateArray) JClass_Noding_OrientedCoordinateArra
 func (this *Noding_OrientedCoordinateArray) JClassName() string {
 	return "org.locationtech.jts.noding.OrientedCoordinateArray"
 }
+func (this *Noding_OrientedCoordinateArray) JIdentityHash() *int32 { return &this.jhash_ }
 func (this *Noding_OrientedCoordinateArray) JShallowCopy() any {
 	c := new(Noding_OrientedCoordinateArray)
 	*c = *this
+	c.jhash_ = 0
 	return c
 }
 func Noding_OrientedCoordinateArray_fromAny(o any) *Noding_OrientedCoordinateArray {

@@ -8,15 +8,22 @@ import (
 
 // org.locationtech.jts.geom.Envelope
 type Geom_Envelope struct {
-	minx float64
-	maxx float64
-	miny float64
-	maxy float64
+	jhash_ int32
+	minx   float64
+	maxx   float64
+	miny   float64
+	maxy   float64
 }
 
 func (this *Geom_Envelope) JClass_Geom_Envelope() *Geom_Envelope { return this }
 func (this *Geom_Envelope) JClassName() string                   { return "org.locationtech.jts.geom.Envelope" }
-func (this *Geom_Envelope) JShallowCopy() any                    { c := new(Geom_Envelope); *c = *this; return c }
+func (this *Geom_Envelope) JIdentityHash() *int32                { return &this.jhash_ }
+func (this *Geom_Envelope) JShallowCopy() any {
+	c := new(Geom_Envelope)
+	*c = *this
+	c.jhash_ = 0
+	return c
+}
 func Geom_Envelope_fromAny(o any) *Geom_Envelope {
 	if o == nil {
 		return nil

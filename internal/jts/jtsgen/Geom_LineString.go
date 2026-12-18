@@ -15,7 +15,12 @@ type Geom_LineString struct {
 
 func (this *Geom_LineString) JClass_Geom_LineString() *Geom_LineString { return this }
 func (this *Geom_LineString) JClassName() string                       { return "org.locationtech.jts.geom.LineString" }
-func (this *Geom_LineString) JShallowCopy() any                        { c := new(Geom_LineString); *c = *this; return c }
+func (this *Geom_LineString) JShallowCopy() any {
+	c := new(Geom_LineString)
+	*c = *this
+	c.jhash_ = 0
+	return c
+}
 func Geom_LineString_fromAny(o any) *Geom_LineString {
 	if o == nil {
 		return nil

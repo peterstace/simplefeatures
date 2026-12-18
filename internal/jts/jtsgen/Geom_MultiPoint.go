@@ -14,7 +14,12 @@ type Geom_MultiPoint struct {
 
 func (this *Geom_MultiPoint) JClass_Geom_MultiPoint() *Geom_MultiPoint { return this }
 func (this *Geom_MultiPoint) JClassName() string                       { return "org.locationtech.jts.geom.MultiPoint" }
-func (this *Geom_MultiPoint) JShallowCopy() any                        { c := new(Geom_MultiPoint); *c = *this; return c }
+func (this *Geom_MultiPoint) JShallowCopy() any {
+	c := new(Geom_MultiPoint)
+	*c = *this
+	c.jhash_ = 0
+	return c
+}
 func Geom_MultiPoint_fromAny(o any) *Geom_MultiPoint {
 	if o == nil {
 		return nil

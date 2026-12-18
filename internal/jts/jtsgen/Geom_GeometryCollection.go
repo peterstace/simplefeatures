@@ -24,6 +24,7 @@ func (this *Geom_GeometryCollection) JClassName() string {
 func (this *Geom_GeometryCollection) JShallowCopy() any {
 	c := new(Geom_GeometryCollection)
 	*c = *this
+	c.jhash_ = 0
 	return c
 }
 func Geom_GeometryCollection_fromAny(o any) *Geom_GeometryCollection {

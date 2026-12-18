@@ -131,6 +131,11 @@ The root of each class hierarchy has a `jkind_` field holding the object's
 concrete class ID. IDs are numbered in preorder, so the classes in any subtree
 have contiguous IDs and `instanceof` against a class is a range check.
 
+The root also has a `jhash_` field holding the object's identity hash code once
+one is assigned. Java arrays and runtime objects that don't have such a field
+get their identity hash codes from a table keyed by identity, which keeps those
+objects alive.
+
 A method that a subclass overrides gets a dispatcher at the class that
 introduces it. The dispatcher switches on `jkind_` and calls the `_impl` method
 of the class whose implementation applies. A call site calls the `_impl` method

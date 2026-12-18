@@ -19,6 +19,7 @@ func (this *Geom_MultiLineString) JClassName() string {
 func (this *Geom_MultiLineString) JShallowCopy() any {
 	c := new(Geom_MultiLineString)
 	*c = *this
+	c.jhash_ = 0
 	return c
 }
 func Geom_MultiLineString_fromAny(o any) *Geom_MultiLineString {

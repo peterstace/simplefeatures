@@ -9,6 +9,7 @@ import (
 
 // org.locationtech.jts.operation.relateng.NodeSection
 type OperationRelateng_NodeSection struct {
+	jhash_         int32
 	isA            bool
 	dim            int32
 	id             int32
@@ -26,12 +27,14 @@ func (this *OperationRelateng_NodeSection) JClass_OperationRelateng_NodeSection(
 func (this *OperationRelateng_NodeSection) JClassName() string {
 	return "org.locationtech.jts.operation.relateng.NodeSection"
 }
+func (this *OperationRelateng_NodeSection) JIdentityHash() *int32 { return &this.jhash_ }
 func (this *OperationRelateng_NodeSection) JComparableSelf() string {
 	return "org.locationtech.jts.operation.relateng.NodeSection"
 }
 func (this *OperationRelateng_NodeSection) JShallowCopy() any {
 	c := new(OperationRelateng_NodeSection)
 	*c = *this
+	c.jhash_ = 0
 	return c
 }
 func OperationRelateng_NodeSection_fromAny(o any) *OperationRelateng_NodeSection {

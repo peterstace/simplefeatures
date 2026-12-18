@@ -113,16 +113,10 @@ final class ClassEmitter {
         w("}");
     }
 
+    // A class that overrides hashCode still needs the field: HashMap calls
+    // System.identityHashCode to order keys whose hash codes collide.
     private boolean needsIdentityHash(Model.ClassInfo c) {
-        if (c.superInfo != null || c.rtSuper != null) {
-            return false;
-        }
-        for (Symbol s : c.sym.members().getSymbolsByName(model.names.hashCode, LookupKind.NON_RECURSIVE)) {
-            if (s instanceof MethodSymbol m && m.params.isEmpty()) {
-                return false;
-            }
-        }
-        return true;
+        return c.superInfo == null && c.rtSuper == null;
     }
 
     private void emitIdentity(Model.ClassInfo c) {
@@ -141,7 +135,7 @@ final class ClassEmitter {
                     + Translator.goQuote(c.sym.flatname.toString()) + " }");
         }
         if (!c.isAbstract()) {
-            boolean hashField = needsIdentityHash(c.root) && c.root.rtSuper == null && c.root.superInfo == null;
+            boolean hashField = needsIdentityHash(c.root);
             // A clone has a new identity: a fresh identity hash and monitor.
             w("func (this *" + g + ") JShallowCopy() any { c := new(" + g + "); *c = *this"
                     + (hashField ? "; c.jhash_ = 0" : "") + (c.root.hasMonitor ? "; c.jmon_ = sync.Mutex{}" : "")

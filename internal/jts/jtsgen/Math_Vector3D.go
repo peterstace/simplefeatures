@@ -8,14 +8,21 @@ import (
 
 // org.locationtech.jts.math.Vector3D
 type Math_Vector3D struct {
-	x float64
-	y float64
-	z float64
+	jhash_ int32
+	x      float64
+	y      float64
+	z      float64
 }
 
 func (this *Math_Vector3D) JClass_Math_Vector3D() *Math_Vector3D { return this }
 func (this *Math_Vector3D) JClassName() string                   { return "org.locationtech.jts.math.Vector3D" }
-func (this *Math_Vector3D) JShallowCopy() any                    { c := new(Math_Vector3D); *c = *this; return c }
+func (this *Math_Vector3D) JIdentityHash() *int32                { return &this.jhash_ }
+func (this *Math_Vector3D) JShallowCopy() any {
+	c := new(Math_Vector3D)
+	*c = *this
+	c.jhash_ = 0
+	return c
+}
 func Math_Vector3D_fromAny(o any) *Math_Vector3D {
 	if o == nil {
 		return nil
