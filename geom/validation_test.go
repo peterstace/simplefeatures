@@ -198,6 +198,17 @@ func TestPolygonValidation(t *testing.T) {
 	}
 }
 
+// Regression test for issue #296: floating-point rounding makes the three
+// vertices appear collinear even though the represented coordinates are not.
+func TestPolygonValidationNearlyCollinearRingIsValid(t *testing.T) {
+	poly, err := geom.UnmarshalWKT(
+		"POLYGON((-0.80952380952381 0.19047619047619,-0.5 0.5,0 1,-0.80952380952381 0.19047619047619))",
+		geom.NoValidate{},
+	)
+	hard.NoErr(t, err)
+	hard.NoErr(t, poly.Validate())
+}
+
 func TestMultiPointValidation(t *testing.T) {
 	t.Run("valid", func(t *testing.T) {
 		mp := geom.NewMultiPoint([]geom.Point{

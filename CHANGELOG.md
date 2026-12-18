@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Fix polygon validation misclassifying some nearly collinear rings because
+  of floating-point rounding.
+
 ## v0.60.0
 
 2026-12-18
