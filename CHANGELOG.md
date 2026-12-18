@@ -8,8 +8,9 @@
   `Relate` (`Equals`, `Disjoint`, `Touches`, `Contains`, `Covers`, `Within`,
   `CoveredBy`, `Crosses` and `Overlaps`) use it too. The new port is translated
   by machine from JTS's master branch (commit `2bedbab6`) and checked against
-  JTS running on the JVM, and geometries are passed to it directly rather than
-  encoded as WKB.
+  JTS running on the JVM. The overlays and `Buffer` pass geometries to it
+  directly rather than encoding them as WKB, as `Relate`, its predicates and
+  `PreparedGeometry` have done since v0.60.0.
 
   For inputs of 1,000 to 10,000 vertices, the overlays take 35% to 50% less
   time, `Relate` and `Buffer` 55% to 70% less, and `Prepare` about 80% less.
