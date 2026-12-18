@@ -23,25 +23,21 @@ fixes that no release has yet. A later commit is ported by naming it in
 
 ## Components
 
-| Component  | Location                        | Language | Written by      |
-| ---        | ---                             | ---      | ---             |
-| Translator | `tools/translator`              | Java     | hand            |
-| Port       | `jtsgen/`                       | Go       | translator only |
-| Runtime    | `javaruntime/`                  | Go       | hand            |
-| JUnit shim | `junit/`                        | Go       | hand            |
-| Oracle     | `tools/oracle` (JVM), `oracle/` | Java, Go | hand            |
+| Component      | Location           | Language | Written by      | Description                                                                                                                                                                   |
+| ---            | ---                | ---      | ---             | ---                                                                                                                                                                           |
+| Translator     | `tools/translator` | Java     | hand            | Parses and type-checks the JTS sources with javac's compiler API, and writes the port.                                                                                        |
+| Port           | `jtsgen/`          | Go       | translator only | The Go translation of JTS and of its JUnit tests.                                                                                                                             |
+| Runtime        | `javaruntime/`     | Go       | hand            | Implements the JDK classes and Java language semantics that the port uses.                                                                                                    |
+| JDK vectors    | `tools/jdkvectors` | Java     | hand            | Java programs that record JDK results in `javaruntime/testdata` for the runtime's tests to replay. Two of them instead generate the runtime's Unicode and locale data tables. |
+| JUnit shim     | `junit/`           | Go       | hand            | Implements the parts of JUnit that the port's tests use, on top of Go's `testing` package.                                                                                    |
+| Oracle driver  | `tools/oracle`     | Java     | hand            | A JVM process that runs the JTS operations it is sent and prints their results.                                                                                               |
+| Oracle harness | `oracle/`          | Go       | hand            | Go tests that send each operation to the driver and to the port, and require identical results.                                                                               |
 
-The translator parses and type-checks the JTS sources with javac's compiler API
-and writes the Go package in `jtsgen/`. Generated files are never edited by
-hand: a wrong result is fixed in the translator or the runtime, and the package
-is regenerated with `tools/translate.sh`.
+The port's files are never edited by hand: a wrong result is fixed in the
+translator or the runtime, and the port is regenerated with
+`tools/translate.sh`.
 
-The runtime implements the JDK classes and language semantics that the
-generated code uses. It is small compared to the port and is where human review
-effort goes.
-
-The oracle runs the same operations through JTS on the JVM and through the
-port, and requires identical output.
+The runtime is small compared to the port and is where human review effort goes.
 
 `tools/setup.sh` puts the JTS sources at the ported commit, compiled JTS
 classes, and the JUnit jars needed to type-check the JTS tests in `tools/.cache`
