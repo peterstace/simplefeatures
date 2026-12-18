@@ -100,8 +100,8 @@ func (this *Precision_CommonBits) GetCommon() float64 {
 func (this *Precision_CommonBits) ToString_long(bits int64) *java.String {
 	var x float64 = java.Double_longBitsToDouble(bits)
 	var numStr *java.String = java.Long_toBinaryString(bits)
-	var padStr *java.String = java.Concat(jlit_162, numStr)
+	var padStr *java.String = java.Concat(jlit_173, numStr)
 	var bitStr *java.String = padStr.Substring_int((padStr.Length() - int32(64)))
-	var str *java.String = java.Concat(bitStr.Substring_int_int(int32(0), int32(1)), jlit_134, bitStr.Substring_int_int(int32(1), int32(12)), jlit_396, bitStr.Substring_int(int32(12)), jlit_98, java.StrOfDouble(x), jlit_99)
+	var str *java.String = java.Concat(bitStr.Substring_int_int(int32(0), int32(1)), jlit_143, bitStr.Substring_int_int(int32(1), int32(12)), jlit_407, bitStr.Substring_int(int32(12)), jlit_106, java.StrOfDouble(x), jlit_107)
 	return str
 }

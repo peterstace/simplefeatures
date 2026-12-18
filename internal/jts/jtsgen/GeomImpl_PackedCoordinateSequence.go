@@ -70,7 +70,7 @@ const GeomImpl_PackedCoordinateSequence_serialVersionUID int64 = int64(-31518990
 func (this *GeomImpl_PackedCoordinateSequence) GeomImpl_PackedCoordinateSequence_init(dimension int32, measures int32) {
 
 	if (dimension - measures) < int32(2) {
-		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_101)))
+		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_109)))
 	}
 	this.dimension = dimension
 	this.measures = measures
@@ -291,7 +291,7 @@ func GeomImpl_PackedCoordinateSequence_Double_new_doubleArr_int_int(coords []flo
 func (this *GeomImpl_PackedCoordinateSequence_Double) GeomImpl_PackedCoordinateSequence_Double_init_doubleArr_int_int(coords []float64, dimension int32, measures int32) {
 	this.GeomImpl_PackedCoordinateSequence.GeomImpl_PackedCoordinateSequence_init(dimension, measures)
 	if (int32(len(coords)) % dimension) != int32(0) {
-		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_102)))
+		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_110)))
 	}
 	this.coords = coords
 }
@@ -478,7 +478,7 @@ func GeomImpl_PackedCoordinateSequence_Float_new_floatArr_int_int(coords []float
 func (this *GeomImpl_PackedCoordinateSequence_Float) GeomImpl_PackedCoordinateSequence_Float_init_floatArr_int_int(coords []float32, dimension int32, measures int32) {
 	this.GeomImpl_PackedCoordinateSequence.GeomImpl_PackedCoordinateSequence_init(dimension, measures)
 	if (int32(len(coords)) % dimension) != int32(0) {
-		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_102)))
+		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_110)))
 	}
 	this.coords = coords
 }

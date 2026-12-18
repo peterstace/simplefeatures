@@ -85,7 +85,7 @@ func GeomUtil_GeometryExtracter_isOfType(geom *Geom_Geometry, geometryType *java
 	if geom.GetGeometryType() == geometryType {
 		return true
 	}
-	if (geometryType == jlit_61) && (geom.GetGeometryType() == jlit_62) {
+	if (geometryType == jlit_69) && (geom.GetGeometryType() == jlit_70) {
 		return true
 	}
 	return false

@@ -45,63 +45,91 @@ func (this *Io_WKBReaderTest) Io_WKBReaderTest_init(name *java.String) {
 	this.rdrM = Io_WKTReader_new_GeometryFactory(Geom_GeometryFactory_new_CoordinateSequenceFactory(java.AnyTo[Geom_CoordinateSequenceFactory](java.Ref(GeomImpl_PackedCoordinateSequenceFactory_DOUBLE_FACTORY))))
 	this.TestCase.TestCase_init_String(name)
 }
+func Io_WKBReaderTest_nest(prefix *java.String, depth int32) *java.String {
+	var wkb *java.StringBuilder = java.StringBuilder_new()
+	{
+		var i int32 = int32(0)
+		for ; i < depth; i++ {
+			wkb.Append_String(prefix)
+		}
+	}
+	return java.StringBuilder_fromAny(wkb.Append_String(jlit_2356)).ToString()
+}
+func Io_WKBReaderTest_checkNestingDepthException(wkbHex *java.String) {
+	java.Try(func() int {
+		{
+			Io_WKBReader_new().Read_byteArr(Io_WKBReader_hexToBytes(wkbHex))
+			junit.TestCase_fail()
+		}
+		return 0
+	}, func(jex any) (int, bool) {
+		if Io_ParseException_isInstance(jex) {
+			var e *Io_ParseException = Io_ParseException_fromAny(jex)
+			{
+				junit.TestCase_assertEquals_String_String(java.Concat(jlit_194, java.StrOfInt(int32(Io_WKBReader_MAX_DEPTH))), e.GetMessage())
+			}
+			return 0, true
+		}
+		return 0, false
+	}, nil)
+}
 func (this *Io_WKBReaderTest) TestShortPolygons() {
-	this.checkWKBGeometry_String_String(jlit_2069, jlit_2070)
-	this.checkWKBGeometry_String_String(jlit_2071, jlit_2070)
+	this.checkWKBGeometry_String_String(jlit_2357, jlit_2358)
+	this.checkWKBGeometry_String_String(jlit_2359, jlit_2358)
 }
 func (this *Io_WKBReaderTest) TestSinglePointLineString() {
-	this.checkWKBGeometry_String_String(jlit_2072, jlit_2073)
+	this.checkWKBGeometry_String_String(jlit_2360, jlit_2361)
 }
 func (this *Io_WKBReaderTest) TestSpatialiteMultiGeometry() {
-	this.checkWKBGeometry_String_String(jlit_2074, jlit_2075)
-	this.checkWKBGeometry_String_String(jlit_2076, jlit_2077)
-	this.checkWKBGeometry_String_String(jlit_2078, jlit_2079)
-	this.checkWKBGeometry_String_String(jlit_2080, jlit_2081)
+	this.checkWKBGeometry_String_String(jlit_2362, jlit_2363)
+	this.checkWKBGeometry_String_String(jlit_2364, jlit_2365)
+	this.checkWKBGeometry_String_String(jlit_2366, jlit_2367)
+	this.checkWKBGeometry_String_String(jlit_2368, jlit_2369)
 }
 func (this *Io_WKBReaderTest) Test2dSpatialiteWKB() {
-	this.checkWKBGeometry_String_String(jlit_2082, jlit_2083)
-	this.checkWKBGeometry_String_String(jlit_2084, jlit_2085)
-	this.checkWKBGeometry_String_String(jlit_2086, jlit_2087)
-	this.checkWKBGeometry_String_String(jlit_2088, jlit_2089)
-	this.checkWKBGeometry_String_String(jlit_2090, jlit_2091)
-	var multiPolygonWkt *java.String = jlit_2092
-	this.checkWKBGeometry_String_String(jlit_2093, multiPolygonWkt)
-	this.checkWKBGeometry_String_String(jlit_2094, multiPolygonWkt)
-	var geometryCollectionWkt *java.String = jlit_2095
-	this.checkWKBGeometry_String_String(jlit_2096, geometryCollectionWkt)
-	this.checkWKBGeometry_String_String(jlit_2097, geometryCollectionWkt)
+	this.checkWKBGeometry_String_String(jlit_2370, jlit_2371)
+	this.checkWKBGeometry_String_String(jlit_2372, jlit_2373)
+	this.checkWKBGeometry_String_String(jlit_2374, jlit_2375)
+	this.checkWKBGeometry_String_String(jlit_2376, jlit_2377)
+	this.checkWKBGeometry_String_String(jlit_2378, jlit_2379)
+	var multiPolygonWkt *java.String = jlit_2380
+	this.checkWKBGeometry_String_String(jlit_2381, multiPolygonWkt)
+	this.checkWKBGeometry_String_String(jlit_2382, multiPolygonWkt)
+	var geometryCollectionWkt *java.String = jlit_2383
+	this.checkWKBGeometry_String_String(jlit_2384, geometryCollectionWkt)
+	this.checkWKBGeometry_String_String(jlit_2385, geometryCollectionWkt)
 }
 func (this *Io_WKBReaderTest) TestSpatialiteWKB_Z() {
-	this.checkWKBGeometry_String_String(jlit_2098, jlit_2099)
-	this.checkWKBGeometry_String_String(jlit_2100, jlit_2101)
-	this.checkWKBGeometry_String_String(jlit_2102, jlit_2103)
-	this.checkWKBGeometry_String_String(jlit_2104, jlit_2105)
-	this.checkWKBGeometry_String_String(jlit_2106, jlit_2107)
-	this.checkWKBGeometry_String_String(jlit_2108, jlit_2109)
+	this.checkWKBGeometry_String_String(jlit_2386, jlit_2387)
+	this.checkWKBGeometry_String_String(jlit_2388, jlit_2389)
+	this.checkWKBGeometry_String_String(jlit_2390, jlit_2391)
+	this.checkWKBGeometry_String_String(jlit_2392, jlit_2393)
+	this.checkWKBGeometry_String_String(jlit_2394, jlit_2395)
+	this.checkWKBGeometry_String_String(jlit_2396, jlit_2397)
 }
 func (this *Io_WKBReaderTest) TestSpatialiteWKB_M() {
-	this.checkWKBGeometry_String_String(jlit_2110, jlit_2111)
-	this.checkWKBGeometry_String_String(jlit_2112, jlit_2113)
-	this.checkWKBGeometry_String_String(jlit_2114, jlit_2115)
-	this.checkWKBGeometry_String_String(jlit_2104, jlit_2116)
-	this.checkWKBGeometry_String_String(jlit_2117, jlit_2118)
-	this.checkWKBGeometry_String_String(jlit_2119, jlit_2120)
+	this.checkWKBGeometry_String_String(jlit_2398, jlit_2399)
+	this.checkWKBGeometry_String_String(jlit_2400, jlit_2401)
+	this.checkWKBGeometry_String_String(jlit_2402, jlit_2403)
+	this.checkWKBGeometry_String_String(jlit_2392, jlit_2404)
+	this.checkWKBGeometry_String_String(jlit_2405, jlit_2406)
+	this.checkWKBGeometry_String_String(jlit_2407, jlit_2408)
 }
 func (this *Io_WKBReaderTest) TestSpatialiteWKB_ZM() {
-	this.checkWKBGeometry_String_String(jlit_2121, jlit_2122)
-	this.checkWKBGeometry_String_String(jlit_2123, jlit_2124)
-	this.checkWKBGeometry_String_String(jlit_2125, jlit_2126)
-	this.checkWKBGeometry_String_String(jlit_2127, jlit_2128)
-	this.checkWKBGeometry_String_String(jlit_2129, jlit_2130)
-	this.checkWKBGeometry_String_String(jlit_2131, jlit_2132)
+	this.checkWKBGeometry_String_String(jlit_2409, jlit_2410)
+	this.checkWKBGeometry_String_String(jlit_2411, jlit_2412)
+	this.checkWKBGeometry_String_String(jlit_2413, jlit_2414)
+	this.checkWKBGeometry_String_String(jlit_2415, jlit_2416)
+	this.checkWKBGeometry_String_String(jlit_2417, jlit_2418)
+	this.checkWKBGeometry_String_String(jlit_2419, jlit_2420)
 }
 func (this *Io_WKBReaderTest) TestSRIDInSubGeometry() {
-	this.checkSRID_String_int(jlit_2094, int32(4326))
-	this.checkSRID_String_int(jlit_2097, int32(4326))
+	this.checkSRID_String_int(jlit_2382, int32(4326))
+	this.checkSRID_String_int(jlit_2385, int32(4326))
 }
 func (this *Io_WKBReaderTest) TestInvalidWkbShouldBeReadable() {
 	var wkbReader *Io_WKBReader = Io_WKBReader_new_GeometryFactory(this.geomFactory)
-	var geometry *Geom_Geometry = wkbReader.Read_byteArr(Io_WKBReader_hexToBytes(jlit_2133))
+	var geometry *Geom_Geometry = wkbReader.Read_byteArr(Io_WKBReader_hexToBytes(jlit_2421))
 	junit.TestCase_assertTrue_boolean(Geom_GeometryCollection_isKind((*Geom_Geometry)(unsafe.Pointer(geometry))))
 	junit.TestCase_assertEquals_int_int(int32(4326), geometry.GetSRID())
 	var geometryCollection *Geom_GeometryCollection = Geom_GeometryCollection_downcast((*Geom_Geometry)(unsafe.Pointer(geometry)))
@@ -115,22 +143,30 @@ func (this *Io_WKBReaderTest) TestInvalidWkbShouldBeReadable() {
 	junit.TestCase_assertTrue_boolean(Geom_Polygon_isKind((*Geom_Geometry)(unsafe.Pointer(lastSubGeometry))))
 	junit.TestCase_assertEquals_int_int(int32(2029), lastSubGeometry.GetSRID())
 }
+func (this *Io_WKBReaderTest) TestNestedGeometryCollection() {
+	var wkb *java.String = Io_WKBReaderTest_nest(jlit_2422, Io_WKBReader_MAX_DEPTH)
+	junit.TestCase_assertEquals_int_int(int32(1), Io_WKBReader_new().Read_byteArr(Io_WKBReader_hexToBytes(wkb)).GetNumPoints())
+	Io_WKBReaderTest_checkNestingDepthException(Io_WKBReaderTest_nest(jlit_2422, (Io_WKBReader_MAX_DEPTH + int32(1))))
+}
+func (this *Io_WKBReaderTest) TestNestedMultiPoint() {
+	Io_WKBReaderTest_checkNestingDepthException(Io_WKBReaderTest_nest(jlit_2423, (Io_WKBReader_MAX_DEPTH + int32(1))))
+}
 func (this *Io_WKBReaderTest) TestHugeNumberOfPoints() {
-	this.checkWKBParseException_String(jlit_2134)
+	this.checkWKBParseException_String(jlit_2424)
 }
 func (this *Io_WKBReaderTest) TestNumCoordsNegative() {
-	this.checkWKBParseException_String(jlit_2135)
+	this.checkWKBParseException_String(jlit_2425)
 }
 func (this *Io_WKBReaderTest) TestNumElementsNegative() {
-	this.checkWKBParseException_String(jlit_2136)
+	this.checkWKBParseException_String(jlit_2426)
 }
 func (this *Io_WKBReaderTest) TestNumRingsNegative() {
-	this.checkWKBParseException_String(jlit_2137)
+	this.checkWKBParseException_String(jlit_2427)
 }
 func (this *Io_WKBReaderTest) checkWKBParseException_String(wkbHex *java.String) {
 	if jf := java.Try(func() int {
 		{
-			this.checkWKBGeometry_String_String(wkbHex, jlit_0)
+			this.checkWKBGeometry_String_String(wkbHex, jlit_141)
 		}
 		return 0
 	}, func(jex any) (int, bool) {
@@ -155,10 +191,10 @@ func (this *Io_WKBReaderTest) checkWKBGeometry_String_String(wkbHex *java.String
 	var wkb []int8 = Io_WKBReader_hexToBytes(wkbHex)
 	var g2 *Geom_Geometry = wkbReader.Read_byteArr(wkb)
 	var useRdr *Io_WKTReader = this.rdr
-	if expectedWKT.Contains_CharSequence(java.Ref(jlit_202)) {
+	if expectedWKT.Contains_CharSequence(java.Ref(jlit_215)) {
 		useRdr = this.rdrM
 	} else {
-		if expectedWKT.Contains_CharSequence(java.Ref(jlit_2138)) || expectedWKT.Contains_CharSequence(java.Ref(jlit_2139)) {
+		if expectedWKT.Contains_CharSequence(java.Ref(jlit_2428)) || expectedWKT.Contains_CharSequence(java.Ref(jlit_2429)) {
 			useRdr = this.rdrM
 		}
 	}
@@ -185,7 +221,7 @@ func (this *Io_WKBReaderTest) checkSRID_String_int(wkbHex *java.String, expected
 }
 func TestIo_WKBReaderTest_test2dSpatialiteWKB(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKBReaderTest_new(jlit_2140)
+		tc := Io_WKBReaderTest_new(jlit_2430)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.Test2dSpatialiteWKB()
@@ -193,7 +229,7 @@ func TestIo_WKBReaderTest_test2dSpatialiteWKB(t *testing.T) {
 }
 func TestIo_WKBReaderTest_testHugeNumberOfPoints(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKBReaderTest_new(jlit_2141)
+		tc := Io_WKBReaderTest_new(jlit_2431)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestHugeNumberOfPoints()
@@ -201,15 +237,31 @@ func TestIo_WKBReaderTest_testHugeNumberOfPoints(t *testing.T) {
 }
 func TestIo_WKBReaderTest_testInvalidWkbShouldBeReadable(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKBReaderTest_new(jlit_2142)
+		tc := Io_WKBReaderTest_new(jlit_2432)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestInvalidWkbShouldBeReadable()
 	})
 }
+func TestIo_WKBReaderTest_testNestedGeometryCollection(t *testing.T) {
+	junit.Run(t, func() {
+		tc := Io_WKBReaderTest_new(jlit_2094)
+		tc.SetUp()
+		defer tc.TearDown()
+		tc.TestNestedGeometryCollection()
+	})
+}
+func TestIo_WKBReaderTest_testNestedMultiPoint(t *testing.T) {
+	junit.Run(t, func() {
+		tc := Io_WKBReaderTest_new(jlit_2433)
+		tc.SetUp()
+		defer tc.TearDown()
+		tc.TestNestedMultiPoint()
+	})
+}
 func TestIo_WKBReaderTest_testNumCoordsNegative(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKBReaderTest_new(jlit_2143)
+		tc := Io_WKBReaderTest_new(jlit_2434)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestNumCoordsNegative()
@@ -217,7 +269,7 @@ func TestIo_WKBReaderTest_testNumCoordsNegative(t *testing.T) {
 }
 func TestIo_WKBReaderTest_testNumElementsNegative(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKBReaderTest_new(jlit_2144)
+		tc := Io_WKBReaderTest_new(jlit_2435)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestNumElementsNegative()
@@ -225,7 +277,7 @@ func TestIo_WKBReaderTest_testNumElementsNegative(t *testing.T) {
 }
 func TestIo_WKBReaderTest_testNumRingsNegative(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKBReaderTest_new(jlit_2145)
+		tc := Io_WKBReaderTest_new(jlit_2436)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestNumRingsNegative()
@@ -233,7 +285,7 @@ func TestIo_WKBReaderTest_testNumRingsNegative(t *testing.T) {
 }
 func TestIo_WKBReaderTest_testSRIDInSubGeometry(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKBReaderTest_new(jlit_2146)
+		tc := Io_WKBReaderTest_new(jlit_2437)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestSRIDInSubGeometry()
@@ -241,7 +293,7 @@ func TestIo_WKBReaderTest_testSRIDInSubGeometry(t *testing.T) {
 }
 func TestIo_WKBReaderTest_testShortPolygons(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKBReaderTest_new(jlit_2147)
+		tc := Io_WKBReaderTest_new(jlit_2438)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestShortPolygons()
@@ -249,7 +301,7 @@ func TestIo_WKBReaderTest_testShortPolygons(t *testing.T) {
 }
 func TestIo_WKBReaderTest_testSinglePointLineString(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKBReaderTest_new(jlit_2148)
+		tc := Io_WKBReaderTest_new(jlit_2439)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestSinglePointLineString()
@@ -257,7 +309,7 @@ func TestIo_WKBReaderTest_testSinglePointLineString(t *testing.T) {
 }
 func TestIo_WKBReaderTest_testSpatialiteMultiGeometry(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKBReaderTest_new(jlit_2149)
+		tc := Io_WKBReaderTest_new(jlit_2440)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestSpatialiteMultiGeometry()
@@ -265,7 +317,7 @@ func TestIo_WKBReaderTest_testSpatialiteMultiGeometry(t *testing.T) {
 }
 func TestIo_WKBReaderTest_testSpatialiteWKB_M(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKBReaderTest_new(jlit_2150)
+		tc := Io_WKBReaderTest_new(jlit_2441)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestSpatialiteWKB_M()
@@ -273,7 +325,7 @@ func TestIo_WKBReaderTest_testSpatialiteWKB_M(t *testing.T) {
 }
 func TestIo_WKBReaderTest_testSpatialiteWKB_Z(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKBReaderTest_new(jlit_2151)
+		tc := Io_WKBReaderTest_new(jlit_2442)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestSpatialiteWKB_Z()
@@ -281,7 +333,7 @@ func TestIo_WKBReaderTest_testSpatialiteWKB_Z(t *testing.T) {
 }
 func TestIo_WKBReaderTest_testSpatialiteWKB_ZM(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKBReaderTest_new(jlit_2152)
+		tc := Io_WKBReaderTest_new(jlit_2443)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestSpatialiteWKB_ZM()

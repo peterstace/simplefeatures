@@ -32,20 +32,20 @@ func Algorithm_AreaTest_isInstance(o any) bool {
 	return ok
 }
 func Algorithm_AreaTest_isKind(p *Testjts_GeometryTestCase) bool {
-	return p != nil && p.jkind_ >= 197 && p.jkind_ <= 197
+	return p != nil && p.jkind_ >= 204 && p.jkind_ <= 204
 }
 func Algorithm_AreaTest_downcast(p *Testjts_GeometryTestCase) *Algorithm_AreaTest {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 197 || p.jkind_ > 197 {
+	if p.jkind_ < 204 || p.jkind_ > 204 {
 		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.algorithm.AreaTest"))
 	}
 	return (*Algorithm_AreaTest)(unsafe.Pointer(p))
 }
 func Algorithm_AreaTest_new(name *java.String) *Algorithm_AreaTest {
 	this := &Algorithm_AreaTest{}
-	this.jkind_ = 197
+	this.jkind_ = 204
 	this.JSetSelf(this)
 	this.Algorithm_AreaTest_init(name)
 	return this
@@ -54,13 +54,13 @@ func (this *Algorithm_AreaTest) Algorithm_AreaTest_init(name *java.String) {
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *Algorithm_AreaTest) TestArea() {
-	this.CheckAreaOfRing_String_double(jlit_462, float64(10000.0))
+	this.CheckAreaOfRing_String_double(jlit_473, float64(10000.0))
 }
 func (this *Algorithm_AreaTest) TestAreaSignedCW() {
-	this.CheckAreaOfRingSigned_String_double(jlit_462, float64(10000.0))
+	this.CheckAreaOfRingSigned_String_double(jlit_473, float64(10000.0))
 }
 func (this *Algorithm_AreaTest) TestAreaSignedCCW() {
-	this.CheckAreaOfRingSigned_String_double(jlit_463, float64(-10000.0))
+	this.CheckAreaOfRingSigned_String_double(jlit_474, float64(-10000.0))
 }
 func (this *Algorithm_AreaTest) CheckAreaOfRing_String_double(wkt *java.String, expectedArea float64) {
 	var ring *Geom_LinearRing = Geom_LinearRing_downcast((*Geom_Geometry)(unsafe.Pointer(this.Read_String(wkt))))
@@ -82,7 +82,7 @@ func (this *Algorithm_AreaTest) CheckAreaOfRingSigned_String_double(wkt *java.St
 }
 func TestAlgorithm_AreaTest_testArea(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_AreaTest_new(jlit_464)
+		tc := Algorithm_AreaTest_new(jlit_475)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestArea()
@@ -90,7 +90,7 @@ func TestAlgorithm_AreaTest_testArea(t *testing.T) {
 }
 func TestAlgorithm_AreaTest_testAreaSignedCCW(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_AreaTest_new(jlit_465)
+		tc := Algorithm_AreaTest_new(jlit_476)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestAreaSignedCCW()
@@ -98,7 +98,7 @@ func TestAlgorithm_AreaTest_testAreaSignedCCW(t *testing.T) {
 }
 func TestAlgorithm_AreaTest_testAreaSignedCW(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_AreaTest_new(jlit_466)
+		tc := Algorithm_AreaTest_new(jlit_477)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestAreaSignedCW()

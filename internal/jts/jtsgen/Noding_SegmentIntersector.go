@@ -8,3 +8,7 @@ type Noding_SegmentIntersector interface {
 	IsDone() bool
 	ProcessIntersections_SegmentString_int_SegmentString_int(a0 Noding_SegmentString, a1 int32, a2 Noding_SegmentString, a3 int32)
 }
+
+func Noding_SegmentIntersector_default_IsDone(this Noding_SegmentIntersector) bool {
+	return false
+}

@@ -123,20 +123,20 @@ func Noding_BoundarySegmentNoder_Segment_isInstance(o any) bool {
 	return ok
 }
 func Noding_BoundarySegmentNoder_Segment_isKind(p *Geom_LineSegment) bool {
-	return p != nil && p.jkind_ >= 85 && p.jkind_ <= 85
+	return p != nil && p.jkind_ >= 86 && p.jkind_ <= 86
 }
 func Noding_BoundarySegmentNoder_Segment_downcast(p *Geom_LineSegment) *Noding_BoundarySegmentNoder_Segment {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 85 || p.jkind_ > 85 {
+	if p.jkind_ < 86 || p.jkind_ > 86 {
 		panic(java.ClassCastError(Geom_LineSegment_toAny(p), "org.locationtech.jts.noding.BoundarySegmentNoder$Segment"))
 	}
 	return (*Noding_BoundarySegmentNoder_Segment)(unsafe.Pointer(p))
 }
 func Noding_BoundarySegmentNoder_Segment_new(p0 *Geom_Coordinate, p1 *Geom_Coordinate, segStr Noding_SegmentString, index int32) *Noding_BoundarySegmentNoder_Segment {
 	this := &Noding_BoundarySegmentNoder_Segment{}
-	this.jkind_ = 85
+	this.jkind_ = 86
 	this.Noding_BoundarySegmentNoder_Segment_init(p0, p1, segStr, index)
 	return this
 }

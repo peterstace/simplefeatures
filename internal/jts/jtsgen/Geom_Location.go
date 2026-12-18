@@ -57,5 +57,5 @@ func Geom_Location_toLocationSymbol(locationValue int32) uint16 {
 			return uint16(45)
 		}
 	}
-	panic(java.Ref(java.IllegalArgumentException_new_String(java.Concat(jlit_83, java.StrOfInt(int32(locationValue))))))
+	panic(java.Ref(java.IllegalArgumentException_new_String(java.Concat(jlit_91, java.StrOfInt(int32(locationValue))))))
 }

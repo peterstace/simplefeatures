@@ -63,7 +63,7 @@ func (this *IndexStrtree_EnvelopeDistanceTest) checkEnvelopeDistance_Envelope_En
 }
 func TestIndexStrtree_EnvelopeDistanceTest_testCrossing(t *testing.T) {
 	junit.Run(t, func() {
-		tc := IndexStrtree_EnvelopeDistanceTest_new(jlit_2010)
+		tc := IndexStrtree_EnvelopeDistanceTest_new(jlit_2297)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestCrossing()
@@ -71,7 +71,7 @@ func TestIndexStrtree_EnvelopeDistanceTest_testCrossing(t *testing.T) {
 }
 func TestIndexStrtree_EnvelopeDistanceTest_testCrossing2(t *testing.T) {
 	junit.Run(t, func() {
-		tc := IndexStrtree_EnvelopeDistanceTest_new(jlit_2011)
+		tc := IndexStrtree_EnvelopeDistanceTest_new(jlit_2298)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestCrossing2()
@@ -79,7 +79,7 @@ func TestIndexStrtree_EnvelopeDistanceTest_testCrossing2(t *testing.T) {
 }
 func TestIndexStrtree_EnvelopeDistanceTest_testDisjoint(t *testing.T) {
 	junit.Run(t, func() {
-		tc := IndexStrtree_EnvelopeDistanceTest_new(jlit_2012)
+		tc := IndexStrtree_EnvelopeDistanceTest_new(jlit_2299)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestDisjoint()
@@ -87,7 +87,7 @@ func TestIndexStrtree_EnvelopeDistanceTest_testDisjoint(t *testing.T) {
 }
 func TestIndexStrtree_EnvelopeDistanceTest_testOverlapping(t *testing.T) {
 	junit.Run(t, func() {
-		tc := IndexStrtree_EnvelopeDistanceTest_new(jlit_2013)
+		tc := IndexStrtree_EnvelopeDistanceTest_new(jlit_2300)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestOverlapping()

@@ -47,9 +47,9 @@ func (this *Util_Stopwatch) Util_Stopwatch_init() {
 func Util_Stopwatch_getTimeString(timeMillis int64) *java.String {
 	var totalTimeStr *java.String = func() *java.String {
 		if timeMillis < int64(int32(10000)) {
-			return java.Concat(java.StrOfLong(timeMillis), jlit_442)
+			return java.Concat(java.StrOfLong(timeMillis), jlit_452)
 		}
-		return java.Concat(java.StrOfDouble((float64(timeMillis) / float64(1000.0))), jlit_443)
+		return java.Concat(java.StrOfDouble((float64(timeMillis) / float64(1000.0))), jlit_453)
 	}()
 	return totalTimeStr
 }

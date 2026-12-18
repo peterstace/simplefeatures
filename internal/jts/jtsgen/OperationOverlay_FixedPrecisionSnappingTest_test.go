@@ -52,13 +52,13 @@ func (this *OperationOverlay_FixedPrecisionSnappingTest) OperationOverlay_FixedP
 	this.TestCase.TestCase_init_String(name)
 }
 func (this *OperationOverlay_FixedPrecisionSnappingTest) TestTriangles() {
-	var a *Geom_Geometry = this.rdr.Read_String(jlit_3291)
-	var b *Geom_Geometry = this.rdr.Read_String(jlit_3292)
+	var a *Geom_Geometry = this.rdr.Read_String(jlit_3674)
+	var b *Geom_Geometry = this.rdr.Read_String(jlit_3675)
 	a.Intersection_Geometry(b)
 }
 func TestOperationOverlay_FixedPrecisionSnappingTest_testTriangles(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlay_FixedPrecisionSnappingTest_new(jlit_3293)
+		tc := OperationOverlay_FixedPrecisionSnappingTest_new(jlit_3676)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestTriangles()

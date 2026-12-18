@@ -99,6 +99,21 @@ func Algorithm_Distance_pointToSegment(p *Geom_Coordinate, A *Geom_Coordinate, B
 	var s float64 = ((float64((A.y-p.y)*(B.x-A.x)) - float64((A.x-p.x)*(B.y-A.y))) / len2)
 	return float64(java.Math_abs_double(s) * java.Math_sqrt(len2))
 }
+func Algorithm_Distance_pointToSegmentSq(p *Geom_Coordinate, A *Geom_Coordinate, B *Geom_Coordinate) float64 {
+	if (A.x == B.x) && (A.y == B.y) {
+		return p.DistanceSq_Coordinate(A)
+	}
+	var len2 float64 = (float64((B.x-A.x)*(B.x-A.x)) + float64((B.y-A.y)*(B.y-A.y)))
+	var r float64 = ((float64((p.x-A.x)*(B.x-A.x)) + float64((p.y-A.y)*(B.y-A.y))) / len2)
+	if r <= float64(0.0) {
+		return p.DistanceSq_Coordinate(A)
+	}
+	if r >= float64(1.0) {
+		return p.DistanceSq_Coordinate(B)
+	}
+	var s float64 = ((float64((A.y-p.y)*(B.x-A.x)) - float64((A.x-p.x)*(B.y-A.y))) / len2)
+	return float64(float64(s*s) * len2)
+}
 func Algorithm_Distance_pointToLinePerpendicular(p *Geom_Coordinate, A *Geom_Coordinate, B *Geom_Coordinate) float64 {
 	var len2 float64 = (float64((B.x-A.x)*(B.x-A.x)) + float64((B.y-A.y)*(B.y-A.y)))
 	var s float64 = ((float64((A.y-p.y)*(B.x-A.x)) - float64((A.x-p.x)*(B.y-A.y))) / len2)

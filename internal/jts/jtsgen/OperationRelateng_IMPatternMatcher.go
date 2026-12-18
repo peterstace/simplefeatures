@@ -41,20 +41,20 @@ func OperationRelateng_IMPatternMatcher_isInstance(o any) bool {
 	return ok
 }
 func OperationRelateng_IMPatternMatcher_isKind(p *OperationRelateng_BasicPredicate) bool {
-	return p != nil && p.jkind_ >= 150 && p.jkind_ <= 150
+	return p != nil && p.jkind_ >= 154 && p.jkind_ <= 154
 }
 func OperationRelateng_IMPatternMatcher_downcast(p *OperationRelateng_BasicPredicate) *OperationRelateng_IMPatternMatcher {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 150 || p.jkind_ > 150 {
+	if p.jkind_ < 154 || p.jkind_ > 154 {
 		panic(java.ClassCastError(OperationRelateng_BasicPredicate_toAny(p), "org.locationtech.jts.operation.relateng.IMPatternMatcher"))
 	}
 	return (*OperationRelateng_IMPatternMatcher)(unsafe.Pointer(p))
 }
 func OperationRelateng_IMPatternMatcher_new(imPattern *java.String) *OperationRelateng_IMPatternMatcher {
 	this := &OperationRelateng_IMPatternMatcher{}
-	this.jkind_ = 150
+	this.jkind_ = 154
 	this.OperationRelateng_IMPatternMatcher_init(imPattern)
 	return this
 }
@@ -72,7 +72,7 @@ func OperationRelateng_IMPatternMatcher_isInteraction(imDim int32) bool {
 	return ((imDim == int32(-2)) || (imDim >= int32(0)))
 }
 func (this *OperationRelateng_IMPatternMatcher) Name_impl() *java.String {
-	return jlit_342
+	return jlit_355
 }
 func (this *OperationRelateng_IMPatternMatcher) Init_Envelope_Envelope_impl(envA *Geom_Envelope, envB *Geom_Envelope) {
 	this.OperationRelateng_IMPredicate.Init_int_int_impl(this.dimA, this.dimB)
@@ -115,5 +115,5 @@ func (this *OperationRelateng_IMPatternMatcher) ValueIM_impl() bool {
 	return val
 }
 func (this *OperationRelateng_IMPatternMatcher) ToString_impl() *java.String {
-	return java.Concat(this.Name_impl(), jlit_47, this.imPattern, jlit_40)
+	return java.Concat(this.Name_impl(), jlit_55, this.imPattern, jlit_48)
 }

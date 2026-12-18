@@ -147,7 +147,7 @@ func Coverage_CoverageEdge_findDistinctPoint(pts []*Geom_Coordinate, index int32
 			}
 		}
 	}
-	panic(java.Ref(java.IllegalStateException_new_String(jlit_35)))
+	panic(java.Ref(java.IllegalStateException_new_String(jlit_42)))
 }
 func (this *Coverage_CoverageEdge) IncRingCount() {
 	this.ringCount++

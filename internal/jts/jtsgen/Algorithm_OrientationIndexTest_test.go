@@ -64,7 +64,7 @@ func Algorithm_OrientationIndexTest_getCoordinates(wkt *java.String) []*Geom_Coo
 	return geom.GetCoordinates()
 }
 func (this *Algorithm_OrientationIndexTest) TestCCW() {
-	junit.TestCase_assertTrue_boolean(Algorithm_OrientationIndexTest_isAllOrientationsEqual_CoordinateArr(Algorithm_OrientationIndexTest_getCoordinates(jlit_612)))
+	junit.TestCase_assertTrue_boolean(Algorithm_OrientationIndexTest_isAllOrientationsEqual_CoordinateArr(Algorithm_OrientationIndexTest_getCoordinates(jlit_647)))
 }
 func (this *Algorithm_OrientationIndexTest) TestCCW2() {
 	var pts2 []*Geom_Coordinate = []*Geom_Coordinate{Geom_Coordinate_new_double_double(float64(1.0000000000004998), float64(-7.989685402102996)), Geom_Coordinate_new_double_double(float64(10.0), float64(-7.004368924503866)), Geom_Coordinate_new_double_double(float64(1.0000000000005), float64(-7.989685402102996))}
@@ -81,7 +81,7 @@ func (this *Algorithm_OrientationIndexTest) TestOrientationIndexRobust() {
 }
 func TestAlgorithm_OrientationIndexTest_testCCW(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_OrientationIndexTest_new(jlit_628)
+		tc := Algorithm_OrientationIndexTest_new(jlit_663)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestCCW()
@@ -89,7 +89,7 @@ func TestAlgorithm_OrientationIndexTest_testCCW(t *testing.T) {
 }
 func TestAlgorithm_OrientationIndexTest_testCCW2(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_OrientationIndexTest_new(jlit_629)
+		tc := Algorithm_OrientationIndexTest_new(jlit_664)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestCCW2()
@@ -97,7 +97,7 @@ func TestAlgorithm_OrientationIndexTest_testCCW2(t *testing.T) {
 }
 func TestAlgorithm_OrientationIndexTest_testOrientationIndexRobust(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_OrientationIndexTest_new(jlit_630)
+		tc := Algorithm_OrientationIndexTest_new(jlit_665)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestOrientationIndexRobust()

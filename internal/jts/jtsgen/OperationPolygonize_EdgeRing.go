@@ -84,8 +84,8 @@ func OperationPolygonize_EdgeRing_findDirEdgesInRing(startDE *OperationPolygoniz
 	for jfirst := true; jfirst || (unsafe.Pointer(de) != unsafe.Pointer(startDE)); jfirst = false {
 		edges.Add_Object(Planargraph_GraphComponent_toAny((*Planargraph_GraphComponent)(unsafe.Pointer(de))))
 		de = de.GetNext()
-		Util_Assert_isTrue_boolean_String((de != nil), jlit_331)
-		Util_Assert_isTrue_boolean_String(((unsafe.Pointer(de) == unsafe.Pointer(startDE)) || (!de.IsInRing())), jlit_332)
+		Util_Assert_isTrue_boolean_String((de != nil), jlit_345)
+		Util_Assert_isTrue_boolean_String(((unsafe.Pointer(de) == unsafe.Pointer(startDE)) || (!de.IsInRing())), jlit_346)
 	}
 	return edges
 }
@@ -112,8 +112,8 @@ func (this *OperationPolygonize_EdgeRing) Build_PolygonizeDirectedEdge(startDE *
 		this.add_DirectedEdge((*Planargraph_DirectedEdge)(unsafe.Pointer(de)))
 		de.SetRing_EdgeRing(this)
 		de = de.GetNext()
-		Util_Assert_isTrue_boolean_String((de != nil), jlit_331)
-		Util_Assert_isTrue_boolean_String(((unsafe.Pointer(de) == unsafe.Pointer(startDE)) || (!de.IsInRing())), jlit_332)
+		Util_Assert_isTrue_boolean_String((de != nil), jlit_345)
+		Util_Assert_isTrue_boolean_String(((unsafe.Pointer(de) == unsafe.Pointer(startDE)) || (!de.IsInRing())), jlit_346)
 	}
 }
 func (this *OperationPolygonize_EdgeRing) add_DirectedEdge(de *Planargraph_DirectedEdge) {

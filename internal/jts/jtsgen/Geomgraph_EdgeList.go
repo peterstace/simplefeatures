@@ -82,27 +82,27 @@ func (this *Geomgraph_EdgeList) FindEdgeIndex_Edge(e *Geomgraph_Edge) int32 {
 	return int32(-1)
 }
 func (this *Geomgraph_EdgeList) Print_PrintStream(out *java.PrintStream) {
-	out.Print_String(jlit_146)
+	out.Print_String(jlit_155)
 	{
 		var j int32 = int32(0)
 		for ; j < this.edges.Size(); j++ {
 			var e *Geomgraph_Edge = Geomgraph_Edge_fromAny(this.edges.Get_int(j))
 			if j > int32(0) {
-				out.Print_String(jlit_51)
+				out.Print_String(jlit_59)
 			}
-			out.Print_String(jlit_47)
+			out.Print_String(jlit_55)
 			var pts []*Geom_Coordinate = e.GetCoordinates()
 			{
 				var i int32 = int32(0)
 				for ; i < int32(len(pts)); i++ {
 					if i > int32(0) {
-						out.Print_String(jlit_51)
+						out.Print_String(jlit_59)
 					}
 					out.Print_String(java.Concat(java.StrOfDouble(pts[i].x), jlit_2, java.StrOfDouble(pts[i].y)))
 				}
 			}
-			out.Println_String(jlit_40)
+			out.Println_String(jlit_48)
 		}
 	}
-	out.Print_String(jlit_132)
+	out.Print_String(jlit_140)
 }

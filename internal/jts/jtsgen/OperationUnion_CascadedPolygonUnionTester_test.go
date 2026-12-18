@@ -79,7 +79,7 @@ func (this *OperationUnion_CascadedPolygonUnionTester) UnionIterated_Collection(
 			}
 			count++
 			if (count % int32(100)) == int32(0) {
-				java.System_out.Print_String(jlit_241)
+				java.System_out.Print_String(jlit_254)
 			}
 		}
 	}

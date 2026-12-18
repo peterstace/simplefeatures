@@ -216,7 +216,7 @@ func (this *OperationOverlayng_OverlayNG) computeEdgeOverlay() *Geom_Geometry {
 	if OperationOverlayng_OverlayUtil_isFloating(this.pm) {
 		var isAreaConsistent bool = OperationOverlayng_OverlayUtil_isResultAreaConsistent(this.inputGeom.GetGeometry_int(int32(0)), this.inputGeom.GetGeometry_int(int32(1)), this.opCode, result)
 		if !isAreaConsistent {
-			panic(java.Ref(Geom_TopologyException_new_String(jlit_325)))
+			panic(java.Ref(Geom_TopologyException_new_String(jlit_339)))
 		}
 	}
 	return result

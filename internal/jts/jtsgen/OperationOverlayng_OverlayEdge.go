@@ -126,7 +126,7 @@ func (this *OperationOverlayng_OverlayEdge) GetCoordinatesOriented() []*Geom_Coo
 	return copy_
 }
 func (this *OperationOverlayng_OverlayEdge) AddCoordinates_CoordinateList(coords *Geom_CoordinateList) {
-	var isFirstEdge bool = (coords.Size() > int32(0))
+	var isFirstEdge bool = coords.IsEmpty()
 	if this.direction {
 		var startIndex int32 = int32(1)
 		if isFirstEdge {
@@ -232,20 +232,20 @@ func (this *OperationOverlayng_OverlayEdge) ToString_impl() *java.String {
 	var dest *Geom_Coordinate = this.Dest()
 	var dirPtStr *java.String = func() *java.String {
 		if int32(len(this.pts)) > int32(2) {
-			return java.Concat(jlit_39, Io_WKTWriter_format_Coordinate(this.DirectionPt_impl()))
+			return java.Concat(jlit_47, Io_WKTWriter_format_Coordinate(this.DirectionPt_impl()))
 		}
-		return jlit_0
+		return jlit_141
 	}()
-	return java.Concat(jlit_314, Io_WKTWriter_format_Coordinate(orig), dirPtStr, jlit_299, Io_WKTWriter_format_Coordinate(dest), jlit_304, this.label.ToString_boolean(this.direction), this.resultSymbol(), jlit_315, this.SymOE().GetLabel().ToString_boolean(this.SymOE().direction), this.SymOE().resultSymbol())
+	return java.Concat(jlit_328, Io_WKTWriter_format_Coordinate(orig), dirPtStr, jlit_313, Io_WKTWriter_format_Coordinate(dest), jlit_318, this.label.ToString_boolean(this.direction), this.resultSymbol(), jlit_329, this.SymOE().GetLabel().ToString_boolean(this.SymOE().direction), this.SymOE().resultSymbol())
 }
 func (this *OperationOverlayng_OverlayEdge) resultSymbol() *java.String {
 	if this.isInResultArea {
-		return jlit_316
+		return jlit_330
 	}
 	if this.isInResultLine {
-		return jlit_317
+		return jlit_331
 	}
-	return jlit_0
+	return jlit_141
 }
 
 // org.locationtech.jts.operation.overlayng.OverlayEdge$1

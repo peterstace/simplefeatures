@@ -40,20 +40,20 @@ func Coverage_CoverageRingEdgesTest_isInstance(o any) bool {
 	return ok
 }
 func Coverage_CoverageRingEdgesTest_isKind(p *Testjts_GeometryTestCase) bool {
-	return p != nil && p.jkind_ >= 212 && p.jkind_ <= 212
+	return p != nil && p.jkind_ >= 221 && p.jkind_ <= 221
 }
 func Coverage_CoverageRingEdgesTest_downcast(p *Testjts_GeometryTestCase) *Coverage_CoverageRingEdgesTest {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 212 || p.jkind_ > 212 {
+	if p.jkind_ < 221 || p.jkind_ > 221 {
 		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.coverage.CoverageRingEdgesTest"))
 	}
 	return (*Coverage_CoverageRingEdgesTest)(unsafe.Pointer(p))
 }
 func Coverage_CoverageRingEdgesTest_new(name *java.String) *Coverage_CoverageRingEdgesTest {
 	this := &Coverage_CoverageRingEdgesTest{}
-	this.jkind_ = 212
+	this.jkind_ = 221
 	this.JSetSelf(this)
 	this.Coverage_CoverageRingEdgesTest_init(name)
 	return this
@@ -72,16 +72,16 @@ func Coverage_CoverageRingEdgesTest_toArray(geom *Geom_Geometry) []*Geom_Geometr
 	return geoms
 }
 func (this *Coverage_CoverageRingEdgesTest) TestTwoAdjacent() {
-	this.checkEdges_String_String(jlit_1063, jlit_1064)
+	this.checkEdges_String_String(jlit_1289, jlit_1290)
 }
 func (this *Coverage_CoverageRingEdgesTest) TestTwoAdjacentWithFilledHole() {
-	this.checkEdges_String_String(jlit_1065, jlit_1066)
+	this.checkEdges_String_String(jlit_1291, jlit_1292)
 }
 func (this *Coverage_CoverageRingEdgesTest) TestHolesAndFillWithDifferentEndpoints() {
-	this.checkEdges_String_String(jlit_1067, jlit_1068)
+	this.checkEdges_String_String(jlit_1293, jlit_1294)
 }
 func (this *Coverage_CoverageRingEdgesTest) TestMultiPolygons() {
-	this.checkEdges_String_String(jlit_1069, jlit_1070)
+	this.checkEdges_String_String(jlit_1295, jlit_1296)
 }
 func (this *Coverage_CoverageRingEdgesTest) checkEdges_String_String(wkt *java.String, wktExpected *java.String) {
 	var geom *Geom_Geometry = this.Read_String(wkt)
@@ -103,7 +103,7 @@ func (this *Coverage_CoverageRingEdgesTest) toArray_List_GeometryFactory(edges j
 }
 func TestCoverage_CoverageRingEdgesTest_testHolesAndFillWithDifferentEndpoints(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Coverage_CoverageRingEdgesTest_new(jlit_1071)
+		tc := Coverage_CoverageRingEdgesTest_new(jlit_1297)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestHolesAndFillWithDifferentEndpoints()
@@ -111,7 +111,7 @@ func TestCoverage_CoverageRingEdgesTest_testHolesAndFillWithDifferentEndpoints(t
 }
 func TestCoverage_CoverageRingEdgesTest_testMultiPolygons(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Coverage_CoverageRingEdgesTest_new(jlit_1072)
+		tc := Coverage_CoverageRingEdgesTest_new(jlit_992)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMultiPolygons()
@@ -119,7 +119,7 @@ func TestCoverage_CoverageRingEdgesTest_testMultiPolygons(t *testing.T) {
 }
 func TestCoverage_CoverageRingEdgesTest_testTwoAdjacent(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Coverage_CoverageRingEdgesTest_new(jlit_1073)
+		tc := Coverage_CoverageRingEdgesTest_new(jlit_1298)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestTwoAdjacent()
@@ -127,7 +127,7 @@ func TestCoverage_CoverageRingEdgesTest_testTwoAdjacent(t *testing.T) {
 }
 func TestCoverage_CoverageRingEdgesTest_testTwoAdjacentWithFilledHole(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Coverage_CoverageRingEdgesTest_new(jlit_1074)
+		tc := Coverage_CoverageRingEdgesTest_new(jlit_1299)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestTwoAdjacentWithFilledHole()

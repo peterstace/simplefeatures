@@ -42,16 +42,16 @@ func (this *Math_DDTest) TestSetValueDouble() {
 	junit.TestCase_assertTrue_boolean((float64(2.2) == (Math_DD_new_double(float64(int32(1)))).SetValue_double(float64(2.2)).DoubleValue()))
 }
 func (this *Math_DDTest) TestSetValueDD() {
-	junit.TestCase_assertTrue_boolean((Math_DD_new_double(float64(2.2))).Equals_DD((Math_DD_new_double(float64(int32(1)))).SetValue_DD(Math_DD_new_double(float64(2.2)))))
-	junit.TestCase_assertTrue_boolean(Math_DD_PI.Equals_DD((Math_DD_new_double(float64(int32(1)))).SetValue_DD(Math_DD_PI)))
+	junit.TestCase_assertTrue_boolean((Math_DD_new_double(float64(2.2))).Equals_Object(java.Ref((Math_DD_new_double(float64(int32(1)))).SetValue_DD(Math_DD_new_double(float64(2.2))))))
+	junit.TestCase_assertTrue_boolean(Math_DD_PI.Equals_Object(java.Ref((Math_DD_new_double(float64(int32(1)))).SetValue_DD(Math_DD_PI))))
 }
 func (this *Math_DDTest) TestCopy() {
-	junit.TestCase_assertTrue_boolean((Math_DD_new_double(float64(2.2))).Equals_DD(Math_DD_copy(Math_DD_new_double(float64(2.2)))))
-	junit.TestCase_assertTrue_boolean(Math_DD_PI.Equals_DD(Math_DD_copy(Math_DD_PI)))
+	junit.TestCase_assertTrue_boolean((Math_DD_new_double(float64(2.2))).Equals_Object(java.Ref(Math_DD_copy(Math_DD_new_double(float64(2.2))))))
+	junit.TestCase_assertTrue_boolean(Math_DD_PI.Equals_Object(java.Ref(Math_DD_copy(Math_DD_PI))))
 }
 func TestMath_DDTest_testCopy(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Math_DDTest_new(jlit_1366)
+		tc := Math_DDTest_new(jlit_1618)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestCopy()
@@ -59,7 +59,7 @@ func TestMath_DDTest_testCopy(t *testing.T) {
 }
 func TestMath_DDTest_testSetValueDD(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Math_DDTest_new(jlit_2568)
+		tc := Math_DDTest_new(jlit_2901)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestSetValueDD()
@@ -67,7 +67,7 @@ func TestMath_DDTest_testSetValueDD(t *testing.T) {
 }
 func TestMath_DDTest_testSetValueDouble(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Math_DDTest_new(jlit_2569)
+		tc := Math_DDTest_new(jlit_2902)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestSetValueDouble()

@@ -49,49 +49,127 @@ func (this *Io_WKTReaderParseErrorTest) Io_WKTReaderParseErrorTest_init(name *ja
 	this.rdr = Io_WKTReader_new_GeometryFactory(this.fact)
 	this.TestCase.TestCase_init_String(name)
 }
+func Io_WKTReaderParseErrorTest_nest(depth int32) *java.String {
+	var wkt *java.StringBuilder = java.StringBuilder_new()
+	{
+		var i int32 = int32(0)
+		for ; i < depth; i++ {
+			wkt.Append_String(jlit_2528)
+		}
+	}
+	wkt.Append_String(jlit_482)
+	{
+		var i int32 = int32(0)
+		for ; i < depth; i++ {
+			wkt.Append_String(jlit_48)
+		}
+	}
+	return wkt.ToString()
+}
 func (this *Io_WKTReaderParseErrorTest) TestExtraLParen() {
-	this.readWithParseException_String(jlit_2235)
+	this.readWithParseException_String(jlit_2529)
 }
 func (this *Io_WKTReaderParseErrorTest) TestMissingOrdinate() {
-	this.readWithParseException_String(jlit_2236)
+	this.readWithParseException_String(jlit_2530)
 }
 func (this *Io_WKTReaderParseErrorTest) TestBadChar() {
-	this.readWithParseException_String(jlit_2237)
+	this.readWithParseException_String(jlit_2531)
 }
 func (this *Io_WKTReaderParseErrorTest) TestBadExpFormat() {
-	this.readWithParseException_String(jlit_2212)
+	this.readWithParseException_String(jlit_2505)
 }
 func (this *Io_WKTReaderParseErrorTest) TestBadExpPlusSign() {
-	this.readWithParseException_String(jlit_2213)
+	this.readWithParseException_String(jlit_2506)
 }
 func (this *Io_WKTReaderParseErrorTest) TestBadPlusSign() {
-	this.readWithParseException_String(jlit_2214)
+	this.readWithParseException_String(jlit_2507)
+}
+func (this *Io_WKTReaderParseErrorTest) TestBadNumber() {
+	this.readWithParseException_String(jlit_2532)
+	this.readWithParseException_String(jlit_2533)
+	this.readWithParseException_String(jlit_2534)
 }
 func (this *Io_WKTReaderParseErrorTest) TestBadCharsInType() {
-	this.readWithParseException_String(jlit_2238)
-	this.readWithParseException_String(jlit_2239)
-	this.readWithParseException_String(jlit_2240)
-	this.readWithParseException_String(jlit_2241)
-	this.readWithParseException_String(jlit_2242)
-	this.readWithParseException_String(jlit_2243)
-	this.readWithParseException_String(jlit_2244)
-	this.readWithParseException_String(jlit_2245)
+	this.readWithParseException_String(jlit_2535)
+	this.readWithParseException_String(jlit_2536)
+	this.readWithParseException_String(jlit_2537)
+	this.readWithParseException_String(jlit_2538)
+	this.readWithParseException_String(jlit_2539)
+	this.readWithParseException_String(jlit_2540)
+	this.readWithParseException_String(jlit_2541)
+	this.readWithParseException_String(jlit_2542)
 }
 func (this *Io_WKTReaderParseErrorTest) TestBadCharsInTypeZ() {
-	this.readWithParseException_String(jlit_2246)
-	this.readWithParseException_String(jlit_2247)
-	this.readWithParseException_String(jlit_2248)
-	this.readWithParseException_String(jlit_2249)
-	this.readWithParseException_String(jlit_2250)
-	this.readWithParseException_String(jlit_2251)
-	this.readWithParseException_String(jlit_2252)
-	this.readWithParseException_String(jlit_2253)
+	this.readWithParseException_String(jlit_2543)
+	this.readWithParseException_String(jlit_2544)
+	this.readWithParseException_String(jlit_2545)
+	this.readWithParseException_String(jlit_2546)
+	this.readWithParseException_String(jlit_2547)
+	this.readWithParseException_String(jlit_2548)
+	this.readWithParseException_String(jlit_2549)
+	this.readWithParseException_String(jlit_2550)
 }
 func (this *Io_WKTReaderParseErrorTest) TestBadCharsInTypeM() {
-	this.readWithParseException_String(jlit_2254)
+	this.readWithParseException_String(jlit_2551)
 }
 func (this *Io_WKTReaderParseErrorTest) TestBadCharsInTypeZM() {
-	this.readWithParseException_String(jlit_2255)
+	this.readWithParseException_String(jlit_2552)
+}
+func (this *Io_WKTReaderParseErrorTest) TestBadType() {
+	this.readWithParseException_String(jlit_2553)
+	this.readWithParseException_String(jlit_2554)
+	this.readWithParseException_String(jlit_2555)
+	this.readWithParseException_String(jlit_2556)
+	this.readWithParseException_String(jlit_2557)
+	this.readWithParseException_String(jlit_2558)
+	this.readWithParseException_String(jlit_2559)
+	this.readWithParseException_String(jlit_2560)
+	this.readWithParseException_String(jlit_2561)
+	this.readWithParseException_String(jlit_2562)
+	this.readWithParseException_String(jlit_2563)
+}
+func (this *Io_WKTReaderParseErrorTest) TestBadDimension() {
+	this.readWithParseException_String(jlit_2564)
+	this.readWithParseException_String(jlit_2565)
+	this.readWithParseException_String(jlit_2566)
+	this.readWithParseException_String(jlit_2567)
+	this.readWithParseException_String(jlit_2568)
+	this.readWithParseException_String(jlit_2569)
+	this.readWithParseException_String(jlit_2570)
+	this.readWithParseException_String(jlit_2571)
+	this.readWithParseException_String(jlit_2572)
+}
+func (this *Io_WKTReaderParseErrorTest) TestMissingOrdinates() {
+	this.readWithParseException_String(jlit_2573)
+	this.readWithParseException_String(jlit_2574)
+}
+func (this *Io_WKTReaderParseErrorTest) TestMissingComponents() {
+	this.readWithParseException_String(jlit_2575)
+	this.readWithParseException_String(jlit_2576)
+	this.readWithParseException_String(jlit_2577)
+	this.readWithParseException_String(jlit_204)
+}
+func (this *Io_WKTReaderParseErrorTest) TestNestedGeometryCollection() {
+	junit.TestCase_assertEquals_int_int(int32(1), this.rdr.Read_String(Io_WKTReaderParseErrorTest_nest(Io_WKBReader_MAX_DEPTH)).GetNumPoints())
+	java.Try(func() int {
+		{
+			this.rdr.Read_String(Io_WKTReaderParseErrorTest_nest((Io_WKBReader_MAX_DEPTH + int32(1))))
+			junit.TestCase_fail()
+		}
+		return 0
+	}, func(jex any) (int, bool) {
+		if Io_ParseException_isInstance(jex) {
+			var e *Io_ParseException = Io_ParseException_fromAny(jex)
+			{
+				junit.TestCase_assertTrue_boolean(e.GetMessage().StartsWith_String(java.Concat(jlit_194, java.StrOfInt(int32(Io_WKBReader_MAX_DEPTH)))))
+			}
+			return 0, true
+		}
+		return 0, false
+	}, nil)
+}
+func (this *Io_WKTReaderParseErrorTest) TestEmptyComponents() {
+	this.readWithInvalidException_String(jlit_2578)
 }
 func (this *Io_WKTReaderParseErrorTest) readWithParseException_String(wkt *java.String) {
 	var threwParseEx bool = false
@@ -113,9 +191,32 @@ func (this *Io_WKTReaderParseErrorTest) readWithParseException_String(wkt *java.
 	}, nil)
 	junit.TestCase_assertTrue_boolean(threwParseEx)
 }
+func (this *Io_WKTReaderParseErrorTest) readWithInvalidException_String(wkt *java.String) {
+	if jf := java.Try(func() int {
+		{
+			this.rdr.Read_String(wkt)
+		}
+		return 0
+	}, func(jex any) (int, bool) {
+		if java.IllegalArgumentException_isInstance(jex) {
+			var ex *java.IllegalArgumentException = java.IllegalArgumentException_fromAny(jex)
+			_ = ex
+			{
+				return 1, true
+			}
+			return 0, true
+		}
+		return 0, false
+	}, nil); jf != 0 {
+		if jf == 1 {
+			return
+		}
+	}
+	junit.TestCase_fail()
+}
 func TestIo_WKTReaderParseErrorTest_testBadChar(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKTReaderParseErrorTest_new(jlit_2256)
+		tc := Io_WKTReaderParseErrorTest_new(jlit_2579)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestBadChar()
@@ -123,7 +224,7 @@ func TestIo_WKTReaderParseErrorTest_testBadChar(t *testing.T) {
 }
 func TestIo_WKTReaderParseErrorTest_testBadCharsInType(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKTReaderParseErrorTest_new(jlit_2257)
+		tc := Io_WKTReaderParseErrorTest_new(jlit_2580)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestBadCharsInType()
@@ -131,7 +232,7 @@ func TestIo_WKTReaderParseErrorTest_testBadCharsInType(t *testing.T) {
 }
 func TestIo_WKTReaderParseErrorTest_testBadCharsInTypeM(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKTReaderParseErrorTest_new(jlit_2258)
+		tc := Io_WKTReaderParseErrorTest_new(jlit_2581)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestBadCharsInTypeM()
@@ -139,7 +240,7 @@ func TestIo_WKTReaderParseErrorTest_testBadCharsInTypeM(t *testing.T) {
 }
 func TestIo_WKTReaderParseErrorTest_testBadCharsInTypeZ(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKTReaderParseErrorTest_new(jlit_2259)
+		tc := Io_WKTReaderParseErrorTest_new(jlit_2582)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestBadCharsInTypeZ()
@@ -147,15 +248,23 @@ func TestIo_WKTReaderParseErrorTest_testBadCharsInTypeZ(t *testing.T) {
 }
 func TestIo_WKTReaderParseErrorTest_testBadCharsInTypeZM(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKTReaderParseErrorTest_new(jlit_2260)
+		tc := Io_WKTReaderParseErrorTest_new(jlit_2583)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestBadCharsInTypeZM()
 	})
 }
+func TestIo_WKTReaderParseErrorTest_testBadDimension(t *testing.T) {
+	junit.Run(t, func() {
+		tc := Io_WKTReaderParseErrorTest_new(jlit_2584)
+		tc.SetUp()
+		defer tc.TearDown()
+		tc.TestBadDimension()
+	})
+}
 func TestIo_WKTReaderParseErrorTest_testBadExpFormat(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKTReaderParseErrorTest_new(jlit_2215)
+		tc := Io_WKTReaderParseErrorTest_new(jlit_2508)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestBadExpFormat()
@@ -163,33 +272,81 @@ func TestIo_WKTReaderParseErrorTest_testBadExpFormat(t *testing.T) {
 }
 func TestIo_WKTReaderParseErrorTest_testBadExpPlusSign(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKTReaderParseErrorTest_new(jlit_2216)
+		tc := Io_WKTReaderParseErrorTest_new(jlit_2509)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestBadExpPlusSign()
 	})
 }
+func TestIo_WKTReaderParseErrorTest_testBadNumber(t *testing.T) {
+	junit.Run(t, func() {
+		tc := Io_WKTReaderParseErrorTest_new(jlit_2585)
+		tc.SetUp()
+		defer tc.TearDown()
+		tc.TestBadNumber()
+	})
+}
 func TestIo_WKTReaderParseErrorTest_testBadPlusSign(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKTReaderParseErrorTest_new(jlit_2217)
+		tc := Io_WKTReaderParseErrorTest_new(jlit_2510)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestBadPlusSign()
 	})
 }
+func TestIo_WKTReaderParseErrorTest_testBadType(t *testing.T) {
+	junit.Run(t, func() {
+		tc := Io_WKTReaderParseErrorTest_new(jlit_2586)
+		tc.SetUp()
+		defer tc.TearDown()
+		tc.TestBadType()
+	})
+}
+func TestIo_WKTReaderParseErrorTest_testEmptyComponents(t *testing.T) {
+	junit.Run(t, func() {
+		tc := Io_WKTReaderParseErrorTest_new(jlit_2587)
+		tc.SetUp()
+		defer tc.TearDown()
+		tc.TestEmptyComponents()
+	})
+}
 func TestIo_WKTReaderParseErrorTest_testExtraLParen(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKTReaderParseErrorTest_new(jlit_2261)
+		tc := Io_WKTReaderParseErrorTest_new(jlit_2588)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestExtraLParen()
 	})
 }
+func TestIo_WKTReaderParseErrorTest_testMissingComponents(t *testing.T) {
+	junit.Run(t, func() {
+		tc := Io_WKTReaderParseErrorTest_new(jlit_2589)
+		tc.SetUp()
+		defer tc.TearDown()
+		tc.TestMissingComponents()
+	})
+}
 func TestIo_WKTReaderParseErrorTest_testMissingOrdinate(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKTReaderParseErrorTest_new(jlit_2262)
+		tc := Io_WKTReaderParseErrorTest_new(jlit_2590)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestMissingOrdinate()
+	})
+}
+func TestIo_WKTReaderParseErrorTest_testMissingOrdinates(t *testing.T) {
+	junit.Run(t, func() {
+		tc := Io_WKTReaderParseErrorTest_new(jlit_2591)
+		tc.SetUp()
+		defer tc.TearDown()
+		tc.TestMissingOrdinates()
+	})
+}
+func TestIo_WKTReaderParseErrorTest_testNestedGeometryCollection(t *testing.T) {
+	junit.Run(t, func() {
+		tc := Io_WKTReaderParseErrorTest_new(jlit_2094)
+		tc.SetUp()
+		defer tc.TearDown()
+		tc.TestNestedGeometryCollection()
 	})
 }

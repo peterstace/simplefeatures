@@ -40,20 +40,20 @@ func Algorithm_OrientationIsCCWTest_isInstance(o any) bool {
 	return ok
 }
 func Algorithm_OrientationIsCCWTest_isKind(p *Testjts_GeometryTestCase) bool {
-	return p != nil && p.jkind_ >= 204 && p.jkind_ <= 204
+	return p != nil && p.jkind_ >= 212 && p.jkind_ <= 212
 }
 func Algorithm_OrientationIsCCWTest_downcast(p *Testjts_GeometryTestCase) *Algorithm_OrientationIsCCWTest {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 204 || p.jkind_ > 204 {
+	if p.jkind_ < 212 || p.jkind_ > 212 {
 		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.algorithm.OrientationIsCCWTest"))
 	}
 	return (*Algorithm_OrientationIsCCWTest)(unsafe.Pointer(p))
 }
 func Algorithm_OrientationIsCCWTest_new(name *java.String) *Algorithm_OrientationIsCCWTest {
 	this := &Algorithm_OrientationIsCCWTest{}
-	this.jkind_ = 204
+	this.jkind_ = 212
 	this.JSetSelf(this)
 	this.Algorithm_OrientationIsCCWTest_init(name)
 	return this
@@ -68,59 +68,59 @@ func (this *Algorithm_OrientationIsCCWTest) TestTooFewPoints() {
 	junit.TestCase_assertTrue_boolean(true)
 }
 func (this *Algorithm_OrientationIsCCWTest) TestCCW() {
-	this.checkCCW_boolean_String(true, jlit_631)
+	this.checkCCW_boolean_String(true, jlit_666)
 }
 func (this *Algorithm_OrientationIsCCWTest) TestRingCW() {
-	this.checkCCW_boolean_String(false, jlit_632)
+	this.checkCCW_boolean_String(false, jlit_667)
 }
 func (this *Algorithm_OrientationIsCCWTest) TestCCWSmall() {
-	this.checkCCW_boolean_String(true, jlit_633)
+	this.checkCCW_boolean_String(true, jlit_668)
 }
 func (this *Algorithm_OrientationIsCCWTest) TestDuplicateTopPoint() {
-	this.checkCCW_boolean_String(true, jlit_634)
+	this.checkCCW_boolean_String(true, jlit_669)
 }
 func (this *Algorithm_OrientationIsCCWTest) TestFlatTopSegment() {
-	this.checkCCW_boolean_String(false, jlit_635)
+	this.checkCCW_boolean_String(false, jlit_670)
 }
 func (this *Algorithm_OrientationIsCCWTest) TestFlatMultipleTopSegment() {
-	this.checkCCW_boolean_String(false, jlit_636)
+	this.checkCCW_boolean_String(false, jlit_671)
 }
 func (this *Algorithm_OrientationIsCCWTest) TestDegenerateRingHorizontal() {
-	this.checkCCW_boolean_String(false, jlit_637)
+	this.checkCCW_boolean_String(false, jlit_672)
 }
 func (this *Algorithm_OrientationIsCCWTest) TestDegenerateRingAngled() {
-	this.checkCCW_boolean_String(false, jlit_638)
+	this.checkCCW_boolean_String(false, jlit_673)
 }
 func (this *Algorithm_OrientationIsCCWTest) TestDegenerateRingVertical() {
-	this.checkCCW_boolean_String(false, jlit_639)
+	this.checkCCW_boolean_String(false, jlit_674)
 }
 func (this *Algorithm_OrientationIsCCWTest) TestTopAngledSegmentCollapse() {
-	this.checkCCW_boolean_String(false, jlit_640)
+	this.checkCCW_boolean_String(false, jlit_675)
 }
 func (this *Algorithm_OrientationIsCCWTest) TestABATopFlatSegmentCollapse() {
-	this.checkCCW_boolean_String(true, jlit_641)
+	this.checkCCW_boolean_String(true, jlit_676)
 }
 func (this *Algorithm_OrientationIsCCWTest) TestABATopFlatSegmentCollapseMiddleStart() {
-	this.checkCCW_boolean_String(true, jlit_642)
+	this.checkCCW_boolean_String(true, jlit_677)
 }
 func (this *Algorithm_OrientationIsCCWTest) TestMultipleTopFlatSegmentCollapseSinglePoint() {
-	this.checkCCW_boolean_String(true, jlit_643)
+	this.checkCCW_boolean_String(true, jlit_678)
 }
 func (this *Algorithm_OrientationIsCCWTest) TestMultipleTopFlatSegmentCollapseFlatTop() {
-	this.checkCCW_boolean_String(true, jlit_644)
+	this.checkCCW_boolean_String(true, jlit_679)
 }
 func (this *Algorithm_OrientationIsCCWTest) TestBowTieByArea() {
-	this.checkCCWArea_boolean_String(true, jlit_645)
+	this.checkCCWArea_boolean_String(true, jlit_680)
 }
 func (this *Algorithm_OrientationIsCCWTest) checkCCW_boolean_String(expectedCCW bool, wkt *java.String) {
 	var pts2x []*Geom_Coordinate = this.getCoordinates_String(wkt)
-	junit.TestCase_assertEquals_String_boolean_boolean(jlit_646, expectedCCW, Algorithm_Orientation_isCCW_CoordinateArr(pts2x))
+	junit.TestCase_assertEquals_String_boolean_boolean(jlit_681, expectedCCW, Algorithm_Orientation_isCCW_CoordinateArr(pts2x))
 	var seq2x Geom_CoordinateSequence = this.getCoordinateSequence_String(wkt)
-	junit.TestCase_assertEquals_String_boolean_boolean(jlit_647, expectedCCW, Algorithm_Orientation_isCCW_CoordinateSequence(seq2x))
+	junit.TestCase_assertEquals_String_boolean_boolean(jlit_682, expectedCCW, Algorithm_Orientation_isCCW_CoordinateSequence(seq2x))
 }
 func (this *Algorithm_OrientationIsCCWTest) checkCCWArea_boolean_String(expectedCCW bool, wkt *java.String) {
 	var pts []*Geom_Coordinate = this.getCoordinates_String(wkt)
-	junit.TestCase_assertEquals_String_boolean_boolean(jlit_646, expectedCCW, Algorithm_Orientation_isCCWArea(pts))
+	junit.TestCase_assertEquals_String_boolean_boolean(jlit_681, expectedCCW, Algorithm_Orientation_isCCWArea(pts))
 }
 func (this *Algorithm_OrientationIsCCWTest) getCoordinates_String(wkt *java.String) []*Geom_Coordinate {
 	var geom *Geom_Geometry = this.Read_String(wkt)
@@ -128,8 +128,8 @@ func (this *Algorithm_OrientationIsCCWTest) getCoordinates_String(wkt *java.Stri
 }
 func (this *Algorithm_OrientationIsCCWTest) getCoordinateSequence_String(wkt *java.String) Geom_CoordinateSequence {
 	var geom *Geom_Geometry = this.Read_String(wkt)
-	if geom.GetGeometryType() != jlit_64 {
-		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_648)))
+	if geom.GetGeometryType() != jlit_72 {
+		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_683)))
 	}
 	var poly *Geom_Polygon = Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(geom)))
 	_ = poly
@@ -137,7 +137,7 @@ func (this *Algorithm_OrientationIsCCWTest) getCoordinateSequence_String(wkt *ja
 }
 func TestAlgorithm_OrientationIsCCWTest_testABATopFlatSegmentCollapse(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_OrientationIsCCWTest_new(jlit_649)
+		tc := Algorithm_OrientationIsCCWTest_new(jlit_684)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestABATopFlatSegmentCollapse()
@@ -145,7 +145,7 @@ func TestAlgorithm_OrientationIsCCWTest_testABATopFlatSegmentCollapse(t *testing
 }
 func TestAlgorithm_OrientationIsCCWTest_testABATopFlatSegmentCollapseMiddleStart(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_OrientationIsCCWTest_new(jlit_650)
+		tc := Algorithm_OrientationIsCCWTest_new(jlit_685)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestABATopFlatSegmentCollapseMiddleStart()
@@ -153,7 +153,7 @@ func TestAlgorithm_OrientationIsCCWTest_testABATopFlatSegmentCollapseMiddleStart
 }
 func TestAlgorithm_OrientationIsCCWTest_testBowTieByArea(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_OrientationIsCCWTest_new(jlit_651)
+		tc := Algorithm_OrientationIsCCWTest_new(jlit_686)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestBowTieByArea()
@@ -161,7 +161,7 @@ func TestAlgorithm_OrientationIsCCWTest_testBowTieByArea(t *testing.T) {
 }
 func TestAlgorithm_OrientationIsCCWTest_testCCW(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_OrientationIsCCWTest_new(jlit_628)
+		tc := Algorithm_OrientationIsCCWTest_new(jlit_663)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestCCW()
@@ -169,7 +169,7 @@ func TestAlgorithm_OrientationIsCCWTest_testCCW(t *testing.T) {
 }
 func TestAlgorithm_OrientationIsCCWTest_testCCWSmall(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_OrientationIsCCWTest_new(jlit_652)
+		tc := Algorithm_OrientationIsCCWTest_new(jlit_687)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestCCWSmall()
@@ -177,7 +177,7 @@ func TestAlgorithm_OrientationIsCCWTest_testCCWSmall(t *testing.T) {
 }
 func TestAlgorithm_OrientationIsCCWTest_testDegenerateRingAngled(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_OrientationIsCCWTest_new(jlit_653)
+		tc := Algorithm_OrientationIsCCWTest_new(jlit_688)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestDegenerateRingAngled()
@@ -185,7 +185,7 @@ func TestAlgorithm_OrientationIsCCWTest_testDegenerateRingAngled(t *testing.T) {
 }
 func TestAlgorithm_OrientationIsCCWTest_testDegenerateRingHorizontal(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_OrientationIsCCWTest_new(jlit_654)
+		tc := Algorithm_OrientationIsCCWTest_new(jlit_689)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestDegenerateRingHorizontal()
@@ -193,7 +193,7 @@ func TestAlgorithm_OrientationIsCCWTest_testDegenerateRingHorizontal(t *testing.
 }
 func TestAlgorithm_OrientationIsCCWTest_testDegenerateRingVertical(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_OrientationIsCCWTest_new(jlit_655)
+		tc := Algorithm_OrientationIsCCWTest_new(jlit_690)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestDegenerateRingVertical()
@@ -201,7 +201,7 @@ func TestAlgorithm_OrientationIsCCWTest_testDegenerateRingVertical(t *testing.T)
 }
 func TestAlgorithm_OrientationIsCCWTest_testDuplicateTopPoint(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_OrientationIsCCWTest_new(jlit_656)
+		tc := Algorithm_OrientationIsCCWTest_new(jlit_691)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestDuplicateTopPoint()
@@ -209,7 +209,7 @@ func TestAlgorithm_OrientationIsCCWTest_testDuplicateTopPoint(t *testing.T) {
 }
 func TestAlgorithm_OrientationIsCCWTest_testFlatMultipleTopSegment(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_OrientationIsCCWTest_new(jlit_657)
+		tc := Algorithm_OrientationIsCCWTest_new(jlit_692)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestFlatMultipleTopSegment()
@@ -217,7 +217,7 @@ func TestAlgorithm_OrientationIsCCWTest_testFlatMultipleTopSegment(t *testing.T)
 }
 func TestAlgorithm_OrientationIsCCWTest_testFlatTopSegment(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_OrientationIsCCWTest_new(jlit_658)
+		tc := Algorithm_OrientationIsCCWTest_new(jlit_693)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestFlatTopSegment()
@@ -225,7 +225,7 @@ func TestAlgorithm_OrientationIsCCWTest_testFlatTopSegment(t *testing.T) {
 }
 func TestAlgorithm_OrientationIsCCWTest_testMultipleTopFlatSegmentCollapseFlatTop(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_OrientationIsCCWTest_new(jlit_659)
+		tc := Algorithm_OrientationIsCCWTest_new(jlit_694)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMultipleTopFlatSegmentCollapseFlatTop()
@@ -233,7 +233,7 @@ func TestAlgorithm_OrientationIsCCWTest_testMultipleTopFlatSegmentCollapseFlatTo
 }
 func TestAlgorithm_OrientationIsCCWTest_testMultipleTopFlatSegmentCollapseSinglePoint(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_OrientationIsCCWTest_new(jlit_660)
+		tc := Algorithm_OrientationIsCCWTest_new(jlit_695)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMultipleTopFlatSegmentCollapseSinglePoint()
@@ -241,7 +241,7 @@ func TestAlgorithm_OrientationIsCCWTest_testMultipleTopFlatSegmentCollapseSingle
 }
 func TestAlgorithm_OrientationIsCCWTest_testRingCW(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_OrientationIsCCWTest_new(jlit_661)
+		tc := Algorithm_OrientationIsCCWTest_new(jlit_696)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestRingCW()
@@ -249,7 +249,7 @@ func TestAlgorithm_OrientationIsCCWTest_testRingCW(t *testing.T) {
 }
 func TestAlgorithm_OrientationIsCCWTest_testTooFewPoints(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_OrientationIsCCWTest_new(jlit_662)
+		tc := Algorithm_OrientationIsCCWTest_new(jlit_697)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestTooFewPoints()
@@ -257,7 +257,7 @@ func TestAlgorithm_OrientationIsCCWTest_testTooFewPoints(t *testing.T) {
 }
 func TestAlgorithm_OrientationIsCCWTest_testTopAngledSegmentCollapse(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_OrientationIsCCWTest_new(jlit_663)
+		tc := Algorithm_OrientationIsCCWTest_new(jlit_698)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestTopAngledSegmentCollapse()

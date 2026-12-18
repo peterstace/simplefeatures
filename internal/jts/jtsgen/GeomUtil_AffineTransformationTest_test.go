@@ -137,28 +137,28 @@ func (this *GeomUtil_AffineTransformationTest) TestComposeRotation1() {
 	this.CheckTransformation_AffineTransformation_AffineTransformation(t0, t1)
 }
 func (this *GeomUtil_AffineTransformationTest) TestLineString() {
-	this.CheckTransformation_String(jlit_1801)
+	this.CheckTransformation_String(jlit_2081)
 }
 func (this *GeomUtil_AffineTransformationTest) TestPolygon() {
-	this.CheckTransformation_String(jlit_1802)
+	this.CheckTransformation_String(jlit_2082)
 }
 func (this *GeomUtil_AffineTransformationTest) TestPolygonWithHole() {
-	this.CheckTransformation_String(jlit_1803)
+	this.CheckTransformation_String(jlit_2083)
 }
 func (this *GeomUtil_AffineTransformationTest) TestMultiPoint() {
-	this.CheckTransformation_String(jlit_1804)
+	this.CheckTransformation_String(jlit_2084)
 }
 func (this *GeomUtil_AffineTransformationTest) TestMultiLineString() {
-	this.CheckTransformation_String(jlit_1805)
+	this.CheckTransformation_String(jlit_2085)
 }
 func (this *GeomUtil_AffineTransformationTest) TestMultiPolygon() {
-	this.CheckTransformation_String(jlit_1806)
+	this.CheckTransformation_String(jlit_2086)
 }
 func (this *GeomUtil_AffineTransformationTest) TestGeometryCollection() {
-	this.CheckTransformation_String(jlit_1807)
+	this.CheckTransformation_String(jlit_2087)
 }
 func (this *GeomUtil_AffineTransformationTest) TestNestedGeometryCollection() {
-	this.CheckTransformation_String(jlit_1808)
+	this.CheckTransformation_String(jlit_2088)
 }
 func (this *GeomUtil_AffineTransformationTest) TestCompose3() {
 	var t0 *GeomUtil_AffineTransformation = GeomUtil_AffineTransformation_reflectionInstance_double_double_double_double(float64(int32(0)), float64(int32(10)), float64(int32(10)), float64(int32(0)))
@@ -217,7 +217,7 @@ func (this *GeomUtil_AffineTransformationTest) CheckTransformation_AffineTransfo
 }
 func TestGeomUtil_AffineTransformationTest_testCompose1(t *testing.T) {
 	junit.Run(t, func() {
-		tc := GeomUtil_AffineTransformationTest_new(jlit_1809)
+		tc := GeomUtil_AffineTransformationTest_new(jlit_2089)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestCompose1()
@@ -225,7 +225,7 @@ func TestGeomUtil_AffineTransformationTest_testCompose1(t *testing.T) {
 }
 func TestGeomUtil_AffineTransformationTest_testCompose2(t *testing.T) {
 	junit.Run(t, func() {
-		tc := GeomUtil_AffineTransformationTest_new(jlit_1810)
+		tc := GeomUtil_AffineTransformationTest_new(jlit_2090)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestCompose2()
@@ -233,7 +233,7 @@ func TestGeomUtil_AffineTransformationTest_testCompose2(t *testing.T) {
 }
 func TestGeomUtil_AffineTransformationTest_testCompose3(t *testing.T) {
 	junit.Run(t, func() {
-		tc := GeomUtil_AffineTransformationTest_new(jlit_1811)
+		tc := GeomUtil_AffineTransformationTest_new(jlit_2091)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestCompose3()
@@ -241,7 +241,7 @@ func TestGeomUtil_AffineTransformationTest_testCompose3(t *testing.T) {
 }
 func TestGeomUtil_AffineTransformationTest_testComposeRotation1(t *testing.T) {
 	junit.Run(t, func() {
-		tc := GeomUtil_AffineTransformationTest_new(jlit_1812)
+		tc := GeomUtil_AffineTransformationTest_new(jlit_2092)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestComposeRotation1()
@@ -249,7 +249,7 @@ func TestGeomUtil_AffineTransformationTest_testComposeRotation1(t *testing.T) {
 }
 func TestGeomUtil_AffineTransformationTest_testGeometryCollection(t *testing.T) {
 	junit.Run(t, func() {
-		tc := GeomUtil_AffineTransformationTest_new(jlit_1429)
+		tc := GeomUtil_AffineTransformationTest_new(jlit_1680)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestGeometryCollection()
@@ -257,7 +257,7 @@ func TestGeomUtil_AffineTransformationTest_testGeometryCollection(t *testing.T) 
 }
 func TestGeomUtil_AffineTransformationTest_testLineString(t *testing.T) {
 	junit.Run(t, func() {
-		tc := GeomUtil_AffineTransformationTest_new(jlit_1448)
+		tc := GeomUtil_AffineTransformationTest_new(jlit_1699)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestLineString()
@@ -265,7 +265,7 @@ func TestGeomUtil_AffineTransformationTest_testLineString(t *testing.T) {
 }
 func TestGeomUtil_AffineTransformationTest_testMultiLineString(t *testing.T) {
 	junit.Run(t, func() {
-		tc := GeomUtil_AffineTransformationTest_new(jlit_1813)
+		tc := GeomUtil_AffineTransformationTest_new(jlit_2093)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestMultiLineString()
@@ -273,7 +273,7 @@ func TestGeomUtil_AffineTransformationTest_testMultiLineString(t *testing.T) {
 }
 func TestGeomUtil_AffineTransformationTest_testMultiPoint(t *testing.T) {
 	junit.Run(t, func() {
-		tc := GeomUtil_AffineTransformationTest_new(jlit_501)
+		tc := GeomUtil_AffineTransformationTest_new(jlit_515)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestMultiPoint()
@@ -281,7 +281,7 @@ func TestGeomUtil_AffineTransformationTest_testMultiPoint(t *testing.T) {
 }
 func TestGeomUtil_AffineTransformationTest_testMultiPolygon(t *testing.T) {
 	junit.Run(t, func() {
-		tc := GeomUtil_AffineTransformationTest_new(jlit_1225)
+		tc := GeomUtil_AffineTransformationTest_new(jlit_1461)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestMultiPolygon()
@@ -289,7 +289,7 @@ func TestGeomUtil_AffineTransformationTest_testMultiPolygon(t *testing.T) {
 }
 func TestGeomUtil_AffineTransformationTest_testNestedGeometryCollection(t *testing.T) {
 	junit.Run(t, func() {
-		tc := GeomUtil_AffineTransformationTest_new(jlit_1814)
+		tc := GeomUtil_AffineTransformationTest_new(jlit_2094)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestNestedGeometryCollection()
@@ -297,7 +297,7 @@ func TestGeomUtil_AffineTransformationTest_testNestedGeometryCollection(t *testi
 }
 func TestGeomUtil_AffineTransformationTest_testPolygon(t *testing.T) {
 	junit.Run(t, func() {
-		tc := GeomUtil_AffineTransformationTest_new(jlit_684)
+		tc := GeomUtil_AffineTransformationTest_new(jlit_719)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestPolygon()
@@ -305,7 +305,7 @@ func TestGeomUtil_AffineTransformationTest_testPolygon(t *testing.T) {
 }
 func TestGeomUtil_AffineTransformationTest_testPolygonWithHole(t *testing.T) {
 	junit.Run(t, func() {
-		tc := GeomUtil_AffineTransformationTest_new(jlit_1815)
+		tc := GeomUtil_AffineTransformationTest_new(jlit_2095)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestPolygonWithHole()
@@ -313,7 +313,7 @@ func TestGeomUtil_AffineTransformationTest_testPolygonWithHole(t *testing.T) {
 }
 func TestGeomUtil_AffineTransformationTest_testReflectXY1(t *testing.T) {
 	junit.Run(t, func() {
-		tc := GeomUtil_AffineTransformationTest_new(jlit_1816)
+		tc := GeomUtil_AffineTransformationTest_new(jlit_2096)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestReflectXY1()
@@ -321,7 +321,7 @@ func TestGeomUtil_AffineTransformationTest_testReflectXY1(t *testing.T) {
 }
 func TestGeomUtil_AffineTransformationTest_testReflectXY2(t *testing.T) {
 	junit.Run(t, func() {
-		tc := GeomUtil_AffineTransformationTest_new(jlit_1817)
+		tc := GeomUtil_AffineTransformationTest_new(jlit_2097)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestReflectXY2()
@@ -329,7 +329,7 @@ func TestGeomUtil_AffineTransformationTest_testReflectXY2(t *testing.T) {
 }
 func TestGeomUtil_AffineTransformationTest_testReflectXYXY1(t *testing.T) {
 	junit.Run(t, func() {
-		tc := GeomUtil_AffineTransformationTest_new(jlit_1818)
+		tc := GeomUtil_AffineTransformationTest_new(jlit_2098)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestReflectXYXY1()
@@ -337,7 +337,7 @@ func TestGeomUtil_AffineTransformationTest_testReflectXYXY1(t *testing.T) {
 }
 func TestGeomUtil_AffineTransformationTest_testRotate1(t *testing.T) {
 	junit.Run(t, func() {
-		tc := GeomUtil_AffineTransformationTest_new(jlit_1791)
+		tc := GeomUtil_AffineTransformationTest_new(jlit_2071)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestRotate1()
@@ -345,7 +345,7 @@ func TestGeomUtil_AffineTransformationTest_testRotate1(t *testing.T) {
 }
 func TestGeomUtil_AffineTransformationTest_testRotate2(t *testing.T) {
 	junit.Run(t, func() {
-		tc := GeomUtil_AffineTransformationTest_new(jlit_1792)
+		tc := GeomUtil_AffineTransformationTest_new(jlit_2072)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestRotate2()
@@ -353,7 +353,7 @@ func TestGeomUtil_AffineTransformationTest_testRotate2(t *testing.T) {
 }
 func TestGeomUtil_AffineTransformationTest_testRotateAroundPoint1(t *testing.T) {
 	junit.Run(t, func() {
-		tc := GeomUtil_AffineTransformationTest_new(jlit_1819)
+		tc := GeomUtil_AffineTransformationTest_new(jlit_2099)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestRotateAroundPoint1()
@@ -361,7 +361,7 @@ func TestGeomUtil_AffineTransformationTest_testRotateAroundPoint1(t *testing.T) 
 }
 func TestGeomUtil_AffineTransformationTest_testRotateAroundPoint2(t *testing.T) {
 	junit.Run(t, func() {
-		tc := GeomUtil_AffineTransformationTest_new(jlit_1820)
+		tc := GeomUtil_AffineTransformationTest_new(jlit_2100)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestRotateAroundPoint2()
@@ -369,7 +369,7 @@ func TestGeomUtil_AffineTransformationTest_testRotateAroundPoint2(t *testing.T) 
 }
 func TestGeomUtil_AffineTransformationTest_testScale1(t *testing.T) {
 	junit.Run(t, func() {
-		tc := GeomUtil_AffineTransformationTest_new(jlit_1793)
+		tc := GeomUtil_AffineTransformationTest_new(jlit_2073)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestScale1()
@@ -377,7 +377,7 @@ func TestGeomUtil_AffineTransformationTest_testScale1(t *testing.T) {
 }
 func TestGeomUtil_AffineTransformationTest_testShear1(t *testing.T) {
 	junit.Run(t, func() {
-		tc := GeomUtil_AffineTransformationTest_new(jlit_1821)
+		tc := GeomUtil_AffineTransformationTest_new(jlit_2101)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestShear1()
@@ -385,7 +385,7 @@ func TestGeomUtil_AffineTransformationTest_testShear1(t *testing.T) {
 }
 func TestGeomUtil_AffineTransformationTest_testTranslate1(t *testing.T) {
 	junit.Run(t, func() {
-		tc := GeomUtil_AffineTransformationTest_new(jlit_1800)
+		tc := GeomUtil_AffineTransformationTest_new(jlit_2080)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestTranslate1()
@@ -393,7 +393,7 @@ func TestGeomUtil_AffineTransformationTest_testTranslate1(t *testing.T) {
 }
 func TestGeomUtil_AffineTransformationTest_testTranslateRotate1(t *testing.T) {
 	junit.Run(t, func() {
-		tc := GeomUtil_AffineTransformationTest_new(jlit_1822)
+		tc := GeomUtil_AffineTransformationTest_new(jlit_2102)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestTranslateRotate1()

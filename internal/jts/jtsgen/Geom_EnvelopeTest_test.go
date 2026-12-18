@@ -125,7 +125,7 @@ func (this *Geom_EnvelopeTest) TestAsGeometry() {
 	var p *Geom_Point = Geom_Point_downcast((*Geom_Geometry)(unsafe.Pointer(g)))
 	junit.TestCase_assertEquals_double_double_double(float64(int32(5)), p.GetX(), float64(0.1))
 	junit.TestCase_assertEquals_double_double_double(float64(int32(6)), p.GetY(), float64(0.1))
-	var l *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1398))))
+	var l *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1649))))
 	var g2 *Geom_Geometry = l.GetEnvelope()
 	junit.TestCase_assertTrue_boolean((!g2.IsEmpty()))
 	junit.TestCase_assertTrue_boolean(Geom_Polygon_isKind((*Geom_Geometry)(unsafe.Pointer(g2))))
@@ -186,14 +186,14 @@ func (this *Geom_EnvelopeTest) TestCopy() {
 	junit.TestCase_assertTrue_boolean(eNullCopy.IsNull())
 }
 func (this *Geom_EnvelopeTest) TestGeometryFactoryCreateEnvelope() {
-	this.CheckExpectedEnvelopeGeometry_String(jlit_471)
-	this.CheckExpectedEnvelopeGeometry_String(jlit_1399)
-	this.CheckExpectedEnvelopeGeometry_String(jlit_1400)
-	this.CheckExpectedEnvelopeGeometry_String(jlit_477)
-	var poly10 *java.String = jlit_1401
+	this.CheckExpectedEnvelopeGeometry_String(jlit_482)
+	this.CheckExpectedEnvelopeGeometry_String(jlit_1650)
+	this.CheckExpectedEnvelopeGeometry_String(jlit_1651)
+	this.CheckExpectedEnvelopeGeometry_String(jlit_488)
+	var poly10 *java.String = jlit_1652
 	this.CheckExpectedEnvelopeGeometry_String(poly10)
-	this.CheckExpectedEnvelopeGeometry_String_String(jlit_1402, poly10)
-	this.CheckExpectedEnvelopeGeometry_String_String(jlit_1403, poly10)
+	this.CheckExpectedEnvelopeGeometry_String_String(jlit_1653, poly10)
+	this.CheckExpectedEnvelopeGeometry_String_String(jlit_1654, poly10)
 }
 func (this *Geom_EnvelopeTest) TestMetrics() {
 	var env *Geom_Envelope = Geom_Envelope_new_double_double_double_double(float64(int32(0)), float64(int32(4)), float64(int32(0)), float64(int32(3)))
@@ -250,7 +250,7 @@ func (this *Geom_EnvelopeTest) CheckCompareTo_int_Envelope_Envelope(expected int
 }
 func TestGeom_EnvelopeTest_testAsGeometry(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_EnvelopeTest_new(jlit_1404)
+		tc := Geom_EnvelopeTest_new(jlit_1655)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestAsGeometry()
@@ -258,7 +258,7 @@ func TestGeom_EnvelopeTest_testAsGeometry(t *testing.T) {
 }
 func TestGeom_EnvelopeTest_testCompareTo(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_EnvelopeTest_new(jlit_1378)
+		tc := Geom_EnvelopeTest_new(jlit_1629)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestCompareTo()
@@ -266,7 +266,7 @@ func TestGeom_EnvelopeTest_testCompareTo(t *testing.T) {
 }
 func TestGeom_EnvelopeTest_testContainsEmpty(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_EnvelopeTest_new(jlit_1405)
+		tc := Geom_EnvelopeTest_new(jlit_1656)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestContainsEmpty()
@@ -274,7 +274,7 @@ func TestGeom_EnvelopeTest_testContainsEmpty(t *testing.T) {
 }
 func TestGeom_EnvelopeTest_testCopy(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_EnvelopeTest_new(jlit_1366)
+		tc := Geom_EnvelopeTest_new(jlit_1618)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestCopy()
@@ -282,7 +282,7 @@ func TestGeom_EnvelopeTest_testCopy(t *testing.T) {
 }
 func TestGeom_EnvelopeTest_testCopyConstructor(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_EnvelopeTest_new(jlit_1406)
+		tc := Geom_EnvelopeTest_new(jlit_1657)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestCopyConstructor()
@@ -290,7 +290,7 @@ func TestGeom_EnvelopeTest_testCopyConstructor(t *testing.T) {
 }
 func TestGeom_EnvelopeTest_testDisjointEmpty(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_EnvelopeTest_new(jlit_1407)
+		tc := Geom_EnvelopeTest_new(jlit_1658)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestDisjointEmpty()
@@ -298,7 +298,7 @@ func TestGeom_EnvelopeTest_testDisjointEmpty(t *testing.T) {
 }
 func TestGeom_EnvelopeTest_testEmpty(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_EnvelopeTest_new(jlit_557)
+		tc := Geom_EnvelopeTest_new(jlit_571)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestEmpty()
@@ -306,7 +306,7 @@ func TestGeom_EnvelopeTest_testEmpty(t *testing.T) {
 }
 func TestGeom_EnvelopeTest_testEmptyMetrics(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_EnvelopeTest_new(jlit_1408)
+		tc := Geom_EnvelopeTest_new(jlit_1659)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestEmptyMetrics()
@@ -314,7 +314,7 @@ func TestGeom_EnvelopeTest_testEmptyMetrics(t *testing.T) {
 }
 func TestGeom_EnvelopeTest_testEquals(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_EnvelopeTest_new(jlit_1389)
+		tc := Geom_EnvelopeTest_new(jlit_1640)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestEquals()
@@ -322,7 +322,7 @@ func TestGeom_EnvelopeTest_testEquals(t *testing.T) {
 }
 func TestGeom_EnvelopeTest_testEquals2(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_EnvelopeTest_new(jlit_1409)
+		tc := Geom_EnvelopeTest_new(jlit_1660)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestEquals2()
@@ -330,7 +330,7 @@ func TestGeom_EnvelopeTest_testEquals2(t *testing.T) {
 }
 func TestGeom_EnvelopeTest_testEverything(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_EnvelopeTest_new(jlit_1410)
+		tc := Geom_EnvelopeTest_new(jlit_1661)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestEverything()
@@ -338,7 +338,7 @@ func TestGeom_EnvelopeTest_testEverything(t *testing.T) {
 }
 func TestGeom_EnvelopeTest_testExpandToIncludeEmpty(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_EnvelopeTest_new(jlit_1411)
+		tc := Geom_EnvelopeTest_new(jlit_1662)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestExpandToIncludeEmpty()
@@ -346,7 +346,7 @@ func TestGeom_EnvelopeTest_testExpandToIncludeEmpty(t *testing.T) {
 }
 func TestGeom_EnvelopeTest_testGeometryFactoryCreateEnvelope(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_EnvelopeTest_new(jlit_1412)
+		tc := Geom_EnvelopeTest_new(jlit_1663)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestGeometryFactoryCreateEnvelope()
@@ -354,7 +354,7 @@ func TestGeom_EnvelopeTest_testGeometryFactoryCreateEnvelope(t *testing.T) {
 }
 func TestGeom_EnvelopeTest_testIntersects(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_EnvelopeTest_new(jlit_1413)
+		tc := Geom_EnvelopeTest_new(jlit_1664)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestIntersects()
@@ -362,7 +362,7 @@ func TestGeom_EnvelopeTest_testIntersects(t *testing.T) {
 }
 func TestGeom_EnvelopeTest_testIntersectsEmpty(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_EnvelopeTest_new(jlit_1414)
+		tc := Geom_EnvelopeTest_new(jlit_1665)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestIntersectsEmpty()
@@ -370,7 +370,7 @@ func TestGeom_EnvelopeTest_testIntersectsEmpty(t *testing.T) {
 }
 func TestGeom_EnvelopeTest_testMetrics(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_EnvelopeTest_new(jlit_1415)
+		tc := Geom_EnvelopeTest_new(jlit_1666)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestMetrics()
@@ -378,7 +378,7 @@ func TestGeom_EnvelopeTest_testMetrics(t *testing.T) {
 }
 func TestGeom_EnvelopeTest_testSetToNull(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_EnvelopeTest_new(jlit_1416)
+		tc := Geom_EnvelopeTest_new(jlit_1667)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestSetToNull()

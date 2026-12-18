@@ -26,12 +26,12 @@ func Geom_Point_isInstance(o any) bool {
 	_, ok := o.(interface{ JClass_Geom_Point() *Geom_Point })
 	return ok
 }
-func Geom_Point_isKind(p *Geom_Geometry) bool { return p != nil && p.jkind_ >= 70 && p.jkind_ <= 70 }
+func Geom_Point_isKind(p *Geom_Geometry) bool { return p != nil && p.jkind_ >= 71 && p.jkind_ <= 71 }
 func Geom_Point_downcast(p *Geom_Geometry) *Geom_Point {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 70 || p.jkind_ > 70 {
+	if p.jkind_ < 71 || p.jkind_ > 71 {
 		panic(java.ClassCastError(Geom_Geometry_toAny(p), "org.locationtech.jts.geom.Point"))
 	}
 	return (*Geom_Point)(unsafe.Pointer(p))
@@ -41,7 +41,7 @@ const Geom_Point_serialVersionUID int64 = int64(4902022702746614570)
 
 func Geom_Point_new_Coordinate_PrecisionModel_int(coordinate *Geom_Coordinate, precisionModel *Geom_PrecisionModel, SRID int32) *Geom_Point {
 	this := &Geom_Point{}
-	this.jkind_ = 70
+	this.jkind_ = 71
 	this.Geom_Point_init_Coordinate_PrecisionModel_int(coordinate, precisionModel, SRID)
 	return this
 }
@@ -56,7 +56,7 @@ func (this *Geom_Point) Geom_Point_init_Coordinate_PrecisionModel_int(coordinate
 }
 func Geom_Point_new_CoordinateSequence_GeometryFactory(coordinates Geom_CoordinateSequence, factory *Geom_GeometryFactory) *Geom_Point {
 	this := &Geom_Point{}
-	this.jkind_ = 70
+	this.jkind_ = 71
 	this.Geom_Point_init_CoordinateSequence_GeometryFactory(coordinates, factory)
 	return this
 }
@@ -101,13 +101,13 @@ func (this *Geom_Point) GetBoundaryDimension_impl() int32 {
 }
 func (this *Geom_Point) GetX() float64 {
 	if this.GetCoordinate_impl() == nil {
-		panic(java.Ref(java.IllegalStateException_new_String(jlit_84)))
+		panic(java.Ref(java.IllegalStateException_new_String(jlit_92)))
 	}
 	return this.GetCoordinate_impl().x
 }
 func (this *Geom_Point) GetY() float64 {
 	if this.GetCoordinate_impl() == nil {
-		panic(java.Ref(java.IllegalStateException_new_String(jlit_85)))
+		panic(java.Ref(java.IllegalStateException_new_String(jlit_93)))
 	}
 	return this.GetCoordinate_impl().y
 }
@@ -120,7 +120,7 @@ func (this *Geom_Point) GetCoordinate_impl() *Geom_Coordinate {
 	}()
 }
 func (this *Geom_Point) GetGeometryType_impl() *java.String {
-	return jlit_59
+	return jlit_67
 }
 func (this *Geom_Point) GetBoundary_impl() *Geom_Geometry {
 	return (*Geom_Geometry)(unsafe.Pointer(this.GetFactory().CreateGeometryCollection()))

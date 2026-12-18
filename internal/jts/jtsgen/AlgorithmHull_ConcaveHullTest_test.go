@@ -40,24 +40,24 @@ func AlgorithmHull_ConcaveHullTest_isInstance(o any) bool {
 	return ok
 }
 func AlgorithmHull_ConcaveHullTest_isKind(p *Testjts_GeometryTestCase) bool {
-	return p != nil && p.jkind_ >= 188 && p.jkind_ <= 188
+	return p != nil && p.jkind_ >= 195 && p.jkind_ <= 195
 }
 func AlgorithmHull_ConcaveHullTest_downcast(p *Testjts_GeometryTestCase) *AlgorithmHull_ConcaveHullTest {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 188 || p.jkind_ > 188 {
+	if p.jkind_ < 195 || p.jkind_ > 195 {
 		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.algorithm.hull.ConcaveHullTest"))
 	}
 	return (*AlgorithmHull_ConcaveHullTest)(unsafe.Pointer(p))
 }
 
-var AlgorithmHull_ConcaveHullTest_WKT_SIMPLE *java.String = jlit_913
-var AlgorithmHull_ConcaveHullTest_WKT_CIRCLE *java.String = jlit_914
+var AlgorithmHull_ConcaveHullTest_WKT_SIMPLE *java.String = jlit_1085
+var AlgorithmHull_ConcaveHullTest_WKT_CIRCLE *java.String = jlit_1086
 
 func AlgorithmHull_ConcaveHullTest_new(name *java.String) *AlgorithmHull_ConcaveHullTest {
 	this := &AlgorithmHull_ConcaveHullTest{}
-	this.jkind_ = 188
+	this.jkind_ = 195
 	this.JSetSelf(this)
 	this.AlgorithmHull_ConcaveHullTest_init(name)
 	return this
@@ -66,67 +66,67 @@ func (this *AlgorithmHull_ConcaveHullTest) AlgorithmHull_ConcaveHullTest_init(na
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *AlgorithmHull_ConcaveHullTest) TestLengthEmpty() {
-	this.checkHullByLength_String_double_String(jlit_567, float64(int32(70)), jlit_534)
+	this.checkHullByLength_String_double_String(jlit_581, float64(int32(70)), jlit_548)
 }
 func (this *AlgorithmHull_ConcaveHullTest) TestLengthPoint() {
-	this.checkHullByLength_String_double_String(jlit_915, float64(int32(70)), jlit_568)
+	this.checkHullByLength_String_double_String(jlit_1087, float64(int32(70)), jlit_582)
 }
 func (this *AlgorithmHull_ConcaveHullTest) TestLengthCollinear() {
-	this.checkHullByLength_String_double_String(jlit_916, float64(int32(70)), jlit_917)
+	this.checkHullByLength_String_double_String(jlit_1088, float64(int32(70)), jlit_1089)
 }
 func (this *AlgorithmHull_ConcaveHullTest) TestLengthTriangle() {
-	this.checkHullByLength_String_double_String(jlit_918, float64(int32(70)), jlit_919)
+	this.checkHullByLength_String_double_String(jlit_1090, float64(int32(70)), jlit_1091)
 }
 func (this *AlgorithmHull_ConcaveHullTest) TestLengthChevron() {
-	this.checkHullByLength_String_double_String(jlit_920, float64(int32(70)), jlit_921)
+	this.checkHullByLength_String_double_String(jlit_1092, float64(int32(70)), jlit_1093)
 }
 func (this *AlgorithmHull_ConcaveHullTest) TestLengthZero() {
-	this.checkHullByLength_String_double_String(jlit_922, float64(int32(0)), jlit_923)
+	this.checkHullByLength_String_double_String(jlit_1094, float64(int32(0)), jlit_1095)
 }
 func (this *AlgorithmHull_ConcaveHullTest) TestLengthConvex() {
-	this.checkHullByLength_String_double_String(jlit_922, float64(int32(100)), jlit_924)
+	this.checkHullByLength_String_double_String(jlit_1094, float64(int32(100)), jlit_1096)
 }
 func (this *AlgorithmHull_ConcaveHullTest) TestLenRatioCShape() {
-	this.checkHullByLengthRatio_String_double_String(jlit_925, float64(0.2), jlit_926)
+	this.checkHullByLengthRatio_String_double_String(jlit_1097, float64(0.2), jlit_1098)
 }
 func (this *AlgorithmHull_ConcaveHullTest) TestLenRatioSShape() {
-	this.checkHullByLengthRatio_String_double_String(jlit_927, float64(0.1), jlit_928)
+	this.checkHullByLengthRatio_String_double_String(jlit_1099, float64(0.1), jlit_1100)
 }
 func (this *AlgorithmHull_ConcaveHullTest) TestLenRatioZero() {
-	this.checkHullByLengthRatio_String_double_String(jlit_929, float64(int32(0)), jlit_930)
+	this.checkHullByLengthRatio_String_double_String(jlit_1101, float64(int32(0)), jlit_1102)
 }
 func (this *AlgorithmHull_ConcaveHullTest) TestLenRatioP5() {
-	this.checkHullByLengthRatio_String_double_String(jlit_929, float64(0.5), jlit_931)
+	this.checkHullByLengthRatio_String_double_String(jlit_1101, float64(0.5), jlit_1103)
 }
 func (this *AlgorithmHull_ConcaveHullTest) TestLenRatioOne() {
-	this.checkHullByLengthRatio_String_double_String(jlit_929, float64(int32(1)), jlit_932)
+	this.checkHullByLengthRatio_String_double_String(jlit_1101, float64(int32(1)), jlit_1104)
 }
 func (this *AlgorithmHull_ConcaveHullTest) TestLenRatioXYZChevronP5() {
-	this.checkHullByLengthRatioXYZ_String_double_String(jlit_933, float64(0.5), jlit_934)
+	this.checkHullByLengthRatioXYZ_String_double_String(jlit_1105, float64(0.5), jlit_1106)
 }
 func (this *AlgorithmHull_ConcaveHullTest) TestLengthHolesCircle() {
-	this.checkHullWithHolesByLength_String_double_String(AlgorithmHull_ConcaveHullTest_WKT_CIRCLE, float64(int32(40)), jlit_935)
+	this.checkHullWithHolesByLength_String_double_String(AlgorithmHull_ConcaveHullTest_WKT_CIRCLE, float64(int32(40)), jlit_1107)
 }
 func (this *AlgorithmHull_ConcaveHullTest) TestLengthHolesCircle0() {
-	this.checkHullWithHolesByLength_String_double_String(AlgorithmHull_ConcaveHullTest_WKT_CIRCLE, float64(int32(0)), jlit_936)
+	this.checkHullWithHolesByLength_String_double_String(AlgorithmHull_ConcaveHullTest_WKT_CIRCLE, float64(int32(0)), jlit_1108)
 }
 func (this *AlgorithmHull_ConcaveHullTest) TestLengthSimple() {
-	this.checkHullByLength_String_double_String(AlgorithmHull_ConcaveHullTest_WKT_SIMPLE, float64(int32(8)), jlit_937)
+	this.checkHullByLength_String_double_String(AlgorithmHull_ConcaveHullTest_WKT_SIMPLE, float64(int32(8)), jlit_1109)
 }
 func (this *AlgorithmHull_ConcaveHullTest) TestAlphaSimple() {
-	this.checkAlphaShape_String_double_String(AlgorithmHull_ConcaveHullTest_WKT_SIMPLE, float64(int32(4)), jlit_938)
+	this.checkAlphaShape_String_double_String(AlgorithmHull_ConcaveHullTest_WKT_SIMPLE, float64(int32(4)), jlit_1110)
 }
 func (this *AlgorithmHull_ConcaveHullTest) TestAlphaCircle() {
-	this.checkAlphaShape_String_double_String(AlgorithmHull_ConcaveHullTest_WKT_CIRCLE, float64(int32(20)), jlit_939)
+	this.checkAlphaShape_String_double_String(AlgorithmHull_ConcaveHullTest_WKT_CIRCLE, float64(int32(20)), jlit_1111)
 }
 func (this *AlgorithmHull_ConcaveHullTest) TestAlphaWithHolesCircle() {
-	this.checkAlphaShape_String_double_boolean_String(AlgorithmHull_ConcaveHullTest_WKT_CIRCLE, float64(int32(20)), true, jlit_940)
+	this.checkAlphaShape_String_double_boolean_String(AlgorithmHull_ConcaveHullTest_WKT_CIRCLE, float64(int32(20)), true, jlit_1112)
 }
 func (this *AlgorithmHull_ConcaveHullTest) TestRobust_GEOS946() {
-	this.checkHullByLengthRatio_String_double_String(jlit_941, float64(0.75), jlit_942)
+	this.checkHullByLengthRatio_String_double_String(jlit_1113, float64(0.75), jlit_1114)
 }
 func (this *AlgorithmHull_ConcaveHullTest) TestRobust_GEOS946_2() {
-	this.checkHullByLengthRatio_String_double_String(jlit_943, float64(0.75), jlit_944)
+	this.checkHullByLengthRatio_String_double_String(jlit_1115, float64(0.75), jlit_1116)
 }
 func (this *AlgorithmHull_ConcaveHullTest) checkHullByLengthRatio_String_double_String(wkt *java.String, threshold float64, wktExpected *java.String) {
 	var geom *Geom_Geometry = this.Read_String(wkt)
@@ -163,7 +163,7 @@ func (this *AlgorithmHull_ConcaveHullTest) checkAlphaShape_String_double_boolean
 }
 func TestAlgorithmHull_ConcaveHullTest_testAlphaCircle(t *testing.T) {
 	junit.Run(t, func() {
-		tc := AlgorithmHull_ConcaveHullTest_new(jlit_945)
+		tc := AlgorithmHull_ConcaveHullTest_new(jlit_1117)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestAlphaCircle()
@@ -171,7 +171,7 @@ func TestAlgorithmHull_ConcaveHullTest_testAlphaCircle(t *testing.T) {
 }
 func TestAlgorithmHull_ConcaveHullTest_testAlphaSimple(t *testing.T) {
 	junit.Run(t, func() {
-		tc := AlgorithmHull_ConcaveHullTest_new(jlit_946)
+		tc := AlgorithmHull_ConcaveHullTest_new(jlit_1118)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestAlphaSimple()
@@ -179,7 +179,7 @@ func TestAlgorithmHull_ConcaveHullTest_testAlphaSimple(t *testing.T) {
 }
 func TestAlgorithmHull_ConcaveHullTest_testAlphaWithHolesCircle(t *testing.T) {
 	junit.Run(t, func() {
-		tc := AlgorithmHull_ConcaveHullTest_new(jlit_947)
+		tc := AlgorithmHull_ConcaveHullTest_new(jlit_1119)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestAlphaWithHolesCircle()
@@ -187,7 +187,7 @@ func TestAlgorithmHull_ConcaveHullTest_testAlphaWithHolesCircle(t *testing.T) {
 }
 func TestAlgorithmHull_ConcaveHullTest_testLenRatioCShape(t *testing.T) {
 	junit.Run(t, func() {
-		tc := AlgorithmHull_ConcaveHullTest_new(jlit_948)
+		tc := AlgorithmHull_ConcaveHullTest_new(jlit_1120)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestLenRatioCShape()
@@ -195,7 +195,7 @@ func TestAlgorithmHull_ConcaveHullTest_testLenRatioCShape(t *testing.T) {
 }
 func TestAlgorithmHull_ConcaveHullTest_testLenRatioOne(t *testing.T) {
 	junit.Run(t, func() {
-		tc := AlgorithmHull_ConcaveHullTest_new(jlit_949)
+		tc := AlgorithmHull_ConcaveHullTest_new(jlit_1121)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestLenRatioOne()
@@ -203,7 +203,7 @@ func TestAlgorithmHull_ConcaveHullTest_testLenRatioOne(t *testing.T) {
 }
 func TestAlgorithmHull_ConcaveHullTest_testLenRatioP5(t *testing.T) {
 	junit.Run(t, func() {
-		tc := AlgorithmHull_ConcaveHullTest_new(jlit_950)
+		tc := AlgorithmHull_ConcaveHullTest_new(jlit_1122)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestLenRatioP5()
@@ -211,7 +211,7 @@ func TestAlgorithmHull_ConcaveHullTest_testLenRatioP5(t *testing.T) {
 }
 func TestAlgorithmHull_ConcaveHullTest_testLenRatioSShape(t *testing.T) {
 	junit.Run(t, func() {
-		tc := AlgorithmHull_ConcaveHullTest_new(jlit_951)
+		tc := AlgorithmHull_ConcaveHullTest_new(jlit_1123)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestLenRatioSShape()
@@ -219,7 +219,7 @@ func TestAlgorithmHull_ConcaveHullTest_testLenRatioSShape(t *testing.T) {
 }
 func TestAlgorithmHull_ConcaveHullTest_testLenRatioXYZChevronP5(t *testing.T) {
 	junit.Run(t, func() {
-		tc := AlgorithmHull_ConcaveHullTest_new(jlit_952)
+		tc := AlgorithmHull_ConcaveHullTest_new(jlit_1124)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestLenRatioXYZChevronP5()
@@ -227,7 +227,7 @@ func TestAlgorithmHull_ConcaveHullTest_testLenRatioXYZChevronP5(t *testing.T) {
 }
 func TestAlgorithmHull_ConcaveHullTest_testLenRatioZero(t *testing.T) {
 	junit.Run(t, func() {
-		tc := AlgorithmHull_ConcaveHullTest_new(jlit_953)
+		tc := AlgorithmHull_ConcaveHullTest_new(jlit_1125)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestLenRatioZero()
@@ -235,7 +235,7 @@ func TestAlgorithmHull_ConcaveHullTest_testLenRatioZero(t *testing.T) {
 }
 func TestAlgorithmHull_ConcaveHullTest_testLengthChevron(t *testing.T) {
 	junit.Run(t, func() {
-		tc := AlgorithmHull_ConcaveHullTest_new(jlit_954)
+		tc := AlgorithmHull_ConcaveHullTest_new(jlit_1126)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestLengthChevron()
@@ -243,7 +243,7 @@ func TestAlgorithmHull_ConcaveHullTest_testLengthChevron(t *testing.T) {
 }
 func TestAlgorithmHull_ConcaveHullTest_testLengthCollinear(t *testing.T) {
 	junit.Run(t, func() {
-		tc := AlgorithmHull_ConcaveHullTest_new(jlit_955)
+		tc := AlgorithmHull_ConcaveHullTest_new(jlit_1127)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestLengthCollinear()
@@ -251,7 +251,7 @@ func TestAlgorithmHull_ConcaveHullTest_testLengthCollinear(t *testing.T) {
 }
 func TestAlgorithmHull_ConcaveHullTest_testLengthConvex(t *testing.T) {
 	junit.Run(t, func() {
-		tc := AlgorithmHull_ConcaveHullTest_new(jlit_956)
+		tc := AlgorithmHull_ConcaveHullTest_new(jlit_1128)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestLengthConvex()
@@ -259,7 +259,7 @@ func TestAlgorithmHull_ConcaveHullTest_testLengthConvex(t *testing.T) {
 }
 func TestAlgorithmHull_ConcaveHullTest_testLengthEmpty(t *testing.T) {
 	junit.Run(t, func() {
-		tc := AlgorithmHull_ConcaveHullTest_new(jlit_957)
+		tc := AlgorithmHull_ConcaveHullTest_new(jlit_1129)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestLengthEmpty()
@@ -267,7 +267,7 @@ func TestAlgorithmHull_ConcaveHullTest_testLengthEmpty(t *testing.T) {
 }
 func TestAlgorithmHull_ConcaveHullTest_testLengthHolesCircle(t *testing.T) {
 	junit.Run(t, func() {
-		tc := AlgorithmHull_ConcaveHullTest_new(jlit_958)
+		tc := AlgorithmHull_ConcaveHullTest_new(jlit_1130)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestLengthHolesCircle()
@@ -275,7 +275,7 @@ func TestAlgorithmHull_ConcaveHullTest_testLengthHolesCircle(t *testing.T) {
 }
 func TestAlgorithmHull_ConcaveHullTest_testLengthHolesCircle0(t *testing.T) {
 	junit.Run(t, func() {
-		tc := AlgorithmHull_ConcaveHullTest_new(jlit_959)
+		tc := AlgorithmHull_ConcaveHullTest_new(jlit_1131)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestLengthHolesCircle0()
@@ -283,7 +283,7 @@ func TestAlgorithmHull_ConcaveHullTest_testLengthHolesCircle0(t *testing.T) {
 }
 func TestAlgorithmHull_ConcaveHullTest_testLengthPoint(t *testing.T) {
 	junit.Run(t, func() {
-		tc := AlgorithmHull_ConcaveHullTest_new(jlit_960)
+		tc := AlgorithmHull_ConcaveHullTest_new(jlit_1132)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestLengthPoint()
@@ -291,7 +291,7 @@ func TestAlgorithmHull_ConcaveHullTest_testLengthPoint(t *testing.T) {
 }
 func TestAlgorithmHull_ConcaveHullTest_testLengthSimple(t *testing.T) {
 	junit.Run(t, func() {
-		tc := AlgorithmHull_ConcaveHullTest_new(jlit_961)
+		tc := AlgorithmHull_ConcaveHullTest_new(jlit_1133)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestLengthSimple()
@@ -299,7 +299,7 @@ func TestAlgorithmHull_ConcaveHullTest_testLengthSimple(t *testing.T) {
 }
 func TestAlgorithmHull_ConcaveHullTest_testLengthTriangle(t *testing.T) {
 	junit.Run(t, func() {
-		tc := AlgorithmHull_ConcaveHullTest_new(jlit_962)
+		tc := AlgorithmHull_ConcaveHullTest_new(jlit_1134)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestLengthTriangle()
@@ -307,7 +307,7 @@ func TestAlgorithmHull_ConcaveHullTest_testLengthTriangle(t *testing.T) {
 }
 func TestAlgorithmHull_ConcaveHullTest_testLengthZero(t *testing.T) {
 	junit.Run(t, func() {
-		tc := AlgorithmHull_ConcaveHullTest_new(jlit_963)
+		tc := AlgorithmHull_ConcaveHullTest_new(jlit_1135)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestLengthZero()
@@ -315,7 +315,7 @@ func TestAlgorithmHull_ConcaveHullTest_testLengthZero(t *testing.T) {
 }
 func TestAlgorithmHull_ConcaveHullTest_testRobust_GEOS946(t *testing.T) {
 	junit.Run(t, func() {
-		tc := AlgorithmHull_ConcaveHullTest_new(jlit_964)
+		tc := AlgorithmHull_ConcaveHullTest_new(jlit_1136)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestRobust_GEOS946()
@@ -323,7 +323,7 @@ func TestAlgorithmHull_ConcaveHullTest_testRobust_GEOS946(t *testing.T) {
 }
 func TestAlgorithmHull_ConcaveHullTest_testRobust_GEOS946_2(t *testing.T) {
 	junit.Run(t, func() {
-		tc := AlgorithmHull_ConcaveHullTest_new(jlit_965)
+		tc := AlgorithmHull_ConcaveHullTest_new(jlit_1137)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestRobust_GEOS946_2()

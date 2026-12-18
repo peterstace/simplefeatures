@@ -9,7 +9,6 @@ import (
 
 // org.locationtech.jts.geomgraph.EdgeIntersection
 type Geomgraph_EdgeIntersection struct {
-	jhash_       int32
 	coord        *Geom_Coordinate
 	segmentIndex int32
 	dist         float64
@@ -21,11 +20,9 @@ func (this *Geomgraph_EdgeIntersection) JClass_Geomgraph_EdgeIntersection() *Geo
 func (this *Geomgraph_EdgeIntersection) JClassName() string {
 	return "org.locationtech.jts.geomgraph.EdgeIntersection"
 }
-func (this *Geomgraph_EdgeIntersection) JIdentityHash() *int32 { return &this.jhash_ }
 func (this *Geomgraph_EdgeIntersection) JShallowCopy() any {
 	c := new(Geomgraph_EdgeIntersection)
 	*c = *this
-	c.jhash_ = 0
 	return c
 }
 func Geomgraph_EdgeIntersection_fromAny(o any) *Geomgraph_EdgeIntersection {
@@ -64,6 +61,18 @@ func (this *Geomgraph_EdgeIntersection) CompareTo_Object(obj any) int32 {
 	var other *Geomgraph_EdgeIntersection = Geomgraph_EdgeIntersection_fromAny(obj)
 	return this.Compare_int_double(other.segmentIndex, other.dist)
 }
+func (this *Geomgraph_EdgeIntersection) Equals_Object(o any) bool {
+	if java.Same(java.Ref(this), o) {
+		return true
+	}
+	if (o == nil) || (java.ObjectImpl_GetClass(java.Ref(this)) != java.Object_GetClass(o)) {
+		return false
+	}
+	return (this.CompareTo_Object(o) == int32(0))
+}
+func (this *Geomgraph_EdgeIntersection) HashCode() int32 {
+	return java.Objects_hash([]any{any(int32(this.segmentIndex)), any(float64(this.dist))})
+}
 func (this *Geomgraph_EdgeIntersection) Compare_int_double(segmentIndex int32, dist float64) int32 {
 	if this.segmentIndex < segmentIndex {
 		return int32(-1)
@@ -71,13 +80,7 @@ func (this *Geomgraph_EdgeIntersection) Compare_int_double(segmentIndex int32, d
 	if this.segmentIndex > segmentIndex {
 		return int32(1)
 	}
-	if this.dist < dist {
-		return int32(-1)
-	}
-	if this.dist > dist {
-		return int32(1)
-	}
-	return int32(0)
+	return java.Double_compare(this.dist, dist)
 }
 func (this *Geomgraph_EdgeIntersection) IsEndPoint_int(maxSegmentIndex int32) bool {
 	if (this.segmentIndex == int32(0)) && (this.dist == float64(0.0)) {
@@ -90,9 +93,9 @@ func (this *Geomgraph_EdgeIntersection) IsEndPoint_int(maxSegmentIndex int32) bo
 }
 func (this *Geomgraph_EdgeIntersection) Print_PrintStream(out *java.PrintStream) {
 	out.Print_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(this.coord))))
-	out.Print_String(java.Concat(jlit_143, java.StrOfInt(int32(this.segmentIndex))))
-	out.Println_String(java.Concat(jlit_144, java.StrOfDouble(this.dist)))
+	out.Print_String(java.Concat(jlit_152, java.StrOfInt(int32(this.segmentIndex))))
+	out.Println_String(java.Concat(jlit_153, java.StrOfDouble(this.dist)))
 }
 func (this *Geomgraph_EdgeIntersection) ToString() *java.String {
-	return java.Concat(java.StrOfObject(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(this.coord)))), jlit_143, java.StrOfInt(int32(this.segmentIndex)), jlit_144, java.StrOfDouble(this.dist))
+	return java.Concat(java.StrOfObject(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(this.coord)))), jlit_152, java.StrOfInt(int32(this.segmentIndex)), jlit_153, java.StrOfDouble(this.dist))
 }

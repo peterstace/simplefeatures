@@ -40,20 +40,20 @@ func Precision_PointwisePrecisionReducerTransformer_isInstance(o any) bool {
 	return ok
 }
 func Precision_PointwisePrecisionReducerTransformer_isKind(p *GeomUtil_GeometryTransformer) bool {
-	return p != nil && p.jkind_ >= 50 && p.jkind_ <= 50
+	return p != nil && p.jkind_ >= 51 && p.jkind_ <= 51
 }
 func Precision_PointwisePrecisionReducerTransformer_downcast(p *GeomUtil_GeometryTransformer) *Precision_PointwisePrecisionReducerTransformer {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 50 || p.jkind_ > 50 {
+	if p.jkind_ < 51 || p.jkind_ > 51 {
 		panic(java.ClassCastError(GeomUtil_GeometryTransformer_toAny(p), "org.locationtech.jts.precision.PointwisePrecisionReducerTransformer"))
 	}
 	return (*Precision_PointwisePrecisionReducerTransformer)(unsafe.Pointer(p))
 }
 func Precision_PointwisePrecisionReducerTransformer_new(targetPM *Geom_PrecisionModel) *Precision_PointwisePrecisionReducerTransformer {
 	this := &Precision_PointwisePrecisionReducerTransformer{}
-	this.jkind_ = 50
+	this.jkind_ = 51
 	this.Precision_PointwisePrecisionReducerTransformer_init(targetPM)
 	return this
 }

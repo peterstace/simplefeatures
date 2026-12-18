@@ -50,19 +50,19 @@ func (this *Io_WKTReaderExpNotationTest) Io_WKTReaderExpNotationTest_init(name *
 	this.TestCase.TestCase_init_String(name)
 }
 func (this *Io_WKTReaderExpNotationTest) TestGoodBasicExp() {
-	this.readGoodCheckCoordinate_String_double_double(jlit_2210, float64(10.0), float64(-100.0))
+	this.readGoodCheckCoordinate_String_double_double(jlit_2503, float64(10.0), float64(-100.0))
 }
 func (this *Io_WKTReaderExpNotationTest) TestGoodWithExpSign() {
-	this.readGoodCheckCoordinate_String_double_double(jlit_2211, float64(1.0e-4), float64(1.0e-5))
+	this.readGoodCheckCoordinate_String_double_double(jlit_2504, float64(1.0e-4), float64(1.0e-5))
 }
 func (this *Io_WKTReaderExpNotationTest) TestBadExpFormat() {
-	this.readBad_String(jlit_2212)
+	this.readBad_String(jlit_2505)
 }
 func (this *Io_WKTReaderExpNotationTest) TestBadExpPlusSign() {
-	this.readBad_String(jlit_2213)
+	this.readBad_String(jlit_2506)
 }
 func (this *Io_WKTReaderExpNotationTest) TestBadPlusSign() {
-	this.readBad_String(jlit_2214)
+	this.readBad_String(jlit_2507)
 }
 func (this *Io_WKTReaderExpNotationTest) readGoodCheckCoordinate_String_double_double(wkt *java.String, x float64, y float64) {
 	var g *Geom_Geometry = this.rdr.Read_String(wkt)
@@ -93,7 +93,7 @@ func (this *Io_WKTReaderExpNotationTest) readBad_String(wkt *java.String) {
 }
 func TestIo_WKTReaderExpNotationTest_testBadExpFormat(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKTReaderExpNotationTest_new(jlit_2215)
+		tc := Io_WKTReaderExpNotationTest_new(jlit_2508)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestBadExpFormat()
@@ -101,7 +101,7 @@ func TestIo_WKTReaderExpNotationTest_testBadExpFormat(t *testing.T) {
 }
 func TestIo_WKTReaderExpNotationTest_testBadExpPlusSign(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKTReaderExpNotationTest_new(jlit_2216)
+		tc := Io_WKTReaderExpNotationTest_new(jlit_2509)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestBadExpPlusSign()
@@ -109,7 +109,7 @@ func TestIo_WKTReaderExpNotationTest_testBadExpPlusSign(t *testing.T) {
 }
 func TestIo_WKTReaderExpNotationTest_testBadPlusSign(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKTReaderExpNotationTest_new(jlit_2217)
+		tc := Io_WKTReaderExpNotationTest_new(jlit_2510)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestBadPlusSign()
@@ -117,7 +117,7 @@ func TestIo_WKTReaderExpNotationTest_testBadPlusSign(t *testing.T) {
 }
 func TestIo_WKTReaderExpNotationTest_testGoodBasicExp(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKTReaderExpNotationTest_new(jlit_2218)
+		tc := Io_WKTReaderExpNotationTest_new(jlit_2511)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestGoodBasicExp()
@@ -125,7 +125,7 @@ func TestIo_WKTReaderExpNotationTest_testGoodBasicExp(t *testing.T) {
 }
 func TestIo_WKTReaderExpNotationTest_testGoodWithExpSign(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKTReaderExpNotationTest_new(jlit_2219)
+		tc := Io_WKTReaderExpNotationTest_new(jlit_2512)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestGoodWithExpSign()

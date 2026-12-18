@@ -43,6 +43,7 @@ func OperationValid_IsValidOp_isInstance(o any) bool {
 
 const OperationValid_IsValidOp_MIN_SIZE_LINESTRING int32 = int32(2)
 const OperationValid_IsValidOp_MIN_SIZE_RING int32 = int32(4)
+const OperationValid_IsValidOp_MIN_HOLES_INDEXED_SHELL int32 = int32(20)
 
 func OperationValid_IsValidOp_new(inputGeometry *Geom_Geometry) *OperationValid_IsValidOp {
 	this := &OperationValid_IsValidOp{}
@@ -379,6 +380,10 @@ func (this *OperationValid_IsValidOp) checkHolesInShell_Polygon(poly *Geom_Polyg
 	}
 	var shell *Geom_LinearRing = poly.GetExteriorRing()
 	var isShellEmpty bool = shell.IsEmpty_impl()
+	var shellLocator *AlgorithmLocate_IndexedPointInAreaLocator = nil
+	if (!isShellEmpty) && (poly.GetNumInteriorRing() >= int32(20)) {
+		shellLocator = AlgorithmLocate_IndexedPointInAreaLocator_new((*Geom_Geometry)(unsafe.Pointer(shell)))
+	}
 	{
 		var i int32 = int32(0)
 		for ; i < poly.GetNumInteriorRing(); i++ {
@@ -390,7 +395,7 @@ func (this *OperationValid_IsValidOp) checkHolesInShell_Polygon(poly *Geom_Polyg
 			if isShellEmpty {
 				invalidPt = hole.GetCoordinate_impl()
 			} else {
-				invalidPt = this.findHoleOutsideShellPoint_LinearRing_LinearRing(hole, shell)
+				invalidPt = this.findHoleOutsideShellPoint_LinearRing_LinearRing_IndexedPointInAreaLocator(hole, shell, shellLocator)
 			}
 			if invalidPt != nil {
 				this.logInvalid_int_Coordinate(int32(2), invalidPt)
@@ -399,10 +404,19 @@ func (this *OperationValid_IsValidOp) checkHolesInShell_Polygon(poly *Geom_Polyg
 		}
 	}
 }
-func (this *OperationValid_IsValidOp) findHoleOutsideShellPoint_LinearRing_LinearRing(hole *Geom_LinearRing, shell *Geom_LinearRing) *Geom_Coordinate {
+func (this *OperationValid_IsValidOp) findHoleOutsideShellPoint_LinearRing_LinearRing_IndexedPointInAreaLocator(hole *Geom_LinearRing, shell *Geom_LinearRing, shellLocator *AlgorithmLocate_IndexedPointInAreaLocator) *Geom_Coordinate {
 	var holePt0 *Geom_Coordinate = hole.GetCoordinateN_int(int32(0))
 	if !shell.GetEnvelopeInternal().Covers_Envelope(hole.GetEnvelopeInternal()) {
 		return holePt0
+	}
+	if shellLocator != nil {
+		var loc int32 = shellLocator.Locate_Coordinate(holePt0)
+		if loc == int32(2) {
+			return holePt0
+		}
+		if loc == int32(0) {
+			return nil
+		}
 	}
 	if OperationValid_PolygonTopologyAnalyzer_isRingNested(hole, shell) {
 		return nil

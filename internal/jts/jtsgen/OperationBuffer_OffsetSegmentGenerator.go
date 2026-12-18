@@ -57,7 +57,7 @@ func OperationBuffer_OffsetSegmentGenerator_isInstance(o any) bool {
 
 const OperationBuffer_OffsetSegmentGenerator_OFFSET_SEGMENT_SEPARATION_FACTOR float64 = float64(0.05)
 const OperationBuffer_OffsetSegmentGenerator_INSIDE_TURN_VERTEX_SNAP_DISTANCE_FACTOR float64 = float64(0.001)
-const OperationBuffer_OffsetSegmentGenerator_CURVE_VERTEX_SNAP_DISTANCE_FACTOR float64 = float64(1.0e-6)
+const OperationBuffer_OffsetSegmentGenerator_CURVE_VERTEX_SNAP_DISTANCE_FACTOR float64 = float64(1.0e-4)
 const OperationBuffer_OffsetSegmentGenerator_MAX_CLOSING_SEG_LEN_FACTOR int32 = int32(80)
 
 func OperationBuffer_OffsetSegmentGenerator_new(precisionModel *Geom_PrecisionModel, bufParams *OperationBuffer_BufferParameters, distance float64) *OperationBuffer_OffsetSegmentGenerator {
@@ -98,7 +98,7 @@ func OperationBuffer_OffsetSegmentGenerator_computeOffsetSegment(seg *Geom_LineS
 	}()
 	var dx float64 = (seg.p1.x - seg.p0.x)
 	var dy float64 = (seg.p1.y - seg.p0.y)
-	var len_ float64 = java.Math_hypot(dx, dy)
+	var len_ float64 = Math_MathUtil_hypot(dx, dy)
 	var ux float64 = (float64(float64(float64(sideSign)*distance)*dx) / len_)
 	var uy float64 = (float64(float64(float64(sideSign)*distance)*dy) / len_)
 	offset.p0.x = (seg.p0.x - uy)
@@ -119,7 +119,7 @@ func (this *OperationBuffer_OffsetSegmentGenerator) init_double(distance float64
 	this.maxCurveSegmentError = float64(this.distance * (float64(int32(1)) - java.Math_cos((this.filletAngleQuantum / float64(2.0)))))
 	this.segList = OperationBuffer_OffsetSegmentString_new()
 	this.segList.SetPrecisionModel_PrecisionModel(this.precisionModel)
-	this.segList.SetMinimumVertexDistance_double(float64(this.distance * float64(1.0e-6)))
+	this.segList.SetMinimumVertexDistance_double(float64(this.distance * float64(1.0e-4)))
 }
 func (this *OperationBuffer_OffsetSegmentGenerator) InitSideSegments_Coordinate_Coordinate_int(s1 *Geom_Coordinate, s2 *Geom_Coordinate, side int32) {
 	this.s1 = s1

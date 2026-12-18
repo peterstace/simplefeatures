@@ -45,9 +45,32 @@ func (this *OperationOverlayng_CoverageUnion) OperationOverlayng_CoverageUnion_i
 
 }
 func OperationOverlayng_CoverageUnion_union(coverage *Geom_Geometry) *Geom_Geometry {
+	var jret *Geom_Geometry
+	_ = jret
 	var noder Noding_Noder = java.AnyTo[Noding_Noder](java.Ref(Noding_BoundaryChainNoder_new()))
 	if coverage.GetDimension() < int32(2) {
 		noder = java.AnyTo[Noding_Noder](java.Ref(Noding_SegmentExtractingNoder_new()))
 	}
-	return OperationOverlayng_OverlayNG_union_Geometry_PrecisionModel_Noder(coverage, nil, noder)
+	if jf := java.Try(func() int {
+		{
+			jret = OperationOverlayng_OverlayNG_union_Geometry_PrecisionModel_Noder(coverage, nil, noder)
+			return 1
+		}
+		return 0
+	}, func(jex any) (int, bool) {
+		if Geom_TopologyException_isInstance(jex) {
+			var ex *Geom_TopologyException = Geom_TopologyException_fromAny(jex)
+			_ = ex
+			{
+				panic(java.Ref(Geom_TopologyException_new_String(jlit_312)))
+			}
+			return 0, true
+		}
+		return 0, false
+	}, nil); jf != 0 {
+		if jf == 1 {
+			return jret
+		}
+	}
+	panic("unreachable")
 }

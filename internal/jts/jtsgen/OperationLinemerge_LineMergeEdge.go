@@ -40,20 +40,20 @@ func OperationLinemerge_LineMergeEdge_isInstance(o any) bool {
 	return ok
 }
 func OperationLinemerge_LineMergeEdge_isKind(p *Planargraph_GraphComponent) bool {
-	return p != nil && p.jkind_ >= 170 && p.jkind_ <= 170
+	return p != nil && p.jkind_ >= 174 && p.jkind_ <= 174
 }
 func OperationLinemerge_LineMergeEdge_downcast(p *Planargraph_GraphComponent) *OperationLinemerge_LineMergeEdge {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 170 || p.jkind_ > 170 {
+	if p.jkind_ < 174 || p.jkind_ > 174 {
 		panic(java.ClassCastError(Planargraph_GraphComponent_toAny(p), "org.locationtech.jts.operation.linemerge.LineMergeEdge"))
 	}
 	return (*OperationLinemerge_LineMergeEdge)(unsafe.Pointer(p))
 }
 func OperationLinemerge_LineMergeEdge_new(line *Geom_LineString) *OperationLinemerge_LineMergeEdge {
 	this := &OperationLinemerge_LineMergeEdge{}
-	this.jkind_ = 170
+	this.jkind_ = 174
 	this.OperationLinemerge_LineMergeEdge_init(line)
 	return this
 }

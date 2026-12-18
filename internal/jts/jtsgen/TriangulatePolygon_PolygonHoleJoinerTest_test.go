@@ -40,20 +40,20 @@ func TriangulatePolygon_PolygonHoleJoinerTest_isInstance(o any) bool {
 	return ok
 }
 func TriangulatePolygon_PolygonHoleJoinerTest_isKind(p *Testjts_GeometryTestCase) bool {
-	return p != nil && p.jkind_ >= 303 && p.jkind_ <= 303
+	return p != nil && p.jkind_ >= 318 && p.jkind_ <= 318
 }
 func TriangulatePolygon_PolygonHoleJoinerTest_downcast(p *Testjts_GeometryTestCase) *TriangulatePolygon_PolygonHoleJoinerTest {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 303 || p.jkind_ > 303 {
+	if p.jkind_ < 318 || p.jkind_ > 318 {
 		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.triangulate.polygon.PolygonHoleJoinerTest"))
 	}
 	return (*TriangulatePolygon_PolygonHoleJoinerTest)(unsafe.Pointer(p))
 }
 func TriangulatePolygon_PolygonHoleJoinerTest_new(name *java.String) *TriangulatePolygon_PolygonHoleJoinerTest {
 	this := &TriangulatePolygon_PolygonHoleJoinerTest{}
-	this.jkind_ = 303
+	this.jkind_ = 318
 	this.JSetSelf(this)
 	this.TriangulatePolygon_PolygonHoleJoinerTest_init(name)
 	return this
@@ -62,37 +62,37 @@ func (this *TriangulatePolygon_PolygonHoleJoinerTest) TriangulatePolygon_Polygon
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *TriangulatePolygon_PolygonHoleJoinerTest) TestTouchingHoles() {
-	this.checkJoin_String_String(jlit_4799, jlit_4800)
+	this.checkJoin_String_String(jlit_5249, jlit_5250)
 }
 func (this *TriangulatePolygon_PolygonHoleJoinerTest) TestHolesTouchEdgeVertical() {
-	this.checkJoin_String_String(jlit_4801, jlit_4802)
+	this.checkJoin_String_String(jlit_5251, jlit_5252)
 }
 func (this *TriangulatePolygon_PolygonHoleJoinerTest) TestHoleTouchesEdgeVertical() {
-	this.checkJoin_String_String(jlit_4803, jlit_4804)
+	this.checkJoin_String_String(jlit_5253, jlit_5254)
 }
 func (this *TriangulatePolygon_PolygonHoleJoinerTest) TestHoleTouchesEdgeWithCloserVertex() {
-	this.checkJoin_String_String(jlit_4805, jlit_4806)
+	this.checkJoin_String_String(jlit_5255, jlit_5256)
 }
 func (this *TriangulatePolygon_PolygonHoleJoinerTest) TestHoleTouchesEdge() {
-	this.checkJoin_String_String(jlit_4807, jlit_4808)
+	this.checkJoin_String_String(jlit_5257, jlit_5258)
 }
 func (this *TriangulatePolygon_PolygonHoleJoinerTest) TestHoleTouchesVertex() {
-	this.checkJoin_String_String(jlit_4809, jlit_4810)
+	this.checkJoin_String_String(jlit_5259, jlit_5260)
 }
 func (this *TriangulatePolygon_PolygonHoleJoinerTest) TestHolesManyVertical() {
-	this.checkJoin_String_String(jlit_4811, jlit_4812)
+	this.checkJoin_String_String(jlit_5261, jlit_5262)
 }
 func (this *TriangulatePolygon_PolygonHoleJoinerTest) TestZeroLenCutDuplicateVertices() {
-	this.checkJoin_String_String(jlit_4813, jlit_4814)
+	this.checkJoin_String_String(jlit_5263, jlit_5264)
 }
 func (this *TriangulatePolygon_PolygonHoleJoinerTest) TestBugHoleJoinCrosses() {
-	this.checkJoin_String_String(jlit_4815, jlit_4816)
+	this.checkJoin_String_String(jlit_5265, jlit_5266)
 }
 func (this *TriangulatePolygon_PolygonHoleJoinerTest) checkJoin_String_String(wkt *java.String, wktExpected *java.String) {
 	var geom *Geom_Polygon = Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(this.Read_String(wkt))))
 	var actual *Geom_Geometry = (*Geom_Geometry)(unsafe.Pointer(TriangulatePolygon_PolygonHoleJoiner_joinAsPolygon(geom)))
 	if wktExpected == nil {
-		java.System_out.Println_String(java.Concat(jlit_4817, java.StrOfObject(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(actual))))))
+		java.System_out.Println_String(java.Concat(jlit_5267, java.StrOfObject(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(actual))))))
 		return
 	}
 	var expected *Geom_Geometry = this.Read_String(wktExpected)
@@ -100,7 +100,7 @@ func (this *TriangulatePolygon_PolygonHoleJoinerTest) checkJoin_String_String(wk
 }
 func TestTriangulatePolygon_PolygonHoleJoinerTest_testBugHoleJoinCrosses(t *testing.T) {
 	junit.Run(t, func() {
-		tc := TriangulatePolygon_PolygonHoleJoinerTest_new(jlit_4818)
+		tc := TriangulatePolygon_PolygonHoleJoinerTest_new(jlit_5268)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestBugHoleJoinCrosses()
@@ -108,7 +108,7 @@ func TestTriangulatePolygon_PolygonHoleJoinerTest_testBugHoleJoinCrosses(t *test
 }
 func TestTriangulatePolygon_PolygonHoleJoinerTest_testHoleTouchesEdge(t *testing.T) {
 	junit.Run(t, func() {
-		tc := TriangulatePolygon_PolygonHoleJoinerTest_new(jlit_4819)
+		tc := TriangulatePolygon_PolygonHoleJoinerTest_new(jlit_5269)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestHoleTouchesEdge()
@@ -116,7 +116,7 @@ func TestTriangulatePolygon_PolygonHoleJoinerTest_testHoleTouchesEdge(t *testing
 }
 func TestTriangulatePolygon_PolygonHoleJoinerTest_testHoleTouchesEdgeVertical(t *testing.T) {
 	junit.Run(t, func() {
-		tc := TriangulatePolygon_PolygonHoleJoinerTest_new(jlit_4820)
+		tc := TriangulatePolygon_PolygonHoleJoinerTest_new(jlit_5270)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestHoleTouchesEdgeVertical()
@@ -124,7 +124,7 @@ func TestTriangulatePolygon_PolygonHoleJoinerTest_testHoleTouchesEdgeVertical(t 
 }
 func TestTriangulatePolygon_PolygonHoleJoinerTest_testHoleTouchesEdgeWithCloserVertex(t *testing.T) {
 	junit.Run(t, func() {
-		tc := TriangulatePolygon_PolygonHoleJoinerTest_new(jlit_4821)
+		tc := TriangulatePolygon_PolygonHoleJoinerTest_new(jlit_5271)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestHoleTouchesEdgeWithCloserVertex()
@@ -132,7 +132,7 @@ func TestTriangulatePolygon_PolygonHoleJoinerTest_testHoleTouchesEdgeWithCloserV
 }
 func TestTriangulatePolygon_PolygonHoleJoinerTest_testHoleTouchesVertex(t *testing.T) {
 	junit.Run(t, func() {
-		tc := TriangulatePolygon_PolygonHoleJoinerTest_new(jlit_4822)
+		tc := TriangulatePolygon_PolygonHoleJoinerTest_new(jlit_5272)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestHoleTouchesVertex()
@@ -140,7 +140,7 @@ func TestTriangulatePolygon_PolygonHoleJoinerTest_testHoleTouchesVertex(t *testi
 }
 func TestTriangulatePolygon_PolygonHoleJoinerTest_testHolesManyVertical(t *testing.T) {
 	junit.Run(t, func() {
-		tc := TriangulatePolygon_PolygonHoleJoinerTest_new(jlit_4823)
+		tc := TriangulatePolygon_PolygonHoleJoinerTest_new(jlit_5273)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestHolesManyVertical()
@@ -148,7 +148,7 @@ func TestTriangulatePolygon_PolygonHoleJoinerTest_testHolesManyVertical(t *testi
 }
 func TestTriangulatePolygon_PolygonHoleJoinerTest_testHolesTouchEdgeVertical(t *testing.T) {
 	junit.Run(t, func() {
-		tc := TriangulatePolygon_PolygonHoleJoinerTest_new(jlit_4824)
+		tc := TriangulatePolygon_PolygonHoleJoinerTest_new(jlit_5274)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestHolesTouchEdgeVertical()
@@ -156,7 +156,7 @@ func TestTriangulatePolygon_PolygonHoleJoinerTest_testHolesTouchEdgeVertical(t *
 }
 func TestTriangulatePolygon_PolygonHoleJoinerTest_testTouchingHoles(t *testing.T) {
 	junit.Run(t, func() {
-		tc := TriangulatePolygon_PolygonHoleJoinerTest_new(jlit_1184)
+		tc := TriangulatePolygon_PolygonHoleJoinerTest_new(jlit_1409)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestTouchingHoles()
@@ -164,7 +164,7 @@ func TestTriangulatePolygon_PolygonHoleJoinerTest_testTouchingHoles(t *testing.T
 }
 func TestTriangulatePolygon_PolygonHoleJoinerTest_testZeroLenCutDuplicateVertices(t *testing.T) {
 	junit.Run(t, func() {
-		tc := TriangulatePolygon_PolygonHoleJoinerTest_new(jlit_4825)
+		tc := TriangulatePolygon_PolygonHoleJoinerTest_new(jlit_5275)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestZeroLenCutDuplicateVertices()

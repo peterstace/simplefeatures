@@ -40,20 +40,20 @@ func AlgorithmConstruct_LargestEmptyCircleTest_isInstance(o any) bool {
 	return ok
 }
 func AlgorithmConstruct_LargestEmptyCircleTest_isKind(p *Testjts_GeometryTestCase) bool {
-	return p != nil && p.jkind_ >= 184 && p.jkind_ <= 184
+	return p != nil && p.jkind_ >= 188 && p.jkind_ <= 188
 }
 func AlgorithmConstruct_LargestEmptyCircleTest_downcast(p *Testjts_GeometryTestCase) *AlgorithmConstruct_LargestEmptyCircleTest {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 184 || p.jkind_ > 184 {
+	if p.jkind_ < 188 || p.jkind_ > 188 {
 		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.algorithm.construct.LargestEmptyCircleTest"))
 	}
 	return (*AlgorithmConstruct_LargestEmptyCircleTest)(unsafe.Pointer(p))
 }
 func AlgorithmConstruct_LargestEmptyCircleTest_new(name *java.String) *AlgorithmConstruct_LargestEmptyCircleTest {
 	this := &AlgorithmConstruct_LargestEmptyCircleTest{}
-	this.jkind_ = 184
+	this.jkind_ = 188
 	this.JSetSelf(this)
 	this.AlgorithmConstruct_LargestEmptyCircleTest_init(name)
 	return this
@@ -62,65 +62,69 @@ func (this *AlgorithmConstruct_LargestEmptyCircleTest) AlgorithmConstruct_Larges
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *AlgorithmConstruct_LargestEmptyCircleTest) TestPointsSquare() {
-	this.checkCircle_String_double_double_double_double(jlit_784, float64(0.01), float64(int32(150)), float64(int32(150)), float64(70.71))
+	this.checkCircle_String_double_double_double_double(jlit_819, float64(0.01), float64(int32(150)), float64(int32(150)), float64(70.71))
 }
 func (this *AlgorithmConstruct_LargestEmptyCircleTest) TestPointsTriangleOnHull() {
-	this.checkCircle_String_double_double_double_double(jlit_785, float64(0.01), float64(216.66), float64(99.99), float64(83.33))
+	this.checkCircle_String_double_double_double_double(jlit_820, float64(0.01), float64(216.66), float64(99.99), float64(83.33))
 }
 func (this *AlgorithmConstruct_LargestEmptyCircleTest) TestPointsTriangleInterior() {
-	this.checkCircle_String_double_double_double_double(jlit_786, float64(0.01), float64(200.0), float64(141.66), float64(108.33))
+	this.checkCircle_String_double_double_double_double(jlit_821, float64(0.01), float64(200.0), float64(141.66), float64(108.33))
 }
 func (this *AlgorithmConstruct_LargestEmptyCircleTest) TestPoint() {
-	this.checkCircleZeroRadius_String_double(jlit_787, float64(0.01))
+	this.checkCircleZeroRadius_String_double(jlit_822, float64(0.01))
 }
 func (this *AlgorithmConstruct_LargestEmptyCircleTest) TestLinesOpenDiamond() {
-	this.checkCircle_String_double_double_double_double(jlit_788, float64(0.01), float64(int32(200)), float64(int32(125)), float64(90.13))
+	this.checkCircle_String_double_double_double_double(jlit_823, float64(0.01), float64(int32(200)), float64(int32(125)), float64(90.13))
 }
 func (this *AlgorithmConstruct_LargestEmptyCircleTest) TestLinesCrossed() {
-	this.checkCircle_String_double_double_double_double(jlit_789, float64(0.01), float64(299.99), float64(150.0), float64(106.05))
+	this.checkCircle_String_double_double_double_double(jlit_824, float64(0.01), float64(299.99), float64(150.0), float64(106.05))
 }
 func (this *AlgorithmConstruct_LargestEmptyCircleTest) TestLinesZigzag() {
-	this.checkCircle_String_double_double_double_double(jlit_790, float64(0.01), float64(77.52), float64(249.99), float64(54.81))
+	var wkt *java.String = jlit_825
+	this.checkCircle_String_double_double_double_double(wkt, float64(0.01), float64(77.52), float64(249.99), float64(54.81))
+	this.checkCircleAutoTol_String_double_double_double_double(wkt, float64(0.1), float64(77.5255128974095), float64(int32(250)), float64(54.81881578))
 }
 func (this *AlgorithmConstruct_LargestEmptyCircleTest) TestLinePointTriangle() {
-	this.checkCircle_String_double_double_double_double(jlit_791, float64(0.01), float64(196.49), float64(164.31), float64(64.31))
+	var wkt *java.String = jlit_826
+	this.checkCircle_String_double_double_double_double(wkt, float64(0.01), float64(196.49), float64(164.31), float64(64.31))
+	this.checkCircleAutoTol_String_double_double_double_double(wkt, float64(0.1), float64(196.49), float64(164.31), float64(64.31))
 }
 func (this *AlgorithmConstruct_LargestEmptyCircleTest) TestLineFlat() {
-	this.checkCircleZeroRadius_String_double(jlit_792, float64(0.01))
+	this.checkCircleZeroRadius_String_double(jlit_827, float64(0.01))
 }
 func (this *AlgorithmConstruct_LargestEmptyCircleTest) TestThinExtent() {
-	this.checkCircle_String_double(jlit_793, float64(0.01))
+	this.checkCircle_String_double(jlit_828, float64(0.01))
 }
 func (this *AlgorithmConstruct_LargestEmptyCircleTest) TestPolygonConcave() {
-	this.checkCircle_String_double_double_double_double(jlit_794, float64(0.01), float64(7.495), float64(4.216), float64(1.21))
+	this.checkCircle_String_double_double_double_double(jlit_829, float64(0.01), float64(7.495), float64(4.216), float64(1.21))
 }
 func (this *AlgorithmConstruct_LargestEmptyCircleTest) TestPolygonsBoxes() {
-	this.checkCircle_String_double_double_double_double(jlit_795, float64(0.01), float64(2.5), float64(7.5), float64(1.5))
+	this.checkCircle_String_double_double_double_double(jlit_830, float64(0.01), float64(2.5), float64(7.5), float64(1.5))
 }
 func (this *AlgorithmConstruct_LargestEmptyCircleTest) TestPolygonLines() {
-	this.checkCircle_String_double_double_double_double(jlit_796, float64(0.01), float64(3.74), float64(7.14), float64(1.14))
+	this.checkCircle_String_double_double_double_double(jlit_831, float64(0.01), float64(3.74), float64(7.14), float64(1.14))
 }
 func (this *AlgorithmConstruct_LargestEmptyCircleTest) TestBoundaryEmpty() {
-	this.checkCircle_String_String_double_double_double_double(jlit_797, jlit_534, float64(0.01), float64(4.127), float64(4.127), float64(int32(3)))
+	this.checkCircle_String_String_double_double_double_double(jlit_832, jlit_548, float64(0.01), float64(4.127), float64(4.127), float64(int32(3)))
 }
 func (this *AlgorithmConstruct_LargestEmptyCircleTest) TestBoundarySquare() {
-	this.checkCircle_String_String_double_double_double_double(jlit_798, jlit_799, float64(0.01), float64(1.00390625), float64(8.99609375), float64(7.065))
+	this.checkCircle_String_String_double_double_double_double(jlit_833, jlit_834, float64(0.01), float64(1.00390625), float64(8.99609375), float64(7.065))
 }
 func (this *AlgorithmConstruct_LargestEmptyCircleTest) TestBoundarySquareObstaclesOutside() {
-	this.checkCircle_String_String_double_double_double_double(jlit_800, jlit_799, float64(0.01), float64(1.0044), float64(4.997), float64(10.29))
+	this.checkCircle_String_String_double_double_double_double(jlit_835, jlit_834, float64(0.01), float64(1.0044), float64(4.997), float64(10.29))
 }
 func (this *AlgorithmConstruct_LargestEmptyCircleTest) TestBoundaryMultiSquares() {
-	this.checkCircle_String_String_double_double_double_double(jlit_801, jlit_802, float64(0.01), float64(19.995), float64(19.997), float64(14.137))
+	this.checkCircle_String_String_double_double_double_double(jlit_836, jlit_837, float64(0.01), float64(19.995), float64(19.997), float64(14.137))
 }
 func (this *AlgorithmConstruct_LargestEmptyCircleTest) TestBoundaryAsObstacle() {
-	this.checkCircle_String_String_double_double_double_double(jlit_803, jlit_799, float64(0.01), float64(int32(4)), float64(int32(6)), float64(int32(3)))
+	this.checkCircle_String_String_double_double_double_double(jlit_838, jlit_834, float64(0.01), float64(int32(4)), float64(int32(6)), float64(int32(3)))
 }
 func (this *AlgorithmConstruct_LargestEmptyCircleTest) TestObstacleEmptyElement() {
-	this.checkCircle_String_double_double_double_double(jlit_804, float64(0.01), float64(5.5), float64(4.5), float64(2.12))
+	this.checkCircle_String_double_double_double_double(jlit_839, float64(0.01), float64(5.5), float64(4.5), float64(2.12))
 }
 func (this *AlgorithmConstruct_LargestEmptyCircleTest) checkCircle_String_double(wkt *java.String, tolerance float64) {
 	var geom *Geom_Geometry = this.Read_String(wkt)
-	var lec *AlgorithmConstruct_LargestEmptyCircle = AlgorithmConstruct_LargestEmptyCircle_new(geom, nil, tolerance)
+	var lec *AlgorithmConstruct_LargestEmptyCircle = AlgorithmConstruct_LargestEmptyCircle_new_Geometry_Geometry_double(geom, nil, tolerance)
 	var centerPoint *Geom_Geometry = (*Geom_Geometry)(unsafe.Pointer(lec.GetCenter()))
 	var dist float64 = geom.Distance_Geometry(centerPoint)
 	var radiusLine *Geom_LineString = lec.GetRadiusLine()
@@ -128,40 +132,49 @@ func (this *AlgorithmConstruct_LargestEmptyCircleTest) checkCircle_String_double
 	junit.TestCase_assertTrue_boolean((java.Math_abs_double((actualRadius - dist)) < float64(float64(int32(2))*tolerance)))
 }
 func (this *AlgorithmConstruct_LargestEmptyCircleTest) checkCircle_String_double_double_double_double(wktObstacles *java.String, tolerance float64, x float64, y float64, expectedRadius float64) {
-	this.checkCircle_Geometry_Geometry_double_double_double_double(this.Read_String(wktObstacles), nil, tolerance, x, y, expectedRadius)
+	var obstacles *Geom_Geometry = this.Read_String(wktObstacles)
+	var lec *AlgorithmConstruct_LargestEmptyCircle = AlgorithmConstruct_LargestEmptyCircle_new_Geometry_Geometry_double(obstacles, nil, tolerance)
+	this.checkCircle_LargestEmptyCircle_double_double_double_double(lec, tolerance, x, y, expectedRadius)
+}
+func (this *AlgorithmConstruct_LargestEmptyCircleTest) checkCircleAutoTol_String_double_double_double_double(wktObstacles *java.String, tolerance float64, x float64, y float64, expectedRadius float64) {
+	var obstacles *Geom_Geometry = this.Read_String(wktObstacles)
+	var lec *AlgorithmConstruct_LargestEmptyCircle = AlgorithmConstruct_LargestEmptyCircle_new_Geometry_Geometry(obstacles, nil)
+	this.checkCircle_LargestEmptyCircle_double_double_double_double(lec, tolerance, x, y, expectedRadius)
 }
 func (this *AlgorithmConstruct_LargestEmptyCircleTest) checkCircle_String_String_double_double_double_double(wktObstacles *java.String, wktBoundary *java.String, tolerance float64, x float64, y float64, expectedRadius float64) {
-	this.checkCircle_Geometry_Geometry_double_double_double_double(this.Read_String(wktObstacles), this.Read_String(wktBoundary), tolerance, x, y, expectedRadius)
+	var obstacles *Geom_Geometry = this.Read_String(wktObstacles)
+	var boundary *Geom_Geometry = this.Read_String(wktBoundary)
+	var lec *AlgorithmConstruct_LargestEmptyCircle = AlgorithmConstruct_LargestEmptyCircle_new_Geometry_Geometry_double(obstacles, boundary, tolerance)
+	this.checkCircle_LargestEmptyCircle_double_double_double_double(lec, tolerance, x, y, expectedRadius)
 }
-func (this *AlgorithmConstruct_LargestEmptyCircleTest) checkCircle_Geometry_Geometry_double_double_double_double(obstacles *Geom_Geometry, boundary *Geom_Geometry, tolerance float64, x float64, y float64, expectedRadius float64) {
-	var lec *AlgorithmConstruct_LargestEmptyCircle = AlgorithmConstruct_LargestEmptyCircle_new(obstacles, boundary, tolerance)
+func (this *AlgorithmConstruct_LargestEmptyCircleTest) checkCircle_LargestEmptyCircle_double_double_double_double(lec *AlgorithmConstruct_LargestEmptyCircle, tolerance float64, x float64, y float64, expectedRadius float64) {
 	var centerPoint *Geom_Geometry = (*Geom_Geometry)(unsafe.Pointer(lec.GetCenter()))
 	var centerPt *Geom_Coordinate = centerPoint.GetCoordinate()
 	var expectedCenter *Geom_Coordinate = Geom_Coordinate_new_double_double(x, y)
 	this.CheckEqualXY_Coordinate_Coordinate_double(expectedCenter, centerPt, float64(float64(int32(2))*tolerance))
 	var radiusLine *Geom_LineString = lec.GetRadiusLine()
 	var actualRadius float64 = radiusLine.GetLength_impl()
-	junit.TestCase_assertEquals_String_double_double_double(jlit_805, expectedRadius, actualRadius, float64(float64(int32(2))*tolerance))
-	this.CheckEqualXY_String_Coordinate_Coordinate(jlit_806, centerPt, radiusLine.GetCoordinateN_int(int32(0)))
+	junit.TestCase_assertEquals_String_double_double_double(jlit_840, expectedRadius, actualRadius, float64(float64(int32(2))*tolerance))
+	this.CheckEqualXY_String_Coordinate_Coordinate(jlit_841, centerPt, radiusLine.GetCoordinateN_int(int32(0)))
 	var radiusPt *Geom_Coordinate = lec.GetRadiusPoint().GetCoordinate_impl()
-	this.CheckEqualXY_String_Coordinate_Coordinate(jlit_807, radiusPt, radiusLine.GetCoordinateN_int(int32(1)))
+	this.CheckEqualXY_String_Coordinate_Coordinate(jlit_842, radiusPt, radiusLine.GetCoordinateN_int(int32(1)))
 }
 func (this *AlgorithmConstruct_LargestEmptyCircleTest) checkCircleZeroRadius_String_double(wkt *java.String, tolerance float64) {
 	this.checkCircleZeroRadius_Geometry_double(this.Read_String(wkt), tolerance)
 }
 func (this *AlgorithmConstruct_LargestEmptyCircleTest) checkCircleZeroRadius_Geometry_double(geom *Geom_Geometry, tolerance float64) {
-	var lec *AlgorithmConstruct_LargestEmptyCircle = AlgorithmConstruct_LargestEmptyCircle_new(geom, nil, tolerance)
+	var lec *AlgorithmConstruct_LargestEmptyCircle = AlgorithmConstruct_LargestEmptyCircle_new_Geometry_Geometry_double(geom, nil, tolerance)
 	var radiusLine *Geom_LineString = lec.GetRadiusLine()
 	var actualRadius float64 = radiusLine.GetLength_impl()
-	junit.TestCase_assertEquals_String_double_double_double(jlit_805, float64(0.0), actualRadius, tolerance)
+	junit.TestCase_assertEquals_String_double_double_double(jlit_840, float64(0.0), actualRadius, tolerance)
 	var centerPt *Geom_Coordinate = lec.GetCenter().GetCoordinate_impl()
-	this.CheckEqualXY_String_Coordinate_Coordinate(jlit_806, centerPt, radiusLine.GetCoordinateN_int(int32(0)))
+	this.CheckEqualXY_String_Coordinate_Coordinate(jlit_841, centerPt, radiusLine.GetCoordinateN_int(int32(0)))
 	var radiusPt *Geom_Coordinate = lec.GetRadiusPoint().GetCoordinate_impl()
-	this.CheckEqualXY_String_Coordinate_Coordinate(jlit_807, radiusPt, radiusLine.GetCoordinateN_int(int32(1)))
+	this.CheckEqualXY_String_Coordinate_Coordinate(jlit_842, radiusPt, radiusLine.GetCoordinateN_int(int32(1)))
 }
 func TestAlgorithmConstruct_LargestEmptyCircleTest_testBoundaryAsObstacle(t *testing.T) {
 	junit.Run(t, func() {
-		tc := AlgorithmConstruct_LargestEmptyCircleTest_new(jlit_808)
+		tc := AlgorithmConstruct_LargestEmptyCircleTest_new(jlit_843)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestBoundaryAsObstacle()
@@ -169,7 +182,7 @@ func TestAlgorithmConstruct_LargestEmptyCircleTest_testBoundaryAsObstacle(t *tes
 }
 func TestAlgorithmConstruct_LargestEmptyCircleTest_testBoundaryEmpty(t *testing.T) {
 	junit.Run(t, func() {
-		tc := AlgorithmConstruct_LargestEmptyCircleTest_new(jlit_809)
+		tc := AlgorithmConstruct_LargestEmptyCircleTest_new(jlit_844)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestBoundaryEmpty()
@@ -177,7 +190,7 @@ func TestAlgorithmConstruct_LargestEmptyCircleTest_testBoundaryEmpty(t *testing.
 }
 func TestAlgorithmConstruct_LargestEmptyCircleTest_testBoundaryMultiSquares(t *testing.T) {
 	junit.Run(t, func() {
-		tc := AlgorithmConstruct_LargestEmptyCircleTest_new(jlit_810)
+		tc := AlgorithmConstruct_LargestEmptyCircleTest_new(jlit_845)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestBoundaryMultiSquares()
@@ -185,7 +198,7 @@ func TestAlgorithmConstruct_LargestEmptyCircleTest_testBoundaryMultiSquares(t *t
 }
 func TestAlgorithmConstruct_LargestEmptyCircleTest_testBoundarySquare(t *testing.T) {
 	junit.Run(t, func() {
-		tc := AlgorithmConstruct_LargestEmptyCircleTest_new(jlit_811)
+		tc := AlgorithmConstruct_LargestEmptyCircleTest_new(jlit_846)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestBoundarySquare()
@@ -193,7 +206,7 @@ func TestAlgorithmConstruct_LargestEmptyCircleTest_testBoundarySquare(t *testing
 }
 func TestAlgorithmConstruct_LargestEmptyCircleTest_testBoundarySquareObstaclesOutside(t *testing.T) {
 	junit.Run(t, func() {
-		tc := AlgorithmConstruct_LargestEmptyCircleTest_new(jlit_812)
+		tc := AlgorithmConstruct_LargestEmptyCircleTest_new(jlit_847)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestBoundarySquareObstaclesOutside()
@@ -201,7 +214,7 @@ func TestAlgorithmConstruct_LargestEmptyCircleTest_testBoundarySquareObstaclesOu
 }
 func TestAlgorithmConstruct_LargestEmptyCircleTest_testLineFlat(t *testing.T) {
 	junit.Run(t, func() {
-		tc := AlgorithmConstruct_LargestEmptyCircleTest_new(jlit_813)
+		tc := AlgorithmConstruct_LargestEmptyCircleTest_new(jlit_848)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestLineFlat()
@@ -209,7 +222,7 @@ func TestAlgorithmConstruct_LargestEmptyCircleTest_testLineFlat(t *testing.T) {
 }
 func TestAlgorithmConstruct_LargestEmptyCircleTest_testLinePointTriangle(t *testing.T) {
 	junit.Run(t, func() {
-		tc := AlgorithmConstruct_LargestEmptyCircleTest_new(jlit_814)
+		tc := AlgorithmConstruct_LargestEmptyCircleTest_new(jlit_849)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestLinePointTriangle()
@@ -217,7 +230,7 @@ func TestAlgorithmConstruct_LargestEmptyCircleTest_testLinePointTriangle(t *test
 }
 func TestAlgorithmConstruct_LargestEmptyCircleTest_testLinesCrossed(t *testing.T) {
 	junit.Run(t, func() {
-		tc := AlgorithmConstruct_LargestEmptyCircleTest_new(jlit_815)
+		tc := AlgorithmConstruct_LargestEmptyCircleTest_new(jlit_850)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestLinesCrossed()
@@ -225,7 +238,7 @@ func TestAlgorithmConstruct_LargestEmptyCircleTest_testLinesCrossed(t *testing.T
 }
 func TestAlgorithmConstruct_LargestEmptyCircleTest_testLinesOpenDiamond(t *testing.T) {
 	junit.Run(t, func() {
-		tc := AlgorithmConstruct_LargestEmptyCircleTest_new(jlit_816)
+		tc := AlgorithmConstruct_LargestEmptyCircleTest_new(jlit_851)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestLinesOpenDiamond()
@@ -233,7 +246,7 @@ func TestAlgorithmConstruct_LargestEmptyCircleTest_testLinesOpenDiamond(t *testi
 }
 func TestAlgorithmConstruct_LargestEmptyCircleTest_testLinesZigzag(t *testing.T) {
 	junit.Run(t, func() {
-		tc := AlgorithmConstruct_LargestEmptyCircleTest_new(jlit_817)
+		tc := AlgorithmConstruct_LargestEmptyCircleTest_new(jlit_852)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestLinesZigzag()
@@ -241,7 +254,7 @@ func TestAlgorithmConstruct_LargestEmptyCircleTest_testLinesZigzag(t *testing.T)
 }
 func TestAlgorithmConstruct_LargestEmptyCircleTest_testObstacleEmptyElement(t *testing.T) {
 	junit.Run(t, func() {
-		tc := AlgorithmConstruct_LargestEmptyCircleTest_new(jlit_818)
+		tc := AlgorithmConstruct_LargestEmptyCircleTest_new(jlit_853)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestObstacleEmptyElement()
@@ -249,7 +262,7 @@ func TestAlgorithmConstruct_LargestEmptyCircleTest_testObstacleEmptyElement(t *t
 }
 func TestAlgorithmConstruct_LargestEmptyCircleTest_testPoint(t *testing.T) {
 	junit.Run(t, func() {
-		tc := AlgorithmConstruct_LargestEmptyCircleTest_new(jlit_591)
+		tc := AlgorithmConstruct_LargestEmptyCircleTest_new(jlit_605)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPoint()
@@ -257,7 +270,7 @@ func TestAlgorithmConstruct_LargestEmptyCircleTest_testPoint(t *testing.T) {
 }
 func TestAlgorithmConstruct_LargestEmptyCircleTest_testPointsSquare(t *testing.T) {
 	junit.Run(t, func() {
-		tc := AlgorithmConstruct_LargestEmptyCircleTest_new(jlit_819)
+		tc := AlgorithmConstruct_LargestEmptyCircleTest_new(jlit_854)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPointsSquare()
@@ -265,7 +278,7 @@ func TestAlgorithmConstruct_LargestEmptyCircleTest_testPointsSquare(t *testing.T
 }
 func TestAlgorithmConstruct_LargestEmptyCircleTest_testPointsTriangleInterior(t *testing.T) {
 	junit.Run(t, func() {
-		tc := AlgorithmConstruct_LargestEmptyCircleTest_new(jlit_820)
+		tc := AlgorithmConstruct_LargestEmptyCircleTest_new(jlit_855)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPointsTriangleInterior()
@@ -273,7 +286,7 @@ func TestAlgorithmConstruct_LargestEmptyCircleTest_testPointsTriangleInterior(t 
 }
 func TestAlgorithmConstruct_LargestEmptyCircleTest_testPointsTriangleOnHull(t *testing.T) {
 	junit.Run(t, func() {
-		tc := AlgorithmConstruct_LargestEmptyCircleTest_new(jlit_821)
+		tc := AlgorithmConstruct_LargestEmptyCircleTest_new(jlit_856)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPointsTriangleOnHull()
@@ -281,7 +294,7 @@ func TestAlgorithmConstruct_LargestEmptyCircleTest_testPointsTriangleOnHull(t *t
 }
 func TestAlgorithmConstruct_LargestEmptyCircleTest_testPolygonConcave(t *testing.T) {
 	junit.Run(t, func() {
-		tc := AlgorithmConstruct_LargestEmptyCircleTest_new(jlit_822)
+		tc := AlgorithmConstruct_LargestEmptyCircleTest_new(jlit_857)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonConcave()
@@ -289,7 +302,7 @@ func TestAlgorithmConstruct_LargestEmptyCircleTest_testPolygonConcave(t *testing
 }
 func TestAlgorithmConstruct_LargestEmptyCircleTest_testPolygonLines(t *testing.T) {
 	junit.Run(t, func() {
-		tc := AlgorithmConstruct_LargestEmptyCircleTest_new(jlit_823)
+		tc := AlgorithmConstruct_LargestEmptyCircleTest_new(jlit_858)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonLines()
@@ -297,7 +310,7 @@ func TestAlgorithmConstruct_LargestEmptyCircleTest_testPolygonLines(t *testing.T
 }
 func TestAlgorithmConstruct_LargestEmptyCircleTest_testPolygonsBoxes(t *testing.T) {
 	junit.Run(t, func() {
-		tc := AlgorithmConstruct_LargestEmptyCircleTest_new(jlit_824)
+		tc := AlgorithmConstruct_LargestEmptyCircleTest_new(jlit_859)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonsBoxes()
@@ -305,7 +318,7 @@ func TestAlgorithmConstruct_LargestEmptyCircleTest_testPolygonsBoxes(t *testing.
 }
 func TestAlgorithmConstruct_LargestEmptyCircleTest_testThinExtent(t *testing.T) {
 	junit.Run(t, func() {
-		tc := AlgorithmConstruct_LargestEmptyCircleTest_new(jlit_825)
+		tc := AlgorithmConstruct_LargestEmptyCircleTest_new(jlit_860)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestThinExtent()

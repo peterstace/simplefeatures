@@ -260,14 +260,14 @@ func (this *GeomImpl_CoordinateArraySequence) ToString() *java.String {
 		{
 			var i int32 = int32(1)
 			for ; i < int32(len(this.coordinates)); i++ {
-				strBuilder.Append_String(jlit_39)
+				strBuilder.Append_String(jlit_47)
 				strBuilder.Append_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(this.coordinates[i]))))
 			}
 		}
 		strBuilder.Append_char(uint16(41))
 		return strBuilder.ToString()
 	} else {
-		return jlit_50
+		return jlit_58
 	}
 	panic("unreachable")
 }

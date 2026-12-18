@@ -31,13 +31,13 @@ func Geom_TriangleTest_isInstance(o any) bool {
 	return ok
 }
 func Geom_TriangleTest_isKind(p *Testjts_GeometryTestCase) bool {
-	return p != nil && p.jkind_ >= 233 && p.jkind_ <= 233
+	return p != nil && p.jkind_ >= 245 && p.jkind_ <= 245
 }
 func Geom_TriangleTest_downcast(p *Testjts_GeometryTestCase) *Geom_TriangleTest {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 233 || p.jkind_ > 233 {
+	if p.jkind_ < 245 || p.jkind_ > 245 {
 		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.geom.TriangleTest"))
 	}
 	return (*Geom_TriangleTest)(unsafe.Pointer(p))
@@ -47,7 +47,7 @@ const Geom_TriangleTest_TOLERANCE float64 = float64(1.0e-5)
 
 func Geom_TriangleTest_new(name *java.String) *Geom_TriangleTest {
 	this := &Geom_TriangleTest{}
-	this.jkind_ = 233
+	this.jkind_ = 245
 	this.JSetSelf(this)
 	this.Geom_TriangleTest_init(name)
 	return this
@@ -59,9 +59,9 @@ func (this *Geom_TriangleTest) Geom_TriangleTest_init(name *java.String) {
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *Geom_TriangleTest) TestInterpolateZ() {
-	this.CheckInterpolateZ_String_Coordinate_double(jlit_1724, Geom_Coordinate_new_double_double(float64(1.5), float64(1.5)), float64(int32(5)))
-	this.CheckInterpolateZ_String_Coordinate_double(jlit_1724, Geom_Coordinate_new_double_double(float64(1.2), float64(1.2)), float64(int32(2)))
-	this.CheckInterpolateZ_String_Coordinate_double(jlit_1724, Geom_Coordinate_new_double_double(float64(int32(0)), float64(int32(0))), float64(int32(-10)))
+	this.CheckInterpolateZ_String_Coordinate_double(jlit_2002, Geom_Coordinate_new_double_double(float64(1.5), float64(1.5)), float64(int32(5)))
+	this.CheckInterpolateZ_String_Coordinate_double(jlit_2002, Geom_Coordinate_new_double_double(float64(1.2), float64(1.2)), float64(int32(2)))
+	this.CheckInterpolateZ_String_Coordinate_double(jlit_2002, Geom_Coordinate_new_double_double(float64(int32(0)), float64(int32(0))), float64(int32(-10)))
 }
 func (this *Geom_TriangleTest) CheckInterpolateZ_String_Coordinate_double(wkt *java.String, p *Geom_Coordinate, expectedValue float64) {
 	var g *Geom_Geometry = this.reader.Read_String(wkt)
@@ -71,8 +71,8 @@ func (this *Geom_TriangleTest) CheckInterpolateZ_String_Coordinate_double(wkt *j
 	junit.TestCase_assertEquals_double_double_double(expectedValue, z, float64(1.0e-6))
 }
 func (this *Geom_TriangleTest) TestArea3D() {
-	this.CheckArea3D_String_double(jlit_1725, float64(7071.067811865475))
-	this.CheckArea3D_String_double(jlit_1726, float64(7071.067811865475))
+	this.CheckArea3D_String_double(jlit_2003, float64(7071.067811865475))
+	this.CheckArea3D_String_double(jlit_2004, float64(7071.067811865475))
 }
 func (this *Geom_TriangleTest) CheckArea3D_String_double(wkt *java.String, expectedValue float64) {
 	var g *Geom_Geometry = this.reader.Read_String(wkt)
@@ -82,10 +82,10 @@ func (this *Geom_TriangleTest) CheckArea3D_String_double(wkt *java.String, expec
 	junit.TestCase_assertEquals_double_double_double(expectedValue, area3D, float64(1.0e-5))
 }
 func (this *Geom_TriangleTest) TestArea() {
-	this.CheckArea_String_double(jlit_1727, float64(int32(50)))
-	this.CheckArea_String_double(jlit_1728, float64(int32(-50)))
-	this.CheckArea_String_double(jlit_1729, float64(int32(0)))
-	this.CheckArea_String_double(jlit_1730, float64(int32(0)))
+	this.CheckArea_String_double(jlit_2005, float64(int32(50)))
+	this.CheckArea_String_double(jlit_2006, float64(int32(-50)))
+	this.CheckArea_String_double(jlit_2007, float64(int32(0)))
+	this.CheckArea_String_double(jlit_2008, float64(int32(0)))
 }
 func (this *Geom_TriangleTest) CheckArea_String_double(wkt *java.String, expectedValue float64) {
 	var g *Geom_Geometry = this.reader.Read_String(wkt)
@@ -97,9 +97,9 @@ func (this *Geom_TriangleTest) CheckArea_String_double(wkt *java.String, expecte
 	junit.TestCase_assertEquals_double_double_double(java.Math_abs_double(expectedValue), area, float64(1.0e-5))
 }
 func (this *Geom_TriangleTest) TestAcute() {
-	this.CheckAcute_String_boolean(jlit_1727, false)
-	this.CheckAcute_String_boolean(jlit_1728, false)
-	this.CheckAcute_String_boolean(jlit_1731, true)
+	this.CheckAcute_String_boolean(jlit_2005, false)
+	this.CheckAcute_String_boolean(jlit_2006, false)
+	this.CheckAcute_String_boolean(jlit_2009, true)
 }
 func (this *Geom_TriangleTest) CheckAcute_String_boolean(wkt *java.String, expectedValue bool) {
 	var g *Geom_Geometry = this.reader.Read_String(wkt)
@@ -109,19 +109,25 @@ func (this *Geom_TriangleTest) CheckAcute_String_boolean(wkt *java.String, expec
 	junit.TestCase_assertEquals_boolean_boolean(expectedValue, isAcute)
 }
 func (this *Geom_TriangleTest) TestCircumCentre() {
-	this.CheckCircumCentre_String_Coordinate(jlit_1727, Geom_Coordinate_new_double_double(float64(15.0), float64(15.0)))
-	this.CheckCircumCentre_String_Coordinate(jlit_1728, Geom_Coordinate_new_double_double(float64(15.0), float64(15.0)))
-	this.CheckCircumCentre_String_Coordinate(jlit_1731, Geom_Coordinate_new_double_double(float64(15.0), float64(13.75)))
+	this.CheckCircumCentre_String_Coordinate(jlit_2005, Geom_Coordinate_new_double_double(float64(15.0), float64(15.0)))
+	this.CheckCircumCentre_String_Coordinate(jlit_2006, Geom_Coordinate_new_double_double(float64(15.0), float64(15.0)))
+	this.CheckCircumCentre_String_Coordinate(jlit_2009, Geom_Coordinate_new_double_double(float64(15.0), float64(13.75)))
 }
 func (this *Geom_TriangleTest) TestCircumradius() {
-	this.CheckCircumradius_String(jlit_1727)
-	this.CheckCircumradius_String(jlit_1728)
-	this.CheckCircumradius_String(jlit_1731)
+	this.CheckCircumradius_String(jlit_2005)
+	this.CheckCircumradius_String(jlit_2006)
+	this.CheckCircumradius_String(jlit_2009)
 }
 func (this *Geom_TriangleTest) TestCentroid() {
-	this.CheckCentroid_String_Coordinate(jlit_1727, Geom_Coordinate_new_double_double(float64(16.666666666666668), float64(13.333333333333334)))
-	this.CheckCentroid_String_Coordinate(jlit_1728, Geom_Coordinate_new_double_double(float64(16.666666666666668), float64(13.333333333333334)))
-	this.CheckCentroid_String_Coordinate(jlit_1731, Geom_Coordinate_new_double_double(float64(15.0), float64(13.333333333333334)))
+	this.CheckCentroid_String_Coordinate(jlit_2005, Geom_Coordinate_new_double_double(float64(16.666666666666668), float64(13.333333333333334)))
+	this.CheckCentroid_String_Coordinate(jlit_2006, Geom_Coordinate_new_double_double(float64(16.666666666666668), float64(13.333333333333334)))
+	this.CheckCentroid_String_Coordinate(jlit_2009, Geom_Coordinate_new_double_double(float64(15.0), float64(13.333333333333334)))
+}
+func (this *Geom_TriangleTest) TestInCentre() {
+	this.CheckInCentre_String_Coordinate(jlit_2005, Geom_Coordinate_new_double_double(float64(17.071067811865476), float64(12.928932188134524)))
+	this.CheckInCentre_String_Coordinate(jlit_2006, Geom_Coordinate_new_double_double(float64(17.071067811865476), float64(12.928932188134524)))
+	this.CheckInCentre_String_Coordinate(jlit_2009, Geom_Coordinate_new_double_double(float64(14.999999999999998), float64(13.090169943749475)))
+	this.CheckInCentre_String_Coordinate(jlit_2010, Geom_Coordinate_new_double_double(float64(19.63104841334295), float64(11.56290400148567)))
 }
 func (this *Geom_TriangleTest) CheckCentroid_String_Coordinate(wkt *java.String, expectedValue *Geom_Coordinate) {
 	var g *Geom_Geometry = this.reader.Read_String(wkt)
@@ -131,6 +137,24 @@ func (this *Geom_TriangleTest) CheckCentroid_String_Coordinate(wkt *java.String,
 	var t_ *Geom_Triangle = Geom_Triangle_new(pt[int32(0)], pt[int32(1)], pt[int32(2)])
 	centroid = t_.Centroid()
 	junit.TestCase_assertEquals_String_String(expectedValue.ToString(), centroid.ToString())
+}
+func (this *Geom_TriangleTest) CheckInCentre_String_Coordinate(wkt *java.String, expectedValue *Geom_Coordinate) {
+	var tolerance float64 = float64(1.0e-5)
+	var g *Geom_Geometry = this.reader.Read_String(wkt)
+	var pt []*Geom_Coordinate = g.GetCoordinates()
+	var centre *Geom_Coordinate = Geom_Triangle_inCentre(pt[int32(0)], pt[int32(1)], pt[int32(2)])
+	this.CheckEqualXY_Coordinate_Coordinate_double(expectedValue, centre, tolerance)
+	this.checkEquidistantToEdges_Coordinate_CoordinateArr_double(centre, pt, tolerance)
+	var t_ *Geom_Triangle = Geom_Triangle_new(pt[int32(0)], pt[int32(1)], pt[int32(2)])
+	var centreTri *Geom_Coordinate = t_.InCentre()
+	this.CheckEqualXY_Coordinate_Coordinate_double(expectedValue, centreTri, tolerance)
+}
+func (this *Geom_TriangleTest) checkEquidistantToEdges_Coordinate_CoordinateArr_double(centre *Geom_Coordinate, pt []*Geom_Coordinate, tolerance float64) {
+	var radius0 float64 = Algorithm_Distance_pointToLinePerpendicular(centre, pt[int32(0)], pt[int32(1)])
+	var radius1 float64 = Algorithm_Distance_pointToLinePerpendicular(centre, pt[int32(1)], pt[int32(2)])
+	var radius2 float64 = Algorithm_Distance_pointToLinePerpendicular(centre, pt[int32(2)], pt[int32(3)])
+	junit.TestCase_assertEquals_double_double_double(radius0, radius1, tolerance)
+	junit.TestCase_assertEquals_double_double_double(radius0, radius2, tolerance)
 }
 func (this *Geom_TriangleTest) CheckCircumCentre_String_Coordinate(wkt *java.String, expectedValue *Geom_Coordinate) {
 	var g *Geom_Geometry = this.reader.Read_String(wkt)
@@ -154,9 +178,9 @@ func (this *Geom_TriangleTest) CheckCircumradius_String(wkt *java.String) {
 	junit.TestCase_assertEquals_double_double_double(rad2, circumradius, float64(1.0e-5))
 }
 func (this *Geom_TriangleTest) TestLongestSideLength() {
-	this.CheckLongestSideLength_String_double(jlit_1732, float64(14.142135623730951))
-	this.CheckLongestSideLength_String_double(jlit_1733, float64(14.142135623730951))
-	this.CheckLongestSideLength_String_double(jlit_1734, float64(11.180339887498949))
+	this.CheckLongestSideLength_String_double(jlit_2011, float64(14.142135623730951))
+	this.CheckLongestSideLength_String_double(jlit_2012, float64(14.142135623730951))
+	this.CheckLongestSideLength_String_double(jlit_2013, float64(11.180339887498949))
 }
 func (this *Geom_TriangleTest) CheckLongestSideLength_String_double(wkt *java.String, expectedValue float64) {
 	var g *Geom_Geometry = this.reader.Read_String(wkt)
@@ -168,8 +192,8 @@ func (this *Geom_TriangleTest) CheckLongestSideLength_String_double(wkt *java.St
 	junit.TestCase_assertEquals_double_double_double(expectedValue, length, float64(1.0e-8))
 }
 func (this *Geom_TriangleTest) TestIsCCW() {
-	this.CheckIsCCW_String_boolean(jlit_1735, false)
-	this.CheckIsCCW_String_boolean(jlit_1736, true)
+	this.CheckIsCCW_String_boolean(jlit_2014, false)
+	this.CheckIsCCW_String_boolean(jlit_2015, true)
 }
 func (this *Geom_TriangleTest) CheckIsCCW_String_boolean(wkt *java.String, expectedValue bool) {
 	var pt []*Geom_Coordinate = this.Read_String(wkt).GetCoordinates()
@@ -177,10 +201,10 @@ func (this *Geom_TriangleTest) CheckIsCCW_String_boolean(wkt *java.String, expec
 	junit.TestCase_assertEquals_boolean_boolean(expectedValue, actual)
 }
 func (this *Geom_TriangleTest) TestIntersects() {
-	this.CheckIntersects_String_String_boolean(jlit_1735, jlit_1737, false)
-	this.CheckIntersects_String_String_boolean(jlit_1735, jlit_1738, true)
-	this.CheckIntersects_String_String_boolean(jlit_1735, jlit_1739, true)
-	this.CheckIntersects_String_String_boolean(jlit_1740, jlit_1741, true)
+	this.CheckIntersects_String_String_boolean(jlit_2014, jlit_2016, false)
+	this.CheckIntersects_String_String_boolean(jlit_2014, jlit_2017, true)
+	this.CheckIntersects_String_String_boolean(jlit_2014, jlit_2018, true)
+	this.CheckIntersects_String_String_boolean(jlit_2019, jlit_2020, true)
 }
 func (this *Geom_TriangleTest) CheckIntersects_String_String_boolean(wktTri *java.String, wktPt *java.String, expectedValue bool) {
 	var tri []*Geom_Coordinate = this.Read_String(wktTri).GetCoordinates()
@@ -190,7 +214,7 @@ func (this *Geom_TriangleTest) CheckIntersects_String_String_boolean(wktTri *jav
 }
 func TestGeom_TriangleTest_testAcute(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_TriangleTest_new(jlit_1742)
+		tc := Geom_TriangleTest_new(jlit_2021)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestAcute()
@@ -198,7 +222,7 @@ func TestGeom_TriangleTest_testAcute(t *testing.T) {
 }
 func TestGeom_TriangleTest_testArea(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_TriangleTest_new(jlit_464)
+		tc := Geom_TriangleTest_new(jlit_475)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestArea()
@@ -206,7 +230,7 @@ func TestGeom_TriangleTest_testArea(t *testing.T) {
 }
 func TestGeom_TriangleTest_testArea3D(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_TriangleTest_new(jlit_1743)
+		tc := Geom_TriangleTest_new(jlit_2022)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestArea3D()
@@ -214,7 +238,7 @@ func TestGeom_TriangleTest_testArea3D(t *testing.T) {
 }
 func TestGeom_TriangleTest_testCentroid(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_TriangleTest_new(jlit_1744)
+		tc := Geom_TriangleTest_new(jlit_2023)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestCentroid()
@@ -222,7 +246,7 @@ func TestGeom_TriangleTest_testCentroid(t *testing.T) {
 }
 func TestGeom_TriangleTest_testCircumCentre(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_TriangleTest_new(jlit_1745)
+		tc := Geom_TriangleTest_new(jlit_2024)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestCircumCentre()
@@ -230,15 +254,23 @@ func TestGeom_TriangleTest_testCircumCentre(t *testing.T) {
 }
 func TestGeom_TriangleTest_testCircumradius(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_TriangleTest_new(jlit_1746)
+		tc := Geom_TriangleTest_new(jlit_2025)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestCircumradius()
 	})
 }
+func TestGeom_TriangleTest_testInCentre(t *testing.T) {
+	junit.Run(t, func() {
+		tc := Geom_TriangleTest_new(jlit_2026)
+		tc.SetUp_impl()
+		defer tc.TearDown()
+		tc.TestInCentre()
+	})
+}
 func TestGeom_TriangleTest_testInterpolateZ(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_TriangleTest_new(jlit_1747)
+		tc := Geom_TriangleTest_new(jlit_2027)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestInterpolateZ()
@@ -246,7 +278,7 @@ func TestGeom_TriangleTest_testInterpolateZ(t *testing.T) {
 }
 func TestGeom_TriangleTest_testIntersects(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_TriangleTest_new(jlit_1413)
+		tc := Geom_TriangleTest_new(jlit_1664)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestIntersects()
@@ -254,7 +286,7 @@ func TestGeom_TriangleTest_testIntersects(t *testing.T) {
 }
 func TestGeom_TriangleTest_testIsCCW(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_TriangleTest_new(jlit_760)
+		tc := Geom_TriangleTest_new(jlit_795)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestIsCCW()
@@ -262,7 +294,7 @@ func TestGeom_TriangleTest_testIsCCW(t *testing.T) {
 }
 func TestGeom_TriangleTest_testLongestSideLength(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_TriangleTest_new(jlit_1748)
+		tc := Geom_TriangleTest_new(jlit_2028)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestLongestSideLength()

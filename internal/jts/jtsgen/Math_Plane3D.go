@@ -51,7 +51,7 @@ func (this *Math_Plane3D) OrientedDistance_Coordinate(p *Geom_Coordinate) float6
 	var pb *Math_Vector3D = Math_Vector3D_new_Coordinate_Coordinate(p, this.basePt)
 	var pbdDotNormal float64 = pb.Dot_Vector3D(this.normal)
 	if java.Double_isNaN(pbdDotNormal) {
-		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_245)))
+		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_258)))
 	}
 	var d float64 = (pbdDotNormal / this.normal.Length())
 	return d

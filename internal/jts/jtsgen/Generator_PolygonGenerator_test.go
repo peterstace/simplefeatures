@@ -95,7 +95,7 @@ func Generator_PolygonGenerator_createArc_double_double_double_double_int_int_Ge
 	}()
 	degreesPerHole = ((int32(360) - (degreesPerGap * nholes)) / nholes)
 	if degreesPerHole < int32(2) {
-		panic(java.Ref(java.RuntimeException_new_String(jlit_1318)))
+		panic(java.Ref(java.RuntimeException_new_String(jlit_1560)))
 	}
 	var start int32 = (degreesPerGap / int32(2))
 	{
@@ -234,13 +234,13 @@ func Generator_PolygonGenerator_createBox_double_double_double_double_int_Geomet
 }
 func (this *Generator_PolygonGenerator) Create_impl() *Geom_Geometry {
 	if this.geometryFactory == nil {
-		panic(java.Ref(java.NullPointerException_new_String(jlit_1309)))
+		panic(java.Ref(java.NullPointerException_new_String(jlit_1551)))
 	}
 	if (this.boundingBox == nil) || this.boundingBox.IsNull() {
-		panic(java.Ref(java.NullPointerException_new_String(jlit_1310)))
+		panic(java.Ref(java.NullPointerException_new_String(jlit_1552)))
 	}
 	if this.numberPoints < int32(4) {
-		panic(java.Ref(java.IllegalStateException_new_String(jlit_1314)))
+		panic(java.Ref(java.IllegalStateException_new_String(jlit_1556)))
 	}
 	var x float64 = this.boundingBox.GetMinX()
 	var dx float64 = (this.boundingBox.GetMaxX() - x)
@@ -257,7 +257,7 @@ func (this *Generator_PolygonGenerator) Create_impl() *Geom_Geometry {
 				case int32(1):
 					p = Generator_PolygonGenerator_createArc_double_double_double_double_int_int_GeometryFactory(x, dx, y, dy, this.numberHoles, this.numberPoints, this.geometryFactory)
 				default:
-					panic(java.Ref(java.IllegalStateException_new_String(jlit_1315)))
+					panic(java.Ref(java.IllegalStateException_new_String(jlit_1557)))
 				}
 			}
 			var valid *OperationValid_IsValidOp = OperationValid_IsValidOp_new((*Geom_Geometry)(unsafe.Pointer(p)))

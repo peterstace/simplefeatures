@@ -178,12 +178,12 @@ func (this *OperationRelateng_RelateNode) propagateSideLocations_boolean_int(isA
 }
 func (this *OperationRelateng_RelateNode) ToString() *java.String {
 	var buf *java.StringBuilder = java.StringBuilder_new()
-	buf.Append_String(java.Concat(jlit_352, Io_WKTWriter_toPoint(this.nodePt), jlit_353))
-	buf.Append_String(jlit_44)
+	buf.Append_String(java.Concat(jlit_363, Io_WKTWriter_toPoint(this.nodePt), jlit_364))
+	buf.Append_String(jlit_52)
 	for jt0 := this.edges.Iterator(); jt0.HasNext(); {
 		var e *OperationRelateng_RelateEdge = OperationRelateng_RelateEdge_fromAny(jt0.Next())
 		buf.Append_String(e.ToString())
-		buf.Append_String(jlit_44)
+		buf.Append_String(jlit_52)
 	}
 	return buf.ToString()
 }

@@ -48,8 +48,13 @@ func (this *Coverage_CoverageValidator) Coverage_CoverageValidator_init(coverage
 
 	this.coverage = coverage
 }
-func Coverage_CoverageValidator_isValid(coverage []*Geom_Geometry) bool {
+func Coverage_CoverageValidator_isValid_GeometryArr(coverage []*Geom_Geometry) bool {
 	var v *Coverage_CoverageValidator = Coverage_CoverageValidator_new(coverage)
+	return (!Coverage_CoverageValidator_hasInvalidResult(v.Validate()))
+}
+func Coverage_CoverageValidator_isValid_GeometryArr_double(coverage []*Geom_Geometry, gapWidth float64) bool {
+	var v *Coverage_CoverageValidator = Coverage_CoverageValidator_new(coverage)
+	v.SetGapWidth_double(gapWidth)
 	return (!Coverage_CoverageValidator_hasInvalidResult(v.Validate()))
 }
 func Coverage_CoverageValidator_hasInvalidResult(validateResult []*Geom_Geometry) bool {

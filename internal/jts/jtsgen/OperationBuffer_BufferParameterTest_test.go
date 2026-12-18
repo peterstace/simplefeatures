@@ -40,20 +40,20 @@ func OperationBuffer_BufferParameterTest_isInstance(o any) bool {
 	return ok
 }
 func OperationBuffer_BufferParameterTest_isKind(p *Testjts_GeometryTestCase) bool {
-	return p != nil && p.jkind_ >= 245 && p.jkind_ <= 245
+	return p != nil && p.jkind_ >= 257 && p.jkind_ <= 257
 }
 func OperationBuffer_BufferParameterTest_downcast(p *Testjts_GeometryTestCase) *OperationBuffer_BufferParameterTest {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 245 || p.jkind_ > 245 {
+	if p.jkind_ < 257 || p.jkind_ > 257 {
 		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.buffer.BufferParameterTest"))
 	}
 	return (*OperationBuffer_BufferParameterTest)(unsafe.Pointer(p))
 }
 func OperationBuffer_BufferParameterTest_new(name *java.String) *OperationBuffer_BufferParameterTest {
 	this := &OperationBuffer_BufferParameterTest{}
-	this.jkind_ = 245
+	this.jkind_ = 257
 	this.JSetSelf(this)
 	this.OperationBuffer_BufferParameterTest_init(name)
 	return this
@@ -69,55 +69,55 @@ func OperationBuffer_BufferParameterTest_bufParamFlatMitre(mitreLimit float64) *
 	return param
 }
 func (this *OperationBuffer_BufferParameterTest) TestQuadSegsNeg() {
-	this.checkBuffer_String_double_int_String(jlit_2761, float64(10.0), int32(-99), jlit_2762)
+	this.checkBuffer_String_double_int_String(jlit_3099, float64(10.0), int32(-99), jlit_3100)
 }
 func (this *OperationBuffer_BufferParameterTest) TestQuadSegs0() {
-	this.checkBuffer_String_double_int_String(jlit_2761, float64(10.0), int32(0), jlit_2762)
+	this.checkBuffer_String_double_int_String(jlit_3099, float64(10.0), int32(0), jlit_3100)
 }
 func (this *OperationBuffer_BufferParameterTest) TestQuadSegs1() {
-	this.checkBuffer_String_double_int_String(jlit_2761, float64(10.0), int32(1), jlit_2762)
+	this.checkBuffer_String_double_int_String(jlit_3099, float64(10.0), int32(1), jlit_3100)
 }
 func (this *OperationBuffer_BufferParameterTest) TestQuadSegs2() {
-	this.checkBuffer_String_double_int_String(jlit_2761, float64(10.0), int32(2), jlit_2763)
+	this.checkBuffer_String_double_int_String(jlit_3099, float64(10.0), int32(2), jlit_3101)
 }
 func (this *OperationBuffer_BufferParameterTest) TestQuadSegs2Bevel() {
-	this.checkBuffer_String_double_int_int_String(jlit_2761, float64(10.0), int32(2), int32(3), jlit_2764)
+	this.checkBuffer_String_double_int_int_String(jlit_3099, float64(10.0), int32(2), int32(3), jlit_3102)
 }
 func (this *OperationBuffer_BufferParameterTest) TestMitreRight0() {
-	this.checkBuffer_String_double_BufferParameters_String(jlit_2765, float64(10.0), OperationBuffer_BufferParameterTest_bufParamFlatMitre(float64(int32(0))), jlit_2766)
+	this.checkBuffer_String_double_BufferParameters_String(jlit_3103, float64(10.0), OperationBuffer_BufferParameterTest_bufParamFlatMitre(float64(int32(0))), jlit_3104)
 }
 func (this *OperationBuffer_BufferParameterTest) TestMitreRight1() {
-	this.checkBuffer_String_double_BufferParameters_String(jlit_2765, float64(10.0), OperationBuffer_BufferParameterTest_bufParamFlatMitre(float64(int32(1))), jlit_2767)
+	this.checkBuffer_String_double_BufferParameters_String(jlit_3103, float64(10.0), OperationBuffer_BufferParameterTest_bufParamFlatMitre(float64(int32(1))), jlit_3105)
 }
 func (this *OperationBuffer_BufferParameterTest) TestMitreRight2() {
-	this.checkBuffer_String_double_BufferParameters_String(jlit_2765, float64(10.0), OperationBuffer_BufferParameterTest_bufParamFlatMitre(float64(int32(2))), jlit_2768)
+	this.checkBuffer_String_double_BufferParameters_String(jlit_3103, float64(10.0), OperationBuffer_BufferParameterTest_bufParamFlatMitre(float64(int32(2))), jlit_3106)
 }
 func (this *OperationBuffer_BufferParameterTest) TestMitreNarrow0() {
-	this.checkBuffer_String_double_BufferParameters_String(jlit_2769, float64(10.0), OperationBuffer_BufferParameterTest_bufParamFlatMitre(float64(int32(0))), jlit_2770)
+	this.checkBuffer_String_double_BufferParameters_String(jlit_3107, float64(10.0), OperationBuffer_BufferParameterTest_bufParamFlatMitre(float64(int32(0))), jlit_3108)
 }
 func (this *OperationBuffer_BufferParameterTest) TestMitreNarrow1() {
-	this.checkBuffer_String_double_BufferParameters_String(jlit_2769, float64(10.0), OperationBuffer_BufferParameterTest_bufParamFlatMitre(float64(int32(1))), jlit_2771)
+	this.checkBuffer_String_double_BufferParameters_String(jlit_3107, float64(10.0), OperationBuffer_BufferParameterTest_bufParamFlatMitre(float64(int32(1))), jlit_3109)
 }
 func (this *OperationBuffer_BufferParameterTest) TestMitreNarrow5() {
-	this.checkBuffer_String_double_BufferParameters_String(jlit_2769, float64(10.0), OperationBuffer_BufferParameterTest_bufParamFlatMitre(float64(int32(5))), jlit_2772)
+	this.checkBuffer_String_double_BufferParameters_String(jlit_3107, float64(10.0), OperationBuffer_BufferParameterTest_bufParamFlatMitre(float64(int32(5))), jlit_3110)
 }
 func (this *OperationBuffer_BufferParameterTest) TestMitreNarrow10() {
-	this.checkBuffer_String_double_BufferParameters_String(jlit_2769, float64(10.0), OperationBuffer_BufferParameterTest_bufParamFlatMitre(float64(int32(10))), jlit_2773)
+	this.checkBuffer_String_double_BufferParameters_String(jlit_3107, float64(10.0), OperationBuffer_BufferParameterTest_bufParamFlatMitre(float64(int32(10))), jlit_3111)
 }
 func (this *OperationBuffer_BufferParameterTest) TestMitreObtuse0() {
-	this.checkBuffer_String_double_BufferParameters_String(jlit_2774, float64(1.0), OperationBuffer_BufferParameterTest_bufParamFlatMitre(float64(int32(0))), jlit_2775)
+	this.checkBuffer_String_double_BufferParameters_String(jlit_3112, float64(1.0), OperationBuffer_BufferParameterTest_bufParamFlatMitre(float64(int32(0))), jlit_3113)
 }
 func (this *OperationBuffer_BufferParameterTest) TestMitreObtuse1() {
-	this.checkBuffer_String_double_BufferParameters_String(jlit_2774, float64(1.0), OperationBuffer_BufferParameterTest_bufParamFlatMitre(float64(int32(1))), jlit_2776)
+	this.checkBuffer_String_double_BufferParameters_String(jlit_3112, float64(1.0), OperationBuffer_BufferParameterTest_bufParamFlatMitre(float64(int32(1))), jlit_3114)
 }
 func (this *OperationBuffer_BufferParameterTest) TestMitreObtuse2() {
-	this.checkBuffer_String_double_BufferParameters_String(jlit_2774, float64(1.0), OperationBuffer_BufferParameterTest_bufParamFlatMitre(float64(int32(2))), jlit_2777)
+	this.checkBuffer_String_double_BufferParameters_String(jlit_3112, float64(1.0), OperationBuffer_BufferParameterTest_bufParamFlatMitre(float64(int32(2))), jlit_3115)
 }
 func (this *OperationBuffer_BufferParameterTest) TestMitreSquareCCW1() {
-	this.checkBuffer_String_double_BufferParameters_String(jlit_2778, float64(10.0), OperationBuffer_BufferParameterTest_bufParamFlatMitre(float64(int32(1))), jlit_2779)
+	this.checkBuffer_String_double_BufferParameters_String(jlit_3116, float64(10.0), OperationBuffer_BufferParameterTest_bufParamFlatMitre(float64(int32(1))), jlit_3117)
 }
 func (this *OperationBuffer_BufferParameterTest) TestMitreSquare1() {
-	this.checkBuffer_String_double_BufferParameters_String(jlit_1550, float64(10.0), OperationBuffer_BufferParameterTest_bufParamFlatMitre(float64(int32(1))), jlit_2780)
+	this.checkBuffer_String_double_BufferParameters_String(jlit_1806, float64(10.0), OperationBuffer_BufferParameterTest_bufParamFlatMitre(float64(int32(1))), jlit_3118)
 }
 func (this *OperationBuffer_BufferParameterTest) checkBuffer_String_double_int_String(wkt *java.String, dist float64, quadSegs int32, wktExpected *java.String) {
 	this.checkBuffer_String_double_int_int_String(wkt, dist, quadSegs, int32(1), wktExpected)
@@ -136,7 +136,7 @@ func (this *OperationBuffer_BufferParameterTest) checkBuffer_String_double_Buffe
 }
 func TestOperationBuffer_BufferParameterTest_testMitreNarrow0(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_BufferParameterTest_new(jlit_2781)
+		tc := OperationBuffer_BufferParameterTest_new(jlit_3119)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMitreNarrow0()
@@ -144,7 +144,7 @@ func TestOperationBuffer_BufferParameterTest_testMitreNarrow0(t *testing.T) {
 }
 func TestOperationBuffer_BufferParameterTest_testMitreNarrow1(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_BufferParameterTest_new(jlit_2782)
+		tc := OperationBuffer_BufferParameterTest_new(jlit_3120)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMitreNarrow1()
@@ -152,7 +152,7 @@ func TestOperationBuffer_BufferParameterTest_testMitreNarrow1(t *testing.T) {
 }
 func TestOperationBuffer_BufferParameterTest_testMitreNarrow10(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_BufferParameterTest_new(jlit_2783)
+		tc := OperationBuffer_BufferParameterTest_new(jlit_3121)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMitreNarrow10()
@@ -160,7 +160,7 @@ func TestOperationBuffer_BufferParameterTest_testMitreNarrow10(t *testing.T) {
 }
 func TestOperationBuffer_BufferParameterTest_testMitreNarrow5(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_BufferParameterTest_new(jlit_2784)
+		tc := OperationBuffer_BufferParameterTest_new(jlit_3122)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMitreNarrow5()
@@ -168,7 +168,7 @@ func TestOperationBuffer_BufferParameterTest_testMitreNarrow5(t *testing.T) {
 }
 func TestOperationBuffer_BufferParameterTest_testMitreObtuse0(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_BufferParameterTest_new(jlit_2785)
+		tc := OperationBuffer_BufferParameterTest_new(jlit_3123)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMitreObtuse0()
@@ -176,7 +176,7 @@ func TestOperationBuffer_BufferParameterTest_testMitreObtuse0(t *testing.T) {
 }
 func TestOperationBuffer_BufferParameterTest_testMitreObtuse1(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_BufferParameterTest_new(jlit_2786)
+		tc := OperationBuffer_BufferParameterTest_new(jlit_3124)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMitreObtuse1()
@@ -184,7 +184,7 @@ func TestOperationBuffer_BufferParameterTest_testMitreObtuse1(t *testing.T) {
 }
 func TestOperationBuffer_BufferParameterTest_testMitreObtuse2(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_BufferParameterTest_new(jlit_2787)
+		tc := OperationBuffer_BufferParameterTest_new(jlit_3125)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMitreObtuse2()
@@ -192,7 +192,7 @@ func TestOperationBuffer_BufferParameterTest_testMitreObtuse2(t *testing.T) {
 }
 func TestOperationBuffer_BufferParameterTest_testMitreRight0(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_BufferParameterTest_new(jlit_2788)
+		tc := OperationBuffer_BufferParameterTest_new(jlit_3126)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMitreRight0()
@@ -200,7 +200,7 @@ func TestOperationBuffer_BufferParameterTest_testMitreRight0(t *testing.T) {
 }
 func TestOperationBuffer_BufferParameterTest_testMitreRight1(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_BufferParameterTest_new(jlit_2789)
+		tc := OperationBuffer_BufferParameterTest_new(jlit_3127)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMitreRight1()
@@ -208,7 +208,7 @@ func TestOperationBuffer_BufferParameterTest_testMitreRight1(t *testing.T) {
 }
 func TestOperationBuffer_BufferParameterTest_testMitreRight2(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_BufferParameterTest_new(jlit_2790)
+		tc := OperationBuffer_BufferParameterTest_new(jlit_3128)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMitreRight2()
@@ -216,7 +216,7 @@ func TestOperationBuffer_BufferParameterTest_testMitreRight2(t *testing.T) {
 }
 func TestOperationBuffer_BufferParameterTest_testMitreSquare1(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_BufferParameterTest_new(jlit_2791)
+		tc := OperationBuffer_BufferParameterTest_new(jlit_3129)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMitreSquare1()
@@ -224,7 +224,7 @@ func TestOperationBuffer_BufferParameterTest_testMitreSquare1(t *testing.T) {
 }
 func TestOperationBuffer_BufferParameterTest_testMitreSquareCCW1(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_BufferParameterTest_new(jlit_2792)
+		tc := OperationBuffer_BufferParameterTest_new(jlit_3130)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMitreSquareCCW1()
@@ -232,7 +232,7 @@ func TestOperationBuffer_BufferParameterTest_testMitreSquareCCW1(t *testing.T) {
 }
 func TestOperationBuffer_BufferParameterTest_testQuadSegs0(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_BufferParameterTest_new(jlit_2793)
+		tc := OperationBuffer_BufferParameterTest_new(jlit_3131)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestQuadSegs0()
@@ -240,7 +240,7 @@ func TestOperationBuffer_BufferParameterTest_testQuadSegs0(t *testing.T) {
 }
 func TestOperationBuffer_BufferParameterTest_testQuadSegs1(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_BufferParameterTest_new(jlit_2794)
+		tc := OperationBuffer_BufferParameterTest_new(jlit_3132)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestQuadSegs1()
@@ -248,7 +248,7 @@ func TestOperationBuffer_BufferParameterTest_testQuadSegs1(t *testing.T) {
 }
 func TestOperationBuffer_BufferParameterTest_testQuadSegs2(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_BufferParameterTest_new(jlit_2795)
+		tc := OperationBuffer_BufferParameterTest_new(jlit_3133)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestQuadSegs2()
@@ -256,7 +256,7 @@ func TestOperationBuffer_BufferParameterTest_testQuadSegs2(t *testing.T) {
 }
 func TestOperationBuffer_BufferParameterTest_testQuadSegs2Bevel(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_BufferParameterTest_new(jlit_2796)
+		tc := OperationBuffer_BufferParameterTest_new(jlit_3134)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestQuadSegs2Bevel()
@@ -264,7 +264,7 @@ func TestOperationBuffer_BufferParameterTest_testQuadSegs2Bevel(t *testing.T) {
 }
 func TestOperationBuffer_BufferParameterTest_testQuadSegsNeg(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_BufferParameterTest_new(jlit_2797)
+		tc := OperationBuffer_BufferParameterTest_new(jlit_3135)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestQuadSegsNeg()

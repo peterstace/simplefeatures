@@ -75,6 +75,9 @@ func Math_MathUtil_ceil(num int32, denom int32) int32 {
 		return (div + int32(1))
 	}()
 }
+func Math_MathUtil_hypot(x float64, y float64) float64 {
+	return java.Math_sqrt((float64(x*x) + float64(y*y)))
+}
 func Math_MathUtil_log10(x float64) float64 {
 	var ln float64 = java.Math_log(x)
 	if java.Double_isInfinite(ln) {

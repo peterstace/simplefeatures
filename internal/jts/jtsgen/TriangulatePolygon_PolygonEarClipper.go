@@ -107,7 +107,7 @@ func (this *TriangulatePolygon_PolygonEarClipper) Compute() java.List {
 			}
 			cornerScanCount++
 			if cornerScanCount > (int32(2) * this.vertexSize) {
-				panic(java.Ref(java.IllegalStateException_new_String(jlit_411)))
+				panic(java.Ref(java.IllegalStateException_new_String(jlit_421)))
 			}
 		} else {
 			if this.isValidEar_int_CoordinateArr(this.cornerIndex[int32(1)], corner) {
@@ -117,7 +117,7 @@ func (this *TriangulatePolygon_PolygonEarClipper) Compute() java.List {
 			}
 		}
 		if cornerScanCount > (int32(2) * this.vertexSize) {
-			panic(java.Ref(java.IllegalStateException_new_String(jlit_412)))
+			panic(java.Ref(java.IllegalStateException_new_String(jlit_422)))
 		}
 		if this.vertexSize < int32(3) {
 			return triList

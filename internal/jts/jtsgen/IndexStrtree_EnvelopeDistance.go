@@ -54,7 +54,7 @@ func IndexStrtree_EnvelopeDistance_maximumDistance(env1 *Geom_Envelope, env2 *Ge
 func IndexStrtree_EnvelopeDistance_distance(x1 float64, y1 float64, x2 float64, y2 float64) float64 {
 	var dx float64 = (x2 - x1)
 	var dy float64 = (y2 - y1)
-	return java.Math_hypot(dx, dy)
+	return Math_MathUtil_hypot(dx, dy)
 }
 func IndexStrtree_EnvelopeDistance_minMaxDistance(a *Geom_Envelope, b *Geom_Envelope) float64 {
 	var aminx float64 = a.GetMinX()

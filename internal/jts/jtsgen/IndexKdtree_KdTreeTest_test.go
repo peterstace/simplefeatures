@@ -5,6 +5,7 @@ package jtsgen
 import (
 	"github.com/peterstace/simplefeatures/internal/jts/java"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
+	"math"
 	"testing"
 	"unsafe"
 )
@@ -50,7 +51,7 @@ func (this *IndexKdtree_KdTreeTest) TestSinglePoint() {
 	var index *IndexKdtree_KdTree = IndexKdtree_KdTree_new_double(float64(0.001))
 	var node1 *IndexKdtree_KdNode = index.Insert_Coordinate(Geom_Coordinate_new_double_double(float64(int32(1)), float64(int32(1))))
 	var node2 *IndexKdtree_KdNode = index.Insert_Coordinate(Geom_Coordinate_new_double_double(float64(int32(1)), float64(int32(1))))
-	junit.TestCase_assertTrue_String_boolean(jlit_1980, (unsafe.Pointer(node1) == unsafe.Pointer(node2)))
+	junit.TestCase_assertTrue_String_boolean(jlit_2263, (unsafe.Pointer(node1) == unsafe.Pointer(node2)))
 	var queryEnv *Geom_Envelope = Geom_Envelope_new_double_double_double_double(float64(int32(0)), float64(int32(10)), float64(int32(0)), float64(int32(10)))
 	var result java.List = index.Query_Envelope(queryEnv)
 	junit.TestCase_assertTrue_boolean((result.Size() == int32(1)))
@@ -59,30 +60,131 @@ func (this *IndexKdtree_KdTreeTest) TestSinglePoint() {
 	junit.TestCase_assertTrue_boolean(node.IsRepeated())
 }
 func (this *IndexKdtree_KdTreeTest) TestMultiplePoint() {
-	this.testQuery_String_double_Envelope_String(jlit_1981, float64(int32(0)), Geom_Envelope_new_double_double_double_double(float64(int32(0)), float64(int32(10)), float64(int32(0)), float64(int32(10))), jlit_1981)
+	this.testQuery_String_double_Envelope_String(jlit_2264, float64(int32(0)), Geom_Envelope_new_double_double_double_double(float64(int32(0)), float64(int32(10)), float64(int32(0)), float64(int32(10))), jlit_2264)
 }
 func (this *IndexKdtree_KdTreeTest) TestSubset() {
-	this.testQuery_String_double_Envelope_String(jlit_1982, float64(int32(0)), Geom_Envelope_new_double_double_double_double(float64(1.5), float64(3.4), float64(1.5), float64(3.5)), jlit_1983)
+	this.testQuery_String_double_Envelope_String(jlit_2265, float64(int32(0)), Geom_Envelope_new_double_double_double_double(float64(1.5), float64(3.4), float64(1.5), float64(3.5)), jlit_2266)
 }
 func (this *IndexKdtree_KdTreeTest) TestToleranceFailure() {
-	this.testQuery_String_double_Envelope_String(jlit_1984, float64(int32(1)), Geom_Envelope_new_double_double_double_double(float64(int32(-9)), float64(int32(9)), float64(int32(-9)), float64(int32(9))), jlit_1985)
+	this.testQuery_String_double_Envelope_String(jlit_2267, float64(int32(1)), Geom_Envelope_new_double_double_double_double(float64(int32(-9)), float64(int32(9)), float64(int32(-9)), float64(int32(9))), jlit_2268)
 }
 func (this *IndexKdtree_KdTreeTest) TestTolerance2() {
-	this.testQuery_String_double_Envelope_String(jlit_1986, float64(int32(9)), Geom_Envelope_new_double_double_double_double(float64(int32(0)), float64(int32(99)), float64(int32(0)), float64(int32(99))), jlit_1987)
+	this.testQuery_String_double_Envelope_String(jlit_2269, float64(int32(9)), Geom_Envelope_new_double_double_double_double(float64(int32(0)), float64(int32(99)), float64(int32(0)), float64(int32(99))), jlit_2270)
 }
 func (this *IndexKdtree_KdTreeTest) TestTolerance2_perturbedY() {
-	this.testQuery_String_double_Envelope_String(jlit_1988, float64(int32(9)), Geom_Envelope_new_double_double_double_double(float64(int32(0)), float64(int32(99)), float64(int32(0)), float64(int32(99))), jlit_1989)
+	this.testQuery_String_double_Envelope_String(jlit_2271, float64(int32(9)), Geom_Envelope_new_double_double_double_double(float64(int32(0)), float64(int32(99)), float64(int32(0)), float64(int32(99))), jlit_2272)
 }
 func (this *IndexKdtree_KdTreeTest) TestSnapToNearest() {
-	this.testQueryRepeated_String_double_Envelope_String(jlit_1990, float64(int32(5)), Geom_Envelope_new_double_double_double_double(float64(int32(0)), float64(int32(99)), float64(int32(0)), float64(int32(99))), jlit_1991)
+	this.testQueryRepeated_String_double_Envelope_String(jlit_2273, float64(int32(5)), Geom_Envelope_new_double_double_double_double(float64(int32(0)), float64(int32(99)), float64(int32(0)), float64(int32(99))), jlit_2274)
 }
 func (this *IndexKdtree_KdTreeTest) TestSizeDepth() {
-	var index *IndexKdtree_KdTree = this.build_String_double(jlit_1992, float64(int32(0)))
+	var index *IndexKdtree_KdTree = this.build_String_double(jlit_2275, float64(int32(0)))
 	var size int32 = index.Size()
 	junit.TestCase_assertEquals_int_int(int32(5), size)
 	var depth int32 = index.Depth()
 	junit.TestCase_assertTrue_boolean((depth > int32(1)))
 	junit.TestCase_assertTrue_boolean((depth <= size))
+}
+func (this *IndexKdtree_KdTreeTest) TestNearestNeighbor() {
+	var n int32 = int32(1000)
+	var queries int32 = int32(500)
+	var tree *IndexKdtree_KdTree = IndexKdtree_KdTree_new()
+	var rand *java.Random = java.Random_new_long(int64(int32(1337)))
+	{
+		var i int32 = int32(0)
+		for ; i < n; i++ {
+			var x float64 = rand.NextDouble()
+			var y float64 = rand.NextDouble()
+			tree.Insert_Coordinate(Geom_Coordinate_new_double_double(x, y))
+		}
+	}
+	{
+		var i int32 = int32(0)
+		for ; i < queries; i++ {
+			var queryX float64 = rand.NextDouble()
+			var queryY float64 = rand.NextDouble()
+			var query *Geom_Coordinate = Geom_Coordinate_new_double_double(queryX, queryY)
+			var nearestNode *IndexKdtree_KdNode = tree.NearestNeighbor_Coordinate(query)
+			var bruteForceNearest *Geom_Coordinate = this.bruteForceNearestNeighbor_KdTree_Coordinate(tree, query)
+			junit.TestCase_assertEquals_Object_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(nearestNode.GetCoordinate()))), Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(bruteForceNearest))))
+		}
+	}
+}
+func (this *IndexKdtree_KdTreeTest) TestNearestNeighbors() {
+	var n int32 = int32(2500)
+	var numTrials int32 = int32(50)
+	var rand *java.Random = java.Random_new_long(int64(int32(0)))
+	{
+		var trial int32 = int32(0)
+		for ; trial < numTrials; trial++ {
+			var tree *IndexKdtree_KdTree = IndexKdtree_KdTree_new()
+			{
+				var i int32 = int32(0)
+				for ; i < n; i++ {
+					var x float64 = rand.NextDouble()
+					var y float64 = rand.NextDouble()
+					tree.Insert_Coordinate(Geom_Coordinate_new_double_double(x, y))
+				}
+			}
+			var query *Geom_Coordinate = Geom_Coordinate_new_double_double(rand.NextDouble(), rand.NextDouble())
+			var k int32 = rand.NextInt_int((n / int32(10)))
+			var nearestNodes java.List = tree.NearestNeighbors_Coordinate_int(query, k)
+			var bruteForceNearest java.List = this.bruteForceNearestNeighbors_KdTree_Coordinate_int(tree, query, k)
+			junit.TestCase_assertEquals_int_int(k, nearestNodes.Size())
+			{
+				var i int32 = int32(0)
+				for ; i < k; i++ {
+					junit.TestCase_assertEquals_Object_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(Geom_Coordinate_fromAny(bruteForceNearest.Get_int(i))))), Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(IndexKdtree_KdNode_fromAny(nearestNodes.Get_int(i)).GetCoordinate()))))
+				}
+			}
+		}
+	}
+}
+func (this *IndexKdtree_KdTreeTest) TestRangeQuery() {
+	var n int32 = int32(2500)
+	_ = n
+	var numTrials int32 = int32(50)
+	_ = numTrials
+	var rand *java.Random = java.Random_new_long(int64(int32(0)))
+	{
+		var trial int32 = int32(0)
+		for ; trial < int32(50); trial++ {
+			var tree *IndexKdtree_KdTree = IndexKdtree_KdTree_new()
+			{
+				var i int32 = int32(0)
+				for ; i < int32(2500); i++ {
+					tree.Insert_Coordinate(Geom_Coordinate_new_double_double(rand.NextDouble(), rand.NextDouble()))
+				}
+			}
+			var x1 float64 = rand.NextDouble()
+			var x2 float64 = rand.NextDouble()
+			var y1 float64 = rand.NextDouble()
+			var y2 float64 = rand.NextDouble()
+			var env *Geom_Envelope = Geom_Envelope_new_double_double_double_double(java.Math_min_double_double(x1, x2), java.Math_max_double_double(x1, x2), java.Math_min_double_double(y1, y2), java.Math_max_double_double(y1, y2))
+			var kdResult java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+			tree.Query_Envelope_KdNodeVisitor(env, IndexKdtree_KdNodeVisitor_jfunc(func(jl0 *IndexKdtree_KdNode) {
+				var node *IndexKdtree_KdNode = jl0
+				kdResult.Add_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(node.GetCoordinate()))))
+			}))
+			var bruteResult java.List = this.bruteForceInEnvelope_KdTree_Envelope(tree, env)
+			junit.TestCase_assertEquals_int_int(bruteResult.Size(), kdResult.Size())
+			junit.TestCase_assertEquals_Object_Object(java.Ref(java.HashSet_new_Collection(java.AnyTo[java.Collection](bruteResult))), java.Ref(java.HashSet_new_Collection(java.AnyTo[java.Collection](kdResult))))
+		}
+	}
+}
+func (this *IndexKdtree_KdTreeTest) TestCollectNodes() {
+	var n int32 = int32(1000)
+	var tree *IndexKdtree_KdTree = IndexKdtree_KdTree_new()
+	var rand *java.Random = java.Random_new_long(int64(int32(1337)))
+	{
+		var i int32 = int32(0)
+		for ; i < n; i++ {
+			var x float64 = rand.NextDouble()
+			var y float64 = rand.NextDouble()
+			tree.Insert_Coordinate(Geom_Coordinate_new_double_double(x, y))
+		}
+	}
+	junit.TestCase_assertEquals_int_int(n, tree.GetNodes().Size())
 }
 func (this *IndexKdtree_KdTreeTest) testQuery_String_double_Envelope_String(wktInput *java.String, tolerance float64, queryEnv *Geom_Envelope, wktExpected *java.String) {
 	var index *IndexKdtree_KdTree = this.build_String_double(wktInput, tolerance)
@@ -96,25 +198,61 @@ func (this *IndexKdtree_KdTreeTest) testQuery_KdTree_Envelope_CoordinateArr(inde
 	var result []*Geom_Coordinate = IndexKdtree_KdTree_toCoordinates_Collection(java.AnyTo[java.Collection](index.Query_Envelope(queryEnv)))
 	java.Arrays_sort_ObjectArr(java.ArrRef(result))
 	java.Arrays_sort_ObjectArr(java.ArrRef(expectedCoord))
-	junit.TestCase_assertTrue_String_boolean(java.Concat(jlit_1993, java.StrOfInt(int32(int32(len(result)))), jlit_1994, java.StrOfInt(int32(int32(len(expectedCoord))))), (int32(len(result)) == int32(len(expectedCoord))))
+	junit.TestCase_assertTrue_String_boolean(java.Concat(jlit_2276, java.StrOfInt(int32(int32(len(result)))), jlit_2277, java.StrOfInt(int32(int32(len(expectedCoord))))), (int32(len(result)) == int32(len(expectedCoord))))
 	var isMatch bool = Geom_CoordinateArrays_equals_CoordinateArr_CoordinateArr(result, expectedCoord)
-	junit.TestCase_assertTrue_String_boolean(jlit_1995, isMatch)
+	junit.TestCase_assertTrue_String_boolean(jlit_2278, isMatch)
 }
 func (this *IndexKdtree_KdTreeTest) testQuery_KdTree_Envelope_boolean_CoordinateArr(index *IndexKdtree_KdTree, queryEnv *Geom_Envelope, includeRepeated bool, expectedCoord []*Geom_Coordinate) {
 	var result []*Geom_Coordinate = IndexKdtree_KdTree_toCoordinates_Collection_boolean(java.AnyTo[java.Collection](index.Query_Envelope(queryEnv)), includeRepeated)
 	java.Arrays_sort_ObjectArr(java.ArrRef(result))
 	java.Arrays_sort_ObjectArr(java.ArrRef(expectedCoord))
-	junit.TestCase_assertTrue_String_boolean(java.Concat(jlit_1993, java.StrOfInt(int32(int32(len(result)))), jlit_1994, java.StrOfInt(int32(int32(len(expectedCoord))))), (int32(len(result)) == int32(len(expectedCoord))))
+	junit.TestCase_assertTrue_String_boolean(java.Concat(jlit_2276, java.StrOfInt(int32(int32(len(result)))), jlit_2277, java.StrOfInt(int32(int32(len(expectedCoord))))), (int32(len(result)) == int32(len(expectedCoord))))
 	var isMatch bool = Geom_CoordinateArrays_equals_CoordinateArr_CoordinateArr(result, expectedCoord)
-	junit.TestCase_assertTrue_String_boolean(jlit_1995, isMatch)
+	junit.TestCase_assertTrue_String_boolean(jlit_2278, isMatch)
 	{
 		var i int32 = int32(0)
 		for ; i < int32(len(expectedCoord)); i++ {
 			var p *Geom_Coordinate = expectedCoord[i]
 			var node *IndexKdtree_KdNode = index.Query_Coordinate(p)
-			junit.TestCase_assertEquals_String_Object_Object(jlit_1996, Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(node.GetCoordinate()))), Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(p))))
+			junit.TestCase_assertEquals_String_Object_Object(jlit_2279, Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(node.GetCoordinate()))), Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(p))))
 		}
 	}
+}
+func (this *IndexKdtree_KdTreeTest) bruteForceNearestNeighbor_KdTree_Coordinate(tree *IndexKdtree_KdTree, query *Geom_Coordinate) *Geom_Coordinate {
+	var allPoints java.List = this.getAllPoints_KdTree(tree)
+	var nearest *Geom_Coordinate = nil
+	var minDistance float64 = math.Inf(1)
+	for jt0 := allPoints.Iterator(); jt0.HasNext(); {
+		var point *Geom_Coordinate = Geom_Coordinate_fromAny(jt0.Next())
+		var distance float64 = query.Distance_Coordinate(point)
+		if distance < minDistance {
+			minDistance = distance
+			nearest = point
+		}
+	}
+	return nearest
+}
+func (this *IndexKdtree_KdTreeTest) bruteForceNearestNeighbors_KdTree_Coordinate_int(tree *IndexKdtree_KdTree, query *Geom_Coordinate, k int32) java.List {
+	var allPoints java.List = this.getAllPoints_KdTree(tree)
+	allPoints.Sort_Comparator(java.Comparator_comparingDouble(java.ToDoubleFunctionFunc(func(jl0 any) float64 {
+		var point *Geom_Coordinate = Geom_Coordinate_fromAny(jl0)
+		return query.Distance_Coordinate(point)
+	})))
+	return allPoints.SubList_int_int(int32(0), java.Math_min_int_int(k, allPoints.Size()))
+}
+func (this *IndexKdtree_KdTreeTest) bruteForceInEnvelope_KdTree_Envelope(tree *IndexKdtree_KdTree, queryEnv *Geom_Envelope) java.List {
+	var allPoints java.List = this.getAllPoints_KdTree(tree)
+	var inEnvelope java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	for jt0 := allPoints.Iterator(); jt0.HasNext(); {
+		var p *Geom_Coordinate = Geom_Coordinate_fromAny(jt0.Next())
+		if queryEnv.Contains_Coordinate(p) {
+			inEnvelope.Add_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(p))))
+		}
+	}
+	return inEnvelope
+}
+func (this *IndexKdtree_KdTreeTest) getAllPoints_KdTree(tree *IndexKdtree_KdTree) java.List {
+	return java.AnyTo[java.List](java.Arrays_stream_ObjectArr(java.ArrRef(IndexKdtree_KdTree_toCoordinates_Collection(java.AnyTo[java.Collection](tree.GetNodes())))).Collect_Collector(java.Collectors_toList()))
 }
 func (this *IndexKdtree_KdTreeTest) build_String_double(wktInput *java.String, tolerance float64) *IndexKdtree_KdTree {
 	var index *IndexKdtree_KdTree = IndexKdtree_KdTree_new_double(tolerance)
@@ -127,17 +265,49 @@ func (this *IndexKdtree_KdTreeTest) build_String_double(wktInput *java.String, t
 	}
 	return index
 }
+func TestIndexKdtree_KdTreeTest_testCollectNodes(t *testing.T) {
+	junit.Run(t, func() {
+		tc := IndexKdtree_KdTreeTest_new(jlit_2280)
+		tc.SetUp()
+		defer tc.TearDown()
+		tc.TestCollectNodes()
+	})
+}
 func TestIndexKdtree_KdTreeTest_testMultiplePoint(t *testing.T) {
 	junit.Run(t, func() {
-		tc := IndexKdtree_KdTreeTest_new(jlit_1997)
+		tc := IndexKdtree_KdTreeTest_new(jlit_2281)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestMultiplePoint()
 	})
 }
+func TestIndexKdtree_KdTreeTest_testNearestNeighbor(t *testing.T) {
+	junit.Run(t, func() {
+		tc := IndexKdtree_KdTreeTest_new(jlit_2282)
+		tc.SetUp()
+		defer tc.TearDown()
+		tc.TestNearestNeighbor()
+	})
+}
+func TestIndexKdtree_KdTreeTest_testNearestNeighbors(t *testing.T) {
+	junit.Run(t, func() {
+		tc := IndexKdtree_KdTreeTest_new(jlit_2283)
+		tc.SetUp()
+		defer tc.TearDown()
+		tc.TestNearestNeighbors()
+	})
+}
+func TestIndexKdtree_KdTreeTest_testRangeQuery(t *testing.T) {
+	junit.Run(t, func() {
+		tc := IndexKdtree_KdTreeTest_new(jlit_2284)
+		tc.SetUp()
+		defer tc.TearDown()
+		tc.TestRangeQuery()
+	})
+}
 func TestIndexKdtree_KdTreeTest_testSinglePoint(t *testing.T) {
 	junit.Run(t, func() {
-		tc := IndexKdtree_KdTreeTest_new(jlit_1998)
+		tc := IndexKdtree_KdTreeTest_new(jlit_2285)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestSinglePoint()
@@ -145,7 +315,7 @@ func TestIndexKdtree_KdTreeTest_testSinglePoint(t *testing.T) {
 }
 func TestIndexKdtree_KdTreeTest_testSizeDepth(t *testing.T) {
 	junit.Run(t, func() {
-		tc := IndexKdtree_KdTreeTest_new(jlit_1999)
+		tc := IndexKdtree_KdTreeTest_new(jlit_2286)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestSizeDepth()
@@ -153,7 +323,7 @@ func TestIndexKdtree_KdTreeTest_testSizeDepth(t *testing.T) {
 }
 func TestIndexKdtree_KdTreeTest_testSnapToNearest(t *testing.T) {
 	junit.Run(t, func() {
-		tc := IndexKdtree_KdTreeTest_new(jlit_2000)
+		tc := IndexKdtree_KdTreeTest_new(jlit_2287)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestSnapToNearest()
@@ -161,7 +331,7 @@ func TestIndexKdtree_KdTreeTest_testSnapToNearest(t *testing.T) {
 }
 func TestIndexKdtree_KdTreeTest_testSubset(t *testing.T) {
 	junit.Run(t, func() {
-		tc := IndexKdtree_KdTreeTest_new(jlit_2001)
+		tc := IndexKdtree_KdTreeTest_new(jlit_2288)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestSubset()
@@ -169,7 +339,7 @@ func TestIndexKdtree_KdTreeTest_testSubset(t *testing.T) {
 }
 func TestIndexKdtree_KdTreeTest_testTolerance2(t *testing.T) {
 	junit.Run(t, func() {
-		tc := IndexKdtree_KdTreeTest_new(jlit_2002)
+		tc := IndexKdtree_KdTreeTest_new(jlit_2289)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestTolerance2()
@@ -177,7 +347,7 @@ func TestIndexKdtree_KdTreeTest_testTolerance2(t *testing.T) {
 }
 func TestIndexKdtree_KdTreeTest_testTolerance2_perturbedY(t *testing.T) {
 	junit.Run(t, func() {
-		tc := IndexKdtree_KdTreeTest_new(jlit_2003)
+		tc := IndexKdtree_KdTreeTest_new(jlit_2290)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestTolerance2_perturbedY()
@@ -185,7 +355,7 @@ func TestIndexKdtree_KdTreeTest_testTolerance2_perturbedY(t *testing.T) {
 }
 func TestIndexKdtree_KdTreeTest_testToleranceFailure(t *testing.T) {
 	junit.Run(t, func() {
-		tc := IndexKdtree_KdTreeTest_new(jlit_2004)
+		tc := IndexKdtree_KdTreeTest_new(jlit_2291)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestToleranceFailure()

@@ -145,7 +145,7 @@ func (this *Geom_RectanglePredicateSyntheticTest) CreateAngle_Coordinate_double_
 }
 func TestGeom_RectanglePredicateSyntheticTest_testDenseLines(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_RectanglePredicateSyntheticTest_new(jlit_1715)
+		tc := Geom_RectanglePredicateSyntheticTest_new(jlit_1993)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestDenseLines()
@@ -153,7 +153,7 @@ func TestGeom_RectanglePredicateSyntheticTest_testDenseLines(t *testing.T) {
 }
 func TestGeom_RectanglePredicateSyntheticTest_testLines(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_RectanglePredicateSyntheticTest_new(jlit_1435)
+		tc := Geom_RectanglePredicateSyntheticTest_new(jlit_1686)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestLines()
@@ -161,7 +161,7 @@ func TestGeom_RectanglePredicateSyntheticTest_testLines(t *testing.T) {
 }
 func TestGeom_RectanglePredicateSyntheticTest_testPolygons(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_RectanglePredicateSyntheticTest_new(jlit_1716)
+		tc := Geom_RectanglePredicateSyntheticTest_new(jlit_1994)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestPolygons()

@@ -53,7 +53,7 @@ func (this *Algorithm_RectangleLineIntersectorTest) Test300Points() {
 }
 func TestAlgorithm_RectangleLineIntersectorTest_test300Points(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_RectangleLineIntersectorTest_new(jlit_702)
+		tc := Algorithm_RectangleLineIntersectorTest_new(jlit_737)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.Test300Points()

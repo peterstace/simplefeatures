@@ -40,20 +40,20 @@ func OperationOverlayng_UnaryUnionNGTest_isInstance(o any) bool {
 	return ok
 }
 func OperationOverlayng_UnaryUnionNGTest_isKind(p *Testjts_GeometryTestCase) bool {
-	return p != nil && p.jkind_ >= 274 && p.jkind_ <= 274
+	return p != nil && p.jkind_ >= 286 && p.jkind_ <= 286
 }
 func OperationOverlayng_UnaryUnionNGTest_downcast(p *Testjts_GeometryTestCase) *OperationOverlayng_UnaryUnionNGTest {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 274 || p.jkind_ > 274 {
+	if p.jkind_ < 286 || p.jkind_ > 286 {
 		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.overlayng.UnaryUnionNGTest"))
 	}
 	return (*OperationOverlayng_UnaryUnionNGTest)(unsafe.Pointer(p))
 }
 func OperationOverlayng_UnaryUnionNGTest_new(name *java.String) *OperationOverlayng_UnaryUnionNGTest {
 	this := &OperationOverlayng_UnaryUnionNGTest{}
-	this.jkind_ = 274
+	this.jkind_ = 286
 	this.JSetSelf(this)
 	this.OperationOverlayng_UnaryUnionNGTest_init(name)
 	return this
@@ -62,19 +62,19 @@ func (this *OperationOverlayng_UnaryUnionNGTest) OperationOverlayng_UnaryUnionNG
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *OperationOverlayng_UnaryUnionNGTest) TestMultiPolygonNarrowGap() {
-	this.checkUnaryUnion_String_double_String(jlit_3871, float64(int32(1)), jlit_3872)
+	this.checkUnaryUnion_String_double_String(jlit_4255, float64(int32(1)), jlit_4256)
 }
 func (this *OperationOverlayng_UnaryUnionNGTest) TestPolygonsRounded() {
-	this.checkUnaryUnion_String_double_String(jlit_3873, float64(int32(1)), jlit_3874)
+	this.checkUnaryUnion_String_double_String(jlit_4257, float64(int32(1)), jlit_4258)
 }
 func (this *OperationOverlayng_UnaryUnionNGTest) TestPolygonsOverlapping() {
-	this.checkUnaryUnion_String_double_String(jlit_3491, float64(int32(1)), jlit_3492)
+	this.checkUnaryUnion_String_double_String(jlit_3874, float64(int32(1)), jlit_3875)
 }
 func (this *OperationOverlayng_UnaryUnionNGTest) TestCollection() {
-	this.checkUnaryUnion_StringArr_double_String([]*java.String{jlit_635, jlit_3493, jlit_3494, jlit_3495}, float64(int32(1)), jlit_3496)
+	this.checkUnaryUnion_StringArr_double_String([]*java.String{jlit_670, jlit_3876, jlit_3877, jlit_3878}, float64(int32(1)), jlit_3879)
 }
 func (this *OperationOverlayng_UnaryUnionNGTest) TestCollectionEmpty() {
-	this.checkUnaryUnion_StringArr_double_String(make([]*java.String, int32(0)), float64(int32(1)), jlit_1187)
+	this.checkUnaryUnion_StringArr_double_String(make([]*java.String, int32(0)), float64(int32(1)), jlit_1412)
 }
 func (this *OperationOverlayng_UnaryUnionNGTest) checkUnaryUnion_String_double_String(wkt *java.String, scaleFactor float64, wktExpected *java.String) {
 	var geom *Geom_Geometry = this.Read_String(wkt)
@@ -97,7 +97,7 @@ func (this *OperationOverlayng_UnaryUnionNGTest) checkUnaryUnion_StringArr_doubl
 }
 func TestOperationOverlayng_UnaryUnionNGTest_testCollection(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_UnaryUnionNGTest_new(jlit_2228)
+		tc := OperationOverlayng_UnaryUnionNGTest_new(jlit_2521)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestCollection()
@@ -105,7 +105,7 @@ func TestOperationOverlayng_UnaryUnionNGTest_testCollection(t *testing.T) {
 }
 func TestOperationOverlayng_UnaryUnionNGTest_testCollectionEmpty(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_UnaryUnionNGTest_new(jlit_3497)
+		tc := OperationOverlayng_UnaryUnionNGTest_new(jlit_3880)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestCollectionEmpty()
@@ -113,7 +113,7 @@ func TestOperationOverlayng_UnaryUnionNGTest_testCollectionEmpty(t *testing.T) {
 }
 func TestOperationOverlayng_UnaryUnionNGTest_testMultiPolygonNarrowGap(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_UnaryUnionNGTest_new(jlit_3875)
+		tc := OperationOverlayng_UnaryUnionNGTest_new(jlit_4259)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMultiPolygonNarrowGap()
@@ -121,7 +121,7 @@ func TestOperationOverlayng_UnaryUnionNGTest_testMultiPolygonNarrowGap(t *testin
 }
 func TestOperationOverlayng_UnaryUnionNGTest_testPolygonsOverlapping(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_UnaryUnionNGTest_new(jlit_3126)
+		tc := OperationOverlayng_UnaryUnionNGTest_new(jlit_3510)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonsOverlapping()
@@ -129,7 +129,7 @@ func TestOperationOverlayng_UnaryUnionNGTest_testPolygonsOverlapping(t *testing.
 }
 func TestOperationOverlayng_UnaryUnionNGTest_testPolygonsRounded(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_UnaryUnionNGTest_new(jlit_3876)
+		tc := OperationOverlayng_UnaryUnionNGTest_new(jlit_4260)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonsRounded()

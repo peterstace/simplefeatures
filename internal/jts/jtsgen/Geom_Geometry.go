@@ -29,12 +29,12 @@ func Geom_Geometry_isInstance(o any) bool {
 	_, ok := o.(interface{ JClass_Geom_Geometry() *Geom_Geometry })
 	return ok
 }
-func Geom_Geometry_isKind(p *Geom_Geometry) bool { return p != nil && p.jkind_ >= 63 && p.jkind_ <= 71 }
+func Geom_Geometry_isKind(p *Geom_Geometry) bool { return p != nil && p.jkind_ >= 64 && p.jkind_ <= 72 }
 func Geom_Geometry_downcast(p *Geom_Geometry) *Geom_Geometry {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 63 || p.jkind_ > 71 {
+	if p.jkind_ < 64 || p.jkind_ > 72 {
 		panic(java.ClassCastError(Geom_Geometry_toAny(p), "org.locationtech.jts.geom.Geometry"))
 	}
 	return (*Geom_Geometry)(unsafe.Pointer(p))
@@ -45,21 +45,21 @@ func Geom_Geometry_toAny(p *Geom_Geometry) any {
 		return nil
 	}
 	switch p.jkind_ {
-	case 64:
-		return (*Geom_GeometryCollection)(unsafe.Pointer(p))
 	case 65:
-		return (*Geom_MultiLineString)(unsafe.Pointer(p))
+		return (*Geom_GeometryCollection)(unsafe.Pointer(p))
 	case 66:
-		return (*Geom_MultiPoint)(unsafe.Pointer(p))
+		return (*Geom_MultiLineString)(unsafe.Pointer(p))
 	case 67:
-		return (*Geom_MultiPolygon)(unsafe.Pointer(p))
+		return (*Geom_MultiPoint)(unsafe.Pointer(p))
 	case 68:
-		return (*Geom_LineString)(unsafe.Pointer(p))
+		return (*Geom_MultiPolygon)(unsafe.Pointer(p))
 	case 69:
-		return (*Geom_LinearRing)(unsafe.Pointer(p))
+		return (*Geom_LineString)(unsafe.Pointer(p))
 	case 70:
-		return (*Geom_Point)(unsafe.Pointer(p))
+		return (*Geom_LinearRing)(unsafe.Pointer(p))
 	case 71:
+		return (*Geom_Point)(unsafe.Pointer(p))
+	case 72:
 		return (*Geom_Polygon)(unsafe.Pointer(p))
 	}
 	panic("jts: bad kind")
@@ -75,14 +75,14 @@ const Geom_Geometry_TYPECODE_POLYGON int32 = int32(5)
 const Geom_Geometry_TYPECODE_MULTIPOLYGON int32 = int32(6)
 const Geom_Geometry_TYPECODE_GEOMETRYCOLLECTION int32 = int32(7)
 
-var Geom_Geometry_TYPENAME_POINT *java.String = jlit_59
-var Geom_Geometry_TYPENAME_MULTIPOINT *java.String = jlit_60
-var Geom_Geometry_TYPENAME_LINESTRING *java.String = jlit_61
-var Geom_Geometry_TYPENAME_LINEARRING *java.String = jlit_62
-var Geom_Geometry_TYPENAME_MULTILINESTRING *java.String = jlit_63
-var Geom_Geometry_TYPENAME_POLYGON *java.String = jlit_64
-var Geom_Geometry_TYPENAME_MULTIPOLYGON *java.String = jlit_65
-var Geom_Geometry_TYPENAME_GEOMETRYCOLLECTION *java.String = jlit_66
+var Geom_Geometry_TYPENAME_POINT *java.String = jlit_67
+var Geom_Geometry_TYPENAME_MULTIPOINT *java.String = jlit_68
+var Geom_Geometry_TYPENAME_LINESTRING *java.String = jlit_69
+var Geom_Geometry_TYPENAME_LINEARRING *java.String = jlit_70
+var Geom_Geometry_TYPENAME_MULTILINESTRING *java.String = jlit_71
+var Geom_Geometry_TYPENAME_POLYGON *java.String = jlit_72
+var Geom_Geometry_TYPENAME_MULTIPOLYGON *java.String = jlit_73
+var Geom_Geometry_TYPENAME_GEOMETRYCOLLECTION *java.String = jlit_74
 var Geom_Geometry_geometryChangedFilter Geom_GeometryComponentFilter = java.StaticInit(func() Geom_GeometryComponentFilter {
 	return java.AnyTo[Geom_GeometryComponentFilter](java.Ref(Geom_Geometry_1_new()))
 })
@@ -117,7 +117,7 @@ func Geom_Geometry_hasNullElements(array []any) bool {
 }
 func Geom_Geometry_checkNotGeometryCollection(g *Geom_Geometry) {
 	if g.IsGeometryCollection() {
-		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_67)))
+		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_75)))
 	}
 }
 func (this *Geom_Geometry) GetSRID() int32 {
@@ -437,16 +437,16 @@ func (this *Geom_Geometry) createPointFromInternalCoord_Coordinate_Geometry(coor
 }
 func (this *Geom_Geometry) Apply_CoordinateFilter(a0 Geom_CoordinateFilter) {
 	switch this.jkind_ {
-	case 64, 65, 66, 67:
+	case 65, 66, 67, 68:
 		(*Geom_GeometryCollection)(unsafe.Pointer(this)).Apply_CoordinateFilter_impl(a0)
 		return
-	case 68, 69:
+	case 69, 70:
 		(*Geom_LineString)(unsafe.Pointer(this)).Apply_CoordinateFilter_impl(a0)
 		return
-	case 70:
+	case 71:
 		(*Geom_Point)(unsafe.Pointer(this)).Apply_CoordinateFilter_impl(a0)
 		return
-	case 71:
+	case 72:
 		(*Geom_Polygon)(unsafe.Pointer(this)).Apply_CoordinateFilter_impl(a0)
 		return
 	}
@@ -454,16 +454,16 @@ func (this *Geom_Geometry) Apply_CoordinateFilter(a0 Geom_CoordinateFilter) {
 }
 func (this *Geom_Geometry) Apply_CoordinateSequenceFilter(a0 Geom_CoordinateSequenceFilter) {
 	switch this.jkind_ {
-	case 64, 65, 66, 67:
+	case 65, 66, 67, 68:
 		(*Geom_GeometryCollection)(unsafe.Pointer(this)).Apply_CoordinateSequenceFilter_impl(a0)
 		return
-	case 68, 69:
+	case 69, 70:
 		(*Geom_LineString)(unsafe.Pointer(this)).Apply_CoordinateSequenceFilter_impl(a0)
 		return
-	case 70:
+	case 71:
 		(*Geom_Point)(unsafe.Pointer(this)).Apply_CoordinateSequenceFilter_impl(a0)
 		return
-	case 71:
+	case 72:
 		(*Geom_Polygon)(unsafe.Pointer(this)).Apply_CoordinateSequenceFilter_impl(a0)
 		return
 	}
@@ -471,16 +471,16 @@ func (this *Geom_Geometry) Apply_CoordinateSequenceFilter(a0 Geom_CoordinateSequ
 }
 func (this *Geom_Geometry) Apply_GeometryComponentFilter(a0 Geom_GeometryComponentFilter) {
 	switch this.jkind_ {
-	case 64, 65, 66, 67:
+	case 65, 66, 67, 68:
 		(*Geom_GeometryCollection)(unsafe.Pointer(this)).Apply_GeometryComponentFilter_impl(a0)
 		return
-	case 68, 69:
+	case 69, 70:
 		(*Geom_LineString)(unsafe.Pointer(this)).Apply_GeometryComponentFilter_impl(a0)
 		return
-	case 70:
+	case 71:
 		(*Geom_Point)(unsafe.Pointer(this)).Apply_GeometryComponentFilter_impl(a0)
 		return
-	case 71:
+	case 72:
 		(*Geom_Polygon)(unsafe.Pointer(this)).Apply_GeometryComponentFilter_impl(a0)
 		return
 	}
@@ -488,16 +488,16 @@ func (this *Geom_Geometry) Apply_GeometryComponentFilter(a0 Geom_GeometryCompone
 }
 func (this *Geom_Geometry) Apply_GeometryFilter(a0 Geom_GeometryFilter) {
 	switch this.jkind_ {
-	case 64, 65, 66, 67:
+	case 65, 66, 67, 68:
 		(*Geom_GeometryCollection)(unsafe.Pointer(this)).Apply_GeometryFilter_impl(a0)
 		return
-	case 68, 69:
+	case 69, 70:
 		(*Geom_LineString)(unsafe.Pointer(this)).Apply_GeometryFilter_impl(a0)
 		return
-	case 70:
+	case 71:
 		(*Geom_Point)(unsafe.Pointer(this)).Apply_GeometryFilter_impl(a0)
 		return
-	case 71:
+	case 72:
 		(*Geom_Polygon)(unsafe.Pointer(this)).Apply_GeometryFilter_impl(a0)
 		return
 	}
@@ -505,336 +505,336 @@ func (this *Geom_Geometry) Apply_GeometryFilter(a0 Geom_GeometryFilter) {
 }
 func (this *Geom_Geometry) Clone() any {
 	switch this.jkind_ {
-	case 64, 65, 66, 67:
+	case 65, 66, 67, 68:
 		return (*Geom_GeometryCollection)(unsafe.Pointer(this)).Clone_impl()
-	case 68, 69:
+	case 69, 70:
 		return (*Geom_LineString)(unsafe.Pointer(this)).Clone_impl()
-	case 70:
-		return (*Geom_Point)(unsafe.Pointer(this)).Clone_impl()
 	case 71:
+		return (*Geom_Point)(unsafe.Pointer(this)).Clone_impl()
+	case 72:
 		return (*Geom_Polygon)(unsafe.Pointer(this)).Clone_impl()
 	}
 	return this.Clone_impl()
 }
 func (this *Geom_Geometry) CompareToSameClass_Object(a0 any) int32 {
 	switch this.jkind_ {
-	case 64, 65, 66, 67:
+	case 65, 66, 67, 68:
 		return (*Geom_GeometryCollection)(unsafe.Pointer(this)).CompareToSameClass_Object_impl(a0)
-	case 68, 69:
+	case 69, 70:
 		return (*Geom_LineString)(unsafe.Pointer(this)).CompareToSameClass_Object_impl(a0)
-	case 70:
-		return (*Geom_Point)(unsafe.Pointer(this)).CompareToSameClass_Object_impl(a0)
 	case 71:
+		return (*Geom_Point)(unsafe.Pointer(this)).CompareToSameClass_Object_impl(a0)
+	case 72:
 		return (*Geom_Polygon)(unsafe.Pointer(this)).CompareToSameClass_Object_impl(a0)
 	}
 	panic(java.AbstractMethodError("org.locationtech.jts.geom.Geometry.CompareToSameClass_Object"))
 }
 func (this *Geom_Geometry) CompareToSameClass_Object_CoordinateSequenceComparator(a0 any, a1 *Geom_CoordinateSequenceComparator) int32 {
 	switch this.jkind_ {
-	case 64, 65, 66, 67:
+	case 65, 66, 67, 68:
 		return (*Geom_GeometryCollection)(unsafe.Pointer(this)).CompareToSameClass_Object_CoordinateSequenceComparator_impl(a0, a1)
-	case 68, 69:
+	case 69, 70:
 		return (*Geom_LineString)(unsafe.Pointer(this)).CompareToSameClass_Object_CoordinateSequenceComparator_impl(a0, a1)
-	case 70:
-		return (*Geom_Point)(unsafe.Pointer(this)).CompareToSameClass_Object_CoordinateSequenceComparator_impl(a0, a1)
 	case 71:
+		return (*Geom_Point)(unsafe.Pointer(this)).CompareToSameClass_Object_CoordinateSequenceComparator_impl(a0, a1)
+	case 72:
 		return (*Geom_Polygon)(unsafe.Pointer(this)).CompareToSameClass_Object_CoordinateSequenceComparator_impl(a0, a1)
 	}
 	panic(java.AbstractMethodError("org.locationtech.jts.geom.Geometry.CompareToSameClass_Object_CoordinateSequenceComparator"))
 }
 func (this *Geom_Geometry) ComputeEnvelopeInternal() *Geom_Envelope {
 	switch this.jkind_ {
-	case 64, 65, 66, 67:
+	case 65, 66, 67, 68:
 		return (*Geom_GeometryCollection)(unsafe.Pointer(this)).ComputeEnvelopeInternal_impl()
-	case 68, 69:
+	case 69, 70:
 		return (*Geom_LineString)(unsafe.Pointer(this)).ComputeEnvelopeInternal_impl()
-	case 70:
-		return (*Geom_Point)(unsafe.Pointer(this)).ComputeEnvelopeInternal_impl()
 	case 71:
+		return (*Geom_Point)(unsafe.Pointer(this)).ComputeEnvelopeInternal_impl()
+	case 72:
 		return (*Geom_Polygon)(unsafe.Pointer(this)).ComputeEnvelopeInternal_impl()
 	}
 	panic(java.AbstractMethodError("org.locationtech.jts.geom.Geometry.ComputeEnvelopeInternal"))
 }
 func (this *Geom_Geometry) ConvexHull() *Geom_Geometry {
 	switch this.jkind_ {
-	case 71:
+	case 72:
 		return (*Geom_Polygon)(unsafe.Pointer(this)).ConvexHull_impl()
 	}
 	return this.ConvexHull_impl()
 }
 func (this *Geom_Geometry) CopyInternal() *Geom_Geometry {
 	switch this.jkind_ {
-	case 64:
-		return (*Geom_GeometryCollection)(unsafe.Pointer(this)).CopyInternal_impl()
 	case 65:
-		return (*Geom_MultiLineString)(unsafe.Pointer(this)).CopyInternal_impl()
+		return (*Geom_GeometryCollection)(unsafe.Pointer(this)).CopyInternal_impl()
 	case 66:
-		return (*Geom_MultiPoint)(unsafe.Pointer(this)).CopyInternal_impl()
+		return (*Geom_MultiLineString)(unsafe.Pointer(this)).CopyInternal_impl()
 	case 67:
-		return (*Geom_MultiPolygon)(unsafe.Pointer(this)).CopyInternal_impl()
+		return (*Geom_MultiPoint)(unsafe.Pointer(this)).CopyInternal_impl()
 	case 68:
-		return (*Geom_LineString)(unsafe.Pointer(this)).CopyInternal_impl()
+		return (*Geom_MultiPolygon)(unsafe.Pointer(this)).CopyInternal_impl()
 	case 69:
-		return (*Geom_LinearRing)(unsafe.Pointer(this)).CopyInternal_impl()
+		return (*Geom_LineString)(unsafe.Pointer(this)).CopyInternal_impl()
 	case 70:
-		return (*Geom_Point)(unsafe.Pointer(this)).CopyInternal_impl()
+		return (*Geom_LinearRing)(unsafe.Pointer(this)).CopyInternal_impl()
 	case 71:
+		return (*Geom_Point)(unsafe.Pointer(this)).CopyInternal_impl()
+	case 72:
 		return (*Geom_Polygon)(unsafe.Pointer(this)).CopyInternal_impl()
 	}
 	panic(java.AbstractMethodError("org.locationtech.jts.geom.Geometry.CopyInternal"))
 }
 func (this *Geom_Geometry) EqualsExact_Geometry_double(a0 *Geom_Geometry, a1 float64) bool {
 	switch this.jkind_ {
-	case 64:
-		return (*Geom_GeometryCollection)(unsafe.Pointer(this)).EqualsExact_Geometry_double_impl(a0, a1)
 	case 65:
-		return (*Geom_MultiLineString)(unsafe.Pointer(this)).EqualsExact_Geometry_double_impl(a0, a1)
+		return (*Geom_GeometryCollection)(unsafe.Pointer(this)).EqualsExact_Geometry_double_impl(a0, a1)
 	case 66:
-		return (*Geom_MultiPoint)(unsafe.Pointer(this)).EqualsExact_Geometry_double_impl(a0, a1)
+		return (*Geom_MultiLineString)(unsafe.Pointer(this)).EqualsExact_Geometry_double_impl(a0, a1)
 	case 67:
+		return (*Geom_MultiPoint)(unsafe.Pointer(this)).EqualsExact_Geometry_double_impl(a0, a1)
+	case 68:
 		return (*Geom_MultiPolygon)(unsafe.Pointer(this)).EqualsExact_Geometry_double_impl(a0, a1)
-	case 68, 69:
+	case 69, 70:
 		return (*Geom_LineString)(unsafe.Pointer(this)).EqualsExact_Geometry_double_impl(a0, a1)
-	case 70:
-		return (*Geom_Point)(unsafe.Pointer(this)).EqualsExact_Geometry_double_impl(a0, a1)
 	case 71:
+		return (*Geom_Point)(unsafe.Pointer(this)).EqualsExact_Geometry_double_impl(a0, a1)
+	case 72:
 		return (*Geom_Polygon)(unsafe.Pointer(this)).EqualsExact_Geometry_double_impl(a0, a1)
 	}
 	panic(java.AbstractMethodError("org.locationtech.jts.geom.Geometry.EqualsExact_Geometry_double"))
 }
 func (this *Geom_Geometry) GetArea() float64 {
 	switch this.jkind_ {
-	case 64, 65, 66, 67:
+	case 65, 66, 67, 68:
 		return (*Geom_GeometryCollection)(unsafe.Pointer(this)).GetArea_impl()
-	case 71:
+	case 72:
 		return (*Geom_Polygon)(unsafe.Pointer(this)).GetArea_impl()
 	}
 	return this.GetArea_impl()
 }
 func (this *Geom_Geometry) GetBoundary() *Geom_Geometry {
 	switch this.jkind_ {
-	case 64:
-		return (*Geom_GeometryCollection)(unsafe.Pointer(this)).GetBoundary_impl()
 	case 65:
-		return (*Geom_MultiLineString)(unsafe.Pointer(this)).GetBoundary_impl()
+		return (*Geom_GeometryCollection)(unsafe.Pointer(this)).GetBoundary_impl()
 	case 66:
-		return (*Geom_MultiPoint)(unsafe.Pointer(this)).GetBoundary_impl()
+		return (*Geom_MultiLineString)(unsafe.Pointer(this)).GetBoundary_impl()
 	case 67:
+		return (*Geom_MultiPoint)(unsafe.Pointer(this)).GetBoundary_impl()
+	case 68:
 		return (*Geom_MultiPolygon)(unsafe.Pointer(this)).GetBoundary_impl()
-	case 68, 69:
+	case 69, 70:
 		return (*Geom_LineString)(unsafe.Pointer(this)).GetBoundary_impl()
-	case 70:
-		return (*Geom_Point)(unsafe.Pointer(this)).GetBoundary_impl()
 	case 71:
+		return (*Geom_Point)(unsafe.Pointer(this)).GetBoundary_impl()
+	case 72:
 		return (*Geom_Polygon)(unsafe.Pointer(this)).GetBoundary_impl()
 	}
 	panic(java.AbstractMethodError("org.locationtech.jts.geom.Geometry.GetBoundary"))
 }
 func (this *Geom_Geometry) GetBoundaryDimension() int32 {
 	switch this.jkind_ {
-	case 64:
-		return (*Geom_GeometryCollection)(unsafe.Pointer(this)).GetBoundaryDimension_impl()
 	case 65:
-		return (*Geom_MultiLineString)(unsafe.Pointer(this)).GetBoundaryDimension_impl()
+		return (*Geom_GeometryCollection)(unsafe.Pointer(this)).GetBoundaryDimension_impl()
 	case 66:
-		return (*Geom_MultiPoint)(unsafe.Pointer(this)).GetBoundaryDimension_impl()
+		return (*Geom_MultiLineString)(unsafe.Pointer(this)).GetBoundaryDimension_impl()
 	case 67:
-		return (*Geom_MultiPolygon)(unsafe.Pointer(this)).GetBoundaryDimension_impl()
+		return (*Geom_MultiPoint)(unsafe.Pointer(this)).GetBoundaryDimension_impl()
 	case 68:
-		return (*Geom_LineString)(unsafe.Pointer(this)).GetBoundaryDimension_impl()
+		return (*Geom_MultiPolygon)(unsafe.Pointer(this)).GetBoundaryDimension_impl()
 	case 69:
-		return (*Geom_LinearRing)(unsafe.Pointer(this)).GetBoundaryDimension_impl()
+		return (*Geom_LineString)(unsafe.Pointer(this)).GetBoundaryDimension_impl()
 	case 70:
-		return (*Geom_Point)(unsafe.Pointer(this)).GetBoundaryDimension_impl()
+		return (*Geom_LinearRing)(unsafe.Pointer(this)).GetBoundaryDimension_impl()
 	case 71:
+		return (*Geom_Point)(unsafe.Pointer(this)).GetBoundaryDimension_impl()
+	case 72:
 		return (*Geom_Polygon)(unsafe.Pointer(this)).GetBoundaryDimension_impl()
 	}
 	panic(java.AbstractMethodError("org.locationtech.jts.geom.Geometry.GetBoundaryDimension"))
 }
 func (this *Geom_Geometry) GetCoordinate() *Geom_Coordinate {
 	switch this.jkind_ {
-	case 64, 65, 66, 67:
+	case 65, 66, 67, 68:
 		return (*Geom_GeometryCollection)(unsafe.Pointer(this)).GetCoordinate_impl()
-	case 68, 69:
+	case 69, 70:
 		return (*Geom_LineString)(unsafe.Pointer(this)).GetCoordinate_impl()
-	case 70:
-		return (*Geom_Point)(unsafe.Pointer(this)).GetCoordinate_impl()
 	case 71:
+		return (*Geom_Point)(unsafe.Pointer(this)).GetCoordinate_impl()
+	case 72:
 		return (*Geom_Polygon)(unsafe.Pointer(this)).GetCoordinate_impl()
 	}
 	panic(java.AbstractMethodError("org.locationtech.jts.geom.Geometry.GetCoordinate"))
 }
 func (this *Geom_Geometry) GetCoordinates() []*Geom_Coordinate {
 	switch this.jkind_ {
-	case 64, 65, 66, 67:
+	case 65, 66, 67, 68:
 		return (*Geom_GeometryCollection)(unsafe.Pointer(this)).GetCoordinates_impl()
-	case 68, 69:
+	case 69, 70:
 		return (*Geom_LineString)(unsafe.Pointer(this)).GetCoordinates_impl()
-	case 70:
-		return (*Geom_Point)(unsafe.Pointer(this)).GetCoordinates_impl()
 	case 71:
+		return (*Geom_Point)(unsafe.Pointer(this)).GetCoordinates_impl()
+	case 72:
 		return (*Geom_Polygon)(unsafe.Pointer(this)).GetCoordinates_impl()
 	}
 	panic(java.AbstractMethodError("org.locationtech.jts.geom.Geometry.GetCoordinates"))
 }
 func (this *Geom_Geometry) GetDimension() int32 {
 	switch this.jkind_ {
-	case 64:
-		return (*Geom_GeometryCollection)(unsafe.Pointer(this)).GetDimension_impl()
 	case 65:
-		return (*Geom_MultiLineString)(unsafe.Pointer(this)).GetDimension_impl()
+		return (*Geom_GeometryCollection)(unsafe.Pointer(this)).GetDimension_impl()
 	case 66:
-		return (*Geom_MultiPoint)(unsafe.Pointer(this)).GetDimension_impl()
+		return (*Geom_MultiLineString)(unsafe.Pointer(this)).GetDimension_impl()
 	case 67:
+		return (*Geom_MultiPoint)(unsafe.Pointer(this)).GetDimension_impl()
+	case 68:
 		return (*Geom_MultiPolygon)(unsafe.Pointer(this)).GetDimension_impl()
-	case 68, 69:
+	case 69, 70:
 		return (*Geom_LineString)(unsafe.Pointer(this)).GetDimension_impl()
-	case 70:
-		return (*Geom_Point)(unsafe.Pointer(this)).GetDimension_impl()
 	case 71:
+		return (*Geom_Point)(unsafe.Pointer(this)).GetDimension_impl()
+	case 72:
 		return (*Geom_Polygon)(unsafe.Pointer(this)).GetDimension_impl()
 	}
 	panic(java.AbstractMethodError("org.locationtech.jts.geom.Geometry.GetDimension"))
 }
 func (this *Geom_Geometry) GetGeometryN_int(a0 int32) *Geom_Geometry {
 	switch this.jkind_ {
-	case 64, 65, 66, 67:
+	case 65, 66, 67, 68:
 		return (*Geom_GeometryCollection)(unsafe.Pointer(this)).GetGeometryN_int_impl(a0)
 	}
 	return this.GetGeometryN_int_impl(a0)
 }
 func (this *Geom_Geometry) GetGeometryType() *java.String {
 	switch this.jkind_ {
-	case 64:
-		return (*Geom_GeometryCollection)(unsafe.Pointer(this)).GetGeometryType_impl()
 	case 65:
-		return (*Geom_MultiLineString)(unsafe.Pointer(this)).GetGeometryType_impl()
+		return (*Geom_GeometryCollection)(unsafe.Pointer(this)).GetGeometryType_impl()
 	case 66:
-		return (*Geom_MultiPoint)(unsafe.Pointer(this)).GetGeometryType_impl()
+		return (*Geom_MultiLineString)(unsafe.Pointer(this)).GetGeometryType_impl()
 	case 67:
-		return (*Geom_MultiPolygon)(unsafe.Pointer(this)).GetGeometryType_impl()
+		return (*Geom_MultiPoint)(unsafe.Pointer(this)).GetGeometryType_impl()
 	case 68:
-		return (*Geom_LineString)(unsafe.Pointer(this)).GetGeometryType_impl()
+		return (*Geom_MultiPolygon)(unsafe.Pointer(this)).GetGeometryType_impl()
 	case 69:
-		return (*Geom_LinearRing)(unsafe.Pointer(this)).GetGeometryType_impl()
+		return (*Geom_LineString)(unsafe.Pointer(this)).GetGeometryType_impl()
 	case 70:
-		return (*Geom_Point)(unsafe.Pointer(this)).GetGeometryType_impl()
+		return (*Geom_LinearRing)(unsafe.Pointer(this)).GetGeometryType_impl()
 	case 71:
+		return (*Geom_Point)(unsafe.Pointer(this)).GetGeometryType_impl()
+	case 72:
 		return (*Geom_Polygon)(unsafe.Pointer(this)).GetGeometryType_impl()
 	}
 	panic(java.AbstractMethodError("org.locationtech.jts.geom.Geometry.GetGeometryType"))
 }
 func (this *Geom_Geometry) GetLength() float64 {
 	switch this.jkind_ {
-	case 64, 65, 66, 67:
+	case 65, 66, 67, 68:
 		return (*Geom_GeometryCollection)(unsafe.Pointer(this)).GetLength_impl()
-	case 68, 69:
+	case 69, 70:
 		return (*Geom_LineString)(unsafe.Pointer(this)).GetLength_impl()
-	case 71:
+	case 72:
 		return (*Geom_Polygon)(unsafe.Pointer(this)).GetLength_impl()
 	}
 	return this.GetLength_impl()
 }
 func (this *Geom_Geometry) GetNumGeometries() int32 {
 	switch this.jkind_ {
-	case 64, 65, 66, 67:
+	case 65, 66, 67, 68:
 		return (*Geom_GeometryCollection)(unsafe.Pointer(this)).GetNumGeometries_impl()
 	}
 	return this.GetNumGeometries_impl()
 }
 func (this *Geom_Geometry) GetNumPoints() int32 {
 	switch this.jkind_ {
-	case 64, 65, 66, 67:
+	case 65, 66, 67, 68:
 		return (*Geom_GeometryCollection)(unsafe.Pointer(this)).GetNumPoints_impl()
-	case 68, 69:
+	case 69, 70:
 		return (*Geom_LineString)(unsafe.Pointer(this)).GetNumPoints_impl()
-	case 70:
-		return (*Geom_Point)(unsafe.Pointer(this)).GetNumPoints_impl()
 	case 71:
+		return (*Geom_Point)(unsafe.Pointer(this)).GetNumPoints_impl()
+	case 72:
 		return (*Geom_Polygon)(unsafe.Pointer(this)).GetNumPoints_impl()
 	}
 	panic(java.AbstractMethodError("org.locationtech.jts.geom.Geometry.GetNumPoints"))
 }
 func (this *Geom_Geometry) GetTypeCode() int32 {
 	switch this.jkind_ {
-	case 64:
-		return (*Geom_GeometryCollection)(unsafe.Pointer(this)).GetTypeCode_impl()
 	case 65:
-		return (*Geom_MultiLineString)(unsafe.Pointer(this)).GetTypeCode_impl()
+		return (*Geom_GeometryCollection)(unsafe.Pointer(this)).GetTypeCode_impl()
 	case 66:
-		return (*Geom_MultiPoint)(unsafe.Pointer(this)).GetTypeCode_impl()
+		return (*Geom_MultiLineString)(unsafe.Pointer(this)).GetTypeCode_impl()
 	case 67:
-		return (*Geom_MultiPolygon)(unsafe.Pointer(this)).GetTypeCode_impl()
+		return (*Geom_MultiPoint)(unsafe.Pointer(this)).GetTypeCode_impl()
 	case 68:
-		return (*Geom_LineString)(unsafe.Pointer(this)).GetTypeCode_impl()
+		return (*Geom_MultiPolygon)(unsafe.Pointer(this)).GetTypeCode_impl()
 	case 69:
-		return (*Geom_LinearRing)(unsafe.Pointer(this)).GetTypeCode_impl()
+		return (*Geom_LineString)(unsafe.Pointer(this)).GetTypeCode_impl()
 	case 70:
-		return (*Geom_Point)(unsafe.Pointer(this)).GetTypeCode_impl()
+		return (*Geom_LinearRing)(unsafe.Pointer(this)).GetTypeCode_impl()
 	case 71:
+		return (*Geom_Point)(unsafe.Pointer(this)).GetTypeCode_impl()
+	case 72:
 		return (*Geom_Polygon)(unsafe.Pointer(this)).GetTypeCode_impl()
 	}
 	panic(java.AbstractMethodError("org.locationtech.jts.geom.Geometry.GetTypeCode"))
 }
 func (this *Geom_Geometry) HasDimension_int(a0 int32) bool {
 	switch this.jkind_ {
-	case 64:
-		return (*Geom_GeometryCollection)(unsafe.Pointer(this)).HasDimension_int_impl(a0)
 	case 65:
-		return (*Geom_MultiLineString)(unsafe.Pointer(this)).HasDimension_int_impl(a0)
+		return (*Geom_GeometryCollection)(unsafe.Pointer(this)).HasDimension_int_impl(a0)
 	case 66:
-		return (*Geom_MultiPoint)(unsafe.Pointer(this)).HasDimension_int_impl(a0)
+		return (*Geom_MultiLineString)(unsafe.Pointer(this)).HasDimension_int_impl(a0)
 	case 67:
+		return (*Geom_MultiPoint)(unsafe.Pointer(this)).HasDimension_int_impl(a0)
+	case 68:
 		return (*Geom_MultiPolygon)(unsafe.Pointer(this)).HasDimension_int_impl(a0)
 	}
 	return this.HasDimension_int_impl(a0)
 }
 func (this *Geom_Geometry) IsEmpty() bool {
 	switch this.jkind_ {
-	case 64, 65, 66, 67:
+	case 65, 66, 67, 68:
 		return (*Geom_GeometryCollection)(unsafe.Pointer(this)).IsEmpty_impl()
-	case 68, 69:
+	case 69, 70:
 		return (*Geom_LineString)(unsafe.Pointer(this)).IsEmpty_impl()
-	case 70:
-		return (*Geom_Point)(unsafe.Pointer(this)).IsEmpty_impl()
 	case 71:
+		return (*Geom_Point)(unsafe.Pointer(this)).IsEmpty_impl()
+	case 72:
 		return (*Geom_Polygon)(unsafe.Pointer(this)).IsEmpty_impl()
 	}
 	panic(java.AbstractMethodError("org.locationtech.jts.geom.Geometry.IsEmpty"))
 }
 func (this *Geom_Geometry) IsEquivalentClass_Geometry(a0 *Geom_Geometry) bool {
 	switch this.jkind_ {
-	case 68, 69:
+	case 69, 70:
 		return (*Geom_LineString)(unsafe.Pointer(this)).IsEquivalentClass_Geometry_impl(a0)
 	}
 	return this.IsEquivalentClass_Geometry_impl(a0)
 }
 func (this *Geom_Geometry) IsRectangle() bool {
 	switch this.jkind_ {
-	case 71:
+	case 72:
 		return (*Geom_Polygon)(unsafe.Pointer(this)).IsRectangle_impl()
 	}
 	return this.IsRectangle_impl()
 }
 func (this *Geom_Geometry) IsSimple() bool {
 	switch this.jkind_ {
-	case 70:
+	case 71:
 		return (*Geom_Point)(unsafe.Pointer(this)).IsSimple_impl()
 	}
 	return this.IsSimple_impl()
 }
 func (this *Geom_Geometry) Normalize() {
 	switch this.jkind_ {
-	case 64, 65, 66, 67:
+	case 65, 66, 67, 68:
 		(*Geom_GeometryCollection)(unsafe.Pointer(this)).Normalize_impl()
 		return
-	case 68, 69:
+	case 69, 70:
 		(*Geom_LineString)(unsafe.Pointer(this)).Normalize_impl()
 		return
-	case 70:
+	case 71:
 		(*Geom_Point)(unsafe.Pointer(this)).Normalize_impl()
 		return
-	case 71:
+	case 72:
 		(*Geom_Polygon)(unsafe.Pointer(this)).Normalize_impl()
 		return
 	}
@@ -842,42 +842,42 @@ func (this *Geom_Geometry) Normalize() {
 }
 func (this *Geom_Geometry) Reverse() *Geom_Geometry {
 	switch this.jkind_ {
-	case 64:
-		return (*Geom_GeometryCollection)(unsafe.Pointer(this)).Reverse_impl()
 	case 65:
-		return (*Geom_MultiLineString)(unsafe.Pointer(this)).Reverse_impl()
+		return (*Geom_GeometryCollection)(unsafe.Pointer(this)).Reverse_impl()
 	case 66:
-		return (*Geom_MultiPoint)(unsafe.Pointer(this)).Reverse_impl()
+		return (*Geom_MultiLineString)(unsafe.Pointer(this)).Reverse_impl()
 	case 67:
-		return (*Geom_MultiPolygon)(unsafe.Pointer(this)).Reverse_impl()
+		return (*Geom_MultiPoint)(unsafe.Pointer(this)).Reverse_impl()
 	case 68:
-		return (*Geom_LineString)(unsafe.Pointer(this)).Reverse_impl()
+		return (*Geom_MultiPolygon)(unsafe.Pointer(this)).Reverse_impl()
 	case 69:
-		return (*Geom_LinearRing)(unsafe.Pointer(this)).Reverse_impl()
+		return (*Geom_LineString)(unsafe.Pointer(this)).Reverse_impl()
 	case 70:
-		return (*Geom_Point)(unsafe.Pointer(this)).Reverse_impl()
+		return (*Geom_LinearRing)(unsafe.Pointer(this)).Reverse_impl()
 	case 71:
+		return (*Geom_Point)(unsafe.Pointer(this)).Reverse_impl()
+	case 72:
 		return (*Geom_Polygon)(unsafe.Pointer(this)).Reverse_impl()
 	}
 	return this.Reverse_impl()
 }
 func (this *Geom_Geometry) ReverseInternal() *Geom_Geometry {
 	switch this.jkind_ {
-	case 64:
-		return (*Geom_GeometryCollection)(unsafe.Pointer(this)).ReverseInternal_impl()
 	case 65:
-		return (*Geom_MultiLineString)(unsafe.Pointer(this)).ReverseInternal_impl()
+		return (*Geom_GeometryCollection)(unsafe.Pointer(this)).ReverseInternal_impl()
 	case 66:
-		return (*Geom_MultiPoint)(unsafe.Pointer(this)).ReverseInternal_impl()
+		return (*Geom_MultiLineString)(unsafe.Pointer(this)).ReverseInternal_impl()
 	case 67:
-		return (*Geom_MultiPolygon)(unsafe.Pointer(this)).ReverseInternal_impl()
+		return (*Geom_MultiPoint)(unsafe.Pointer(this)).ReverseInternal_impl()
 	case 68:
-		return (*Geom_LineString)(unsafe.Pointer(this)).ReverseInternal_impl()
+		return (*Geom_MultiPolygon)(unsafe.Pointer(this)).ReverseInternal_impl()
 	case 69:
-		return (*Geom_LinearRing)(unsafe.Pointer(this)).ReverseInternal_impl()
+		return (*Geom_LineString)(unsafe.Pointer(this)).ReverseInternal_impl()
 	case 70:
-		return (*Geom_Point)(unsafe.Pointer(this)).ReverseInternal_impl()
+		return (*Geom_LinearRing)(unsafe.Pointer(this)).ReverseInternal_impl()
 	case 71:
+		return (*Geom_Point)(unsafe.Pointer(this)).ReverseInternal_impl()
+	case 72:
 		return (*Geom_Polygon)(unsafe.Pointer(this)).ReverseInternal_impl()
 	}
 	panic(java.AbstractMethodError("org.locationtech.jts.geom.Geometry.ReverseInternal"))

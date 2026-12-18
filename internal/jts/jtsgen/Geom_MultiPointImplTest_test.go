@@ -56,7 +56,7 @@ func Geom_MultiPointImplTest_suite() junit.Test {
 	panic(java.Unsupported("runtime junit.TestSuite_new_Class"))
 }
 func (this *Geom_MultiPointImplTest) TestGetGeometryN() {
-	var m *Geom_MultiPoint = Geom_MultiPoint_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1648))))
+	var m *Geom_MultiPoint = Geom_MultiPoint_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1926))))
 	var g *Geom_Geometry = m.GetGeometryN_int_impl(int32(1))
 	junit.TestCase_assertTrue_boolean(Geom_Point_isKind((*Geom_Geometry)(unsafe.Pointer(g))))
 	var p *Geom_Point = Geom_Point_downcast((*Geom_Geometry)(unsafe.Pointer(g)))
@@ -68,7 +68,7 @@ func (this *Geom_MultiPointImplTest) TestGetGeometryN() {
 	junit.TestCase_assertEquals_double_double_double(float64(4.444), externalCoordinate.y, float64(1.0e-10))
 }
 func (this *Geom_MultiPointImplTest) TestGetEnvelope() {
-	var m *Geom_MultiPoint = Geom_MultiPoint_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1648))))
+	var m *Geom_MultiPoint = Geom_MultiPoint_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1926))))
 	var e *Geom_Envelope = m.GetEnvelopeInternal()
 	junit.TestCase_assertEquals_double_double_double(float64(1.111), e.GetMinX(), float64(1.0e-10))
 	junit.TestCase_assertEquals_double_double_double(float64(3.333), e.GetMaxX(), float64(1.0e-10))
@@ -76,13 +76,13 @@ func (this *Geom_MultiPointImplTest) TestGetEnvelope() {
 	junit.TestCase_assertEquals_double_double_double(float64(4.444), e.GetMaxY(), float64(1.0e-10))
 }
 func (this *Geom_MultiPointImplTest) TestEquals() {
-	var m1 *Geom_MultiPoint = Geom_MultiPoint_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1649))))
-	var m2 *Geom_MultiPoint = Geom_MultiPoint_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1649))))
+	var m1 *Geom_MultiPoint = Geom_MultiPoint_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1927))))
+	var m2 *Geom_MultiPoint = Geom_MultiPoint_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1927))))
 	junit.TestCase_assertTrue_boolean(m1.Equals_Geometry((*Geom_Geometry)(unsafe.Pointer(m2))))
 }
 func TestGeom_MultiPointImplTest_testEquals(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_MultiPointImplTest_new(jlit_1389)
+		tc := Geom_MultiPointImplTest_new(jlit_1640)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestEquals()
@@ -90,7 +90,7 @@ func TestGeom_MultiPointImplTest_testEquals(t *testing.T) {
 }
 func TestGeom_MultiPointImplTest_testGetEnvelope(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_MultiPointImplTest_new(jlit_1650)
+		tc := Geom_MultiPointImplTest_new(jlit_1928)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestGetEnvelope()
@@ -98,7 +98,7 @@ func TestGeom_MultiPointImplTest_testGetEnvelope(t *testing.T) {
 }
 func TestGeom_MultiPointImplTest_testGetGeometryN(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_MultiPointImplTest_new(jlit_1651)
+		tc := Geom_MultiPointImplTest_new(jlit_1929)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestGetGeometryN()

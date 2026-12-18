@@ -26,13 +26,13 @@ func Geom_LinearRing_isInstance(o any) bool {
 	return ok
 }
 func Geom_LinearRing_isKind(p *Geom_Geometry) bool {
-	return p != nil && p.jkind_ >= 69 && p.jkind_ <= 69
+	return p != nil && p.jkind_ >= 70 && p.jkind_ <= 70
 }
 func Geom_LinearRing_downcast(p *Geom_Geometry) *Geom_LinearRing {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 69 || p.jkind_ > 69 {
+	if p.jkind_ < 70 || p.jkind_ > 70 {
 		panic(java.ClassCastError(Geom_Geometry_toAny(p), "org.locationtech.jts.geom.LinearRing"))
 	}
 	return (*Geom_LinearRing)(unsafe.Pointer(p))
@@ -43,7 +43,7 @@ const Geom_LinearRing_serialVersionUID int64 = int64(-4261142084085851829)
 
 func Geom_LinearRing_new_CoordinateArr_PrecisionModel_int(points []*Geom_Coordinate, precisionModel *Geom_PrecisionModel, SRID int32) *Geom_LinearRing {
 	this := &Geom_LinearRing{}
-	this.jkind_ = 69
+	this.jkind_ = 70
 	this.Geom_LinearRing_init_CoordinateArr_PrecisionModel_int(points, precisionModel, SRID)
 	return this
 }
@@ -53,7 +53,7 @@ func (this *Geom_LinearRing) Geom_LinearRing_init_CoordinateArr_PrecisionModel_i
 }
 func Geom_LinearRing_new_CoordinateArr_GeometryFactory(points []*Geom_Coordinate, factory *Geom_GeometryFactory) *Geom_LinearRing {
 	this := &Geom_LinearRing{}
-	this.jkind_ = 69
+	this.jkind_ = 70
 	this.Geom_LinearRing_init_CoordinateArr_GeometryFactory(points, factory)
 	return this
 }
@@ -62,7 +62,7 @@ func (this *Geom_LinearRing) Geom_LinearRing_init_CoordinateArr_GeometryFactory(
 }
 func Geom_LinearRing_new_CoordinateSequence_GeometryFactory(points Geom_CoordinateSequence, factory *Geom_GeometryFactory) *Geom_LinearRing {
 	this := &Geom_LinearRing{}
-	this.jkind_ = 69
+	this.jkind_ = 70
 	this.Geom_LinearRing_init_CoordinateSequence_GeometryFactory(points, factory)
 	return this
 }
@@ -72,10 +72,10 @@ func (this *Geom_LinearRing) Geom_LinearRing_init_CoordinateSequence_GeometryFac
 }
 func (this *Geom_LinearRing) validateConstruction() {
 	if (!this.IsEmpty_impl()) && (!this.Geom_LineString.IsClosed_impl()) {
-		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_81)))
+		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_89)))
 	}
 	if (this.GetCoordinateSequence().Size() >= int32(1)) && (this.GetCoordinateSequence().Size() < int32(3)) {
-		panic(java.Ref(java.IllegalArgumentException_new_String(java.Concat(jlit_82, java.StrOfInt(int32(this.GetCoordinateSequence().Size())), jlit_80, java.StrOfInt(int32(int32(3))), jlit_40))))
+		panic(java.Ref(java.IllegalArgumentException_new_String(java.Concat(jlit_90, java.StrOfInt(int32(this.GetCoordinateSequence().Size())), jlit_88, java.StrOfInt(int32(int32(3))), jlit_48))))
 	}
 }
 func (this *Geom_LinearRing) GetBoundaryDimension_impl() int32 {
@@ -88,7 +88,7 @@ func (this *Geom_LinearRing) IsClosed_impl() bool {
 	return this.Geom_LineString.IsClosed_impl()
 }
 func (this *Geom_LinearRing) GetGeometryType_impl() *java.String {
-	return jlit_62
+	return jlit_70
 }
 func (this *Geom_LinearRing) GetTypeCode_impl() int32 {
 	return int32(3)

@@ -37,13 +37,13 @@ func Geomgraph_EdgeRing_isInstance(o any) bool {
 	return ok
 }
 func Geomgraph_EdgeRing_isKind(p *Geomgraph_EdgeRing) bool {
-	return p != nil && p.jkind_ >= 97 && p.jkind_ <= 99
+	return p != nil && p.jkind_ >= 98 && p.jkind_ <= 102
 }
 func Geomgraph_EdgeRing_downcast(p *Geomgraph_EdgeRing) *Geomgraph_EdgeRing {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 97 || p.jkind_ > 99 {
+	if p.jkind_ < 98 || p.jkind_ > 102 {
 		panic(java.ClassCastError(Geomgraph_EdgeRing_toAny(p), "org.locationtech.jts.geomgraph.EdgeRing"))
 	}
 	return (*Geomgraph_EdgeRing)(unsafe.Pointer(p))
@@ -54,9 +54,13 @@ func Geomgraph_EdgeRing_toAny(p *Geomgraph_EdgeRing) any {
 		return nil
 	}
 	switch p.jkind_ {
-	case 98:
-		return (*OperationOverlay_MaximalEdgeRing)(unsafe.Pointer(p))
 	case 99:
+		return (*OperationBuffer_MaximalEdgeRing)(unsafe.Pointer(p))
+	case 100:
+		return (*OperationBuffer_MinimalEdgeRing)(unsafe.Pointer(p))
+	case 101:
+		return (*OperationOverlay_MaximalEdgeRing)(unsafe.Pointer(p))
+	case 102:
 		return (*OperationOverlay_MinimalEdgeRing)(unsafe.Pointer(p))
 	}
 	panic("jts: bad kind")
@@ -136,10 +140,10 @@ func (this *Geomgraph_EdgeRing) ComputePoints_DirectedEdge(start *Geomgraph_Dire
 	var isFirstEdge bool = true
 	for jfirst := true; jfirst || (unsafe.Pointer(de) != unsafe.Pointer(this.startDe)); jfirst = false {
 		if de == nil {
-			panic(java.Ref(Geom_TopologyException_new_String(jlit_147)))
+			panic(java.Ref(Geom_TopologyException_new_String(jlit_156)))
 		}
 		if unsafe.Pointer(de.GetEdgeRing()) == unsafe.Pointer(this) {
-			panic(java.Ref(Geom_TopologyException_new_String(java.Concat(jlit_148, java.StrOfObject(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(de.GetCoordinate()))))))))
+			panic(java.Ref(Geom_TopologyException_new_String(java.Concat(jlit_157, java.StrOfObject(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(de.GetCoordinate()))))))))
 		}
 		this.edges.Add_Object(Geomgraph_EdgeEnd_toAny((*Geomgraph_EdgeEnd)(unsafe.Pointer(de))))
 		var label *Geomgraph_Label = de.GetLabel_impl()
@@ -239,19 +243,29 @@ func (this *Geomgraph_EdgeRing) ContainsPoint_Coordinate(p *Geom_Coordinate) boo
 }
 func (this *Geomgraph_EdgeRing) GetNext_DirectedEdge(a0 *Geomgraph_DirectedEdge) *Geomgraph_DirectedEdge {
 	switch this.jkind_ {
-	case 98:
-		return (*OperationOverlay_MaximalEdgeRing)(unsafe.Pointer(this)).GetNext_DirectedEdge_impl(a0)
 	case 99:
+		return (*OperationBuffer_MaximalEdgeRing)(unsafe.Pointer(this)).GetNext_DirectedEdge_impl(a0)
+	case 100:
+		return (*OperationBuffer_MinimalEdgeRing)(unsafe.Pointer(this)).GetNext_DirectedEdge_impl(a0)
+	case 101:
+		return (*OperationOverlay_MaximalEdgeRing)(unsafe.Pointer(this)).GetNext_DirectedEdge_impl(a0)
+	case 102:
 		return (*OperationOverlay_MinimalEdgeRing)(unsafe.Pointer(this)).GetNext_DirectedEdge_impl(a0)
 	}
 	panic(java.AbstractMethodError("org.locationtech.jts.geomgraph.EdgeRing.GetNext_DirectedEdge"))
 }
 func (this *Geomgraph_EdgeRing) SetEdgeRing_DirectedEdge_EdgeRing(a0 *Geomgraph_DirectedEdge, a1 *Geomgraph_EdgeRing) {
 	switch this.jkind_ {
-	case 98:
+	case 99:
+		(*OperationBuffer_MaximalEdgeRing)(unsafe.Pointer(this)).SetEdgeRing_DirectedEdge_EdgeRing_impl(a0, a1)
+		return
+	case 100:
+		(*OperationBuffer_MinimalEdgeRing)(unsafe.Pointer(this)).SetEdgeRing_DirectedEdge_EdgeRing_impl(a0, a1)
+		return
+	case 101:
 		(*OperationOverlay_MaximalEdgeRing)(unsafe.Pointer(this)).SetEdgeRing_DirectedEdge_EdgeRing_impl(a0, a1)
 		return
-	case 99:
+	case 102:
 		(*OperationOverlay_MinimalEdgeRing)(unsafe.Pointer(this)).SetEdgeRing_DirectedEdge_EdgeRing_impl(a0, a1)
 		return
 	}

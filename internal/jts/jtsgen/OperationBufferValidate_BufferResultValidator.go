@@ -113,20 +113,20 @@ func (this *OperationBufferValidate_BufferResultValidator) report_String(checkNa
 	if !OperationBufferValidate_BufferResultValidator_VERBOSE {
 		return
 	}
-	Util_Debug_println(java.Ref(java.Concat(jlit_274, checkName, jlit_131, (func() *java.String {
+	Util_Debug_println(java.Ref(java.Concat(jlit_288, checkName, jlit_139, (func() *java.String {
 		if this.isValid {
-			return jlit_275
+			return jlit_289
 		}
-		return jlit_276
+		return jlit_290
 	}()))))
 }
 func (this *OperationBufferValidate_BufferResultValidator) checkPolygonal() {
 	if !(Geom_Polygon_isKind((*Geom_Geometry)(unsafe.Pointer(this.result))) || Geom_MultiPolygon_isKind((*Geom_Geometry)(unsafe.Pointer(this.result)))) {
 		this.isValid = false
 	}
-	this.errorMsg = jlit_277
+	this.errorMsg = jlit_291
 	this.errorIndicator = this.result
-	this.report_String(jlit_278)
+	this.report_String(jlit_292)
 }
 func (this *OperationBufferValidate_BufferResultValidator) checkExpectedEmpty() {
 	if this.input.GetDimension() >= int32(2) {
@@ -137,10 +137,10 @@ func (this *OperationBufferValidate_BufferResultValidator) checkExpectedEmpty() 
 	}
 	if !this.result.IsEmpty() {
 		this.isValid = false
-		this.errorMsg = jlit_279
+		this.errorMsg = jlit_293
 		this.errorIndicator = this.result
 	}
-	this.report_String(jlit_280)
+	this.report_String(jlit_294)
 }
 func (this *OperationBufferValidate_BufferResultValidator) checkEnvelope() {
 	if this.distance < float64(0.0) {
@@ -156,25 +156,25 @@ func (this *OperationBufferValidate_BufferResultValidator) checkEnvelope() {
 	bufEnv.ExpandBy_double(padding)
 	if !bufEnv.Contains_Envelope(expectedEnv) {
 		this.isValid = false
-		this.errorMsg = jlit_281
+		this.errorMsg = jlit_295
 		this.errorIndicator = this.input.GetFactory().ToGeometry_Envelope(bufEnv)
 	}
-	this.report_String(jlit_282)
+	this.report_String(jlit_296)
 }
 func (this *OperationBufferValidate_BufferResultValidator) checkArea() {
 	var inputArea float64 = this.input.GetArea()
 	var resultArea float64 = this.result.GetArea()
 	if (this.distance > float64(0.0)) && (inputArea > resultArea) {
 		this.isValid = false
-		this.errorMsg = jlit_283
+		this.errorMsg = jlit_297
 		this.errorIndicator = this.result
 	}
 	if (this.distance < float64(0.0)) && (inputArea < resultArea) {
 		this.isValid = false
-		this.errorMsg = jlit_284
+		this.errorMsg = jlit_298
 		this.errorIndicator = this.result
 	}
-	this.report_String(jlit_285)
+	this.report_String(jlit_299)
 }
 func (this *OperationBufferValidate_BufferResultValidator) checkDistance() {
 	var distValid *OperationBufferValidate_BufferDistanceValidator = OperationBufferValidate_BufferDistanceValidator_new(this.input, this.distance, this.result)
@@ -184,5 +184,5 @@ func (this *OperationBufferValidate_BufferResultValidator) checkDistance() {
 		this.errorLocation = distValid.GetErrorLocation()
 		this.errorIndicator = distValid.GetErrorIndicator()
 	}
-	this.report_String(jlit_286)
+	this.report_String(jlit_300)
 }

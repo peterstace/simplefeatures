@@ -92,12 +92,6 @@ func (this *Edgegraph_HalfEdge) Orig() *Geom_Coordinate {
 func (this *Edgegraph_HalfEdge) Dest() *Geom_Coordinate {
 	return this.sym.orig
 }
-func (this *Edgegraph_HalfEdge) DirectionX() float64 {
-	return (this.DirectionPt().GetX() - this.orig.GetX())
-}
-func (this *Edgegraph_HalfEdge) DirectionY() float64 {
-	return (this.DirectionPt().GetY() - this.orig.GetY())
-}
 func (this *Edgegraph_HalfEdge) DirectionPt_impl() *Geom_Coordinate {
 	return this.Dest()
 }
@@ -203,15 +197,11 @@ func (this *Edgegraph_HalfEdge) CompareTo_Object(obj any) int32 {
 	return comp
 }
 func (this *Edgegraph_HalfEdge) CompareAngularDirection_HalfEdge(e *Edgegraph_HalfEdge) int32 {
-	var dx float64 = this.DirectionX()
-	var dy float64 = this.DirectionY()
-	var dx2 float64 = e.DirectionX()
-	var dy2 float64 = e.DirectionY()
-	if (dx == dx2) && (dy == dy2) {
+	if this.DirectionPt().Equals2D_Coordinate(e.DirectionPt()) {
 		return int32(0)
 	}
-	var quadrant int32 = Geom_Quadrant_quadrant_double_double(dx, dy)
-	var quadrant2 int32 = Geom_Quadrant_quadrant_double_double(dx2, dy2)
+	var quadrant int32 = Geom_Quadrant_quadrant_Coordinate_Coordinate(this.Orig(), this.DirectionPt())
+	var quadrant2 int32 = Geom_Quadrant_quadrant_Coordinate_Coordinate(e.Orig(), e.DirectionPt())
 	if quadrant > quadrant2 {
 		return int32(1)
 	}
@@ -223,18 +213,18 @@ func (this *Edgegraph_HalfEdge) CompareAngularDirection_HalfEdge(e *Edgegraph_Ha
 	return Algorithm_Orientation_index(e.orig, dir2, dir1)
 }
 func (this *Edgegraph_HalfEdge) ToString_impl() *java.String {
-	return java.Concat(jlit_38, java.StrOfDouble(this.orig.x), jlit_2, java.StrOfDouble(this.orig.y), jlit_39, java.StrOfDouble(this.sym.orig.x), jlit_2, java.StrOfDouble(this.sym.orig.y), jlit_40)
+	return java.Concat(jlit_46, java.StrOfDouble(this.orig.x), jlit_2, java.StrOfDouble(this.orig.y), jlit_47, java.StrOfDouble(this.sym.orig.x), jlit_2, java.StrOfDouble(this.sym.orig.y), jlit_48)
 }
 func (this *Edgegraph_HalfEdge) ToStringNode() *java.String {
 	var orig *Geom_Coordinate = this.Orig()
 	var dest *Geom_Coordinate = this.Dest()
 	_ = dest
 	var sb *java.StringBuilder = java.StringBuilder_new()
-	sb.Append_String(java.Concat(jlit_41, Io_WKTWriter_format_Coordinate(orig), jlit_42))
+	sb.Append_String(java.Concat(jlit_49, Io_WKTWriter_format_Coordinate(orig), jlit_50))
 	var e *Edgegraph_HalfEdge = this
 	for jfirst := true; jfirst || (unsafe.Pointer(e) != unsafe.Pointer(this)); jfirst = false {
-		sb.Append_String(java.Concat(jlit_43, java.StrOfObject(Edgegraph_HalfEdge_toAny((*Edgegraph_HalfEdge)(unsafe.Pointer(e))))))
-		sb.Append_String(jlit_44)
+		sb.Append_String(java.Concat(jlit_51, java.StrOfObject(Edgegraph_HalfEdge_toAny((*Edgegraph_HalfEdge)(unsafe.Pointer(e))))))
+		sb.Append_String(jlit_52)
 		e = e.ONext()
 	}
 	return sb.ToString()

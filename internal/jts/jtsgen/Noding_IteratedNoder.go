@@ -68,7 +68,7 @@ func (this *Noding_IteratedNoder) ComputeNodes_Collection(segStrings java.Collec
 		nodingIterationCount++
 		var nodesCreated int32 = numInteriorIntersections[int32(0)]
 		if ((lastNodesCreated > int32(0)) && (nodesCreated >= lastNodesCreated)) && (nodingIterationCount > this.maxIter) {
-			panic(java.Ref(Geom_TopologyException_new_String(java.Concat(jlit_249, java.StrOfInt(int32(nodingIterationCount)), jlit_250))))
+			panic(java.Ref(Geom_TopologyException_new_String(java.Concat(jlit_262, java.StrOfInt(int32(nodingIterationCount)), jlit_263))))
 		}
 		lastNodesCreated = nodesCreated
 	}

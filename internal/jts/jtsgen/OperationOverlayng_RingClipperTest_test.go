@@ -40,20 +40,20 @@ func OperationOverlayng_RingClipperTest_isInstance(o any) bool {
 	return ok
 }
 func OperationOverlayng_RingClipperTest_isKind(p *Testjts_GeometryTestCase) bool {
-	return p != nil && p.jkind_ >= 273 && p.jkind_ <= 273
+	return p != nil && p.jkind_ >= 285 && p.jkind_ <= 285
 }
 func OperationOverlayng_RingClipperTest_downcast(p *Testjts_GeometryTestCase) *OperationOverlayng_RingClipperTest {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 273 || p.jkind_ > 273 {
+	if p.jkind_ < 285 || p.jkind_ > 285 {
 		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.overlayng.RingClipperTest"))
 	}
 	return (*OperationOverlayng_RingClipperTest)(unsafe.Pointer(p))
 }
 func OperationOverlayng_RingClipperTest_new(name *java.String) *OperationOverlayng_RingClipperTest {
 	this := &OperationOverlayng_RingClipperTest{}
-	this.jkind_ = 273
+	this.jkind_ = 285
 	this.JSetSelf(this)
 	this.OperationOverlayng_RingClipperTest_init(name)
 	return this
@@ -62,28 +62,28 @@ func (this *OperationOverlayng_RingClipperTest) OperationOverlayng_RingClipperTe
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *OperationOverlayng_RingClipperTest) TestEmptyEnv() {
-	this.checkClip_String_Envelope_String(jlit_3853, Geom_Envelope_new(), jlit_1038)
+	this.checkClip_String_Envelope_String(jlit_4237, Geom_Envelope_new(), jlit_896)
 }
 func (this *OperationOverlayng_RingClipperTest) TestPointEnv() {
-	this.checkClip_String_Envelope_String(jlit_3853, Geom_Envelope_new_double_double_double_double(float64(int32(10)), float64(int32(10)), float64(int32(10)), float64(int32(10))), jlit_1038)
+	this.checkClip_String_Envelope_String(jlit_4237, Geom_Envelope_new_double_double_double_double(float64(int32(10)), float64(int32(10)), float64(int32(10)), float64(int32(10))), jlit_896)
 }
 func (this *OperationOverlayng_RingClipperTest) TestClipCompletely() {
-	this.checkClip_String_Envelope_String(jlit_3853, Geom_Envelope_new_double_double_double_double(float64(int32(10)), float64(int32(20)), float64(int32(10)), float64(int32(20))), jlit_3854)
+	this.checkClip_String_Envelope_String(jlit_4237, Geom_Envelope_new_double_double_double_double(float64(int32(10)), float64(int32(20)), float64(int32(10)), float64(int32(20))), jlit_4238)
 }
 func (this *OperationOverlayng_RingClipperTest) TestInside() {
-	this.checkClip_String_Envelope_String(jlit_3855, Geom_Envelope_new_double_double_double_double(float64(int32(10)), float64(int32(20)), float64(int32(10)), float64(int32(20))), jlit_3856)
+	this.checkClip_String_Envelope_String(jlit_4239, Geom_Envelope_new_double_double_double_double(float64(int32(10)), float64(int32(20)), float64(int32(10)), float64(int32(20))), jlit_4240)
 }
 func (this *OperationOverlayng_RingClipperTest) TestStarClipped() {
-	this.checkClip_String_Envelope_String(jlit_3857, Geom_Envelope_new_double_double_double_double(float64(int32(10)), float64(int32(20)), float64(int32(10)), float64(int32(20))), jlit_3858)
+	this.checkClip_String_Envelope_String(jlit_4241, Geom_Envelope_new_double_double_double_double(float64(int32(10)), float64(int32(20)), float64(int32(10)), float64(int32(20))), jlit_4242)
 }
 func (this *OperationOverlayng_RingClipperTest) TestWrapPartial() {
-	this.checkClip_String_Envelope_String(jlit_3859, Geom_Envelope_new_double_double_double_double(float64(int32(50)), float64(int32(100)), float64(int32(50)), float64(int32(100))), jlit_3860)
+	this.checkClip_String_Envelope_String(jlit_4243, Geom_Envelope_new_double_double_double_double(float64(int32(50)), float64(int32(100)), float64(int32(50)), float64(int32(100))), jlit_4244)
 }
 func (this *OperationOverlayng_RingClipperTest) TestWrapAllSides() {
-	this.checkClip_String_Envelope_String(jlit_3861, Geom_Envelope_new_double_double_double_double(float64(int32(50)), float64(int32(100)), float64(int32(50)), float64(int32(100))), jlit_3862)
+	this.checkClip_String_Envelope_String(jlit_4245, Geom_Envelope_new_double_double_double_double(float64(int32(50)), float64(int32(100)), float64(int32(50)), float64(int32(100))), jlit_4246)
 }
 func (this *OperationOverlayng_RingClipperTest) TestWrapOverlap() {
-	this.checkClip_String_Envelope_String(jlit_3863, Geom_Envelope_new_double_double_double_double(float64(int32(50)), float64(int32(100)), float64(int32(50)), float64(int32(100))), jlit_3864)
+	this.checkClip_String_Envelope_String(jlit_4247, Geom_Envelope_new_double_double_double_double(float64(int32(50)), float64(int32(100)), float64(int32(50)), float64(int32(100))), jlit_4248)
 }
 func (this *OperationOverlayng_RingClipperTest) checkClip_String_String_String(wkt *java.String, wktBox *java.String, wktExpected *java.String) {
 	var box *Geom_Geometry = this.Read_String(wktBox)
@@ -100,7 +100,7 @@ func (this *OperationOverlayng_RingClipperTest) checkClip_String_Envelope_String
 }
 func TestOperationOverlayng_RingClipperTest_testClipCompletely(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_RingClipperTest_new(jlit_3865)
+		tc := OperationOverlayng_RingClipperTest_new(jlit_4249)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestClipCompletely()
@@ -108,7 +108,7 @@ func TestOperationOverlayng_RingClipperTest_testClipCompletely(t *testing.T) {
 }
 func TestOperationOverlayng_RingClipperTest_testEmptyEnv(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_RingClipperTest_new(jlit_3360)
+		tc := OperationOverlayng_RingClipperTest_new(jlit_3743)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestEmptyEnv()
@@ -116,7 +116,7 @@ func TestOperationOverlayng_RingClipperTest_testEmptyEnv(t *testing.T) {
 }
 func TestOperationOverlayng_RingClipperTest_testInside(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_RingClipperTest_new(jlit_3866)
+		tc := OperationOverlayng_RingClipperTest_new(jlit_4250)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestInside()
@@ -124,7 +124,7 @@ func TestOperationOverlayng_RingClipperTest_testInside(t *testing.T) {
 }
 func TestOperationOverlayng_RingClipperTest_testPointEnv(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_RingClipperTest_new(jlit_3364)
+		tc := OperationOverlayng_RingClipperTest_new(jlit_3747)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPointEnv()
@@ -132,7 +132,7 @@ func TestOperationOverlayng_RingClipperTest_testPointEnv(t *testing.T) {
 }
 func TestOperationOverlayng_RingClipperTest_testStarClipped(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_RingClipperTest_new(jlit_3867)
+		tc := OperationOverlayng_RingClipperTest_new(jlit_4251)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestStarClipped()
@@ -140,7 +140,7 @@ func TestOperationOverlayng_RingClipperTest_testStarClipped(t *testing.T) {
 }
 func TestOperationOverlayng_RingClipperTest_testWrapAllSides(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_RingClipperTest_new(jlit_3868)
+		tc := OperationOverlayng_RingClipperTest_new(jlit_4252)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestWrapAllSides()
@@ -148,7 +148,7 @@ func TestOperationOverlayng_RingClipperTest_testWrapAllSides(t *testing.T) {
 }
 func TestOperationOverlayng_RingClipperTest_testWrapOverlap(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_RingClipperTest_new(jlit_3869)
+		tc := OperationOverlayng_RingClipperTest_new(jlit_4253)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestWrapOverlap()
@@ -156,7 +156,7 @@ func TestOperationOverlayng_RingClipperTest_testWrapOverlap(t *testing.T) {
 }
 func TestOperationOverlayng_RingClipperTest_testWrapPartial(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_RingClipperTest_new(jlit_3870)
+		tc := OperationOverlayng_RingClipperTest_new(jlit_4254)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestWrapPartial()

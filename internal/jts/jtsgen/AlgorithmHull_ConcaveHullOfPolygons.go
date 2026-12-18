@@ -65,7 +65,7 @@ func (this *AlgorithmHull_ConcaveHullOfPolygons) AlgorithmHull_ConcaveHullOfPoly
 	this.borderEdgeMap = java.AnyTo[java.Map](java.Ref(java.HashMap_new()))
 
 	if !(Geom_Polygon_isKind((*Geom_Geometry)(unsafe.Pointer(polygons))) || Geom_MultiPolygon_isKind((*Geom_Geometry)(unsafe.Pointer(polygons)))) {
-		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_31)))
+		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_35)))
 	}
 	this.inputPolygons = polygons
 	this.geomFactory = this.inputPolygons.GetFactory()
@@ -132,6 +132,15 @@ func AlgorithmHull_ConcaveHullOfPolygons_computeTargetEdgeLength(triList java.Li
 	}
 	return (float64(edgeLengthRatio*(maxEdgeLen-minEdgeLen)) + minEdgeLen)
 }
+func AlgorithmHull_ConcaveHullOfPolygons_createFrame(polygonsEnv *Geom_Envelope, polygonRings []*Geom_LinearRing, geomFactory *Geom_GeometryFactory) *Geom_Polygon {
+	var diam float64 = polygonsEnv.GetDiameter()
+	var envFrame *Geom_Envelope = polygonsEnv.Copy()
+	envFrame.ExpandBy_double(float64(float64(int32(4)) * diam))
+	var frameOuter *Geom_Polygon = Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(geomFactory.ToGeometry_Envelope(envFrame))))
+	var shell *Geom_LinearRing = Geom_LinearRing_downcast((*Geom_Geometry)(unsafe.Pointer(frameOuter.GetExteriorRing().Copy())))
+	var frame *Geom_Polygon = geomFactory.CreatePolygon_LinearRing_LinearRingArr(shell, polygonRings)
+	return frame
+}
 func AlgorithmHull_ConcaveHullOfPolygons_isFrameTri(tri *TriangulateTri_Tri, frameCorners []*Geom_Coordinate) bool {
 	var index int32 = AlgorithmHull_ConcaveHullOfPolygons_vertexIndex(tri, frameCorners)
 	var isFrameTri bool = (index >= int32(0))
@@ -175,36 +184,16 @@ func AlgorithmHull_ConcaveHullOfPolygons_envelope(tri *TriangulateTri_Tri) *Geom
 	env.ExpandToInclude_Coordinate(tri.GetCoordinate_int(int32(2)))
 	return env
 }
-func AlgorithmHull_ConcaveHullOfPolygons_createFrame(polygonsEnv *Geom_Envelope, polygonRings []*Geom_LinearRing, geomFactory *Geom_GeometryFactory) *Geom_Polygon {
-	var diam float64 = polygonsEnv.GetDiameter()
-	var envFrame *Geom_Envelope = polygonsEnv.Copy()
-	envFrame.ExpandBy_double(float64(float64(int32(4)) * diam))
-	var frameOuter *Geom_Polygon = Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(geomFactory.ToGeometry_Envelope(envFrame))))
-	var shell *Geom_LinearRing = Geom_LinearRing_downcast((*Geom_Geometry)(unsafe.Pointer(frameOuter.GetExteriorRing().Copy())))
-	var frame *Geom_Polygon = geomFactory.CreatePolygon_LinearRing_LinearRingArr(shell, polygonRings)
-	return frame
-}
-func AlgorithmHull_ConcaveHullOfPolygons_extractShellRings(polygons *Geom_Geometry) []*Geom_LinearRing {
-	var rings []*Geom_LinearRing = make([]*Geom_LinearRing, polygons.GetNumGeometries())
-	{
-		var i int32 = int32(0)
-		for ; i < polygons.GetNumGeometries(); i++ {
-			var consPoly *Geom_Polygon = Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(polygons.GetGeometryN_int(i))))
-			rings[i] = Geom_LinearRing_downcast((*Geom_Geometry)(unsafe.Pointer(consPoly.GetExteriorRing().Copy())))
-		}
-	}
-	return rings
-}
 func (this *AlgorithmHull_ConcaveHullOfPolygons) SetMaximumEdgeLength_double(edgeLength float64) {
 	if edgeLength < float64(int32(0)) {
-		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_29)))
+		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_33)))
 	}
 	this.maxEdgeLength = edgeLength
 	this.maxEdgeLengthRatio = float64(int32(-1))
 }
 func (this *AlgorithmHull_ConcaveHullOfPolygons) SetMaximumEdgeLengthRatio_double(edgeLengthRatio float64) {
 	if (edgeLengthRatio < float64(int32(0))) || (edgeLengthRatio > float64(int32(1))) {
-		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_30)))
+		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_34)))
 	}
 	this.maxEdgeLengthRatio = edgeLengthRatio
 }
@@ -235,7 +224,7 @@ func (this *AlgorithmHull_ConcaveHullOfPolygons) createEmptyHull() *Geom_Geometr
 	return (*Geom_Geometry)(unsafe.Pointer(this.geomFactory.CreatePolygon()))
 }
 func (this *AlgorithmHull_ConcaveHullOfPolygons) buildHullTris() {
-	this.polygonRings = AlgorithmHull_ConcaveHullOfPolygons_extractShellRings(this.inputPolygons)
+	this.polygonRings = AlgorithmHull_OuterShellsExtracter_extractShells(this.inputPolygons)
 	var frame *Geom_Polygon = AlgorithmHull_ConcaveHullOfPolygons_createFrame(this.inputPolygons.GetEnvelopeInternal(), this.polygonRings, this.geomFactory)
 	var cdt *TriangulatePolygon_ConstrainedDelaunayTriangulator = TriangulatePolygon_ConstrainedDelaunayTriangulator_new((*Geom_Geometry)(unsafe.Pointer(frame)))
 	var tris java.List = cdt.GetTriangles()

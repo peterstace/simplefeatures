@@ -118,7 +118,7 @@ func Algorithm_LineIntersector_computeEdgeDistance(p *Geom_Coordinate, p0 *Geom_
 func Algorithm_LineIntersector_nonRobustComputeEdgeDistance(p *Geom_Coordinate, p1 *Geom_Coordinate, p2 *Geom_Coordinate) float64 {
 	var dx float64 = (p.x - p1.x)
 	var dy float64 = (p.y - p1.y)
-	var dist float64 = java.Math_hypot(dx, dy)
+	var dist float64 = Math_MathUtil_hypot(dx, dy)
 	Util_Assert_isTrue_boolean_String((!((dist == float64(0.0)) && (!p.Equals_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(p1))))))), jlit_12)
 	return dist
 }

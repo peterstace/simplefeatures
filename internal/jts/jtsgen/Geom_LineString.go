@@ -27,13 +27,13 @@ func Geom_LineString_isInstance(o any) bool {
 	return ok
 }
 func Geom_LineString_isKind(p *Geom_Geometry) bool {
-	return p != nil && p.jkind_ >= 68 && p.jkind_ <= 69
+	return p != nil && p.jkind_ >= 69 && p.jkind_ <= 70
 }
 func Geom_LineString_downcast(p *Geom_Geometry) *Geom_LineString {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 68 || p.jkind_ > 69 {
+	if p.jkind_ < 69 || p.jkind_ > 70 {
 		panic(java.ClassCastError(Geom_Geometry_toAny(p), "org.locationtech.jts.geom.LineString"))
 	}
 	return (*Geom_LineString)(unsafe.Pointer(p))
@@ -44,7 +44,7 @@ const Geom_LineString_MINIMUM_VALID_SIZE int32 = int32(2)
 
 func Geom_LineString_new_CoordinateArr_PrecisionModel_int(points []*Geom_Coordinate, precisionModel *Geom_PrecisionModel, SRID int32) *Geom_LineString {
 	this := &Geom_LineString{}
-	this.jkind_ = 68
+	this.jkind_ = 69
 	this.Geom_LineString_init_CoordinateArr_PrecisionModel_int(points, precisionModel, SRID)
 	return this
 }
@@ -54,7 +54,7 @@ func (this *Geom_LineString) Geom_LineString_init_CoordinateArr_PrecisionModel_i
 }
 func Geom_LineString_new_CoordinateSequence_GeometryFactory(points Geom_CoordinateSequence, factory *Geom_GeometryFactory) *Geom_LineString {
 	this := &Geom_LineString{}
-	this.jkind_ = 68
+	this.jkind_ = 69
 	this.Geom_LineString_init_CoordinateSequence_GeometryFactory(points, factory)
 	return this
 }
@@ -67,7 +67,7 @@ func (this *Geom_LineString) init_CoordinateSequence(points Geom_CoordinateSeque
 		points = this.GetFactory().GetCoordinateSequenceFactory().Create_CoordinateArr([]*Geom_Coordinate{})
 	}
 	if (points.Size() > int32(0)) && (points.Size() < int32(2)) {
-		panic(java.Ref(java.IllegalArgumentException_new_String(java.Concat(jlit_79, java.StrOfInt(int32(points.Size())), jlit_80, java.StrOfInt(int32(int32(2))), jlit_40))))
+		panic(java.Ref(java.IllegalArgumentException_new_String(java.Concat(jlit_87, java.StrOfInt(int32(points.Size())), jlit_88, java.StrOfInt(int32(int32(2))), jlit_48))))
 	}
 	this.points = points
 }
@@ -126,7 +126,7 @@ func (this *Geom_LineString) IsRing() bool {
 	return (this.IsClosed() && this.IsSimple_impl())
 }
 func (this *Geom_LineString) GetGeometryType_impl() *java.String {
-	return jlit_61
+	return jlit_69
 }
 func (this *Geom_LineString) GetLength_impl() float64 {
 	return Algorithm_Length_ofLine(this.points)
@@ -262,7 +262,7 @@ func (this *Geom_LineString) GetTypeCode_impl() int32 {
 }
 func (this *Geom_LineString) IsClosed() bool {
 	switch this.jkind_ {
-	case 69:
+	case 70:
 		return (*Geom_LinearRing)(unsafe.Pointer(this)).IsClosed_impl()
 	}
 	return this.IsClosed_impl()

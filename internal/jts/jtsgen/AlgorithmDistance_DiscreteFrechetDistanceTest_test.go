@@ -40,13 +40,13 @@ func AlgorithmDistance_DiscreteFrechetDistanceTest_isInstance(o any) bool {
 	return ok
 }
 func AlgorithmDistance_DiscreteFrechetDistanceTest_isKind(p *Testjts_GeometryTestCase) bool {
-	return p != nil && p.jkind_ >= 186 && p.jkind_ <= 186
+	return p != nil && p.jkind_ >= 192 && p.jkind_ <= 192
 }
 func AlgorithmDistance_DiscreteFrechetDistanceTest_downcast(p *Testjts_GeometryTestCase) *AlgorithmDistance_DiscreteFrechetDistanceTest {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 186 || p.jkind_ > 186 {
+	if p.jkind_ < 192 || p.jkind_ > 192 {
 		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.algorithm.distance.DiscreteFrechetDistanceTest"))
 	}
 	return (*AlgorithmDistance_DiscreteFrechetDistanceTest)(unsafe.Pointer(p))
@@ -56,7 +56,7 @@ const AlgorithmDistance_DiscreteFrechetDistanceTest_TOLERANCE float64 = float64(
 
 func AlgorithmDistance_DiscreteFrechetDistanceTest_new(name *java.String) *AlgorithmDistance_DiscreteFrechetDistanceTest {
 	this := &AlgorithmDistance_DiscreteFrechetDistanceTest{}
-	this.jkind_ = 186
+	this.jkind_ = 192
 	this.JSetSelf(this)
 	this.AlgorithmDistance_DiscreteFrechetDistanceTest_init(name)
 	return this
@@ -65,28 +65,28 @@ func (this *AlgorithmDistance_DiscreteFrechetDistanceTest) AlgorithmDistance_Dis
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *AlgorithmDistance_DiscreteFrechetDistanceTest) TestLineSegments() {
-	this.runTest_String_String_double(jlit_854, jlit_855, float64(1.2))
+	this.runTest_String_String_double(jlit_1018, jlit_1019, float64(1.2))
 }
 func (this *AlgorithmDistance_DiscreteFrechetDistanceTest) TestOrientation() {
-	this.runTest_String_String_double(jlit_856, jlit_857, float64(2.23606797749979))
+	this.runTest_String_String_double(jlit_1020, jlit_1021, float64(2.23606797749979))
 }
 func (this *AlgorithmDistance_DiscreteFrechetDistanceTest) TestFromDHD() {
-	this.runTest_String_String_double(jlit_858, jlit_859, float64(191.049731745428))
+	this.runTest_String_String_double(jlit_1022, jlit_1023, float64(191.049731745428))
 }
 func (this *AlgorithmDistance_DiscreteFrechetDistanceTest) TestDevogeleEtAlPaper() {
-	this.runTest_String_String_double(jlit_860, jlit_861, float64(1.697056))
+	this.runTest_String_String_double(jlit_1024, jlit_1025, float64(1.697056))
 }
 func (this *AlgorithmDistance_DiscreteFrechetDistanceTest) TestLongEifelWalk() {
-	this.runTest_String_String_double(jlit_862, jlit_863, float64(3.36203807))
+	this.runTest_String_String_double(jlit_1026, jlit_1027, float64(3.36203807))
 }
 func (this *AlgorithmDistance_DiscreteFrechetDistanceTest) TestShort() {
-	this.runTest_String_String_double(jlit_864, jlit_865, float64(3.0))
+	this.runTest_String_String_double(jlit_1028, jlit_1029, float64(3.0))
 }
 func (this *AlgorithmDistance_DiscreteFrechetDistanceTest) TestAHasMoreThanTwiceVerticesOfB() {
-	this.runTest_String_String_double(jlit_866, jlit_867, float64(230.8679276123039))
+	this.runTest_String_String_double(jlit_1030, jlit_1031, float64(230.8679276123039))
 }
 func (this *AlgorithmDistance_DiscreteFrechetDistanceTest) TestA_11_B_3() {
-	this.runTest_String_String_double(jlit_868, jlit_869, float64(141.4213562373095))
+	this.runTest_String_String_double(jlit_1032, jlit_1033, float64(141.4213562373095))
 }
 func (this *AlgorithmDistance_DiscreteFrechetDistanceTest) runTest_String_String_double(wkt1 *java.String, wkt2 *java.String, expectedDistance float64) {
 	var g1 *Geom_Geometry = this.Read_String(wkt1)
@@ -97,7 +97,7 @@ func (this *AlgorithmDistance_DiscreteFrechetDistanceTest) runTest_String_String
 }
 func TestAlgorithmDistance_DiscreteFrechetDistanceTest_testAHasMoreThanTwiceVerticesOfB(t *testing.T) {
 	junit.Run(t, func() {
-		tc := AlgorithmDistance_DiscreteFrechetDistanceTest_new(jlit_870)
+		tc := AlgorithmDistance_DiscreteFrechetDistanceTest_new(jlit_1034)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestAHasMoreThanTwiceVerticesOfB()
@@ -105,7 +105,7 @@ func TestAlgorithmDistance_DiscreteFrechetDistanceTest_testAHasMoreThanTwiceVert
 }
 func TestAlgorithmDistance_DiscreteFrechetDistanceTest_testA_11_B_3(t *testing.T) {
 	junit.Run(t, func() {
-		tc := AlgorithmDistance_DiscreteFrechetDistanceTest_new(jlit_871)
+		tc := AlgorithmDistance_DiscreteFrechetDistanceTest_new(jlit_1035)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestA_11_B_3()
@@ -113,7 +113,7 @@ func TestAlgorithmDistance_DiscreteFrechetDistanceTest_testA_11_B_3(t *testing.T
 }
 func TestAlgorithmDistance_DiscreteFrechetDistanceTest_testDevogeleEtAlPaper(t *testing.T) {
 	junit.Run(t, func() {
-		tc := AlgorithmDistance_DiscreteFrechetDistanceTest_new(jlit_872)
+		tc := AlgorithmDistance_DiscreteFrechetDistanceTest_new(jlit_1036)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestDevogeleEtAlPaper()
@@ -121,7 +121,7 @@ func TestAlgorithmDistance_DiscreteFrechetDistanceTest_testDevogeleEtAlPaper(t *
 }
 func TestAlgorithmDistance_DiscreteFrechetDistanceTest_testFromDHD(t *testing.T) {
 	junit.Run(t, func() {
-		tc := AlgorithmDistance_DiscreteFrechetDistanceTest_new(jlit_873)
+		tc := AlgorithmDistance_DiscreteFrechetDistanceTest_new(jlit_1037)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestFromDHD()
@@ -129,7 +129,7 @@ func TestAlgorithmDistance_DiscreteFrechetDistanceTest_testFromDHD(t *testing.T)
 }
 func TestAlgorithmDistance_DiscreteFrechetDistanceTest_testLineSegments(t *testing.T) {
 	junit.Run(t, func() {
-		tc := AlgorithmDistance_DiscreteFrechetDistanceTest_new(jlit_874)
+		tc := AlgorithmDistance_DiscreteFrechetDistanceTest_new(jlit_987)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestLineSegments()
@@ -137,7 +137,7 @@ func TestAlgorithmDistance_DiscreteFrechetDistanceTest_testLineSegments(t *testi
 }
 func TestAlgorithmDistance_DiscreteFrechetDistanceTest_testLongEifelWalk(t *testing.T) {
 	junit.Run(t, func() {
-		tc := AlgorithmDistance_DiscreteFrechetDistanceTest_new(jlit_875)
+		tc := AlgorithmDistance_DiscreteFrechetDistanceTest_new(jlit_1038)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestLongEifelWalk()
@@ -145,7 +145,7 @@ func TestAlgorithmDistance_DiscreteFrechetDistanceTest_testLongEifelWalk(t *test
 }
 func TestAlgorithmDistance_DiscreteFrechetDistanceTest_testOrientation(t *testing.T) {
 	junit.Run(t, func() {
-		tc := AlgorithmDistance_DiscreteFrechetDistanceTest_new(jlit_876)
+		tc := AlgorithmDistance_DiscreteFrechetDistanceTest_new(jlit_1039)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestOrientation()
@@ -153,7 +153,7 @@ func TestAlgorithmDistance_DiscreteFrechetDistanceTest_testOrientation(t *testin
 }
 func TestAlgorithmDistance_DiscreteFrechetDistanceTest_testShort(t *testing.T) {
 	junit.Run(t, func() {
-		tc := AlgorithmDistance_DiscreteFrechetDistanceTest_new(jlit_877)
+		tc := AlgorithmDistance_DiscreteFrechetDistanceTest_new(jlit_1040)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestShort()

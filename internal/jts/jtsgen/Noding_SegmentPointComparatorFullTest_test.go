@@ -114,7 +114,7 @@ func (this *Noding_SegmentPointComparatorFullTest) checkNodePosition_LineSegment
 }
 func TestNoding_SegmentPointComparatorFullTest_testQuadrant0(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Noding_SegmentPointComparatorFullTest_new(jlit_2598)
+		tc := Noding_SegmentPointComparatorFullTest_new(jlit_2932)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestQuadrant0()
@@ -122,7 +122,7 @@ func TestNoding_SegmentPointComparatorFullTest_testQuadrant0(t *testing.T) {
 }
 func TestNoding_SegmentPointComparatorFullTest_testQuadrant1(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Noding_SegmentPointComparatorFullTest_new(jlit_2599)
+		tc := Noding_SegmentPointComparatorFullTest_new(jlit_2933)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestQuadrant1()
@@ -130,7 +130,7 @@ func TestNoding_SegmentPointComparatorFullTest_testQuadrant1(t *testing.T) {
 }
 func TestNoding_SegmentPointComparatorFullTest_testQuadrant2(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Noding_SegmentPointComparatorFullTest_new(jlit_2600)
+		tc := Noding_SegmentPointComparatorFullTest_new(jlit_2934)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestQuadrant2()
@@ -138,7 +138,7 @@ func TestNoding_SegmentPointComparatorFullTest_testQuadrant2(t *testing.T) {
 }
 func TestNoding_SegmentPointComparatorFullTest_testQuadrant4(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Noding_SegmentPointComparatorFullTest_new(jlit_2601)
+		tc := Noding_SegmentPointComparatorFullTest_new(jlit_2935)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestQuadrant4()

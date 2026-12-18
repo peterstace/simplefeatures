@@ -4,6 +4,7 @@ package jtsgen
 
 import (
 	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"math"
 	"sync/atomic"
 	"unsafe"
 )
@@ -14,6 +15,7 @@ type IndexKdtree_KdTree struct {
 	root          atomic.Pointer[IndexKdtree_KdNode]
 	numberOfNodes int64
 	tolerance     float64
+	toleranceSq   float64
 }
 
 func (this *IndexKdtree_KdTree) JClass_IndexKdtree_KdTree() *IndexKdtree_KdTree { return this }
@@ -55,6 +57,7 @@ func (this *IndexKdtree_KdTree) IndexKdtree_KdTree_init_double(tolerance float64
 	this.root.Store(nil)
 
 	this.tolerance = tolerance
+	this.toleranceSq = float64(tolerance * tolerance)
 }
 func IndexKdtree_KdTree_toCoordinates_Collection(kdnodes java.Collection) []*Geom_Coordinate {
 	return IndexKdtree_KdTree_toCoordinates_Collection_boolean(kdnodes, false)
@@ -96,12 +99,12 @@ func (this *IndexKdtree_KdTree) Insert_Coordinate(p *Geom_Coordinate) *IndexKdtr
 func (this *IndexKdtree_KdTree) Insert_Coordinate_Object(p *Geom_Coordinate, data any) *IndexKdtree_KdNode {
 	if this.root.Load() == nil {
 		var lazy_root *IndexKdtree_KdNode
-		lazy_root = IndexKdtree_KdNode_new_Coordinate_Object(p, data)
+		lazy_root = IndexKdtree_KdNode_new_Coordinate_Object_boolean(p, data, true)
 		this.root.Store(lazy_root)
 		return lazy_root
 	}
 	if this.tolerance > float64(int32(0)) {
-		var matchNode *IndexKdtree_KdNode = this.findBestMatchNode_Coordinate(p)
+		var matchNode *IndexKdtree_KdNode = this.FindBestMatchNode_Coordinate(p)
 		if matchNode != nil {
 			matchNode.Increment()
 			return matchNode
@@ -109,80 +112,211 @@ func (this *IndexKdtree_KdTree) Insert_Coordinate_Object(p *Geom_Coordinate, dat
 	}
 	return this.insertExact_Coordinate_Object(p, data)
 }
-func (this *IndexKdtree_KdTree) findBestMatchNode_Coordinate(p *Geom_Coordinate) *IndexKdtree_KdNode {
+func (this *IndexKdtree_KdTree) NearestNeighbor_Coordinate(query *Geom_Coordinate) *IndexKdtree_KdNode {
+	if this.root.Load() == nil {
+		return nil
+	}
+	var bestNode *IndexKdtree_KdNode = nil
+	var bestDistSq float64 = math.Inf(1)
+	var stack java.Deque = java.AnyTo[java.Deque](java.Ref(java.ArrayDeque_new()))
+	stack.Push_Object(java.Ref(this.root.Load()))
+	for !stack.IsEmpty() {
+		var node *IndexKdtree_KdNode = IndexKdtree_KdNode_fromAny(stack.Pop())
+		if node == nil {
+			continue
+		}
+		var dSq float64 = query.DistanceSq_Coordinate(node.GetCoordinate())
+		if dSq < bestDistSq {
+			bestDistSq = dSq
+			bestNode = node
+			if dSq == float64(int32(0)) {
+				break
+			}
+		}
+		var axisIsX bool = node.IsAxisX()
+		var diff float64 = func() float64 {
+			if axisIsX {
+				return (query.x - node.GetCoordinate().x)
+			}
+			return (query.y - node.GetCoordinate().y)
+		}()
+		var nearChild *IndexKdtree_KdNode = func() *IndexKdtree_KdNode {
+			if diff < float64(int32(0)) {
+				return node.GetLeft()
+			}
+			return node.GetRight()
+		}()
+		var farChild *IndexKdtree_KdNode = func() *IndexKdtree_KdNode {
+			if diff < float64(int32(0)) {
+				return node.GetRight()
+			}
+			return node.GetLeft()
+		}()
+		if (farChild != nil) && (float64(diff*diff) < bestDistSq) {
+			stack.Push_Object(java.Ref(farChild))
+		}
+		if nearChild != nil {
+			stack.Push_Object(java.Ref(nearChild))
+		}
+	}
+	return bestNode
+}
+func (this *IndexKdtree_KdTree) NearestNeighbors_Coordinate_int(query *Geom_Coordinate, k int32) java.List {
+	if (this.root.Load() == nil) || (k <= int32(0)) {
+		return java.Collections_emptyList()
+	}
+	var heap *java.PriorityQueue = java.PriorityQueue_new_int(k)
+	var worstDistSq float64 = math.Inf(1)
+	var stack java.Deque = java.AnyTo[java.Deque](java.Ref(java.ArrayDeque_new()))
+	var node *IndexKdtree_KdNode = this.root.Load()
+	for (node != nil) || (!stack.IsEmpty()) {
+		if node != nil {
+			var distSq float64 = query.DistanceSq_Coordinate(node.GetCoordinate())
+			if heap.Size() < k {
+				heap.Offer_Object(java.Ref(IndexKdtree_KdTree_Neighbor_new(node, distSq)))
+				if heap.Size() == k {
+					worstDistSq = IndexKdtree_KdTree_Neighbor_fromAny(heap.Peek()).distSq
+				}
+			} else {
+				if distSq < worstDistSq {
+					heap.Poll()
+					heap.Offer_Object(java.Ref(IndexKdtree_KdTree_Neighbor_new(node, distSq)))
+					worstDistSq = IndexKdtree_KdTree_Neighbor_fromAny(heap.Peek()).distSq
+				}
+			}
+			var axisIsX bool = node.IsAxisX()
+			var split float64 = func() float64 {
+				if axisIsX {
+					return node.GetCoordinate().x
+				}
+				return node.GetCoordinate().y
+			}()
+			var diff float64 = func() float64 {
+				if axisIsX {
+					return (query.x - split)
+				}
+				return (query.y - split)
+			}()
+			var nearChild *IndexKdtree_KdNode = func() *IndexKdtree_KdNode {
+				if diff < float64(int32(0)) {
+					return node.GetLeft()
+				}
+				return node.GetRight()
+			}()
+			var farChild *IndexKdtree_KdNode = func() *IndexKdtree_KdNode {
+				if diff < float64(int32(0)) {
+					return node.GetRight()
+				}
+				return node.GetLeft()
+			}()
+			if farChild != nil {
+				stack.Push_Object(java.Ref(IndexKdtree_KdTree_NNStackFrame_new(farChild, axisIsX, split)))
+			}
+			node = nearChild
+		} else {
+			var sf *IndexKdtree_KdTree_NNStackFrame = IndexKdtree_KdTree_NNStackFrame_fromAny(stack.Pop())
+			var diff float64 = func() float64 {
+				if sf.parentSplitAxis {
+					return (query.x - sf.parentSplitValue)
+				}
+				return (query.y - sf.parentSplitValue)
+			}()
+			var diffSq float64 = float64(diff * diff)
+			if (heap.Size() < k) || (diffSq < worstDistSq) {
+				node = sf.node
+			} else {
+				node = nil
+			}
+		}
+	}
+	var result java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new_int(heap.Size())))
+	for !heap.IsEmpty() {
+		result.Add_Object(java.Ref(IndexKdtree_KdTree_Neighbor_fromAny(heap.Poll()).node))
+	}
+	java.Collections_reverse(result)
+	return result
+}
+func (this *IndexKdtree_KdTree) FindBestMatchNode_Coordinate(p *Geom_Coordinate) *IndexKdtree_KdNode {
 	var visitor *IndexKdtree_KdTree_BestMatchVisitor = IndexKdtree_KdTree_BestMatchVisitor_new(p, this.tolerance)
 	this.Query_Envelope_KdNodeVisitor(visitor.QueryEnvelope(), java.AnyTo[IndexKdtree_KdNodeVisitor](java.Ref(visitor)))
 	return visitor.GetNode()
 }
 func (this *IndexKdtree_KdTree) insertExact_Coordinate_Object(p *Geom_Coordinate, data any) *IndexKdtree_KdNode {
-	var currentNode *IndexKdtree_KdNode = this.root.Load()
-	var leafNode *IndexKdtree_KdNode = this.root.Load()
-	var isXLevel bool = true
-	var isLessThan bool = true
-	for currentNode != nil {
-		var isInTolerance bool = (p.Distance_Coordinate(currentNode.GetCoordinate()) <= this.tolerance)
-		if isInTolerance {
-			currentNode.Increment()
-			return currentNode
-		}
-		var splitValue float64 = currentNode.SplitValue_boolean(isXLevel)
-		if isXLevel {
-			isLessThan = (p.x < splitValue)
-		} else {
-			isLessThan = (p.y < splitValue)
-		}
-		leafNode = currentNode
-		if isLessThan {
-			currentNode = currentNode.GetLeft()
-		} else {
-			currentNode = currentNode.GetRight()
-		}
-		isXLevel = (!isXLevel)
+	if this.root.Load() == nil {
+		this.numberOfNodes = int64(int32(1))
+		return func() *IndexKdtree_KdNode {
+			jt0 := IndexKdtree_KdNode_new_Coordinate_Object_boolean(p, data, true)
+			this.root.Store(jt0)
+			return jt0
+		}()
 	}
-	this.numberOfNodes = (this.numberOfNodes + int64(int32(1)))
-	var node *IndexKdtree_KdNode = IndexKdtree_KdNode_new_Coordinate_Object(p, data)
-	if isLessThan {
-		leafNode.SetLeft_KdNode(node)
+	var parent *IndexKdtree_KdNode = nil
+	var curr *IndexKdtree_KdNode = this.root.Load()
+	var goLeft bool = true
+	for curr != nil {
+		var distSq float64 = p.DistanceSq_Coordinate(curr.GetCoordinate())
+		if distSq <= this.toleranceSq {
+			curr.Increment()
+			return curr
+		}
+		parent = curr
+		if curr.IsAxisX() {
+			goLeft = (p.x < curr.GetCoordinate().x)
+		} else {
+			goLeft = (p.y < curr.GetCoordinate().y)
+		}
+		curr = func() *IndexKdtree_KdNode {
+			if goLeft {
+				return curr.GetLeft()
+			}
+			return curr.GetRight()
+		}()
+	}
+	var childAxisIsX bool = (!parent.IsAxisX())
+	var leaf *IndexKdtree_KdNode = IndexKdtree_KdNode_new_Coordinate_Object_boolean(p, data, childAxisIsX)
+	if goLeft {
+		parent.SetLeft_KdNode(leaf)
 	} else {
-		leafNode.SetRight_KdNode(node)
+		parent.SetRight_KdNode(leaf)
 	}
-	return node
+	this.numberOfNodes++
+	return leaf
 }
 func (this *IndexKdtree_KdTree) Query_Envelope_KdNodeVisitor(queryEnv *Geom_Envelope, visitor IndexKdtree_KdNodeVisitor) {
-	var queryStack java.Deque = java.AnyTo[java.Deque](java.Ref(java.ArrayDeque_new()))
-	var currentNode *IndexKdtree_KdNode = this.root.Load()
-	var isXLevel bool = true
-	for true {
-		if currentNode != nil {
-			queryStack.Push_Object(java.Ref(IndexKdtree_KdTree_QueryStackFrame_new(currentNode, isXLevel)))
-			var searchLeft bool = currentNode.IsRangeOverLeft_boolean_Envelope(isXLevel, queryEnv)
-			if searchLeft {
-				currentNode = currentNode.GetLeft()
-				if currentNode != nil {
-					isXLevel = (!isXLevel)
-				}
-			} else {
-				currentNode = nil
+	if this.root.Load() == nil {
+		return
+	}
+	var minX float64 = queryEnv.GetMinX()
+	var maxX float64 = queryEnv.GetMaxX()
+	var minY float64 = queryEnv.GetMinY()
+	var maxY float64 = queryEnv.GetMaxY()
+	var stack java.Deque = java.AnyTo[java.Deque](java.Ref(java.ArrayDeque_new()))
+	stack.Push_Object(java.Ref(this.root.Load()))
+	for !stack.IsEmpty() {
+		var node *IndexKdtree_KdNode = IndexKdtree_KdNode_fromAny(stack.Pop())
+		if node == nil {
+			continue
+		}
+		var pt *Geom_Coordinate = node.GetCoordinate()
+		var x float64 = pt.x
+		var y float64 = pt.y
+		if (((x >= minX) && (x <= maxX)) && (y >= minY)) && (y <= maxY) {
+			visitor.Visit_KdNode(node)
+		}
+		var axisIsX bool = node.IsAxisX()
+		if axisIsX {
+			if (minX <= x) && (node.GetLeft() != nil) {
+				stack.Push_Object(java.Ref(node.GetLeft()))
+			}
+			if (maxX >= x) && (node.GetRight() != nil) {
+				stack.Push_Object(java.Ref(node.GetRight()))
 			}
 		} else {
-			if !queryStack.IsEmpty() {
-				var frame *IndexKdtree_KdTree_QueryStackFrame = IndexKdtree_KdTree_QueryStackFrame_fromAny(queryStack.Pop())
-				currentNode = frame.GetNode()
-				isXLevel = frame.IsXLevel()
-				if queryEnv.Contains_Coordinate(currentNode.GetCoordinate()) {
-					visitor.Visit_KdNode(currentNode)
-				}
-				var searchRight bool = currentNode.IsRangeOverRight_boolean_Envelope(isXLevel, queryEnv)
-				if searchRight {
-					currentNode = currentNode.GetRight()
-					if currentNode != nil {
-						isXLevel = (!isXLevel)
-					}
-				} else {
-					currentNode = nil
-				}
-			} else {
-				return
+			if (minY <= y) && (node.GetLeft() != nil) {
+				stack.Push_Object(java.Ref(node.GetLeft()))
+			}
+			if (maxY >= y) && (node.GetRight() != nil) {
+				stack.Push_Object(java.Ref(node.GetRight()))
 			}
 		}
 	}
@@ -212,6 +346,25 @@ func (this *IndexKdtree_KdTree) Query_Coordinate(queryPt *Geom_Coordinate) *Inde
 	}
 	return nil
 }
+func (this *IndexKdtree_KdTree) GetNodes() java.List {
+	var nodeList java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	if this.root.Load() == nil {
+		return nodeList
+	}
+	var stack java.Deque = java.AnyTo[java.Deque](java.Ref(java.ArrayDeque_new()))
+	var currentNode *IndexKdtree_KdNode = this.root.Load()
+	for (currentNode != nil) || (!stack.IsEmpty()) {
+		if currentNode != nil {
+			stack.Push_Object(java.Ref(currentNode))
+			currentNode = currentNode.GetLeft()
+		} else {
+			currentNode = IndexKdtree_KdNode_fromAny(stack.Pop())
+			nodeList.Add_Object(java.Ref(currentNode))
+			currentNode = currentNode.GetRight()
+		}
+	}
+	return nodeList
+}
 func (this *IndexKdtree_KdTree) Depth() int32 {
 	return this.depthNode_KdNode(this.root.Load())
 }
@@ -238,6 +391,102 @@ func (this *IndexKdtree_KdTree) sizeNode_KdNode(currentNode *IndexKdtree_KdNode)
 	var sizeL int32 = this.sizeNode_KdNode(currentNode.GetLeft())
 	var sizeR int32 = this.sizeNode_KdNode(currentNode.GetRight())
 	return ((int32(1) + sizeL) + sizeR)
+}
+
+// org.locationtech.jts.index.kdtree.KdTree$Neighbor
+type IndexKdtree_KdTree_Neighbor struct {
+	jhash_ int32
+	node   *IndexKdtree_KdNode
+	distSq float64
+}
+
+func (this *IndexKdtree_KdTree_Neighbor) JClass_IndexKdtree_KdTree_Neighbor() *IndexKdtree_KdTree_Neighbor {
+	return this
+}
+func (this *IndexKdtree_KdTree_Neighbor) JClassName() string {
+	return "org.locationtech.jts.index.kdtree.KdTree$Neighbor"
+}
+func (this *IndexKdtree_KdTree_Neighbor) JIdentityHash() *int32 { return &this.jhash_ }
+func (this *IndexKdtree_KdTree_Neighbor) JComparableSelf() string {
+	return "org.locationtech.jts.index.kdtree.KdTree$Neighbor"
+}
+func (this *IndexKdtree_KdTree_Neighbor) JShallowCopy() any {
+	c := new(IndexKdtree_KdTree_Neighbor)
+	*c = *this
+	c.jhash_ = 0
+	return c
+}
+func IndexKdtree_KdTree_Neighbor_fromAny(o any) *IndexKdtree_KdTree_Neighbor {
+	if o == nil {
+		return nil
+	}
+	return o.(*IndexKdtree_KdTree_Neighbor)
+}
+func IndexKdtree_KdTree_Neighbor_isInstance(o any) bool {
+	_, ok := o.(interface {
+		JClass_IndexKdtree_KdTree_Neighbor() *IndexKdtree_KdTree_Neighbor
+	})
+	return ok
+}
+func IndexKdtree_KdTree_Neighbor_new(node *IndexKdtree_KdNode, distSq float64) *IndexKdtree_KdTree_Neighbor {
+	this := &IndexKdtree_KdTree_Neighbor{}
+	this.IndexKdtree_KdTree_Neighbor_init(node, distSq)
+	return this
+}
+func (this *IndexKdtree_KdTree_Neighbor) IndexKdtree_KdTree_Neighbor_init(node *IndexKdtree_KdNode, distSq float64) {
+
+	this.node = node
+	this.distSq = distSq
+}
+func (this *IndexKdtree_KdTree_Neighbor) CompareTo_Object(jp_o any) int32 {
+	var o *IndexKdtree_KdTree_Neighbor = IndexKdtree_KdTree_Neighbor_fromAny(jp_o)
+	_ = o
+	return java.Double_compare(o.distSq, this.distSq)
+}
+
+// org.locationtech.jts.index.kdtree.KdTree$NNStackFrame
+type IndexKdtree_KdTree_NNStackFrame struct {
+	jhash_           int32
+	node             *IndexKdtree_KdNode
+	parentSplitAxis  bool
+	parentSplitValue float64
+}
+
+func (this *IndexKdtree_KdTree_NNStackFrame) JClass_IndexKdtree_KdTree_NNStackFrame() *IndexKdtree_KdTree_NNStackFrame {
+	return this
+}
+func (this *IndexKdtree_KdTree_NNStackFrame) JClassName() string {
+	return "org.locationtech.jts.index.kdtree.KdTree$NNStackFrame"
+}
+func (this *IndexKdtree_KdTree_NNStackFrame) JIdentityHash() *int32 { return &this.jhash_ }
+func (this *IndexKdtree_KdTree_NNStackFrame) JShallowCopy() any {
+	c := new(IndexKdtree_KdTree_NNStackFrame)
+	*c = *this
+	c.jhash_ = 0
+	return c
+}
+func IndexKdtree_KdTree_NNStackFrame_fromAny(o any) *IndexKdtree_KdTree_NNStackFrame {
+	if o == nil {
+		return nil
+	}
+	return o.(*IndexKdtree_KdTree_NNStackFrame)
+}
+func IndexKdtree_KdTree_NNStackFrame_isInstance(o any) bool {
+	_, ok := o.(interface {
+		JClass_IndexKdtree_KdTree_NNStackFrame() *IndexKdtree_KdTree_NNStackFrame
+	})
+	return ok
+}
+func IndexKdtree_KdTree_NNStackFrame_new(node *IndexKdtree_KdNode, parentSplitAxis bool, parentSplitValue float64) *IndexKdtree_KdTree_NNStackFrame {
+	this := &IndexKdtree_KdTree_NNStackFrame{}
+	this.IndexKdtree_KdTree_NNStackFrame_init(node, parentSplitAxis, parentSplitValue)
+	return this
+}
+func (this *IndexKdtree_KdTree_NNStackFrame) IndexKdtree_KdTree_NNStackFrame_init(node *IndexKdtree_KdNode, parentSplitAxis bool, parentSplitValue float64) {
+
+	this.node = node
+	this.parentSplitAxis = parentSplitAxis
+	this.parentSplitValue = parentSplitValue
 }
 
 // org.locationtech.jts.index.kdtree.KdTree$BestMatchVisitor
@@ -310,56 +559,6 @@ func (this *IndexKdtree_KdTree_BestMatchVisitor) Visit_KdNode(node *IndexKdtree_
 	}
 }
 func (this *IndexKdtree_KdTree_BestMatchVisitor) JIface_IndexKdtree_KdNodeVisitor() {}
-
-// org.locationtech.jts.index.kdtree.KdTree$QueryStackFrame
-type IndexKdtree_KdTree_QueryStackFrame struct {
-	jhash_   int32
-	node     *IndexKdtree_KdNode
-	isXLevel bool
-}
-
-func (this *IndexKdtree_KdTree_QueryStackFrame) JClass_IndexKdtree_KdTree_QueryStackFrame() *IndexKdtree_KdTree_QueryStackFrame {
-	return this
-}
-func (this *IndexKdtree_KdTree_QueryStackFrame) JClassName() string {
-	return "org.locationtech.jts.index.kdtree.KdTree$QueryStackFrame"
-}
-func (this *IndexKdtree_KdTree_QueryStackFrame) JIdentityHash() *int32 { return &this.jhash_ }
-func (this *IndexKdtree_KdTree_QueryStackFrame) JShallowCopy() any {
-	c := new(IndexKdtree_KdTree_QueryStackFrame)
-	*c = *this
-	c.jhash_ = 0
-	return c
-}
-func IndexKdtree_KdTree_QueryStackFrame_fromAny(o any) *IndexKdtree_KdTree_QueryStackFrame {
-	if o == nil {
-		return nil
-	}
-	return o.(*IndexKdtree_KdTree_QueryStackFrame)
-}
-func IndexKdtree_KdTree_QueryStackFrame_isInstance(o any) bool {
-	_, ok := o.(interface {
-		JClass_IndexKdtree_KdTree_QueryStackFrame() *IndexKdtree_KdTree_QueryStackFrame
-	})
-	return ok
-}
-func IndexKdtree_KdTree_QueryStackFrame_new(node *IndexKdtree_KdNode, isXLevel bool) *IndexKdtree_KdTree_QueryStackFrame {
-	this := &IndexKdtree_KdTree_QueryStackFrame{}
-	this.IndexKdtree_KdTree_QueryStackFrame_init(node, isXLevel)
-	return this
-}
-func (this *IndexKdtree_KdTree_QueryStackFrame) IndexKdtree_KdTree_QueryStackFrame_init(node *IndexKdtree_KdNode, isXLevel bool) {
-	this.isXLevel = false
-
-	this.node = node
-	this.isXLevel = isXLevel
-}
-func (this *IndexKdtree_KdTree_QueryStackFrame) GetNode() *IndexKdtree_KdNode {
-	return this.node
-}
-func (this *IndexKdtree_KdTree_QueryStackFrame) IsXLevel() bool {
-	return this.isXLevel
-}
 
 // org.locationtech.jts.index.kdtree.KdTree$1
 type IndexKdtree_KdTree_1 struct {

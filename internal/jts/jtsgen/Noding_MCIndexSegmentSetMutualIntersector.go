@@ -9,10 +9,10 @@ import (
 
 // org.locationtech.jts.noding.MCIndexSegmentSetMutualIntersector
 type Noding_MCIndexSegmentSetMutualIntersector struct {
-	jhash_           int32
-	index            *IndexStrtree_STRtree
-	overlapTolerance float64
-	envelope         *Geom_Envelope
+	jhash_             int32
+	index              *IndexStrtree_STRtree
+	overlapTolerance   float64
+	constraintEnvelope *Geom_Envelope
 }
 
 func (this *Noding_MCIndexSegmentSetMutualIntersector) JClass_Noding_MCIndexSegmentSetMutualIntersector() *Noding_MCIndexSegmentSetMutualIntersector {
@@ -48,7 +48,7 @@ func Noding_MCIndexSegmentSetMutualIntersector_new_Collection(baseSegStrings jav
 func (this *Noding_MCIndexSegmentSetMutualIntersector) Noding_MCIndexSegmentSetMutualIntersector_init_Collection(baseSegStrings java.Collection) {
 	this.index = IndexStrtree_STRtree_new()
 	this.overlapTolerance = float64(0.0)
-	this.envelope = nil
+	this.constraintEnvelope = nil
 
 	this.initBaseSegments_Collection(baseSegStrings)
 }
@@ -60,9 +60,9 @@ func Noding_MCIndexSegmentSetMutualIntersector_new_Collection_Envelope(baseSegSt
 func (this *Noding_MCIndexSegmentSetMutualIntersector) Noding_MCIndexSegmentSetMutualIntersector_init_Collection_Envelope(baseSegStrings java.Collection, env *Geom_Envelope) {
 	this.index = IndexStrtree_STRtree_new()
 	this.overlapTolerance = float64(0.0)
-	this.envelope = nil
+	this.constraintEnvelope = nil
 
-	this.envelope = env
+	this.constraintEnvelope = env
 	this.initBaseSegments_Collection(baseSegStrings)
 }
 func Noding_MCIndexSegmentSetMutualIntersector_new_Collection_double(baseSegStrings java.Collection, overlapTolerance float64) *Noding_MCIndexSegmentSetMutualIntersector {
@@ -73,7 +73,7 @@ func Noding_MCIndexSegmentSetMutualIntersector_new_Collection_double(baseSegStri
 func (this *Noding_MCIndexSegmentSetMutualIntersector) Noding_MCIndexSegmentSetMutualIntersector_init_Collection_double(baseSegStrings java.Collection, overlapTolerance float64) {
 	this.index = IndexStrtree_STRtree_new()
 	this.overlapTolerance = float64(0.0)
-	this.envelope = nil
+	this.constraintEnvelope = nil
 
 	this.initBaseSegments_Collection(baseSegStrings)
 	this.overlapTolerance = overlapTolerance
@@ -97,13 +97,16 @@ func (this *Noding_MCIndexSegmentSetMutualIntersector) addToIndex_SegmentString(
 		var i java.Iterator = segChains.Iterator()
 		for i.HasNext() {
 			var mc *IndexChain_MonotoneChain = IndexChain_MonotoneChain_fromAny(i.Next())
-			if (this.envelope == nil) || this.envelope.Intersects_Envelope(mc.GetEnvelope()) {
+			if (this.constraintEnvelope == nil) || this.constraintEnvelope.Intersects_Envelope(mc.GetEnvelope()) {
 				this.index.Insert_Envelope_Object(mc.GetEnvelope_double(this.overlapTolerance), java.Ref(mc))
 			}
 		}
 	}
 }
 func (this *Noding_MCIndexSegmentSetMutualIntersector) Process_Collection_SegmentIntersector(segStrings java.Collection, segInt Noding_SegmentIntersector) {
+	if this.index.IsEmpty() {
+		return
+	}
 	var monoChains java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
 	{
 		var i java.Iterator = segStrings.Iterator()
@@ -122,7 +125,7 @@ func (this *Noding_MCIndexSegmentSetMutualIntersector) addToMonoChains_SegmentSt
 		var i java.Iterator = segChains.Iterator()
 		for i.HasNext() {
 			var mc *IndexChain_MonotoneChain = IndexChain_MonotoneChain_fromAny(i.Next())
-			if (this.envelope == nil) || this.envelope.Intersects_Envelope(mc.GetEnvelope()) {
+			if (this.constraintEnvelope == nil) || this.constraintEnvelope.Intersects_Envelope(mc.GetEnvelope()) {
 				monoChains.Add_Object(java.Ref(mc))
 			}
 		}
@@ -184,20 +187,20 @@ func Noding_MCIndexSegmentSetMutualIntersector_SegmentOverlapAction_isInstance(o
 	return ok
 }
 func Noding_MCIndexSegmentSetMutualIntersector_SegmentOverlapAction_isKind(p *IndexChain_MonotoneChainOverlapAction) bool {
-	return p != nil && p.jkind_ >= 114 && p.jkind_ <= 114
+	return p != nil && p.jkind_ >= 118 && p.jkind_ <= 118
 }
 func Noding_MCIndexSegmentSetMutualIntersector_SegmentOverlapAction_downcast(p *IndexChain_MonotoneChainOverlapAction) *Noding_MCIndexSegmentSetMutualIntersector_SegmentOverlapAction {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 114 || p.jkind_ > 114 {
+	if p.jkind_ < 118 || p.jkind_ > 118 {
 		panic(java.ClassCastError(IndexChain_MonotoneChainOverlapAction_toAny(p), "org.locationtech.jts.noding.MCIndexSegmentSetMutualIntersector$SegmentOverlapAction"))
 	}
 	return (*Noding_MCIndexSegmentSetMutualIntersector_SegmentOverlapAction)(unsafe.Pointer(p))
 }
 func Noding_MCIndexSegmentSetMutualIntersector_SegmentOverlapAction_new(si Noding_SegmentIntersector) *Noding_MCIndexSegmentSetMutualIntersector_SegmentOverlapAction {
 	this := &Noding_MCIndexSegmentSetMutualIntersector_SegmentOverlapAction{}
-	this.jkind_ = 114
+	this.jkind_ = 118
 	this.Noding_MCIndexSegmentSetMutualIntersector_SegmentOverlapAction_init(si)
 	return this
 }

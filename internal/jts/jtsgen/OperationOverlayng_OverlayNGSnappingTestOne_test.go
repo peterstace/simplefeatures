@@ -38,20 +38,20 @@ func OperationOverlayng_OverlayNGSnappingTestOne_isInstance(o any) bool {
 	return ok
 }
 func OperationOverlayng_OverlayNGSnappingTestOne_isKind(p *Testjts_GeometryTestCase) bool {
-	return p != nil && p.jkind_ >= 262 && p.jkind_ <= 262
+	return p != nil && p.jkind_ >= 274 && p.jkind_ <= 274
 }
 func OperationOverlayng_OverlayNGSnappingTestOne_downcast(p *Testjts_GeometryTestCase) *OperationOverlayng_OverlayNGSnappingTestOne {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 262 || p.jkind_ > 262 {
+	if p.jkind_ < 274 || p.jkind_ > 274 {
 		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.overlayng.OverlayNGSnappingTestOne"))
 	}
 	return (*OperationOverlayng_OverlayNGSnappingTestOne)(unsafe.Pointer(p))
 }
 func OperationOverlayng_OverlayNGSnappingTestOne_new(name *java.String) *OperationOverlayng_OverlayNGSnappingTestOne {
 	this := &OperationOverlayng_OverlayNGSnappingTestOne{}
-	this.jkind_ = 262
+	this.jkind_ = 274
 	this.JSetSelf(this)
 	this.OperationOverlayng_OverlayNGSnappingTestOne_init(name)
 	return this
@@ -68,32 +68,32 @@ func OperationOverlayng_OverlayNGSnappingTestOne_getNoder(tolerance float64) Nod
 	return java.AnyTo[Noding_Noder](java.Ref(Noding_ValidatingNoder_new(java.AnyTo[Noding_Noder](java.Ref(snapNoder)))))
 }
 func (this *OperationOverlayng_OverlayNGSnappingTestOne) TestRectanglesOneAjarUnion() {
-	var a *Geom_Geometry = this.Read_String(jlit_3501)
-	var b *Geom_Geometry = this.Read_String(jlit_3502)
-	var expected *Geom_Geometry = this.Read_String(jlit_3503)
+	var a *Geom_Geometry = this.Read_String(jlit_3885)
+	var b *Geom_Geometry = this.Read_String(jlit_3886)
+	var expected *Geom_Geometry = this.Read_String(jlit_3887)
 	this.CheckEqual_Geometry_Geometry(expected, OperationOverlayng_OverlayNGSnappingTestOne_union(a, b, float64(int32(1))))
 }
 func (this *OperationOverlayng_OverlayNGSnappingTestOne) TestRectanglesBothAjarUnion() {
-	var a *Geom_Geometry = this.Read_String(jlit_3504)
-	var b *Geom_Geometry = this.Read_String(jlit_3502)
-	var expected *Geom_Geometry = this.Read_String(jlit_3505)
+	var a *Geom_Geometry = this.Read_String(jlit_3888)
+	var b *Geom_Geometry = this.Read_String(jlit_3886)
+	var expected *Geom_Geometry = this.Read_String(jlit_3889)
 	this.CheckEqual_Geometry_Geometry(expected, OperationOverlayng_OverlayNGSnappingTestOne_union(a, b, float64(int32(1))))
 }
 func (this *OperationOverlayng_OverlayNGSnappingTestOne) TestRandomUnion() {
-	var a *Geom_Geometry = this.Read_String(jlit_3506)
-	var b *Geom_Geometry = this.Read_String(jlit_3507)
-	var expected *Geom_Geometry = this.Read_String(jlit_3508)
+	var a *Geom_Geometry = this.Read_String(jlit_3890)
+	var b *Geom_Geometry = this.Read_String(jlit_3891)
+	var expected *Geom_Geometry = this.Read_String(jlit_3892)
 	this.CheckEqual_Geometry_Geometry(expected, OperationOverlayng_OverlayNGSnappingTestOne_union(a, b, float64(1.0e-8)))
 }
 func (this *OperationOverlayng_OverlayNGSnappingTestOne) TestTrianglesBSegmentsDisplacedSmallTolUnion() {
-	var a *Geom_Geometry = this.Read_String(jlit_3509)
-	var b *Geom_Geometry = this.Read_String(jlit_3510)
-	var expected *Geom_Geometry = this.Read_String(jlit_3511)
+	var a *Geom_Geometry = this.Read_String(jlit_3893)
+	var b *Geom_Geometry = this.Read_String(jlit_3894)
+	var expected *Geom_Geometry = this.Read_String(jlit_3895)
 	this.CheckEqual_Geometry_Geometry(expected, OperationOverlayng_OverlayNGSnappingTestOne_union(a, b, float64(0.01)))
 }
 func (this *OperationOverlayng_OverlayNGSnappingTestOne) TestTrianglesBSegmentsDisplacedUnion() {
-	var a *Geom_Geometry = this.Read_String(jlit_3509)
-	var b *Geom_Geometry = this.Read_String(jlit_3510)
-	var expected *Geom_Geometry = this.Read_String(jlit_3512)
+	var a *Geom_Geometry = this.Read_String(jlit_3893)
+	var b *Geom_Geometry = this.Read_String(jlit_3894)
+	var expected *Geom_Geometry = this.Read_String(jlit_3896)
 	this.CheckEqual_Geometry_Geometry(expected, OperationOverlayng_OverlayNGSnappingTestOne_union(a, b, float64(0.1)))
 }

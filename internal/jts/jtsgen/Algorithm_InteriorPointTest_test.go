@@ -41,20 +41,20 @@ func Algorithm_InteriorPointTest_isInstance(o any) bool {
 	return ok
 }
 func Algorithm_InteriorPointTest_isKind(p *Testjts_GeometryTestCase) bool {
-	return p != nil && p.jkind_ >= 200 && p.jkind_ <= 200
+	return p != nil && p.jkind_ >= 207 && p.jkind_ <= 207
 }
 func Algorithm_InteriorPointTest_downcast(p *Testjts_GeometryTestCase) *Algorithm_InteriorPointTest {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 200 || p.jkind_ > 200 {
+	if p.jkind_ < 207 || p.jkind_ > 207 {
 		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.algorithm.InteriorPointTest"))
 	}
 	return (*Algorithm_InteriorPointTest)(unsafe.Pointer(p))
 }
 func Algorithm_InteriorPointTest_new(name *java.String) *Algorithm_InteriorPointTest {
 	this := &Algorithm_InteriorPointTest{}
-	this.jkind_ = 200
+	this.jkind_ = 207
 	this.JSetSelf(this)
 	this.Algorithm_InteriorPointTest_init(name)
 	return this
@@ -64,13 +64,13 @@ func (this *Algorithm_InteriorPointTest) Algorithm_InteriorPointTest_init(name *
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *Algorithm_InteriorPointTest) TestPolygonZeroArea() {
-	this.checkInteriorPoint_Geometry_Coordinate(this.Read_String(jlit_509), Geom_Coordinate_new_double_double(float64(int32(10)), float64(int32(10))))
+	this.checkInteriorPoint_Geometry_Coordinate(this.Read_String(jlit_523), Geom_Coordinate_new_double_double(float64(int32(10)), float64(int32(10))))
 }
 func (this *Algorithm_InteriorPointTest) TestMultiLineWithEmpty() {
-	this.checkInteriorPoint_Geometry_Coordinate(this.Read_String(jlit_510), Geom_Coordinate_new_double_double(float64(int32(0)), float64(int32(0))))
+	this.checkInteriorPoint_Geometry_Coordinate(this.Read_String(jlit_524), Geom_Coordinate_new_double_double(float64(int32(0)), float64(int32(0))))
 }
 func (this *Algorithm_InteriorPointTest) TestAll() {
-	this.CheckInteriorPointFile_String(Testjts_TestFiles_getResourceFilePath(jlit_511))
+	this.CheckInteriorPointFile_String(Testjts_TestFiles_getResourceFilePath(jlit_525))
 }
 func (this *Algorithm_InteriorPointTest) CheckInteriorPointFile_String(file *java.String) {
 	var fileRdr *Io_WKTFileReader = Io_WKTFileReader_new_Reader_WKTReader((*java.Reader)(unsafe.Pointer(java.FileReader_new_String(file))), this.rdr)
@@ -91,7 +91,7 @@ func (this *Algorithm_InteriorPointTest) CheckInteriorPoint_List(geoms java.List
 		for i.HasNext() {
 			var g *Geom_Geometry = Geom_Geometry_fromAny(i.Next())
 			this.checkInteriorPoint_Geometry(g)
-			java.System_out.Print_String(jlit_241)
+			java.System_out.Print_String(jlit_254)
 		}
 	}
 }
@@ -105,7 +105,7 @@ func (this *Algorithm_InteriorPointTest) checkInteriorPoint_Geometry_Coordinate(
 }
 func TestAlgorithm_InteriorPointTest_testAll(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_InteriorPointTest_new(jlit_512)
+		tc := Algorithm_InteriorPointTest_new(jlit_526)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestAll()
@@ -113,7 +113,7 @@ func TestAlgorithm_InteriorPointTest_testAll(t *testing.T) {
 }
 func TestAlgorithm_InteriorPointTest_testMultiLineWithEmpty(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_InteriorPointTest_new(jlit_513)
+		tc := Algorithm_InteriorPointTest_new(jlit_527)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMultiLineWithEmpty()
@@ -121,7 +121,7 @@ func TestAlgorithm_InteriorPointTest_testMultiLineWithEmpty(t *testing.T) {
 }
 func TestAlgorithm_InteriorPointTest_testPolygonZeroArea(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_InteriorPointTest_new(jlit_514)
+		tc := Algorithm_InteriorPointTest_new(jlit_528)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonZeroArea()

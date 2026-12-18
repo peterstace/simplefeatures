@@ -77,7 +77,7 @@ func (this *Noding_NodingValidator) checkCollapses_SegmentString(ss Noding_Segme
 }
 func (this *Noding_NodingValidator) checkCollapse_Coordinate_Coordinate_Coordinate(p0 *Geom_Coordinate, p1 *Geom_Coordinate, p2 *Geom_Coordinate) {
 	if p0.Equals_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(p2)))) {
-		panic(java.Ref(java.RuntimeException_new_String(java.Concat(jlit_251, java.StrOfObject(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(Noding_NodingValidator_fact.CreateLineString_CoordinateArr([]*Geom_Coordinate{p0, p1, p2})))))))))
+		panic(java.Ref(java.RuntimeException_new_String(java.Concat(jlit_264, java.StrOfObject(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(Noding_NodingValidator_fact.CreateLineString_CoordinateArr([]*Geom_Coordinate{p0, p1, p2})))))))))
 	}
 }
 func (this *Noding_NodingValidator) checkInteriorIntersections() {
@@ -121,7 +121,7 @@ func (this *Noding_NodingValidator) checkInteriorIntersections_SegmentString_int
 	this.li.ComputeIntersection_Coordinate_Coordinate_Coordinate_Coordinate(p00, p01, p10, p11)
 	if this.li.HasIntersection() {
 		if (this.li.IsProper() || this.hasInteriorIntersection_LineIntersector_Coordinate_Coordinate(this.li, p00, p01)) || this.hasInteriorIntersection_LineIntersector_Coordinate_Coordinate(this.li, p10, p11) {
-			panic(java.Ref(java.RuntimeException_new_String(java.Concat(jlit_252, java.StrOfObject(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(p00)))), jlit_239, java.StrOfObject(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(p01)))), jlit_248, java.StrOfObject(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(p10)))), jlit_239, java.StrOfObject(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(p11))))))))
+			panic(java.Ref(java.RuntimeException_new_String(java.Concat(jlit_265, java.StrOfObject(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(p00)))), jlit_252, java.StrOfObject(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(p01)))), jlit_261, java.StrOfObject(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(p10)))), jlit_252, java.StrOfObject(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(p11))))))))
 		}
 	}
 }
@@ -158,7 +158,7 @@ func (this *Noding_NodingValidator) checkEndPtVertexIntersections_Coordinate_Col
 				var j int32 = int32(1)
 				for ; j < (int32(len(pts)) - int32(1)); j++ {
 					if pts[j].Equals_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(testPt)))) {
-						panic(java.Ref(java.RuntimeException_new_String(java.Concat(jlit_253, java.StrOfInt(int32(j)), jlit_254, java.StrOfObject(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(testPt))))))))
+						panic(java.Ref(java.RuntimeException_new_String(java.Concat(jlit_266, java.StrOfInt(int32(j)), jlit_267, java.StrOfObject(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(testPt))))))))
 					}
 				}
 			}

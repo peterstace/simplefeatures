@@ -97,7 +97,7 @@ func Noding_SegmentStringUtil_toString(segStrings java.List) *java.String {
 		for i.HasNext() {
 			var segStr Noding_SegmentString = java.AnyTo[Noding_SegmentString](i.Next())
 			buf.Append_String(java.Object_ToString(segStr))
-			buf.Append_String(jlit_44)
+			buf.Append_String(jlit_52)
 		}
 	}
 	return buf.ToString()

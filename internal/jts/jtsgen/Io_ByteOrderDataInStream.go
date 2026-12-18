@@ -104,7 +104,7 @@ func (this *Io_ByteOrderDataInStream) ReadDouble() float64 {
 func (this *Io_ByteOrderDataInStream) read_byteArr(buf []int8) {
 	var num int32 = this.stream.Read_byteArr(buf)
 	if num < int32(len(buf)) {
-		panic(java.Ref(Io_ParseException_new_String(jlit_167)))
+		panic(java.Ref(Io_ParseException_new_String(jlit_178)))
 	}
 	this.bufLast = buf
 	this.count = (this.count + int64(num))

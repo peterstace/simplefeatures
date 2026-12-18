@@ -37,20 +37,20 @@ func IndexQuadtree_Node_isInstance(o any) bool {
 	return ok
 }
 func IndexQuadtree_Node_isKind(p *IndexQuadtree_NodeBase) bool {
-	return p != nil && p.jkind_ >= 123 && p.jkind_ <= 123
+	return p != nil && p.jkind_ >= 127 && p.jkind_ <= 127
 }
 func IndexQuadtree_Node_downcast(p *IndexQuadtree_NodeBase) *IndexQuadtree_Node {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 123 || p.jkind_ > 123 {
+	if p.jkind_ < 127 || p.jkind_ > 127 {
 		panic(java.ClassCastError(IndexQuadtree_NodeBase_toAny(p), "org.locationtech.jts.index.quadtree.Node"))
 	}
 	return (*IndexQuadtree_Node)(unsafe.Pointer(p))
 }
 func IndexQuadtree_Node_new(env *Geom_Envelope, level int32) *IndexQuadtree_Node {
 	this := &IndexQuadtree_Node{}
-	this.jkind_ = 123
+	this.jkind_ = 127
 	this.IndexQuadtree_Node_init(env, level)
 	return this
 }

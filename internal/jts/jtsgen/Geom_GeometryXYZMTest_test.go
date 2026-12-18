@@ -34,13 +34,13 @@ func Geom_GeometryXYZMTest_isInstance(o any) bool {
 	return ok
 }
 func Geom_GeometryXYZMTest_isKind(p *Testjts_GeometryTestCase) bool {
-	return p != nil && p.jkind_ >= 230 && p.jkind_ <= 230
+	return p != nil && p.jkind_ >= 241 && p.jkind_ <= 241
 }
 func Geom_GeometryXYZMTest_downcast(p *Testjts_GeometryTestCase) *Geom_GeometryXYZMTest {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 230 || p.jkind_ > 230 {
+	if p.jkind_ < 241 || p.jkind_ > 241 {
 		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.geom.GeometryXYZMTest"))
 	}
 	return (*Geom_GeometryXYZMTest)(unsafe.Pointer(p))
@@ -52,7 +52,7 @@ var Geom_GeometryXYZMTest_geomFact *Geom_GeometryFactory = java.StaticInit(func(
 
 func Geom_GeometryXYZMTest_new(name *java.String) *Geom_GeometryXYZMTest {
 	this := &Geom_GeometryXYZMTest{}
-	this.jkind_ = 230
+	this.jkind_ = 241
 	this.JSetSelf(this)
 	this.Geom_GeometryXYZMTest_init(name)
 	return this
@@ -61,18 +61,18 @@ func (this *Geom_GeometryXYZMTest) Geom_GeometryXYZMTest_init(name *java.String)
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *Geom_GeometryXYZMTest) TestArea() {
-	var geom *Geom_Polygon = Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(Testjts_GeometryTestCase_read_GeometryFactory_String(Geom_GeometryXYZMTest_geomFact, jlit_1521))))
+	var geom *Geom_Polygon = Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(Testjts_GeometryTestCase_read_GeometryFactory_String(Geom_GeometryXYZMTest_geomFact, jlit_1774))))
 	var area float64 = geom.GetArea_impl()
 	junit.TestCase_assertEquals_Object_Object(any(float64(64.0)), any(float64(area)))
 }
 func (this *Geom_GeometryXYZMTest) TestLength() {
-	var geom *Geom_Polygon = Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(Testjts_GeometryTestCase_read_GeometryFactory_String(Geom_GeometryXYZMTest_geomFact, jlit_1521))))
+	var geom *Geom_Polygon = Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(Testjts_GeometryTestCase_read_GeometryFactory_String(Geom_GeometryXYZMTest_geomFact, jlit_1774))))
 	var len_ float64 = geom.GetLength_impl()
 	junit.TestCase_assertEquals_Object_Object(any(float64(32.0)), any(float64(len_)))
 }
 func TestGeom_GeometryXYZMTest_testArea(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_GeometryXYZMTest_new(jlit_464)
+		tc := Geom_GeometryXYZMTest_new(jlit_475)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestArea()
@@ -80,7 +80,7 @@ func TestGeom_GeometryXYZMTest_testArea(t *testing.T) {
 }
 func TestGeom_GeometryXYZMTest_testLength(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_GeometryXYZMTest_new(jlit_1324)
+		tc := Geom_GeometryXYZMTest_new(jlit_1566)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestLength()

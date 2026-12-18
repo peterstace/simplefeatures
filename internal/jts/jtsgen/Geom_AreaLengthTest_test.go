@@ -51,17 +51,17 @@ func (this *Geom_AreaLengthTest) Geom_AreaLengthTest_init(name *java.String) {
 	this.TestCase.TestCase_init_String(name)
 }
 func (this *Geom_AreaLengthTest) TestLength() {
-	this.CheckLength_String_double(jlit_1319, float64(0.0))
-	this.CheckLength_String_double(jlit_1320, float64(145.6021977))
-	this.CheckLength_String_double(jlit_1321, float64(141.4213562373095))
-	this.CheckLength_String_double(jlit_1322, float64(80.0))
-	this.CheckLength_String_double(jlit_1323, float64(120.0))
+	this.CheckLength_String_double(jlit_1561, float64(0.0))
+	this.CheckLength_String_double(jlit_1562, float64(145.6021977))
+	this.CheckLength_String_double(jlit_1563, float64(141.4213562373095))
+	this.CheckLength_String_double(jlit_1564, float64(80.0))
+	this.CheckLength_String_double(jlit_1565, float64(120.0))
 }
 func (this *Geom_AreaLengthTest) TestArea() {
-	this.CheckArea_String_double(jlit_1319, float64(0.0))
-	this.CheckArea_String_double(jlit_1320, float64(0.0))
-	this.CheckArea_String_double(jlit_1322, float64(400.0))
-	this.CheckArea_String_double(jlit_1323, float64(300.0))
+	this.CheckArea_String_double(jlit_1561, float64(0.0))
+	this.CheckArea_String_double(jlit_1562, float64(0.0))
+	this.CheckArea_String_double(jlit_1564, float64(400.0))
+	this.CheckArea_String_double(jlit_1565, float64(300.0))
 }
 func (this *Geom_AreaLengthTest) CheckLength_String_double(wkt *java.String, expectedValue float64) {
 	var g *Geom_Geometry = this.reader.Read_String(wkt)
@@ -74,7 +74,7 @@ func (this *Geom_AreaLengthTest) CheckArea_String_double(wkt *java.String, expec
 }
 func TestGeom_AreaLengthTest_testArea(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_AreaLengthTest_new(jlit_464)
+		tc := Geom_AreaLengthTest_new(jlit_475)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestArea()
@@ -82,7 +82,7 @@ func TestGeom_AreaLengthTest_testArea(t *testing.T) {
 }
 func TestGeom_AreaLengthTest_testLength(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_AreaLengthTest_new(jlit_1324)
+		tc := Geom_AreaLengthTest_new(jlit_1566)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestLength()

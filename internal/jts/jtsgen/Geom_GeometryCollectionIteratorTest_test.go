@@ -40,20 +40,20 @@ func Geom_GeometryCollectionIteratorTest_isInstance(o any) bool {
 	return ok
 }
 func Geom_GeometryCollectionIteratorTest_isKind(p *Testjts_GeometryTestCase) bool {
-	return p != nil && p.jkind_ >= 223 && p.jkind_ <= 223
+	return p != nil && p.jkind_ >= 233 && p.jkind_ <= 233
 }
 func Geom_GeometryCollectionIteratorTest_downcast(p *Testjts_GeometryTestCase) *Geom_GeometryCollectionIteratorTest {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 223 || p.jkind_ > 223 {
+	if p.jkind_ < 233 || p.jkind_ > 233 {
 		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.geom.GeometryCollectionIteratorTest"))
 	}
 	return (*Geom_GeometryCollectionIteratorTest)(unsafe.Pointer(p))
 }
 func Geom_GeometryCollectionIteratorTest_new(name *java.String) *Geom_GeometryCollectionIteratorTest {
 	this := &Geom_GeometryCollectionIteratorTest{}
-	this.jkind_ = 223
+	this.jkind_ = 233
 	this.JSetSelf(this)
 	this.Geom_GeometryCollectionIteratorTest_init(name)
 	return this
@@ -62,7 +62,7 @@ func (this *Geom_GeometryCollectionIteratorTest) Geom_GeometryCollectionIterator
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *Geom_GeometryCollectionIteratorTest) TestGeometryCollection() {
-	var g *Geom_GeometryCollection = Geom_GeometryCollection_downcast((*Geom_Geometry)(unsafe.Pointer(this.Read_String(jlit_1421))))
+	var g *Geom_GeometryCollection = Geom_GeometryCollection_downcast((*Geom_Geometry)(unsafe.Pointer(this.Read_String(jlit_1672))))
 	var i *Geom_GeometryCollectionIterator = Geom_GeometryCollectionIterator_new((*Geom_Geometry)(unsafe.Pointer(g)))
 	junit.TestCase_assertTrue_boolean(i.HasNext())
 	junit.TestCase_assertTrue_boolean(Geom_GeometryCollection_isInstance(i.Next()))
@@ -73,7 +73,7 @@ func (this *Geom_GeometryCollectionIteratorTest) TestGeometryCollection() {
 	junit.TestCase_assertTrue_boolean((!i.HasNext()))
 }
 func (this *Geom_GeometryCollectionIteratorTest) TestAtomic() {
-	var g *Geom_Polygon = Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(this.Read_String(jlit_799))))
+	var g *Geom_Polygon = Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(this.Read_String(jlit_834))))
 	var i *Geom_GeometryCollectionIterator = Geom_GeometryCollectionIterator_new((*Geom_Geometry)(unsafe.Pointer(g)))
 	junit.TestCase_assertTrue_boolean(i.HasNext())
 	junit.TestCase_assertTrue_boolean(Geom_Polygon_isInstance(i.Next()))
@@ -81,7 +81,7 @@ func (this *Geom_GeometryCollectionIteratorTest) TestAtomic() {
 }
 func TestGeom_GeometryCollectionIteratorTest_testAtomic(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_GeometryCollectionIteratorTest_new(jlit_1428)
+		tc := Geom_GeometryCollectionIteratorTest_new(jlit_1679)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestAtomic()
@@ -89,7 +89,7 @@ func TestGeom_GeometryCollectionIteratorTest_testAtomic(t *testing.T) {
 }
 func TestGeom_GeometryCollectionIteratorTest_testGeometryCollection(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_GeometryCollectionIteratorTest_new(jlit_1429)
+		tc := Geom_GeometryCollectionIteratorTest_new(jlit_1680)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestGeometryCollection()

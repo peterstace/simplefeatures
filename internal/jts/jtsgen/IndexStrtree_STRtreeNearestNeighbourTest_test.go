@@ -40,24 +40,24 @@ func IndexStrtree_STRtreeNearestNeighbourTest_isInstance(o any) bool {
 	return ok
 }
 func IndexStrtree_STRtreeNearestNeighbourTest_isKind(p *Testjts_GeometryTestCase) bool {
-	return p != nil && p.jkind_ >= 234 && p.jkind_ <= 234
+	return p != nil && p.jkind_ >= 246 && p.jkind_ <= 246
 }
 func IndexStrtree_STRtreeNearestNeighbourTest_downcast(p *Testjts_GeometryTestCase) *IndexStrtree_STRtreeNearestNeighbourTest {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 234 || p.jkind_ > 234 {
+	if p.jkind_ < 246 || p.jkind_ > 246 {
 		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.index.strtree.STRtreeNearestNeighbourTest"))
 	}
 	return (*IndexStrtree_STRtreeNearestNeighbourTest)(unsafe.Pointer(p))
 }
 
-var IndexStrtree_STRtreeNearestNeighbourTest_POINTS_B *java.String = jlit_2023
-var IndexStrtree_STRtreeNearestNeighbourTest_POINTS_A *java.String = jlit_2024
+var IndexStrtree_STRtreeNearestNeighbourTest_POINTS_B *java.String = jlit_2310
+var IndexStrtree_STRtreeNearestNeighbourTest_POINTS_A *java.String = jlit_2311
 
 func IndexStrtree_STRtreeNearestNeighbourTest_new(Name_ *java.String) *IndexStrtree_STRtreeNearestNeighbourTest {
 	this := &IndexStrtree_STRtreeNearestNeighbourTest{}
-	this.jkind_ = 234
+	this.jkind_ = 246
 	this.JSetSelf(this)
 	this.IndexStrtree_STRtreeNearestNeighbourTest_init(Name_)
 	return this
@@ -78,26 +78,26 @@ func (this *IndexStrtree_STRtreeNearestNeighbourTest) TestNearestNeighboursTrees
 }
 func (this *IndexStrtree_STRtreeNearestNeighbourTest) TestNearestNeighbourEmpty() {
 	var tree *IndexStrtree_STRtree = IndexStrtree_STRtree_new()
-	var geom *Geom_Geometry = this.Read_String(jlit_536)
+	var geom *Geom_Geometry = this.Read_String(jlit_550)
 	var nn any = tree.NearestNeighbour_Envelope_Object_ItemDistance(geom.GetEnvelopeInternal(), Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(geom))), java.AnyTo[IndexStrtree_ItemDistance](java.Ref(IndexStrtree_GeometryItemDistance_new())))
 	junit.TestCase_assertTrue_boolean((nn == nil))
 }
 func (this *IndexStrtree_STRtreeNearestNeighbourTest) TestNearestNeighbours() {
-	this.checkNN_String_String(jlit_2024, jlit_2025)
+	this.checkNN_String_String(jlit_2311, jlit_2312)
 }
 func (this *IndexStrtree_STRtreeNearestNeighbourTest) TestNearestNeighbourSingleItem() {
-	this.checkNN_String_String(jlit_2026, jlit_2026)
+	this.checkNN_String_String(jlit_2313, jlit_2313)
 }
 func (this *IndexStrtree_STRtreeNearestNeighbourTest) TestNearestNeighbours2() {
-	this.checkNN_String_String_String_String(jlit_2024, jlit_2023, jlit_2027, jlit_2028)
+	this.checkNN_String_String_String_String(jlit_2311, jlit_2310, jlit_2314, jlit_2315)
 }
 func (this *IndexStrtree_STRtreeNearestNeighbourTest) TestWithinDistance() {
-	this.checkWithinDistance_String_String_double_boolean(jlit_2024, jlit_2023, float64(int32(2)), true)
-	this.checkWithinDistance_String_String_double_boolean(jlit_2024, jlit_2023, float64(int32(1)), false)
+	this.checkWithinDistance_String_String_double_boolean(jlit_2311, jlit_2310, float64(int32(2)), true)
+	this.checkWithinDistance_String_String_double_boolean(jlit_2311, jlit_2310, float64(int32(1)), false)
 }
 func (this *IndexStrtree_STRtreeNearestNeighbourTest) TestKNearestNeighborsEmpty() {
 	var tree *IndexStrtree_STRtree = IndexStrtree_STRtree_new()
-	var geom *Geom_Geometry = this.Read_String(jlit_536)
+	var geom *Geom_Geometry = this.Read_String(jlit_550)
 	var nn []any = tree.NearestNeighbour_Envelope_Object_ItemDistance_int(geom.GetEnvelopeInternal(), Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(geom))), java.AnyTo[IndexStrtree_ItemDistance](java.Ref(IndexStrtree_GeometryItemDistance_new())), int32(5))
 	junit.TestCase_assertTrue_boolean((int32(len(nn)) == int32(0)))
 }
@@ -202,7 +202,7 @@ func (this *IndexStrtree_STRtreeNearestNeighbourTest) TestKNearestNeighbors() {
 }
 func TestIndexStrtree_STRtreeNearestNeighbourTest_testKNearestNeighbors(t *testing.T) {
 	junit.Run(t, func() {
-		tc := IndexStrtree_STRtreeNearestNeighbourTest_new(jlit_2029)
+		tc := IndexStrtree_STRtreeNearestNeighbourTest_new(jlit_2316)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestKNearestNeighbors()
@@ -210,7 +210,7 @@ func TestIndexStrtree_STRtreeNearestNeighbourTest_testKNearestNeighbors(t *testi
 }
 func TestIndexStrtree_STRtreeNearestNeighbourTest_testKNearestNeighborsEmpty(t *testing.T) {
 	junit.Run(t, func() {
-		tc := IndexStrtree_STRtreeNearestNeighbourTest_new(jlit_2030)
+		tc := IndexStrtree_STRtreeNearestNeighbourTest_new(jlit_2317)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestKNearestNeighborsEmpty()
@@ -218,7 +218,7 @@ func TestIndexStrtree_STRtreeNearestNeighbourTest_testKNearestNeighborsEmpty(t *
 }
 func TestIndexStrtree_STRtreeNearestNeighbourTest_testNearestNeighbourEmpty(t *testing.T) {
 	junit.Run(t, func() {
-		tc := IndexStrtree_STRtreeNearestNeighbourTest_new(jlit_2031)
+		tc := IndexStrtree_STRtreeNearestNeighbourTest_new(jlit_2318)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestNearestNeighbourEmpty()
@@ -226,7 +226,7 @@ func TestIndexStrtree_STRtreeNearestNeighbourTest_testNearestNeighbourEmpty(t *t
 }
 func TestIndexStrtree_STRtreeNearestNeighbourTest_testNearestNeighbourSingleItem(t *testing.T) {
 	junit.Run(t, func() {
-		tc := IndexStrtree_STRtreeNearestNeighbourTest_new(jlit_2032)
+		tc := IndexStrtree_STRtreeNearestNeighbourTest_new(jlit_2319)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestNearestNeighbourSingleItem()
@@ -234,7 +234,7 @@ func TestIndexStrtree_STRtreeNearestNeighbourTest_testNearestNeighbourSingleItem
 }
 func TestIndexStrtree_STRtreeNearestNeighbourTest_testNearestNeighbours(t *testing.T) {
 	junit.Run(t, func() {
-		tc := IndexStrtree_STRtreeNearestNeighbourTest_new(jlit_2033)
+		tc := IndexStrtree_STRtreeNearestNeighbourTest_new(jlit_2320)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestNearestNeighbours()
@@ -242,7 +242,7 @@ func TestIndexStrtree_STRtreeNearestNeighbourTest_testNearestNeighbours(t *testi
 }
 func TestIndexStrtree_STRtreeNearestNeighbourTest_testNearestNeighbours2(t *testing.T) {
 	junit.Run(t, func() {
-		tc := IndexStrtree_STRtreeNearestNeighbourTest_new(jlit_2034)
+		tc := IndexStrtree_STRtreeNearestNeighbourTest_new(jlit_2321)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestNearestNeighbours2()
@@ -250,7 +250,7 @@ func TestIndexStrtree_STRtreeNearestNeighbourTest_testNearestNeighbours2(t *test
 }
 func TestIndexStrtree_STRtreeNearestNeighbourTest_testNearestNeighboursEmpty(t *testing.T) {
 	junit.Run(t, func() {
-		tc := IndexStrtree_STRtreeNearestNeighbourTest_new(jlit_2035)
+		tc := IndexStrtree_STRtreeNearestNeighbourTest_new(jlit_2322)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestNearestNeighboursEmpty()
@@ -258,7 +258,7 @@ func TestIndexStrtree_STRtreeNearestNeighbourTest_testNearestNeighboursEmpty(t *
 }
 func TestIndexStrtree_STRtreeNearestNeighbourTest_testNearestNeighboursTreesEmpty(t *testing.T) {
 	junit.Run(t, func() {
-		tc := IndexStrtree_STRtreeNearestNeighbourTest_new(jlit_2036)
+		tc := IndexStrtree_STRtreeNearestNeighbourTest_new(jlit_2323)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestNearestNeighboursTreesEmpty()
@@ -266,7 +266,7 @@ func TestIndexStrtree_STRtreeNearestNeighbourTest_testNearestNeighboursTreesEmpt
 }
 func TestIndexStrtree_STRtreeNearestNeighbourTest_testWithinDistance(t *testing.T) {
 	junit.Run(t, func() {
-		tc := IndexStrtree_STRtreeNearestNeighbourTest_new(jlit_2037)
+		tc := IndexStrtree_STRtreeNearestNeighbourTest_new(jlit_2324)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestWithinDistance()

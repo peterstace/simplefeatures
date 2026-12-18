@@ -40,13 +40,13 @@ func OperationBuffer_VariableBufferTest_isInstance(o any) bool {
 	return ok
 }
 func OperationBuffer_VariableBufferTest_isKind(p *Testjts_GeometryTestCase) bool {
-	return p != nil && p.jkind_ >= 248 && p.jkind_ <= 248
+	return p != nil && p.jkind_ >= 260 && p.jkind_ <= 260
 }
 func OperationBuffer_VariableBufferTest_downcast(p *Testjts_GeometryTestCase) *OperationBuffer_VariableBufferTest {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 248 || p.jkind_ > 248 {
+	if p.jkind_ < 260 || p.jkind_ > 260 {
 		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.buffer.VariableBufferTest"))
 	}
 	return (*OperationBuffer_VariableBufferTest)(unsafe.Pointer(p))
@@ -56,7 +56,7 @@ const OperationBuffer_VariableBufferTest_DEFAULT_TOLERANCE float64 = float64(0.0
 
 func OperationBuffer_VariableBufferTest_new(name *java.String) *OperationBuffer_VariableBufferTest {
 	this := &OperationBuffer_VariableBufferTest{}
-	this.jkind_ = 248
+	this.jkind_ = 260
 	this.JSetSelf(this)
 	this.OperationBuffer_VariableBufferTest_init(name)
 	return this
@@ -65,40 +65,40 @@ func (this *OperationBuffer_VariableBufferTest) OperationBuffer_VariableBufferTe
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *OperationBuffer_VariableBufferTest) TestZeroWidth() {
-	this.checkBuffer_String_double_double_String(jlit_3073, float64(int32(0)), float64(int32(0)), jlit_534)
+	this.checkBuffer_String_double_double_String(jlit_3457, float64(int32(0)), float64(int32(0)), jlit_548)
 }
 func (this *OperationBuffer_VariableBufferTest) TestZeroLength() {
-	this.checkBuffer_String_double_double_String(jlit_3074, float64(int32(0)), float64(int32(0)), jlit_534)
+	this.checkBuffer_String_double_double_String(jlit_3458, float64(int32(0)), float64(int32(0)), jlit_548)
 }
 func (this *OperationBuffer_VariableBufferTest) TestSegmentInverseDist() {
-	this.checkBuffer_String_double_double_String(jlit_3075, float64(int32(10)), float64(int32(1)), jlit_3076)
+	this.checkBuffer_String_double_double_String(jlit_3459, float64(int32(10)), float64(int32(1)), jlit_3460)
 }
 func (this *OperationBuffer_VariableBufferTest) TestSegmentSameDist() {
-	this.checkBuffer_String_double_double_String(jlit_3075, float64(int32(10)), float64(int32(10)), jlit_3077)
+	this.checkBuffer_String_double_double_String(jlit_3459, float64(int32(10)), float64(int32(10)), jlit_3461)
 }
 func (this *OperationBuffer_VariableBufferTest) TestOneSegment() {
-	this.checkBuffer_String_double_double_String(jlit_3075, float64(int32(10)), float64(int32(30)), jlit_3078)
+	this.checkBuffer_String_double_double_String(jlit_3459, float64(int32(10)), float64(int32(30)), jlit_3462)
 }
 func (this *OperationBuffer_VariableBufferTest) TestSegments2() {
-	this.checkBuffer_String_double_double_String(jlit_3079, float64(int32(10)), float64(int32(20)), jlit_3080)
+	this.checkBuffer_String_double_double_String(jlit_3463, float64(int32(10)), float64(int32(20)), jlit_3464)
 }
 func (this *OperationBuffer_VariableBufferTest) TestLargeDistance() {
-	this.checkBuffer_String_double_double_String(jlit_3081, float64(int32(1)), float64(int32(200)), jlit_3082)
+	this.checkBuffer_String_double_double_String(jlit_3465, float64(int32(1)), float64(int32(200)), jlit_3466)
 }
 func (this *OperationBuffer_VariableBufferTest) TestZeroDistanceAtVertex() {
-	this.checkBuffer_String_doubleArr_String(jlit_3083, []float64{float64(int32(5)), float64(int32(0)), float64(int32(5))}, jlit_3084)
+	this.checkBuffer_String_doubleArr_String(jlit_3467, []float64{float64(int32(5)), float64(int32(0)), float64(int32(5))}, jlit_3468)
 }
 func (this *OperationBuffer_VariableBufferTest) TestZeroDistancesForSegment() {
-	this.checkBuffer_String_doubleArr_String(jlit_3085, []float64{float64(int32(5)), float64(int32(0)), float64(int32(0)), float64(int32(5))}, jlit_3086)
+	this.checkBuffer_String_doubleArr_String(jlit_3469, []float64{float64(int32(5)), float64(int32(0)), float64(int32(0)), float64(int32(5))}, jlit_3470)
 }
 func (this *OperationBuffer_VariableBufferTest) TestIssue998_Spike() {
-	this.checkBuffer_String_doubleArr_String(jlit_3087, []float64{float64(6.47), float64(6.9), float64(int32(7))}, jlit_3088)
+	this.checkBuffer_String_doubleArr_String(jlit_3471, []float64{float64(6.47), float64(6.9), float64(int32(7))}, jlit_3472)
 }
 func (this *OperationBuffer_VariableBufferTest) TestNoReverseSpike() {
-	this.checkBuffer_String_doubleArr_String(jlit_3089, []float64{float64(int32(4)), float64(int32(7))}, jlit_3090)
+	this.checkBuffer_String_doubleArr_String(jlit_3473, []float64{float64(int32(4)), float64(int32(7))}, jlit_3474)
 }
 func (this *OperationBuffer_VariableBufferTest) TestNoShortCapSegments() {
-	this.checkBuffer_String_doubleArr_String(jlit_3091, []float64{float64(int32(5)), float64(int32(9))}, jlit_3092)
+	this.checkBuffer_String_doubleArr_String(jlit_3475, []float64{float64(int32(5)), float64(int32(9))}, jlit_3476)
 }
 func (this *OperationBuffer_VariableBufferTest) checkBuffer_String_double_double_String(wkt *java.String, startDist float64, endDist float64, wktExpected *java.String) {
 	var geom *Geom_Geometry = this.Read_String(wkt)
@@ -116,7 +116,7 @@ func (this *OperationBuffer_VariableBufferTest) checkBuffer_Geometry_String(actu
 }
 func TestOperationBuffer_VariableBufferTest_testIssue998_Spike(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_VariableBufferTest_new(jlit_3093)
+		tc := OperationBuffer_VariableBufferTest_new(jlit_3477)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestIssue998_Spike()
@@ -124,7 +124,7 @@ func TestOperationBuffer_VariableBufferTest_testIssue998_Spike(t *testing.T) {
 }
 func TestOperationBuffer_VariableBufferTest_testLargeDistance(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_VariableBufferTest_new(jlit_3094)
+		tc := OperationBuffer_VariableBufferTest_new(jlit_3478)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestLargeDistance()
@@ -132,7 +132,7 @@ func TestOperationBuffer_VariableBufferTest_testLargeDistance(t *testing.T) {
 }
 func TestOperationBuffer_VariableBufferTest_testNoReverseSpike(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_VariableBufferTest_new(jlit_3095)
+		tc := OperationBuffer_VariableBufferTest_new(jlit_3479)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestNoReverseSpike()
@@ -140,7 +140,7 @@ func TestOperationBuffer_VariableBufferTest_testNoReverseSpike(t *testing.T) {
 }
 func TestOperationBuffer_VariableBufferTest_testNoShortCapSegments(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_VariableBufferTest_new(jlit_3096)
+		tc := OperationBuffer_VariableBufferTest_new(jlit_3480)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestNoShortCapSegments()
@@ -148,7 +148,7 @@ func TestOperationBuffer_VariableBufferTest_testNoShortCapSegments(t *testing.T)
 }
 func TestOperationBuffer_VariableBufferTest_testOneSegment(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_VariableBufferTest_new(jlit_3097)
+		tc := OperationBuffer_VariableBufferTest_new(jlit_3481)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestOneSegment()
@@ -156,7 +156,7 @@ func TestOperationBuffer_VariableBufferTest_testOneSegment(t *testing.T) {
 }
 func TestOperationBuffer_VariableBufferTest_testSegmentInverseDist(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_VariableBufferTest_new(jlit_3098)
+		tc := OperationBuffer_VariableBufferTest_new(jlit_3482)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestSegmentInverseDist()
@@ -164,7 +164,7 @@ func TestOperationBuffer_VariableBufferTest_testSegmentInverseDist(t *testing.T)
 }
 func TestOperationBuffer_VariableBufferTest_testSegmentSameDist(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_VariableBufferTest_new(jlit_3099)
+		tc := OperationBuffer_VariableBufferTest_new(jlit_3483)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestSegmentSameDist()
@@ -172,7 +172,7 @@ func TestOperationBuffer_VariableBufferTest_testSegmentSameDist(t *testing.T) {
 }
 func TestOperationBuffer_VariableBufferTest_testSegments2(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_VariableBufferTest_new(jlit_3059)
+		tc := OperationBuffer_VariableBufferTest_new(jlit_3442)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestSegments2()
@@ -180,7 +180,7 @@ func TestOperationBuffer_VariableBufferTest_testSegments2(t *testing.T) {
 }
 func TestOperationBuffer_VariableBufferTest_testZeroDistanceAtVertex(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_VariableBufferTest_new(jlit_3100)
+		tc := OperationBuffer_VariableBufferTest_new(jlit_3484)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestZeroDistanceAtVertex()
@@ -188,7 +188,7 @@ func TestOperationBuffer_VariableBufferTest_testZeroDistanceAtVertex(t *testing.
 }
 func TestOperationBuffer_VariableBufferTest_testZeroDistancesForSegment(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_VariableBufferTest_new(jlit_3101)
+		tc := OperationBuffer_VariableBufferTest_new(jlit_3485)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestZeroDistancesForSegment()
@@ -196,7 +196,7 @@ func TestOperationBuffer_VariableBufferTest_testZeroDistancesForSegment(t *testi
 }
 func TestOperationBuffer_VariableBufferTest_testZeroLength(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_VariableBufferTest_new(jlit_1769)
+		tc := OperationBuffer_VariableBufferTest_new(jlit_2049)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestZeroLength()
@@ -204,7 +204,7 @@ func TestOperationBuffer_VariableBufferTest_testZeroLength(t *testing.T) {
 }
 func TestOperationBuffer_VariableBufferTest_testZeroWidth(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_VariableBufferTest_new(jlit_3102)
+		tc := OperationBuffer_VariableBufferTest_new(jlit_3486)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestZeroWidth()

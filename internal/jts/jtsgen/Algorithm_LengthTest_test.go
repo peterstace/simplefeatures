@@ -34,20 +34,20 @@ func Algorithm_LengthTest_isInstance(o any) bool {
 	return ok
 }
 func Algorithm_LengthTest_isKind(p *Testjts_GeometryTestCase) bool {
-	return p != nil && p.jkind_ >= 201 && p.jkind_ <= 201
+	return p != nil && p.jkind_ >= 208 && p.jkind_ <= 208
 }
 func Algorithm_LengthTest_downcast(p *Testjts_GeometryTestCase) *Algorithm_LengthTest {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 201 || p.jkind_ > 201 {
+	if p.jkind_ < 208 || p.jkind_ > 208 {
 		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.algorithm.LengthTest"))
 	}
 	return (*Algorithm_LengthTest)(unsafe.Pointer(p))
 }
 func Algorithm_LengthTest_new(name *java.String) *Algorithm_LengthTest {
 	this := &Algorithm_LengthTest{}
-	this.jkind_ = 201
+	this.jkind_ = 208
 	this.JSetSelf(this)
 	this.Algorithm_LengthTest_init(name)
 	return this
@@ -56,7 +56,7 @@ func (this *Algorithm_LengthTest) Algorithm_LengthTest_init(name *java.String) {
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *Algorithm_LengthTest) TestArea() {
-	this.CheckLengthOfLine_String_double(jlit_527, float64(400.0))
+	this.CheckLengthOfLine_String_double(jlit_541, float64(400.0))
 }
 func (this *Algorithm_LengthTest) CheckLengthOfLine_String_double(wkt *java.String, expectedLen float64) {
 	var ring *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.Read_String(wkt))))
@@ -66,7 +66,7 @@ func (this *Algorithm_LengthTest) CheckLengthOfLine_String_double(wkt *java.Stri
 }
 func TestAlgorithm_LengthTest_testArea(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_LengthTest_new(jlit_464)
+		tc := Algorithm_LengthTest_new(jlit_475)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestArea()

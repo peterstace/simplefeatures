@@ -91,6 +91,9 @@ func (this *Simplify_TaggedLineString) Size() int32 {
 	return this.parentLine.GetNumPoints_impl()
 }
 func (this *Simplify_TaggedLineString) GetComponentPoint() *Geom_Coordinate {
+	if this.resultSegs.Size() > int32(0) {
+		return Geom_LineSegment_fromAny(this.resultSegs.Get_int(int32(0))).p0
+	}
 	return this.GetParentCoordinates()[int32(1)]
 }
 func (this *Simplify_TaggedLineString) GetResultSize() int32 {

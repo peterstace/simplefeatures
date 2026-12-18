@@ -42,13 +42,13 @@ func Operation_BoundaryTest_isInstance(o any) bool {
 	return ok
 }
 func Operation_BoundaryTest_isKind(p *Testjts_GeometryTestCase) bool {
-	return p != nil && p.jkind_ >= 294 && p.jkind_ <= 294
+	return p != nil && p.jkind_ >= 306 && p.jkind_ <= 306
 }
 func Operation_BoundaryTest_downcast(p *Testjts_GeometryTestCase) *Operation_BoundaryTest {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 294 || p.jkind_ > 294 {
+	if p.jkind_ < 306 || p.jkind_ > 306 {
 		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.BoundaryTest"))
 	}
 	return (*Operation_BoundaryTest)(unsafe.Pointer(p))
@@ -58,7 +58,7 @@ const Operation_BoundaryTest_TOLERANCE float64 = float64(5.0e-5)
 
 func Operation_BoundaryTest_new(name *java.String) *Operation_BoundaryTest {
 	this := &Operation_BoundaryTest{}
-	this.jkind_ = 294
+	this.jkind_ = 306
 	this.JSetSelf(this)
 	this.Operation_BoundaryTest_init(name)
 	return this
@@ -69,53 +69,53 @@ func (this *Operation_BoundaryTest) Operation_BoundaryTest_init(name *java.Strin
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *Operation_BoundaryTest) Test1() {
-	var a *java.String = jlit_2739
-	this.runBoundaryTest_String_BoundaryNodeRule_String(a, Algorithm_BoundaryNodeRule_MULTIVALENT_ENDPOINT_BOUNDARY_RULE, jlit_568)
+	var a *java.String = jlit_3073
+	this.runBoundaryTest_String_BoundaryNodeRule_String(a, Algorithm_BoundaryNodeRule_MULTIVALENT_ENDPOINT_BOUNDARY_RULE, jlit_582)
 }
 func (this *Operation_BoundaryTest) Test2LinesTouchAtEndpoint2() {
-	var a *java.String = jlit_2739
-	this.runBoundaryTest_String_BoundaryNodeRule_String(a, Algorithm_BoundaryNodeRule_MOD2_BOUNDARY_RULE, jlit_2740)
-	this.runBoundaryTest_String_BoundaryNodeRule_String(a, Algorithm_BoundaryNodeRule_ENDPOINT_BOUNDARY_RULE, jlit_2741)
-	this.runBoundaryTest_String_BoundaryNodeRule_String(a, Algorithm_BoundaryNodeRule_MONOVALENT_ENDPOINT_BOUNDARY_RULE, jlit_2740)
-	this.runBoundaryTest_String_BoundaryNodeRule_String(a, Algorithm_BoundaryNodeRule_MULTIVALENT_ENDPOINT_BOUNDARY_RULE, jlit_568)
+	var a *java.String = jlit_3073
+	this.runBoundaryTest_String_BoundaryNodeRule_String(a, Algorithm_BoundaryNodeRule_MOD2_BOUNDARY_RULE, jlit_3074)
+	this.runBoundaryTest_String_BoundaryNodeRule_String(a, Algorithm_BoundaryNodeRule_ENDPOINT_BOUNDARY_RULE, jlit_3075)
+	this.runBoundaryTest_String_BoundaryNodeRule_String(a, Algorithm_BoundaryNodeRule_MONOVALENT_ENDPOINT_BOUNDARY_RULE, jlit_3074)
+	this.runBoundaryTest_String_BoundaryNodeRule_String(a, Algorithm_BoundaryNodeRule_MULTIVALENT_ENDPOINT_BOUNDARY_RULE, jlit_582)
 }
 func (this *Operation_BoundaryTest) Test3LinesTouchAtEndpoint2() {
-	var a *java.String = jlit_2742
-	this.runBoundaryTest_String_BoundaryNodeRule_String(a, Algorithm_BoundaryNodeRule_MOD2_BOUNDARY_RULE, jlit_2743)
-	this.runBoundaryTest_String_BoundaryNodeRule_String(a, Algorithm_BoundaryNodeRule_ENDPOINT_BOUNDARY_RULE, jlit_2743)
-	this.runBoundaryTest_String_BoundaryNodeRule_String(a, Algorithm_BoundaryNodeRule_MONOVALENT_ENDPOINT_BOUNDARY_RULE, jlit_2744)
-	this.runBoundaryTest_String_BoundaryNodeRule_String(a, Algorithm_BoundaryNodeRule_MULTIVALENT_ENDPOINT_BOUNDARY_RULE, jlit_568)
+	var a *java.String = jlit_3076
+	this.runBoundaryTest_String_BoundaryNodeRule_String(a, Algorithm_BoundaryNodeRule_MOD2_BOUNDARY_RULE, jlit_3077)
+	this.runBoundaryTest_String_BoundaryNodeRule_String(a, Algorithm_BoundaryNodeRule_ENDPOINT_BOUNDARY_RULE, jlit_3077)
+	this.runBoundaryTest_String_BoundaryNodeRule_String(a, Algorithm_BoundaryNodeRule_MONOVALENT_ENDPOINT_BOUNDARY_RULE, jlit_3078)
+	this.runBoundaryTest_String_BoundaryNodeRule_String(a, Algorithm_BoundaryNodeRule_MULTIVALENT_ENDPOINT_BOUNDARY_RULE, jlit_582)
 }
 func (this *Operation_BoundaryTest) TestMultiLineStringWithRingTouchAtEndpoint() {
-	var a *java.String = jlit_2745
-	this.runBoundaryTest_String_BoundaryNodeRule_String(a, Algorithm_BoundaryNodeRule_MOD2_BOUNDARY_RULE, jlit_2746)
-	this.runBoundaryTest_String_BoundaryNodeRule_String(a, Algorithm_BoundaryNodeRule_ENDPOINT_BOUNDARY_RULE, jlit_2746)
+	var a *java.String = jlit_3079
+	this.runBoundaryTest_String_BoundaryNodeRule_String(a, Algorithm_BoundaryNodeRule_MOD2_BOUNDARY_RULE, jlit_3080)
+	this.runBoundaryTest_String_BoundaryNodeRule_String(a, Algorithm_BoundaryNodeRule_ENDPOINT_BOUNDARY_RULE, jlit_3080)
 }
 func (this *Operation_BoundaryTest) TestRing() {
-	var a *java.String = jlit_2747
-	this.runBoundaryTest_String_BoundaryNodeRule_String(a, Algorithm_BoundaryNodeRule_MOD2_BOUNDARY_RULE, jlit_567)
-	this.runBoundaryTest_String_BoundaryNodeRule_String(a, Algorithm_BoundaryNodeRule_ENDPOINT_BOUNDARY_RULE, jlit_787)
+	var a *java.String = jlit_3081
+	this.runBoundaryTest_String_BoundaryNodeRule_String(a, Algorithm_BoundaryNodeRule_MOD2_BOUNDARY_RULE, jlit_581)
+	this.runBoundaryTest_String_BoundaryNodeRule_String(a, Algorithm_BoundaryNodeRule_ENDPOINT_BOUNDARY_RULE, jlit_822)
 }
 func (this *Operation_BoundaryTest) TestHasBoundaryPoint() {
-	this.checkHasBoundary_String_boolean(jlit_471, false)
+	this.checkHasBoundary_String_boolean(jlit_482, false)
 }
 func (this *Operation_BoundaryTest) TestHasBoundaryPointEmpty() {
-	this.checkHasBoundary_String_boolean(jlit_566, false)
+	this.checkHasBoundary_String_boolean(jlit_580, false)
 }
 func (this *Operation_BoundaryTest) TestHasBoundaryRingClosed() {
-	this.checkHasBoundary_String_boolean(jlit_2747, false)
+	this.checkHasBoundary_String_boolean(jlit_3081, false)
 }
 func (this *Operation_BoundaryTest) TestHasBoundaryMultiLineStringClosed() {
-	this.checkHasBoundary_String_boolean(jlit_2748, false)
+	this.checkHasBoundary_String_boolean(jlit_3082, false)
 }
 func (this *Operation_BoundaryTest) TestHasBoundaryMultiLineStringOpen() {
-	this.checkHasBoundary_String(jlit_2749)
+	this.checkHasBoundary_String(jlit_3083)
 }
 func (this *Operation_BoundaryTest) TestHasBoundaryPolygon() {
-	this.checkHasBoundary_String(jlit_799)
+	this.checkHasBoundary_String(jlit_834)
 }
 func (this *Operation_BoundaryTest) TestHasBoundaryPolygonEmpty() {
-	this.checkHasBoundary_String_boolean(jlit_534, false)
+	this.checkHasBoundary_String_boolean(jlit_548, false)
 }
 func (this *Operation_BoundaryTest) runBoundaryTest_String_BoundaryNodeRule_String(wkt *java.String, bnRule Algorithm_BoundaryNodeRule, wktExpected *java.String) {
 	var g *Geom_Geometry = this.rdr.Read_String(wkt)
@@ -137,7 +137,7 @@ func (this *Operation_BoundaryTest) checkHasBoundary_String_BoundaryNodeRule_boo
 }
 func TestOperation_BoundaryTest_test1(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Operation_BoundaryTest_new(jlit_1961)
+		tc := Operation_BoundaryTest_new(jlit_2244)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.Test1()
@@ -145,7 +145,7 @@ func TestOperation_BoundaryTest_test1(t *testing.T) {
 }
 func TestOperation_BoundaryTest_test2LinesTouchAtEndpoint2(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Operation_BoundaryTest_new(jlit_2750)
+		tc := Operation_BoundaryTest_new(jlit_3084)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.Test2LinesTouchAtEndpoint2()
@@ -153,7 +153,7 @@ func TestOperation_BoundaryTest_test2LinesTouchAtEndpoint2(t *testing.T) {
 }
 func TestOperation_BoundaryTest_test3LinesTouchAtEndpoint2(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Operation_BoundaryTest_new(jlit_2751)
+		tc := Operation_BoundaryTest_new(jlit_3085)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.Test3LinesTouchAtEndpoint2()
@@ -161,7 +161,7 @@ func TestOperation_BoundaryTest_test3LinesTouchAtEndpoint2(t *testing.T) {
 }
 func TestOperation_BoundaryTest_testHasBoundaryMultiLineStringClosed(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Operation_BoundaryTest_new(jlit_2752)
+		tc := Operation_BoundaryTest_new(jlit_3086)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestHasBoundaryMultiLineStringClosed()
@@ -169,7 +169,7 @@ func TestOperation_BoundaryTest_testHasBoundaryMultiLineStringClosed(t *testing.
 }
 func TestOperation_BoundaryTest_testHasBoundaryMultiLineStringOpen(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Operation_BoundaryTest_new(jlit_2753)
+		tc := Operation_BoundaryTest_new(jlit_3087)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestHasBoundaryMultiLineStringOpen()
@@ -177,7 +177,7 @@ func TestOperation_BoundaryTest_testHasBoundaryMultiLineStringOpen(t *testing.T)
 }
 func TestOperation_BoundaryTest_testHasBoundaryPoint(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Operation_BoundaryTest_new(jlit_2754)
+		tc := Operation_BoundaryTest_new(jlit_3088)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestHasBoundaryPoint()
@@ -185,7 +185,7 @@ func TestOperation_BoundaryTest_testHasBoundaryPoint(t *testing.T) {
 }
 func TestOperation_BoundaryTest_testHasBoundaryPointEmpty(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Operation_BoundaryTest_new(jlit_2755)
+		tc := Operation_BoundaryTest_new(jlit_3089)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestHasBoundaryPointEmpty()
@@ -193,7 +193,7 @@ func TestOperation_BoundaryTest_testHasBoundaryPointEmpty(t *testing.T) {
 }
 func TestOperation_BoundaryTest_testHasBoundaryPolygon(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Operation_BoundaryTest_new(jlit_2756)
+		tc := Operation_BoundaryTest_new(jlit_3090)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestHasBoundaryPolygon()
@@ -201,7 +201,7 @@ func TestOperation_BoundaryTest_testHasBoundaryPolygon(t *testing.T) {
 }
 func TestOperation_BoundaryTest_testHasBoundaryPolygonEmpty(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Operation_BoundaryTest_new(jlit_2757)
+		tc := Operation_BoundaryTest_new(jlit_3091)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestHasBoundaryPolygonEmpty()
@@ -209,7 +209,7 @@ func TestOperation_BoundaryTest_testHasBoundaryPolygonEmpty(t *testing.T) {
 }
 func TestOperation_BoundaryTest_testHasBoundaryRingClosed(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Operation_BoundaryTest_new(jlit_2758)
+		tc := Operation_BoundaryTest_new(jlit_3092)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestHasBoundaryRingClosed()
@@ -217,7 +217,7 @@ func TestOperation_BoundaryTest_testHasBoundaryRingClosed(t *testing.T) {
 }
 func TestOperation_BoundaryTest_testMultiLineStringWithRingTouchAtEndpoint(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Operation_BoundaryTest_new(jlit_2759)
+		tc := Operation_BoundaryTest_new(jlit_3093)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMultiLineStringWithRingTouchAtEndpoint()
@@ -225,7 +225,7 @@ func TestOperation_BoundaryTest_testMultiLineStringWithRingTouchAtEndpoint(t *te
 }
 func TestOperation_BoundaryTest_testRing(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Operation_BoundaryTest_new(jlit_2760)
+		tc := Operation_BoundaryTest_new(jlit_3094)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestRing()

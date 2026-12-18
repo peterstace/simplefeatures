@@ -81,7 +81,7 @@ func (this *OperationOverlayValidate_OffsetPointGenerator) extractPoints_LineStr
 func (this *OperationOverlayValidate_OffsetPointGenerator) computeOffsetPoints_Coordinate_Coordinate_double_List(p0 *Geom_Coordinate, p1 *Geom_Coordinate, offsetDistance float64, offsetPts java.List) {
 	var dx float64 = (p1.x - p0.x)
 	var dy float64 = (p1.y - p0.y)
-	var len_ float64 = java.Math_hypot(dx, dy)
+	var len_ float64 = Math_MathUtil_hypot(dx, dy)
 	var ux float64 = (float64(offsetDistance*dx) / len_)
 	var uy float64 = (float64(offsetDistance*dy) / len_)
 	var midX float64 = ((p1.x + p0.x) / float64(int32(2)))

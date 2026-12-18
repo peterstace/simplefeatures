@@ -41,20 +41,20 @@ func OperationUnion_UnaryUnionTest_isInstance(o any) bool {
 	return ok
 }
 func OperationUnion_UnaryUnionTest_isKind(p *Testjts_GeometryTestCase) bool {
-	return p != nil && p.jkind_ >= 290 && p.jkind_ <= 290
+	return p != nil && p.jkind_ >= 302 && p.jkind_ <= 302
 }
 func OperationUnion_UnaryUnionTest_downcast(p *Testjts_GeometryTestCase) *OperationUnion_UnaryUnionTest {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 290 || p.jkind_ > 290 {
+	if p.jkind_ < 302 || p.jkind_ > 302 {
 		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.union.UnaryUnionTest"))
 	}
 	return (*OperationUnion_UnaryUnionTest)(unsafe.Pointer(p))
 }
 func OperationUnion_UnaryUnionTest_new(name *java.String) *OperationUnion_UnaryUnionTest {
 	this := &OperationUnion_UnaryUnionTest{}
-	this.jkind_ = 290
+	this.jkind_ = 302
 	this.JSetSelf(this)
 	this.OperationUnion_UnaryUnionTest_init(name)
 	return this
@@ -64,22 +64,22 @@ func (this *OperationUnion_UnaryUnionTest) OperationUnion_UnaryUnionTest_init(na
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *OperationUnion_UnaryUnionTest) TestEmptyCollection() {
-	this.doTest_StringArr_String([]*java.String{}, jlit_1187)
+	this.doTest_StringArr_String([]*java.String{}, jlit_1412)
 }
 func (this *OperationUnion_UnaryUnionTest) TestEmptyPolygon() {
-	this.doTest_String_String(jlit_534, jlit_534)
+	this.doTest_String_String(jlit_548, jlit_548)
 }
 func (this *OperationUnion_UnaryUnionTest) TestEmptyPointWithLine() {
-	this.doTest_StringArr_String([]*java.String{jlit_566, jlit_470}, jlit_470)
+	this.doTest_StringArr_String([]*java.String{jlit_580, jlit_481}, jlit_481)
 }
 func (this *OperationUnion_UnaryUnionTest) TestPoints() {
-	this.doTest_StringArr_String([]*java.String{jlit_536, jlit_4356}, jlit_4357)
+	this.doTest_StringArr_String([]*java.String{jlit_550, jlit_4771}, jlit_4772)
 }
 func (this *OperationUnion_UnaryUnionTest) TestLineNoding() {
-	this.doTest_StringArr_String([]*java.String{jlit_4358}, jlit_4359)
+	this.doTest_StringArr_String([]*java.String{jlit_4773}, jlit_4774)
 }
 func (this *OperationUnion_UnaryUnionTest) TestAll() {
-	this.doTest_StringArr_String([]*java.String{jlit_4360}, jlit_4361)
+	this.doTest_StringArr_String([]*java.String{jlit_4775}, jlit_4776)
 }
 func (this *OperationUnion_UnaryUnionTest) doTest_StringArr_String(inputWKT []*java.String, expectedWKT *java.String) {
 	var result *Geom_Geometry
@@ -98,7 +98,7 @@ func (this *OperationUnion_UnaryUnionTest) doTest_String_String(inputWKT *java.S
 }
 func TestOperationUnion_UnaryUnionTest_testAll(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationUnion_UnaryUnionTest_new(jlit_512)
+		tc := OperationUnion_UnaryUnionTest_new(jlit_526)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestAll()
@@ -106,7 +106,7 @@ func TestOperationUnion_UnaryUnionTest_testAll(t *testing.T) {
 }
 func TestOperationUnion_UnaryUnionTest_testEmptyCollection(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationUnion_UnaryUnionTest_new(jlit_4362)
+		tc := OperationUnion_UnaryUnionTest_new(jlit_4777)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestEmptyCollection()
@@ -114,7 +114,7 @@ func TestOperationUnion_UnaryUnionTest_testEmptyCollection(t *testing.T) {
 }
 func TestOperationUnion_UnaryUnionTest_testEmptyPointWithLine(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationUnion_UnaryUnionTest_new(jlit_4363)
+		tc := OperationUnion_UnaryUnionTest_new(jlit_4778)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestEmptyPointWithLine()
@@ -122,7 +122,7 @@ func TestOperationUnion_UnaryUnionTest_testEmptyPointWithLine(t *testing.T) {
 }
 func TestOperationUnion_UnaryUnionTest_testEmptyPolygon(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationUnion_UnaryUnionTest_new(jlit_1630)
+		tc := OperationUnion_UnaryUnionTest_new(jlit_974)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestEmptyPolygon()
@@ -130,7 +130,7 @@ func TestOperationUnion_UnaryUnionTest_testEmptyPolygon(t *testing.T) {
 }
 func TestOperationUnion_UnaryUnionTest_testLineNoding(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationUnion_UnaryUnionTest_new(jlit_4364)
+		tc := OperationUnion_UnaryUnionTest_new(jlit_4779)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestLineNoding()
@@ -138,7 +138,7 @@ func TestOperationUnion_UnaryUnionTest_testLineNoding(t *testing.T) {
 }
 func TestOperationUnion_UnaryUnionTest_testPoints(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationUnion_UnaryUnionTest_new(jlit_1437)
+		tc := OperationUnion_UnaryUnionTest_new(jlit_1688)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPoints()

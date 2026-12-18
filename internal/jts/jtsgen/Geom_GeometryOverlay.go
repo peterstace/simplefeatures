@@ -34,9 +34,9 @@ func Geom_GeometryOverlay_isInstance(o any) bool {
 	return ok
 }
 
-var Geom_GeometryOverlay_OVERLAY_PROPERTY_NAME *java.String = jlit_71
-var Geom_GeometryOverlay_OVERLAY_PROPERTY_VALUE_NG *java.String = jlit_72
-var Geom_GeometryOverlay_OVERLAY_PROPERTY_VALUE_OLD *java.String = jlit_73
+var Geom_GeometryOverlay_OVERLAY_PROPERTY_NAME *java.String = jlit_79
+var Geom_GeometryOverlay_OVERLAY_PROPERTY_VALUE_NG *java.String = jlit_80
+var Geom_GeometryOverlay_OVERLAY_PROPERTY_VALUE_OLD *java.String = jlit_81
 var Geom_GeometryOverlay_OVERLAY_NG_DEFAULT bool = false
 var Geom_GeometryOverlay_isOverlayNG bool = Geom_GeometryOverlay_OVERLAY_NG_DEFAULT
 

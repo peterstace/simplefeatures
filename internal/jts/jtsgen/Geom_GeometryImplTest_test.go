@@ -54,33 +54,33 @@ func Geom_GeometryImplTest_suite() junit.Test {
 	panic(java.Unsupported("runtime junit.TestSuite_new_Class"))
 }
 func (this *Geom_GeometryImplTest) TestComparable() {
-	var point *Geom_Geometry = this.reader.Read_String(jlit_566)
-	var lineString *Geom_Geometry = this.reader.Read_String(jlit_1038)
-	var linearRing *Geom_Geometry = this.reader.Read_String(jlit_1460)
-	var polygon *Geom_Geometry = this.reader.Read_String(jlit_534)
-	var mpoint *Geom_Geometry = this.reader.Read_String(jlit_567)
-	var mlineString *Geom_Geometry = this.reader.Read_String(jlit_1461)
-	var mpolygon *Geom_Geometry = this.reader.Read_String(jlit_886)
-	var gc *Geom_Geometry = this.reader.Read_String(jlit_1187)
+	var point *Geom_Geometry = this.reader.Read_String(jlit_580)
+	var lineString *Geom_Geometry = this.reader.Read_String(jlit_896)
+	var linearRing *Geom_Geometry = this.reader.Read_String(jlit_1714)
+	var polygon *Geom_Geometry = this.reader.Read_String(jlit_548)
+	var mpoint *Geom_Geometry = this.reader.Read_String(jlit_581)
+	var mlineString *Geom_Geometry = this.reader.Read_String(jlit_1706)
+	var mpolygon *Geom_Geometry = this.reader.Read_String(jlit_1052)
+	var gc *Geom_Geometry = this.reader.Read_String(jlit_1412)
 	var geometries []*Geom_Geometry = []*Geom_Geometry{gc, mpolygon, mlineString, mpoint, polygon, linearRing, lineString, point}
 	var geometriesExpectedOrder []*Geom_Geometry = []*Geom_Geometry{point, mpoint, lineString, linearRing, mlineString, polygon, mpolygon, gc}
 	java.Arrays_sort_ObjectArr(java.ArrRef(geometries))
 	junit.TestCase_assertTrue_boolean(java.Arrays_equals_ObjectArr_ObjectArr(java.ArrRef(geometries), java.ArrRef(geometriesExpectedOrder)))
 }
 func (this *Geom_GeometryImplTest) TestPolygonRelate() {
-	var bigPolygon *Geom_Geometry = this.reader.Read_String(jlit_1462)
-	var smallPolygon *Geom_Geometry = this.reader.Read_String(jlit_1463)
+	var bigPolygon *Geom_Geometry = this.reader.Read_String(jlit_1715)
+	var smallPolygon *Geom_Geometry = this.reader.Read_String(jlit_1716)
 	junit.TestCase_assertTrue_boolean(bigPolygon.Contains_Geometry(smallPolygon))
 }
 func (this *Geom_GeometryImplTest) TestEmptyGeometryCentroid() {
-	junit.TestCase_assertTrue_boolean(this.reader.Read_String(jlit_566).GetCentroid().IsEmpty_impl())
-	junit.TestCase_assertTrue_boolean(this.reader.Read_String(jlit_534).GetCentroid().IsEmpty_impl())
-	junit.TestCase_assertTrue_boolean(this.reader.Read_String(jlit_1038).GetCentroid().IsEmpty_impl())
-	junit.TestCase_assertTrue_boolean(this.reader.Read_String(jlit_1187).GetCentroid().IsEmpty_impl())
-	junit.TestCase_assertTrue_boolean(this.reader.Read_String(jlit_1464).GetCentroid().IsEmpty_impl())
-	junit.TestCase_assertTrue_boolean(this.reader.Read_String(jlit_886).GetCentroid().IsEmpty_impl())
-	junit.TestCase_assertTrue_boolean(this.reader.Read_String(jlit_1461).GetCentroid().IsEmpty_impl())
-	junit.TestCase_assertTrue_boolean(this.reader.Read_String(jlit_567).GetCentroid().IsEmpty_impl())
+	junit.TestCase_assertTrue_boolean(this.reader.Read_String(jlit_580).GetCentroid().IsEmpty_impl())
+	junit.TestCase_assertTrue_boolean(this.reader.Read_String(jlit_548).GetCentroid().IsEmpty_impl())
+	junit.TestCase_assertTrue_boolean(this.reader.Read_String(jlit_896).GetCentroid().IsEmpty_impl())
+	junit.TestCase_assertTrue_boolean(this.reader.Read_String(jlit_1412).GetCentroid().IsEmpty_impl())
+	junit.TestCase_assertTrue_boolean(this.reader.Read_String(jlit_1717).GetCentroid().IsEmpty_impl())
+	junit.TestCase_assertTrue_boolean(this.reader.Read_String(jlit_1052).GetCentroid().IsEmpty_impl())
+	junit.TestCase_assertTrue_boolean(this.reader.Read_String(jlit_1706).GetCentroid().IsEmpty_impl())
+	junit.TestCase_assertTrue_boolean(this.reader.Read_String(jlit_581).GetCentroid().IsEmpty_impl())
 }
 func (this *Geom_GeometryImplTest) TestNoOutgoingDirEdgeFound() {
 	this.doTestFromCommcast2003AtYahooDotCa_WKTReader(this.reader)
@@ -89,17 +89,17 @@ func (this *Geom_GeometryImplTest) TestOutOfMemoryError() {
 	this.doTestFromCommcast2003AtYahooDotCa_WKTReader(Io_WKTReader_new())
 }
 func (this *Geom_GeometryImplTest) TestDepthMismatchAssertionFailedException() {
-	this.reader.Read_String(jlit_1465).Buffer_double(float64(int32(0)))
+	this.reader.Read_String(jlit_1718).Buffer_double(float64(int32(0)))
 }
 func (this *Geom_GeometryImplTest) doTestFromCommcast2003AtYahooDotCa_WKTReader(reader *Io_WKTReader) {
-	this.readerFloat.Read_String(jlit_1467).Intersection_Geometry(reader.Read_String(jlit_1466))
+	this.readerFloat.Read_String(jlit_1720).Intersection_Geometry(reader.Read_String(jlit_1719))
 }
 func (this *Geom_GeometryImplTest) TestEquals() {
-	var g *Geom_Geometry = this.reader.Read_String(jlit_1462)
-	var same *Geom_Geometry = this.reader.Read_String(jlit_1462)
-	var differentStart *Geom_Geometry = this.reader.Read_String(jlit_1468)
-	var differentFourth *Geom_Geometry = this.reader.Read_String(jlit_1469)
-	var differentSecond *Geom_Geometry = this.reader.Read_String(jlit_1470)
+	var g *Geom_Geometry = this.reader.Read_String(jlit_1715)
+	var same *Geom_Geometry = this.reader.Read_String(jlit_1715)
+	var differentStart *Geom_Geometry = this.reader.Read_String(jlit_1721)
+	var differentFourth *Geom_Geometry = this.reader.Read_String(jlit_1722)
+	var differentSecond *Geom_Geometry = this.reader.Read_String(jlit_1723)
 	this.doTestEquals_Geometry_Geometry_boolean_boolean_boolean_boolean(g, same, true, true, true, true)
 	this.doTestEquals_Geometry_Geometry_boolean_boolean_boolean_boolean(g, differentStart, true, false, false, true)
 	this.doTestEquals_Geometry_Geometry_boolean_boolean_boolean_boolean(g, differentFourth, false, false, false, false)
@@ -112,7 +112,7 @@ func (this *Geom_GeometryImplTest) doTestEquals_Geometry_Geometry_boolean_boolea
 	junit.TestCase_assertEquals_boolean_boolean(equalsHash, (a.HashCode() == b.HashCode()))
 }
 func (this *Geom_GeometryImplTest) TestInvalidateEnvelope() {
-	var g *Geom_Geometry = this.reader.Read_String(jlit_1462)
+	var g *Geom_Geometry = this.reader.Read_String(jlit_1715)
 	junit.TestCase_assertEquals_Object_Object(java.Ref(Geom_Envelope_new_double_double_double_double(float64(int32(0)), float64(int32(50)), float64(int32(0)), float64(int32(50)))), java.Ref(g.GetEnvelopeInternal()))
 	g.Apply_CoordinateFilter(java.AnyTo[Geom_CoordinateFilter](java.Ref(Geom_GeometryImplTest_1_new(this))))
 	junit.TestCase_assertEquals_Object_Object(java.Ref(Geom_Envelope_new_double_double_double_double(float64(int32(0)), float64(int32(50)), float64(int32(0)), float64(int32(50)))), java.Ref(g.GetEnvelopeInternal()))
@@ -120,12 +120,12 @@ func (this *Geom_GeometryImplTest) TestInvalidateEnvelope() {
 	junit.TestCase_assertEquals_Object_Object(java.Ref(Geom_Envelope_new_double_double_double_double(float64(int32(1)), float64(int32(51)), float64(int32(1)), float64(int32(51)))), java.Ref(g.GetEnvelopeInternal()))
 }
 func (this *Geom_GeometryImplTest) TestEquals1() {
-	var polygon1 *Geom_Geometry = this.reader.Read_String(jlit_1462)
-	var polygon2 *Geom_Geometry = this.reader.Read_String(jlit_1471)
+	var polygon1 *Geom_Geometry = this.reader.Read_String(jlit_1715)
+	var polygon2 *Geom_Geometry = this.reader.Read_String(jlit_1724)
 	junit.TestCase_assertTrue_boolean(polygon1.Equals_Geometry(polygon2))
 }
 func (this *Geom_GeometryImplTest) TestEqualsWithNull() {
-	var polygon *Geom_Geometry = this.reader.Read_String(jlit_1462)
+	var polygon *Geom_Geometry = this.reader.Read_String(jlit_1715)
 	junit.TestCase_assertTrue_boolean((!polygon.Equals_Geometry(nil)))
 	var g any = nil
 	junit.TestCase_assertTrue_boolean((!polygon.Equals_Object(g)))
@@ -160,17 +160,17 @@ func (this *Geom_GeometryImplTest) TestEqualsExactForPoints() {
 	this.doTestEqualsExact_Geometry_Geometry_Geometry_Geometry_Geometry_CollectionFactory((*Geom_Geometry)(unsafe.Pointer(x)), (*Geom_Geometry)(unsafe.Pointer(somethingExactlyEqual)), (*Geom_Geometry)(unsafe.Pointer(somethingNotEqualButSameClass)), (*Geom_Geometry)(unsafe.Pointer(sameClassButEmpty)), (*Geom_Geometry)(unsafe.Pointer(anotherSameClassButEmpty)), collectionFactory)
 }
 func (this *Geom_GeometryImplTest) TestEqualsExactForPolygons() {
-	var x *Geom_Polygon = Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1462))))
-	var somethingExactlyEqual *Geom_Polygon = Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1462))))
-	var somethingNotEqualButSameClass *Geom_Polygon = Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1471))))
-	var sameClassButEmpty *Geom_Polygon = Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_534))))
-	var anotherSameClassButEmpty *Geom_Polygon = Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_534))))
+	var x *Geom_Polygon = Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1715))))
+	var somethingExactlyEqual *Geom_Polygon = Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1715))))
+	var somethingNotEqualButSameClass *Geom_Polygon = Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1724))))
+	var sameClassButEmpty *Geom_Polygon = Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_548))))
+	var anotherSameClassButEmpty *Geom_Polygon = Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_548))))
 	var collectionFactory Geom_GeometryImplTest_CollectionFactory = java.AnyTo[Geom_GeometryImplTest_CollectionFactory](java.Ref(Geom_GeometryImplTest_6_new(this)))
 	this.doTestEqualsExact_Geometry_Geometry_Geometry_Geometry_Geometry_CollectionFactory((*Geom_Geometry)(unsafe.Pointer(x)), (*Geom_Geometry)(unsafe.Pointer(somethingExactlyEqual)), (*Geom_Geometry)(unsafe.Pointer(somethingNotEqualButSameClass)), (*Geom_Geometry)(unsafe.Pointer(sameClassButEmpty)), (*Geom_Geometry)(unsafe.Pointer(anotherSameClassButEmpty)), collectionFactory)
 }
 func (this *Geom_GeometryImplTest) TestEqualsExactForGeometryCollections() {
-	var polygon1 *Geom_Geometry = (*Geom_Geometry)(unsafe.Pointer(Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1462))))))
-	var polygon2 *Geom_Geometry = (*Geom_Geometry)(unsafe.Pointer(Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1471))))))
+	var polygon1 *Geom_Geometry = (*Geom_Geometry)(unsafe.Pointer(Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1715))))))
+	var polygon2 *Geom_Geometry = (*Geom_Geometry)(unsafe.Pointer(Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1724))))))
 	var x *Geom_GeometryCollection = this.geometryFactory.CreateGeometryCollection_GeometryArr([]*Geom_Geometry{polygon1, polygon2})
 	var somethingExactlyEqual *Geom_GeometryCollection = this.geometryFactory.CreateGeometryCollection_GeometryArr([]*Geom_Geometry{polygon1, polygon2})
 	var somethingNotEqualButSameClass *Geom_GeometryCollection = this.geometryFactory.CreateGeometryCollection_GeometryArr([]*Geom_Geometry{polygon2})
@@ -180,9 +180,9 @@ func (this *Geom_GeometryImplTest) TestEqualsExactForGeometryCollections() {
 	this.doTestEqualsExact_Geometry_Geometry_Geometry_Geometry_Geometry_CollectionFactory((*Geom_Geometry)(unsafe.Pointer(x)), (*Geom_Geometry)(unsafe.Pointer(somethingExactlyEqual)), (*Geom_Geometry)(unsafe.Pointer(somethingNotEqualButSameClass)), (*Geom_Geometry)(unsafe.Pointer(sameClassButEmpty)), (*Geom_Geometry)(unsafe.Pointer(anotherSameClassButEmpty)), collectionFactory)
 }
 func (this *Geom_GeometryImplTest) TestGeometryCollectionIntersects1() {
-	var gc0 *Geom_Geometry = this.reader.Read_String(jlit_1472)
-	var gc1 *Geom_Geometry = this.reader.Read_String(jlit_1473)
-	var gc2 *Geom_Geometry = this.reader.Read_String(jlit_1474)
+	var gc0 *Geom_Geometry = this.reader.Read_String(jlit_1725)
+	var gc1 *Geom_Geometry = this.reader.Read_String(jlit_1726)
+	var gc2 *Geom_Geometry = this.reader.Read_String(jlit_1727)
 	junit.TestCase_assertTrue_boolean(gc0.Intersects_Geometry(gc1))
 	junit.TestCase_assertTrue_boolean(gc1.Intersects_Geometry(gc2))
 	junit.TestCase_assertTrue_boolean((!gc0.Intersects_Geometry(gc2)))
@@ -191,18 +191,18 @@ func (this *Geom_GeometryImplTest) TestGeometryCollectionIntersects1() {
 	junit.TestCase_assertTrue_boolean((!gc2.Intersects_Geometry(gc0)))
 }
 func (this *Geom_GeometryImplTest) TestGeometryCollectionIntersects2() {
-	var gc0 *Geom_Geometry = this.reader.Read_String(jlit_1475)
-	var gc1 *Geom_Geometry = this.reader.Read_String(jlit_1473)
-	var gc2 *Geom_Geometry = this.reader.Read_String(jlit_1476)
+	var gc0 *Geom_Geometry = this.reader.Read_String(jlit_1728)
+	var gc1 *Geom_Geometry = this.reader.Read_String(jlit_1726)
+	var gc2 *Geom_Geometry = this.reader.Read_String(jlit_1729)
 	junit.TestCase_assertTrue_boolean(gc0.Intersects_Geometry(gc1))
 	junit.TestCase_assertTrue_boolean(gc1.Intersects_Geometry(gc2))
 	junit.TestCase_assertTrue_boolean(gc1.Intersects_Geometry(gc0))
 	junit.TestCase_assertTrue_boolean(gc2.Intersects_Geometry(gc1))
 }
 func (this *Geom_GeometryImplTest) TestGeometryCollectionIntersects3() {
-	var gc0 *Geom_Geometry = this.reader.Read_String(jlit_1477)
-	var gc1 *Geom_Geometry = this.reader.Read_String(jlit_1478)
-	var gc2 *Geom_Geometry = this.reader.Read_String(jlit_1479)
+	var gc0 *Geom_Geometry = this.reader.Read_String(jlit_1730)
+	var gc1 *Geom_Geometry = this.reader.Read_String(jlit_1731)
+	var gc2 *Geom_Geometry = this.reader.Read_String(jlit_1732)
 	junit.TestCase_assertTrue_boolean(gc0.Intersects_Geometry(gc2))
 	junit.TestCase_assertTrue_boolean((!gc0.Intersects_Geometry(gc1)))
 	junit.TestCase_assertTrue_boolean(gc1.Intersects_Geometry(gc2))
@@ -226,9 +226,9 @@ func (this *Geom_GeometryImplTest) doTestEqualsExact_Geometry_Geometry_Geometry_
 func (this *Geom_GeometryImplTest) doTestEqualsExact_Geometry_Geometry_Geometry_Geometry(x *Geom_Geometry, somethingExactlyEqual *Geom_Geometry, somethingEqualButNotExactly *Geom_Geometry, somethingNotEqualButSameClass *Geom_Geometry) {
 	var differentClass *Geom_Geometry
 	if Geom_Point_isKind((*Geom_Geometry)(unsafe.Pointer(x))) {
-		differentClass = this.reader.Read_String(jlit_1480)
+		differentClass = this.reader.Read_String(jlit_1733)
 	} else {
-		differentClass = this.reader.Read_String(jlit_1481)
+		differentClass = this.reader.Read_String(jlit_1734)
 	}
 	junit.TestCase_assertTrue_boolean(x.EqualsExact_Geometry(x))
 	junit.TestCase_assertTrue_boolean(x.EqualsExact_Geometry(somethingExactlyEqual))
@@ -242,7 +242,7 @@ func (this *Geom_GeometryImplTest) doTestEqualsExact_Geometry_Geometry_Geometry_
 }
 func TestGeom_GeometryImplTest_testComparable(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_GeometryImplTest_new(jlit_1482)
+		tc := Geom_GeometryImplTest_new(jlit_1735)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestComparable()
@@ -250,7 +250,7 @@ func TestGeom_GeometryImplTest_testComparable(t *testing.T) {
 }
 func TestGeom_GeometryImplTest_testDepthMismatchAssertionFailedException(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_GeometryImplTest_new(jlit_1483)
+		tc := Geom_GeometryImplTest_new(jlit_1736)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestDepthMismatchAssertionFailedException()
@@ -258,7 +258,7 @@ func TestGeom_GeometryImplTest_testDepthMismatchAssertionFailedException(t *test
 }
 func TestGeom_GeometryImplTest_testEmptyGeometryCentroid(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_GeometryImplTest_new(jlit_1484)
+		tc := Geom_GeometryImplTest_new(jlit_1737)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestEmptyGeometryCentroid()
@@ -266,7 +266,7 @@ func TestGeom_GeometryImplTest_testEmptyGeometryCentroid(t *testing.T) {
 }
 func TestGeom_GeometryImplTest_testEquals(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_GeometryImplTest_new(jlit_1389)
+		tc := Geom_GeometryImplTest_new(jlit_1640)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestEquals()
@@ -274,7 +274,7 @@ func TestGeom_GeometryImplTest_testEquals(t *testing.T) {
 }
 func TestGeom_GeometryImplTest_testEquals1(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_GeometryImplTest_new(jlit_1485)
+		tc := Geom_GeometryImplTest_new(jlit_1738)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestEquals1()
@@ -282,7 +282,7 @@ func TestGeom_GeometryImplTest_testEquals1(t *testing.T) {
 }
 func TestGeom_GeometryImplTest_testEqualsExactForGeometryCollections(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_GeometryImplTest_new(jlit_1486)
+		tc := Geom_GeometryImplTest_new(jlit_1739)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestEqualsExactForGeometryCollections()
@@ -290,7 +290,7 @@ func TestGeom_GeometryImplTest_testEqualsExactForGeometryCollections(t *testing.
 }
 func TestGeom_GeometryImplTest_testEqualsExactForLineStrings(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_GeometryImplTest_new(jlit_1487)
+		tc := Geom_GeometryImplTest_new(jlit_1740)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestEqualsExactForLineStrings()
@@ -298,7 +298,7 @@ func TestGeom_GeometryImplTest_testEqualsExactForLineStrings(t *testing.T) {
 }
 func TestGeom_GeometryImplTest_testEqualsExactForLinearRings(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_GeometryImplTest_new(jlit_1488)
+		tc := Geom_GeometryImplTest_new(jlit_1741)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestEqualsExactForLinearRings()
@@ -306,7 +306,7 @@ func TestGeom_GeometryImplTest_testEqualsExactForLinearRings(t *testing.T) {
 }
 func TestGeom_GeometryImplTest_testEqualsExactForPoints(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_GeometryImplTest_new(jlit_1489)
+		tc := Geom_GeometryImplTest_new(jlit_1742)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestEqualsExactForPoints()
@@ -314,7 +314,7 @@ func TestGeom_GeometryImplTest_testEqualsExactForPoints(t *testing.T) {
 }
 func TestGeom_GeometryImplTest_testEqualsExactForPolygons(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_GeometryImplTest_new(jlit_1490)
+		tc := Geom_GeometryImplTest_new(jlit_1743)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestEqualsExactForPolygons()
@@ -322,7 +322,7 @@ func TestGeom_GeometryImplTest_testEqualsExactForPolygons(t *testing.T) {
 }
 func TestGeom_GeometryImplTest_testEqualsWithNull(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_GeometryImplTest_new(jlit_1491)
+		tc := Geom_GeometryImplTest_new(jlit_1744)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestEqualsWithNull()
@@ -330,7 +330,7 @@ func TestGeom_GeometryImplTest_testEqualsWithNull(t *testing.T) {
 }
 func TestGeom_GeometryImplTest_testGeometryCollectionIntersects1(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_GeometryImplTest_new(jlit_1492)
+		tc := Geom_GeometryImplTest_new(jlit_1745)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestGeometryCollectionIntersects1()
@@ -338,7 +338,7 @@ func TestGeom_GeometryImplTest_testGeometryCollectionIntersects1(t *testing.T) {
 }
 func TestGeom_GeometryImplTest_testGeometryCollectionIntersects2(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_GeometryImplTest_new(jlit_1493)
+		tc := Geom_GeometryImplTest_new(jlit_1746)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestGeometryCollectionIntersects2()
@@ -346,7 +346,7 @@ func TestGeom_GeometryImplTest_testGeometryCollectionIntersects2(t *testing.T) {
 }
 func TestGeom_GeometryImplTest_testGeometryCollectionIntersects3(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_GeometryImplTest_new(jlit_1494)
+		tc := Geom_GeometryImplTest_new(jlit_1747)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestGeometryCollectionIntersects3()
@@ -354,7 +354,7 @@ func TestGeom_GeometryImplTest_testGeometryCollectionIntersects3(t *testing.T) {
 }
 func TestGeom_GeometryImplTest_testInvalidateEnvelope(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_GeometryImplTest_new(jlit_1495)
+		tc := Geom_GeometryImplTest_new(jlit_1748)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestInvalidateEnvelope()
@@ -362,7 +362,7 @@ func TestGeom_GeometryImplTest_testInvalidateEnvelope(t *testing.T) {
 }
 func TestGeom_GeometryImplTest_testNoOutgoingDirEdgeFound(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_GeometryImplTest_new(jlit_1496)
+		tc := Geom_GeometryImplTest_new(jlit_1749)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestNoOutgoingDirEdgeFound()
@@ -370,7 +370,7 @@ func TestGeom_GeometryImplTest_testNoOutgoingDirEdgeFound(t *testing.T) {
 }
 func TestGeom_GeometryImplTest_testOutOfMemoryError(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_GeometryImplTest_new(jlit_1497)
+		tc := Geom_GeometryImplTest_new(jlit_1750)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestOutOfMemoryError()
@@ -378,7 +378,7 @@ func TestGeom_GeometryImplTest_testOutOfMemoryError(t *testing.T) {
 }
 func TestGeom_GeometryImplTest_testPolygonRelate(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_GeometryImplTest_new(jlit_1498)
+		tc := Geom_GeometryImplTest_new(jlit_1751)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestPolygonRelate()

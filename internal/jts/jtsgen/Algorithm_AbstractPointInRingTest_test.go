@@ -33,76 +33,76 @@ func Algorithm_AbstractPointInRingTest_isInstance(o any) bool {
 	return ok
 }
 func Algorithm_AbstractPointInRingTest_isKind(p *Testjts_GeometryTestCase) bool {
-	return p != nil && p.jkind_ >= 191 && p.jkind_ <= 196
+	return p != nil && p.jkind_ >= 198 && p.jkind_ <= 203
 }
 func Algorithm_AbstractPointInRingTest_downcast(p *Testjts_GeometryTestCase) *Algorithm_AbstractPointInRingTest {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 191 || p.jkind_ > 196 {
+	if p.jkind_ < 198 || p.jkind_ > 203 {
 		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.algorithm.AbstractPointInRingTest"))
 	}
 	return (*Algorithm_AbstractPointInRingTest)(unsafe.Pointer(p))
 }
 
-var Algorithm_AbstractPointInRingTest_comb *java.String = jlit_446
-var Algorithm_AbstractPointInRingTest_repeatedPts *java.String = jlit_447
+var Algorithm_AbstractPointInRingTest_comb *java.String = jlit_456
+var Algorithm_AbstractPointInRingTest_repeatedPts *java.String = jlit_457
 
 func (this *Algorithm_AbstractPointInRingTest) Algorithm_AbstractPointInRingTest_init(name *java.String) {
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *Algorithm_AbstractPointInRingTest) TestBox() {
-	this.RunPtInRing_int_Coordinate_String(int32(0), Geom_Coordinate_new_double_double(float64(int32(10)), float64(int32(10))), jlit_448)
+	this.RunPtInRing_int_Coordinate_String(int32(0), Geom_Coordinate_new_double_double(float64(int32(10)), float64(int32(10))), jlit_458)
 }
 func (this *Algorithm_AbstractPointInRingTest) TestComplexRing() {
-	this.RunPtInRing_int_Coordinate_String(int32(0), Geom_Coordinate_new_double_double(float64(int32(0)), float64(int32(0))), jlit_449)
+	this.RunPtInRing_int_Coordinate_String(int32(0), Geom_Coordinate_new_double_double(float64(int32(0)), float64(int32(0))), jlit_459)
 }
 func (this *Algorithm_AbstractPointInRingTest) TestComb() {
-	this.RunPtInRing_int_Coordinate_String(int32(1), Geom_Coordinate_new_double_double(float64(int32(0)), float64(int32(0))), jlit_446)
-	this.RunPtInRing_int_Coordinate_String(int32(1), Geom_Coordinate_new_double_double(float64(int32(0)), float64(int32(1))), jlit_446)
-	this.RunPtInRing_int_Coordinate_String(int32(1), Geom_Coordinate_new_double_double(float64(int32(4)), float64(int32(5))), jlit_446)
-	this.RunPtInRing_int_Coordinate_String(int32(1), Geom_Coordinate_new_double_double(float64(int32(8)), float64(int32(5))), jlit_446)
-	this.RunPtInRing_int_Coordinate_String(int32(1), Geom_Coordinate_new_double_double(float64(int32(11)), float64(int32(5))), jlit_446)
-	this.RunPtInRing_int_Coordinate_String(int32(1), Geom_Coordinate_new_double_double(float64(int32(30)), float64(int32(5))), jlit_446)
-	this.RunPtInRing_int_Coordinate_String(int32(1), Geom_Coordinate_new_double_double(float64(int32(22)), float64(int32(7))), jlit_446)
-	this.RunPtInRing_int_Coordinate_String(int32(0), Geom_Coordinate_new_double_double(float64(int32(1)), float64(int32(5))), jlit_446)
-	this.RunPtInRing_int_Coordinate_String(int32(0), Geom_Coordinate_new_double_double(float64(int32(5)), float64(int32(5))), jlit_446)
-	this.RunPtInRing_int_Coordinate_String(int32(0), Geom_Coordinate_new_double_double(float64(int32(1)), float64(int32(7))), jlit_446)
-	this.RunPtInRing_int_Coordinate_String(int32(2), Geom_Coordinate_new_double_double(float64(int32(12)), float64(int32(10))), jlit_446)
-	this.RunPtInRing_int_Coordinate_String(int32(2), Geom_Coordinate_new_double_double(float64(int32(16)), float64(int32(5))), jlit_446)
-	this.RunPtInRing_int_Coordinate_String(int32(2), Geom_Coordinate_new_double_double(float64(int32(35)), float64(int32(5))), jlit_446)
+	this.RunPtInRing_int_Coordinate_String(int32(1), Geom_Coordinate_new_double_double(float64(int32(0)), float64(int32(0))), jlit_456)
+	this.RunPtInRing_int_Coordinate_String(int32(1), Geom_Coordinate_new_double_double(float64(int32(0)), float64(int32(1))), jlit_456)
+	this.RunPtInRing_int_Coordinate_String(int32(1), Geom_Coordinate_new_double_double(float64(int32(4)), float64(int32(5))), jlit_456)
+	this.RunPtInRing_int_Coordinate_String(int32(1), Geom_Coordinate_new_double_double(float64(int32(8)), float64(int32(5))), jlit_456)
+	this.RunPtInRing_int_Coordinate_String(int32(1), Geom_Coordinate_new_double_double(float64(int32(11)), float64(int32(5))), jlit_456)
+	this.RunPtInRing_int_Coordinate_String(int32(1), Geom_Coordinate_new_double_double(float64(int32(30)), float64(int32(5))), jlit_456)
+	this.RunPtInRing_int_Coordinate_String(int32(1), Geom_Coordinate_new_double_double(float64(int32(22)), float64(int32(7))), jlit_456)
+	this.RunPtInRing_int_Coordinate_String(int32(0), Geom_Coordinate_new_double_double(float64(int32(1)), float64(int32(5))), jlit_456)
+	this.RunPtInRing_int_Coordinate_String(int32(0), Geom_Coordinate_new_double_double(float64(int32(5)), float64(int32(5))), jlit_456)
+	this.RunPtInRing_int_Coordinate_String(int32(0), Geom_Coordinate_new_double_double(float64(int32(1)), float64(int32(7))), jlit_456)
+	this.RunPtInRing_int_Coordinate_String(int32(2), Geom_Coordinate_new_double_double(float64(int32(12)), float64(int32(10))), jlit_456)
+	this.RunPtInRing_int_Coordinate_String(int32(2), Geom_Coordinate_new_double_double(float64(int32(16)), float64(int32(5))), jlit_456)
+	this.RunPtInRing_int_Coordinate_String(int32(2), Geom_Coordinate_new_double_double(float64(int32(35)), float64(int32(5))), jlit_456)
 }
 func (this *Algorithm_AbstractPointInRingTest) TestRepeatedPts() {
-	this.RunPtInRing_int_Coordinate_String(int32(1), Geom_Coordinate_new_double_double(float64(int32(0)), float64(int32(0))), jlit_447)
-	this.RunPtInRing_int_Coordinate_String(int32(1), Geom_Coordinate_new_double_double(float64(int32(0)), float64(int32(1))), jlit_447)
-	this.RunPtInRing_int_Coordinate_String(int32(1), Geom_Coordinate_new_double_double(float64(int32(2)), float64(int32(5))), jlit_447)
-	this.RunPtInRing_int_Coordinate_String(int32(1), Geom_Coordinate_new_double_double(float64(int32(8)), float64(int32(5))), jlit_447)
-	this.RunPtInRing_int_Coordinate_String(int32(1), Geom_Coordinate_new_double_double(float64(int32(10)), float64(int32(5))), jlit_447)
-	this.RunPtInRing_int_Coordinate_String(int32(0), Geom_Coordinate_new_double_double(float64(int32(1)), float64(int32(5))), jlit_447)
-	this.RunPtInRing_int_Coordinate_String(int32(0), Geom_Coordinate_new_double_double(float64(int32(3)), float64(int32(5))), jlit_447)
+	this.RunPtInRing_int_Coordinate_String(int32(1), Geom_Coordinate_new_double_double(float64(int32(0)), float64(int32(0))), jlit_457)
+	this.RunPtInRing_int_Coordinate_String(int32(1), Geom_Coordinate_new_double_double(float64(int32(0)), float64(int32(1))), jlit_457)
+	this.RunPtInRing_int_Coordinate_String(int32(1), Geom_Coordinate_new_double_double(float64(int32(2)), float64(int32(5))), jlit_457)
+	this.RunPtInRing_int_Coordinate_String(int32(1), Geom_Coordinate_new_double_double(float64(int32(8)), float64(int32(5))), jlit_457)
+	this.RunPtInRing_int_Coordinate_String(int32(1), Geom_Coordinate_new_double_double(float64(int32(10)), float64(int32(5))), jlit_457)
+	this.RunPtInRing_int_Coordinate_String(int32(0), Geom_Coordinate_new_double_double(float64(int32(1)), float64(int32(5))), jlit_457)
+	this.RunPtInRing_int_Coordinate_String(int32(0), Geom_Coordinate_new_double_double(float64(int32(3)), float64(int32(5))), jlit_457)
 }
 func (this *Algorithm_AbstractPointInRingTest) TestRobustStressTriangles() {
-	this.RunPtInRing_int_Coordinate_String(int32(2), Geom_Coordinate_new_double_double(float64(25.374625374625374), float64(128.35564435564436)), jlit_450)
-	this.RunPtInRing_int_Coordinate_String(int32(0), Geom_Coordinate_new_double_double(float64(97.96039603960396), float64(782.0)), jlit_451)
+	this.RunPtInRing_int_Coordinate_String(int32(2), Geom_Coordinate_new_double_double(float64(25.374625374625374), float64(128.35564435564436)), jlit_460)
+	this.RunPtInRing_int_Coordinate_String(int32(0), Geom_Coordinate_new_double_double(float64(97.96039603960396), float64(782.0)), jlit_461)
 }
 func (this *Algorithm_AbstractPointInRingTest) TestRobustTriangle() {
-	this.RunPtInRing_int_Coordinate_String(int32(2), Geom_Coordinate_new_double_double(float64(3.166572116932842), float64(48.5390194687463)), jlit_452)
+	this.RunPtInRing_int_Coordinate_String(int32(2), Geom_Coordinate_new_double_double(float64(3.166572116932842), float64(48.5390194687463)), jlit_462)
 }
 func (this *Algorithm_AbstractPointInRingTest) RunPtInRing_int_Coordinate_String(a0 int32, a1 *Geom_Coordinate, a2 *java.String) {
 	switch this.jkind_ {
-	case 192:
+	case 199:
 		(*AlgorithmLocate_IndexedPointInAreaLocatorTest)(unsafe.Pointer(this)).RunPtInRing_int_Coordinate_String_impl(a0, a1, a2)
 		return
-	case 193:
+	case 200:
 		(*AlgorithmLocate_SimplePointInAreaLocatorTest)(unsafe.Pointer(this)).RunPtInRing_int_Coordinate_String_impl(a0, a1, a2)
 		return
-	case 194:
+	case 201:
 		(*Algorithm_LocatePointInRingTest)(unsafe.Pointer(this)).RunPtInRing_int_Coordinate_String_impl(a0, a1, a2)
 		return
-	case 195:
+	case 202:
 		(*Algorithm_PointInRingTest)(unsafe.Pointer(this)).RunPtInRing_int_Coordinate_String_impl(a0, a1, a2)
 		return
-	case 196:
+	case 203:
 		(*Algorithm_RayCrossingCounterTest)(unsafe.Pointer(this)).RunPtInRing_int_Coordinate_String_impl(a0, a1, a2)
 		return
 	}

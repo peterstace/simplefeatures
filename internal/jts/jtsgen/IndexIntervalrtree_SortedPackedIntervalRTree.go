@@ -56,7 +56,7 @@ func (this *IndexIntervalrtree_SortedPackedIntervalRTree) IndexIntervalrtree_Sor
 }
 func (this *IndexIntervalrtree_SortedPackedIntervalRTree) Insert_double_double_Object(min_ float64, max_ float64, item any) {
 	if this.root.Load() != nil {
-		panic(java.Ref(java.IllegalStateException_new_String(jlit_160)))
+		panic(java.Ref(java.IllegalStateException_new_String(jlit_169)))
 	}
 	this.leaves.Add_Object(IndexIntervalrtree_IntervalRTreeNode_toAny((*IndexIntervalrtree_IntervalRTreeNode)(unsafe.Pointer(IndexIntervalrtree_IntervalRTreeLeafNode_new(min_, max_, item)))))
 }

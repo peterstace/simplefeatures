@@ -47,7 +47,7 @@ func (this *Edgegraph_EdgeGraphTest) Edgegraph_EdgeGraphTest_init(name *java.Str
 	this.TestCase.TestCase_init_String(name)
 }
 func (this *Edgegraph_EdgeGraphTest) TestNode() {
-	var graph *Edgegraph_EdgeGraph = this.build_String(jlit_1298)
+	var graph *Edgegraph_EdgeGraph = this.build_String(jlit_1537)
 	this.checkEdgeRing_EdgeGraph_Coordinate_CoordinateArr(graph, Geom_Coordinate_new_double_double(float64(int32(0)), float64(int32(0))), []*Geom_Coordinate{Geom_Coordinate_new_double_double(float64(int32(1)), float64(int32(0))), Geom_Coordinate_new_double_double(float64(int32(0)), float64(int32(1))), Geom_Coordinate_new_double_double(float64(int32(-1)), float64(int32(0)))})
 	this.checkNodeValid_EdgeGraph_Coordinate_Coordinate(graph, Geom_Coordinate_new_double_double(float64(int32(0)), float64(int32(0))), Geom_Coordinate_new_double_double(float64(int32(1)), float64(int32(0))))
 	this.checkEdge_EdgeGraph_Coordinate_Coordinate(graph, Geom_Coordinate_new_double_double(float64(int32(0)), float64(int32(0))), Geom_Coordinate_new_double_double(float64(int32(1)), float64(int32(0))))
@@ -61,7 +61,7 @@ func (this *Edgegraph_EdgeGraphTest) TestNode() {
 	junit.TestCase_assertTrue_boolean((this.findEdge_EdgeGraph_double_double_double_double(graph, float64(int32(0)), float64(int32(0)), float64(int32(1)), float64(int32(0))).Degree() == int32(3)))
 }
 func (this *Edgegraph_EdgeGraphTest) TestRingGraph() {
-	var graph *Edgegraph_EdgeGraph = this.build_String(jlit_1299)
+	var graph *Edgegraph_EdgeGraph = this.build_String(jlit_1538)
 	var e *Edgegraph_HalfEdge = this.findEdge_EdgeGraph_double_double_double_double(graph, float64(int32(10)), float64(int32(10)), float64(int32(10)), float64(int32(90)))
 	var eNext *Edgegraph_HalfEdge = this.findEdge_EdgeGraph_double_double_double_double(graph, float64(int32(10)), float64(int32(90)), float64(int32(90)), float64(int32(90)))
 	junit.TestCase_assertTrue_boolean((unsafe.Pointer(e.Next()) == unsafe.Pointer(eNext)))
@@ -73,7 +73,7 @@ func (this *Edgegraph_EdgeGraphTest) TestRingGraph() {
 	this.checkNextPrev_EdgeGraph(graph)
 }
 func (this *Edgegraph_EdgeGraphTest) TestSingleEdgeGraph() {
-	var graph *Edgegraph_EdgeGraph = this.build_String(jlit_1300)
+	var graph *Edgegraph_EdgeGraph = this.build_String(jlit_1539)
 	this.checkNextPrev_EdgeGraph(graph)
 }
 func (this *Edgegraph_EdgeGraphTest) TestCCWAfterInserts() {
@@ -89,6 +89,18 @@ func (this *Edgegraph_EdgeGraphTest) TestCCWAfterInserts2() {
 	this.addEdge_EdgeGraph_double_double_double_double(graph, float64(int32(50)), float64(int32(200)), float64(int32(190)), float64(int32(50)))
 	this.addEdge_EdgeGraph_double_double_double_double(graph, float64(int32(50)), float64(int32(200)), float64(int32(200)), float64(int32(200)))
 	this.checkNodeValid_HalfEdge(e1)
+}
+func (this *Edgegraph_EdgeGraphTest) TestCompareRobust() {
+	var graph *Edgegraph_EdgeGraph = Edgegraph_EdgeGraph_new()
+	var e1 *Edgegraph_HalfEdge = this.addEdge_EdgeGraph_double_double_double_double(graph, float64(int32(1)), float64(int32(1)), float64(int32(0)), float64(0.5))
+	this.addEdge_EdgeGraph_double_double_double_double(graph, float64(int32(1)), float64(int32(1)), float64(int32(0)), float64(0.49999999999999994))
+	this.addEdge_EdgeGraph_double_double_double_double(graph, float64(int32(1)), float64(int32(1)), float64(int32(0)), float64(int32(1)))
+	var eUpper *Edgegraph_HalfEdge = this.findEdge_EdgeGraph_double_double_double_double(graph, float64(int32(1)), float64(int32(1)), float64(int32(0)), float64(0.5))
+	var eLower *Edgegraph_HalfEdge = this.findEdge_EdgeGraph_double_double_double_double(graph, float64(int32(1)), float64(int32(1)), float64(int32(0)), float64(0.49999999999999994))
+	junit.TestCase_assertTrue_String_boolean(jlit_1540, (eUpper.CompareTo_Object(Edgegraph_HalfEdge_toAny((*Edgegraph_HalfEdge)(unsafe.Pointer(eLower)))) != int32(0)))
+	junit.TestCase_assertTrue_String_boolean(jlit_1541, (eUpper.CompareTo_Object(Edgegraph_HalfEdge_toAny((*Edgegraph_HalfEdge)(unsafe.Pointer(eLower)))) == (-(eLower.CompareTo_Object(Edgegraph_HalfEdge_toAny((*Edgegraph_HalfEdge)(unsafe.Pointer(eUpper))))))))
+	this.checkNodeValid_HalfEdge(e1)
+	this.checkNextPrev_EdgeGraph(graph)
 }
 func (this *Edgegraph_EdgeGraphTest) checkEdgeRing_EdgeGraph_Coordinate_CoordinateArr(graph *Edgegraph_EdgeGraph, p *Geom_Coordinate, dest []*Geom_Coordinate) {
 	var e *Edgegraph_HalfEdge = graph.FindEdge_Coordinate_Coordinate(p, dest[int32(0)])
@@ -106,11 +118,11 @@ func (this *Edgegraph_EdgeGraphTest) checkEdge_EdgeGraph_Coordinate_Coordinate(g
 func (this *Edgegraph_EdgeGraphTest) checkNodeValid_EdgeGraph_Coordinate_Coordinate(graph *Edgegraph_EdgeGraph, p0 *Geom_Coordinate, p1 *Geom_Coordinate) {
 	var e *Edgegraph_HalfEdge = graph.FindEdge_Coordinate_Coordinate(p0, p1)
 	var isNodeValid bool = e.IsEdgesSorted()
-	junit.TestCase_assertTrue_String_boolean(java.Concat(jlit_1301, java.StrOfObject(Edgegraph_HalfEdge_toAny((*Edgegraph_HalfEdge)(unsafe.Pointer(e))))), isNodeValid)
+	junit.TestCase_assertTrue_String_boolean(java.Concat(jlit_1542, java.StrOfObject(Edgegraph_HalfEdge_toAny((*Edgegraph_HalfEdge)(unsafe.Pointer(e))))), isNodeValid)
 }
 func (this *Edgegraph_EdgeGraphTest) checkNodeValid_HalfEdge(e *Edgegraph_HalfEdge) {
 	var isNodeValid bool = e.IsEdgesSorted()
-	junit.TestCase_assertTrue_String_boolean(java.Concat(jlit_1301, java.StrOfObject(Edgegraph_HalfEdge_toAny((*Edgegraph_HalfEdge)(unsafe.Pointer(e))))), isNodeValid)
+	junit.TestCase_assertTrue_String_boolean(java.Concat(jlit_1542, java.StrOfObject(Edgegraph_HalfEdge_toAny((*Edgegraph_HalfEdge)(unsafe.Pointer(e))))), isNodeValid)
 }
 func (this *Edgegraph_EdgeGraphTest) checkNextPrev_EdgeGraph(graph *Edgegraph_EdgeGraph) {
 	var edges java.Collection = graph.GetVertexEdges()
@@ -144,7 +156,7 @@ func (this *Edgegraph_EdgeGraphTest) addEdge_EdgeGraph_double_double_double_doub
 }
 func TestEdgegraph_EdgeGraphTest_testCCWAfterInserts(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Edgegraph_EdgeGraphTest_new(jlit_1302)
+		tc := Edgegraph_EdgeGraphTest_new(jlit_1543)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestCCWAfterInserts()
@@ -152,15 +164,23 @@ func TestEdgegraph_EdgeGraphTest_testCCWAfterInserts(t *testing.T) {
 }
 func TestEdgegraph_EdgeGraphTest_testCCWAfterInserts2(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Edgegraph_EdgeGraphTest_new(jlit_1303)
+		tc := Edgegraph_EdgeGraphTest_new(jlit_1544)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestCCWAfterInserts2()
 	})
 }
+func TestEdgegraph_EdgeGraphTest_testCompareRobust(t *testing.T) {
+	junit.Run(t, func() {
+		tc := Edgegraph_EdgeGraphTest_new(jlit_1545)
+		tc.SetUp()
+		defer tc.TearDown()
+		tc.TestCompareRobust()
+	})
+}
 func TestEdgegraph_EdgeGraphTest_testNode(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Edgegraph_EdgeGraphTest_new(jlit_1304)
+		tc := Edgegraph_EdgeGraphTest_new(jlit_1546)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestNode()
@@ -168,7 +188,7 @@ func TestEdgegraph_EdgeGraphTest_testNode(t *testing.T) {
 }
 func TestEdgegraph_EdgeGraphTest_testRingGraph(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Edgegraph_EdgeGraphTest_new(jlit_1305)
+		tc := Edgegraph_EdgeGraphTest_new(jlit_1547)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestRingGraph()
@@ -176,7 +196,7 @@ func TestEdgegraph_EdgeGraphTest_testRingGraph(t *testing.T) {
 }
 func TestEdgegraph_EdgeGraphTest_testSingleEdgeGraph(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Edgegraph_EdgeGraphTest_new(jlit_1306)
+		tc := Edgegraph_EdgeGraphTest_new(jlit_1548)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestSingleEdgeGraph()

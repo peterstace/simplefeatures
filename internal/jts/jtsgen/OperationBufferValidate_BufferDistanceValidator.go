@@ -84,7 +84,7 @@ func (this *OperationBufferValidate_BufferDistanceValidator) IsValid() bool {
 		this.checkNegativeValid()
 	}
 	if OperationBufferValidate_BufferDistanceValidator_VERBOSE {
-		Util_Debug_println(java.Ref(java.Concat(jlit_268, java.StrOfDouble(this.minDistanceFound), jlit_269, java.StrOfDouble((float64(1.0) - (this.minDistanceFound / this.bufDistance))), jlit_270, java.StrOfDouble(this.maxDistanceFound), jlit_269, java.StrOfDouble(((this.maxDistanceFound / this.bufDistance) - float64(1.0))))))
+		Util_Debug_println(java.Ref(java.Concat(jlit_282, java.StrOfDouble(this.minDistanceFound), jlit_283, java.StrOfDouble((float64(1.0) - (this.minDistanceFound / this.bufDistance))), jlit_284, java.StrOfDouble(this.maxDistanceFound), jlit_283, java.StrOfDouble(((this.maxDistanceFound / this.bufDistance) - float64(1.0))))))
 	}
 	return this.isValid
 }
@@ -137,7 +137,7 @@ func (this *OperationBufferValidate_BufferDistanceValidator) checkMinimumDistanc
 		var pts []*Geom_Coordinate = distOp.NearestPoints()
 		this.errorLocation = distOp.NearestPoints()[int32(1)]
 		this.errorIndicator = (*Geom_Geometry)(unsafe.Pointer(g1.GetFactory().CreateLineString_CoordinateArr(pts)))
-		this.errMsg = java.Concat(jlit_271, java.StrOfDouble(this.minDistanceFound), jlit_272, Io_WKTWriter_toLineString_Coordinate_Coordinate(pts[int32(0)], pts[int32(1)]), jlit_96)
+		this.errMsg = java.Concat(jlit_285, java.StrOfDouble(this.minDistanceFound), jlit_286, Io_WKTWriter_toLineString_Coordinate_Coordinate(pts[int32(0)], pts[int32(1)]), jlit_104)
 	}
 }
 func (this *OperationBufferValidate_BufferDistanceValidator) checkMaximumDistance_Geometry_Geometry_double(input *Geom_Geometry, bufCurve *Geom_Geometry, maxDist float64) {
@@ -149,6 +149,6 @@ func (this *OperationBufferValidate_BufferDistanceValidator) checkMaximumDistanc
 		var pts []*Geom_Coordinate = haus.GetCoordinates()
 		this.errorLocation = pts[int32(1)]
 		this.errorIndicator = (*Geom_Geometry)(unsafe.Pointer(input.GetFactory().CreateLineString_CoordinateArr(pts)))
-		this.errMsg = java.Concat(jlit_273, java.StrOfDouble(this.maxDistanceFound), jlit_272, Io_WKTWriter_toLineString_Coordinate_Coordinate(pts[int32(0)], pts[int32(1)]), jlit_40)
+		this.errMsg = java.Concat(jlit_287, java.StrOfDouble(this.maxDistanceFound), jlit_286, Io_WKTWriter_toLineString_Coordinate_Coordinate(pts[int32(0)], pts[int32(1)]), jlit_48)
 	}
 }

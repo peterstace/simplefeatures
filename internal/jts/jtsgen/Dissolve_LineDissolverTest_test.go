@@ -49,46 +49,46 @@ func (this *Dissolve_LineDissolverTest) TestDebug() {
 	this.TestIsolatedRing()
 }
 func (this *Dissolve_LineDissolverTest) TestSingleSegmentLine() {
-	this.checkDissolve_String_String(jlit_470, jlit_470)
+	this.checkDissolve_String_String(jlit_481, jlit_481)
 }
 func (this *Dissolve_LineDissolverTest) TestTwoSegmentLine() {
-	this.checkDissolve_String_String(jlit_1261, jlit_1261)
+	this.checkDissolve_String_String(jlit_1500, jlit_1500)
 }
 func (this *Dissolve_LineDissolverTest) TestOverlappingTwoSegmentLines() {
-	this.checkDissolve_StringArr_String([]*java.String{jlit_1261, jlit_1262}, jlit_1263)
+	this.checkDissolve_StringArr_String([]*java.String{jlit_1500, jlit_1501}, jlit_1502)
 }
 func (this *Dissolve_LineDissolverTest) TestOverlappingLines3() {
-	this.checkDissolve_StringArr_String([]*java.String{jlit_1261, jlit_1262, jlit_1264}, jlit_1265)
+	this.checkDissolve_StringArr_String([]*java.String{jlit_1500, jlit_1501, jlit_1503}, jlit_1504)
 }
 func (this *Dissolve_LineDissolverTest) TestDivergingLines() {
-	this.checkDissolve_String_String(jlit_1266, jlit_1267)
+	this.checkDissolve_String_String(jlit_1505, jlit_1506)
 }
 func (this *Dissolve_LineDissolverTest) TestLollipop() {
-	this.checkDissolve_String_String(jlit_1268, jlit_1269)
+	this.checkDissolve_String_String(jlit_1507, jlit_1508)
 }
 func (this *Dissolve_LineDissolverTest) TestDisjointLines() {
-	this.checkDissolve_String_String(jlit_1270, jlit_1270)
+	this.checkDissolve_String_String(jlit_1509, jlit_1509)
 }
 func (this *Dissolve_LineDissolverTest) TestSingleLine() {
-	this.checkDissolve_String_String(jlit_1271, jlit_1272)
+	this.checkDissolve_String_String(jlit_1510, jlit_1511)
 }
 func (this *Dissolve_LineDissolverTest) TestOneSegmentY() {
-	this.checkDissolve_String_String(jlit_1273, jlit_1274)
+	this.checkDissolve_String_String(jlit_1512, jlit_1513)
 }
 func (this *Dissolve_LineDissolverTest) TestTwoSegmentY() {
-	this.checkDissolve_String_String(jlit_1275, jlit_1276)
+	this.checkDissolve_String_String(jlit_1514, jlit_1515)
 }
 func (this *Dissolve_LineDissolverTest) TestIsolatedRing() {
-	this.checkDissolve_String_String(jlit_1277, jlit_1277)
+	this.checkDissolve_String_String(jlit_1516, jlit_1516)
 }
 func (this *Dissolve_LineDissolverTest) TestIsolateRingFromMultipleLineStrings() {
-	this.checkDissolve_String_String(jlit_1278, jlit_1279)
+	this.checkDissolve_String_String(jlit_1517, jlit_1518)
 }
 func (this *Dissolve_LineDissolverTest) TestRingWithTail() {
-	this.checkDissolve_String_String(jlit_1280, jlit_1281)
+	this.checkDissolve_String_String(jlit_1519, jlit_1520)
 }
 func (this *Dissolve_LineDissolverTest) TestZeroLengthStartSegment() {
-	this.checkDissolve_String_String(jlit_1282, jlit_878)
+	this.checkDissolve_String_String(jlit_1521, jlit_897)
 }
 func (this *Dissolve_LineDissolverTest) checkDissolve_String_String(wkt *java.String, expectedWKT *java.String) {
 	this.checkDissolve_StringArr_String([]*java.String{wkt}, expectedWKT)
@@ -109,7 +109,7 @@ func (this *Dissolve_LineDissolverTest) checkDissolve_List_Geometry(geoms java.L
 }
 func TestDissolve_LineDissolverTest_testDebug(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Dissolve_LineDissolverTest_new(jlit_1283)
+		tc := Dissolve_LineDissolverTest_new(jlit_1522)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestDebug()
@@ -117,7 +117,7 @@ func TestDissolve_LineDissolverTest_testDebug(t *testing.T) {
 }
 func TestDissolve_LineDissolverTest_testDisjointLines(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Dissolve_LineDissolverTest_new(jlit_1284)
+		tc := Dissolve_LineDissolverTest_new(jlit_1523)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestDisjointLines()
@@ -125,7 +125,7 @@ func TestDissolve_LineDissolverTest_testDisjointLines(t *testing.T) {
 }
 func TestDissolve_LineDissolverTest_testDivergingLines(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Dissolve_LineDissolverTest_new(jlit_1285)
+		tc := Dissolve_LineDissolverTest_new(jlit_1524)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestDivergingLines()
@@ -133,7 +133,7 @@ func TestDissolve_LineDissolverTest_testDivergingLines(t *testing.T) {
 }
 func TestDissolve_LineDissolverTest_testIsolateRingFromMultipleLineStrings(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Dissolve_LineDissolverTest_new(jlit_1286)
+		tc := Dissolve_LineDissolverTest_new(jlit_1525)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestIsolateRingFromMultipleLineStrings()
@@ -141,7 +141,7 @@ func TestDissolve_LineDissolverTest_testIsolateRingFromMultipleLineStrings(t *te
 }
 func TestDissolve_LineDissolverTest_testIsolatedRing(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Dissolve_LineDissolverTest_new(jlit_1287)
+		tc := Dissolve_LineDissolverTest_new(jlit_1526)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestIsolatedRing()
@@ -149,7 +149,7 @@ func TestDissolve_LineDissolverTest_testIsolatedRing(t *testing.T) {
 }
 func TestDissolve_LineDissolverTest_testLollipop(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Dissolve_LineDissolverTest_new(jlit_1288)
+		tc := Dissolve_LineDissolverTest_new(jlit_1527)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestLollipop()
@@ -157,7 +157,7 @@ func TestDissolve_LineDissolverTest_testLollipop(t *testing.T) {
 }
 func TestDissolve_LineDissolverTest_testOneSegmentY(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Dissolve_LineDissolverTest_new(jlit_1289)
+		tc := Dissolve_LineDissolverTest_new(jlit_1528)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestOneSegmentY()
@@ -165,7 +165,7 @@ func TestDissolve_LineDissolverTest_testOneSegmentY(t *testing.T) {
 }
 func TestDissolve_LineDissolverTest_testOverlappingLines3(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Dissolve_LineDissolverTest_new(jlit_1290)
+		tc := Dissolve_LineDissolverTest_new(jlit_1529)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestOverlappingLines3()
@@ -173,7 +173,7 @@ func TestDissolve_LineDissolverTest_testOverlappingLines3(t *testing.T) {
 }
 func TestDissolve_LineDissolverTest_testOverlappingTwoSegmentLines(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Dissolve_LineDissolverTest_new(jlit_1291)
+		tc := Dissolve_LineDissolverTest_new(jlit_1530)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestOverlappingTwoSegmentLines()
@@ -181,7 +181,7 @@ func TestDissolve_LineDissolverTest_testOverlappingTwoSegmentLines(t *testing.T)
 }
 func TestDissolve_LineDissolverTest_testRingWithTail(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Dissolve_LineDissolverTest_new(jlit_1292)
+		tc := Dissolve_LineDissolverTest_new(jlit_1531)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestRingWithTail()
@@ -189,7 +189,7 @@ func TestDissolve_LineDissolverTest_testRingWithTail(t *testing.T) {
 }
 func TestDissolve_LineDissolverTest_testSingleLine(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Dissolve_LineDissolverTest_new(jlit_1293)
+		tc := Dissolve_LineDissolverTest_new(jlit_1532)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestSingleLine()
@@ -197,7 +197,7 @@ func TestDissolve_LineDissolverTest_testSingleLine(t *testing.T) {
 }
 func TestDissolve_LineDissolverTest_testSingleSegmentLine(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Dissolve_LineDissolverTest_new(jlit_1294)
+		tc := Dissolve_LineDissolverTest_new(jlit_1533)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestSingleSegmentLine()
@@ -205,7 +205,7 @@ func TestDissolve_LineDissolverTest_testSingleSegmentLine(t *testing.T) {
 }
 func TestDissolve_LineDissolverTest_testTwoSegmentLine(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Dissolve_LineDissolverTest_new(jlit_1295)
+		tc := Dissolve_LineDissolverTest_new(jlit_1534)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestTwoSegmentLine()
@@ -213,7 +213,7 @@ func TestDissolve_LineDissolverTest_testTwoSegmentLine(t *testing.T) {
 }
 func TestDissolve_LineDissolverTest_testTwoSegmentY(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Dissolve_LineDissolverTest_new(jlit_1296)
+		tc := Dissolve_LineDissolverTest_new(jlit_1535)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestTwoSegmentY()
@@ -221,7 +221,7 @@ func TestDissolve_LineDissolverTest_testTwoSegmentY(t *testing.T) {
 }
 func TestDissolve_LineDissolverTest_testZeroLengthStartSegment(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Dissolve_LineDissolverTest_new(jlit_1297)
+		tc := Dissolve_LineDissolverTest_new(jlit_1536)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestZeroLengthStartSegment()

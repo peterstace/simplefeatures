@@ -40,27 +40,27 @@ func Noding_FastNodingValidatorTest_isInstance(o any) bool {
 	return ok
 }
 func Noding_FastNodingValidatorTest_isKind(p *Testjts_GeometryTestCase) bool {
-	return p != nil && p.jkind_ >= 242 && p.jkind_ <= 242
+	return p != nil && p.jkind_ >= 254 && p.jkind_ <= 254
 }
 func Noding_FastNodingValidatorTest_downcast(p *Testjts_GeometryTestCase) *Noding_FastNodingValidatorTest {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 242 || p.jkind_ > 242 {
+	if p.jkind_ < 254 || p.jkind_ > 254 {
 		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.noding.FastNodingValidatorTest"))
 	}
 	return (*Noding_FastNodingValidatorTest)(unsafe.Pointer(p))
 }
 
-var Noding_FastNodingValidatorTest_VERTEX_INT []*java.String = []*java.String{jlit_2579, jlit_2580}
-var Noding_FastNodingValidatorTest_INTERIOR_INT []*java.String = []*java.String{jlit_2581, jlit_2582}
-var Noding_FastNodingValidatorTest_NO_INT []*java.String = []*java.String{jlit_2583, jlit_2584, jlit_2580}
-var Noding_FastNodingValidatorTest_SELF_INTERIOR_INT []*java.String = []*java.String{jlit_2585}
-var Noding_FastNodingValidatorTest_SELF_VERTEX_INT []*java.String = []*java.String{jlit_2586}
+var Noding_FastNodingValidatorTest_VERTEX_INT []*java.String = []*java.String{jlit_2912, jlit_2913}
+var Noding_FastNodingValidatorTest_INTERIOR_INT []*java.String = []*java.String{jlit_2914, jlit_2915}
+var Noding_FastNodingValidatorTest_NO_INT []*java.String = []*java.String{jlit_2916, jlit_2917, jlit_2913}
+var Noding_FastNodingValidatorTest_SELF_INTERIOR_INT []*java.String = []*java.String{jlit_2918}
+var Noding_FastNodingValidatorTest_SELF_VERTEX_INT []*java.String = []*java.String{jlit_2919}
 
 func Noding_FastNodingValidatorTest_new(name *java.String) *Noding_FastNodingValidatorTest {
 	this := &Noding_FastNodingValidatorTest{}
-	this.jkind_ = 242
+	this.jkind_ = 254
 	this.JSetSelf(this)
 	this.Noding_FastNodingValidatorTest_init(name)
 	return this
@@ -78,7 +78,7 @@ func Noding_FastNodingValidatorTest_toSegmentStrings(geoms java.Collection) java
 }
 func (this *Noding_FastNodingValidatorTest) TestInteriorIntersection() {
 	this.checkValid_StringArr_boolean(Noding_FastNodingValidatorTest_INTERIOR_INT, false)
-	this.checkIntersection_StringArr_String(Noding_FastNodingValidatorTest_INTERIOR_INT, jlit_2587)
+	this.checkIntersection_StringArr_String(Noding_FastNodingValidatorTest_INTERIOR_INT, jlit_2920)
 }
 func (this *Noding_FastNodingValidatorTest) TestVertexIntersection() {
 	this.checkValid_StringArr_boolean(Noding_FastNodingValidatorTest_VERTEX_INT, false)
@@ -123,7 +123,7 @@ func (this *Noding_FastNodingValidatorTest) checkIntersections_List_List(intPtsA
 }
 func TestNoding_FastNodingValidatorTest_testInteriorIntersection(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Noding_FastNodingValidatorTest_new(jlit_2588)
+		tc := Noding_FastNodingValidatorTest_new(jlit_2921)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestInteriorIntersection()
@@ -131,7 +131,7 @@ func TestNoding_FastNodingValidatorTest_testInteriorIntersection(t *testing.T) {
 }
 func TestNoding_FastNodingValidatorTest_testNoIntersection(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Noding_FastNodingValidatorTest_new(jlit_2589)
+		tc := Noding_FastNodingValidatorTest_new(jlit_2922)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestNoIntersection()
@@ -139,7 +139,7 @@ func TestNoding_FastNodingValidatorTest_testNoIntersection(t *testing.T) {
 }
 func TestNoding_FastNodingValidatorTest_testSelfInteriorIntersection(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Noding_FastNodingValidatorTest_new(jlit_2590)
+		tc := Noding_FastNodingValidatorTest_new(jlit_2923)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestSelfInteriorIntersection()
@@ -147,7 +147,7 @@ func TestNoding_FastNodingValidatorTest_testSelfInteriorIntersection(t *testing.
 }
 func TestNoding_FastNodingValidatorTest_testSelfVertexIntersection(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Noding_FastNodingValidatorTest_new(jlit_2591)
+		tc := Noding_FastNodingValidatorTest_new(jlit_2924)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestSelfVertexIntersection()
@@ -155,7 +155,7 @@ func TestNoding_FastNodingValidatorTest_testSelfVertexIntersection(t *testing.T)
 }
 func TestNoding_FastNodingValidatorTest_testVertexIntersection(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Noding_FastNodingValidatorTest_new(jlit_2592)
+		tc := Noding_FastNodingValidatorTest_new(jlit_2925)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestVertexIntersection()

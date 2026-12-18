@@ -58,7 +58,7 @@ func (this *Algorithm_PointLocator) Algorithm_PointLocator_init_BoundaryNodeRule
 	this.boundaryRule = Algorithm_BoundaryNodeRule_OGC_SFS_BOUNDARY_RULE
 
 	if boundaryRule == nil {
-		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_20)))
+		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_21)))
 	}
 	this.boundaryRule = boundaryRule
 }

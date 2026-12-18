@@ -44,12 +44,12 @@ func AlgorithmDistance_DistanceToPoint_new() *AlgorithmDistance_DistanceToPoint 
 func (this *AlgorithmDistance_DistanceToPoint) AlgorithmDistance_DistanceToPoint_init() {
 
 }
-func AlgorithmDistance_DistanceToPoint_computeDistance_Geometry_Coordinate_PointPairDistance(geom *Geom_Geometry, pt *Geom_Coordinate, ptDist *AlgorithmDistance_PointPairDistance) {
+func AlgorithmDistance_DistanceToPoint_computeDistance_Geometry_Coordinate_PointPairDistance(geom *Geom_Geometry, pt *Geom_Coordinate, geomPtDist *AlgorithmDistance_PointPairDistance) {
 	if Geom_LineString_isKind((*Geom_Geometry)(unsafe.Pointer(geom))) {
-		AlgorithmDistance_DistanceToPoint_computeDistance_LineString_Coordinate_PointPairDistance(Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(geom))), pt, ptDist)
+		AlgorithmDistance_DistanceToPoint_computeDistance_LineString_Coordinate_PointPairDistance(Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(geom))), pt, geomPtDist)
 	} else {
 		if Geom_Polygon_isKind((*Geom_Geometry)(unsafe.Pointer(geom))) {
-			AlgorithmDistance_DistanceToPoint_computeDistance_Polygon_Coordinate_PointPairDistance(Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(geom))), pt, ptDist)
+			AlgorithmDistance_DistanceToPoint_computeDistance_Polygon_Coordinate_PointPairDistance(Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(geom))), pt, geomPtDist)
 		} else {
 			if Geom_GeometryCollection_isKind((*Geom_Geometry)(unsafe.Pointer(geom))) {
 				var gc *Geom_GeometryCollection = Geom_GeometryCollection_downcast((*Geom_Geometry)(unsafe.Pointer(geom)))
@@ -57,16 +57,16 @@ func AlgorithmDistance_DistanceToPoint_computeDistance_Geometry_Coordinate_Point
 					var i int32 = int32(0)
 					for ; i < gc.GetNumGeometries_impl(); i++ {
 						var g *Geom_Geometry = gc.GetGeometryN_int_impl(i)
-						AlgorithmDistance_DistanceToPoint_computeDistance_Geometry_Coordinate_PointPairDistance(g, pt, ptDist)
+						AlgorithmDistance_DistanceToPoint_computeDistance_Geometry_Coordinate_PointPairDistance(g, pt, geomPtDist)
 					}
 				}
 			} else {
-				ptDist.SetMinimum_Coordinate_Coordinate(geom.GetCoordinate(), pt)
+				geomPtDist.SetMinimum_Coordinate_Coordinate(geom.GetCoordinate(), pt)
 			}
 		}
 	}
 }
-func AlgorithmDistance_DistanceToPoint_computeDistance_LineString_Coordinate_PointPairDistance(line *Geom_LineString, pt *Geom_Coordinate, ptDist *AlgorithmDistance_PointPairDistance) {
+func AlgorithmDistance_DistanceToPoint_computeDistance_LineString_Coordinate_PointPairDistance(line *Geom_LineString, pt *Geom_Coordinate, geomPtDist *AlgorithmDistance_PointPairDistance) {
 	var tempSegment *Geom_LineSegment = Geom_LineSegment_new()
 	var coords []*Geom_Coordinate = line.GetCoordinates_impl()
 	{
@@ -74,20 +74,20 @@ func AlgorithmDistance_DistanceToPoint_computeDistance_LineString_Coordinate_Poi
 		for ; i < (int32(len(coords)) - int32(1)); i++ {
 			tempSegment.SetCoordinates_Coordinate_Coordinate(coords[i], coords[(i+int32(1))])
 			var closestPt *Geom_Coordinate = tempSegment.ClosestPoint_Coordinate(pt)
-			ptDist.SetMinimum_Coordinate_Coordinate(closestPt, pt)
+			geomPtDist.SetMinimum_Coordinate_Coordinate(closestPt, pt)
 		}
 	}
 }
-func AlgorithmDistance_DistanceToPoint_computeDistance_LineSegment_Coordinate_PointPairDistance(segment *Geom_LineSegment, pt *Geom_Coordinate, ptDist *AlgorithmDistance_PointPairDistance) {
+func AlgorithmDistance_DistanceToPoint_computeDistance_LineSegment_Coordinate_PointPairDistance(segment *Geom_LineSegment, pt *Geom_Coordinate, geomPtDist *AlgorithmDistance_PointPairDistance) {
 	var closestPt *Geom_Coordinate = segment.ClosestPoint_Coordinate(pt)
-	ptDist.SetMinimum_Coordinate_Coordinate(closestPt, pt)
+	geomPtDist.SetMinimum_Coordinate_Coordinate(closestPt, pt)
 }
-func AlgorithmDistance_DistanceToPoint_computeDistance_Polygon_Coordinate_PointPairDistance(poly *Geom_Polygon, pt *Geom_Coordinate, ptDist *AlgorithmDistance_PointPairDistance) {
-	AlgorithmDistance_DistanceToPoint_computeDistance_LineString_Coordinate_PointPairDistance((*Geom_LineString)(unsafe.Pointer(poly.GetExteriorRing())), pt, ptDist)
+func AlgorithmDistance_DistanceToPoint_computeDistance_Polygon_Coordinate_PointPairDistance(poly *Geom_Polygon, pt *Geom_Coordinate, geomPtDist *AlgorithmDistance_PointPairDistance) {
+	AlgorithmDistance_DistanceToPoint_computeDistance_LineString_Coordinate_PointPairDistance((*Geom_LineString)(unsafe.Pointer(poly.GetExteriorRing())), pt, geomPtDist)
 	{
 		var i int32 = int32(0)
 		for ; i < poly.GetNumInteriorRing(); i++ {
-			AlgorithmDistance_DistanceToPoint_computeDistance_LineString_Coordinate_PointPairDistance((*Geom_LineString)(unsafe.Pointer(poly.GetInteriorRingN_int(i))), pt, ptDist)
+			AlgorithmDistance_DistanceToPoint_computeDistance_LineString_Coordinate_PointPairDistance((*Geom_LineString)(unsafe.Pointer(poly.GetInteriorRingN_int(i))), pt, geomPtDist)
 		}
 	}
 }

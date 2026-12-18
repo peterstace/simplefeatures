@@ -62,7 +62,7 @@ func (this *Linearref_LengthIndexOfPoint) IndexOfAfter_Coordinate_double(inputPt
 		return endIndex
 	}
 	var closestAfter float64 = this.indexOfFromStart_Coordinate_double(inputPt, minIndex)
-	Util_Assert_isTrue_boolean_String((closestAfter >= minIndex), jlit_224)
+	Util_Assert_isTrue_boolean_String((closestAfter >= minIndex), jlit_237)
 	return closestAfter
 }
 func (this *Linearref_LengthIndexOfPoint) indexOfFromStart_Coordinate_double(inputPt *Geom_Coordinate, minIndex float64) float64 {

@@ -55,7 +55,7 @@ func OperationOverlayng_EdgeMerger_merge(edges java.List) java.List {
 			edgeMap.Put_Object_Object(java.Ref(edgeKey), java.Ref(edge))
 			mergedEdges.Add_Object(java.Ref(edge))
 		} else {
-			Util_Assert_isTrue_boolean_String((baseEdge.Size() == edge.Size()), jlit_306)
+			Util_Assert_isTrue_boolean_String((baseEdge.Size() == edge.Size()), jlit_320)
 			baseEdge.Merge_Edge(edge)
 		}
 	}

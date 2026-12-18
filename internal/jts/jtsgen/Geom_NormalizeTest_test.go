@@ -47,121 +47,121 @@ func (this *Geom_NormalizeTest) Geom_NormalizeTest_init(Name_ *java.String) {
 	this.TestCase.TestCase_init_String(Name_)
 }
 func (this *Geom_NormalizeTest) TestNormalizePoint() {
-	var point *Geom_Point = Geom_Point_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1652))))
+	var point *Geom_Point = Geom_Point_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1930))))
 	point.Normalize_impl()
 	junit.TestCase_assertEquals_Object_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(Geom_Coordinate_new_double_double(float64(int32(30)), float64(int32(30)))))), Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(point.GetCoordinate_impl()))))
 }
 func (this *Geom_NormalizeTest) TestNormalizeEmptyPoint() {
-	var point *Geom_Point = Geom_Point_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_566))))
+	var point *Geom_Point = Geom_Point_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_580))))
 	point.Normalize_impl()
 	junit.TestCase_assertEquals_Object_Object(nil, Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(point.GetCoordinate_impl()))))
 }
 func (this *Geom_NormalizeTest) TestComparePoint() {
-	var p1 *Geom_Point = Geom_Point_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1652))))
-	var p2 *Geom_Point = Geom_Point_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1653))))
+	var p1 *Geom_Point = Geom_Point_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1930))))
+	var p2 *Geom_Point = Geom_Point_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1931))))
 	junit.TestCase_assertTrue_boolean((p1.CompareTo_Object(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(p2)))) < int32(0)))
 }
 func (this *Geom_NormalizeTest) TestCompareEmptyPoint() {
-	var p1 *Geom_Point = Geom_Point_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1652))))
-	var p2 *Geom_Point = Geom_Point_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_566))))
+	var p1 *Geom_Point = Geom_Point_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1930))))
+	var p2 *Geom_Point = Geom_Point_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_580))))
 	junit.TestCase_assertTrue_boolean((p1.CompareTo_Object(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(p2)))) > int32(0)))
 }
 func (this *Geom_NormalizeTest) TestNormalizeMultiPoint() {
-	var m *Geom_MultiPoint = Geom_MultiPoint_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1654))))
+	var m *Geom_MultiPoint = Geom_MultiPoint_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1932))))
 	m.Normalize_impl()
-	var expectedValue *Geom_MultiPoint = Geom_MultiPoint_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1655))))
+	var expectedValue *Geom_MultiPoint = Geom_MultiPoint_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1933))))
 	this.assertEqualsExact_Geometry_Geometry((*Geom_Geometry)(unsafe.Pointer(expectedValue)), (*Geom_Geometry)(unsafe.Pointer(m)))
-	var unexpectedValue *Geom_MultiPoint = Geom_MultiPoint_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1656))))
+	var unexpectedValue *Geom_MultiPoint = Geom_MultiPoint_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1934))))
 	junit.TestCase_assertTrue_boolean((!m.EqualsExact_Geometry((*Geom_Geometry)(unsafe.Pointer(unexpectedValue)))))
 }
 func (this *Geom_NormalizeTest) TestNormalizeLineString1() {
-	var l *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1657))))
+	var l *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1935))))
 	l.Normalize_impl()
-	var expectedValue *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1657))))
+	var expectedValue *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1935))))
 	this.assertEqualsExact_Geometry_Geometry((*Geom_Geometry)(unsafe.Pointer(expectedValue)), (*Geom_Geometry)(unsafe.Pointer(l)))
 }
 func (this *Geom_NormalizeTest) TestNormalizeLineString2() {
-	var l *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1657))))
+	var l *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1935))))
 	l.Normalize_impl()
-	var expectedValue *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1657))))
+	var expectedValue *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1935))))
 	this.assertEqualsExact_Geometry_Geometry((*Geom_Geometry)(unsafe.Pointer(expectedValue)), (*Geom_Geometry)(unsafe.Pointer(l)))
 }
 func (this *Geom_NormalizeTest) TestNormalizeLineString3() {
-	var l *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1658))))
+	var l *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1936))))
 	l.Normalize_impl()
-	var expectedValue *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1659))))
+	var expectedValue *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1937))))
 	this.assertEqualsExact_Geometry_Geometry((*Geom_Geometry)(unsafe.Pointer(expectedValue)), (*Geom_Geometry)(unsafe.Pointer(l)))
 }
 func (this *Geom_NormalizeTest) TestNormalizeLineString4() {
-	var l *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1658))))
+	var l *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1936))))
 	l.Normalize_impl()
-	var expectedValue *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1659))))
+	var expectedValue *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1937))))
 	this.assertEqualsExact_Geometry_Geometry((*Geom_Geometry)(unsafe.Pointer(expectedValue)), (*Geom_Geometry)(unsafe.Pointer(l)))
 }
 func (this *Geom_NormalizeTest) TestNormalizeLineString5() {
-	var l *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1660))))
+	var l *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1938))))
 	l.Normalize_impl()
-	var expectedValue *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1661))))
+	var expectedValue *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1939))))
 	this.assertEqualsExact_Geometry_Geometry((*Geom_Geometry)(unsafe.Pointer(expectedValue)), (*Geom_Geometry)(unsafe.Pointer(l)))
 }
 func (this *Geom_NormalizeTest) TestNormalizeStringNoSideEffect() {
-	var l *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1658))))
-	var ref *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1662))))
+	var l *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1936))))
+	var ref *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1940))))
 	var seg *Geom_LineString = l.GetFactory().CreateLineString_CoordinateArr([]*Geom_Coordinate{l.GetCoordinates_impl()[int32(0)], l.GetCoordinates_impl()[int32(1)]})
 	this.assertEqualsExact_Geometry_Geometry((*Geom_Geometry)(unsafe.Pointer(ref)), (*Geom_Geometry)(unsafe.Pointer(seg)))
 	l.Normalize_impl()
 	this.assertEqualsExact_Geometry_Geometry((*Geom_Geometry)(unsafe.Pointer(ref)), (*Geom_Geometry)(unsafe.Pointer(seg)))
 }
 func (this *Geom_NormalizeTest) TestNormalizeEmptyLineString() {
-	var l *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1038))))
+	var l *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_896))))
 	l.Normalize_impl()
-	var expectedValue *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1038))))
+	var expectedValue *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_896))))
 	this.assertEqualsExact_Geometry_Geometry((*Geom_Geometry)(unsafe.Pointer(expectedValue)), (*Geom_Geometry)(unsafe.Pointer(l)))
 }
 func (this *Geom_NormalizeTest) TestNormalizeEmptyPolygon() {
-	var actualValue *Geom_Polygon = Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_534))))
+	var actualValue *Geom_Polygon = Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_548))))
 	actualValue.Normalize_impl()
-	var expectedValue *Geom_Polygon = Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_534))))
+	var expectedValue *Geom_Polygon = Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_548))))
 	this.assertEqualsExact_Geometry_Geometry((*Geom_Geometry)(unsafe.Pointer(expectedValue)), (*Geom_Geometry)(unsafe.Pointer(actualValue)))
 }
 func (this *Geom_NormalizeTest) TestNormalizePolygon1() {
-	var actualValue *Geom_Polygon = Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1663))))
+	var actualValue *Geom_Polygon = Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1941))))
 	actualValue.Normalize_impl()
-	var expectedValue *Geom_Polygon = Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1664))))
+	var expectedValue *Geom_Polygon = Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1942))))
 	this.assertEqualsExact_Geometry_Geometry((*Geom_Geometry)(unsafe.Pointer(expectedValue)), (*Geom_Geometry)(unsafe.Pointer(actualValue)))
 }
 func (this *Geom_NormalizeTest) TestNormalizeMultiLineString() {
-	var actualValue *Geom_MultiLineString = Geom_MultiLineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1665))))
+	var actualValue *Geom_MultiLineString = Geom_MultiLineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1943))))
 	actualValue.Normalize_impl()
-	var expectedValue *Geom_MultiLineString = Geom_MultiLineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1666))))
+	var expectedValue *Geom_MultiLineString = Geom_MultiLineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1944))))
 	this.assertEqualsExact_Geometry_Geometry((*Geom_Geometry)(unsafe.Pointer(expectedValue)), (*Geom_Geometry)(unsafe.Pointer(actualValue)))
 }
 func (this *Geom_NormalizeTest) TestNormalizeMultiPolygon() {
-	var actualValue *Geom_MultiPolygon = Geom_MultiPolygon_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1667))))
+	var actualValue *Geom_MultiPolygon = Geom_MultiPolygon_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1945))))
 	actualValue.Normalize_impl()
-	var expectedValue *Geom_MultiPolygon = Geom_MultiPolygon_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1668))))
+	var expectedValue *Geom_MultiPolygon = Geom_MultiPolygon_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1946))))
 	this.assertEqualsExact_Geometry_Geometry((*Geom_Geometry)(unsafe.Pointer(expectedValue)), (*Geom_Geometry)(unsafe.Pointer(actualValue)))
 }
 func (this *Geom_NormalizeTest) TestNormalizeGeometryCollection() {
-	var actualValue *Geom_GeometryCollection = Geom_GeometryCollection_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1669))))
+	var actualValue *Geom_GeometryCollection = Geom_GeometryCollection_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1947))))
 	actualValue.Normalize_impl()
-	var expectedValue *Geom_GeometryCollection = Geom_GeometryCollection_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1670))))
+	var expectedValue *Geom_GeometryCollection = Geom_GeometryCollection_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1948))))
 	this.assertEqualsExact_Geometry_Geometry((*Geom_Geometry)(unsafe.Pointer(expectedValue)), (*Geom_Geometry)(unsafe.Pointer(actualValue)))
 }
 func (this *Geom_NormalizeTest) TestNormalizePackedCoordinateSequence() {
 	var pcsFactory *Geom_GeometryFactory = Geom_GeometryFactory_new_CoordinateSequenceFactory(java.AnyTo[Geom_CoordinateSequenceFactory](java.Ref(GeomImpl_PackedCoordinateSequenceFactory_DOUBLE_FACTORY)))
 	var pcsReader *Io_WKTReader = Io_WKTReader_new_GeometryFactory(pcsFactory)
-	var geom *Geom_Geometry = pcsReader.Read_String(jlit_1671)
+	var geom *Geom_Geometry = pcsReader.Read_String(jlit_1949)
 	geom.Normalize()
 	var clone *Geom_Geometry = geom.Copy()
 	this.assertEqualsExact_Geometry_Geometry(geom, clone)
 }
 func (this *Geom_NormalizeTest) assertEqualsExact_Geometry_Geometry(expectedValue *Geom_Geometry, actualValue *Geom_Geometry) {
-	junit.TestCase_assertTrue_String_boolean(java.Concat(jlit_208, java.StrOfObject(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(expectedValue)))), jlit_424, java.StrOfObject(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(actualValue))))), actualValue.EqualsExact_Geometry(expectedValue))
+	junit.TestCase_assertTrue_String_boolean(java.Concat(jlit_221, java.StrOfObject(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(expectedValue)))), jlit_434, java.StrOfObject(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(actualValue))))), actualValue.EqualsExact_Geometry(expectedValue))
 }
 func TestGeom_NormalizeTest_testCompareEmptyPoint(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_NormalizeTest_new(jlit_1672)
+		tc := Geom_NormalizeTest_new(jlit_1950)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestCompareEmptyPoint()
@@ -169,7 +169,7 @@ func TestGeom_NormalizeTest_testCompareEmptyPoint(t *testing.T) {
 }
 func TestGeom_NormalizeTest_testComparePoint(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_NormalizeTest_new(jlit_1673)
+		tc := Geom_NormalizeTest_new(jlit_1951)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestComparePoint()
@@ -177,7 +177,7 @@ func TestGeom_NormalizeTest_testComparePoint(t *testing.T) {
 }
 func TestGeom_NormalizeTest_testNormalizeEmptyLineString(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_NormalizeTest_new(jlit_1674)
+		tc := Geom_NormalizeTest_new(jlit_1952)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestNormalizeEmptyLineString()
@@ -185,7 +185,7 @@ func TestGeom_NormalizeTest_testNormalizeEmptyLineString(t *testing.T) {
 }
 func TestGeom_NormalizeTest_testNormalizeEmptyPoint(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_NormalizeTest_new(jlit_1675)
+		tc := Geom_NormalizeTest_new(jlit_1953)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestNormalizeEmptyPoint()
@@ -193,7 +193,7 @@ func TestGeom_NormalizeTest_testNormalizeEmptyPoint(t *testing.T) {
 }
 func TestGeom_NormalizeTest_testNormalizeEmptyPolygon(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_NormalizeTest_new(jlit_1676)
+		tc := Geom_NormalizeTest_new(jlit_1954)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestNormalizeEmptyPolygon()
@@ -201,7 +201,7 @@ func TestGeom_NormalizeTest_testNormalizeEmptyPolygon(t *testing.T) {
 }
 func TestGeom_NormalizeTest_testNormalizeGeometryCollection(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_NormalizeTest_new(jlit_1677)
+		tc := Geom_NormalizeTest_new(jlit_1955)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestNormalizeGeometryCollection()
@@ -209,7 +209,7 @@ func TestGeom_NormalizeTest_testNormalizeGeometryCollection(t *testing.T) {
 }
 func TestGeom_NormalizeTest_testNormalizeLineString1(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_NormalizeTest_new(jlit_1678)
+		tc := Geom_NormalizeTest_new(jlit_1956)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestNormalizeLineString1()
@@ -217,7 +217,7 @@ func TestGeom_NormalizeTest_testNormalizeLineString1(t *testing.T) {
 }
 func TestGeom_NormalizeTest_testNormalizeLineString2(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_NormalizeTest_new(jlit_1679)
+		tc := Geom_NormalizeTest_new(jlit_1957)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestNormalizeLineString2()
@@ -225,7 +225,7 @@ func TestGeom_NormalizeTest_testNormalizeLineString2(t *testing.T) {
 }
 func TestGeom_NormalizeTest_testNormalizeLineString3(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_NormalizeTest_new(jlit_1680)
+		tc := Geom_NormalizeTest_new(jlit_1958)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestNormalizeLineString3()
@@ -233,7 +233,7 @@ func TestGeom_NormalizeTest_testNormalizeLineString3(t *testing.T) {
 }
 func TestGeom_NormalizeTest_testNormalizeLineString4(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_NormalizeTest_new(jlit_1681)
+		tc := Geom_NormalizeTest_new(jlit_1959)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestNormalizeLineString4()
@@ -241,7 +241,7 @@ func TestGeom_NormalizeTest_testNormalizeLineString4(t *testing.T) {
 }
 func TestGeom_NormalizeTest_testNormalizeLineString5(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_NormalizeTest_new(jlit_1682)
+		tc := Geom_NormalizeTest_new(jlit_1960)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestNormalizeLineString5()
@@ -249,7 +249,7 @@ func TestGeom_NormalizeTest_testNormalizeLineString5(t *testing.T) {
 }
 func TestGeom_NormalizeTest_testNormalizeMultiLineString(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_NormalizeTest_new(jlit_1683)
+		tc := Geom_NormalizeTest_new(jlit_1961)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestNormalizeMultiLineString()
@@ -257,7 +257,7 @@ func TestGeom_NormalizeTest_testNormalizeMultiLineString(t *testing.T) {
 }
 func TestGeom_NormalizeTest_testNormalizeMultiPoint(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_NormalizeTest_new(jlit_1684)
+		tc := Geom_NormalizeTest_new(jlit_1962)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestNormalizeMultiPoint()
@@ -265,7 +265,7 @@ func TestGeom_NormalizeTest_testNormalizeMultiPoint(t *testing.T) {
 }
 func TestGeom_NormalizeTest_testNormalizeMultiPolygon(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_NormalizeTest_new(jlit_1685)
+		tc := Geom_NormalizeTest_new(jlit_1963)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestNormalizeMultiPolygon()
@@ -273,7 +273,7 @@ func TestGeom_NormalizeTest_testNormalizeMultiPolygon(t *testing.T) {
 }
 func TestGeom_NormalizeTest_testNormalizePackedCoordinateSequence(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_NormalizeTest_new(jlit_1686)
+		tc := Geom_NormalizeTest_new(jlit_1964)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestNormalizePackedCoordinateSequence()
@@ -281,7 +281,7 @@ func TestGeom_NormalizeTest_testNormalizePackedCoordinateSequence(t *testing.T) 
 }
 func TestGeom_NormalizeTest_testNormalizePoint(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_NormalizeTest_new(jlit_1687)
+		tc := Geom_NormalizeTest_new(jlit_1965)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestNormalizePoint()
@@ -289,7 +289,7 @@ func TestGeom_NormalizeTest_testNormalizePoint(t *testing.T) {
 }
 func TestGeom_NormalizeTest_testNormalizePolygon1(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_NormalizeTest_new(jlit_1688)
+		tc := Geom_NormalizeTest_new(jlit_1966)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestNormalizePolygon1()
@@ -297,7 +297,7 @@ func TestGeom_NormalizeTest_testNormalizePolygon1(t *testing.T) {
 }
 func TestGeom_NormalizeTest_testNormalizeStringNoSideEffect(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_NormalizeTest_new(jlit_1689)
+		tc := Geom_NormalizeTest_new(jlit_1967)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestNormalizeStringNoSideEffect()

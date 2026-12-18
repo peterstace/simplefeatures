@@ -54,7 +54,7 @@ func (this *Geom_MiscellaneousTest) Geom_MiscellaneousTest_init(name *java.Strin
 	this.TestCase.TestCase_init_String(name)
 }
 func (this *Geom_MiscellaneousTest) TestEnvelopeCloned() {
-	var a *Geom_Geometry = this.reader.Read_String(jlit_1450)
+	var a *Geom_Geometry = this.reader.Read_String(jlit_1702)
 	a.GetEnvelopeInternal()
 	var b *Geom_Geometry = a.Copy()
 	junit.TestCase_assertTrue_boolean((unsafe.Pointer(a.GetEnvelopeInternal()) != unsafe.Pointer(b.GetEnvelopeInternal())))
@@ -141,7 +141,7 @@ func (this *Geom_MiscellaneousTest) TestToPointArray() {
 	junit.TestCase_assertEquals_double_double_double(float64(int32(0)), points[int32(1)].GetY(), float64(0.1))
 }
 func (this *Geom_MiscellaneousTest) TestPolygonGetCoordinates() {
-	var p *Geom_Polygon = Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1606))))
+	var p *Geom_Polygon = Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1885))))
 	var coordinates []*Geom_Coordinate = p.GetCoordinates_impl()
 	junit.TestCase_assertEquals_int_int(int32(10), p.GetNumPoints_impl())
 	junit.TestCase_assertEquals_int_int(int32(10), int32(len(coordinates)))
@@ -185,8 +185,8 @@ func (this *Geom_MiscellaneousTest) TestEmptyPoint() {
 		}
 		return 0, false
 	}, nil)
-	junit.TestCase_assertEquals_String_String(jlit_566, p.ToString())
-	junit.TestCase_assertEquals_String_String(jlit_566, p.ToText())
+	junit.TestCase_assertEquals_String_String(jlit_580, p.ToString())
+	junit.TestCase_assertEquals_String_String(jlit_580, p.ToText())
 }
 func (this *Geom_MiscellaneousTest) TestEmptyLineString() {
 	var l *Geom_LineString = this.geometryFactory.CreateLineString_CoordinateArr(nil)
@@ -238,33 +238,33 @@ func (this *Geom_MiscellaneousTest) TestEmptyMultiPolygon() {
 }
 func (this *Geom_MiscellaneousTest) TestGetGeometryType() {
 	var g *Geom_GeometryCollection = (*Geom_GeometryCollection)(unsafe.Pointer(this.geometryFactory.CreateMultiPolygon_PolygonArr(nil)))
-	junit.TestCase_assertEquals_String_String(jlit_65, g.GetGeometryType())
+	junit.TestCase_assertEquals_String_String(jlit_73, g.GetGeometryType())
 }
 func (this *Geom_MiscellaneousTest) TestMultiPolygonIsSimple1() {
-	var g *Geom_Geometry = this.reader.Read_String(jlit_1607)
+	var g *Geom_Geometry = this.reader.Read_String(jlit_1886)
 	junit.TestCase_assertTrue_boolean(g.IsSimple())
 }
 func (this *Geom_MiscellaneousTest) TestPointIsSimple() {
-	var g *Geom_Geometry = this.reader.Read_String(jlit_568)
+	var g *Geom_Geometry = this.reader.Read_String(jlit_582)
 	junit.TestCase_assertTrue_boolean(g.IsSimple())
 }
 func (this *Geom_MiscellaneousTest) TestPointGetBoundary() {
-	var g *Geom_Geometry = this.reader.Read_String(jlit_568)
+	var g *Geom_Geometry = this.reader.Read_String(jlit_582)
 	junit.TestCase_assertTrue_boolean(g.GetBoundary().IsEmpty())
 }
 func (this *Geom_MiscellaneousTest) TestMultiPointGetBoundary() {
-	var g *Geom_Geometry = this.reader.Read_String(jlit_1608)
+	var g *Geom_Geometry = this.reader.Read_String(jlit_1887)
 	junit.TestCase_assertTrue_boolean(g.GetBoundary().IsEmpty())
 }
 func (this *Geom_MiscellaneousTest) TestLineStringGetBoundary1() {
-	var g *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1609))))
+	var g *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1888))))
 	junit.TestCase_assertTrue_boolean(Geom_MultiPoint_isKind((*Geom_Geometry)(unsafe.Pointer(g.GetBoundary_impl()))))
 	var boundary *Geom_MultiPoint = Geom_MultiPoint_downcast((*Geom_Geometry)(unsafe.Pointer(g.GetBoundary_impl())))
 	junit.TestCase_assertTrue_boolean(boundary.GetGeometryN_int_impl(int32(0)).Equals_Geometry((*Geom_Geometry)(unsafe.Pointer(g.GetStartPoint()))))
 	junit.TestCase_assertTrue_boolean(boundary.GetGeometryN_int_impl(int32(1)).Equals_Geometry((*Geom_Geometry)(unsafe.Pointer(g.GetEndPoint()))))
 }
 func (this *Geom_MiscellaneousTest) TestLineStringGetBoundary2() {
-	var g *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1610))))
+	var g *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1889))))
 	junit.TestCase_assertTrue_boolean(g.GetBoundary_impl().IsEmpty())
 }
 func (this *Geom_MiscellaneousTest) TestLinearRingIsSimple() {
@@ -273,31 +273,31 @@ func (this *Geom_MiscellaneousTest) TestLinearRingIsSimple() {
 	junit.TestCase_assertTrue_boolean(linearRing.IsSimple_impl())
 }
 func (this *Geom_MiscellaneousTest) TestPolygonIsSimple() {
-	var g *Geom_Geometry = this.reader.Read_String(jlit_1611)
+	var g *Geom_Geometry = this.reader.Read_String(jlit_1890)
 	junit.TestCase_assertTrue_boolean(g.IsSimple())
 }
 func (this *Geom_MiscellaneousTest) TestPolygonGetBoundary() {
-	var g *Geom_Geometry = this.reader.Read_String(jlit_1612)
-	var b *Geom_Geometry = this.reader.Read_String(jlit_1613)
+	var g *Geom_Geometry = this.reader.Read_String(jlit_1891)
+	var b *Geom_Geometry = this.reader.Read_String(jlit_1892)
 	junit.TestCase_assertTrue_boolean(b.EqualsExact_Geometry(g.GetBoundary()))
 }
 func (this *Geom_MiscellaneousTest) TestMultiPolygonGetBoundary1() {
-	var g *Geom_Geometry = this.reader.Read_String(jlit_1614)
-	var b *Geom_Geometry = this.reader.Read_String(jlit_1615)
+	var g *Geom_Geometry = this.reader.Read_String(jlit_1893)
+	var b *Geom_Geometry = this.reader.Read_String(jlit_1894)
 	junit.TestCase_assertTrue_boolean(b.EqualsExact_Geometry(g.GetBoundary()))
 }
 func (this *Geom_MiscellaneousTest) TestMultiPolygonIsSimple2() {
-	var g *Geom_Geometry = this.reader.Read_String(jlit_1616)
+	var g *Geom_Geometry = this.reader.Read_String(jlit_1895)
 	junit.TestCase_assertTrue_boolean(g.IsSimple())
 }
 func (this *Geom_MiscellaneousTest) TestMultiLineStringGetBoundary1() {
-	var g *Geom_Geometry = this.reader.Read_String(jlit_1617)
-	var m *Geom_Geometry = this.reader.Read_String(jlit_1618)
+	var g *Geom_Geometry = this.reader.Read_String(jlit_1896)
+	var m *Geom_Geometry = this.reader.Read_String(jlit_1897)
 	junit.TestCase_assertTrue_boolean(m.EqualsExact_Geometry(g.GetBoundary()))
 }
 func (this *Geom_MiscellaneousTest) TestMultiLineStringGetBoundary2() {
-	var g *Geom_Geometry = this.reader.Read_String(jlit_1619)
-	var m *Geom_Geometry = this.reader.Read_String(jlit_1620)
+	var g *Geom_Geometry = this.reader.Read_String(jlit_1898)
+	var m *Geom_Geometry = this.reader.Read_String(jlit_1899)
 	junit.TestCase_assertTrue_boolean(m.EqualsExact_Geometry(g.GetBoundary()))
 }
 func (this *Geom_MiscellaneousTest) TestCoordinateNaN() {
@@ -339,7 +339,7 @@ func (this *Geom_MiscellaneousTest) TestPredicatesReturnFalseForEmptyGeometries(
 }
 func TestGeom_MiscellaneousTest_testBoundaryOfEmptyGeometry(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_MiscellaneousTest_new(jlit_1621)
+		tc := Geom_MiscellaneousTest_new(jlit_1900)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestBoundaryOfEmptyGeometry()
@@ -347,7 +347,7 @@ func TestGeom_MiscellaneousTest_testBoundaryOfEmptyGeometry(t *testing.T) {
 }
 func TestGeom_MiscellaneousTest_testCoordinateNaN(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_MiscellaneousTest_new(jlit_1622)
+		tc := Geom_MiscellaneousTest_new(jlit_1901)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestCoordinateNaN()
@@ -355,7 +355,7 @@ func TestGeom_MiscellaneousTest_testCoordinateNaN(t *testing.T) {
 }
 func TestGeom_MiscellaneousTest_testCreateEmptyGeometry(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_MiscellaneousTest_new(jlit_1623)
+		tc := Geom_MiscellaneousTest_new(jlit_1902)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestCreateEmptyGeometry()
@@ -363,7 +363,7 @@ func TestGeom_MiscellaneousTest_testCreateEmptyGeometry(t *testing.T) {
 }
 func TestGeom_MiscellaneousTest_testEmptyGeometryCollection(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_MiscellaneousTest_new(jlit_1624)
+		tc := Geom_MiscellaneousTest_new(jlit_1903)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestEmptyGeometryCollection()
@@ -371,7 +371,7 @@ func TestGeom_MiscellaneousTest_testEmptyGeometryCollection(t *testing.T) {
 }
 func TestGeom_MiscellaneousTest_testEmptyLineString(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_MiscellaneousTest_new(jlit_1625)
+		tc := Geom_MiscellaneousTest_new(jlit_1904)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestEmptyLineString()
@@ -379,7 +379,7 @@ func TestGeom_MiscellaneousTest_testEmptyLineString(t *testing.T) {
 }
 func TestGeom_MiscellaneousTest_testEmptyLinearRing(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_MiscellaneousTest_new(jlit_1626)
+		tc := Geom_MiscellaneousTest_new(jlit_1905)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestEmptyLinearRing()
@@ -387,7 +387,7 @@ func TestGeom_MiscellaneousTest_testEmptyLinearRing(t *testing.T) {
 }
 func TestGeom_MiscellaneousTest_testEmptyMultiLineString(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_MiscellaneousTest_new(jlit_1627)
+		tc := Geom_MiscellaneousTest_new(jlit_1906)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestEmptyMultiLineString()
@@ -395,7 +395,7 @@ func TestGeom_MiscellaneousTest_testEmptyMultiLineString(t *testing.T) {
 }
 func TestGeom_MiscellaneousTest_testEmptyMultiPoint(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_MiscellaneousTest_new(jlit_1628)
+		tc := Geom_MiscellaneousTest_new(jlit_1907)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestEmptyMultiPoint()
@@ -403,7 +403,7 @@ func TestGeom_MiscellaneousTest_testEmptyMultiPoint(t *testing.T) {
 }
 func TestGeom_MiscellaneousTest_testEmptyMultiPolygon(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_MiscellaneousTest_new(jlit_1629)
+		tc := Geom_MiscellaneousTest_new(jlit_1908)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestEmptyMultiPolygon()
@@ -411,7 +411,7 @@ func TestGeom_MiscellaneousTest_testEmptyMultiPolygon(t *testing.T) {
 }
 func TestGeom_MiscellaneousTest_testEmptyPoint(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_MiscellaneousTest_new(jlit_587)
+		tc := Geom_MiscellaneousTest_new(jlit_601)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestEmptyPoint()
@@ -419,7 +419,7 @@ func TestGeom_MiscellaneousTest_testEmptyPoint(t *testing.T) {
 }
 func TestGeom_MiscellaneousTest_testEmptyPolygon(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_MiscellaneousTest_new(jlit_1630)
+		tc := Geom_MiscellaneousTest_new(jlit_974)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestEmptyPolygon()
@@ -427,7 +427,7 @@ func TestGeom_MiscellaneousTest_testEmptyPolygon(t *testing.T) {
 }
 func TestGeom_MiscellaneousTest_testEnvelopeCloned(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_MiscellaneousTest_new(jlit_1631)
+		tc := Geom_MiscellaneousTest_new(jlit_1909)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestEnvelopeCloned()
@@ -435,7 +435,7 @@ func TestGeom_MiscellaneousTest_testEnvelopeCloned(t *testing.T) {
 }
 func TestGeom_MiscellaneousTest_testGetGeometryType(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_MiscellaneousTest_new(jlit_1600)
+		tc := Geom_MiscellaneousTest_new(jlit_1879)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestGetGeometryType()
@@ -443,7 +443,7 @@ func TestGeom_MiscellaneousTest_testGetGeometryType(t *testing.T) {
 }
 func TestGeom_MiscellaneousTest_testLineStringGetBoundary1(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_MiscellaneousTest_new(jlit_1632)
+		tc := Geom_MiscellaneousTest_new(jlit_1910)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestLineStringGetBoundary1()
@@ -451,7 +451,7 @@ func TestGeom_MiscellaneousTest_testLineStringGetBoundary1(t *testing.T) {
 }
 func TestGeom_MiscellaneousTest_testLineStringGetBoundary2(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_MiscellaneousTest_new(jlit_1633)
+		tc := Geom_MiscellaneousTest_new(jlit_1911)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestLineStringGetBoundary2()
@@ -459,7 +459,7 @@ func TestGeom_MiscellaneousTest_testLineStringGetBoundary2(t *testing.T) {
 }
 func TestGeom_MiscellaneousTest_testLinearRingIsSimple(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_MiscellaneousTest_new(jlit_1634)
+		tc := Geom_MiscellaneousTest_new(jlit_1912)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestLinearRingIsSimple()
@@ -467,7 +467,7 @@ func TestGeom_MiscellaneousTest_testLinearRingIsSimple(t *testing.T) {
 }
 func TestGeom_MiscellaneousTest_testMultiLineStringGetBoundary1(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_MiscellaneousTest_new(jlit_1635)
+		tc := Geom_MiscellaneousTest_new(jlit_1913)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestMultiLineStringGetBoundary1()
@@ -475,7 +475,7 @@ func TestGeom_MiscellaneousTest_testMultiLineStringGetBoundary1(t *testing.T) {
 }
 func TestGeom_MiscellaneousTest_testMultiLineStringGetBoundary2(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_MiscellaneousTest_new(jlit_1636)
+		tc := Geom_MiscellaneousTest_new(jlit_1914)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestMultiLineStringGetBoundary2()
@@ -483,7 +483,7 @@ func TestGeom_MiscellaneousTest_testMultiLineStringGetBoundary2(t *testing.T) {
 }
 func TestGeom_MiscellaneousTest_testMultiPointGetBoundary(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_MiscellaneousTest_new(jlit_1637)
+		tc := Geom_MiscellaneousTest_new(jlit_1915)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestMultiPointGetBoundary()
@@ -491,7 +491,7 @@ func TestGeom_MiscellaneousTest_testMultiPointGetBoundary(t *testing.T) {
 }
 func TestGeom_MiscellaneousTest_testMultiPolygonGetBoundary1(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_MiscellaneousTest_new(jlit_1638)
+		tc := Geom_MiscellaneousTest_new(jlit_1916)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestMultiPolygonGetBoundary1()
@@ -499,7 +499,7 @@ func TestGeom_MiscellaneousTest_testMultiPolygonGetBoundary1(t *testing.T) {
 }
 func TestGeom_MiscellaneousTest_testMultiPolygonIsSimple1(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_MiscellaneousTest_new(jlit_1639)
+		tc := Geom_MiscellaneousTest_new(jlit_1917)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestMultiPolygonIsSimple1()
@@ -507,7 +507,7 @@ func TestGeom_MiscellaneousTest_testMultiPolygonIsSimple1(t *testing.T) {
 }
 func TestGeom_MiscellaneousTest_testMultiPolygonIsSimple2(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_MiscellaneousTest_new(jlit_1640)
+		tc := Geom_MiscellaneousTest_new(jlit_1918)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestMultiPolygonIsSimple2()
@@ -515,7 +515,7 @@ func TestGeom_MiscellaneousTest_testMultiPolygonIsSimple2(t *testing.T) {
 }
 func TestGeom_MiscellaneousTest_testPointGetBoundary(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_MiscellaneousTest_new(jlit_1641)
+		tc := Geom_MiscellaneousTest_new(jlit_1919)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestPointGetBoundary()
@@ -523,7 +523,7 @@ func TestGeom_MiscellaneousTest_testPointGetBoundary(t *testing.T) {
 }
 func TestGeom_MiscellaneousTest_testPointIsSimple(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_MiscellaneousTest_new(jlit_1642)
+		tc := Geom_MiscellaneousTest_new(jlit_1920)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestPointIsSimple()
@@ -531,7 +531,7 @@ func TestGeom_MiscellaneousTest_testPointIsSimple(t *testing.T) {
 }
 func TestGeom_MiscellaneousTest_testPolygonGetBoundary(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_MiscellaneousTest_new(jlit_1643)
+		tc := Geom_MiscellaneousTest_new(jlit_1921)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestPolygonGetBoundary()
@@ -539,7 +539,7 @@ func TestGeom_MiscellaneousTest_testPolygonGetBoundary(t *testing.T) {
 }
 func TestGeom_MiscellaneousTest_testPolygonGetCoordinates(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_MiscellaneousTest_new(jlit_1644)
+		tc := Geom_MiscellaneousTest_new(jlit_1922)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestPolygonGetCoordinates()
@@ -547,7 +547,7 @@ func TestGeom_MiscellaneousTest_testPolygonGetCoordinates(t *testing.T) {
 }
 func TestGeom_MiscellaneousTest_testPolygonIsSimple(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_MiscellaneousTest_new(jlit_1645)
+		tc := Geom_MiscellaneousTest_new(jlit_1923)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestPolygonIsSimple()
@@ -555,7 +555,7 @@ func TestGeom_MiscellaneousTest_testPolygonIsSimple(t *testing.T) {
 }
 func TestGeom_MiscellaneousTest_testPredicatesReturnFalseForEmptyGeometries(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_MiscellaneousTest_new(jlit_1646)
+		tc := Geom_MiscellaneousTest_new(jlit_1924)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestPredicatesReturnFalseForEmptyGeometries()
@@ -563,7 +563,7 @@ func TestGeom_MiscellaneousTest_testPredicatesReturnFalseForEmptyGeometries(t *t
 }
 func TestGeom_MiscellaneousTest_testToPointArray(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_MiscellaneousTest_new(jlit_1647)
+		tc := Geom_MiscellaneousTest_new(jlit_1925)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestToPointArray()

@@ -18,7 +18,6 @@ type OperationRelateng_RelateGeometry struct {
 	uniquePoints     java.AtomicRef[java.Set]
 	boundaryNodeRule Algorithm_BoundaryNodeRule
 	locator          atomic.Pointer[OperationRelateng_RelatePointLocator]
-	elementId        int32
 	hasPoints        bool
 	hasLines         bool
 	hasAreas         bool
@@ -63,7 +62,6 @@ func OperationRelateng_RelateGeometry_new_Geometry(input *Geom_Geometry) *Operat
 func (this *OperationRelateng_RelateGeometry) OperationRelateng_RelateGeometry_init_Geometry(input *Geom_Geometry) {
 	this.isPrepared = false
 	this.geomDim = int32(-1)
-	this.elementId = int32(0)
 	this.OperationRelateng_RelateGeometry_init_Geometry_boolean_BoundaryNodeRule(input, false, Algorithm_BoundaryNodeRule_OGC_SFS_BOUNDARY_RULE)
 }
 func OperationRelateng_RelateGeometry_new_Geometry_BoundaryNodeRule(input *Geom_Geometry, bnRule Algorithm_BoundaryNodeRule) *OperationRelateng_RelateGeometry {
@@ -74,7 +72,6 @@ func OperationRelateng_RelateGeometry_new_Geometry_BoundaryNodeRule(input *Geom_
 func (this *OperationRelateng_RelateGeometry) OperationRelateng_RelateGeometry_init_Geometry_BoundaryNodeRule(input *Geom_Geometry, bnRule Algorithm_BoundaryNodeRule) {
 	this.isPrepared = false
 	this.geomDim = int32(-1)
-	this.elementId = int32(0)
 	this.OperationRelateng_RelateGeometry_init_Geometry_boolean_BoundaryNodeRule(input, false, bnRule)
 }
 func OperationRelateng_RelateGeometry_new_Geometry_boolean_BoundaryNodeRule(input *Geom_Geometry, isPrepared bool, bnRule Algorithm_BoundaryNodeRule) *OperationRelateng_RelateGeometry {
@@ -85,7 +82,6 @@ func OperationRelateng_RelateGeometry_new_Geometry_boolean_BoundaryNodeRule(inpu
 func (this *OperationRelateng_RelateGeometry) OperationRelateng_RelateGeometry_init_Geometry_boolean_BoundaryNodeRule(input *Geom_Geometry, isPrepared bool, bnRule Algorithm_BoundaryNodeRule) {
 	this.isPrepared = false
 	this.geomDim = int32(-1)
-	this.elementId = int32(0)
 
 	this.geom = input
 	this.geomEnv = input.GetEnvelopeInternal()
@@ -99,9 +95,9 @@ func (this *OperationRelateng_RelateGeometry) OperationRelateng_RelateGeometry_i
 func OperationRelateng_RelateGeometry_name(isA bool) *java.String {
 	return func() *java.String {
 		if isA {
-			return jlit_349
+			return jlit_360
 		}
-		return jlit_350
+		return jlit_361
 	}()
 }
 func OperationRelateng_RelateGeometry_isZeroLength_Geometry(geom *Geom_Geometry) bool {
@@ -130,6 +126,17 @@ func OperationRelateng_RelateGeometry_isZeroLength_LineString(line *Geom_LineStr
 		}
 	}
 	return true
+}
+func OperationRelateng_RelateGeometry_isSinglePolygonNoHoles(geom *Geom_Geometry) bool {
+	if !(java.InstanceOf[Geom_Polygonal](Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(geom))))) {
+		return false
+	}
+	if geom.GetNumGeometries() > int32(1) {
+		return false
+	}
+	var poly *Geom_Polygon = Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(geom.GetGeometryN_int(int32(0)))))
+	var hasHole bool = (poly.GetNumInteriorRing() > int32(0))
+	return (!hasHole)
 }
 func OperationRelateng_RelateGeometry_orient(pts []*Geom_Coordinate, orientCW bool) []*Geom_Coordinate {
 	var isFlipped bool = (orientCW == Algorithm_Orientation_isCCW_CoordinateArr(pts))
@@ -215,6 +222,9 @@ func (this *OperationRelateng_RelateGeometry) HasDimension_int(dim int32) bool {
 	}
 	return false
 }
+func (this *OperationRelateng_RelateGeometry) HasAreaAndLine() bool {
+	return (this.hasAreas && this.hasLines)
+}
 func (this *OperationRelateng_RelateGeometry) GetDimensionReal() int32 {
 	if this.isGeomEmpty {
 		return int32(-1)
@@ -257,10 +267,10 @@ func (this *OperationRelateng_RelateGeometry) LocateWithDim_Coordinate(pt *Geom_
 	return loc
 }
 func (this *OperationRelateng_RelateGeometry) IsSelfNodingRequired() bool {
-	if ((Geom_Point_isKind((*Geom_Geometry)(unsafe.Pointer(this.geom))) || Geom_MultiPoint_isKind((*Geom_Geometry)(unsafe.Pointer(this.geom)))) || Geom_Polygon_isKind((*Geom_Geometry)(unsafe.Pointer(this.geom)))) || Geom_MultiPolygon_isKind((*Geom_Geometry)(unsafe.Pointer(this.geom))) {
+	if !this.HasEdges() {
 		return false
 	}
-	if this.hasAreas && (this.geom.GetNumGeometries() == int32(1)) {
+	if OperationRelateng_RelateGeometry_isSinglePolygonNoHoles(this.geom) {
 		return false
 	}
 	return true
@@ -306,10 +316,10 @@ func (this *OperationRelateng_RelateGeometry) GetEffectivePoints() java.List {
 }
 func (this *OperationRelateng_RelateGeometry) ExtractSegmentStrings_boolean_Envelope(isA bool, env *Geom_Envelope) java.List {
 	var segStrings java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
-	this.extractSegmentStrings_boolean_Envelope_Geometry_List(isA, env, this.geom, segStrings)
+	this.extractSegmentStrings_boolean_Envelope_Geometry_int_List(isA, env, this.geom, int32(0), segStrings)
 	return segStrings
 }
-func (this *OperationRelateng_RelateGeometry) extractSegmentStrings_boolean_Envelope_Geometry_List(isA bool, env *Geom_Envelope, geom *Geom_Geometry, segStrings java.List) {
+func (this *OperationRelateng_RelateGeometry) extractSegmentStrings_boolean_Envelope_Geometry_int_List(isA bool, env *Geom_Envelope, geom *Geom_Geometry, elementId int32, segStrings java.List) int32 {
 	var parentPolygonal *Geom_MultiPolygon = nil
 	if Geom_MultiPolygon_isKind((*Geom_Geometry)(unsafe.Pointer(geom))) {
 		parentPolygonal = Geom_MultiPolygon_downcast((*Geom_Geometry)(unsafe.Pointer(geom)))
@@ -319,14 +329,16 @@ func (this *OperationRelateng_RelateGeometry) extractSegmentStrings_boolean_Enve
 		for ; i < geom.GetNumGeometries(); i++ {
 			var g *Geom_Geometry = geom.GetGeometryN_int(i)
 			if Geom_GeometryCollection_isKind((*Geom_Geometry)(unsafe.Pointer(g))) {
-				this.extractSegmentStrings_boolean_Envelope_Geometry_List(isA, env, g, segStrings)
+				elementId = this.extractSegmentStrings_boolean_Envelope_Geometry_int_List(isA, env, g, elementId, segStrings)
 			} else {
-				this.extractSegmentStringsFromAtomic_boolean_Geometry_MultiPolygon_Envelope_List(isA, g, parentPolygonal, env, segStrings)
+				elementId++
+				this.extractSegmentStringsFromAtomic_boolean_Geometry_MultiPolygon_Envelope_int_List(isA, g, parentPolygonal, env, elementId, segStrings)
 			}
 		}
 	}
+	return elementId
 }
-func (this *OperationRelateng_RelateGeometry) extractSegmentStringsFromAtomic_boolean_Geometry_MultiPolygon_Envelope_List(isA bool, geom *Geom_Geometry, parentPolygonal *Geom_MultiPolygon, env *Geom_Envelope, segStrings java.List) {
+func (this *OperationRelateng_RelateGeometry) extractSegmentStringsFromAtomic_boolean_Geometry_MultiPolygon_Envelope_int_List(isA bool, geom *Geom_Geometry, parentPolygonal *Geom_MultiPolygon, env *Geom_Envelope, elementId int32, segStrings java.List) {
 	if geom.IsEmpty() {
 		return
 	}
@@ -334,9 +346,8 @@ func (this *OperationRelateng_RelateGeometry) extractSegmentStringsFromAtomic_bo
 	if !doExtract {
 		return
 	}
-	this.elementId++
 	if Geom_LineString_isKind((*Geom_Geometry)(unsafe.Pointer(geom))) {
-		var ss *OperationRelateng_RelateSegmentString = OperationRelateng_RelateSegmentString_createLine(geom.GetCoordinates(), isA, this.elementId, this)
+		var ss *OperationRelateng_RelateSegmentString = OperationRelateng_RelateSegmentString_createLine(geom.GetCoordinates(), isA, elementId, this)
 		segStrings.Add_Object(Noding_BasicSegmentString_toAny((*Noding_BasicSegmentString)(unsafe.Pointer(ss))))
 	} else {
 		if Geom_Polygon_isKind((*Geom_Geometry)(unsafe.Pointer(geom))) {
@@ -347,17 +358,17 @@ func (this *OperationRelateng_RelateGeometry) extractSegmentStringsFromAtomic_bo
 				}
 				return (*Geom_Geometry)(unsafe.Pointer(poly))
 			}()
-			this.extractRingToSegmentString_boolean_LinearRing_int_Envelope_Geometry_List(isA, poly.GetExteriorRing(), int32(0), env, parentPoly, segStrings)
+			this.extractRingToSegmentString_boolean_LinearRing_int_Envelope_Geometry_int_List(isA, poly.GetExteriorRing(), int32(0), env, parentPoly, elementId, segStrings)
 			{
 				var i int32 = int32(0)
 				for ; i < poly.GetNumInteriorRing(); i++ {
-					this.extractRingToSegmentString_boolean_LinearRing_int_Envelope_Geometry_List(isA, poly.GetInteriorRingN_int(i), (i + int32(1)), env, parentPoly, segStrings)
+					this.extractRingToSegmentString_boolean_LinearRing_int_Envelope_Geometry_int_List(isA, poly.GetInteriorRingN_int(i), (i + int32(1)), env, parentPoly, elementId, segStrings)
 				}
 			}
 		}
 	}
 }
-func (this *OperationRelateng_RelateGeometry) extractRingToSegmentString_boolean_LinearRing_int_Envelope_Geometry_List(isA bool, ring *Geom_LinearRing, ringId int32, env *Geom_Envelope, parentPoly *Geom_Geometry, segStrings java.List) {
+func (this *OperationRelateng_RelateGeometry) extractRingToSegmentString_boolean_LinearRing_int_Envelope_Geometry_int_List(isA bool, ring *Geom_LinearRing, ringId int32, env *Geom_Envelope, parentPoly *Geom_Geometry, elementId int32, segStrings java.List) {
 	if ring.IsEmpty_impl() {
 		return
 	}
@@ -366,7 +377,7 @@ func (this *OperationRelateng_RelateGeometry) extractRingToSegmentString_boolean
 	}
 	var requireCW bool = (ringId == int32(0))
 	var pts []*Geom_Coordinate = OperationRelateng_RelateGeometry_orient(ring.GetCoordinates_impl(), requireCW)
-	var ss *OperationRelateng_RelateSegmentString = OperationRelateng_RelateSegmentString_createRing(pts, isA, this.elementId, ringId, parentPoly, this)
+	var ss *OperationRelateng_RelateSegmentString = OperationRelateng_RelateSegmentString_createRing(pts, isA, elementId, ringId, parentPoly, this)
 	segStrings.Add_Object(Noding_BasicSegmentString_toAny((*Noding_BasicSegmentString)(unsafe.Pointer(ss))))
 }
 func (this *OperationRelateng_RelateGeometry) ToString() *java.String {

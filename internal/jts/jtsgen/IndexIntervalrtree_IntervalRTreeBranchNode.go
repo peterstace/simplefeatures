@@ -41,20 +41,20 @@ func IndexIntervalrtree_IntervalRTreeBranchNode_isInstance(o any) bool {
 	return ok
 }
 func IndexIntervalrtree_IntervalRTreeBranchNode_isKind(p *IndexIntervalrtree_IntervalRTreeNode) bool {
-	return p != nil && p.jkind_ >= 120 && p.jkind_ <= 120
+	return p != nil && p.jkind_ >= 124 && p.jkind_ <= 124
 }
 func IndexIntervalrtree_IntervalRTreeBranchNode_downcast(p *IndexIntervalrtree_IntervalRTreeNode) *IndexIntervalrtree_IntervalRTreeBranchNode {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 120 || p.jkind_ > 120 {
+	if p.jkind_ < 124 || p.jkind_ > 124 {
 		panic(java.ClassCastError(IndexIntervalrtree_IntervalRTreeNode_toAny(p), "org.locationtech.jts.index.intervalrtree.IntervalRTreeBranchNode"))
 	}
 	return (*IndexIntervalrtree_IntervalRTreeBranchNode)(unsafe.Pointer(p))
 }
 func IndexIntervalrtree_IntervalRTreeBranchNode_new(n1 *IndexIntervalrtree_IntervalRTreeNode, n2 *IndexIntervalrtree_IntervalRTreeNode) *IndexIntervalrtree_IntervalRTreeBranchNode {
 	this := &IndexIntervalrtree_IntervalRTreeBranchNode{}
-	this.jkind_ = 120
+	this.jkind_ = 124
 	this.IndexIntervalrtree_IntervalRTreeBranchNode_init(n1, n2)
 	return this
 }

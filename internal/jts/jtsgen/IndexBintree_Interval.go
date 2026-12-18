@@ -106,5 +106,5 @@ func (this *IndexBintree_Interval) Contains_double(p float64) bool {
 	return ((p >= this.min) && (p <= this.max))
 }
 func (this *IndexBintree_Interval) ToString() *java.String {
-	return java.Concat(jlit_157, java.StrOfDouble(this.min), jlit_39, java.StrOfDouble(this.max), jlit_58)
+	return java.Concat(jlit_166, java.StrOfDouble(this.min), jlit_47, java.StrOfDouble(this.max), jlit_66)
 }

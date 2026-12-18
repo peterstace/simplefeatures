@@ -73,10 +73,10 @@ func (this *Noding_FastNodingValidator) IsValid() bool {
 }
 func (this *Noding_FastNodingValidator) GetErrorMessage() *java.String {
 	if this.isValid {
-		return jlit_246
+		return jlit_259
 	}
 	var intSegs []*Geom_Coordinate = this.segInt.GetIntersectionSegments()
-	return java.Concat(jlit_247, Io_WKTWriter_toLineString_Coordinate_Coordinate(intSegs[int32(0)], intSegs[int32(1)]), jlit_248, Io_WKTWriter_toLineString_Coordinate_Coordinate(intSegs[int32(2)], intSegs[int32(3)]))
+	return java.Concat(jlit_260, Io_WKTWriter_toLineString_Coordinate_Coordinate(intSegs[int32(0)], intSegs[int32(1)]), jlit_261, Io_WKTWriter_toLineString_Coordinate_Coordinate(intSegs[int32(2)], intSegs[int32(3)]))
 }
 func (this *Noding_FastNodingValidator) CheckValid() {
 	this.execute()

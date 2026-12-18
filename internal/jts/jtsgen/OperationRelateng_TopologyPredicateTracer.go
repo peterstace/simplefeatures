@@ -107,23 +107,23 @@ func (this *OperationRelateng_TopologyPredicateTracer_PredicateTracer) RequireEx
 }
 func (this *OperationRelateng_TopologyPredicateTracer_PredicateTracer) Init_int_int(dimA int32, dimB int32) {
 	this.pred.Init_int_int(dimA, dimB)
-	this.checkValue_String(jlit_366)
+	this.checkValue_String(jlit_377)
 }
 func (this *OperationRelateng_TopologyPredicateTracer_PredicateTracer) Init_Envelope_Envelope(envA *Geom_Envelope, envB *Geom_Envelope) {
 	this.pred.Init_Envelope_Envelope(envA, envB)
-	this.checkValue_String(jlit_367)
+	this.checkValue_String(jlit_378)
 }
 func (this *OperationRelateng_TopologyPredicateTracer_PredicateTracer) UpdateDimension_int_int_int(locA int32, locB int32, dimension int32) {
-	var desc *java.String = java.Concat(jlit_151, java.StrOfChar(Geom_Location_toLocationSymbol(locA)), jlit_320, java.StrOfChar(Geom_Location_toLocationSymbol(locB)), jlit_368, java.StrOfInt(int32(dimension)))
-	var ind *java.String = jlit_0
+	var desc *java.String = java.Concat(jlit_160, java.StrOfChar(Geom_Location_toLocationSymbol(locA)), jlit_334, java.StrOfChar(Geom_Location_toLocationSymbol(locB)), jlit_379, java.StrOfInt(int32(dimension)))
+	var ind *java.String = jlit_141
 	var isChanged bool = this.isDimChanged_int_int_int(locA, locB, dimension)
 	if isChanged {
-		ind = jlit_369
+		ind = jlit_380
 	}
 	java.System_out.Println_String(java.Concat(desc, ind))
 	this.pred.UpdateDimension_int_int_int(locA, locB, dimension)
 	if isChanged {
-		this.checkValue_String(jlit_370)
+		this.checkValue_String(jlit_381)
 	}
 }
 func (this *OperationRelateng_TopologyPredicateTracer_PredicateTracer) isDimChanged_int_int_int(locA int32, locB int32, dimension int32) bool {
@@ -134,7 +134,7 @@ func (this *OperationRelateng_TopologyPredicateTracer_PredicateTracer) isDimChan
 }
 func (this *OperationRelateng_TopologyPredicateTracer_PredicateTracer) checkValue_String(source *java.String) {
 	if this.pred.IsKnown() {
-		java.System_out.Println_String(java.Concat(this.Name(), jlit_371, java.StrOfBool(this.pred.Value()), jlit_372, source))
+		java.System_out.Println_String(java.Concat(this.Name(), jlit_382, java.StrOfBool(this.pred.Value()), jlit_383, source))
 	}
 }
 func (this *OperationRelateng_TopologyPredicateTracer_PredicateTracer) Finish() {

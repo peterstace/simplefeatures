@@ -40,20 +40,20 @@ func OperationRelateng_EdgeSegmentOverlapAction_isInstance(o any) bool {
 	return ok
 }
 func OperationRelateng_EdgeSegmentOverlapAction_isKind(p *IndexChain_MonotoneChainOverlapAction) bool {
-	return p != nil && p.jkind_ >= 115 && p.jkind_ <= 115
+	return p != nil && p.jkind_ >= 119 && p.jkind_ <= 119
 }
 func OperationRelateng_EdgeSegmentOverlapAction_downcast(p *IndexChain_MonotoneChainOverlapAction) *OperationRelateng_EdgeSegmentOverlapAction {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 115 || p.jkind_ > 115 {
+	if p.jkind_ < 119 || p.jkind_ > 119 {
 		panic(java.ClassCastError(IndexChain_MonotoneChainOverlapAction_toAny(p), "org.locationtech.jts.operation.relateng.EdgeSegmentOverlapAction"))
 	}
 	return (*OperationRelateng_EdgeSegmentOverlapAction)(unsafe.Pointer(p))
 }
 func OperationRelateng_EdgeSegmentOverlapAction_new(si Noding_SegmentIntersector) *OperationRelateng_EdgeSegmentOverlapAction {
 	this := &OperationRelateng_EdgeSegmentOverlapAction{}
-	this.jkind_ = 115
+	this.jkind_ = 119
 	this.OperationRelateng_EdgeSegmentOverlapAction_init(si)
 	return this
 }

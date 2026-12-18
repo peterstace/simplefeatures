@@ -41,13 +41,13 @@ func Geomgraph_EdgeEnd_isInstance(o any) bool {
 	return ok
 }
 func Geomgraph_EdgeEnd_isKind(p *Geomgraph_EdgeEnd) bool {
-	return p != nil && p.jkind_ >= 91 && p.jkind_ <= 93
+	return p != nil && p.jkind_ >= 92 && p.jkind_ <= 94
 }
 func Geomgraph_EdgeEnd_downcast(p *Geomgraph_EdgeEnd) *Geomgraph_EdgeEnd {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 91 || p.jkind_ > 93 {
+	if p.jkind_ < 92 || p.jkind_ > 94 {
 		panic(java.ClassCastError(Geomgraph_EdgeEnd_toAny(p), "org.locationtech.jts.geomgraph.EdgeEnd"))
 	}
 	return (*Geomgraph_EdgeEnd)(unsafe.Pointer(p))
@@ -58,18 +58,18 @@ func Geomgraph_EdgeEnd_toAny(p *Geomgraph_EdgeEnd) any {
 		return nil
 	}
 	switch p.jkind_ {
-	case 91:
-		return (*Geomgraph_EdgeEnd)(unsafe.Pointer(p))
 	case 92:
-		return (*Geomgraph_DirectedEdge)(unsafe.Pointer(p))
+		return (*Geomgraph_EdgeEnd)(unsafe.Pointer(p))
 	case 93:
+		return (*Geomgraph_DirectedEdge)(unsafe.Pointer(p))
+	case 94:
 		return (*OperationRelate_EdgeEndBundle)(unsafe.Pointer(p))
 	}
 	panic("jts: bad kind")
 }
 func Geomgraph_EdgeEnd_new_Edge(edge *Geomgraph_Edge) *Geomgraph_EdgeEnd {
 	this := &Geomgraph_EdgeEnd{}
-	this.jkind_ = 91
+	this.jkind_ = 92
 	this.Geomgraph_EdgeEnd_init_Edge(edge)
 	return this
 }
@@ -79,7 +79,7 @@ func (this *Geomgraph_EdgeEnd) Geomgraph_EdgeEnd_init_Edge(edge *Geomgraph_Edge)
 }
 func Geomgraph_EdgeEnd_new_Edge_Coordinate_Coordinate(edge *Geomgraph_Edge, p0 *Geom_Coordinate, p1 *Geom_Coordinate) *Geomgraph_EdgeEnd {
 	this := &Geomgraph_EdgeEnd{}
-	this.jkind_ = 91
+	this.jkind_ = 92
 	this.Geomgraph_EdgeEnd_init_Edge_Coordinate_Coordinate(edge, p0, p1)
 	return this
 }
@@ -88,7 +88,7 @@ func (this *Geomgraph_EdgeEnd) Geomgraph_EdgeEnd_init_Edge_Coordinate_Coordinate
 }
 func Geomgraph_EdgeEnd_new_Edge_Coordinate_Coordinate_Label(edge *Geomgraph_Edge, p0 *Geom_Coordinate, p1 *Geom_Coordinate, label *Geomgraph_Label) *Geomgraph_EdgeEnd {
 	this := &Geomgraph_EdgeEnd{}
-	this.jkind_ = 91
+	this.jkind_ = 92
 	this.Geomgraph_EdgeEnd_init_Edge_Coordinate_Coordinate_Label(edge, p0, p1, label)
 	return this
 }
@@ -100,10 +100,10 @@ func (this *Geomgraph_EdgeEnd) Geomgraph_EdgeEnd_init_Edge_Coordinate_Coordinate
 func (this *Geomgraph_EdgeEnd) Init_Coordinate_Coordinate(p0 *Geom_Coordinate, p1 *Geom_Coordinate) {
 	this.p0 = p0
 	this.p1 = p1
+	this.quadrant = Geom_Quadrant_quadrant_Coordinate_Coordinate(p0, p1)
 	this.dx = (p1.x - p0.x)
 	this.dy = (p1.y - p0.y)
-	this.quadrant = Geom_Quadrant_quadrant_double_double(this.dx, this.dy)
-	Util_Assert_isTrue_boolean_String((!((this.dx == float64(int32(0))) && (this.dy == float64(int32(0))))), jlit_133)
+	Util_Assert_isTrue_boolean_String((!((this.dx == float64(int32(0))) && (this.dy == float64(int32(0))))), jlit_142)
 }
 func (this *Geomgraph_EdgeEnd) GetEdge_impl() *Geomgraph_Edge {
 	return this.edge
@@ -155,18 +155,18 @@ func (this *Geomgraph_EdgeEnd) Print_PrintStream_impl(out *java.PrintStream) {
 	var className *java.String = java.ObjectImpl_GetClass(Geomgraph_EdgeEnd_toAny((*Geomgraph_EdgeEnd)(unsafe.Pointer(this)))).GetName()
 	var lastDotPos int32 = className.LastIndexOf_int(int32(uint16(46)))
 	var name *java.String = className.Substring_int((lastDotPos + int32(1)))
-	out.Print_String(java.Concat(jlit_134, name, jlit_131, java.StrOfObject(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(this.p0)))), jlit_13, java.StrOfObject(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(this.p1)))), jlit_2, java.StrOfInt(int32(this.quadrant)), jlit_135, java.StrOfDouble(angle), jlit_136, java.StrOfObject(java.Ref(this.label))))
+	out.Print_String(java.Concat(jlit_143, name, jlit_139, java.StrOfObject(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(this.p0)))), jlit_13, java.StrOfObject(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(this.p1)))), jlit_2, java.StrOfInt(int32(this.quadrant)), jlit_144, java.StrOfDouble(angle), jlit_145, java.StrOfObject(java.Ref(this.label))))
 }
 func (this *Geomgraph_EdgeEnd) ToString() *java.String {
 	var angle float64 = java.Math_atan2(this.dy, this.dx)
 	var className *java.String = java.ObjectImpl_GetClass(Geomgraph_EdgeEnd_toAny((*Geomgraph_EdgeEnd)(unsafe.Pointer(this)))).GetName()
 	var lastDotPos int32 = className.LastIndexOf_int(int32(uint16(46)))
 	var name *java.String = className.Substring_int((lastDotPos + int32(1)))
-	return java.Concat(jlit_134, name, jlit_131, java.StrOfObject(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(this.p0)))), jlit_13, java.StrOfObject(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(this.p1)))), jlit_2, java.StrOfInt(int32(this.quadrant)), jlit_135, java.StrOfDouble(angle), jlit_136, java.StrOfObject(java.Ref(this.label)))
+	return java.Concat(jlit_143, name, jlit_139, java.StrOfObject(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(this.p0)))), jlit_13, java.StrOfObject(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(this.p1)))), jlit_2, java.StrOfInt(int32(this.quadrant)), jlit_144, java.StrOfDouble(angle), jlit_145, java.StrOfObject(java.Ref(this.label)))
 }
 func (this *Geomgraph_EdgeEnd) ComputeLabel_BoundaryNodeRule(a0 Algorithm_BoundaryNodeRule) {
 	switch this.jkind_ {
-	case 93:
+	case 94:
 		(*OperationRelate_EdgeEndBundle)(unsafe.Pointer(this)).ComputeLabel_BoundaryNodeRule_impl(a0)
 		return
 	}
@@ -174,24 +174,24 @@ func (this *Geomgraph_EdgeEnd) ComputeLabel_BoundaryNodeRule(a0 Algorithm_Bounda
 }
 func (this *Geomgraph_EdgeEnd) GetEdge() *Geomgraph_Edge {
 	switch this.jkind_ {
-	case 92:
+	case 93:
 		return (*Geomgraph_DirectedEdge)(unsafe.Pointer(this)).GetEdge_impl()
 	}
 	return this.GetEdge_impl()
 }
 func (this *Geomgraph_EdgeEnd) GetLabel() *Geomgraph_Label {
 	switch this.jkind_ {
-	case 93:
+	case 94:
 		return (*OperationRelate_EdgeEndBundle)(unsafe.Pointer(this)).GetLabel_impl()
 	}
 	return this.GetLabel_impl()
 }
 func (this *Geomgraph_EdgeEnd) Print_PrintStream(a0 *java.PrintStream) {
 	switch this.jkind_ {
-	case 92:
+	case 93:
 		(*Geomgraph_DirectedEdge)(unsafe.Pointer(this)).Print_PrintStream_impl(a0)
 		return
-	case 93:
+	case 94:
 		(*OperationRelate_EdgeEndBundle)(unsafe.Pointer(this)).Print_PrintStream_impl(a0)
 		return
 	}

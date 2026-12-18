@@ -71,7 +71,7 @@ func (this *Geom_PrecisionModelTest) preciseCoordinateTester_PrecisionModel_doub
 }
 func TestGeom_PrecisionModelTest_testGetMaximumSignificantDigits(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_PrecisionModelTest_new(jlit_1704)
+		tc := Geom_PrecisionModelTest_new(jlit_1982)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestGetMaximumSignificantDigits()
@@ -79,7 +79,7 @@ func TestGeom_PrecisionModelTest_testGetMaximumSignificantDigits(t *testing.T) {
 }
 func TestGeom_PrecisionModelTest_testMakePrecise(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_PrecisionModelTest_new(jlit_1705)
+		tc := Geom_PrecisionModelTest_new(jlit_1983)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestMakePrecise()
@@ -87,7 +87,7 @@ func TestGeom_PrecisionModelTest_testMakePrecise(t *testing.T) {
 }
 func TestGeom_PrecisionModelTest_testParameterlessConstructor(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_PrecisionModelTest_new(jlit_1706)
+		tc := Geom_PrecisionModelTest_new(jlit_1984)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestParameterlessConstructor()

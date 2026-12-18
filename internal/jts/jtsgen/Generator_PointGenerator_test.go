@@ -61,10 +61,10 @@ func (this *Generator_PointGenerator) Generator_PointGenerator_init() {
 }
 func (this *Generator_PointGenerator) Create_impl() *Geom_Geometry {
 	if this.geometryFactory == nil {
-		panic(java.Ref(java.NullPointerException_new_String(jlit_1309)))
+		panic(java.Ref(java.NullPointerException_new_String(jlit_1551)))
 	}
 	if (this.boundingBox == nil) || this.boundingBox.IsNull() {
-		panic(java.Ref(java.NullPointerException_new_String(jlit_1310)))
+		panic(java.Ref(java.NullPointerException_new_String(jlit_1552)))
 	}
 	var p *Geom_Point = this.geometryFactory.ToGeometry_Envelope(this.boundingBox).GetCentroid()
 	this.geometryFactory.GetPrecisionModel().MakePrecise_Coordinate(p.GetCoordinate_impl())

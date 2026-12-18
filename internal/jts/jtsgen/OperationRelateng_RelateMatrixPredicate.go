@@ -39,20 +39,20 @@ func OperationRelateng_RelateMatrixPredicate_isInstance(o any) bool {
 	return ok
 }
 func OperationRelateng_RelateMatrixPredicate_isKind(p *OperationRelateng_BasicPredicate) bool {
-	return p != nil && p.jkind_ >= 151 && p.jkind_ <= 151
+	return p != nil && p.jkind_ >= 155 && p.jkind_ <= 155
 }
 func OperationRelateng_RelateMatrixPredicate_downcast(p *OperationRelateng_BasicPredicate) *OperationRelateng_RelateMatrixPredicate {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 151 || p.jkind_ > 151 {
+	if p.jkind_ < 155 || p.jkind_ > 155 {
 		panic(java.ClassCastError(OperationRelateng_BasicPredicate_toAny(p), "org.locationtech.jts.operation.relateng.RelateMatrixPredicate"))
 	}
 	return (*OperationRelateng_RelateMatrixPredicate)(unsafe.Pointer(p))
 }
 func OperationRelateng_RelateMatrixPredicate_new() *OperationRelateng_RelateMatrixPredicate {
 	this := &OperationRelateng_RelateMatrixPredicate{}
-	this.jkind_ = 151
+	this.jkind_ = 155
 	this.OperationRelateng_RelateMatrixPredicate_init()
 	return this
 }
@@ -60,7 +60,7 @@ func (this *OperationRelateng_RelateMatrixPredicate) OperationRelateng_RelateMat
 	this.OperationRelateng_IMPredicate.OperationRelateng_IMPredicate_init()
 }
 func (this *OperationRelateng_RelateMatrixPredicate) Name_impl() *java.String {
-	return jlit_351
+	return jlit_362
 }
 func (this *OperationRelateng_RelateMatrixPredicate) RequireInteraction_impl() bool {
 	return false

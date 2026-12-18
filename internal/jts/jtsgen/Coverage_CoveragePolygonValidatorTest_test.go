@@ -40,20 +40,20 @@ func Coverage_CoveragePolygonValidatorTest_isInstance(o any) bool {
 	return ok
 }
 func Coverage_CoveragePolygonValidatorTest_isKind(p *Testjts_GeometryTestCase) bool {
-	return p != nil && p.jkind_ >= 211 && p.jkind_ <= 211
+	return p != nil && p.jkind_ >= 220 && p.jkind_ <= 220
 }
 func Coverage_CoveragePolygonValidatorTest_downcast(p *Testjts_GeometryTestCase) *Coverage_CoveragePolygonValidatorTest {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 211 || p.jkind_ > 211 {
+	if p.jkind_ < 220 || p.jkind_ > 220 {
 		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.coverage.CoveragePolygonValidatorTest"))
 	}
 	return (*Coverage_CoveragePolygonValidatorTest)(unsafe.Pointer(p))
 }
 func Coverage_CoveragePolygonValidatorTest_new(name *java.String) *Coverage_CoveragePolygonValidatorTest {
 	this := &Coverage_CoveragePolygonValidatorTest{}
-	this.jkind_ = 211
+	this.jkind_ = 220
 	this.JSetSelf(this)
 	this.Coverage_CoveragePolygonValidatorTest_init(name)
 	return this
@@ -62,76 +62,76 @@ func (this *Coverage_CoveragePolygonValidatorTest) Coverage_CoveragePolygonValid
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *Coverage_CoveragePolygonValidatorTest) TestCollinearUnmatchedEdge() {
-	this.checkInvalid_String_String_String(jlit_635, jlit_981, jlit_982)
+	this.checkInvalid_String_String_String(jlit_670, jlit_1210, jlit_1211)
 }
 func (this *Coverage_CoveragePolygonValidatorTest) TestDuplicate() {
-	this.checkInvalid_String_String_String(jlit_983, jlit_984, jlit_985)
+	this.checkInvalid_String_String_String(jlit_1212, jlit_1213, jlit_1214)
 }
 func (this *Coverage_CoveragePolygonValidatorTest) TestDuplicateReversed() {
-	this.checkInvalid_String_String_String(jlit_983, jlit_986, jlit_985)
+	this.checkInvalid_String_String_String(jlit_1212, jlit_1215, jlit_1214)
 }
 func (this *Coverage_CoveragePolygonValidatorTest) TestCrossingSegment() {
-	this.checkInvalid_String_String_String(jlit_987, jlit_988, jlit_989)
+	this.checkInvalid_String_String_String(jlit_1216, jlit_1217, jlit_1218)
 }
 func (this *Coverage_CoveragePolygonValidatorTest) TestCrossingAndInteriorSegments() {
-	this.checkInvalid_String_String_String(jlit_990, jlit_987, jlit_991)
+	this.checkInvalid_String_String_String(jlit_1219, jlit_1216, jlit_1220)
 }
 func (this *Coverage_CoveragePolygonValidatorTest) TestTargetVertexTouchesSegment() {
-	this.checkInvalid_String_String_String(jlit_992, jlit_993, jlit_994)
+	this.checkInvalid_String_String_String(jlit_1221, jlit_1222, jlit_1223)
 }
 func (this *Coverage_CoveragePolygonValidatorTest) TestAdjVertexTouchesSegment() {
-	this.checkInvalid_String_String_String(jlit_993, jlit_992, jlit_995)
+	this.checkInvalid_String_String_String(jlit_1222, jlit_1221, jlit_1224)
 }
 func (this *Coverage_CoveragePolygonValidatorTest) TestInteriorSegmentTouchingEdge() {
-	this.checkInvalid_String_String_String(jlit_996, jlit_997, jlit_998)
+	this.checkInvalid_String_String_String(jlit_1225, jlit_1226, jlit_1227)
 }
 func (this *Coverage_CoveragePolygonValidatorTest) TestInteriorSegmentTouchingNodes() {
-	this.checkInvalid_String_String_String(jlit_999, jlit_1000, jlit_1001)
+	this.checkInvalid_String_String_String(jlit_1228, jlit_1229, jlit_1230)
 }
 func (this *Coverage_CoveragePolygonValidatorTest) TestInteriorSegmentsTouching() {
-	this.checkInvalid_String_String_String(jlit_1002, jlit_1003, jlit_1004)
+	this.checkInvalid_String_String_String(jlit_1231, jlit_1175, jlit_1232)
 }
 func (this *Coverage_CoveragePolygonValidatorTest) TestTargetMultiPolygon() {
-	this.checkInvalid_String_String_String(jlit_1005, jlit_1006, jlit_1007)
+	this.checkInvalid_String_String_String(jlit_1233, jlit_1234, jlit_1235)
 }
 func (this *Coverage_CoveragePolygonValidatorTest) TestBothMultiPolygon() {
-	this.checkInvalid_String_String_String(jlit_1005, jlit_1008, jlit_1007)
+	this.checkInvalid_String_String_String(jlit_1233, jlit_1236, jlit_1235)
 }
 func (this *Coverage_CoveragePolygonValidatorTest) TestInteriorSegmentsWithMatch() {
-	this.checkInvalid_String_String_String(jlit_1009, jlit_1010, jlit_1011)
+	this.checkInvalid_String_String_String(jlit_1237, jlit_1238, jlit_1239)
 }
 func (this *Coverage_CoveragePolygonValidatorTest) TestAdjacentHoleOverlap() {
-	this.checkInvalid_String_String_String(jlit_1012, jlit_1013, jlit_1014)
+	this.checkInvalid_String_String_String(jlit_1240, jlit_970, jlit_1241)
 }
 func (this *Coverage_CoveragePolygonValidatorTest) TestTargetHoleOverlap() {
-	this.checkInvalid_String_String_String(jlit_1015, jlit_1016, jlit_1017)
+	this.checkInvalid_String_String_String(jlit_1242, jlit_1243, jlit_1244)
 }
 func (this *Coverage_CoveragePolygonValidatorTest) TestFullyContained() {
-	this.checkInvalid_String_String_String(jlit_1018, jlit_799, jlit_1019)
+	this.checkInvalid_String_String_String(jlit_1245, jlit_834, jlit_1246)
 }
 func (this *Coverage_CoveragePolygonValidatorTest) TestFullyCoveredAndMatched() {
-	this.checkInvalid_String_String_String(jlit_1020, jlit_1021, jlit_1022)
+	this.checkInvalid_String_String_String(jlit_1247, jlit_1248, jlit_1249)
 }
 func (this *Coverage_CoveragePolygonValidatorTest) TestTargetCoveredAndMatching() {
-	this.checkInvalid_String_String_String(jlit_1023, jlit_1024, jlit_1025)
+	this.checkInvalid_String_String_String(jlit_1250, jlit_1251, jlit_1252)
 }
 func (this *Coverage_CoveragePolygonValidatorTest) TestCoveredBy2AndMatching() {
-	this.checkInvalid_String_String_String(jlit_992, jlit_1026, jlit_1027)
+	this.checkInvalid_String_String_String(jlit_1221, jlit_1253, jlit_1254)
 }
 func (this *Coverage_CoveragePolygonValidatorTest) TestGap() {
-	this.checkInvalidGap_String_String_double_String(jlit_1028, jlit_1029, float64(0.5), jlit_1030)
+	this.checkInvalidGap_String_String_double_String(jlit_1255, jlit_1256, float64(0.5), jlit_1257)
 }
 func (this *Coverage_CoveragePolygonValidatorTest) TestMatchedEdges() {
-	this.checkValid_String_String(jlit_1018, jlit_1031)
+	this.checkValid_String_String(jlit_1245, jlit_1258)
 }
 func (this *Coverage_CoveragePolygonValidatorTest) TestRingsCCW() {
-	this.checkValid_String_String(jlit_1032, jlit_1033)
+	this.checkValid_String_String(jlit_1259, jlit_1260)
 }
 func (this *Coverage_CoveragePolygonValidatorTest) TestRepeatedCommonVertexInTarget() {
-	this.checkValid_String_String(jlit_1034, jlit_1035)
+	this.checkValid_String_String(jlit_1261, jlit_1262)
 }
 func (this *Coverage_CoveragePolygonValidatorTest) TestRepeatedCommonVertexInAdjacent() {
-	this.checkValid_String_String(jlit_1036, jlit_1037)
+	this.checkValid_String_String(jlit_1263, jlit_1264)
 }
 func (this *Coverage_CoveragePolygonValidatorTest) checkInvalid_String_String_String(wktTarget *java.String, wktAdj *java.String, wktExpected *java.String) {
 	var target *Geom_Geometry = this.Read_String(wktTarget)
@@ -154,7 +154,7 @@ func (this *Coverage_CoveragePolygonValidatorTest) checkValid_String_String(wktT
 	var adj *Geom_Geometry = this.Read_String(wktAdj)
 	var adjPolygons []*Geom_Geometry = this.extractPolygons_Geometry(adj)
 	var actual *Geom_Geometry = Coverage_CoveragePolygonValidator_validate_Geometry_GeometryArr(target, adjPolygons)
-	var expected *Geom_Geometry = this.Read_String(jlit_1038)
+	var expected *Geom_Geometry = this.Read_String(jlit_896)
 	this.CheckEqual_Geometry_Geometry(expected, actual)
 }
 func (this *Coverage_CoveragePolygonValidatorTest) extractPolygons_Geometry(geom *Geom_Geometry) []*Geom_Geometry {
@@ -163,7 +163,7 @@ func (this *Coverage_CoveragePolygonValidatorTest) extractPolygons_Geometry(geom
 }
 func TestCoverage_CoveragePolygonValidatorTest_testAdjVertexTouchesSegment(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Coverage_CoveragePolygonValidatorTest_new(jlit_1039)
+		tc := Coverage_CoveragePolygonValidatorTest_new(jlit_1265)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestAdjVertexTouchesSegment()
@@ -171,7 +171,7 @@ func TestCoverage_CoveragePolygonValidatorTest_testAdjVertexTouchesSegment(t *te
 }
 func TestCoverage_CoveragePolygonValidatorTest_testAdjacentHoleOverlap(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Coverage_CoveragePolygonValidatorTest_new(jlit_1040)
+		tc := Coverage_CoveragePolygonValidatorTest_new(jlit_1266)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestAdjacentHoleOverlap()
@@ -179,7 +179,7 @@ func TestCoverage_CoveragePolygonValidatorTest_testAdjacentHoleOverlap(t *testin
 }
 func TestCoverage_CoveragePolygonValidatorTest_testBothMultiPolygon(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Coverage_CoveragePolygonValidatorTest_new(jlit_1041)
+		tc := Coverage_CoveragePolygonValidatorTest_new(jlit_1267)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestBothMultiPolygon()
@@ -187,7 +187,7 @@ func TestCoverage_CoveragePolygonValidatorTest_testBothMultiPolygon(t *testing.T
 }
 func TestCoverage_CoveragePolygonValidatorTest_testCollinearUnmatchedEdge(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Coverage_CoveragePolygonValidatorTest_new(jlit_1042)
+		tc := Coverage_CoveragePolygonValidatorTest_new(jlit_1268)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestCollinearUnmatchedEdge()
@@ -195,7 +195,7 @@ func TestCoverage_CoveragePolygonValidatorTest_testCollinearUnmatchedEdge(t *tes
 }
 func TestCoverage_CoveragePolygonValidatorTest_testCoveredBy2AndMatching(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Coverage_CoveragePolygonValidatorTest_new(jlit_1043)
+		tc := Coverage_CoveragePolygonValidatorTest_new(jlit_1269)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestCoveredBy2AndMatching()
@@ -203,7 +203,7 @@ func TestCoverage_CoveragePolygonValidatorTest_testCoveredBy2AndMatching(t *test
 }
 func TestCoverage_CoveragePolygonValidatorTest_testCrossingAndInteriorSegments(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Coverage_CoveragePolygonValidatorTest_new(jlit_1044)
+		tc := Coverage_CoveragePolygonValidatorTest_new(jlit_1270)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestCrossingAndInteriorSegments()
@@ -211,7 +211,7 @@ func TestCoverage_CoveragePolygonValidatorTest_testCrossingAndInteriorSegments(t
 }
 func TestCoverage_CoveragePolygonValidatorTest_testCrossingSegment(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Coverage_CoveragePolygonValidatorTest_new(jlit_1045)
+		tc := Coverage_CoveragePolygonValidatorTest_new(jlit_1271)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestCrossingSegment()
@@ -219,7 +219,7 @@ func TestCoverage_CoveragePolygonValidatorTest_testCrossingSegment(t *testing.T)
 }
 func TestCoverage_CoveragePolygonValidatorTest_testDuplicate(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Coverage_CoveragePolygonValidatorTest_new(jlit_1046)
+		tc := Coverage_CoveragePolygonValidatorTest_new(jlit_1272)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestDuplicate()
@@ -227,7 +227,7 @@ func TestCoverage_CoveragePolygonValidatorTest_testDuplicate(t *testing.T) {
 }
 func TestCoverage_CoveragePolygonValidatorTest_testDuplicateReversed(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Coverage_CoveragePolygonValidatorTest_new(jlit_1047)
+		tc := Coverage_CoveragePolygonValidatorTest_new(jlit_1273)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestDuplicateReversed()
@@ -235,7 +235,7 @@ func TestCoverage_CoveragePolygonValidatorTest_testDuplicateReversed(t *testing.
 }
 func TestCoverage_CoveragePolygonValidatorTest_testFullyContained(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Coverage_CoveragePolygonValidatorTest_new(jlit_1048)
+		tc := Coverage_CoveragePolygonValidatorTest_new(jlit_1274)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestFullyContained()
@@ -243,7 +243,7 @@ func TestCoverage_CoveragePolygonValidatorTest_testFullyContained(t *testing.T) 
 }
 func TestCoverage_CoveragePolygonValidatorTest_testFullyCoveredAndMatched(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Coverage_CoveragePolygonValidatorTest_new(jlit_1049)
+		tc := Coverage_CoveragePolygonValidatorTest_new(jlit_1275)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestFullyCoveredAndMatched()
@@ -251,7 +251,7 @@ func TestCoverage_CoveragePolygonValidatorTest_testFullyCoveredAndMatched(t *tes
 }
 func TestCoverage_CoveragePolygonValidatorTest_testGap(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Coverage_CoveragePolygonValidatorTest_new(jlit_1050)
+		tc := Coverage_CoveragePolygonValidatorTest_new(jlit_1276)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestGap()
@@ -259,7 +259,7 @@ func TestCoverage_CoveragePolygonValidatorTest_testGap(t *testing.T) {
 }
 func TestCoverage_CoveragePolygonValidatorTest_testInteriorSegmentTouchingEdge(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Coverage_CoveragePolygonValidatorTest_new(jlit_1051)
+		tc := Coverage_CoveragePolygonValidatorTest_new(jlit_1277)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestInteriorSegmentTouchingEdge()
@@ -267,7 +267,7 @@ func TestCoverage_CoveragePolygonValidatorTest_testInteriorSegmentTouchingEdge(t
 }
 func TestCoverage_CoveragePolygonValidatorTest_testInteriorSegmentTouchingNodes(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Coverage_CoveragePolygonValidatorTest_new(jlit_1052)
+		tc := Coverage_CoveragePolygonValidatorTest_new(jlit_1278)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestInteriorSegmentTouchingNodes()
@@ -275,7 +275,7 @@ func TestCoverage_CoveragePolygonValidatorTest_testInteriorSegmentTouchingNodes(
 }
 func TestCoverage_CoveragePolygonValidatorTest_testInteriorSegmentsTouching(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Coverage_CoveragePolygonValidatorTest_new(jlit_1053)
+		tc := Coverage_CoveragePolygonValidatorTest_new(jlit_1279)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestInteriorSegmentsTouching()
@@ -283,7 +283,7 @@ func TestCoverage_CoveragePolygonValidatorTest_testInteriorSegmentsTouching(t *t
 }
 func TestCoverage_CoveragePolygonValidatorTest_testInteriorSegmentsWithMatch(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Coverage_CoveragePolygonValidatorTest_new(jlit_1054)
+		tc := Coverage_CoveragePolygonValidatorTest_new(jlit_1280)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestInteriorSegmentsWithMatch()
@@ -291,7 +291,7 @@ func TestCoverage_CoveragePolygonValidatorTest_testInteriorSegmentsWithMatch(t *
 }
 func TestCoverage_CoveragePolygonValidatorTest_testMatchedEdges(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Coverage_CoveragePolygonValidatorTest_new(jlit_1055)
+		tc := Coverage_CoveragePolygonValidatorTest_new(jlit_1281)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMatchedEdges()
@@ -299,7 +299,7 @@ func TestCoverage_CoveragePolygonValidatorTest_testMatchedEdges(t *testing.T) {
 }
 func TestCoverage_CoveragePolygonValidatorTest_testRepeatedCommonVertexInAdjacent(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Coverage_CoveragePolygonValidatorTest_new(jlit_1056)
+		tc := Coverage_CoveragePolygonValidatorTest_new(jlit_1282)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestRepeatedCommonVertexInAdjacent()
@@ -307,7 +307,7 @@ func TestCoverage_CoveragePolygonValidatorTest_testRepeatedCommonVertexInAdjacen
 }
 func TestCoverage_CoveragePolygonValidatorTest_testRepeatedCommonVertexInTarget(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Coverage_CoveragePolygonValidatorTest_new(jlit_1057)
+		tc := Coverage_CoveragePolygonValidatorTest_new(jlit_1283)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestRepeatedCommonVertexInTarget()
@@ -315,7 +315,7 @@ func TestCoverage_CoveragePolygonValidatorTest_testRepeatedCommonVertexInTarget(
 }
 func TestCoverage_CoveragePolygonValidatorTest_testRingsCCW(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Coverage_CoveragePolygonValidatorTest_new(jlit_1058)
+		tc := Coverage_CoveragePolygonValidatorTest_new(jlit_1284)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestRingsCCW()
@@ -323,7 +323,7 @@ func TestCoverage_CoveragePolygonValidatorTest_testRingsCCW(t *testing.T) {
 }
 func TestCoverage_CoveragePolygonValidatorTest_testTargetCoveredAndMatching(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Coverage_CoveragePolygonValidatorTest_new(jlit_1059)
+		tc := Coverage_CoveragePolygonValidatorTest_new(jlit_1285)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestTargetCoveredAndMatching()
@@ -331,7 +331,7 @@ func TestCoverage_CoveragePolygonValidatorTest_testTargetCoveredAndMatching(t *t
 }
 func TestCoverage_CoveragePolygonValidatorTest_testTargetHoleOverlap(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Coverage_CoveragePolygonValidatorTest_new(jlit_1060)
+		tc := Coverage_CoveragePolygonValidatorTest_new(jlit_1286)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestTargetHoleOverlap()
@@ -339,7 +339,7 @@ func TestCoverage_CoveragePolygonValidatorTest_testTargetHoleOverlap(t *testing.
 }
 func TestCoverage_CoveragePolygonValidatorTest_testTargetMultiPolygon(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Coverage_CoveragePolygonValidatorTest_new(jlit_1061)
+		tc := Coverage_CoveragePolygonValidatorTest_new(jlit_1287)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestTargetMultiPolygon()
@@ -347,7 +347,7 @@ func TestCoverage_CoveragePolygonValidatorTest_testTargetMultiPolygon(t *testing
 }
 func TestCoverage_CoveragePolygonValidatorTest_testTargetVertexTouchesSegment(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Coverage_CoveragePolygonValidatorTest_new(jlit_1062)
+		tc := Coverage_CoveragePolygonValidatorTest_new(jlit_1288)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestTargetVertexTouchesSegment()

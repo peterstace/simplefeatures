@@ -116,7 +116,7 @@ func (this *OperationOverlayng_EdgeKey) HashCode() int32 {
 	return result
 }
 func (this *OperationOverlayng_EdgeKey) ToString() *java.String {
-	return java.Concat(jlit_305, this.format_double_double(this.p0x, this.p0y), jlit_39, this.format_double_double(this.p1x, this.p1y), jlit_40)
+	return java.Concat(jlit_319, this.format_double_double(this.p0x, this.p0y), jlit_47, this.format_double_double(this.p1x, this.p1y), jlit_48)
 }
 func (this *OperationOverlayng_EdgeKey) format_double_double(x float64, y float64) *java.String {
 	return java.Concat(Io_OrdinateFormat_DEFAULT.Format_double(x), jlit_2, Io_OrdinateFormat_DEFAULT.Format_double(y))

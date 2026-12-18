@@ -145,7 +145,7 @@ func (this *Algorithm_ConvexHull) ToCoordinateArray_Stack_impl(stack *java.Stack
 func (this *Algorithm_ConvexHull) reduce_CoordinateArr(inputPts []*Geom_Coordinate) []*Geom_Coordinate {
 	var innerPolyPts []*Geom_Coordinate = this.computeInnerOctolateralRing_CoordinateArr(inputPts)
 	if innerPolyPts == nil {
-		return inputPts
+		return java.AnyTo[[]*Geom_Coordinate](java.CloneSlice(inputPts))
 	}
 	var reducedSet java.Set = java.AnyTo[java.Set](java.Ref(java.HashSet_new()))
 	{

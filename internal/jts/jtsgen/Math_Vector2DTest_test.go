@@ -62,7 +62,7 @@ func (this *Math_Vector2DTest) AssertEquals_Vector2D_Vector2D_double(v1 *Math_Ve
 }
 func TestMath_Vector2DTest_testIsParallel(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Math_Vector2DTest_new(jlit_2570)
+		tc := Math_Vector2DTest_new(jlit_2903)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestIsParallel()
@@ -70,7 +70,7 @@ func TestMath_Vector2DTest_testIsParallel(t *testing.T) {
 }
 func TestMath_Vector2DTest_testLength(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Math_Vector2DTest_new(jlit_1324)
+		tc := Math_Vector2DTest_new(jlit_1566)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestLength()
@@ -78,7 +78,7 @@ func TestMath_Vector2DTest_testLength(t *testing.T) {
 }
 func TestMath_Vector2DTest_testToCoordinate(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Math_Vector2DTest_new(jlit_2571)
+		tc := Math_Vector2DTest_new(jlit_2904)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestToCoordinate()

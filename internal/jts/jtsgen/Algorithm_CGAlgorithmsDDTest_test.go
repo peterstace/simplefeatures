@@ -55,7 +55,7 @@ func (this *Algorithm_CGAlgorithmsDDTest) checkSignOfDet2x2_double_double_double
 }
 func TestAlgorithm_CGAlgorithmsDDTest_testSignOfDet2x2(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_CGAlgorithmsDDTest_new(jlit_467)
+		tc := Algorithm_CGAlgorithmsDDTest_new(jlit_478)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestSignOfDet2x2()

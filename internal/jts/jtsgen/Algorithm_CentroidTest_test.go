@@ -65,12 +65,12 @@ func Algorithm_CentroidTest_areaWeightedCentroid(g *Geom_Geometry) *Geom_Coordin
 	return Geom_Coordinate_new_double_double(cx, cy)
 }
 func (this *Algorithm_CentroidTest) TestCentroidMultiPolygon() {
-	var g *Geom_Geometry = Io_WKTReader_new().Read_String(jlit_468)
+	var g *Geom_Geometry = Io_WKTReader_new().Read_String(jlit_479)
 	junit.TestCase_assertTrue_boolean(Algorithm_CentroidTest_areaWeightedCentroid(g).Equals2D_Coordinate_double(g.GetCentroid().GetCoordinate_impl(), float64(1.0e-10)))
 }
 func TestAlgorithm_CentroidTest_testCentroidMultiPolygon(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_CentroidTest_new(jlit_469)
+		tc := Algorithm_CentroidTest_new(jlit_480)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestCentroidMultiPolygon()

@@ -40,20 +40,20 @@ func OperationOverlayng_LineLimiterTest_isInstance(o any) bool {
 	return ok
 }
 func OperationOverlayng_LineLimiterTest_isKind(p *Testjts_GeometryTestCase) bool {
-	return p != nil && p.jkind_ >= 255 && p.jkind_ <= 255
+	return p != nil && p.jkind_ >= 267 && p.jkind_ <= 267
 }
 func OperationOverlayng_LineLimiterTest_downcast(p *Testjts_GeometryTestCase) *OperationOverlayng_LineLimiterTest {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 255 || p.jkind_ > 255 {
+	if p.jkind_ < 267 || p.jkind_ > 267 {
 		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.overlayng.LineLimiterTest"))
 	}
 	return (*OperationOverlayng_LineLimiterTest)(unsafe.Pointer(p))
 }
 func OperationOverlayng_LineLimiterTest_new(name *java.String) *OperationOverlayng_LineLimiterTest {
 	this := &OperationOverlayng_LineLimiterTest{}
-	this.jkind_ = 255
+	this.jkind_ = 267
 	this.JSetSelf(this)
 	this.OperationOverlayng_LineLimiterTest_init(name)
 	return this
@@ -74,28 +74,28 @@ func OperationOverlayng_LineLimiterTest_toLines(sections java.List, factory *Geo
 	return (*Geom_Geometry)(unsafe.Pointer(factory.CreateMultiLineString_LineStringArr(lines)))
 }
 func (this *OperationOverlayng_LineLimiterTest) TestEmptyEnv() {
-	this.checkLimit_String_Envelope_String(jlit_3348, Geom_Envelope_new(), jlit_1461)
+	this.checkLimit_String_Envelope_String(jlit_3731, Geom_Envelope_new(), jlit_1706)
 }
 func (this *OperationOverlayng_LineLimiterTest) TestPointEnv() {
-	this.checkLimit_String_Envelope_String(jlit_3348, Geom_Envelope_new_double_double_double_double(float64(int32(10)), float64(int32(10)), float64(int32(10)), float64(int32(10))), jlit_1461)
+	this.checkLimit_String_Envelope_String(jlit_3731, Geom_Envelope_new_double_double_double_double(float64(int32(10)), float64(int32(10)), float64(int32(10)), float64(int32(10))), jlit_1706)
 }
 func (this *OperationOverlayng_LineLimiterTest) TestNonIntersecting() {
-	this.checkLimit_String_Envelope_String(jlit_3348, Geom_Envelope_new_double_double_double_double(float64(int32(10)), float64(int32(20)), float64(int32(10)), float64(int32(20))), jlit_1461)
+	this.checkLimit_String_Envelope_String(jlit_3731, Geom_Envelope_new_double_double_double_double(float64(int32(10)), float64(int32(20)), float64(int32(10)), float64(int32(20))), jlit_1706)
 }
 func (this *OperationOverlayng_LineLimiterTest) TestPartiallyInside() {
-	this.checkLimit_String_Envelope_String(jlit_3349, Geom_Envelope_new_double_double_double_double(float64(int32(10)), float64(int32(20)), float64(int32(10)), float64(int32(20))), jlit_3350)
+	this.checkLimit_String_Envelope_String(jlit_3732, Geom_Envelope_new_double_double_double_double(float64(int32(10)), float64(int32(20)), float64(int32(10)), float64(int32(20))), jlit_3733)
 }
 func (this *OperationOverlayng_LineLimiterTest) TestCrossing() {
-	this.checkLimit_String_Envelope_String(jlit_3351, Geom_Envelope_new_double_double_double_double(float64(int32(10)), float64(int32(20)), float64(int32(10)), float64(int32(20))), jlit_3352)
+	this.checkLimit_String_Envelope_String(jlit_3734, Geom_Envelope_new_double_double_double_double(float64(int32(10)), float64(int32(20)), float64(int32(10)), float64(int32(20))), jlit_3735)
 }
 func (this *OperationOverlayng_LineLimiterTest) TestCrossesTwice() {
-	this.checkLimit_String_Envelope_String(jlit_3353, Geom_Envelope_new_double_double_double_double(float64(int32(10)), float64(int32(20)), float64(int32(10)), float64(int32(20))), jlit_3354)
+	this.checkLimit_String_Envelope_String(jlit_3736, Geom_Envelope_new_double_double_double_double(float64(int32(10)), float64(int32(20)), float64(int32(10)), float64(int32(20))), jlit_3737)
 }
 func (this *OperationOverlayng_LineLimiterTest) TestDiamond() {
-	this.checkLimit_String_Envelope_String(jlit_3355, Geom_Envelope_new_double_double_double_double(float64(int32(10)), float64(int32(20)), float64(int32(10)), float64(int32(20))), jlit_3356)
+	this.checkLimit_String_Envelope_String(jlit_3738, Geom_Envelope_new_double_double_double_double(float64(int32(10)), float64(int32(20)), float64(int32(10)), float64(int32(20))), jlit_3739)
 }
 func (this *OperationOverlayng_LineLimiterTest) TestOctagon() {
-	this.checkLimit_String_Envelope_String(jlit_3357, Geom_Envelope_new_double_double_double_double(float64(int32(10)), float64(int32(20)), float64(int32(10)), float64(int32(20))), jlit_3358)
+	this.checkLimit_String_Envelope_String(jlit_3740, Geom_Envelope_new_double_double_double_double(float64(int32(10)), float64(int32(20)), float64(int32(10)), float64(int32(20))), jlit_3741)
 }
 func (this *OperationOverlayng_LineLimiterTest) checkLimit_String_String_String(wkt *java.String, wktBox *java.String, wktExpected *java.String) {
 	var box *Geom_Geometry = this.Read_String(wktBox)
@@ -112,7 +112,7 @@ func (this *OperationOverlayng_LineLimiterTest) checkLimit_String_Envelope_Strin
 }
 func TestOperationOverlayng_LineLimiterTest_testCrossesTwice(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_LineLimiterTest_new(jlit_3359)
+		tc := OperationOverlayng_LineLimiterTest_new(jlit_3742)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestCrossesTwice()
@@ -120,7 +120,7 @@ func TestOperationOverlayng_LineLimiterTest_testCrossesTwice(t *testing.T) {
 }
 func TestOperationOverlayng_LineLimiterTest_testCrossing(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_LineLimiterTest_new(jlit_2010)
+		tc := OperationOverlayng_LineLimiterTest_new(jlit_2297)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestCrossing()
@@ -128,7 +128,7 @@ func TestOperationOverlayng_LineLimiterTest_testCrossing(t *testing.T) {
 }
 func TestOperationOverlayng_LineLimiterTest_testDiamond(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_LineLimiterTest_new(jlit_839)
+		tc := OperationOverlayng_LineLimiterTest_new(jlit_864)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestDiamond()
@@ -136,7 +136,7 @@ func TestOperationOverlayng_LineLimiterTest_testDiamond(t *testing.T) {
 }
 func TestOperationOverlayng_LineLimiterTest_testEmptyEnv(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_LineLimiterTest_new(jlit_3360)
+		tc := OperationOverlayng_LineLimiterTest_new(jlit_3743)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestEmptyEnv()
@@ -144,7 +144,7 @@ func TestOperationOverlayng_LineLimiterTest_testEmptyEnv(t *testing.T) {
 }
 func TestOperationOverlayng_LineLimiterTest_testNonIntersecting(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_LineLimiterTest_new(jlit_3361)
+		tc := OperationOverlayng_LineLimiterTest_new(jlit_3744)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestNonIntersecting()
@@ -152,7 +152,7 @@ func TestOperationOverlayng_LineLimiterTest_testNonIntersecting(t *testing.T) {
 }
 func TestOperationOverlayng_LineLimiterTest_testOctagon(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_LineLimiterTest_new(jlit_3362)
+		tc := OperationOverlayng_LineLimiterTest_new(jlit_3745)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestOctagon()
@@ -160,7 +160,7 @@ func TestOperationOverlayng_LineLimiterTest_testOctagon(t *testing.T) {
 }
 func TestOperationOverlayng_LineLimiterTest_testPartiallyInside(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_LineLimiterTest_new(jlit_3363)
+		tc := OperationOverlayng_LineLimiterTest_new(jlit_3746)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPartiallyInside()
@@ -168,7 +168,7 @@ func TestOperationOverlayng_LineLimiterTest_testPartiallyInside(t *testing.T) {
 }
 func TestOperationOverlayng_LineLimiterTest_testPointEnv(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_LineLimiterTest_new(jlit_3364)
+		tc := OperationOverlayng_LineLimiterTest_new(jlit_3747)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPointEnv()

@@ -43,13 +43,13 @@ func IndexChain_MonotoneChainOverlapAction_isInstance(o any) bool {
 	return ok
 }
 func IndexChain_MonotoneChainOverlapAction_isKind(p *IndexChain_MonotoneChainOverlapAction) bool {
-	return p != nil && p.jkind_ >= 112 && p.jkind_ <= 115
+	return p != nil && p.jkind_ >= 116 && p.jkind_ <= 119
 }
 func IndexChain_MonotoneChainOverlapAction_downcast(p *IndexChain_MonotoneChainOverlapAction) *IndexChain_MonotoneChainOverlapAction {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 112 || p.jkind_ > 115 {
+	if p.jkind_ < 116 || p.jkind_ > 119 {
 		panic(java.ClassCastError(IndexChain_MonotoneChainOverlapAction_toAny(p), "org.locationtech.jts.index.chain.MonotoneChainOverlapAction"))
 	}
 	return (*IndexChain_MonotoneChainOverlapAction)(unsafe.Pointer(p))
@@ -62,20 +62,20 @@ func IndexChain_MonotoneChainOverlapAction_toAny(p *IndexChain_MonotoneChainOver
 		return nil
 	}
 	switch p.jkind_ {
-	case 112:
+	case 116:
 		return (*IndexChain_MonotoneChainOverlapAction)(unsafe.Pointer(p))
-	case 113:
+	case 117:
 		return (*Noding_MCIndexNoder_SegmentOverlapAction)(unsafe.Pointer(p))
-	case 114:
+	case 118:
 		return (*Noding_MCIndexSegmentSetMutualIntersector_SegmentOverlapAction)(unsafe.Pointer(p))
-	case 115:
+	case 119:
 		return (*OperationRelateng_EdgeSegmentOverlapAction)(unsafe.Pointer(p))
 	}
 	panic("jts: bad kind")
 }
 func IndexChain_MonotoneChainOverlapAction_new() *IndexChain_MonotoneChainOverlapAction {
 	this := &IndexChain_MonotoneChainOverlapAction{}
-	this.jkind_ = 112
+	this.jkind_ = 116
 	this.IndexChain_MonotoneChainOverlapAction_init()
 	return this
 }
@@ -93,13 +93,13 @@ func (this *IndexChain_MonotoneChainOverlapAction) Overlap_LineSegment_LineSegme
 }
 func (this *IndexChain_MonotoneChainOverlapAction) Overlap_MonotoneChain_int_MonotoneChain_int(a0 *IndexChain_MonotoneChain, a1 int32, a2 *IndexChain_MonotoneChain, a3 int32) {
 	switch this.jkind_ {
-	case 113:
+	case 117:
 		(*Noding_MCIndexNoder_SegmentOverlapAction)(unsafe.Pointer(this)).Overlap_MonotoneChain_int_MonotoneChain_int_impl(a0, a1, a2, a3)
 		return
-	case 114:
+	case 118:
 		(*Noding_MCIndexSegmentSetMutualIntersector_SegmentOverlapAction)(unsafe.Pointer(this)).Overlap_MonotoneChain_int_MonotoneChain_int_impl(a0, a1, a2, a3)
 		return
-	case 115:
+	case 119:
 		(*OperationRelateng_EdgeSegmentOverlapAction)(unsafe.Pointer(this)).Overlap_MonotoneChain_int_MonotoneChain_int_impl(a0, a1, a2, a3)
 		return
 	}

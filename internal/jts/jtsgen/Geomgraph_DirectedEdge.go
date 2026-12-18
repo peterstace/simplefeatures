@@ -48,20 +48,20 @@ func Geomgraph_DirectedEdge_isInstance(o any) bool {
 	return ok
 }
 func Geomgraph_DirectedEdge_isKind(p *Geomgraph_EdgeEnd) bool {
-	return p != nil && p.jkind_ >= 92 && p.jkind_ <= 92
+	return p != nil && p.jkind_ >= 93 && p.jkind_ <= 93
 }
 func Geomgraph_DirectedEdge_downcast(p *Geomgraph_EdgeEnd) *Geomgraph_DirectedEdge {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 92 || p.jkind_ > 92 {
+	if p.jkind_ < 93 || p.jkind_ > 93 {
 		panic(java.ClassCastError(Geomgraph_EdgeEnd_toAny(p), "org.locationtech.jts.geomgraph.DirectedEdge"))
 	}
 	return (*Geomgraph_DirectedEdge)(unsafe.Pointer(p))
 }
 func Geomgraph_DirectedEdge_new(edge *Geomgraph_Edge, isForward bool) *Geomgraph_DirectedEdge {
 	this := &Geomgraph_DirectedEdge{}
-	this.jkind_ = 92
+	this.jkind_ = 93
 	this.Geomgraph_DirectedEdge_init(edge, isForward)
 	return this
 }
@@ -122,7 +122,7 @@ func (this *Geomgraph_DirectedEdge) GetDepth_int(position int32) int32 {
 func (this *Geomgraph_DirectedEdge) SetDepth_int_int(position int32, depthVal int32) {
 	if this.depth[position] != int32(-999) {
 		if this.depth[position] != depthVal {
-			panic(java.Ref(Geom_TopologyException_new_String_Coordinate(jlit_118, this.GetCoordinate())))
+			panic(java.Ref(Geom_TopologyException_new_String_Coordinate(jlit_126, this.GetCoordinate())))
 		}
 	}
 	this.depth[position] = depthVal
@@ -200,10 +200,10 @@ func (this *Geomgraph_DirectedEdge) SetEdgeDepths_int_int(position int32, depth 
 }
 func (this *Geomgraph_DirectedEdge) Print_PrintStream_impl(out *java.PrintStream) {
 	this.Geomgraph_EdgeEnd.Print_PrintStream_impl(out)
-	out.Print_String(java.Concat(jlit_2, java.StrOfInt(int32(this.depth[int32(1)])), jlit_119, java.StrOfInt(int32(this.depth[int32(2)]))))
-	out.Print_String(java.Concat(jlit_120, java.StrOfInt(int32(this.GetDepthDelta())), jlit_40))
+	out.Print_String(java.Concat(jlit_2, java.StrOfInt(int32(this.depth[int32(1)])), jlit_127, java.StrOfInt(int32(this.depth[int32(2)]))))
+	out.Print_String(java.Concat(jlit_128, java.StrOfInt(int32(this.GetDepthDelta())), jlit_48))
 	if this.isInResult {
-		out.Print_String(jlit_121)
+		out.Print_String(jlit_129)
 	}
 }
 func (this *Geomgraph_DirectedEdge) PrintEdge_PrintStream(out *java.PrintStream) {

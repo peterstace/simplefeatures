@@ -238,20 +238,20 @@ func Coverage_CoveragePolygonValidator_CoverageRingSegment_isInstance(o any) boo
 	return ok
 }
 func Coverage_CoveragePolygonValidator_CoverageRingSegment_isKind(p *Geom_LineSegment) bool {
-	return p != nil && p.jkind_ >= 83 && p.jkind_ <= 83
+	return p != nil && p.jkind_ >= 84 && p.jkind_ <= 84
 }
 func Coverage_CoveragePolygonValidator_CoverageRingSegment_downcast(p *Geom_LineSegment) *Coverage_CoveragePolygonValidator_CoverageRingSegment {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 83 || p.jkind_ > 83 {
+	if p.jkind_ < 84 || p.jkind_ > 84 {
 		panic(java.ClassCastError(Geom_LineSegment_toAny(p), "org.locationtech.jts.coverage.CoveragePolygonValidator$CoverageRingSegment"))
 	}
 	return (*Coverage_CoveragePolygonValidator_CoverageRingSegment)(unsafe.Pointer(p))
 }
 func Coverage_CoveragePolygonValidator_CoverageRingSegment_new(p0 *Geom_Coordinate, p1 *Geom_Coordinate, ring *Coverage_CoverageRing, index int32) *Coverage_CoveragePolygonValidator_CoverageRingSegment {
 	this := &Coverage_CoveragePolygonValidator_CoverageRingSegment{}
-	this.jkind_ = 83
+	this.jkind_ = 84
 	this.Coverage_CoveragePolygonValidator_CoverageRingSegment_init(p0, p1, ring, index)
 	return this
 }

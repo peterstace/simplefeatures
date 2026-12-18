@@ -50,11 +50,11 @@ func Geom_PredicateShortCircuitTest_new(name *java.String) *Geom_PredicateShortC
 }
 func (this *Geom_PredicateShortCircuitTest) Geom_PredicateShortCircuitTest_init(name *java.String) {
 	this.rdr = Io_WKTReader_new()
-	this.polyInsidePoly = []*java.String{jlit_1707, jlit_1708}
-	this.polyPartiallyOverlapsPoly = []*java.String{jlit_1709, jlit_1710}
-	this.polyTouchesPolyAtPoint = []*java.String{jlit_1709, jlit_1711}
-	this.polyTouchesPolyAtLine = []*java.String{jlit_1709, jlit_1712}
-	this.polyInsideHoleInPoly = []*java.String{jlit_1713, jlit_1714}
+	this.polyInsidePoly = []*java.String{jlit_1985, jlit_1986}
+	this.polyPartiallyOverlapsPoly = []*java.String{jlit_1987, jlit_1988}
+	this.polyTouchesPolyAtPoint = []*java.String{jlit_1987, jlit_1989}
+	this.polyTouchesPolyAtLine = []*java.String{jlit_1987, jlit_1990}
+	this.polyInsideHoleInPoly = []*java.String{jlit_1991, jlit_1992}
 	this.TestCase.TestCase_init_String(name)
 }
 func (this *Geom_PredicateShortCircuitTest) TestAll() {
@@ -82,7 +82,7 @@ func (this *Geom_PredicateShortCircuitTest) DoPredicates_Geometry_Geometry(a *Ge
 }
 func TestGeom_PredicateShortCircuitTest_testAll(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_PredicateShortCircuitTest_new(jlit_512)
+		tc := Geom_PredicateShortCircuitTest_new(jlit_526)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestAll()

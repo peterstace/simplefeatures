@@ -67,6 +67,25 @@ func OperationBuffer_BufferBuilder_depthDelta(label *Geomgraph_Label) int32 {
 	}
 	return int32(0)
 }
+func OperationBuffer_BufferBuilder_keepLargestArea(polyList java.List) java.List {
+	var largest *Geom_Polygon = OperationBuffer_BufferBuilder_findLargestArea(polyList)
+	var largestPolyList java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	largestPolyList.Add_Object(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(largest))))
+	return largestPolyList
+}
+func OperationBuffer_BufferBuilder_findLargestArea(polyList java.List) *Geom_Polygon {
+	var largestArea float64 = float64(int32(0))
+	var largest *Geom_Polygon = nil
+	for jt0 := polyList.Iterator(); jt0.HasNext(); {
+		var poly *Geom_Polygon = Geom_Polygon_fromAny(jt0.Next())
+		var polyArea float64 = poly.GetArea_impl()
+		if (largest == nil) || (polyArea > largestArea) {
+			largest = poly
+			largestArea = polyArea
+		}
+	}
+	return largest
+}
 func OperationBuffer_BufferBuilder_convertSegStrings(it java.Iterator) *Geom_Geometry {
 	var fact *Geom_GeometryFactory = Geom_GeometryFactory_new()
 	var lines java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
@@ -100,14 +119,17 @@ func (this *OperationBuffer_BufferBuilder) Buffer_Geometry_double(g *Geom_Geomet
 	}
 	var isNodingValidated bool = (distance == float64(0.0))
 	this.computeNodedEdges_List_PrecisionModel_boolean(bufferSegStrList, precisionModel, isNodingValidated)
-	this.graph = Geomgraph_PlanarGraph_new_NodeFactory((*Geomgraph_NodeFactory)(unsafe.Pointer(OperationOverlay_OverlayNodeFactory_new())))
+	this.graph = Geomgraph_PlanarGraph_new_NodeFactory((*Geomgraph_NodeFactory)(unsafe.Pointer(OperationBuffer_BufferNodeFactory_new())))
 	this.graph.AddEdges_List(this.edgeList.GetEdges())
 	var subgraphList java.List = this.createSubgraphs_PlanarGraph(this.graph)
-	var polyBuilder *OperationOverlay_PolygonBuilder = OperationOverlay_PolygonBuilder_new(this.geomFact)
+	var polyBuilder *OperationBuffer_PolygonBuilder = OperationBuffer_PolygonBuilder_new(this.geomFact)
 	this.buildSubgraphs_List_PolygonBuilder(subgraphList, polyBuilder)
 	var resultPolyList java.List = polyBuilder.GetPolygons()
 	if resultPolyList.Size() <= int32(0) {
 		return this.createEmptyResultGeometry()
+	}
+	if ((distance > float64(int32(0))) && (g.GetNumGeometries() == int32(1))) && (resultPolyList.Size() > int32(1)) {
+		resultPolyList = OperationBuffer_BufferBuilder_keepLargestArea(resultPolyList)
 	}
 	var resultGeom *Geom_Geometry = this.geomFact.BuildGeometry_Collection(java.AnyTo[java.Collection](resultPolyList))
 	return resultGeom
@@ -179,7 +201,7 @@ func (this *OperationBuffer_BufferBuilder) createSubgraphs_PlanarGraph(graph *Ge
 	java.Collections_sort_List_Comparator(subgraphList, java.Collections_reverseOrder())
 	return subgraphList
 }
-func (this *OperationBuffer_BufferBuilder) buildSubgraphs_List_PolygonBuilder(subgraphList java.List, polyBuilder *OperationOverlay_PolygonBuilder) {
+func (this *OperationBuffer_BufferBuilder) buildSubgraphs_List_PolygonBuilder(subgraphList java.List, polyBuilder *OperationBuffer_PolygonBuilder) {
 	var processedGraphs java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
 	{
 		var i java.Iterator = subgraphList.Iterator()

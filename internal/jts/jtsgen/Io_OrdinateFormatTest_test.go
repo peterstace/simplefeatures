@@ -43,40 +43,40 @@ func (this *Io_OrdinateFormatTest) Io_OrdinateFormatTest_init(name *java.String)
 	this.TestCase.TestCase_init_String(name)
 }
 func (this *Io_OrdinateFormatTest) TestLargeNumber() {
-	this.checkFormat_double_String(float64(1.23456789e9), jlit_2047)
+	this.checkFormat_double_String(float64(1.23456789e9), jlit_2334)
 }
 func (this *Io_OrdinateFormatTest) TestVeryLargeNumber() {
-	this.checkFormat_double_String(float64(1.2345678901234567e19), jlit_2048)
+	this.checkFormat_double_String(float64(1.2345678901234567e19), jlit_2335)
 }
 func (this *Io_OrdinateFormatTest) TestDecimalPoint() {
-	this.checkFormat_double_String(float64(1.123), jlit_2049)
+	this.checkFormat_double_String(float64(1.123), jlit_2336)
 }
 func (this *Io_OrdinateFormatTest) TestNegative() {
-	this.checkFormat_double_String(float64(-1.123), jlit_2050)
+	this.checkFormat_double_String(float64(-1.123), jlit_2337)
 }
 func (this *Io_OrdinateFormatTest) TestFractionDigits() {
-	this.checkFormat_double_String(float64(1.123456789012345), jlit_2051)
-	this.checkFormat_double_String(float64(0.0123456789012345), jlit_2052)
+	this.checkFormat_double_String(float64(1.123456789012345), jlit_2338)
+	this.checkFormat_double_String(float64(0.0123456789012345), jlit_2339)
 }
 func (this *Io_OrdinateFormatTest) TestLimitedFractionDigits2() {
-	this.checkFormat_double_int_String(float64(1.123456789012345), int32(2), jlit_2053)
-	this.checkFormat_double_int_String(float64(1.123456789012345), int32(3), jlit_2049)
-	this.checkFormat_double_int_String(float64(1.123456789012345), int32(4), jlit_2054)
-	this.checkFormat_double_int_String(float64(1.123456789012345), int32(5), jlit_2055)
-	this.checkFormat_double_int_String(float64(1.123456789012345), int32(6), jlit_2056)
+	this.checkFormat_double_int_String(float64(1.123456789012345), int32(2), jlit_2340)
+	this.checkFormat_double_int_String(float64(1.123456789012345), int32(3), jlit_2336)
+	this.checkFormat_double_int_String(float64(1.123456789012345), int32(4), jlit_2341)
+	this.checkFormat_double_int_String(float64(1.123456789012345), int32(5), jlit_2342)
+	this.checkFormat_double_int_String(float64(1.123456789012345), int32(6), jlit_2343)
 }
 func (this *Io_OrdinateFormatTest) TestMaximumFractionDigits() {
-	this.checkFormat_double_String(float64(1.23456789012345e-11), jlit_2057)
+	this.checkFormat_double_String(float64(1.23456789012345e-11), jlit_2344)
 }
 func (this *Io_OrdinateFormatTest) TestPi() {
-	this.checkFormat_double_String(float64(3.141592653589793), jlit_2058)
+	this.checkFormat_double_String(float64(3.141592653589793), jlit_2345)
 }
 func (this *Io_OrdinateFormatTest) TestNaN() {
-	this.checkFormat_double_String(math.Float64frombits(0x7ff8000000000000), jlit_171)
+	this.checkFormat_double_String(math.Float64frombits(0x7ff8000000000000), jlit_182)
 }
 func (this *Io_OrdinateFormatTest) TestInf() {
-	this.checkFormat_double_String(math.Inf(1), jlit_169)
-	this.checkFormat_double_String(math.Inf(-1), jlit_170)
+	this.checkFormat_double_String(math.Inf(1), jlit_180)
+	this.checkFormat_double_String(math.Inf(-1), jlit_181)
 }
 func (this *Io_OrdinateFormatTest) checkFormat_double_String(d float64, expected *java.String) {
 	var actual *java.String = Io_OrdinateFormat_DEFAULT.Format_double(d)
@@ -99,7 +99,7 @@ func (this *Io_OrdinateFormatTest) checkFormatLocales_Locale_double_int_String(l
 }
 func TestIo_OrdinateFormatTest_testDecimalPoint(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_OrdinateFormatTest_new(jlit_2059)
+		tc := Io_OrdinateFormatTest_new(jlit_2346)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestDecimalPoint()
@@ -107,7 +107,7 @@ func TestIo_OrdinateFormatTest_testDecimalPoint(t *testing.T) {
 }
 func TestIo_OrdinateFormatTest_testFractionDigits(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_OrdinateFormatTest_new(jlit_2060)
+		tc := Io_OrdinateFormatTest_new(jlit_2347)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestFractionDigits()
@@ -115,7 +115,7 @@ func TestIo_OrdinateFormatTest_testFractionDigits(t *testing.T) {
 }
 func TestIo_OrdinateFormatTest_testInf(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_OrdinateFormatTest_new(jlit_2061)
+		tc := Io_OrdinateFormatTest_new(jlit_2348)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestInf()
@@ -123,7 +123,7 @@ func TestIo_OrdinateFormatTest_testInf(t *testing.T) {
 }
 func TestIo_OrdinateFormatTest_testLargeNumber(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_OrdinateFormatTest_new(jlit_2062)
+		tc := Io_OrdinateFormatTest_new(jlit_2349)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestLargeNumber()
@@ -131,7 +131,7 @@ func TestIo_OrdinateFormatTest_testLargeNumber(t *testing.T) {
 }
 func TestIo_OrdinateFormatTest_testLimitedFractionDigits2(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_OrdinateFormatTest_new(jlit_2063)
+		tc := Io_OrdinateFormatTest_new(jlit_2350)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestLimitedFractionDigits2()
@@ -139,7 +139,7 @@ func TestIo_OrdinateFormatTest_testLimitedFractionDigits2(t *testing.T) {
 }
 func TestIo_OrdinateFormatTest_testMaximumFractionDigits(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_OrdinateFormatTest_new(jlit_2064)
+		tc := Io_OrdinateFormatTest_new(jlit_2351)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestMaximumFractionDigits()
@@ -147,7 +147,7 @@ func TestIo_OrdinateFormatTest_testMaximumFractionDigits(t *testing.T) {
 }
 func TestIo_OrdinateFormatTest_testNaN(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_OrdinateFormatTest_new(jlit_2065)
+		tc := Io_OrdinateFormatTest_new(jlit_2352)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestNaN()
@@ -155,7 +155,7 @@ func TestIo_OrdinateFormatTest_testNaN(t *testing.T) {
 }
 func TestIo_OrdinateFormatTest_testNegative(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_OrdinateFormatTest_new(jlit_2066)
+		tc := Io_OrdinateFormatTest_new(jlit_2353)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestNegative()
@@ -163,7 +163,7 @@ func TestIo_OrdinateFormatTest_testNegative(t *testing.T) {
 }
 func TestIo_OrdinateFormatTest_testPi(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_OrdinateFormatTest_new(jlit_2067)
+		tc := Io_OrdinateFormatTest_new(jlit_2354)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestPi()
@@ -171,7 +171,7 @@ func TestIo_OrdinateFormatTest_testPi(t *testing.T) {
 }
 func TestIo_OrdinateFormatTest_testVeryLargeNumber(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_OrdinateFormatTest_new(jlit_2068)
+		tc := Io_OrdinateFormatTest_new(jlit_2355)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestVeryLargeNumber()

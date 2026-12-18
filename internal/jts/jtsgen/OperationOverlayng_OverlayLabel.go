@@ -426,9 +426,9 @@ func (this *OperationOverlayng_OverlayLabel) ToString() *java.String {
 }
 func (this *OperationOverlayng_OverlayLabel) ToString_boolean(isForward bool) *java.String {
 	var buf *java.StringBuilder = java.StringBuilder_new()
-	buf.Append_String(jlit_151)
+	buf.Append_String(jlit_160)
 	buf.Append_String(this.locationString_int_boolean(int32(0), isForward))
-	buf.Append_String(jlit_320)
+	buf.Append_String(jlit_334)
 	buf.Append_String(this.locationString_int_boolean(int32(1), isForward))
 	return buf.ToString()
 }

@@ -368,9 +368,9 @@ func (this *OperationRelateng_RelateEdge) ToString() *java.String {
 }
 func (this *OperationRelateng_RelateEdge) labelString() *java.String {
 	var buf *java.StringBuilder = java.StringBuilder_new()
-	buf.Append_String(jlit_151)
+	buf.Append_String(jlit_160)
 	buf.Append_String(this.locationString_boolean(true))
-	buf.Append_String(jlit_320)
+	buf.Append_String(jlit_334)
 	buf.Append_String(this.locationString_boolean(false))
 	return buf.ToString()
 }

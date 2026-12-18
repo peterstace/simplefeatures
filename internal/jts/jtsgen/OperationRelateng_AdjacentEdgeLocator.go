@@ -89,9 +89,6 @@ func (this *OperationRelateng_AdjacentEdgeLocator) addSections_Coordinate_Coordi
 	}
 }
 func (this *OperationRelateng_AdjacentEdgeLocator) createSection_Coordinate_Coordinate_Coordinate(p *Geom_Coordinate, prev *Geom_Coordinate, next *Geom_Coordinate) *OperationRelateng_NodeSection {
-	if (prev.Distance_Coordinate(p) == float64(int32(0))) || (next.Distance_Coordinate(p) == float64(int32(0))) {
-		java.System_out.Println_String(jlit_341)
-	}
 	var ns *OperationRelateng_NodeSection = OperationRelateng_NodeSection_new(true, int32(2), int32(1), int32(0), nil, false, prev, p, next)
 	return ns
 }
@@ -126,6 +123,13 @@ func (this *OperationRelateng_AdjacentEdgeLocator) addRings_Geometry_List(geom *
 	}
 }
 func (this *OperationRelateng_AdjacentEdgeLocator) addRing_LinearRing_boolean(ring *Geom_LinearRing, requireCW bool) {
-	var pts []*Geom_Coordinate = OperationRelateng_RelateGeometry_orient(ring.GetCoordinates_impl(), requireCW)
-	this.ringList.Add_Object(java.ArrRef(pts))
+	if ring.IsEmpty_impl() {
+		return
+	}
+	var pts []*Geom_Coordinate = ring.GetCoordinates_impl()
+	if Geom_CoordinateArrays_hasRepeatedPoints(pts) {
+		pts = Geom_CoordinateArrays_removeRepeatedPoints(pts)
+	}
+	var ptsOrient []*Geom_Coordinate = OperationRelateng_RelateGeometry_orient(pts, requireCW)
+	this.ringList.Add_Object(java.ArrRef(ptsOrient))
 }

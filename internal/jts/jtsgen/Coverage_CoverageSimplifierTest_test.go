@@ -40,20 +40,20 @@ func Coverage_CoverageSimplifierTest_isInstance(o any) bool {
 	return ok
 }
 func Coverage_CoverageSimplifierTest_isKind(p *Testjts_GeometryTestCase) bool {
-	return p != nil && p.jkind_ >= 213 && p.jkind_ <= 213
+	return p != nil && p.jkind_ >= 222 && p.jkind_ <= 222
 }
 func Coverage_CoverageSimplifierTest_downcast(p *Testjts_GeometryTestCase) *Coverage_CoverageSimplifierTest {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 213 || p.jkind_ > 213 {
+	if p.jkind_ < 222 || p.jkind_ > 222 {
 		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.coverage.CoverageSimplifierTest"))
 	}
 	return (*Coverage_CoverageSimplifierTest)(unsafe.Pointer(p))
 }
 func Coverage_CoverageSimplifierTest_new(name *java.String) *Coverage_CoverageSimplifierTest {
 	this := &Coverage_CoverageSimplifierTest{}
-	this.jkind_ = 213
+	this.jkind_ = 222
 	this.JSetSelf(this)
 	this.Coverage_CoverageSimplifierTest_init(name)
 	return this
@@ -62,103 +62,103 @@ func (this *Coverage_CoverageSimplifierTest) Coverage_CoverageSimplifierTest_ini
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *Coverage_CoverageSimplifierTest) TestNoopSimple2() {
-	this.checkNoop_GeometryArr(this.ReadArray_StringArr([]*java.String{jlit_1075, jlit_1076}))
+	this.checkNoop_GeometryArr(this.ReadArray_StringArr([]*java.String{jlit_1300, jlit_1301}))
 }
 func (this *Coverage_CoverageSimplifierTest) TestNoopSimple3() {
-	this.checkNoop_GeometryArr(this.ReadArray_StringArr([]*java.String{jlit_1077, jlit_635, jlit_1078}))
+	this.checkNoop_GeometryArr(this.ReadArray_StringArr([]*java.String{jlit_1302, jlit_670, jlit_1303}))
 }
 func (this *Coverage_CoverageSimplifierTest) TestNoopHole() {
-	this.checkNoop_GeometryArr(this.ReadArray_StringArr([]*java.String{jlit_1079, jlit_1080}))
+	this.checkNoop_GeometryArr(this.ReadArray_StringArr([]*java.String{jlit_1304, jlit_1305}))
 }
 func (this *Coverage_CoverageSimplifierTest) TestNoopMulti() {
-	this.checkNoop_GeometryArr(this.ReadArray_StringArr([]*java.String{jlit_1081, jlit_1082}))
+	this.checkNoop_GeometryArr(this.ReadArray_StringArr([]*java.String{jlit_1306, jlit_1307}))
 }
 func (this *Coverage_CoverageSimplifierTest) TestRepeatedPointRemoved() {
-	this.checkResult_GeometryArr_double_GeometryArr(this.ReadArray_StringArr([]*java.String{jlit_1083}), float64(int32(2)), this.ReadArray_StringArr([]*java.String{jlit_1084}))
+	this.checkResult_GeometryArr_double_GeometryArr(this.ReadArray_StringArr([]*java.String{jlit_1308}), float64(int32(2)), this.ReadArray_StringArr([]*java.String{jlit_1309}))
 }
 func (this *Coverage_CoverageSimplifierTest) TestRepeatedPointCollapseToLine() {
-	this.checkResult_GeometryArr_double_GeometryArr(this.ReadArray_StringArr([]*java.String{jlit_1085}), float64(int32(5)), this.ReadArray_StringArr([]*java.String{jlit_1086}))
+	this.checkResult_GeometryArr_double_GeometryArr(this.ReadArray_StringArr([]*java.String{jlit_1310}), float64(int32(5)), this.ReadArray_StringArr([]*java.String{jlit_1311}))
 }
 func (this *Coverage_CoverageSimplifierTest) TestRepeatedPointCollapseToPoint() {
-	this.checkResult_GeometryArr_double_GeometryArr(this.ReadArray_StringArr([]*java.String{jlit_1087}), float64(int32(5)), this.ReadArray_StringArr([]*java.String{jlit_1088}))
+	this.checkResult_GeometryArr_double_GeometryArr(this.ReadArray_StringArr([]*java.String{jlit_1312}), float64(int32(5)), this.ReadArray_StringArr([]*java.String{jlit_1313}))
 }
 func (this *Coverage_CoverageSimplifierTest) TestRepeatedPointCollapseToPoint2() {
-	this.checkResult_GeometryArr_double_GeometryArr(this.ReadArray_StringArr([]*java.String{jlit_1089}), float64(int32(40)), this.ReadArray_StringArr([]*java.String{jlit_1090}))
+	this.checkResult_GeometryArr_double_GeometryArr(this.ReadArray_StringArr([]*java.String{jlit_1314}), float64(int32(40)), this.ReadArray_StringArr([]*java.String{jlit_1315}))
 }
 func (this *Coverage_CoverageSimplifierTest) TestSimple2() {
-	this.checkResult_GeometryArr_double_GeometryArr(this.ReadArray_StringArr([]*java.String{jlit_1075, jlit_1076}), float64(int32(10)), this.ReadArray_StringArr([]*java.String{jlit_1091, jlit_1092}))
+	this.checkResult_GeometryArr_double_GeometryArr(this.ReadArray_StringArr([]*java.String{jlit_1300, jlit_1301}), float64(int32(10)), this.ReadArray_StringArr([]*java.String{jlit_1316, jlit_1317}))
 }
 func (this *Coverage_CoverageSimplifierTest) TestMultiPolygons() {
-	this.checkResult_GeometryArr_double_GeometryArr(this.ReadArray_StringArr([]*java.String{jlit_1093, jlit_1094}), float64(int32(3)), this.ReadArray_StringArr([]*java.String{jlit_1095, jlit_1096}))
+	this.checkResult_GeometryArr_double_GeometryArr(this.ReadArray_StringArr([]*java.String{jlit_1318, jlit_1319}), float64(int32(3)), this.ReadArray_StringArr([]*java.String{jlit_1320, jlit_1321}))
 }
 func (this *Coverage_CoverageSimplifierTest) TestSingleRingNoCollapse() {
-	this.checkResult_GeometryArr_double_GeometryArr(this.ReadArray_StringArr([]*java.String{jlit_1097}), float64(int32(100000)), this.ReadArray_StringArr([]*java.String{jlit_1098}))
+	this.checkResult_GeometryArr_double_GeometryArr(this.ReadArray_StringArr([]*java.String{jlit_1322}), float64(int32(100000)), this.ReadArray_StringArr([]*java.String{jlit_1323}))
 }
 func (this *Coverage_CoverageSimplifierTest) TestMultiEdgeRingNoCollapse() {
-	this.checkResult_GeometryArr_double_GeometryArr(this.ReadArray_StringArr([]*java.String{jlit_1099, jlit_1100}), float64(int32(40)), this.ReadArray_StringArr([]*java.String{jlit_1099, jlit_1100}))
+	this.checkResult_GeometryArr_double_GeometryArr(this.ReadArray_StringArr([]*java.String{jlit_1324, jlit_1325}), float64(int32(40)), this.ReadArray_StringArr([]*java.String{jlit_1324, jlit_1325}))
 }
 func (this *Coverage_CoverageSimplifierTest) TestFilledHole() {
-	this.checkResult_GeometryArr_double_GeometryArr(this.ReadArray_StringArr([]*java.String{jlit_1101, jlit_1102}), float64(int32(28)), this.ReadArray_StringArr([]*java.String{jlit_1103, jlit_1104}))
+	this.checkResult_GeometryArr_double_GeometryArr(this.ReadArray_StringArr([]*java.String{jlit_1326, jlit_1327}), float64(int32(28)), this.ReadArray_StringArr([]*java.String{jlit_1328, jlit_1329}))
 }
 func (this *Coverage_CoverageSimplifierTest) TestTouchingHoles() {
-	this.checkResult_GeometryArr_double_GeometryArr(this.ReadArray_StringArr([]*java.String{jlit_1105, jlit_1106, jlit_1107}), float64(1.0), this.ReadArray_StringArr([]*java.String{jlit_1108, jlit_1109, jlit_1110}))
+	this.checkResult_GeometryArr_double_GeometryArr(this.ReadArray_StringArr([]*java.String{jlit_1330, jlit_1331, jlit_1332}), float64(1.0), this.ReadArray_StringArr([]*java.String{jlit_1333, jlit_1334, jlit_1335}))
 }
 func (this *Coverage_CoverageSimplifierTest) TestInnerHoleTouchingShell() {
-	this.checkResultInner_GeometryArr_double_GeometryArr(this.ReadArray_StringArr([]*java.String{jlit_1111, jlit_1112, jlit_1113}), float64(70.0), this.ReadArray_StringArr([]*java.String{jlit_1114, jlit_1115, jlit_1116}))
+	this.checkResultInner_GeometryArr_double_GeometryArr(this.ReadArray_StringArr([]*java.String{jlit_1336, jlit_1337, jlit_1338}), float64(70.0), this.ReadArray_StringArr([]*java.String{jlit_1339, jlit_1340, jlit_1341}))
 }
 func (this *Coverage_CoverageSimplifierTest) TestInnerHolesTouchingHolesAndShell() {
-	this.checkResultInner_GeometryArr_double_GeometryArr(this.ReadArray_StringArr([]*java.String{jlit_1117}), float64(4.0), this.ReadArray_StringArr([]*java.String{jlit_1117}))
+	this.checkResultInner_GeometryArr_double_GeometryArr(this.ReadArray_StringArr([]*java.String{jlit_1342}), float64(4.0), this.ReadArray_StringArr([]*java.String{jlit_1342}))
 }
 func (this *Coverage_CoverageSimplifierTest) TestHolesTouchingHolesAndShell() {
-	this.checkResult_GeometryArr_double_GeometryArr(this.ReadArray_StringArr([]*java.String{jlit_1117}), float64(4.0), this.ReadArray_StringArr([]*java.String{jlit_1118}))
+	this.checkResult_GeometryArr_double_GeometryArr(this.ReadArray_StringArr([]*java.String{jlit_1342}), float64(4.0), this.ReadArray_StringArr([]*java.String{jlit_1343}))
 }
 func (this *Coverage_CoverageSimplifierTest) TestInnerMultiPolygonWithTouchingShells() {
-	this.checkResultInner_GeometryArr_double_GeometryArr(this.ReadArray_StringArr([]*java.String{jlit_1119}), float64(1.0), this.ReadArray_StringArr([]*java.String{jlit_1119}))
+	this.checkResultInner_GeometryArr_double_GeometryArr(this.ReadArray_StringArr([]*java.String{jlit_1344}), float64(1.0), this.ReadArray_StringArr([]*java.String{jlit_1344}))
 }
 func (this *Coverage_CoverageSimplifierTest) TestMultiPolygonWithTouchingShells() {
-	this.checkResult_GeometryArr_double_GeometryArr(this.ReadArray_StringArr([]*java.String{jlit_1120}), float64(1.0), this.ReadArray_StringArr([]*java.String{jlit_1121}))
+	this.checkResult_GeometryArr_double_GeometryArr(this.ReadArray_StringArr([]*java.String{jlit_1345}), float64(1.0), this.ReadArray_StringArr([]*java.String{jlit_1346}))
 }
 func (this *Coverage_CoverageSimplifierTest) TestInnerTouchingShells() {
-	this.checkResultInner_GeometryArr_double_GeometryArr(this.ReadArray_StringArr([]*java.String{jlit_1122, jlit_1123}), float64(4.0), this.ReadArray_StringArr([]*java.String{jlit_1122, jlit_1123}))
+	this.checkResultInner_GeometryArr_double_GeometryArr(this.ReadArray_StringArr([]*java.String{jlit_1347, jlit_1348}), float64(4.0), this.ReadArray_StringArr([]*java.String{jlit_1347, jlit_1348}))
 }
 func (this *Coverage_CoverageSimplifierTest) TestShellSimplificationAtStartingNode() {
-	this.checkResult_GeometryArr_double_GeometryArr(this.ReadArray_StringArr([]*java.String{jlit_1124}), float64(1.5), this.ReadArray_StringArr([]*java.String{jlit_1125}))
+	this.checkResult_GeometryArr_double_GeometryArr(this.ReadArray_StringArr([]*java.String{jlit_1349}), float64(1.5), this.ReadArray_StringArr([]*java.String{jlit_1350}))
 }
 func (this *Coverage_CoverageSimplifierTest) TestInnerAtStartingNode() {
-	this.checkResultInner_GeometryArr_double_GeometryArr(this.ReadArray_StringArr([]*java.String{jlit_1126, jlit_1124}), float64(1.5), this.ReadArray_StringArr([]*java.String{jlit_1127, jlit_1125}))
+	this.checkResultInner_GeometryArr_double_GeometryArr(this.ReadArray_StringArr([]*java.String{jlit_1351, jlit_1349}), float64(1.5), this.ReadArray_StringArr([]*java.String{jlit_1352, jlit_1350}))
 }
 func (this *Coverage_CoverageSimplifierTest) TestAtStartingNode() {
-	this.checkResult_GeometryArr_double_GeometryArr(this.ReadArray_StringArr([]*java.String{jlit_1126, jlit_1124}), float64(1.5), this.ReadArray_StringArr([]*java.String{jlit_1128, jlit_1125}))
+	this.checkResult_GeometryArr_double_GeometryArr(this.ReadArray_StringArr([]*java.String{jlit_1351, jlit_1349}), float64(1.5), this.ReadArray_StringArr([]*java.String{jlit_1353, jlit_1350}))
 }
 func (this *Coverage_CoverageSimplifierTest) TestInnerSimple() {
-	this.checkResultInner_GeometryArr_double_GeometryArr(this.ReadArray_StringArr([]*java.String{jlit_1129, jlit_1130}), float64(int32(100)), this.ReadArray_StringArr([]*java.String{jlit_1131, jlit_1132}))
+	this.checkResultInner_GeometryArr_double_GeometryArr(this.ReadArray_StringArr([]*java.String{jlit_1354, jlit_1355}), float64(int32(100)), this.ReadArray_StringArr([]*java.String{jlit_1356, jlit_1357}))
 }
 func (this *Coverage_CoverageSimplifierTest) TestAllEmpty() {
-	this.checkResult_GeometryArr_double_GeometryArr(this.ReadArray_StringArr([]*java.String{jlit_534, jlit_534}), float64(int32(1)), this.ReadArray_StringArr([]*java.String{jlit_534, jlit_534}))
+	this.checkResult_GeometryArr_double_GeometryArr(this.ReadArray_StringArr([]*java.String{jlit_548, jlit_548}), float64(int32(1)), this.ReadArray_StringArr([]*java.String{jlit_548, jlit_548}))
 }
 func (this *Coverage_CoverageSimplifierTest) TestOneEmpty() {
-	this.checkResult_GeometryArr_double_GeometryArr(this.ReadArray_StringArr([]*java.String{jlit_1133, jlit_534}), float64(int32(1)), this.ReadArray_StringArr([]*java.String{jlit_799, jlit_534}))
+	this.checkResult_GeometryArr_double_GeometryArr(this.ReadArray_StringArr([]*java.String{jlit_1358, jlit_548}), float64(int32(1)), this.ReadArray_StringArr([]*java.String{jlit_834, jlit_548}))
 }
 func (this *Coverage_CoverageSimplifierTest) TestEmptyHole() {
-	this.checkResult_GeometryArr_double_GeometryArr(this.ReadArray_StringArr([]*java.String{jlit_1134, jlit_534}), float64(int32(1)), this.ReadArray_StringArr([]*java.String{jlit_1135, jlit_534}))
+	this.checkResult_GeometryArr_double_GeometryArr(this.ReadArray_StringArr([]*java.String{jlit_1359, jlit_548}), float64(int32(1)), this.ReadArray_StringArr([]*java.String{jlit_1360, jlit_548}))
 }
 func (this *Coverage_CoverageSimplifierTest) TestPolygonInHoleNotRemoved() {
-	this.checkResult_GeometryArr_double_GeometryArr(this.ReadArray_StringArr([]*java.String{jlit_1136, jlit_1137}), float64(int32(1)), this.ReadArray_StringArr([]*java.String{jlit_1136, jlit_1137}))
+	this.checkResult_GeometryArr_double_GeometryArr(this.ReadArray_StringArr([]*java.String{jlit_1361, jlit_1362}), float64(int32(1)), this.ReadArray_StringArr([]*java.String{jlit_1361, jlit_1362}))
 }
 func (this *Coverage_CoverageSimplifierTest) TestMultiPolygonWithSmallPartRemoved() {
-	this.checkResult_GeometryArr_double_GeometryArr(this.ReadArray_StringArr([]*java.String{jlit_1138, jlit_1139}), float64(int32(1)), this.ReadArray_StringArr([]*java.String{jlit_1140, jlit_1139}))
+	this.checkResult_GeometryArr_double_GeometryArr(this.ReadArray_StringArr([]*java.String{jlit_1363, jlit_1364}), float64(int32(1)), this.ReadArray_StringArr([]*java.String{jlit_1365, jlit_1364}))
 }
 func (this *Coverage_CoverageSimplifierTest) TestMultiPolygonWithTouchingSmallPartsRemoved() {
-	this.checkResult_GeometryArr_double_GeometryArr(this.ReadArray_StringArr([]*java.String{jlit_1141}), float64(int32(1)), this.ReadArray_StringArr([]*java.String{jlit_1142}))
+	this.checkResult_GeometryArr_double_GeometryArr(this.ReadArray_StringArr([]*java.String{jlit_1366}), float64(int32(1)), this.ReadArray_StringArr([]*java.String{jlit_1367}))
 }
 func (this *Coverage_CoverageSimplifierTest) TestMultiPolygonHolesSmallPartRemoved() {
-	this.checkResult_GeometryArr_double_GeometryArr(this.ReadArray_StringArr([]*java.String{jlit_1143, jlit_1144}), float64(int32(1)), this.ReadArray_StringArr([]*java.String{jlit_1145, jlit_1146}))
+	this.checkResult_GeometryArr_double_GeometryArr(this.ReadArray_StringArr([]*java.String{jlit_1368, jlit_1369}), float64(int32(1)), this.ReadArray_StringArr([]*java.String{jlit_1370, jlit_1371}))
 }
 func (this *Coverage_CoverageSimplifierTest) TestMultiPolygonHolesSmallPart() {
-	this.checkResultRemovalSize_GeometryArr_double_double_GeometryArr(this.ReadArray_StringArr([]*java.String{jlit_1143, jlit_1144}), float64(int32(1)), float64(int32(0)), this.ReadArray_StringArr([]*java.String{jlit_1143, jlit_1144}))
+	this.checkResultRemovalSize_GeometryArr_double_double_GeometryArr(this.ReadArray_StringArr([]*java.String{jlit_1368, jlit_1369}), float64(int32(1)), float64(int32(0)), this.ReadArray_StringArr([]*java.String{jlit_1368, jlit_1369}))
 }
 func (this *Coverage_CoverageSimplifierTest) TestTolerances() {
-	this.checkResult_GeometryArr_doubleArr_GeometryArr(this.ReadArray_StringArr([]*java.String{jlit_1147, jlit_1148, jlit_1149}), []float64{float64(int32(0)), float64(int32(3)), float64(int32(6))}, this.ReadArray_StringArr([]*java.String{jlit_1150, jlit_1151, jlit_1152}))
+	this.checkResult_GeometryArr_doubleArr_GeometryArr(this.ReadArray_StringArr([]*java.String{jlit_1372, jlit_1373, jlit_1374}), []float64{float64(int32(0)), float64(int32(3)), float64(int32(6))}, this.ReadArray_StringArr([]*java.String{jlit_1375, jlit_1376, jlit_1377}))
 }
 func (this *Coverage_CoverageSimplifierTest) checkNoop_GeometryArr(input []*Geom_Geometry) {
 	var actual []*Geom_Geometry = Coverage_CoverageSimplifier_simplify_GeometryArr_double(input, float64(int32(0)))
@@ -184,7 +184,7 @@ func (this *Coverage_CoverageSimplifierTest) checkResultInner_GeometryArr_double
 }
 func TestCoverage_CoverageSimplifierTest_testAllEmpty(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Coverage_CoverageSimplifierTest_new(jlit_1153)
+		tc := Coverage_CoverageSimplifierTest_new(jlit_1378)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestAllEmpty()
@@ -192,7 +192,7 @@ func TestCoverage_CoverageSimplifierTest_testAllEmpty(t *testing.T) {
 }
 func TestCoverage_CoverageSimplifierTest_testAtStartingNode(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Coverage_CoverageSimplifierTest_new(jlit_1154)
+		tc := Coverage_CoverageSimplifierTest_new(jlit_1379)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestAtStartingNode()
@@ -200,7 +200,7 @@ func TestCoverage_CoverageSimplifierTest_testAtStartingNode(t *testing.T) {
 }
 func TestCoverage_CoverageSimplifierTest_testEmptyHole(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Coverage_CoverageSimplifierTest_new(jlit_1155)
+		tc := Coverage_CoverageSimplifierTest_new(jlit_1380)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestEmptyHole()
@@ -208,7 +208,7 @@ func TestCoverage_CoverageSimplifierTest_testEmptyHole(t *testing.T) {
 }
 func TestCoverage_CoverageSimplifierTest_testFilledHole(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Coverage_CoverageSimplifierTest_new(jlit_1156)
+		tc := Coverage_CoverageSimplifierTest_new(jlit_1381)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestFilledHole()
@@ -216,7 +216,7 @@ func TestCoverage_CoverageSimplifierTest_testFilledHole(t *testing.T) {
 }
 func TestCoverage_CoverageSimplifierTest_testHolesTouchingHolesAndShell(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Coverage_CoverageSimplifierTest_new(jlit_1157)
+		tc := Coverage_CoverageSimplifierTest_new(jlit_1382)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestHolesTouchingHolesAndShell()
@@ -224,7 +224,7 @@ func TestCoverage_CoverageSimplifierTest_testHolesTouchingHolesAndShell(t *testi
 }
 func TestCoverage_CoverageSimplifierTest_testInnerAtStartingNode(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Coverage_CoverageSimplifierTest_new(jlit_1158)
+		tc := Coverage_CoverageSimplifierTest_new(jlit_1383)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestInnerAtStartingNode()
@@ -232,7 +232,7 @@ func TestCoverage_CoverageSimplifierTest_testInnerAtStartingNode(t *testing.T) {
 }
 func TestCoverage_CoverageSimplifierTest_testInnerHoleTouchingShell(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Coverage_CoverageSimplifierTest_new(jlit_1159)
+		tc := Coverage_CoverageSimplifierTest_new(jlit_1384)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestInnerHoleTouchingShell()
@@ -240,7 +240,7 @@ func TestCoverage_CoverageSimplifierTest_testInnerHoleTouchingShell(t *testing.T
 }
 func TestCoverage_CoverageSimplifierTest_testInnerHolesTouchingHolesAndShell(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Coverage_CoverageSimplifierTest_new(jlit_1160)
+		tc := Coverage_CoverageSimplifierTest_new(jlit_1385)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestInnerHolesTouchingHolesAndShell()
@@ -248,7 +248,7 @@ func TestCoverage_CoverageSimplifierTest_testInnerHolesTouchingHolesAndShell(t *
 }
 func TestCoverage_CoverageSimplifierTest_testInnerMultiPolygonWithTouchingShells(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Coverage_CoverageSimplifierTest_new(jlit_1161)
+		tc := Coverage_CoverageSimplifierTest_new(jlit_1386)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestInnerMultiPolygonWithTouchingShells()
@@ -256,7 +256,7 @@ func TestCoverage_CoverageSimplifierTest_testInnerMultiPolygonWithTouchingShells
 }
 func TestCoverage_CoverageSimplifierTest_testInnerSimple(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Coverage_CoverageSimplifierTest_new(jlit_1162)
+		tc := Coverage_CoverageSimplifierTest_new(jlit_1387)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestInnerSimple()
@@ -264,7 +264,7 @@ func TestCoverage_CoverageSimplifierTest_testInnerSimple(t *testing.T) {
 }
 func TestCoverage_CoverageSimplifierTest_testInnerTouchingShells(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Coverage_CoverageSimplifierTest_new(jlit_1163)
+		tc := Coverage_CoverageSimplifierTest_new(jlit_1388)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestInnerTouchingShells()
@@ -272,7 +272,7 @@ func TestCoverage_CoverageSimplifierTest_testInnerTouchingShells(t *testing.T) {
 }
 func TestCoverage_CoverageSimplifierTest_testMultiEdgeRingNoCollapse(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Coverage_CoverageSimplifierTest_new(jlit_1164)
+		tc := Coverage_CoverageSimplifierTest_new(jlit_1389)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMultiEdgeRingNoCollapse()
@@ -280,7 +280,7 @@ func TestCoverage_CoverageSimplifierTest_testMultiEdgeRingNoCollapse(t *testing.
 }
 func TestCoverage_CoverageSimplifierTest_testMultiPolygonHolesSmallPart(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Coverage_CoverageSimplifierTest_new(jlit_1165)
+		tc := Coverage_CoverageSimplifierTest_new(jlit_1390)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMultiPolygonHolesSmallPart()
@@ -288,7 +288,7 @@ func TestCoverage_CoverageSimplifierTest_testMultiPolygonHolesSmallPart(t *testi
 }
 func TestCoverage_CoverageSimplifierTest_testMultiPolygonHolesSmallPartRemoved(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Coverage_CoverageSimplifierTest_new(jlit_1166)
+		tc := Coverage_CoverageSimplifierTest_new(jlit_1391)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMultiPolygonHolesSmallPartRemoved()
@@ -296,7 +296,7 @@ func TestCoverage_CoverageSimplifierTest_testMultiPolygonHolesSmallPartRemoved(t
 }
 func TestCoverage_CoverageSimplifierTest_testMultiPolygonWithSmallPartRemoved(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Coverage_CoverageSimplifierTest_new(jlit_1167)
+		tc := Coverage_CoverageSimplifierTest_new(jlit_1392)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMultiPolygonWithSmallPartRemoved()
@@ -304,7 +304,7 @@ func TestCoverage_CoverageSimplifierTest_testMultiPolygonWithSmallPartRemoved(t 
 }
 func TestCoverage_CoverageSimplifierTest_testMultiPolygonWithTouchingShells(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Coverage_CoverageSimplifierTest_new(jlit_1168)
+		tc := Coverage_CoverageSimplifierTest_new(jlit_1393)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMultiPolygonWithTouchingShells()
@@ -312,7 +312,7 @@ func TestCoverage_CoverageSimplifierTest_testMultiPolygonWithTouchingShells(t *t
 }
 func TestCoverage_CoverageSimplifierTest_testMultiPolygonWithTouchingSmallPartsRemoved(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Coverage_CoverageSimplifierTest_new(jlit_1169)
+		tc := Coverage_CoverageSimplifierTest_new(jlit_1394)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMultiPolygonWithTouchingSmallPartsRemoved()
@@ -320,7 +320,7 @@ func TestCoverage_CoverageSimplifierTest_testMultiPolygonWithTouchingSmallPartsR
 }
 func TestCoverage_CoverageSimplifierTest_testMultiPolygons(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Coverage_CoverageSimplifierTest_new(jlit_1072)
+		tc := Coverage_CoverageSimplifierTest_new(jlit_992)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMultiPolygons()
@@ -328,7 +328,7 @@ func TestCoverage_CoverageSimplifierTest_testMultiPolygons(t *testing.T) {
 }
 func TestCoverage_CoverageSimplifierTest_testNoopHole(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Coverage_CoverageSimplifierTest_new(jlit_1170)
+		tc := Coverage_CoverageSimplifierTest_new(jlit_1395)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestNoopHole()
@@ -336,7 +336,7 @@ func TestCoverage_CoverageSimplifierTest_testNoopHole(t *testing.T) {
 }
 func TestCoverage_CoverageSimplifierTest_testNoopMulti(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Coverage_CoverageSimplifierTest_new(jlit_1171)
+		tc := Coverage_CoverageSimplifierTest_new(jlit_1396)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestNoopMulti()
@@ -344,7 +344,7 @@ func TestCoverage_CoverageSimplifierTest_testNoopMulti(t *testing.T) {
 }
 func TestCoverage_CoverageSimplifierTest_testNoopSimple2(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Coverage_CoverageSimplifierTest_new(jlit_1172)
+		tc := Coverage_CoverageSimplifierTest_new(jlit_1397)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestNoopSimple2()
@@ -352,7 +352,7 @@ func TestCoverage_CoverageSimplifierTest_testNoopSimple2(t *testing.T) {
 }
 func TestCoverage_CoverageSimplifierTest_testNoopSimple3(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Coverage_CoverageSimplifierTest_new(jlit_1173)
+		tc := Coverage_CoverageSimplifierTest_new(jlit_1398)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestNoopSimple3()
@@ -360,7 +360,7 @@ func TestCoverage_CoverageSimplifierTest_testNoopSimple3(t *testing.T) {
 }
 func TestCoverage_CoverageSimplifierTest_testOneEmpty(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Coverage_CoverageSimplifierTest_new(jlit_1174)
+		tc := Coverage_CoverageSimplifierTest_new(jlit_1399)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestOneEmpty()
@@ -368,7 +368,7 @@ func TestCoverage_CoverageSimplifierTest_testOneEmpty(t *testing.T) {
 }
 func TestCoverage_CoverageSimplifierTest_testPolygonInHoleNotRemoved(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Coverage_CoverageSimplifierTest_new(jlit_1175)
+		tc := Coverage_CoverageSimplifierTest_new(jlit_1400)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonInHoleNotRemoved()
@@ -376,7 +376,7 @@ func TestCoverage_CoverageSimplifierTest_testPolygonInHoleNotRemoved(t *testing.
 }
 func TestCoverage_CoverageSimplifierTest_testRepeatedPointCollapseToLine(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Coverage_CoverageSimplifierTest_new(jlit_1176)
+		tc := Coverage_CoverageSimplifierTest_new(jlit_1401)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestRepeatedPointCollapseToLine()
@@ -384,7 +384,7 @@ func TestCoverage_CoverageSimplifierTest_testRepeatedPointCollapseToLine(t *test
 }
 func TestCoverage_CoverageSimplifierTest_testRepeatedPointCollapseToPoint(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Coverage_CoverageSimplifierTest_new(jlit_1177)
+		tc := Coverage_CoverageSimplifierTest_new(jlit_1402)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestRepeatedPointCollapseToPoint()
@@ -392,7 +392,7 @@ func TestCoverage_CoverageSimplifierTest_testRepeatedPointCollapseToPoint(t *tes
 }
 func TestCoverage_CoverageSimplifierTest_testRepeatedPointCollapseToPoint2(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Coverage_CoverageSimplifierTest_new(jlit_1178)
+		tc := Coverage_CoverageSimplifierTest_new(jlit_1403)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestRepeatedPointCollapseToPoint2()
@@ -400,7 +400,7 @@ func TestCoverage_CoverageSimplifierTest_testRepeatedPointCollapseToPoint2(t *te
 }
 func TestCoverage_CoverageSimplifierTest_testRepeatedPointRemoved(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Coverage_CoverageSimplifierTest_new(jlit_1179)
+		tc := Coverage_CoverageSimplifierTest_new(jlit_1404)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestRepeatedPointRemoved()
@@ -408,7 +408,7 @@ func TestCoverage_CoverageSimplifierTest_testRepeatedPointRemoved(t *testing.T) 
 }
 func TestCoverage_CoverageSimplifierTest_testShellSimplificationAtStartingNode(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Coverage_CoverageSimplifierTest_new(jlit_1180)
+		tc := Coverage_CoverageSimplifierTest_new(jlit_1405)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestShellSimplificationAtStartingNode()
@@ -416,7 +416,7 @@ func TestCoverage_CoverageSimplifierTest_testShellSimplificationAtStartingNode(t
 }
 func TestCoverage_CoverageSimplifierTest_testSimple2(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Coverage_CoverageSimplifierTest_new(jlit_1181)
+		tc := Coverage_CoverageSimplifierTest_new(jlit_1406)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestSimple2()
@@ -424,7 +424,7 @@ func TestCoverage_CoverageSimplifierTest_testSimple2(t *testing.T) {
 }
 func TestCoverage_CoverageSimplifierTest_testSingleRingNoCollapse(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Coverage_CoverageSimplifierTest_new(jlit_1182)
+		tc := Coverage_CoverageSimplifierTest_new(jlit_1407)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestSingleRingNoCollapse()
@@ -432,7 +432,7 @@ func TestCoverage_CoverageSimplifierTest_testSingleRingNoCollapse(t *testing.T) 
 }
 func TestCoverage_CoverageSimplifierTest_testTolerances(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Coverage_CoverageSimplifierTest_new(jlit_1183)
+		tc := Coverage_CoverageSimplifierTest_new(jlit_1408)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestTolerances()
@@ -440,7 +440,7 @@ func TestCoverage_CoverageSimplifierTest_testTolerances(t *testing.T) {
 }
 func TestCoverage_CoverageSimplifierTest_testTouchingHoles(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Coverage_CoverageSimplifierTest_new(jlit_1184)
+		tc := Coverage_CoverageSimplifierTest_new(jlit_1409)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestTouchingHoles()

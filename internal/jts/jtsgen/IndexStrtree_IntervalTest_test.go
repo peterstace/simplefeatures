@@ -75,7 +75,7 @@ func (this *IndexStrtree_IntervalTest) TestExpandToInclude() {
 }
 func TestIndexStrtree_IntervalTest_testCopyConstructor(t *testing.T) {
 	junit.Run(t, func() {
-		tc := IndexStrtree_IntervalTest_new(jlit_1406)
+		tc := IndexStrtree_IntervalTest_new(jlit_1657)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestCopyConstructor()
@@ -83,7 +83,7 @@ func TestIndexStrtree_IntervalTest_testCopyConstructor(t *testing.T) {
 }
 func TestIndexStrtree_IntervalTest_testExpandToInclude(t *testing.T) {
 	junit.Run(t, func() {
-		tc := IndexStrtree_IntervalTest_new(jlit_2014)
+		tc := IndexStrtree_IntervalTest_new(jlit_2301)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestExpandToInclude()
@@ -91,7 +91,7 @@ func TestIndexStrtree_IntervalTest_testExpandToInclude(t *testing.T) {
 }
 func TestIndexStrtree_IntervalTest_testGetCentre(t *testing.T) {
 	junit.Run(t, func() {
-		tc := IndexStrtree_IntervalTest_new(jlit_2015)
+		tc := IndexStrtree_IntervalTest_new(jlit_2302)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestGetCentre()
@@ -99,7 +99,7 @@ func TestIndexStrtree_IntervalTest_testGetCentre(t *testing.T) {
 }
 func TestIndexStrtree_IntervalTest_testIntersectsBasic(t *testing.T) {
 	junit.Run(t, func() {
-		tc := IndexStrtree_IntervalTest_new(jlit_2016)
+		tc := IndexStrtree_IntervalTest_new(jlit_2303)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestIntersectsBasic()
@@ -107,7 +107,7 @@ func TestIndexStrtree_IntervalTest_testIntersectsBasic(t *testing.T) {
 }
 func TestIndexStrtree_IntervalTest_testIntersectsZeroWidthInterval(t *testing.T) {
 	junit.Run(t, func() {
-		tc := IndexStrtree_IntervalTest_new(jlit_2017)
+		tc := IndexStrtree_IntervalTest_new(jlit_2304)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestIntersectsZeroWidthInterval()

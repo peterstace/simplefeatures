@@ -48,27 +48,27 @@ func (this *Algorithm_PointLocatorTest) Algorithm_PointLocatorTest_init(name *ja
 	this.TestCase.TestCase_init_String(name)
 }
 func (this *Algorithm_PointLocatorTest) TestBox() {
-	this.runPtLocator_int_Coordinate_String(int32(0), Geom_Coordinate_new_double_double(float64(int32(10)), float64(int32(10))), jlit_448)
+	this.runPtLocator_int_Coordinate_String(int32(0), Geom_Coordinate_new_double_double(float64(int32(10)), float64(int32(10))), jlit_458)
 }
 func (this *Algorithm_PointLocatorTest) TestComplexRing() {
-	this.runPtLocator_int_Coordinate_String(int32(0), Geom_Coordinate_new_double_double(float64(int32(0)), float64(int32(0))), jlit_449)
+	this.runPtLocator_int_Coordinate_String(int32(0), Geom_Coordinate_new_double_double(float64(int32(0)), float64(int32(0))), jlit_459)
 }
 func (this *Algorithm_PointLocatorTest) TestLinearRingLineString() {
-	this.runPtLocator_int_Coordinate_String(int32(1), Geom_Coordinate_new_double_double(float64(int32(0)), float64(int32(0))), jlit_679)
+	this.runPtLocator_int_Coordinate_String(int32(1), Geom_Coordinate_new_double_double(float64(int32(0)), float64(int32(0))), jlit_714)
 }
 func (this *Algorithm_PointLocatorTest) TestPointInsideLinearRing() {
-	this.runPtLocator_int_Coordinate_String(int32(2), Geom_Coordinate_new_double_double(float64(int32(11)), float64(int32(11))), jlit_680)
+	this.runPtLocator_int_Coordinate_String(int32(2), Geom_Coordinate_new_double_double(float64(int32(11)), float64(int32(11))), jlit_715)
 }
 func (this *Algorithm_PointLocatorTest) TestPolygon() {
 	var pointLocator *Algorithm_PointLocator = Algorithm_PointLocator_new()
-	var polygon *Geom_Geometry = this.reader.Read_String(jlit_681)
+	var polygon *Geom_Geometry = this.reader.Read_String(jlit_716)
 	junit.TestCase_assertEquals_int_int(int32(2), pointLocator.Locate_Coordinate_Geometry(Geom_Coordinate_new_double_double(float64(int32(420)), float64(int32(340))), polygon))
 	junit.TestCase_assertEquals_int_int(int32(1), pointLocator.Locate_Coordinate_Geometry(Geom_Coordinate_new_double_double(float64(int32(350)), float64(int32(50))), polygon))
 	junit.TestCase_assertEquals_int_int(int32(1), pointLocator.Locate_Coordinate_Geometry(Geom_Coordinate_new_double_double(float64(int32(410)), float64(int32(50))), polygon))
 	junit.TestCase_assertEquals_int_int(int32(0), pointLocator.Locate_Coordinate_Geometry(Geom_Coordinate_new_double_double(float64(int32(190)), float64(int32(150))), polygon))
 }
 func (this *Algorithm_PointLocatorTest) TestRingBoundaryNodeRule() {
-	var wkt *java.String = jlit_680
+	var wkt *java.String = jlit_715
 	var pt *Geom_Coordinate = Geom_Coordinate_new_double_double(float64(int32(10)), float64(int32(10)))
 	this.runPtLocator_int_Coordinate_String_BoundaryNodeRule(int32(0), pt, wkt, Algorithm_BoundaryNodeRule_MOD2_BOUNDARY_RULE)
 	this.runPtLocator_int_Coordinate_String_BoundaryNodeRule(int32(1), pt, wkt, Algorithm_BoundaryNodeRule_ENDPOINT_BOUNDARY_RULE)
@@ -89,7 +89,7 @@ func (this *Algorithm_PointLocatorTest) runPtLocator_int_Coordinate_String_Bound
 }
 func TestAlgorithm_PointLocatorTest_testBox(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_PointLocatorTest_new(jlit_528)
+		tc := Algorithm_PointLocatorTest_new(jlit_542)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestBox()
@@ -97,7 +97,7 @@ func TestAlgorithm_PointLocatorTest_testBox(t *testing.T) {
 }
 func TestAlgorithm_PointLocatorTest_testComplexRing(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_PointLocatorTest_new(jlit_530)
+		tc := Algorithm_PointLocatorTest_new(jlit_544)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestComplexRing()
@@ -105,7 +105,7 @@ func TestAlgorithm_PointLocatorTest_testComplexRing(t *testing.T) {
 }
 func TestAlgorithm_PointLocatorTest_testLinearRingLineString(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_PointLocatorTest_new(jlit_682)
+		tc := Algorithm_PointLocatorTest_new(jlit_717)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestLinearRingLineString()
@@ -113,7 +113,7 @@ func TestAlgorithm_PointLocatorTest_testLinearRingLineString(t *testing.T) {
 }
 func TestAlgorithm_PointLocatorTest_testPointInsideLinearRing(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_PointLocatorTest_new(jlit_683)
+		tc := Algorithm_PointLocatorTest_new(jlit_718)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestPointInsideLinearRing()
@@ -121,7 +121,7 @@ func TestAlgorithm_PointLocatorTest_testPointInsideLinearRing(t *testing.T) {
 }
 func TestAlgorithm_PointLocatorTest_testPolygon(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_PointLocatorTest_new(jlit_684)
+		tc := Algorithm_PointLocatorTest_new(jlit_719)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestPolygon()
@@ -129,7 +129,7 @@ func TestAlgorithm_PointLocatorTest_testPolygon(t *testing.T) {
 }
 func TestAlgorithm_PointLocatorTest_testRingBoundaryNodeRule(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_PointLocatorTest_new(jlit_685)
+		tc := Algorithm_PointLocatorTest_new(jlit_720)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestRingBoundaryNodeRule()

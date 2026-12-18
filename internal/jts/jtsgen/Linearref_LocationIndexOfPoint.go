@@ -66,7 +66,7 @@ func (this *Linearref_LocationIndexOfPoint) IndexOfAfter_Coordinate_LinearLocati
 		return endLoc
 	}
 	var closestAfter *Linearref_LinearLocation = this.indexOfFromStart_Coordinate_LinearLocation(inputPt, minIndex)
-	Util_Assert_isTrue_boolean_String((closestAfter.CompareTo_Object(java.Ref(minIndex)) >= int32(0)), jlit_227)
+	Util_Assert_isTrue_boolean_String((closestAfter.CompareTo_Object(java.Ref(minIndex)) >= int32(0)), jlit_240)
 	return closestAfter
 }
 func (this *Linearref_LocationIndexOfPoint) indexOfFromStart_Coordinate_LinearLocation(inputPt *Geom_Coordinate, minIndex *Linearref_LinearLocation) *Linearref_LinearLocation {

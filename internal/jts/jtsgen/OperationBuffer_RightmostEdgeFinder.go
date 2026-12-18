@@ -70,7 +70,7 @@ func (this *OperationBuffer_RightmostEdgeFinder) FindEdge_List(dirEdgeList java.
 			this.checkForRightmostCoordinate_DirectedEdge(de)
 		}
 	}
-	Util_Assert_isTrue_boolean_String(((this.minIndex != int32(0)) || this.minCoord.Equals_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(this.minDe.GetCoordinate()))))), jlit_265)
+	Util_Assert_isTrue_boolean_String(((this.minIndex != int32(0)) || this.minCoord.Equals_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(this.minDe.GetCoordinate()))))), jlit_279)
 	if this.minIndex == int32(0) {
 		this.findRightmostEdgeAtNode()
 	} else {
@@ -93,7 +93,7 @@ func (this *OperationBuffer_RightmostEdgeFinder) findRightmostEdgeAtNode() {
 }
 func (this *OperationBuffer_RightmostEdgeFinder) findRightmostEdgeAtVertex() {
 	var pts []*Geom_Coordinate = this.minDe.GetEdge_impl().GetCoordinates()
-	Util_Assert_isTrue_boolean_String(((this.minIndex > int32(0)) && (this.minIndex < int32(len(pts)))), jlit_266)
+	Util_Assert_isTrue_boolean_String(((this.minIndex > int32(0)) && (this.minIndex < int32(len(pts)))), jlit_280)
 	var pPrev *Geom_Coordinate = pts[(this.minIndex - int32(1))]
 	var pNext *Geom_Coordinate = pts[(this.minIndex + int32(1))]
 	var orientation int32 = Algorithm_Orientation_index(this.minCoord, pNext, pPrev)

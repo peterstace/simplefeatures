@@ -32,13 +32,13 @@ func Geom_MultiLineString_isInstance(o any) bool {
 	return ok
 }
 func Geom_MultiLineString_isKind(p *Geom_Geometry) bool {
-	return p != nil && p.jkind_ >= 65 && p.jkind_ <= 65
+	return p != nil && p.jkind_ >= 66 && p.jkind_ <= 66
 }
 func Geom_MultiLineString_downcast(p *Geom_Geometry) *Geom_MultiLineString {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 65 || p.jkind_ > 65 {
+	if p.jkind_ < 66 || p.jkind_ > 66 {
 		panic(java.ClassCastError(Geom_Geometry_toAny(p), "org.locationtech.jts.geom.MultiLineString"))
 	}
 	return (*Geom_MultiLineString)(unsafe.Pointer(p))
@@ -48,7 +48,7 @@ const Geom_MultiLineString_serialVersionUID int64 = int64(8166665132445433741)
 
 func Geom_MultiLineString_new_LineStringArr_PrecisionModel_int(lineStrings []*Geom_LineString, precisionModel *Geom_PrecisionModel, SRID int32) *Geom_MultiLineString {
 	this := &Geom_MultiLineString{}
-	this.jkind_ = 65
+	this.jkind_ = 66
 	this.Geom_MultiLineString_init_LineStringArr_PrecisionModel_int(lineStrings, precisionModel, SRID)
 	return this
 }
@@ -57,7 +57,7 @@ func (this *Geom_MultiLineString) Geom_MultiLineString_init_LineStringArr_Precis
 }
 func Geom_MultiLineString_new_LineStringArr_GeometryFactory(lineStrings []*Geom_LineString, factory *Geom_GeometryFactory) *Geom_MultiLineString {
 	this := &Geom_MultiLineString{}
-	this.jkind_ = 65
+	this.jkind_ = 66
 	this.Geom_MultiLineString_init_LineStringArr_GeometryFactory(lineStrings, factory)
 	return this
 }
@@ -77,7 +77,7 @@ func (this *Geom_MultiLineString) GetBoundaryDimension_impl() int32 {
 	return int32(0)
 }
 func (this *Geom_MultiLineString) GetGeometryType_impl() *java.String {
-	return jlit_63
+	return jlit_71
 }
 func (this *Geom_MultiLineString) IsClosed() bool {
 	if this.IsEmpty_impl() {

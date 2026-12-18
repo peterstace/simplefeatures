@@ -42,13 +42,13 @@ func IndexChain_MonotoneChainSelectAction_isInstance(o any) bool {
 	return ok
 }
 func IndexChain_MonotoneChainSelectAction_isKind(p *IndexChain_MonotoneChainSelectAction) bool {
-	return p != nil && p.jkind_ >= 116 && p.jkind_ <= 118
+	return p != nil && p.jkind_ >= 120 && p.jkind_ <= 122
 }
 func IndexChain_MonotoneChainSelectAction_downcast(p *IndexChain_MonotoneChainSelectAction) *IndexChain_MonotoneChainSelectAction {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 116 || p.jkind_ > 118 {
+	if p.jkind_ < 120 || p.jkind_ > 122 {
 		panic(java.ClassCastError(IndexChain_MonotoneChainSelectAction_toAny(p), "org.locationtech.jts.index.chain.MonotoneChainSelectAction"))
 	}
 	return (*IndexChain_MonotoneChainSelectAction)(unsafe.Pointer(p))
@@ -61,18 +61,18 @@ func IndexChain_MonotoneChainSelectAction_toAny(p *IndexChain_MonotoneChainSelec
 		return nil
 	}
 	switch p.jkind_ {
-	case 116:
+	case 120:
 		return (*IndexChain_MonotoneChainSelectAction)(unsafe.Pointer(p))
-	case 117:
+	case 121:
 		return (*NodingSnapround_MCIndexPointSnapper_HotPixelSnapAction)(unsafe.Pointer(p))
-	case 118:
+	case 122:
 		return (*OperationBuffer_OffsetCurve_MatchCurveSegmentAction)(unsafe.Pointer(p))
 	}
 	panic("jts: bad kind")
 }
 func IndexChain_MonotoneChainSelectAction_new() *IndexChain_MonotoneChainSelectAction {
 	this := &IndexChain_MonotoneChainSelectAction{}
-	this.jkind_ = 116
+	this.jkind_ = 120
 	this.IndexChain_MonotoneChainSelectAction_init()
 	return this
 }
@@ -88,10 +88,10 @@ func (this *IndexChain_MonotoneChainSelectAction) Select_LineSegment(seg *Geom_L
 }
 func (this *IndexChain_MonotoneChainSelectAction) Select_MonotoneChain_int(a0 *IndexChain_MonotoneChain, a1 int32) {
 	switch this.jkind_ {
-	case 117:
+	case 121:
 		(*NodingSnapround_MCIndexPointSnapper_HotPixelSnapAction)(unsafe.Pointer(this)).Select_MonotoneChain_int_impl(a0, a1)
 		return
-	case 118:
+	case 122:
 		(*OperationBuffer_OffsetCurve_MatchCurveSegmentAction)(unsafe.Pointer(this)).Select_MonotoneChain_int_impl(a0, a1)
 		return
 	}

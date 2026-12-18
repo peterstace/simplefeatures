@@ -40,20 +40,20 @@ func Coverage_CoverageUnionTest_isInstance(o any) bool {
 	return ok
 }
 func Coverage_CoverageUnionTest_isKind(p *Testjts_GeometryTestCase) bool {
-	return p != nil && p.jkind_ >= 214 && p.jkind_ <= 214
+	return p != nil && p.jkind_ >= 223 && p.jkind_ <= 223
 }
 func Coverage_CoverageUnionTest_downcast(p *Testjts_GeometryTestCase) *Coverage_CoverageUnionTest {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 214 || p.jkind_ > 214 {
+	if p.jkind_ < 223 || p.jkind_ > 223 {
 		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.coverage.CoverageUnionTest"))
 	}
 	return (*Coverage_CoverageUnionTest)(unsafe.Pointer(p))
 }
 func Coverage_CoverageUnionTest_new(name *java.String) *Coverage_CoverageUnionTest {
 	this := &Coverage_CoverageUnionTest{}
-	this.jkind_ = 214
+	this.jkind_ = 223
 	this.JSetSelf(this)
 	this.Coverage_CoverageUnionTest_init(name)
 	return this
@@ -72,10 +72,48 @@ func Coverage_CoverageUnionTest_toArray(geom *Geom_Geometry) []*Geom_Geometry {
 	return geoms
 }
 func (this *Coverage_CoverageUnionTest) TestChessboard4() {
-	this.checkUnion_String_String(jlit_1185, jlit_1186)
+	this.checkUnion_String_String(jlit_1410, jlit_1411)
 }
 func (this *Coverage_CoverageUnionTest) TestEmpty() {
-	this.checkUnion_String_String(jlit_1187, nil)
+	this.checkUnion_String_String(jlit_1412, nil)
+}
+func (this *Coverage_CoverageUnionTest) TestHoleTouchingSide() {
+	this.checkUnion_String_String(jlit_1413, jlit_1414)
+}
+func (this *Coverage_CoverageUnionTest) TestHolesTouchingSide() {
+	this.checkUnion_String_String(jlit_1415, jlit_1416)
+}
+func (this *Coverage_CoverageUnionTest) TestHolesTouching() {
+	this.checkUnion_String_String(jlit_1417, jlit_1418)
+}
+func (this *Coverage_CoverageUnionTest) TestInvalidNodingError() {
+	this.checkError_String(jlit_1419)
+}
+func (this *Coverage_CoverageUnionTest) checkError_String(wktCoverage *java.String) {
+	var covGeom *Geom_Geometry = this.Read_String(wktCoverage)
+	var coverage []*Geom_Geometry = Coverage_CoverageUnionTest_toArray(covGeom)
+	if jf := java.Try(func() int {
+		{
+			var actual *Geom_Geometry = Coverage_CoverageUnion_union(coverage)
+			_ = actual
+		}
+		return 0
+	}, func(jex any) (int, bool) {
+		if Geom_TopologyException_isInstance(jex) {
+			var ex *Geom_TopologyException = Geom_TopologyException_fromAny(jex)
+			_ = ex
+			{
+				return 1, true
+			}
+			return 0, true
+		}
+		return 0, false
+	}, nil); jf != 0 {
+		if jf == 1 {
+			return
+		}
+	}
+	junit.TestCase_fail_String(jlit_1420)
 }
 func (this *Coverage_CoverageUnionTest) checkUnion_String_String(wktCoverage *java.String, wktExpected *java.String) {
 	var covGeom *Geom_Geometry = this.Read_String(wktCoverage)
@@ -90,7 +128,7 @@ func (this *Coverage_CoverageUnionTest) checkUnion_String_String(wktCoverage *ja
 }
 func TestCoverage_CoverageUnionTest_testChessboard4(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Coverage_CoverageUnionTest_new(jlit_1188)
+		tc := Coverage_CoverageUnionTest_new(jlit_1421)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestChessboard4()
@@ -98,9 +136,41 @@ func TestCoverage_CoverageUnionTest_testChessboard4(t *testing.T) {
 }
 func TestCoverage_CoverageUnionTest_testEmpty(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Coverage_CoverageUnionTest_new(jlit_557)
+		tc := Coverage_CoverageUnionTest_new(jlit_571)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestEmpty()
+	})
+}
+func TestCoverage_CoverageUnionTest_testHoleTouchingSide(t *testing.T) {
+	junit.Run(t, func() {
+		tc := Coverage_CoverageUnionTest_new(jlit_1422)
+		tc.SetUp_impl()
+		defer tc.TearDown()
+		tc.TestHoleTouchingSide()
+	})
+}
+func TestCoverage_CoverageUnionTest_testHolesTouching(t *testing.T) {
+	junit.Run(t, func() {
+		tc := Coverage_CoverageUnionTest_new(jlit_1423)
+		tc.SetUp_impl()
+		defer tc.TearDown()
+		tc.TestHolesTouching()
+	})
+}
+func TestCoverage_CoverageUnionTest_testHolesTouchingSide(t *testing.T) {
+	junit.Run(t, func() {
+		tc := Coverage_CoverageUnionTest_new(jlit_1424)
+		tc.SetUp_impl()
+		defer tc.TearDown()
+		tc.TestHolesTouchingSide()
+	})
+}
+func TestCoverage_CoverageUnionTest_testInvalidNodingError(t *testing.T) {
+	junit.Run(t, func() {
+		tc := Coverage_CoverageUnionTest_new(jlit_1425)
+		tc.SetUp_impl()
+		defer tc.TearDown()
+		tc.TestInvalidNodingError()
 	})
 }

@@ -37,9 +37,9 @@ func Geom_PrecisionModel_isInstance(o any) bool {
 
 const Geom_PrecisionModel_serialVersionUID int64 = int64(7777263578777803835)
 
-var Geom_PrecisionModel_FIXED *Geom_PrecisionModel_Type = java.StaticInit(func() *Geom_PrecisionModel_Type { return Geom_PrecisionModel_Type_new(jlit_88) })
-var Geom_PrecisionModel_FLOATING *Geom_PrecisionModel_Type = java.StaticInit(func() *Geom_PrecisionModel_Type { return Geom_PrecisionModel_Type_new(jlit_89) })
-var Geom_PrecisionModel_FLOATING_SINGLE *Geom_PrecisionModel_Type = java.StaticInit(func() *Geom_PrecisionModel_Type { return Geom_PrecisionModel_Type_new(jlit_90) })
+var Geom_PrecisionModel_FIXED *Geom_PrecisionModel_Type = java.StaticInit(func() *Geom_PrecisionModel_Type { return Geom_PrecisionModel_Type_new(jlit_96) })
+var Geom_PrecisionModel_FLOATING *Geom_PrecisionModel_Type = java.StaticInit(func() *Geom_PrecisionModel_Type { return Geom_PrecisionModel_Type_new(jlit_97) })
+var Geom_PrecisionModel_FLOATING_SINGLE *Geom_PrecisionModel_Type = java.StaticInit(func() *Geom_PrecisionModel_Type { return Geom_PrecisionModel_Type_new(jlit_98) })
 
 const Geom_PrecisionModel_maximumPreciseValue float64 = float64(9.007199254740992e15)
 
@@ -173,7 +173,7 @@ func (this *Geom_PrecisionModel) ToExternal_Coordinate_Coordinate(internal *Geom
 	external.y = internal.y
 }
 func (this *Geom_PrecisionModel) MakePrecise_double(val float64) float64 {
-	if java.Double_isNaN(val) {
+	if java.Double_isNaN(val) || java.Double_isInfinite(val) {
 		return val
 	}
 	if unsafe.Pointer(this.modelType) == unsafe.Pointer(Geom_PrecisionModel_FLOATING_SINGLE) {
@@ -197,15 +197,15 @@ func (this *Geom_PrecisionModel) MakePrecise_Coordinate(coord *Geom_Coordinate) 
 	coord.y = this.MakePrecise_double(coord.y)
 }
 func (this *Geom_PrecisionModel) ToString() *java.String {
-	var description *java.String = jlit_91
+	var description *java.String = jlit_99
 	if unsafe.Pointer(this.modelType) == unsafe.Pointer(Geom_PrecisionModel_FLOATING) {
-		description = jlit_92
+		description = jlit_100
 	} else {
 		if unsafe.Pointer(this.modelType) == unsafe.Pointer(Geom_PrecisionModel_FLOATING_SINGLE) {
-			description = jlit_93
+			description = jlit_101
 		} else {
 			if unsafe.Pointer(this.modelType) == unsafe.Pointer(Geom_PrecisionModel_FIXED) {
-				description = java.Concat(jlit_94, java.StrOfDouble(this.GetScale()), jlit_40)
+				description = java.Concat(jlit_102, java.StrOfDouble(this.GetScale()), jlit_48)
 			}
 		}
 	}

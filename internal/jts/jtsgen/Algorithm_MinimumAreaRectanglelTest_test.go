@@ -40,13 +40,13 @@ func Algorithm_MinimumAreaRectanglelTest_isInstance(o any) bool {
 	return ok
 }
 func Algorithm_MinimumAreaRectanglelTest_isKind(p *Testjts_GeometryTestCase) bool {
-	return p != nil && p.jkind_ >= 202 && p.jkind_ <= 202
+	return p != nil && p.jkind_ >= 209 && p.jkind_ <= 209
 }
 func Algorithm_MinimumAreaRectanglelTest_downcast(p *Testjts_GeometryTestCase) *Algorithm_MinimumAreaRectanglelTest {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 202 || p.jkind_ > 202 {
+	if p.jkind_ < 209 || p.jkind_ > 209 {
 		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.algorithm.MinimumAreaRectanglelTest"))
 	}
 	return (*Algorithm_MinimumAreaRectanglelTest)(unsafe.Pointer(p))
@@ -56,7 +56,7 @@ const Algorithm_MinimumAreaRectanglelTest_TOL float64 = float64(1.0e-10)
 
 func Algorithm_MinimumAreaRectanglelTest_new(name *java.String) *Algorithm_MinimumAreaRectanglelTest {
 	this := &Algorithm_MinimumAreaRectanglelTest{}
-	this.jkind_ = 202
+	this.jkind_ = 209
 	this.JSetSelf(this)
 	this.Algorithm_MinimumAreaRectanglelTest_init(name)
 	return this
@@ -65,37 +65,37 @@ func (this *Algorithm_MinimumAreaRectanglelTest) Algorithm_MinimumAreaRectanglel
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *Algorithm_MinimumAreaRectanglelTest) TestEmpty() {
-	this.checkMinRectangle_String_String(jlit_534, jlit_534)
+	this.checkMinRectangle_String_String(jlit_548, jlit_548)
 }
 func (this *Algorithm_MinimumAreaRectanglelTest) TestLineLengthZero() {
-	this.checkMinRectangle_String_String(jlit_535, jlit_536)
-}
-func (this *Algorithm_MinimumAreaRectanglelTest) TestLineHorizontal() {
-	this.checkMinRectangle_String_String(jlit_537, jlit_538)
-}
-func (this *Algorithm_MinimumAreaRectanglelTest) TestLineVertical() {
-	this.checkMinRectangle_String_String(jlit_539, jlit_540)
-}
-func (this *Algorithm_MinimumAreaRectanglelTest) TestLineObtuseAngle() {
-	this.checkMinRectangle_String_String(jlit_541, jlit_542)
-}
-func (this *Algorithm_MinimumAreaRectanglelTest) TestLineAcuteAngle() {
-	this.checkMinRectangle_String_String(jlit_543, jlit_544)
-}
-func (this *Algorithm_MinimumAreaRectanglelTest) TestNotMinDiameter() {
-	this.checkMinRectangle_String_String(jlit_545, jlit_546)
-}
-func (this *Algorithm_MinimumAreaRectanglelTest) TestTriangle() {
-	this.checkMinRectangle_String_String(jlit_547, jlit_548)
-}
-func (this *Algorithm_MinimumAreaRectanglelTest) TestConvex() {
 	this.checkMinRectangle_String_String(jlit_549, jlit_550)
 }
-func (this *Algorithm_MinimumAreaRectanglelTest) TestFlatDiagonal() {
+func (this *Algorithm_MinimumAreaRectanglelTest) TestLineHorizontal() {
 	this.checkMinRectangle_String_String(jlit_551, jlit_552)
 }
-func (this *Algorithm_MinimumAreaRectanglelTest) TestBadRectl() {
+func (this *Algorithm_MinimumAreaRectanglelTest) TestLineVertical() {
 	this.checkMinRectangle_String_String(jlit_553, jlit_554)
+}
+func (this *Algorithm_MinimumAreaRectanglelTest) TestLineObtuseAngle() {
+	this.checkMinRectangle_String_String(jlit_555, jlit_556)
+}
+func (this *Algorithm_MinimumAreaRectanglelTest) TestLineAcuteAngle() {
+	this.checkMinRectangle_String_String(jlit_557, jlit_558)
+}
+func (this *Algorithm_MinimumAreaRectanglelTest) TestNotMinDiameter() {
+	this.checkMinRectangle_String_String(jlit_559, jlit_560)
+}
+func (this *Algorithm_MinimumAreaRectanglelTest) TestTriangle() {
+	this.checkMinRectangle_String_String(jlit_561, jlit_562)
+}
+func (this *Algorithm_MinimumAreaRectanglelTest) TestConvex() {
+	this.checkMinRectangle_String_String(jlit_563, jlit_564)
+}
+func (this *Algorithm_MinimumAreaRectanglelTest) TestFlatDiagonal() {
+	this.checkMinRectangle_String_String(jlit_565, jlit_566)
+}
+func (this *Algorithm_MinimumAreaRectanglelTest) TestBadRectl() {
+	this.checkMinRectangle_String_String(jlit_567, jlit_568)
 }
 func (this *Algorithm_MinimumAreaRectanglelTest) checkMinRectangle_String_String(wkt *java.String, wktExpected *java.String) {
 	var geom *Geom_Geometry = this.Read_String(wkt)
@@ -105,7 +105,7 @@ func (this *Algorithm_MinimumAreaRectanglelTest) checkMinRectangle_String_String
 }
 func TestAlgorithm_MinimumAreaRectanglelTest_testBadRectl(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_MinimumAreaRectanglelTest_new(jlit_555)
+		tc := Algorithm_MinimumAreaRectanglelTest_new(jlit_569)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestBadRectl()
@@ -113,7 +113,7 @@ func TestAlgorithm_MinimumAreaRectanglelTest_testBadRectl(t *testing.T) {
 }
 func TestAlgorithm_MinimumAreaRectanglelTest_testConvex(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_MinimumAreaRectanglelTest_new(jlit_556)
+		tc := Algorithm_MinimumAreaRectanglelTest_new(jlit_570)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestConvex()
@@ -121,7 +121,7 @@ func TestAlgorithm_MinimumAreaRectanglelTest_testConvex(t *testing.T) {
 }
 func TestAlgorithm_MinimumAreaRectanglelTest_testEmpty(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_MinimumAreaRectanglelTest_new(jlit_557)
+		tc := Algorithm_MinimumAreaRectanglelTest_new(jlit_571)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestEmpty()
@@ -129,7 +129,7 @@ func TestAlgorithm_MinimumAreaRectanglelTest_testEmpty(t *testing.T) {
 }
 func TestAlgorithm_MinimumAreaRectanglelTest_testFlatDiagonal(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_MinimumAreaRectanglelTest_new(jlit_558)
+		tc := Algorithm_MinimumAreaRectanglelTest_new(jlit_572)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestFlatDiagonal()
@@ -137,7 +137,7 @@ func TestAlgorithm_MinimumAreaRectanglelTest_testFlatDiagonal(t *testing.T) {
 }
 func TestAlgorithm_MinimumAreaRectanglelTest_testLineAcuteAngle(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_MinimumAreaRectanglelTest_new(jlit_559)
+		tc := Algorithm_MinimumAreaRectanglelTest_new(jlit_573)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestLineAcuteAngle()
@@ -145,7 +145,7 @@ func TestAlgorithm_MinimumAreaRectanglelTest_testLineAcuteAngle(t *testing.T) {
 }
 func TestAlgorithm_MinimumAreaRectanglelTest_testLineHorizontal(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_MinimumAreaRectanglelTest_new(jlit_560)
+		tc := Algorithm_MinimumAreaRectanglelTest_new(jlit_574)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestLineHorizontal()
@@ -153,7 +153,7 @@ func TestAlgorithm_MinimumAreaRectanglelTest_testLineHorizontal(t *testing.T) {
 }
 func TestAlgorithm_MinimumAreaRectanglelTest_testLineLengthZero(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_MinimumAreaRectanglelTest_new(jlit_561)
+		tc := Algorithm_MinimumAreaRectanglelTest_new(jlit_575)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestLineLengthZero()
@@ -161,7 +161,7 @@ func TestAlgorithm_MinimumAreaRectanglelTest_testLineLengthZero(t *testing.T) {
 }
 func TestAlgorithm_MinimumAreaRectanglelTest_testLineObtuseAngle(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_MinimumAreaRectanglelTest_new(jlit_562)
+		tc := Algorithm_MinimumAreaRectanglelTest_new(jlit_576)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestLineObtuseAngle()
@@ -169,7 +169,7 @@ func TestAlgorithm_MinimumAreaRectanglelTest_testLineObtuseAngle(t *testing.T) {
 }
 func TestAlgorithm_MinimumAreaRectanglelTest_testLineVertical(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_MinimumAreaRectanglelTest_new(jlit_563)
+		tc := Algorithm_MinimumAreaRectanglelTest_new(jlit_577)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestLineVertical()
@@ -177,7 +177,7 @@ func TestAlgorithm_MinimumAreaRectanglelTest_testLineVertical(t *testing.T) {
 }
 func TestAlgorithm_MinimumAreaRectanglelTest_testNotMinDiameter(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_MinimumAreaRectanglelTest_new(jlit_564)
+		tc := Algorithm_MinimumAreaRectanglelTest_new(jlit_578)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestNotMinDiameter()
@@ -185,7 +185,7 @@ func TestAlgorithm_MinimumAreaRectanglelTest_testNotMinDiameter(t *testing.T) {
 }
 func TestAlgorithm_MinimumAreaRectanglelTest_testTriangle(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_MinimumAreaRectanglelTest_new(jlit_565)
+		tc := Algorithm_MinimumAreaRectanglelTest_new(jlit_579)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestTriangle()

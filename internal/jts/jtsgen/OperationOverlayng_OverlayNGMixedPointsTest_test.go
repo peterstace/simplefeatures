@@ -40,20 +40,20 @@ func OperationOverlayng_OverlayNGMixedPointsTest_isInstance(o any) bool {
 	return ok
 }
 func OperationOverlayng_OverlayNGMixedPointsTest_isKind(p *Testjts_GeometryTestCase) bool {
-	return p != nil && p.jkind_ >= 258 && p.jkind_ <= 258
+	return p != nil && p.jkind_ >= 270 && p.jkind_ <= 270
 }
 func OperationOverlayng_OverlayNGMixedPointsTest_downcast(p *Testjts_GeometryTestCase) *OperationOverlayng_OverlayNGMixedPointsTest {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 258 || p.jkind_ > 258 {
+	if p.jkind_ < 270 || p.jkind_ > 270 {
 		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.overlayng.OverlayNGMixedPointsTest"))
 	}
 	return (*OperationOverlayng_OverlayNGMixedPointsTest)(unsafe.Pointer(p))
 }
 func OperationOverlayng_OverlayNGMixedPointsTest_new(name *java.String) *OperationOverlayng_OverlayNGMixedPointsTest {
 	this := &OperationOverlayng_OverlayNGMixedPointsTest{}
-	this.jkind_ = 258
+	this.jkind_ = 270
 	this.JSetSelf(this)
 	this.OperationOverlayng_OverlayNGMixedPointsTest_init(name)
 	return this
@@ -62,76 +62,76 @@ func (this *OperationOverlayng_OverlayNGMixedPointsTest) OperationOverlayng_Over
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *OperationOverlayng_OverlayNGMixedPointsTest) TestSimpleLineIntersection() {
-	var a *Geom_Geometry = this.Read_String(jlit_3442)
-	var b *Geom_Geometry = this.Read_String(jlit_3443)
-	var expected *Geom_Geometry = this.Read_String(jlit_3443)
+	var a *Geom_Geometry = this.Read_String(jlit_3823)
+	var b *Geom_Geometry = this.Read_String(jlit_3824)
+	var expected *Geom_Geometry = this.Read_String(jlit_3824)
 	this.CheckEqual_Geometry_Geometry(expected, OperationOverlayng_OverlayNGTestCase_intersection_Geometry_Geometry_double(a, b, float64(int32(1))))
 }
 func (this *OperationOverlayng_OverlayNGMixedPointsTest) TestLinePointInOutIntersection() {
-	var a *Geom_Geometry = this.Read_String(jlit_3442)
-	var b *Geom_Geometry = this.Read_String(jlit_3444)
-	var expected *Geom_Geometry = this.Read_String(jlit_3443)
+	var a *Geom_Geometry = this.Read_String(jlit_3823)
+	var b *Geom_Geometry = this.Read_String(jlit_3825)
+	var expected *Geom_Geometry = this.Read_String(jlit_3824)
 	this.CheckEqual_Geometry_Geometry(expected, OperationOverlayng_OverlayNGTestCase_intersection_Geometry_Geometry_double(a, b, float64(int32(1))))
 }
 func (this *OperationOverlayng_OverlayNGMixedPointsTest) TestSimpleLineUnion() {
-	var a *Geom_Geometry = this.Read_String(jlit_3442)
-	var b *Geom_Geometry = this.Read_String(jlit_3443)
-	var expected *Geom_Geometry = this.Read_String(jlit_3442)
+	var a *Geom_Geometry = this.Read_String(jlit_3823)
+	var b *Geom_Geometry = this.Read_String(jlit_3824)
+	var expected *Geom_Geometry = this.Read_String(jlit_3823)
 	this.CheckEqual_Geometry_Geometry(expected, OperationOverlayng_OverlayNGTestCase_union_Geometry_Geometry_double(a, b, float64(int32(1))))
 }
 func (this *OperationOverlayng_OverlayNGMixedPointsTest) TestSimpleLineDifference() {
-	var a *Geom_Geometry = this.Read_String(jlit_3442)
-	var b *Geom_Geometry = this.Read_String(jlit_3443)
-	var expected *Geom_Geometry = this.Read_String(jlit_3442)
+	var a *Geom_Geometry = this.Read_String(jlit_3823)
+	var b *Geom_Geometry = this.Read_String(jlit_3824)
+	var expected *Geom_Geometry = this.Read_String(jlit_3823)
 	this.CheckEqual_Geometry_Geometry(expected, OperationOverlayng_OverlayNGTestCase_difference_Geometry_Geometry_double(a, b, float64(int32(1))))
 }
 func (this *OperationOverlayng_OverlayNGMixedPointsTest) TestSimpleLineSymDifference() {
-	var a *Geom_Geometry = this.Read_String(jlit_3442)
-	var b *Geom_Geometry = this.Read_String(jlit_3443)
-	var expected *Geom_Geometry = this.Read_String(jlit_3442)
+	var a *Geom_Geometry = this.Read_String(jlit_3823)
+	var b *Geom_Geometry = this.Read_String(jlit_3824)
+	var expected *Geom_Geometry = this.Read_String(jlit_3823)
 	this.CheckEqual_Geometry_Geometry(expected, OperationOverlayng_OverlayNGTestCase_symDifference_Geometry_Geometry_double(a, b, float64(int32(1))))
 }
 func (this *OperationOverlayng_OverlayNGMixedPointsTest) TestLinePointSymDifference() {
-	var a *Geom_Geometry = this.Read_String(jlit_3442)
-	var b *Geom_Geometry = this.Read_String(jlit_3445)
-	var expected *Geom_Geometry = this.Read_String(jlit_3446)
+	var a *Geom_Geometry = this.Read_String(jlit_3823)
+	var b *Geom_Geometry = this.Read_String(jlit_3826)
+	var expected *Geom_Geometry = this.Read_String(jlit_3827)
 	this.CheckEqual_Geometry_Geometry(expected, OperationOverlayng_OverlayNGTestCase_symDifference_Geometry_Geometry_double(a, b, float64(int32(1))))
 }
 func (this *OperationOverlayng_OverlayNGMixedPointsTest) TestPolygonInsideIntersection() {
-	var a *Geom_Geometry = this.Read_String(jlit_3447)
-	var b *Geom_Geometry = this.Read_String(jlit_3443)
-	var expected *Geom_Geometry = this.Read_String(jlit_3443)
+	var a *Geom_Geometry = this.Read_String(jlit_3828)
+	var b *Geom_Geometry = this.Read_String(jlit_3824)
+	var expected *Geom_Geometry = this.Read_String(jlit_3824)
 	this.CheckEqual_Geometry_Geometry(expected, OperationOverlayng_OverlayNGTestCase_intersection_Geometry_Geometry_double(a, b, float64(int32(1))))
 }
 func (this *OperationOverlayng_OverlayNGMixedPointsTest) TestPolygonDisjointIntersection() {
-	var a *Geom_Geometry = this.Read_String(jlit_3447)
-	var b *Geom_Geometry = this.Read_String(jlit_3445)
-	var expected *Geom_Geometry = this.Read_String(jlit_566)
+	var a *Geom_Geometry = this.Read_String(jlit_3828)
+	var b *Geom_Geometry = this.Read_String(jlit_3826)
+	var expected *Geom_Geometry = this.Read_String(jlit_580)
 	this.CheckEqual_Geometry_Geometry(expected, OperationOverlayng_OverlayNGTestCase_intersection_Geometry_Geometry_double(a, b, float64(int32(1))))
 }
 func (this *OperationOverlayng_OverlayNGMixedPointsTest) TestPointEmptyLinestringUnion() {
-	var a *Geom_Geometry = this.Read_String(jlit_1038)
-	var b *Geom_Geometry = this.Read_String(jlit_568)
-	var expected *Geom_Geometry = this.Read_String(jlit_568)
+	var a *Geom_Geometry = this.Read_String(jlit_896)
+	var b *Geom_Geometry = this.Read_String(jlit_582)
+	var expected *Geom_Geometry = this.Read_String(jlit_582)
 	var actual *Geom_Geometry = OperationOverlayng_OverlayNGTestCase_union_Geometry_Geometry_double(a, b, float64(int32(1)))
 	this.CheckEqual_Geometry_Geometry(expected, actual)
 }
 func (this *OperationOverlayng_OverlayNGMixedPointsTest) TestLinestringEmptyPointUnion() {
-	var a *Geom_Geometry = this.Read_String(jlit_1300)
-	var b *Geom_Geometry = this.Read_String(jlit_566)
-	var expected *Geom_Geometry = this.Read_String(jlit_1300)
+	var a *Geom_Geometry = this.Read_String(jlit_1539)
+	var b *Geom_Geometry = this.Read_String(jlit_580)
+	var expected *Geom_Geometry = this.Read_String(jlit_1539)
 	var actual *Geom_Geometry = OperationOverlayng_OverlayNGTestCase_union_Geometry_Geometry_double(a, b, float64(int32(1)))
 	this.CheckEqual_Geometry_Geometry(expected, actual)
 }
 func (this *OperationOverlayng_OverlayNGMixedPointsTest) TestPointLineIntersectionPrec() {
-	var a *Geom_Geometry = this.Read_String(jlit_3448)
-	var b *Geom_Geometry = this.Read_String(jlit_3449)
-	var expected *Geom_Geometry = this.Read_String(jlit_566)
+	var a *Geom_Geometry = this.Read_String(jlit_3829)
+	var b *Geom_Geometry = this.Read_String(jlit_3830)
+	var expected *Geom_Geometry = this.Read_String(jlit_580)
 	this.CheckEqual_Geometry_Geometry(expected, OperationOverlayng_OverlayNGTestCase_intersection_Geometry_Geometry_double(a, b, float64(int32(1))))
 }
 func TestOperationOverlayng_OverlayNGMixedPointsTest_testLinePointInOutIntersection(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_OverlayNGMixedPointsTest_new(jlit_3450)
+		tc := OperationOverlayng_OverlayNGMixedPointsTest_new(jlit_3831)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestLinePointInOutIntersection()
@@ -139,7 +139,7 @@ func TestOperationOverlayng_OverlayNGMixedPointsTest_testLinePointInOutIntersect
 }
 func TestOperationOverlayng_OverlayNGMixedPointsTest_testLinePointSymDifference(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_OverlayNGMixedPointsTest_new(jlit_3451)
+		tc := OperationOverlayng_OverlayNGMixedPointsTest_new(jlit_3832)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestLinePointSymDifference()
@@ -147,7 +147,7 @@ func TestOperationOverlayng_OverlayNGMixedPointsTest_testLinePointSymDifference(
 }
 func TestOperationOverlayng_OverlayNGMixedPointsTest_testLinestringEmptyPointUnion(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_OverlayNGMixedPointsTest_new(jlit_3452)
+		tc := OperationOverlayng_OverlayNGMixedPointsTest_new(jlit_3833)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestLinestringEmptyPointUnion()
@@ -155,7 +155,7 @@ func TestOperationOverlayng_OverlayNGMixedPointsTest_testLinestringEmptyPointUni
 }
 func TestOperationOverlayng_OverlayNGMixedPointsTest_testPointEmptyLinestringUnion(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_OverlayNGMixedPointsTest_new(jlit_3453)
+		tc := OperationOverlayng_OverlayNGMixedPointsTest_new(jlit_3834)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPointEmptyLinestringUnion()
@@ -163,7 +163,7 @@ func TestOperationOverlayng_OverlayNGMixedPointsTest_testPointEmptyLinestringUni
 }
 func TestOperationOverlayng_OverlayNGMixedPointsTest_testPointLineIntersectionPrec(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_OverlayNGMixedPointsTest_new(jlit_3454)
+		tc := OperationOverlayng_OverlayNGMixedPointsTest_new(jlit_3835)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPointLineIntersectionPrec()
@@ -171,7 +171,7 @@ func TestOperationOverlayng_OverlayNGMixedPointsTest_testPointLineIntersectionPr
 }
 func TestOperationOverlayng_OverlayNGMixedPointsTest_testPolygonDisjointIntersection(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_OverlayNGMixedPointsTest_new(jlit_3455)
+		tc := OperationOverlayng_OverlayNGMixedPointsTest_new(jlit_3836)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonDisjointIntersection()
@@ -179,7 +179,7 @@ func TestOperationOverlayng_OverlayNGMixedPointsTest_testPolygonDisjointIntersec
 }
 func TestOperationOverlayng_OverlayNGMixedPointsTest_testPolygonInsideIntersection(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_OverlayNGMixedPointsTest_new(jlit_3456)
+		tc := OperationOverlayng_OverlayNGMixedPointsTest_new(jlit_3837)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonInsideIntersection()
@@ -187,7 +187,7 @@ func TestOperationOverlayng_OverlayNGMixedPointsTest_testPolygonInsideIntersecti
 }
 func TestOperationOverlayng_OverlayNGMixedPointsTest_testSimpleLineDifference(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_OverlayNGMixedPointsTest_new(jlit_3457)
+		tc := OperationOverlayng_OverlayNGMixedPointsTest_new(jlit_3838)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestSimpleLineDifference()
@@ -195,7 +195,7 @@ func TestOperationOverlayng_OverlayNGMixedPointsTest_testSimpleLineDifference(t 
 }
 func TestOperationOverlayng_OverlayNGMixedPointsTest_testSimpleLineIntersection(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_OverlayNGMixedPointsTest_new(jlit_3458)
+		tc := OperationOverlayng_OverlayNGMixedPointsTest_new(jlit_3839)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestSimpleLineIntersection()
@@ -203,7 +203,7 @@ func TestOperationOverlayng_OverlayNGMixedPointsTest_testSimpleLineIntersection(
 }
 func TestOperationOverlayng_OverlayNGMixedPointsTest_testSimpleLineSymDifference(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_OverlayNGMixedPointsTest_new(jlit_3459)
+		tc := OperationOverlayng_OverlayNGMixedPointsTest_new(jlit_3840)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestSimpleLineSymDifference()
@@ -211,7 +211,7 @@ func TestOperationOverlayng_OverlayNGMixedPointsTest_testSimpleLineSymDifference
 }
 func TestOperationOverlayng_OverlayNGMixedPointsTest_testSimpleLineUnion(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_OverlayNGMixedPointsTest_new(jlit_3460)
+		tc := OperationOverlayng_OverlayNGMixedPointsTest_new(jlit_3841)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestSimpleLineUnion()

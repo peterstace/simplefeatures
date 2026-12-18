@@ -78,6 +78,7 @@ func (this *OperationBuffer_OffsetCurve) OperationBuffer_OffsetCurve_init_Geomet
 		this.bufferParams.SetQuadrantSegments_int(quadSegs)
 		this.bufferParams.SetJoinStyle_int(bufParams.GetJoinStyle())
 		this.bufferParams.SetMitreLimit_double(bufParams.GetMitreLimit())
+		this.bufferParams.SetSimplifyFactor_double(bufParams.GetSimplifyFactor())
 	}
 }
 func OperationBuffer_OffsetCurve_getCurve_Geometry_double(geom *Geom_Geometry, distance float64) *Geom_Geometry {
@@ -102,6 +103,13 @@ func OperationBuffer_OffsetCurve_getCurveJoined(geom *Geom_Geometry, distance fl
 	var oc *OperationBuffer_OffsetCurve = OperationBuffer_OffsetCurve_new_Geometry_double(geom, distance)
 	oc.SetJoined_boolean(true)
 	return oc.GetCurve()
+}
+func OperationBuffer_OffsetCurve_toLineString(geom *Geom_Geometry) *Geom_Geometry {
+	if Geom_LinearRing_isKind((*Geom_Geometry)(unsafe.Pointer(geom))) {
+		var ring *Geom_LinearRing = Geom_LinearRing_downcast((*Geom_Geometry)(unsafe.Pointer(geom)))
+		return (*Geom_Geometry)(unsafe.Pointer(geom.GetFactory().CreateLineString_CoordinateSequence(ring.GetCoordinateSequence())))
+	}
+	return geom
 }
 func OperationBuffer_OffsetCurve_rawOffset_LineString_double_BufferParameters(line *Geom_LineString, distance float64, bufParams *OperationBuffer_BufferParameters) []*Geom_Coordinate {
 	var pts []*Geom_Coordinate = line.GetCoordinates_impl()
@@ -163,6 +171,15 @@ func (this *OperationBuffer_OffsetCurve) SetJoined_boolean(isJoined bool) {
 }
 func (this *OperationBuffer_OffsetCurve) GetCurve() *Geom_Geometry {
 	return GeomUtil_GeometryMapper_flatMap_Geometry_int_MapOp(this.inputGeom, int32(1), java.AnyTo[GeomUtil_GeometryMapper_MapOp](java.Ref(OperationBuffer_OffsetCurve_1_new(this))))
+}
+func (this *OperationBuffer_OffsetCurve) computePolygonCurve_Polygon_double(poly *Geom_Polygon, distance float64) *Geom_Geometry {
+	var buffer *Geom_Geometry
+	if this.bufferParams == nil {
+		buffer = OperationBuffer_BufferOp_bufferOp_Geometry_double((*Geom_Geometry)(unsafe.Pointer(poly)), distance)
+	} else {
+		buffer = OperationBuffer_BufferOp_bufferOp_Geometry_double_BufferParameters((*Geom_Geometry)(unsafe.Pointer(poly)), distance, this.bufferParams)
+	}
+	return OperationBuffer_OffsetCurve_toLineString(buffer.GetBoundary())
 }
 func (this *OperationBuffer_OffsetCurve) computeCurve_LineString_double(lineGeom *Geom_LineString, distance float64) *Geom_Geometry {
 	if (lineGeom.GetNumPoints_impl() < int32(2)) || (lineGeom.GetLength_impl() == float64(0.0)) {
@@ -254,7 +271,7 @@ func (this *OperationBuffer_OffsetCurve) extractSections_CoordinateArr_doubleArr
 		sections.Add_Object(java.Ref(section))
 		sectionStart = this.findSectionStart_doubleArr_int(rawCurveLoc, sectionEnd)
 		if java.PostInc(&sectionCount) > int32(len(ringPts)) {
-			Util_Assert_shouldNeverReachHere_String(jlit_264)
+			Util_Assert_shouldNeverReachHere_String(jlit_277)
 		}
 	}
 }
@@ -344,16 +361,9 @@ func (this *OperationBuffer_OffsetCurve_1) Map_Geometry(geom *Geom_Geometry) *Ge
 		return nil
 	}
 	if Geom_Polygon_isKind((*Geom_Geometry)(unsafe.Pointer(geom))) {
-		return this.toLineString_Geometry(geom.Buffer_double(this.outer_.distance).GetBoundary())
+		return this.outer_.computePolygonCurve_Polygon_double(Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(geom))), this.outer_.distance)
 	}
 	return this.outer_.computeCurve_LineString_double(Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(geom))), this.outer_.distance)
-}
-func (this *OperationBuffer_OffsetCurve_1) toLineString_Geometry(geom *Geom_Geometry) *Geom_Geometry {
-	if Geom_LinearRing_isKind((*Geom_Geometry)(unsafe.Pointer(geom))) {
-		var ring *Geom_LinearRing = Geom_LinearRing_downcast((*Geom_Geometry)(unsafe.Pointer(geom)))
-		return (*Geom_Geometry)(unsafe.Pointer(geom.GetFactory().CreateLineString_CoordinateSequence(ring.GetCoordinateSequence())))
-	}
-	return geom
 }
 func (this *OperationBuffer_OffsetCurve_1) JIface_GeomUtil_GeometryMapper_MapOp() {}
 
@@ -398,20 +408,20 @@ func OperationBuffer_OffsetCurve_MatchCurveSegmentAction_isInstance(o any) bool 
 	return ok
 }
 func OperationBuffer_OffsetCurve_MatchCurveSegmentAction_isKind(p *IndexChain_MonotoneChainSelectAction) bool {
-	return p != nil && p.jkind_ >= 118 && p.jkind_ <= 118
+	return p != nil && p.jkind_ >= 122 && p.jkind_ <= 122
 }
 func OperationBuffer_OffsetCurve_MatchCurveSegmentAction_downcast(p *IndexChain_MonotoneChainSelectAction) *OperationBuffer_OffsetCurve_MatchCurveSegmentAction {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 118 || p.jkind_ > 118 {
+	if p.jkind_ < 122 || p.jkind_ > 122 {
 		panic(java.ClassCastError(IndexChain_MonotoneChainSelectAction_toAny(p), "org.locationtech.jts.operation.buffer.OffsetCurve$MatchCurveSegmentAction"))
 	}
 	return (*OperationBuffer_OffsetCurve_MatchCurveSegmentAction)(unsafe.Pointer(p))
 }
 func OperationBuffer_OffsetCurve_MatchCurveSegmentAction_new(raw0 *Geom_Coordinate, raw1 *Geom_Coordinate, rawCurveIndex int32, matchDistance float64, bufferRingPts []*Geom_Coordinate, rawCurveLoc []float64) *OperationBuffer_OffsetCurve_MatchCurveSegmentAction {
 	this := &OperationBuffer_OffsetCurve_MatchCurveSegmentAction{}
-	this.jkind_ = 118
+	this.jkind_ = 122
 	this.OperationBuffer_OffsetCurve_MatchCurveSegmentAction_init(raw0, raw1, rawCurveIndex, matchDistance, bufferRingPts, rawCurveLoc)
 	return this
 }

@@ -61,14 +61,17 @@ func (this *Coverage_VertexRingCounter) Filter_CoordinateSequence_int(seq Geom_C
 		return
 	}
 	var v *Geom_Coordinate = seq.GetCoordinate_int(i)
-	var count int32 = func() int32 {
-		if this.vertexRingCount.ContainsKey_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(v)))) {
-			return (this.vertexRingCount.Get_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(v))))).(int32)
-		}
-		return int32(0)
-	}()
-	count++
-	this.vertexRingCount.Put_Object_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(v))), any(int32(count)))
+	java.Map_default_Compute_Object_BiFunction(this.vertexRingCount, Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(v))), java.BiFunctionFunc(func(jl0 any, jl1 any) any {
+		var key *Geom_Coordinate = Geom_Coordinate_fromAny(jl0)
+		_ = key
+		var val any = jl1
+		return any(int32(func() int32 {
+			if val == nil {
+				return int32(1)
+			}
+			return ((val).(int32) + int32(1))
+		}()))
+	}))
 }
 func (this *Coverage_VertexRingCounter) IsDone() bool {
 	return false

@@ -40,20 +40,20 @@ func Linearref_LengthLocationMapTest_isInstance(o any) bool {
 	return ok
 }
 func Linearref_LengthLocationMapTest_isKind(p *Testjts_GeometryTestCase) bool {
-	return p != nil && p.jkind_ >= 239 && p.jkind_ <= 239
+	return p != nil && p.jkind_ >= 251 && p.jkind_ <= 251
 }
 func Linearref_LengthLocationMapTest_downcast(p *Testjts_GeometryTestCase) *Linearref_LengthLocationMapTest {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 239 || p.jkind_ > 239 {
+	if p.jkind_ < 251 || p.jkind_ > 251 {
 		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.linearref.LengthLocationMapTest"))
 	}
 	return (*Linearref_LengthLocationMapTest)(unsafe.Pointer(p))
 }
 func Linearref_LengthLocationMapTest_new(name *java.String) *Linearref_LengthLocationMapTest {
 	this := &Linearref_LengthLocationMapTest{}
-	this.jkind_ = 239
+	this.jkind_ = 251
 	this.JSetSelf(this)
 	this.Linearref_LengthLocationMapTest_init(name)
 	return this
@@ -62,70 +62,70 @@ func (this *Linearref_LengthLocationMapTest) Linearref_LengthLocationMapTest_ini
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *Linearref_LengthLocationMapTest) TestLengthAtPosition30() {
-	this.checkLlm_String_String_double(jlit_2439, jlit_2440, float64(int32(30)))
+	this.checkLlm_String_String_double(jlit_2771, jlit_2772, float64(int32(30)))
 }
 func (this *Linearref_LengthLocationMapTest) TestLengthAtPosition50() {
-	this.checkLlm_String_String_double(jlit_2439, jlit_2441, float64(int32(50)))
+	this.checkLlm_String_String_double(jlit_2771, jlit_2773, float64(int32(50)))
 }
 func (this *Linearref_LengthLocationMapTest) TestLengthAtPosition60() {
-	this.checkLlm_String_String_double(jlit_2439, jlit_2442, float64(int32(60)))
+	this.checkLlm_String_String_double(jlit_2771, jlit_2774, float64(int32(60)))
 }
 func (this *Linearref_LengthLocationMapTest) TestLengthAtPosition100() {
-	this.checkLlm_String_String_double(jlit_2439, jlit_2443, float64(int32(100)))
+	this.checkLlm_String_String_double(jlit_2771, jlit_2775, float64(int32(100)))
 }
 func (this *Linearref_LengthLocationMapTest) TestLengthAtPosition101() {
-	this.checkLlm_String_String_double(jlit_2439, jlit_2444, float64(int32(100)))
+	this.checkLlm_String_String_double(jlit_2771, jlit_2776, float64(int32(100)))
 }
 func (this *Linearref_LengthLocationMapTest) TestLengthAtPosition0() {
-	this.checkLlm_String_String_double(jlit_2439, jlit_471, float64(int32(0)))
+	this.checkLlm_String_String_double(jlit_2771, jlit_482, float64(int32(0)))
 }
 func (this *Linearref_LengthLocationMapTest) TestLengthAtPositionMinus1() {
-	this.checkLlm_String_String_double(jlit_2439, jlit_2445, float64(int32(0)))
+	this.checkLlm_String_String_double(jlit_2771, jlit_2777, float64(int32(0)))
 }
 func (this *Linearref_LengthLocationMapTest) TestMultiLineLengthPosition30() {
-	this.checkLlm_String_String_double(jlit_2406, jlit_2440, float64(int32(30)))
+	this.checkLlm_String_String_double(jlit_2738, jlit_2772, float64(int32(30)))
 }
 func (this *Linearref_LengthLocationMapTest) TestMultiLineLengthPosition50() {
-	this.checkLlm_String_String_double(jlit_2406, jlit_2441, float64(int32(50)))
+	this.checkLlm_String_String_double(jlit_2738, jlit_2773, float64(int32(50)))
 }
 func (this *Linearref_LengthLocationMapTest) TestMultiLineLengthPosition60() {
-	this.checkLlm_String_String_double(jlit_2406, jlit_2442, float64(int32(60)))
+	this.checkLlm_String_String_double(jlit_2738, jlit_2774, float64(int32(60)))
 }
 func (this *Linearref_LengthLocationMapTest) TestMultiLineLengthAtPosition100() {
-	this.checkLlm_String_String_double(jlit_2406, jlit_2443, float64(int32(100)))
+	this.checkLlm_String_String_double(jlit_2738, jlit_2775, float64(int32(100)))
 }
 func (this *Linearref_LengthLocationMapTest) TestMultiLineLengthAtPosition101() {
-	this.checkLlm_String_String_double(jlit_2406, jlit_2444, float64(int32(100)))
+	this.checkLlm_String_String_double(jlit_2738, jlit_2776, float64(int32(100)))
 }
 func (this *Linearref_LengthLocationMapTest) TestMultiLineLengthAtPosition0() {
-	this.checkLlm_String_String_double(jlit_2406, jlit_471, float64(int32(0)))
+	this.checkLlm_String_String_double(jlit_2738, jlit_482, float64(int32(0)))
 }
 func (this *Linearref_LengthLocationMapTest) TestMultiLineLengthAtPositionMinus1() {
-	this.checkLlm_String_String_double(jlit_2406, jlit_2445, float64(int32(0)))
+	this.checkLlm_String_String_double(jlit_2738, jlit_2777, float64(int32(0)))
 }
 func (this *Linearref_LengthLocationMapTest) TestMultiLineHoleLengthPosition30() {
-	this.checkLlm_String_String_double(jlit_2446, jlit_2440, float64(int32(30)))
+	this.checkLlm_String_String_double(jlit_2778, jlit_2772, float64(int32(30)))
 }
 func (this *Linearref_LengthLocationMapTest) TestMultiLineHoleLengthPosition50() {
-	this.checkLlm_String_String_double(jlit_2446, jlit_2441, float64(int32(50)))
+	this.checkLlm_String_String_double(jlit_2778, jlit_2773, float64(int32(50)))
 }
 func (this *Linearref_LengthLocationMapTest) TestMultiLineHoleLengthPosition60() {
-	this.checkLlm_String_String_double(jlit_2446, jlit_2442, float64(int32(59)))
+	this.checkLlm_String_String_double(jlit_2778, jlit_2774, float64(int32(59)))
 }
 func (this *Linearref_LengthLocationMapTest) TestMultiLineHoleLengthAtPosition100() {
-	this.checkLlm_String_String_double(jlit_2446, jlit_2443, float64(int32(99)))
+	this.checkLlm_String_String_double(jlit_2778, jlit_2775, float64(int32(99)))
 }
 func (this *Linearref_LengthLocationMapTest) TestMultiLineHoleLengthAtPosition101() {
-	this.checkLlm_String_String_double(jlit_2446, jlit_2444, float64(int32(99)))
+	this.checkLlm_String_String_double(jlit_2778, jlit_2776, float64(int32(99)))
 }
 func (this *Linearref_LengthLocationMapTest) TestMultiLineHoleLengthAtPosition0() {
-	this.checkLlm_String_String_double(jlit_2446, jlit_471, float64(int32(0)))
+	this.checkLlm_String_String_double(jlit_2778, jlit_482, float64(int32(0)))
 }
 func (this *Linearref_LengthLocationMapTest) TestMultiLineHoleLengthAtPosition60() {
-	this.checkLlm_String_String_double(jlit_2447, jlit_2442, float64(int32(59)))
+	this.checkLlm_String_String_double(jlit_2779, jlit_2774, float64(int32(59)))
 }
 func (this *Linearref_LengthLocationMapTest) TestMultiLineHoleLengthAtPositionMinus1() {
-	this.checkLlm_String_String_double(jlit_2446, jlit_2445, float64(int32(0)))
+	this.checkLlm_String_String_double(jlit_2778, jlit_2777, float64(int32(0)))
 }
 func (this *Linearref_LengthLocationMapTest) checkLlm_String_String_double(wkt0 *java.String, wkt1 *java.String, expectedDistance float64) {
 	var line Geom_Lineal = java.AnyTo[Geom_Lineal](Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(this.Read_String(wkt0)))))
@@ -146,7 +146,7 @@ func (this *Linearref_LengthLocationMapTest) checkLlm_MultiLineString_Point_doub
 }
 func TestLinearref_LengthLocationMapTest_testLengthAtPosition0(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Linearref_LengthLocationMapTest_new(jlit_2448)
+		tc := Linearref_LengthLocationMapTest_new(jlit_2780)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestLengthAtPosition0()
@@ -154,7 +154,7 @@ func TestLinearref_LengthLocationMapTest_testLengthAtPosition0(t *testing.T) {
 }
 func TestLinearref_LengthLocationMapTest_testLengthAtPosition100(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Linearref_LengthLocationMapTest_new(jlit_2449)
+		tc := Linearref_LengthLocationMapTest_new(jlit_2781)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestLengthAtPosition100()
@@ -162,7 +162,7 @@ func TestLinearref_LengthLocationMapTest_testLengthAtPosition100(t *testing.T) {
 }
 func TestLinearref_LengthLocationMapTest_testLengthAtPosition101(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Linearref_LengthLocationMapTest_new(jlit_2450)
+		tc := Linearref_LengthLocationMapTest_new(jlit_2782)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestLengthAtPosition101()
@@ -170,7 +170,7 @@ func TestLinearref_LengthLocationMapTest_testLengthAtPosition101(t *testing.T) {
 }
 func TestLinearref_LengthLocationMapTest_testLengthAtPosition30(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Linearref_LengthLocationMapTest_new(jlit_2451)
+		tc := Linearref_LengthLocationMapTest_new(jlit_2783)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestLengthAtPosition30()
@@ -178,7 +178,7 @@ func TestLinearref_LengthLocationMapTest_testLengthAtPosition30(t *testing.T) {
 }
 func TestLinearref_LengthLocationMapTest_testLengthAtPosition50(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Linearref_LengthLocationMapTest_new(jlit_2452)
+		tc := Linearref_LengthLocationMapTest_new(jlit_2784)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestLengthAtPosition50()
@@ -186,7 +186,7 @@ func TestLinearref_LengthLocationMapTest_testLengthAtPosition50(t *testing.T) {
 }
 func TestLinearref_LengthLocationMapTest_testLengthAtPosition60(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Linearref_LengthLocationMapTest_new(jlit_2453)
+		tc := Linearref_LengthLocationMapTest_new(jlit_2785)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestLengthAtPosition60()
@@ -194,7 +194,7 @@ func TestLinearref_LengthLocationMapTest_testLengthAtPosition60(t *testing.T) {
 }
 func TestLinearref_LengthLocationMapTest_testLengthAtPositionMinus1(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Linearref_LengthLocationMapTest_new(jlit_2454)
+		tc := Linearref_LengthLocationMapTest_new(jlit_2786)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestLengthAtPositionMinus1()
@@ -202,7 +202,7 @@ func TestLinearref_LengthLocationMapTest_testLengthAtPositionMinus1(t *testing.T
 }
 func TestLinearref_LengthLocationMapTest_testMultiLineHoleLengthAtPosition0(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Linearref_LengthLocationMapTest_new(jlit_2455)
+		tc := Linearref_LengthLocationMapTest_new(jlit_2787)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMultiLineHoleLengthAtPosition0()
@@ -210,7 +210,7 @@ func TestLinearref_LengthLocationMapTest_testMultiLineHoleLengthAtPosition0(t *t
 }
 func TestLinearref_LengthLocationMapTest_testMultiLineHoleLengthAtPosition100(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Linearref_LengthLocationMapTest_new(jlit_2456)
+		tc := Linearref_LengthLocationMapTest_new(jlit_2788)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMultiLineHoleLengthAtPosition100()
@@ -218,7 +218,7 @@ func TestLinearref_LengthLocationMapTest_testMultiLineHoleLengthAtPosition100(t 
 }
 func TestLinearref_LengthLocationMapTest_testMultiLineHoleLengthAtPosition101(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Linearref_LengthLocationMapTest_new(jlit_2457)
+		tc := Linearref_LengthLocationMapTest_new(jlit_2789)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMultiLineHoleLengthAtPosition101()
@@ -226,7 +226,7 @@ func TestLinearref_LengthLocationMapTest_testMultiLineHoleLengthAtPosition101(t 
 }
 func TestLinearref_LengthLocationMapTest_testMultiLineHoleLengthAtPosition60(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Linearref_LengthLocationMapTest_new(jlit_2458)
+		tc := Linearref_LengthLocationMapTest_new(jlit_2790)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMultiLineHoleLengthAtPosition60()
@@ -234,7 +234,7 @@ func TestLinearref_LengthLocationMapTest_testMultiLineHoleLengthAtPosition60(t *
 }
 func TestLinearref_LengthLocationMapTest_testMultiLineHoleLengthAtPositionMinus1(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Linearref_LengthLocationMapTest_new(jlit_2459)
+		tc := Linearref_LengthLocationMapTest_new(jlit_2791)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMultiLineHoleLengthAtPositionMinus1()
@@ -242,7 +242,7 @@ func TestLinearref_LengthLocationMapTest_testMultiLineHoleLengthAtPositionMinus1
 }
 func TestLinearref_LengthLocationMapTest_testMultiLineHoleLengthPosition30(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Linearref_LengthLocationMapTest_new(jlit_2460)
+		tc := Linearref_LengthLocationMapTest_new(jlit_2792)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMultiLineHoleLengthPosition30()
@@ -250,7 +250,7 @@ func TestLinearref_LengthLocationMapTest_testMultiLineHoleLengthPosition30(t *te
 }
 func TestLinearref_LengthLocationMapTest_testMultiLineHoleLengthPosition50(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Linearref_LengthLocationMapTest_new(jlit_2461)
+		tc := Linearref_LengthLocationMapTest_new(jlit_2793)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMultiLineHoleLengthPosition50()
@@ -258,7 +258,7 @@ func TestLinearref_LengthLocationMapTest_testMultiLineHoleLengthPosition50(t *te
 }
 func TestLinearref_LengthLocationMapTest_testMultiLineHoleLengthPosition60(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Linearref_LengthLocationMapTest_new(jlit_2462)
+		tc := Linearref_LengthLocationMapTest_new(jlit_2794)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMultiLineHoleLengthPosition60()
@@ -266,7 +266,7 @@ func TestLinearref_LengthLocationMapTest_testMultiLineHoleLengthPosition60(t *te
 }
 func TestLinearref_LengthLocationMapTest_testMultiLineLengthAtPosition0(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Linearref_LengthLocationMapTest_new(jlit_2463)
+		tc := Linearref_LengthLocationMapTest_new(jlit_2795)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMultiLineLengthAtPosition0()
@@ -274,7 +274,7 @@ func TestLinearref_LengthLocationMapTest_testMultiLineLengthAtPosition0(t *testi
 }
 func TestLinearref_LengthLocationMapTest_testMultiLineLengthAtPosition100(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Linearref_LengthLocationMapTest_new(jlit_2464)
+		tc := Linearref_LengthLocationMapTest_new(jlit_2796)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMultiLineLengthAtPosition100()
@@ -282,7 +282,7 @@ func TestLinearref_LengthLocationMapTest_testMultiLineLengthAtPosition100(t *tes
 }
 func TestLinearref_LengthLocationMapTest_testMultiLineLengthAtPosition101(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Linearref_LengthLocationMapTest_new(jlit_2465)
+		tc := Linearref_LengthLocationMapTest_new(jlit_2797)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMultiLineLengthAtPosition101()
@@ -290,7 +290,7 @@ func TestLinearref_LengthLocationMapTest_testMultiLineLengthAtPosition101(t *tes
 }
 func TestLinearref_LengthLocationMapTest_testMultiLineLengthAtPositionMinus1(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Linearref_LengthLocationMapTest_new(jlit_2466)
+		tc := Linearref_LengthLocationMapTest_new(jlit_2798)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMultiLineLengthAtPositionMinus1()
@@ -298,7 +298,7 @@ func TestLinearref_LengthLocationMapTest_testMultiLineLengthAtPositionMinus1(t *
 }
 func TestLinearref_LengthLocationMapTest_testMultiLineLengthPosition30(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Linearref_LengthLocationMapTest_new(jlit_2467)
+		tc := Linearref_LengthLocationMapTest_new(jlit_2799)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMultiLineLengthPosition30()
@@ -306,7 +306,7 @@ func TestLinearref_LengthLocationMapTest_testMultiLineLengthPosition30(t *testin
 }
 func TestLinearref_LengthLocationMapTest_testMultiLineLengthPosition50(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Linearref_LengthLocationMapTest_new(jlit_2468)
+		tc := Linearref_LengthLocationMapTest_new(jlit_2800)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMultiLineLengthPosition50()
@@ -314,7 +314,7 @@ func TestLinearref_LengthLocationMapTest_testMultiLineLengthPosition50(t *testin
 }
 func TestLinearref_LengthLocationMapTest_testMultiLineLengthPosition60(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Linearref_LengthLocationMapTest_new(jlit_2469)
+		tc := Linearref_LengthLocationMapTest_new(jlit_2801)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMultiLineLengthPosition60()

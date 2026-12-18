@@ -167,7 +167,7 @@ func (this *Triangulate_ConformingDelaunayTriangulator) createVertex_Coordinate_
 	return v
 }
 func (this *Triangulate_ConformingDelaunayTriangulator) insertSites_Collection(vertices java.Collection) {
-	Util_Debug_println(java.Ref(java.Concat(jlit_404, java.StrOfInt(int32(vertices.Size())))))
+	Util_Debug_println(java.Ref(java.Concat(jlit_414, java.StrOfInt(int32(vertices.Size())))))
 	{
 		var i java.Iterator = vertices.Iterator()
 		for i.HasNext() {
@@ -204,12 +204,12 @@ func (this *Triangulate_ConformingDelaunayTriangulator) EnforceConstraints() {
 	for jfirst := true; jfirst || ((splits > int32(0)) && (count < int32(99))); jfirst = false {
 		splits = this.enforceGabriel_Collection(java.AnyTo[java.Collection](this.segments))
 		count++
-		Util_Debug_println(java.Ref(java.Concat(jlit_405, java.StrOfInt(int32(count)), jlit_406, java.StrOfInt(int32(splits)), jlit_407, java.StrOfInt(int32(this.segments.Size())))))
+		Util_Debug_println(java.Ref(java.Concat(jlit_415, java.StrOfInt(int32(count)), jlit_416, java.StrOfInt(int32(splits)), jlit_417, java.StrOfInt(int32(this.segments.Size())))))
 	}
 	if count == int32(99) {
-		Util_Debug_println(java.Ref(jlit_408))
+		Util_Debug_println(java.Ref(jlit_418))
 		if !Util_Debug_isDebugging() {
-			panic(java.Ref(Triangulate_ConstraintEnforcementException_new_String_Coordinate(jlit_409, this.splitPt)))
+			panic(java.Ref(Triangulate_ConstraintEnforcementException_new_String_Coordinate(jlit_419, this.splitPt)))
 		}
 	}
 }
@@ -233,7 +233,7 @@ func (this *Triangulate_ConformingDelaunayTriangulator) enforceGabriel_Collectio
 			var splitVertex *Triangulate_ConstraintVertex = this.createVertex_Coordinate_Segment(this.splitPt, seg)
 			var insertedVertex *Triangulate_ConstraintVertex = this.insertSite_ConstraintVertex(splitVertex)
 			if !insertedVertex.GetCoordinate().Equals2D_Coordinate(this.splitPt) {
-				Util_Debug_println(java.Ref(java.Concat(jlit_410, java.StrOfObject(TriangulateQuadedge_Vertex_toAny((*TriangulateQuadedge_Vertex)(unsafe.Pointer(insertedVertex)))))))
+				Util_Debug_println(java.Ref(java.Concat(jlit_420, java.StrOfObject(TriangulateQuadedge_Vertex_toAny((*TriangulateQuadedge_Vertex)(unsafe.Pointer(insertedVertex)))))))
 			}
 			var s1 *Triangulate_Segment = Triangulate_Segment_new_double_double_double_double_double_double_Object(seg.GetStartX(), seg.GetStartY(), seg.GetStartZ(), splitVertex.GetX(), splitVertex.GetY(), splitVertex.GetZ(), seg.GetData())
 			var s2 *Triangulate_Segment = Triangulate_Segment_new_double_double_double_double_double_double_Object(splitVertex.GetX(), splitVertex.GetY(), splitVertex.GetZ(), seg.GetEndX(), seg.GetEndY(), seg.GetEndZ(), seg.GetData())

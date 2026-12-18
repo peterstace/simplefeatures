@@ -40,20 +40,20 @@ func Geom_GeometryCompareToTest_isInstance(o any) bool {
 	return ok
 }
 func Geom_GeometryCompareToTest_isKind(p *Testjts_GeometryTestCase) bool {
-	return p != nil && p.jkind_ >= 224 && p.jkind_ <= 224
+	return p != nil && p.jkind_ >= 234 && p.jkind_ <= 234
 }
 func Geom_GeometryCompareToTest_downcast(p *Testjts_GeometryTestCase) *Geom_GeometryCompareToTest {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 224 || p.jkind_ > 224 {
+	if p.jkind_ < 234 || p.jkind_ > 234 {
 		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.geom.GeometryCompareToTest"))
 	}
 	return (*Geom_GeometryCompareToTest)(unsafe.Pointer(p))
 }
 func Geom_GeometryCompareToTest_new(name *java.String) *Geom_GeometryCompareToTest {
 	this := &Geom_GeometryCompareToTest{}
-	this.jkind_ = 224
+	this.jkind_ = 234
 	this.JSetSelf(this)
 	this.Geom_GeometryCompareToTest_init(name)
 	return this
@@ -62,12 +62,12 @@ func (this *Geom_GeometryCompareToTest) Geom_GeometryCompareToTest_init(name *ja
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *Geom_GeometryCompareToTest) TestPoints() {
-	this.checkCompareTo_int_String_String(int32(-1), jlit_471, jlit_1430)
-	this.checkCompareTo_int_String_String(int32(-1), jlit_471, jlit_1431)
-	this.checkCompareTo_int_String_String(int32(1), jlit_1430, jlit_1431)
+	this.checkCompareTo_int_String_String(int32(-1), jlit_482, jlit_1681)
+	this.checkCompareTo_int_String_String(int32(-1), jlit_482, jlit_1682)
+	this.checkCompareTo_int_String_String(int32(1), jlit_1681, jlit_1682)
 }
 func (this *Geom_GeometryCompareToTest) TestLines() {
-	this.checkCompareTo_int_String_String(int32(-1), jlit_1432, jlit_1433)
+	this.checkCompareTo_int_String_String(int32(-1), jlit_1683, jlit_1684)
 }
 func (this *Geom_GeometryCompareToTest) TestPolygonToPolygonWithHole() {
 	this.checkCompareTo_int_String_String(int32(-1), Testjts_GeometryTestData_WKT_POLY, Testjts_GeometryTestData_WKT_POLY_HOLE)
@@ -95,7 +95,7 @@ func (this *Geom_GeometryCompareToTest) checkCompareTo_int_String_String(compExp
 }
 func TestGeom_GeometryCompareToTest_testEqual(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_GeometryCompareToTest_new(jlit_1434)
+		tc := Geom_GeometryCompareToTest_new(jlit_1685)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestEqual()
@@ -103,7 +103,7 @@ func TestGeom_GeometryCompareToTest_testEqual(t *testing.T) {
 }
 func TestGeom_GeometryCompareToTest_testLines(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_GeometryCompareToTest_new(jlit_1435)
+		tc := Geom_GeometryCompareToTest_new(jlit_1686)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestLines()
@@ -111,7 +111,7 @@ func TestGeom_GeometryCompareToTest_testLines(t *testing.T) {
 }
 func TestGeom_GeometryCompareToTest_testOrdering(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_GeometryCompareToTest_new(jlit_1436)
+		tc := Geom_GeometryCompareToTest_new(jlit_1687)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestOrdering()
@@ -119,7 +119,7 @@ func TestGeom_GeometryCompareToTest_testOrdering(t *testing.T) {
 }
 func TestGeom_GeometryCompareToTest_testPoints(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_GeometryCompareToTest_new(jlit_1437)
+		tc := Geom_GeometryCompareToTest_new(jlit_1688)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPoints()
@@ -127,7 +127,7 @@ func TestGeom_GeometryCompareToTest_testPoints(t *testing.T) {
 }
 func TestGeom_GeometryCompareToTest_testPolygonToPolygonWithHole(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_GeometryCompareToTest_new(jlit_1438)
+		tc := Geom_GeometryCompareToTest_new(jlit_1689)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonToPolygonWithHole()

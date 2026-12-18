@@ -41,13 +41,13 @@ func TriangulateTri_Tri_isInstance(o any) bool {
 	return ok
 }
 func TriangulateTri_Tri_isKind(p *TriangulateTri_Tri) bool {
-	return p != nil && p.jkind_ >= 312 && p.jkind_ <= 313
+	return p != nil && p.jkind_ >= 327 && p.jkind_ <= 328
 }
 func TriangulateTri_Tri_downcast(p *TriangulateTri_Tri) *TriangulateTri_Tri {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 312 || p.jkind_ > 313 {
+	if p.jkind_ < 327 || p.jkind_ > 328 {
 		panic(java.ClassCastError(TriangulateTri_Tri_toAny(p), "org.locationtech.jts.triangulate.tri.Tri"))
 	}
 	return (*TriangulateTri_Tri)(unsafe.Pointer(p))
@@ -58,19 +58,19 @@ func TriangulateTri_Tri_toAny(p *TriangulateTri_Tri) any {
 		return nil
 	}
 	switch p.jkind_ {
-	case 312:
+	case 327:
 		return (*TriangulateTri_Tri)(unsafe.Pointer(p))
-	case 313:
+	case 328:
 		return (*AlgorithmHull_HullTri)(unsafe.Pointer(p))
 	}
 	panic("jts: bad kind")
 }
 
-var TriangulateTri_Tri_INVALID_TRI_INDEX *java.String = jlit_419
+var TriangulateTri_Tri_INVALID_TRI_INDEX *java.String = jlit_429
 
 func TriangulateTri_Tri_new(p0 *Geom_Coordinate, p1 *Geom_Coordinate, p2 *Geom_Coordinate) *TriangulateTri_Tri {
 	this := &TriangulateTri_Tri{}
-	this.jkind_ = 312
+	this.jkind_ = 327
 	this.TriangulateTri_Tri_init(p0, p1, p2)
 	return this
 }
@@ -164,7 +164,7 @@ func (this *TriangulateTri_Tri) SetTri_int_Tri(edgeIndex int32, tri *Triangulate
 			return
 		}
 	}
-	panic(java.Ref(java.IllegalArgumentException_new_String(jlit_419)))
+	panic(java.Ref(java.IllegalArgumentException_new_String(jlit_429)))
 }
 func (this *TriangulateTri_Tri) setCoordinates_Coordinate_Coordinate_Coordinate(p0 *Geom_Coordinate, p1 *Geom_Coordinate, p2 *Geom_Coordinate) {
 	this.p0 = p0
@@ -258,7 +258,7 @@ func (this *TriangulateTri_Tri) getAdjacentTris_Tri_int_int(triAdj *TriangulateT
 }
 func (this *TriangulateTri_Tri) Validate() {
 	if int32(-1) != Algorithm_Orientation_index(this.p0, this.p1, this.p2) {
-		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_420)))
+		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_430)))
 	}
 	this.ValidateAdjacent_int(int32(0))
 	this.ValidateAdjacent_int(int32(1))
@@ -274,8 +274,8 @@ func (this *TriangulateTri_Tri) ValidateAdjacent_int(index int32) {
 	var indexNeighbor int32 = tri.GetIndex_Tri(this)
 	var n0 *Geom_Coordinate = tri.GetCoordinate_int(indexNeighbor)
 	var n1 *Geom_Coordinate = tri.GetCoordinate_int(TriangulateTri_Tri_next(indexNeighbor))
-	Util_Assert_isTrue_boolean_String(e0.Equals2D_Coordinate(n1), jlit_421)
-	Util_Assert_isTrue_boolean_String(e1.Equals2D_Coordinate(n0), jlit_421)
+	Util_Assert_isTrue_boolean_String(e0.Equals2D_Coordinate(n1), jlit_431)
+	Util_Assert_isTrue_boolean_String(e1.Equals2D_Coordinate(n0), jlit_431)
 	var li *Algorithm_RobustLineIntersector = Algorithm_RobustLineIntersector_new()
 	{
 		var i int32 = int32(0)
@@ -304,7 +304,7 @@ func (this *TriangulateTri_Tri) GetCoordinate_int(index int32) *Geom_Coordinate 
 			return this.p2
 		}
 	}
-	panic(java.Ref(java.IllegalArgumentException_new_String(jlit_419)))
+	panic(java.Ref(java.IllegalArgumentException_new_String(jlit_429)))
 }
 func (this *TriangulateTri_Tri) GetIndex_Coordinate(p *Geom_Coordinate) int32 {
 	if this.p0.Equals2D_Coordinate(p) {
@@ -341,7 +341,7 @@ func (this *TriangulateTri_Tri) GetAdjacent_int(index int32) *TriangulateTri_Tri
 			return this.tri2
 		}
 	}
-	panic(java.Ref(java.IllegalArgumentException_new_String(jlit_419)))
+	panic(java.Ref(java.IllegalArgumentException_new_String(jlit_429)))
 }
 func (this *TriangulateTri_Tri) HasAdjacent() bool {
 	return ((this.HasAdjacent_int(int32(0)) || this.HasAdjacent_int(int32(1))) || this.HasAdjacent_int(int32(2)))
@@ -375,7 +375,7 @@ func (this *TriangulateTri_Tri) IsInteriorVertex_int(index int32) bool {
 		}
 		var adjIndex int32 = adj.GetIndex_Tri(curr)
 		if adjIndex < int32(0) {
-			panic(java.Ref(java.IllegalStateException_new_String(jlit_422)))
+			panic(java.Ref(java.IllegalStateException_new_String(jlit_432)))
 		}
 		curr = adj
 		currIndex = TriangulateTri_Tri_next(adjIndex)
@@ -408,5 +408,5 @@ func (this *TriangulateTri_Tri) ToPolygon_GeometryFactory(geomFact *Geom_Geometr
 	return geomFact.CreatePolygon_LinearRing_LinearRingArr(geomFact.CreateLinearRing_CoordinateArr([]*Geom_Coordinate{this.p0.Copy(), this.p1.Copy(), this.p2.Copy(), this.p0.Copy()}), nil)
 }
 func (this *TriangulateTri_Tri) ToString() *java.String {
-	return java.String_format_String_ObjectArr(jlit_423, []any{java.Ref(Io_WKTWriter_format_Coordinate(this.p0)), java.Ref(Io_WKTWriter_format_Coordinate(this.p1)), java.Ref(Io_WKTWriter_format_Coordinate(this.p2)), java.Ref(Io_WKTWriter_format_Coordinate(this.p0))})
+	return java.String_format_String_ObjectArr(jlit_433, []any{java.Ref(Io_WKTWriter_format_Coordinate(this.p0)), java.Ref(Io_WKTWriter_format_Coordinate(this.p1)), java.Ref(Io_WKTWriter_format_Coordinate(this.p2)), java.Ref(Io_WKTWriter_format_Coordinate(this.p0))})
 }

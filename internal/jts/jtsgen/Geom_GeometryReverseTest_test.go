@@ -40,20 +40,20 @@ func Geom_GeometryReverseTest_isInstance(o any) bool {
 	return ok
 }
 func Geom_GeometryReverseTest_isKind(p *Testjts_GeometryTestCase) bool {
-	return p != nil && p.jkind_ >= 229 && p.jkind_ <= 229
+	return p != nil && p.jkind_ >= 240 && p.jkind_ <= 240
 }
 func Geom_GeometryReverseTest_downcast(p *Testjts_GeometryTestCase) *Geom_GeometryReverseTest {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 229 || p.jkind_ > 229 {
+	if p.jkind_ < 240 || p.jkind_ > 240 {
 		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.geom.GeometryReverseTest"))
 	}
 	return (*Geom_GeometryReverseTest)(unsafe.Pointer(p))
 }
 func Geom_GeometryReverseTest_new(name *java.String) *Geom_GeometryReverseTest {
 	this := &Geom_GeometryReverseTest{}
-	this.jkind_ = 229
+	this.jkind_ = 240
 	this.JSetSelf(this)
 	this.Geom_GeometryReverseTest_init(name)
 	return this
@@ -71,9 +71,9 @@ func (this *Geom_GeometryReverseTest) checkReverse_Geometry(g *Geom_Geometry) {
 	var SRID int32 = int32(123)
 	g.SetSRID_int(SRID)
 	var reverse *Geom_Geometry = g.Reverse()
-	junit.TestCase_assertTrue_String_boolean(java.Concat(g.GetGeometryType(), jlit_1518), (g.GetGeometryType() == reverse.GetGeometryType()))
-	junit.TestCase_assertEquals_String_int_int(java.Concat(g.GetGeometryType(), jlit_1519), g.GetSRID(), reverse.GetSRID())
-	junit.TestCase_assertTrue_String_boolean(java.Concat(g.GetGeometryType(), jlit_1520), this.checkSequences_Geometry_Geometry(g, reverse))
+	junit.TestCase_assertTrue_String_boolean(java.Concat(g.GetGeometryType(), jlit_1771), (g.GetGeometryType() == reverse.GetGeometryType()))
+	junit.TestCase_assertEquals_String_int_int(java.Concat(g.GetGeometryType(), jlit_1772), g.GetSRID(), reverse.GetSRID())
+	junit.TestCase_assertTrue_String_boolean(java.Concat(g.GetGeometryType(), jlit_1773), this.checkSequences_Geometry_Geometry(g, reverse))
 }
 func (this *Geom_GeometryReverseTest) checkSequences_Geometry_Geometry(g1 *Geom_Geometry, g2 *Geom_Geometry) bool {
 	var numGeometries int32 = g1.GetNumGeometries()
@@ -156,7 +156,7 @@ func (this *Geom_GeometryReverseTest) checkSequences_CoordinateSequence_Coordina
 }
 func TestGeom_GeometryReverseTest_testReverse(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_GeometryReverseTest_new(jlit_1349)
+		tc := Geom_GeometryReverseTest_new(jlit_1601)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestReverse()

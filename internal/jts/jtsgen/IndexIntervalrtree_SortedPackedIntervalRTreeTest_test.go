@@ -52,7 +52,7 @@ func (this *IndexIntervalrtree_SortedPackedIntervalRTreeTest) TestEmpty() {
 }
 func TestIndexIntervalrtree_SortedPackedIntervalRTreeTest_testEmpty(t *testing.T) {
 	junit.Run(t, func() {
-		tc := IndexIntervalrtree_SortedPackedIntervalRTreeTest_new(jlit_557)
+		tc := IndexIntervalrtree_SortedPackedIntervalRTreeTest_new(jlit_571)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestEmpty()

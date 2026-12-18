@@ -40,20 +40,20 @@ func OperationRelate_RelateTest_isInstance(o any) bool {
 	return ok
 }
 func OperationRelate_RelateTest_isKind(p *Testjts_GeometryTestCase) bool {
-	return p != nil && p.jkind_ >= 278 && p.jkind_ <= 278
+	return p != nil && p.jkind_ >= 290 && p.jkind_ <= 290
 }
 func OperationRelate_RelateTest_downcast(p *Testjts_GeometryTestCase) *OperationRelate_RelateTest {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 278 || p.jkind_ > 278 {
+	if p.jkind_ < 290 || p.jkind_ > 290 {
 		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.relate.RelateTest"))
 	}
 	return (*OperationRelate_RelateTest)(unsafe.Pointer(p))
 }
 func OperationRelate_RelateTest_new(name *java.String) *OperationRelate_RelateTest {
 	this := &OperationRelate_RelateTest{}
-	this.jkind_ = 278
+	this.jkind_ = 290
 	this.JSetSelf(this)
 	this.OperationRelate_RelateTest_init(name)
 	return this
@@ -62,29 +62,29 @@ func (this *OperationRelate_RelateTest) OperationRelate_RelateTest_init(name *ja
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *OperationRelate_RelateTest) TestContainsNoding() {
-	var a *java.String = jlit_3956
-	var b *java.String = jlit_3957
-	this.RunRelateTest_String_String_String(a, b, jlit_3982)
+	var a *java.String = jlit_4340
+	var b *java.String = jlit_4341
+	this.RunRelateTest_String_String_String(a, b, jlit_4366)
 }
 func (this *OperationRelate_RelateTest) TestContainsNoding2() {
-	var a *java.String = jlit_3958
-	var b *java.String = jlit_470
-	this.RunRelateTest_String_String_String(a, b, jlit_3983)
+	var a *java.String = jlit_4342
+	var b *java.String = jlit_481
+	this.RunRelateTest_String_String_String(a, b, jlit_4367)
 }
 func (this *OperationRelate_RelateTest) TestIntersectsSnappedEndpoint1() {
-	var a *java.String = jlit_3984
-	var b *java.String = jlit_3985
-	this.RunRelateTest_String_String_String(a, b, jlit_3965)
+	var a *java.String = jlit_4368
+	var b *java.String = jlit_4369
+	this.RunRelateTest_String_String_String(a, b, jlit_4349)
 }
 func (this *OperationRelate_RelateTest) TestIntersectsSnappedEndpoint2() {
-	var a *java.String = jlit_3986
-	var b *java.String = jlit_3987
-	this.RunRelateTest_String_String_String(a, b, jlit_3988)
+	var a *java.String = jlit_4370
+	var b *java.String = jlit_4371
+	this.RunRelateTest_String_String_String(a, b, jlit_4372)
 }
 func (this *OperationRelate_RelateTest) TestMultiPointWithEmpty() {
-	var a *java.String = jlit_3989
-	var b *java.String = jlit_3990
-	this.RunRelateTest_String_String_String(a, b, jlit_3991)
+	var a *java.String = jlit_4373
+	var b *java.String = jlit_4374
+	this.RunRelateTest_String_String_String(a, b, jlit_4375)
 }
 func (this *OperationRelate_RelateTest) RunRelateTest_String_String_String(wkt1 *java.String, wkt2 *java.String, expectedIM *java.String) {
 	var g1 *Geom_Geometry = this.Read_String(wkt1)
@@ -95,7 +95,7 @@ func (this *OperationRelate_RelateTest) RunRelateTest_String_String_String(wkt1 
 }
 func TestOperationRelate_RelateTest_testContainsNoding(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationRelate_RelateTest_new(jlit_3992)
+		tc := OperationRelate_RelateTest_new(jlit_4376)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestContainsNoding()
@@ -103,7 +103,7 @@ func TestOperationRelate_RelateTest_testContainsNoding(t *testing.T) {
 }
 func TestOperationRelate_RelateTest_testContainsNoding2(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationRelate_RelateTest_new(jlit_3993)
+		tc := OperationRelate_RelateTest_new(jlit_4377)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestContainsNoding2()
@@ -111,7 +111,7 @@ func TestOperationRelate_RelateTest_testContainsNoding2(t *testing.T) {
 }
 func TestOperationRelate_RelateTest_testIntersectsSnappedEndpoint1(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationRelate_RelateTest_new(jlit_3994)
+		tc := OperationRelate_RelateTest_new(jlit_4378)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestIntersectsSnappedEndpoint1()
@@ -119,7 +119,7 @@ func TestOperationRelate_RelateTest_testIntersectsSnappedEndpoint1(t *testing.T)
 }
 func TestOperationRelate_RelateTest_testIntersectsSnappedEndpoint2(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationRelate_RelateTest_new(jlit_3995)
+		tc := OperationRelate_RelateTest_new(jlit_4379)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestIntersectsSnappedEndpoint2()
@@ -127,7 +127,7 @@ func TestOperationRelate_RelateTest_testIntersectsSnappedEndpoint2(t *testing.T)
 }
 func TestOperationRelate_RelateTest_testMultiPointWithEmpty(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationRelate_RelateTest_new(jlit_1919)
+		tc := OperationRelate_RelateTest_new(jlit_2199)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMultiPointWithEmpty()

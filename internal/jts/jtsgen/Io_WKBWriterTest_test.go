@@ -28,20 +28,20 @@ func Io_WKBWriterTest_isInstance(o any) bool {
 	return ok
 }
 func Io_WKBWriterTest_isKind(p *Testjts_GeometryTestCase) bool {
-	return p != nil && p.jkind_ >= 235 && p.jkind_ <= 235
+	return p != nil && p.jkind_ >= 247 && p.jkind_ <= 247
 }
 func Io_WKBWriterTest_downcast(p *Testjts_GeometryTestCase) *Io_WKBWriterTest {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 235 || p.jkind_ > 235 {
+	if p.jkind_ < 247 || p.jkind_ > 247 {
 		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.io.WKBWriterTest"))
 	}
 	return (*Io_WKBWriterTest)(unsafe.Pointer(p))
 }
 func Io_WKBWriterTest_new(name *java.String) *Io_WKBWriterTest {
 	this := &Io_WKBWriterTest{}
-	this.jkind_ = 235
+	this.jkind_ = 247
 	this.JSetSelf(this)
 	this.Io_WKBWriterTest_init(name)
 	return this
@@ -73,48 +73,51 @@ func (this *Io_WKBWriterTest) TestSRID() {
 	junit.TestCase_assertEquals_int_int(int32(1234), p2.GetSRID())
 }
 func (this *Io_WKBWriterTest) TestPointEmpty2D() {
-	this.CheckWKB_String_int_String(jlit_566, int32(2), jlit_2167)
+	this.CheckWKB_String_int_String(jlit_580, int32(2), jlit_2458)
 }
 func (this *Io_WKBWriterTest) TestPointEmpty3D() {
-	this.CheckWKB_String_int_String(jlit_566, int32(3), jlit_2168)
+	this.CheckWKB_String_int_String(jlit_580, int32(3), jlit_2459)
 }
 func (this *Io_WKBWriterTest) TestPolygonEmpty2DSRID() {
-	this.CheckWKB_String_int_int_int_String(jlit_534, int32(2), int32(2), int32(4326), jlit_2169)
+	this.CheckWKB_String_int_int_int_String(jlit_548, int32(2), int32(2), int32(4326), jlit_2460)
 }
 func (this *Io_WKBWriterTest) TestPolygonEmpty2D() {
-	this.CheckWKB_String_int_String(jlit_534, int32(2), jlit_2170)
+	this.CheckWKB_String_int_String(jlit_548, int32(2), jlit_2461)
 }
 func (this *Io_WKBWriterTest) TestPolygonEmpty3D() {
-	this.CheckWKB_String_int_String(jlit_534, int32(3), jlit_2171)
+	this.CheckWKB_String_int_String(jlit_548, int32(3), jlit_2462)
 }
 func (this *Io_WKBWriterTest) TestMultiPolygonEmpty2D() {
-	this.CheckWKB_String_int_String(jlit_886, int32(2), jlit_2172)
+	this.CheckWKB_String_int_String(jlit_1052, int32(2), jlit_2463)
 }
 func (this *Io_WKBWriterTest) TestMultiPolygonEmpty3D() {
-	this.CheckWKB_String_int_String(jlit_886, int32(3), jlit_2173)
+	this.CheckWKB_String_int_String(jlit_1052, int32(3), jlit_2464)
 }
 func (this *Io_WKBWriterTest) TestMultiPolygonEmpty2DSRID() {
-	this.CheckWKB_String_int_int_int_String(jlit_886, int32(2), int32(2), int32(4326), jlit_2174)
+	this.CheckWKB_String_int_int_int_String(jlit_1052, int32(2), int32(2), int32(4326), jlit_2465)
 }
 func (this *Io_WKBWriterTest) TestMultiPolygon() {
-	this.CheckWKB_String_int_int_int_String(jlit_2092, int32(2), int32(2), int32(4326), jlit_2094)
+	this.CheckWKB_String_int_int_int_String(jlit_2380, int32(2), int32(2), int32(4326), jlit_2382)
 }
 func (this *Io_WKBWriterTest) TestGeometryCollection() {
-	this.CheckWKB_String_int_int_int_String(jlit_2095, int32(2), int32(2), int32(4326), jlit_2097)
+	this.CheckWKB_String_int_int_int_String(jlit_2383, int32(2), int32(2), int32(4326), jlit_2385)
+}
+func (this *Io_WKBWriterTest) TestWkbLineStringM() {
+	this.CheckWKB_String_int_int_int_String(jlit_2466, int32(4), int32(2), int32(-1), jlit_2467)
 }
 func (this *Io_WKBWriterTest) TestWkbLineStringZM() {
 	var lineZM *Geom_LineString = Geom_GeometryFactory_new().CreateLineString_CoordinateArr([]*Geom_Coordinate{(*Geom_Coordinate)(unsafe.Pointer(Geom_CoordinateXYZM_new_double_double_double_double(float64(int32(1)), float64(int32(2)), float64(int32(3)), float64(int32(4))))), (*Geom_Coordinate)(unsafe.Pointer(Geom_CoordinateXYZM_new_double_double_double_double(float64(int32(5)), float64(int32(6)), float64(int32(7)), float64(int32(8)))))})
 	var write []int8 = Io_WKBWriter_new_int(int32(4)).Write_Geometry((*Geom_Geometry)(unsafe.Pointer(lineZM)))
-	var deserialisiert *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(Io_WKBReader_new().Read_byteArr(write))))
-	junit.TestCase_assertEquals_Object_Object(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(lineZM))), Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(deserialisiert))))
-	junit.TestCase_assertEquals_Object_Object(any(float64(1.0)), any(float64(lineZM.GetPointN_int(int32(0)).GetCoordinate_impl().GetX())))
-	junit.TestCase_assertEquals_Object_Object(any(float64(2.0)), any(float64(lineZM.GetPointN_int(int32(0)).GetCoordinate_impl().GetY())))
-	junit.TestCase_assertEquals_Object_Object(any(float64(3.0)), any(float64(lineZM.GetPointN_int(int32(0)).GetCoordinate_impl().GetZ())))
-	junit.TestCase_assertEquals_Object_Object(any(float64(4.0)), any(float64(lineZM.GetPointN_int(int32(0)).GetCoordinate_impl().GetM())))
-	junit.TestCase_assertEquals_Object_Object(any(float64(5.0)), any(float64(lineZM.GetPointN_int(int32(1)).GetCoordinate_impl().GetX())))
-	junit.TestCase_assertEquals_Object_Object(any(float64(6.0)), any(float64(lineZM.GetPointN_int(int32(1)).GetCoordinate_impl().GetY())))
-	junit.TestCase_assertEquals_Object_Object(any(float64(7.0)), any(float64(lineZM.GetPointN_int(int32(1)).GetCoordinate_impl().GetZ())))
-	junit.TestCase_assertEquals_Object_Object(any(float64(8.0)), any(float64(lineZM.GetPointN_int(int32(1)).GetCoordinate_impl().GetM())))
+	var lineZMRead *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(Io_WKBReader_new().Read_byteArr(write))))
+	junit.TestCase_assertEquals_Object_Object(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(lineZM))), Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(lineZMRead))))
+	junit.TestCase_assertEquals_Object_Object(any(float64(1.0)), any(float64(lineZMRead.GetPointN_int(int32(0)).GetCoordinate_impl().GetX())))
+	junit.TestCase_assertEquals_Object_Object(any(float64(2.0)), any(float64(lineZMRead.GetPointN_int(int32(0)).GetCoordinate_impl().GetY())))
+	junit.TestCase_assertEquals_Object_Object(any(float64(3.0)), any(float64(lineZMRead.GetPointN_int(int32(0)).GetCoordinate_impl().GetZ())))
+	junit.TestCase_assertEquals_Object_Object(any(float64(4.0)), any(float64(lineZMRead.GetPointN_int(int32(0)).GetCoordinate_impl().GetM())))
+	junit.TestCase_assertEquals_Object_Object(any(float64(5.0)), any(float64(lineZMRead.GetPointN_int(int32(1)).GetCoordinate_impl().GetX())))
+	junit.TestCase_assertEquals_Object_Object(any(float64(6.0)), any(float64(lineZMRead.GetPointN_int(int32(1)).GetCoordinate_impl().GetY())))
+	junit.TestCase_assertEquals_Object_Object(any(float64(7.0)), any(float64(lineZMRead.GetPointN_int(int32(1)).GetCoordinate_impl().GetZ())))
+	junit.TestCase_assertEquals_Object_Object(any(float64(8.0)), any(float64(lineZMRead.GetPointN_int(int32(1)).GetCoordinate_impl().GetM())))
 }
 func (this *Io_WKBWriterTest) CheckWKB_String_int_String(wkt *java.String, dimension int32, expectedWKBHex *java.String) {
 	this.CheckWKB_String_int_int_int_String(wkt, dimension, int32(2), int32(-1), expectedWKBHex)
@@ -133,7 +136,7 @@ func (this *Io_WKBWriterTest) CheckWKB_String_int_int_int_String(wkt *java.Strin
 }
 func TestIo_WKBWriterTest_testGeometryCollection(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKBWriterTest_new(jlit_1429)
+		tc := Io_WKBWriterTest_new(jlit_1680)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestGeometryCollection()
@@ -141,7 +144,7 @@ func TestIo_WKBWriterTest_testGeometryCollection(t *testing.T) {
 }
 func TestIo_WKBWriterTest_testMultiPolygon(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKBWriterTest_new(jlit_1225)
+		tc := Io_WKBWriterTest_new(jlit_1461)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMultiPolygon()
@@ -149,7 +152,7 @@ func TestIo_WKBWriterTest_testMultiPolygon(t *testing.T) {
 }
 func TestIo_WKBWriterTest_testMultiPolygonEmpty2D(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKBWriterTest_new(jlit_2175)
+		tc := Io_WKBWriterTest_new(jlit_2468)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMultiPolygonEmpty2D()
@@ -157,7 +160,7 @@ func TestIo_WKBWriterTest_testMultiPolygonEmpty2D(t *testing.T) {
 }
 func TestIo_WKBWriterTest_testMultiPolygonEmpty2DSRID(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKBWriterTest_new(jlit_2176)
+		tc := Io_WKBWriterTest_new(jlit_2469)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMultiPolygonEmpty2DSRID()
@@ -165,7 +168,7 @@ func TestIo_WKBWriterTest_testMultiPolygonEmpty2DSRID(t *testing.T) {
 }
 func TestIo_WKBWriterTest_testMultiPolygonEmpty3D(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKBWriterTest_new(jlit_2177)
+		tc := Io_WKBWriterTest_new(jlit_2470)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMultiPolygonEmpty3D()
@@ -173,7 +176,7 @@ func TestIo_WKBWriterTest_testMultiPolygonEmpty3D(t *testing.T) {
 }
 func TestIo_WKBWriterTest_testPointEmpty2D(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKBWriterTest_new(jlit_2178)
+		tc := Io_WKBWriterTest_new(jlit_2471)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPointEmpty2D()
@@ -181,7 +184,7 @@ func TestIo_WKBWriterTest_testPointEmpty2D(t *testing.T) {
 }
 func TestIo_WKBWriterTest_testPointEmpty3D(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKBWriterTest_new(jlit_2179)
+		tc := Io_WKBWriterTest_new(jlit_2472)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPointEmpty3D()
@@ -189,7 +192,7 @@ func TestIo_WKBWriterTest_testPointEmpty3D(t *testing.T) {
 }
 func TestIo_WKBWriterTest_testPolygonEmpty2D(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKBWriterTest_new(jlit_2180)
+		tc := Io_WKBWriterTest_new(jlit_2473)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonEmpty2D()
@@ -197,7 +200,7 @@ func TestIo_WKBWriterTest_testPolygonEmpty2D(t *testing.T) {
 }
 func TestIo_WKBWriterTest_testPolygonEmpty2DSRID(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKBWriterTest_new(jlit_2181)
+		tc := Io_WKBWriterTest_new(jlit_2474)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonEmpty2DSRID()
@@ -205,7 +208,7 @@ func TestIo_WKBWriterTest_testPolygonEmpty2DSRID(t *testing.T) {
 }
 func TestIo_WKBWriterTest_testPolygonEmpty3D(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKBWriterTest_new(jlit_2182)
+		tc := Io_WKBWriterTest_new(jlit_2475)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonEmpty3D()
@@ -213,15 +216,23 @@ func TestIo_WKBWriterTest_testPolygonEmpty3D(t *testing.T) {
 }
 func TestIo_WKBWriterTest_testSRID(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKBWriterTest_new(jlit_2183)
+		tc := Io_WKBWriterTest_new(jlit_2476)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestSRID()
 	})
 }
+func TestIo_WKBWriterTest_testWkbLineStringM(t *testing.T) {
+	junit.Run(t, func() {
+		tc := Io_WKBWriterTest_new(jlit_2477)
+		tc.SetUp_impl()
+		defer tc.TearDown()
+		tc.TestWkbLineStringM()
+	})
+}
 func TestIo_WKBWriterTest_testWkbLineStringZM(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKBWriterTest_new(jlit_2184)
+		tc := Io_WKBWriterTest_new(jlit_2478)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestWkbLineStringZM()

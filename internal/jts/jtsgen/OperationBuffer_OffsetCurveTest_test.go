@@ -40,13 +40,13 @@ func OperationBuffer_OffsetCurveTest_isInstance(o any) bool {
 	return ok
 }
 func OperationBuffer_OffsetCurveTest_isKind(p *Testjts_GeometryTestCase) bool {
-	return p != nil && p.jkind_ >= 247 && p.jkind_ <= 247
+	return p != nil && p.jkind_ >= 259 && p.jkind_ <= 259
 }
 func OperationBuffer_OffsetCurveTest_downcast(p *Testjts_GeometryTestCase) *OperationBuffer_OffsetCurveTest {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 247 || p.jkind_ > 247 {
+	if p.jkind_ < 259 || p.jkind_ > 259 {
 		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.buffer.OffsetCurveTest"))
 	}
 	return (*OperationBuffer_OffsetCurveTest)(unsafe.Pointer(p))
@@ -56,7 +56,7 @@ const OperationBuffer_OffsetCurveTest_EQUALS_TOL float64 = float64(0.05)
 
 func OperationBuffer_OffsetCurveTest_new(name *java.String) *OperationBuffer_OffsetCurveTest {
 	this := &OperationBuffer_OffsetCurveTest{}
-	this.jkind_ = 247
+	this.jkind_ = 259
 	this.JSetSelf(this)
 	this.OperationBuffer_OffsetCurveTest_init(name)
 	return this
@@ -65,141 +65,151 @@ func (this *OperationBuffer_OffsetCurveTest) OperationBuffer_OffsetCurveTest_ini
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *OperationBuffer_OffsetCurveTest) TestPoint() {
-	this.checkOffsetCurve_String_double_String(jlit_471, float64(int32(1)), jlit_1038)
+	this.checkOffsetCurve_String_double_String(jlit_482, float64(int32(1)), jlit_896)
 }
 func (this *OperationBuffer_OffsetCurveTest) TestEmpty() {
-	this.checkOffsetCurve_String_double_String(jlit_1038, float64(int32(1)), jlit_1038)
+	this.checkOffsetCurve_String_double_String(jlit_896, float64(int32(1)), jlit_896)
 }
 func (this *OperationBuffer_OffsetCurveTest) TestZeroLenLine() {
-	this.checkOffsetCurve_String_double_String(jlit_535, float64(int32(1)), jlit_1038)
+	this.checkOffsetCurve_String_double_String(jlit_549, float64(int32(1)), jlit_896)
 }
 func (this *OperationBuffer_OffsetCurveTest) TestZeroOffsetLine() {
-	this.checkOffsetCurve_String_double_String(jlit_2966, float64(int32(0)), jlit_2966)
+	this.checkOffsetCurve_String_double_String(jlit_3340, float64(int32(0)), jlit_3340)
 }
 func (this *OperationBuffer_OffsetCurveTest) TestZeroOffsetPolygon() {
-	this.checkOffsetCurve_String_double_String(jlit_1194, float64(int32(0)), jlit_2967)
+	this.checkOffsetCurve_String_double_String(jlit_1431, float64(int32(0)), jlit_3341)
 }
 func (this *OperationBuffer_OffsetCurveTest) TestRepeatedPoint() {
-	this.checkOffsetCurve_String_double_String(jlit_2968, float64(int32(1)), jlit_2969)
+	this.checkOffsetCurve_String_double_String(jlit_3342, float64(int32(1)), jlit_3343)
 }
 func (this *OperationBuffer_OffsetCurveTest) TestSegment1Short() {
-	this.checkOffsetCurve_String_double_String_double(jlit_2970, float64(int32(1)), jlit_2971, float64(1.0e-8))
+	this.checkOffsetCurve_String_double_String_double(jlit_3344, float64(int32(1)), jlit_3345, float64(1.0e-8))
 }
 func (this *OperationBuffer_OffsetCurveTest) TestSegment1() {
-	this.checkOffsetCurve_String_double_String(jlit_2972, float64(int32(1)), jlit_2973)
+	this.checkOffsetCurve_String_double_String(jlit_3346, float64(int32(1)), jlit_3347)
 }
 func (this *OperationBuffer_OffsetCurveTest) TestSegment1Neg() {
-	this.checkOffsetCurve_String_double_String(jlit_2972, float64(int32(-1)), jlit_2974)
+	this.checkOffsetCurve_String_double_String(jlit_3346, float64(int32(-1)), jlit_3348)
 }
 func (this *OperationBuffer_OffsetCurveTest) TestSegments2() {
-	this.checkOffsetCurve_String_double_String(jlit_2975, float64(int32(1)), jlit_2976)
+	this.checkOffsetCurve_String_double_String(jlit_3349, float64(int32(1)), jlit_3350)
 }
 func (this *OperationBuffer_OffsetCurveTest) TestSegments3() {
-	this.checkOffsetCurve_String_double_String(jlit_2977, float64(int32(1)), jlit_2978)
+	this.checkOffsetCurve_String_double_String(jlit_3351, float64(int32(1)), jlit_3352)
 }
 func (this *OperationBuffer_OffsetCurveTest) TestRightAngle() {
-	this.checkOffsetCurve_String_double_String(jlit_2979, float64(int32(1)), jlit_2980)
+	this.checkOffsetCurve_String_double_String(jlit_3353, float64(int32(1)), jlit_3354)
 }
 func (this *OperationBuffer_OffsetCurveTest) TestZigzagOneEndCurved4() {
-	this.checkOffsetCurve_String_double_String(jlit_2981, float64(int32(4)), jlit_2982)
+	this.checkOffsetCurve_String_double_String(jlit_3355, float64(int32(4)), jlit_3356)
 }
 func (this *OperationBuffer_OffsetCurveTest) TestZigzagOneEndCurved1() {
-	this.checkOffsetCurve_String_double_String(jlit_2981, float64(int32(1)), jlit_2983)
+	this.checkOffsetCurve_String_double_String(jlit_3355, float64(int32(1)), jlit_3357)
 }
 func (this *OperationBuffer_OffsetCurveTest) TestAsymmetricU() {
-	var wkt *java.String = jlit_2984
-	this.checkOffsetCurve_String_double_String(wkt, float64(int32(1)), jlit_2985)
-	this.checkOffsetCurve_String_double_String(wkt, float64(int32(-1)), jlit_2986)
+	var wkt *java.String = jlit_3358
+	this.checkOffsetCurve_String_double_String(wkt, float64(int32(1)), jlit_3359)
+	this.checkOffsetCurve_String_double_String(wkt, float64(int32(-1)), jlit_3360)
 }
 func (this *OperationBuffer_OffsetCurveTest) TestSymmetricU() {
-	var wkt *java.String = jlit_2987
-	this.checkOffsetCurve_String_double_String(wkt, float64(int32(1)), jlit_1038)
-	this.checkOffsetCurve_String_double_String(wkt, float64(int32(-1)), jlit_2988)
+	var wkt *java.String = jlit_3361
+	this.checkOffsetCurve_String_double_String(wkt, float64(int32(1)), jlit_896)
+	this.checkOffsetCurve_String_double_String(wkt, float64(int32(-1)), jlit_3362)
 }
 func (this *OperationBuffer_OffsetCurveTest) TestEmptyResult() {
-	this.checkOffsetCurve_String_double_String(jlit_2989, float64(int32(-4)), jlit_1038)
+	this.checkOffsetCurve_String_double_String(jlit_3363, float64(int32(-4)), jlit_896)
 }
 func (this *OperationBuffer_OffsetCurveTest) TestSelfCross() {
-	this.checkOffsetCurve_String_double_String(jlit_2990, float64(int32(10)), jlit_2991)
+	this.checkOffsetCurve_String_double_String(jlit_3364, float64(int32(10)), jlit_3365)
 }
 func (this *OperationBuffer_OffsetCurveTest) TestSelfCrossNeg() {
-	this.checkOffsetCurve_String_double_String(jlit_2990, float64(int32(-10)), jlit_2992)
+	this.checkOffsetCurve_String_double_String(jlit_3364, float64(int32(-10)), jlit_3366)
 }
 func (this *OperationBuffer_OffsetCurveTest) TestSelfCrossCWNeg() {
-	this.checkOffsetCurve_String_double_String(jlit_2993, float64(int32(-10)), jlit_2994)
+	this.checkOffsetCurve_String_double_String(jlit_3367, float64(int32(-10)), jlit_3368)
 }
 func (this *OperationBuffer_OffsetCurveTest) TestSelfCrossDartInside() {
-	this.checkOffsetCurve_String_double_String(jlit_2995, float64(int32(10)), jlit_2996)
+	this.checkOffsetCurve_String_double_String(jlit_3369, float64(int32(10)), jlit_3370)
 }
 func (this *OperationBuffer_OffsetCurveTest) TestSelfCrossDartOutside() {
-	this.checkOffsetCurve_String_double_String(jlit_2995, float64(int32(-10)), jlit_2997)
+	this.checkOffsetCurve_String_double_String(jlit_3369, float64(int32(-10)), jlit_3371)
 }
 func (this *OperationBuffer_OffsetCurveTest) TestSelfCrossDart2Inside() {
-	this.checkOffsetCurve_String_double_String(jlit_2998, float64(int32(10)), jlit_2999)
+	this.checkOffsetCurve_String_double_String(jlit_3372, float64(int32(10)), jlit_3373)
 }
 func (this *OperationBuffer_OffsetCurveTest) TestRing() {
-	this.checkOffsetCurve_String_double_String(jlit_3000, float64(int32(-10)), jlit_3001)
+	this.checkOffsetCurve_String_double_String(jlit_3374, float64(int32(-10)), jlit_3375)
 }
 func (this *OperationBuffer_OffsetCurveTest) TestClosedCurve() {
-	this.checkOffsetCurve_String_double_String(jlit_3002, float64(int32(10)), jlit_3003)
+	this.checkOffsetCurve_String_double_String(jlit_3376, float64(int32(10)), jlit_3377)
 }
 func (this *OperationBuffer_OffsetCurveTest) TestOverlapTriangleInside() {
-	this.checkOffsetCurve_String_double_String(jlit_3004, float64(int32(10)), jlit_3005)
+	this.checkOffsetCurve_String_double_String(jlit_3378, float64(int32(10)), jlit_3379)
 }
 func (this *OperationBuffer_OffsetCurveTest) TestOverlapTriangleOutside() {
-	this.checkOffsetCurve_String_double_String(jlit_3004, float64(int32(-10)), jlit_3006)
+	this.checkOffsetCurve_String_double_String(jlit_3378, float64(int32(-10)), jlit_3380)
 }
 func (this *OperationBuffer_OffsetCurveTest) TestMultiPoint() {
-	this.checkOffsetCurve_String_double_String(jlit_1827, float64(int32(1)), jlit_1038)
+	this.checkOffsetCurve_String_double_String(jlit_2108, float64(int32(1)), jlit_896)
 }
 func (this *OperationBuffer_OffsetCurveTest) TestMultiLine() {
-	this.checkOffsetCurve_String_double_String(jlit_3007, float64(int32(10)), jlit_3008)
+	this.checkOffsetCurve_String_double_String(jlit_3381, float64(int32(10)), jlit_3382)
 }
 func (this *OperationBuffer_OffsetCurveTest) TestMixedWithPoint() {
-	this.checkOffsetCurve_String_double_String(jlit_3009, float64(int32(10)), jlit_3010)
+	this.checkOffsetCurve_String_double_String(jlit_3383, float64(int32(10)), jlit_3384)
 }
 func (this *OperationBuffer_OffsetCurveTest) TestPolygon() {
-	this.checkOffsetCurve_String_double_String(jlit_3011, float64(int32(10)), jlit_3012)
-	this.checkOffsetCurve_String_double_String(jlit_3011, float64(int32(-10)), jlit_3013)
+	this.checkOffsetCurve_String_double_String(jlit_3385, float64(int32(10)), jlit_3386)
+	this.checkOffsetCurve_String_double_String(jlit_3385, float64(int32(-10)), jlit_3387)
 }
 func (this *OperationBuffer_OffsetCurveTest) TestPolygonWithHole() {
-	this.checkOffsetCurve_String_double_String(jlit_3014, float64(int32(10)), jlit_3015)
-	this.checkOffsetCurve_String_double_String(jlit_3014, float64(int32(-10)), jlit_1038)
+	this.checkOffsetCurve_String_double_String(jlit_3388, float64(int32(10)), jlit_3389)
+	this.checkOffsetCurve_String_double_String(jlit_3388, float64(int32(-10)), jlit_896)
 }
 func (this *OperationBuffer_OffsetCurveTest) TestJoined() {
-	var input *java.String = jlit_3016
-	this.checkOffsetCurveJoined_String_double_String(input, float64(int32(10)), jlit_3017)
-	this.checkOffsetCurveJoined_String_double_String(input, float64(int32(-10)), jlit_3018)
+	var input *java.String = jlit_3390
+	this.checkOffsetCurveJoined_String_double_String(input, float64(int32(10)), jlit_3391)
+	this.checkOffsetCurveJoined_String_double_String(input, float64(int32(-10)), jlit_3392)
 }
 func (this *OperationBuffer_OffsetCurveTest) TestInfiniteLoop() {
-	this.checkOffsetCurve_String_double_String(jlit_3019, float64(int32(4)), nil)
+	this.checkOffsetCurve_String_double_String(jlit_3393, float64(int32(4)), nil)
 }
 func (this *OperationBuffer_OffsetCurveTest) TestOffsetError() {
-	this.checkOffsetCurve_String_double_String(jlit_3020, float64(int32(3)), jlit_3021)
+	this.checkOffsetCurve_String_double_String(jlit_3394, float64(int32(3)), jlit_3395)
 }
 func (this *OperationBuffer_OffsetCurveTest) TestQuadSegs() {
-	this.checkOffsetCurve_String_double_int_int_double_String(jlit_3022, float64(int32(10)), int32(10), int32(-1), float64(int32(-1)), jlit_3023)
+	this.checkOffsetCurve_String_double_int_int_double_String(jlit_3396, float64(int32(10)), int32(10), int32(-1), float64(int32(-1)), jlit_3397)
 }
 func (this *OperationBuffer_OffsetCurveTest) TestJoinBevel() {
-	this.checkOffsetCurve_String_double_int_int_double_String(jlit_3022, float64(int32(10)), int32(-1), int32(3), float64(int32(-1)), jlit_3024)
+	this.checkOffsetCurve_String_double_int_int_double_String(jlit_3396, float64(int32(10)), int32(-1), int32(3), float64(int32(-1)), jlit_3398)
 }
 func (this *OperationBuffer_OffsetCurveTest) TestJoinMitre() {
-	this.checkOffsetCurve_String_double_int_int_double_String(jlit_3022, float64(int32(10)), int32(-1), int32(2), float64(int32(-1)), jlit_3025)
+	this.checkOffsetCurve_String_double_int_int_double_String(jlit_3396, float64(int32(10)), int32(-1), int32(2), float64(int32(-1)), jlit_3399)
 }
 func (this *OperationBuffer_OffsetCurveTest) TestMinQuadrantSegments() {
-	this.checkOffsetCurve_String_double_int_int_double_String(jlit_3026, float64(int32(-11)), int32(0), int32(2), float64(int32(-1)), jlit_3027)
+	this.checkOffsetCurve_String_double_int_int_double_String(jlit_3400, float64(int32(-11)), int32(0), int32(2), float64(int32(-1)), jlit_3401)
 }
 func (this *OperationBuffer_OffsetCurveTest) TestMinQuadrantSegments_QGIS() {
-	this.checkOffsetCurve_String_double_int_int_double_String(jlit_3028, float64(int32(133)), int32(0), int32(2), float64(int32(-1)), jlit_3029)
+	this.checkOffsetCurve_String_double_int_int_double_String(jlit_3402, float64(int32(133)), int32(0), int32(2), float64(int32(-1)), jlit_3403)
 }
-func (this *OperationBuffer_OffsetCurveTest) TestMitreJoinError() {
-	this.checkOffsetCurve_String_double_int_int_double_String(jlit_3030, float64(-0.045), int32(0), int32(2), float64(int32(-1)), jlit_3031)
+func (this *OperationBuffer_OffsetCurveTest) TestJoinMitreError() {
+	this.checkOffsetCurve_String_double_int_int_double_String(jlit_3404, float64(-0.045), int32(0), int32(2), float64(int32(-1)), jlit_3405)
 }
-func (this *OperationBuffer_OffsetCurveTest) TestMitreJoinErrorSimple() {
-	this.checkOffsetCurve_String_double_int_int_double_String(jlit_3032, float64(-0.045), int32(0), int32(2), float64(int32(-1)), jlit_3033)
+func (this *OperationBuffer_OffsetCurveTest) TestJoinMitreErrorSimple() {
+	this.checkOffsetCurve_String_double_int_int_double_String(jlit_3406, float64(-0.045), int32(0), int32(2), float64(int32(-1)), jlit_3407)
 }
-func (this *OperationBuffer_OffsetCurveTest) TestMitreJoinSingleLine() {
-	this.checkOffsetCurve_String_double_int_int_double_String(jlit_3034, float64(-0.002), int32(0), int32(2), float64(int32(-1)), jlit_3035)
+func (this *OperationBuffer_OffsetCurveTest) TestJoinMitreSingleLine() {
+	this.checkOffsetCurve_String_double_int_int_double_String(jlit_3408, float64(-0.002), int32(0), int32(2), float64(int32(-1)), jlit_3409)
+}
+func (this *OperationBuffer_OffsetCurveTest) TestJoinMitreNegDistance() {
+	this.checkOffsetCurve_String_double_int_int_double_String(jlit_3410, float64(int32(-1)), int32(0), int32(2), float64(int32(5)), jlit_3411)
+}
+func (this *OperationBuffer_OffsetCurveTest) TestPolygonJoinMitre() {
+	this.checkOffsetCurve_String_double_int_int_double_String_double(jlit_3412, float64(int32(1)), int32(0), int32(2), float64(int32(5)), jlit_3413, float64(1.0e-4))
+	this.checkOffsetCurve_String_double_int_int_double_String_double(jlit_3412, float64(int32(-1)), int32(0), int32(2), float64(int32(5)), jlit_3414, float64(1.0e-4))
+}
+func (this *OperationBuffer_OffsetCurveTest) TestSimplifyFactor() {
+	this.checkOffsetCurveSimplify_String_double_double_String_double(jlit_3415, float64(int32(-70)), float64(1.0e-4), jlit_3416, float64(1.0e-5))
 }
 func (this *OperationBuffer_OffsetCurveTest) checkOffsetCurve_String_double_String(wkt *java.String, distance float64, wktExpected *java.String) {
 	this.checkOffsetCurve_String_double_String_double(wkt, distance, wktExpected, float64(0.05))
@@ -234,9 +244,18 @@ func (this *OperationBuffer_OffsetCurveTest) checkOffsetCurve_String_double_int_
 	var expected *Geom_Geometry = this.Read_String(wktExpected)
 	this.CheckEqual_Geometry_Geometry_double(expected, result, tolerance)
 }
+func (this *OperationBuffer_OffsetCurveTest) checkOffsetCurveSimplify_String_double_double_String_double(wkt *java.String, distance float64, simplifyFactor float64, wktExpected *java.String, tolerance float64) {
+	var geom *Geom_Geometry = this.Read_String(wkt)
+	var params *OperationBuffer_BufferParameters = OperationBuffer_BufferParameters_new()
+	params.SetSimplifyFactor_double(simplifyFactor)
+	var oc *OperationBuffer_OffsetCurve = OperationBuffer_OffsetCurve_new_Geometry_double_BufferParameters(geom, distance, params)
+	var result *Geom_Geometry = oc.GetCurve()
+	var expected *Geom_Geometry = this.Read_String(wktExpected)
+	this.CheckEqual_Geometry_Geometry_double(expected, result, tolerance)
+}
 func TestOperationBuffer_OffsetCurveTest_testAsymmetricU(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_OffsetCurveTest_new(jlit_3036)
+		tc := OperationBuffer_OffsetCurveTest_new(jlit_3417)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestAsymmetricU()
@@ -244,7 +263,7 @@ func TestOperationBuffer_OffsetCurveTest_testAsymmetricU(t *testing.T) {
 }
 func TestOperationBuffer_OffsetCurveTest_testClosedCurve(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_OffsetCurveTest_new(jlit_3037)
+		tc := OperationBuffer_OffsetCurveTest_new(jlit_3418)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestClosedCurve()
@@ -252,7 +271,7 @@ func TestOperationBuffer_OffsetCurveTest_testClosedCurve(t *testing.T) {
 }
 func TestOperationBuffer_OffsetCurveTest_testEmpty(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_OffsetCurveTest_new(jlit_557)
+		tc := OperationBuffer_OffsetCurveTest_new(jlit_571)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestEmpty()
@@ -260,7 +279,7 @@ func TestOperationBuffer_OffsetCurveTest_testEmpty(t *testing.T) {
 }
 func TestOperationBuffer_OffsetCurveTest_testEmptyResult(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_OffsetCurveTest_new(jlit_3038)
+		tc := OperationBuffer_OffsetCurveTest_new(jlit_3419)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestEmptyResult()
@@ -268,7 +287,7 @@ func TestOperationBuffer_OffsetCurveTest_testEmptyResult(t *testing.T) {
 }
 func TestOperationBuffer_OffsetCurveTest_testInfiniteLoop(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_OffsetCurveTest_new(jlit_3039)
+		tc := OperationBuffer_OffsetCurveTest_new(jlit_3420)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestInfiniteLoop()
@@ -276,7 +295,7 @@ func TestOperationBuffer_OffsetCurveTest_testInfiniteLoop(t *testing.T) {
 }
 func TestOperationBuffer_OffsetCurveTest_testJoinBevel(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_OffsetCurveTest_new(jlit_3040)
+		tc := OperationBuffer_OffsetCurveTest_new(jlit_3421)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestJoinBevel()
@@ -284,15 +303,47 @@ func TestOperationBuffer_OffsetCurveTest_testJoinBevel(t *testing.T) {
 }
 func TestOperationBuffer_OffsetCurveTest_testJoinMitre(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_OffsetCurveTest_new(jlit_3041)
+		tc := OperationBuffer_OffsetCurveTest_new(jlit_3422)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestJoinMitre()
 	})
 }
+func TestOperationBuffer_OffsetCurveTest_testJoinMitreError(t *testing.T) {
+	junit.Run(t, func() {
+		tc := OperationBuffer_OffsetCurveTest_new(jlit_3423)
+		tc.SetUp_impl()
+		defer tc.TearDown()
+		tc.TestJoinMitreError()
+	})
+}
+func TestOperationBuffer_OffsetCurveTest_testJoinMitreErrorSimple(t *testing.T) {
+	junit.Run(t, func() {
+		tc := OperationBuffer_OffsetCurveTest_new(jlit_3424)
+		tc.SetUp_impl()
+		defer tc.TearDown()
+		tc.TestJoinMitreErrorSimple()
+	})
+}
+func TestOperationBuffer_OffsetCurveTest_testJoinMitreNegDistance(t *testing.T) {
+	junit.Run(t, func() {
+		tc := OperationBuffer_OffsetCurveTest_new(jlit_3425)
+		tc.SetUp_impl()
+		defer tc.TearDown()
+		tc.TestJoinMitreNegDistance()
+	})
+}
+func TestOperationBuffer_OffsetCurveTest_testJoinMitreSingleLine(t *testing.T) {
+	junit.Run(t, func() {
+		tc := OperationBuffer_OffsetCurveTest_new(jlit_3426)
+		tc.SetUp_impl()
+		defer tc.TearDown()
+		tc.TestJoinMitreSingleLine()
+	})
+}
 func TestOperationBuffer_OffsetCurveTest_testJoined(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_OffsetCurveTest_new(jlit_3042)
+		tc := OperationBuffer_OffsetCurveTest_new(jlit_3427)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestJoined()
@@ -300,7 +351,7 @@ func TestOperationBuffer_OffsetCurveTest_testJoined(t *testing.T) {
 }
 func TestOperationBuffer_OffsetCurveTest_testMinQuadrantSegments(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_OffsetCurveTest_new(jlit_3043)
+		tc := OperationBuffer_OffsetCurveTest_new(jlit_3428)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMinQuadrantSegments()
@@ -308,39 +359,15 @@ func TestOperationBuffer_OffsetCurveTest_testMinQuadrantSegments(t *testing.T) {
 }
 func TestOperationBuffer_OffsetCurveTest_testMinQuadrantSegments_QGIS(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_OffsetCurveTest_new(jlit_3044)
+		tc := OperationBuffer_OffsetCurveTest_new(jlit_3429)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMinQuadrantSegments_QGIS()
 	})
 }
-func TestOperationBuffer_OffsetCurveTest_testMitreJoinError(t *testing.T) {
-	junit.Run(t, func() {
-		tc := OperationBuffer_OffsetCurveTest_new(jlit_3045)
-		tc.SetUp_impl()
-		defer tc.TearDown()
-		tc.TestMitreJoinError()
-	})
-}
-func TestOperationBuffer_OffsetCurveTest_testMitreJoinErrorSimple(t *testing.T) {
-	junit.Run(t, func() {
-		tc := OperationBuffer_OffsetCurveTest_new(jlit_3046)
-		tc.SetUp_impl()
-		defer tc.TearDown()
-		tc.TestMitreJoinErrorSimple()
-	})
-}
-func TestOperationBuffer_OffsetCurveTest_testMitreJoinSingleLine(t *testing.T) {
-	junit.Run(t, func() {
-		tc := OperationBuffer_OffsetCurveTest_new(jlit_3047)
-		tc.SetUp_impl()
-		defer tc.TearDown()
-		tc.TestMitreJoinSingleLine()
-	})
-}
 func TestOperationBuffer_OffsetCurveTest_testMixedWithPoint(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_OffsetCurveTest_new(jlit_3048)
+		tc := OperationBuffer_OffsetCurveTest_new(jlit_3430)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMixedWithPoint()
@@ -348,7 +375,7 @@ func TestOperationBuffer_OffsetCurveTest_testMixedWithPoint(t *testing.T) {
 }
 func TestOperationBuffer_OffsetCurveTest_testMultiLine(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_OffsetCurveTest_new(jlit_3049)
+		tc := OperationBuffer_OffsetCurveTest_new(jlit_3431)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMultiLine()
@@ -356,7 +383,7 @@ func TestOperationBuffer_OffsetCurveTest_testMultiLine(t *testing.T) {
 }
 func TestOperationBuffer_OffsetCurveTest_testMultiPoint(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_OffsetCurveTest_new(jlit_501)
+		tc := OperationBuffer_OffsetCurveTest_new(jlit_515)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMultiPoint()
@@ -364,7 +391,7 @@ func TestOperationBuffer_OffsetCurveTest_testMultiPoint(t *testing.T) {
 }
 func TestOperationBuffer_OffsetCurveTest_testOffsetError(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_OffsetCurveTest_new(jlit_3050)
+		tc := OperationBuffer_OffsetCurveTest_new(jlit_3432)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestOffsetError()
@@ -372,7 +399,7 @@ func TestOperationBuffer_OffsetCurveTest_testOffsetError(t *testing.T) {
 }
 func TestOperationBuffer_OffsetCurveTest_testOverlapTriangleInside(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_OffsetCurveTest_new(jlit_3051)
+		tc := OperationBuffer_OffsetCurveTest_new(jlit_3433)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestOverlapTriangleInside()
@@ -380,7 +407,7 @@ func TestOperationBuffer_OffsetCurveTest_testOverlapTriangleInside(t *testing.T)
 }
 func TestOperationBuffer_OffsetCurveTest_testOverlapTriangleOutside(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_OffsetCurveTest_new(jlit_3052)
+		tc := OperationBuffer_OffsetCurveTest_new(jlit_3434)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestOverlapTriangleOutside()
@@ -388,7 +415,7 @@ func TestOperationBuffer_OffsetCurveTest_testOverlapTriangleOutside(t *testing.T
 }
 func TestOperationBuffer_OffsetCurveTest_testPoint(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_OffsetCurveTest_new(jlit_591)
+		tc := OperationBuffer_OffsetCurveTest_new(jlit_605)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPoint()
@@ -396,15 +423,23 @@ func TestOperationBuffer_OffsetCurveTest_testPoint(t *testing.T) {
 }
 func TestOperationBuffer_OffsetCurveTest_testPolygon(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_OffsetCurveTest_new(jlit_684)
+		tc := OperationBuffer_OffsetCurveTest_new(jlit_719)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygon()
 	})
 }
+func TestOperationBuffer_OffsetCurveTest_testPolygonJoinMitre(t *testing.T) {
+	junit.Run(t, func() {
+		tc := OperationBuffer_OffsetCurveTest_new(jlit_3435)
+		tc.SetUp_impl()
+		defer tc.TearDown()
+		tc.TestPolygonJoinMitre()
+	})
+}
 func TestOperationBuffer_OffsetCurveTest_testPolygonWithHole(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_OffsetCurveTest_new(jlit_1815)
+		tc := OperationBuffer_OffsetCurveTest_new(jlit_2095)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonWithHole()
@@ -412,7 +447,7 @@ func TestOperationBuffer_OffsetCurveTest_testPolygonWithHole(t *testing.T) {
 }
 func TestOperationBuffer_OffsetCurveTest_testQuadSegs(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_OffsetCurveTest_new(jlit_3053)
+		tc := OperationBuffer_OffsetCurveTest_new(jlit_3436)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestQuadSegs()
@@ -420,7 +455,7 @@ func TestOperationBuffer_OffsetCurveTest_testQuadSegs(t *testing.T) {
 }
 func TestOperationBuffer_OffsetCurveTest_testRepeatedPoint(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_OffsetCurveTest_new(jlit_3054)
+		tc := OperationBuffer_OffsetCurveTest_new(jlit_3437)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestRepeatedPoint()
@@ -428,7 +463,7 @@ func TestOperationBuffer_OffsetCurveTest_testRepeatedPoint(t *testing.T) {
 }
 func TestOperationBuffer_OffsetCurveTest_testRightAngle(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_OffsetCurveTest_new(jlit_3055)
+		tc := OperationBuffer_OffsetCurveTest_new(jlit_3438)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestRightAngle()
@@ -436,7 +471,7 @@ func TestOperationBuffer_OffsetCurveTest_testRightAngle(t *testing.T) {
 }
 func TestOperationBuffer_OffsetCurveTest_testRing(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_OffsetCurveTest_new(jlit_2760)
+		tc := OperationBuffer_OffsetCurveTest_new(jlit_3094)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestRing()
@@ -444,7 +479,7 @@ func TestOperationBuffer_OffsetCurveTest_testRing(t *testing.T) {
 }
 func TestOperationBuffer_OffsetCurveTest_testSegment1(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_OffsetCurveTest_new(jlit_3056)
+		tc := OperationBuffer_OffsetCurveTest_new(jlit_3439)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestSegment1()
@@ -452,7 +487,7 @@ func TestOperationBuffer_OffsetCurveTest_testSegment1(t *testing.T) {
 }
 func TestOperationBuffer_OffsetCurveTest_testSegment1Neg(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_OffsetCurveTest_new(jlit_3057)
+		tc := OperationBuffer_OffsetCurveTest_new(jlit_3440)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestSegment1Neg()
@@ -460,7 +495,7 @@ func TestOperationBuffer_OffsetCurveTest_testSegment1Neg(t *testing.T) {
 }
 func TestOperationBuffer_OffsetCurveTest_testSegment1Short(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_OffsetCurveTest_new(jlit_3058)
+		tc := OperationBuffer_OffsetCurveTest_new(jlit_3441)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestSegment1Short()
@@ -468,7 +503,7 @@ func TestOperationBuffer_OffsetCurveTest_testSegment1Short(t *testing.T) {
 }
 func TestOperationBuffer_OffsetCurveTest_testSegments2(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_OffsetCurveTest_new(jlit_3059)
+		tc := OperationBuffer_OffsetCurveTest_new(jlit_3442)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestSegments2()
@@ -476,7 +511,7 @@ func TestOperationBuffer_OffsetCurveTest_testSegments2(t *testing.T) {
 }
 func TestOperationBuffer_OffsetCurveTest_testSegments3(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_OffsetCurveTest_new(jlit_3060)
+		tc := OperationBuffer_OffsetCurveTest_new(jlit_3443)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestSegments3()
@@ -484,7 +519,7 @@ func TestOperationBuffer_OffsetCurveTest_testSegments3(t *testing.T) {
 }
 func TestOperationBuffer_OffsetCurveTest_testSelfCross(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_OffsetCurveTest_new(jlit_3061)
+		tc := OperationBuffer_OffsetCurveTest_new(jlit_3444)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestSelfCross()
@@ -492,7 +527,7 @@ func TestOperationBuffer_OffsetCurveTest_testSelfCross(t *testing.T) {
 }
 func TestOperationBuffer_OffsetCurveTest_testSelfCrossCWNeg(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_OffsetCurveTest_new(jlit_3062)
+		tc := OperationBuffer_OffsetCurveTest_new(jlit_3445)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestSelfCrossCWNeg()
@@ -500,7 +535,7 @@ func TestOperationBuffer_OffsetCurveTest_testSelfCrossCWNeg(t *testing.T) {
 }
 func TestOperationBuffer_OffsetCurveTest_testSelfCrossDart2Inside(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_OffsetCurveTest_new(jlit_3063)
+		tc := OperationBuffer_OffsetCurveTest_new(jlit_3446)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestSelfCrossDart2Inside()
@@ -508,7 +543,7 @@ func TestOperationBuffer_OffsetCurveTest_testSelfCrossDart2Inside(t *testing.T) 
 }
 func TestOperationBuffer_OffsetCurveTest_testSelfCrossDartInside(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_OffsetCurveTest_new(jlit_3064)
+		tc := OperationBuffer_OffsetCurveTest_new(jlit_3447)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestSelfCrossDartInside()
@@ -516,7 +551,7 @@ func TestOperationBuffer_OffsetCurveTest_testSelfCrossDartInside(t *testing.T) {
 }
 func TestOperationBuffer_OffsetCurveTest_testSelfCrossDartOutside(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_OffsetCurveTest_new(jlit_3065)
+		tc := OperationBuffer_OffsetCurveTest_new(jlit_3448)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestSelfCrossDartOutside()
@@ -524,15 +559,23 @@ func TestOperationBuffer_OffsetCurveTest_testSelfCrossDartOutside(t *testing.T) 
 }
 func TestOperationBuffer_OffsetCurveTest_testSelfCrossNeg(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_OffsetCurveTest_new(jlit_3066)
+		tc := OperationBuffer_OffsetCurveTest_new(jlit_3449)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestSelfCrossNeg()
 	})
 }
+func TestOperationBuffer_OffsetCurveTest_testSimplifyFactor(t *testing.T) {
+	junit.Run(t, func() {
+		tc := OperationBuffer_OffsetCurveTest_new(jlit_3450)
+		tc.SetUp_impl()
+		defer tc.TearDown()
+		tc.TestSimplifyFactor()
+	})
+}
 func TestOperationBuffer_OffsetCurveTest_testSymmetricU(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_OffsetCurveTest_new(jlit_3067)
+		tc := OperationBuffer_OffsetCurveTest_new(jlit_3451)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestSymmetricU()
@@ -540,7 +583,7 @@ func TestOperationBuffer_OffsetCurveTest_testSymmetricU(t *testing.T) {
 }
 func TestOperationBuffer_OffsetCurveTest_testZeroLenLine(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_OffsetCurveTest_new(jlit_3068)
+		tc := OperationBuffer_OffsetCurveTest_new(jlit_3452)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestZeroLenLine()
@@ -548,7 +591,7 @@ func TestOperationBuffer_OffsetCurveTest_testZeroLenLine(t *testing.T) {
 }
 func TestOperationBuffer_OffsetCurveTest_testZeroOffsetLine(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_OffsetCurveTest_new(jlit_3069)
+		tc := OperationBuffer_OffsetCurveTest_new(jlit_3453)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestZeroOffsetLine()
@@ -556,7 +599,7 @@ func TestOperationBuffer_OffsetCurveTest_testZeroOffsetLine(t *testing.T) {
 }
 func TestOperationBuffer_OffsetCurveTest_testZeroOffsetPolygon(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_OffsetCurveTest_new(jlit_3070)
+		tc := OperationBuffer_OffsetCurveTest_new(jlit_3454)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestZeroOffsetPolygon()
@@ -564,7 +607,7 @@ func TestOperationBuffer_OffsetCurveTest_testZeroOffsetPolygon(t *testing.T) {
 }
 func TestOperationBuffer_OffsetCurveTest_testZigzagOneEndCurved1(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_OffsetCurveTest_new(jlit_3071)
+		tc := OperationBuffer_OffsetCurveTest_new(jlit_3455)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestZigzagOneEndCurved1()
@@ -572,7 +615,7 @@ func TestOperationBuffer_OffsetCurveTest_testZigzagOneEndCurved1(t *testing.T) {
 }
 func TestOperationBuffer_OffsetCurveTest_testZigzagOneEndCurved4(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_OffsetCurveTest_new(jlit_3072)
+		tc := OperationBuffer_OffsetCurveTest_new(jlit_3456)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestZigzagOneEndCurved4()

@@ -40,20 +40,20 @@ func Linearref_LocationIndexedLineTest_isInstance(o any) bool {
 	return ok
 }
 func Linearref_LocationIndexedLineTest_isKind(p *Linearref_AbstractIndexedLineTest) bool {
-	return p != nil && p.jkind_ >= 135 && p.jkind_ <= 135
+	return p != nil && p.jkind_ >= 139 && p.jkind_ <= 139
 }
 func Linearref_LocationIndexedLineTest_downcast(p *Linearref_AbstractIndexedLineTest) *Linearref_LocationIndexedLineTest {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 135 || p.jkind_ > 135 {
+	if p.jkind_ < 139 || p.jkind_ > 139 {
 		panic(java.ClassCastError(Linearref_AbstractIndexedLineTest_toAny(p), "org.locationtech.jts.linearref.LocationIndexedLineTest"))
 	}
 	return (*Linearref_LocationIndexedLineTest)(unsafe.Pointer(p))
 }
 func Linearref_LocationIndexedLineTest_new(name *java.String) *Linearref_LocationIndexedLineTest {
 	this := &Linearref_LocationIndexedLineTest{}
-	this.jkind_ = 135
+	this.jkind_ = 139
 	this.JSetSelf(this)
 	this.Linearref_LocationIndexedLineTest_init(name)
 	return this
@@ -62,10 +62,10 @@ func (this *Linearref_LocationIndexedLineTest) Linearref_LocationIndexedLineTest
 	this.Linearref_AbstractIndexedLineTest.Linearref_AbstractIndexedLineTest_init(name)
 }
 func (this *Linearref_LocationIndexedLineTest) TestMultiLineStringSimple() {
-	this.runExtractLine_String_LinearLocation_LinearLocation_String(jlit_2358, Linearref_LinearLocation_new_int_int_double(int32(0), int32(0), float64(0.5)), Linearref_LinearLocation_new_int_int_double(int32(1), int32(0), float64(0.5)), jlit_2483)
+	this.runExtractLine_String_LinearLocation_LinearLocation_String(jlit_2690, Linearref_LinearLocation_new_int_int_double(int32(0), int32(0), float64(0.5)), Linearref_LinearLocation_new_int_int_double(int32(1), int32(0), float64(0.5)), jlit_2815)
 }
 func (this *Linearref_LocationIndexedLineTest) TestMultiLineString2() {
-	this.runExtractLine_String_LinearLocation_LinearLocation_String(jlit_2358, Linearref_LinearLocation_new_int_int_double(int32(0), int32(0), float64(1.0)), Linearref_LinearLocation_new_int_int_double(int32(1), int32(0), float64(0.5)), jlit_2484)
+	this.runExtractLine_String_LinearLocation_LinearLocation_String(jlit_2690, Linearref_LinearLocation_new_int_int_double(int32(0), int32(0), float64(1.0)), Linearref_LinearLocation_new_int_int_double(int32(1), int32(0), float64(0.5)), jlit_2816)
 }
 func (this *Linearref_LocationIndexedLineTest) runExtractLine_String_LinearLocation_LinearLocation_String(wkt *java.String, start *Linearref_LinearLocation, end *Linearref_LinearLocation, expected *java.String) {
 	var geom *Geom_Geometry = this.Read_String(wkt)
@@ -112,7 +112,7 @@ func (this *Linearref_LocationIndexedLineTest) ExtractOffsetAt_Geometry_Coordina
 }
 func TestLinearref_LocationIndexedLineTest_testFirst(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Linearref_LocationIndexedLineTest_new(jlit_2159)
+		tc := Linearref_LocationIndexedLineTest_new(jlit_2450)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestFirst()
@@ -120,7 +120,7 @@ func TestLinearref_LocationIndexedLineTest_testFirst(t *testing.T) {
 }
 func TestLinearref_LocationIndexedLineTest_testIndexOfAfterBeyondEndRibbon(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Linearref_LocationIndexedLineTest_new(jlit_2422)
+		tc := Linearref_LocationIndexedLineTest_new(jlit_2754)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestIndexOfAfterBeyondEndRibbon()
@@ -128,7 +128,7 @@ func TestLinearref_LocationIndexedLineTest_testIndexOfAfterBeyondEndRibbon(t *te
 }
 func TestLinearref_LocationIndexedLineTest_testIndexOfAfterRibbon(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Linearref_LocationIndexedLineTest_new(jlit_2423)
+		tc := Linearref_LocationIndexedLineTest_new(jlit_2755)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestIndexOfAfterRibbon()
@@ -136,7 +136,7 @@ func TestLinearref_LocationIndexedLineTest_testIndexOfAfterRibbon(t *testing.T) 
 }
 func TestLinearref_LocationIndexedLineTest_testIndexOfAfterSquare(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Linearref_LocationIndexedLineTest_new(jlit_2424)
+		tc := Linearref_LocationIndexedLineTest_new(jlit_2756)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestIndexOfAfterSquare()
@@ -144,7 +144,7 @@ func TestLinearref_LocationIndexedLineTest_testIndexOfAfterSquare(t *testing.T) 
 }
 func TestLinearref_LocationIndexedLineTest_testLoopWithEndingSubLine(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Linearref_LocationIndexedLineTest_new(jlit_2425)
+		tc := Linearref_LocationIndexedLineTest_new(jlit_2757)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestLoopWithEndingSubLine()
@@ -152,7 +152,7 @@ func TestLinearref_LocationIndexedLineTest_testLoopWithEndingSubLine(t *testing.
 }
 func TestLinearref_LocationIndexedLineTest_testLoopWithIdenticalSubLine(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Linearref_LocationIndexedLineTest_new(jlit_2426)
+		tc := Linearref_LocationIndexedLineTest_new(jlit_2758)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestLoopWithIdenticalSubLine()
@@ -160,7 +160,7 @@ func TestLinearref_LocationIndexedLineTest_testLoopWithIdenticalSubLine(t *testi
 }
 func TestLinearref_LocationIndexedLineTest_testLoopWithStartSubLine(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Linearref_LocationIndexedLineTest_new(jlit_2427)
+		tc := Linearref_LocationIndexedLineTest_new(jlit_2759)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestLoopWithStartSubLine()
@@ -168,7 +168,7 @@ func TestLinearref_LocationIndexedLineTest_testLoopWithStartSubLine(t *testing.T
 }
 func TestLinearref_LocationIndexedLineTest_testML(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Linearref_LocationIndexedLineTest_new(jlit_2428)
+		tc := Linearref_LocationIndexedLineTest_new(jlit_2760)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestML()
@@ -176,7 +176,7 @@ func TestLinearref_LocationIndexedLineTest_testML(t *testing.T) {
 }
 func TestLinearref_LocationIndexedLineTest_testMultiLineString2(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Linearref_LocationIndexedLineTest_new(jlit_2485)
+		tc := Linearref_LocationIndexedLineTest_new(jlit_2817)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestMultiLineString2()
@@ -184,7 +184,7 @@ func TestLinearref_LocationIndexedLineTest_testMultiLineString2(t *testing.T) {
 }
 func TestLinearref_LocationIndexedLineTest_testMultiLineStringSimple(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Linearref_LocationIndexedLineTest_new(jlit_2486)
+		tc := Linearref_LocationIndexedLineTest_new(jlit_2818)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestMultiLineStringSimple()
@@ -192,7 +192,7 @@ func TestLinearref_LocationIndexedLineTest_testMultiLineStringSimple(t *testing.
 }
 func TestLinearref_LocationIndexedLineTest_testOffsetEndPoint(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Linearref_LocationIndexedLineTest_new(jlit_2429)
+		tc := Linearref_LocationIndexedLineTest_new(jlit_2761)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestOffsetEndPoint()
@@ -200,7 +200,7 @@ func TestLinearref_LocationIndexedLineTest_testOffsetEndPoint(t *testing.T) {
 }
 func TestLinearref_LocationIndexedLineTest_testOffsetStartPoint(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Linearref_LocationIndexedLineTest_new(jlit_2430)
+		tc := Linearref_LocationIndexedLineTest_new(jlit_2762)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestOffsetStartPoint()
@@ -208,7 +208,7 @@ func TestLinearref_LocationIndexedLineTest_testOffsetStartPoint(t *testing.T) {
 }
 func TestLinearref_LocationIndexedLineTest_testOffsetStartPointRepeatedPoint(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Linearref_LocationIndexedLineTest_new(jlit_2431)
+		tc := Linearref_LocationIndexedLineTest_new(jlit_2763)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestOffsetStartPointRepeatedPoint_impl()
@@ -216,7 +216,7 @@ func TestLinearref_LocationIndexedLineTest_testOffsetStartPointRepeatedPoint(t *
 }
 func TestLinearref_LocationIndexedLineTest_testPartOfSegmentContainingDuplicateCoords(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Linearref_LocationIndexedLineTest_new(jlit_2432)
+		tc := Linearref_LocationIndexedLineTest_new(jlit_2764)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestPartOfSegmentContainingDuplicateCoords()
@@ -224,7 +224,7 @@ func TestLinearref_LocationIndexedLineTest_testPartOfSegmentContainingDuplicateC
 }
 func TestLinearref_LocationIndexedLineTest_testPartOfSegmentContainingVertex(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Linearref_LocationIndexedLineTest_new(jlit_2433)
+		tc := Linearref_LocationIndexedLineTest_new(jlit_2765)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestPartOfSegmentContainingVertex()
@@ -232,7 +232,7 @@ func TestLinearref_LocationIndexedLineTest_testPartOfSegmentContainingVertex(t *
 }
 func TestLinearref_LocationIndexedLineTest_testPartOfSegmentNoVertex(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Linearref_LocationIndexedLineTest_new(jlit_2434)
+		tc := Linearref_LocationIndexedLineTest_new(jlit_2766)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestPartOfSegmentNoVertex()
@@ -240,7 +240,7 @@ func TestLinearref_LocationIndexedLineTest_testPartOfSegmentNoVertex(t *testing.
 }
 func TestLinearref_LocationIndexedLineTest_testZeroLenSubLineAtMidVertex(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Linearref_LocationIndexedLineTest_new(jlit_2437)
+		tc := Linearref_LocationIndexedLineTest_new(jlit_2769)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestZeroLenSubLineAtMidVertex()
@@ -248,7 +248,7 @@ func TestLinearref_LocationIndexedLineTest_testZeroLenSubLineAtMidVertex(t *test
 }
 func TestLinearref_LocationIndexedLineTest_testZeroLenSubLineAtStart(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Linearref_LocationIndexedLineTest_new(jlit_2438)
+		tc := Linearref_LocationIndexedLineTest_new(jlit_2770)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestZeroLenSubLineAtStart()

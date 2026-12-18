@@ -41,20 +41,20 @@ func AlgorithmLocate_IndexedPointInAreaLocatorTest_isInstance(o any) bool {
 	return ok
 }
 func AlgorithmLocate_IndexedPointInAreaLocatorTest_isKind(p *Testjts_GeometryTestCase) bool {
-	return p != nil && p.jkind_ >= 192 && p.jkind_ <= 192
+	return p != nil && p.jkind_ >= 199 && p.jkind_ <= 199
 }
 func AlgorithmLocate_IndexedPointInAreaLocatorTest_downcast(p *Testjts_GeometryTestCase) *AlgorithmLocate_IndexedPointInAreaLocatorTest {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 192 || p.jkind_ > 192 {
+	if p.jkind_ < 199 || p.jkind_ > 199 {
 		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.algorithm.locate.IndexedPointInAreaLocatorTest"))
 	}
 	return (*AlgorithmLocate_IndexedPointInAreaLocatorTest)(unsafe.Pointer(p))
 }
 func AlgorithmLocate_IndexedPointInAreaLocatorTest_new(name *java.String) *AlgorithmLocate_IndexedPointInAreaLocatorTest {
 	this := &AlgorithmLocate_IndexedPointInAreaLocatorTest{}
-	this.jkind_ = 192
+	this.jkind_ = 199
 	this.JSetSelf(this)
 	this.AlgorithmLocate_IndexedPointInAreaLocatorTest_init(name)
 	return this
@@ -70,11 +70,11 @@ func (this *AlgorithmLocate_IndexedPointInAreaLocatorTest) RunPtInRing_int_Coord
 	junit.TestCase_assertEquals_int_int(expectedLoc, result)
 }
 func (this *AlgorithmLocate_IndexedPointInAreaLocatorTest) TestEmpty() {
-	this.RunPtInRing_int_Coordinate_String_impl(int32(2), Geom_Coordinate_new_double_double(float64(int32(0)), float64(int32(0))), jlit_534)
+	this.RunPtInRing_int_Coordinate_String_impl(int32(2), Geom_Coordinate_new_double_double(float64(int32(0)), float64(int32(0))), jlit_548)
 }
 func TestAlgorithmLocate_IndexedPointInAreaLocatorTest_testBox(t *testing.T) {
 	junit.Run(t, func() {
-		tc := AlgorithmLocate_IndexedPointInAreaLocatorTest_new(jlit_528)
+		tc := AlgorithmLocate_IndexedPointInAreaLocatorTest_new(jlit_542)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestBox()
@@ -82,7 +82,7 @@ func TestAlgorithmLocate_IndexedPointInAreaLocatorTest_testBox(t *testing.T) {
 }
 func TestAlgorithmLocate_IndexedPointInAreaLocatorTest_testComb(t *testing.T) {
 	junit.Run(t, func() {
-		tc := AlgorithmLocate_IndexedPointInAreaLocatorTest_new(jlit_529)
+		tc := AlgorithmLocate_IndexedPointInAreaLocatorTest_new(jlit_543)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestComb()
@@ -90,7 +90,7 @@ func TestAlgorithmLocate_IndexedPointInAreaLocatorTest_testComb(t *testing.T) {
 }
 func TestAlgorithmLocate_IndexedPointInAreaLocatorTest_testComplexRing(t *testing.T) {
 	junit.Run(t, func() {
-		tc := AlgorithmLocate_IndexedPointInAreaLocatorTest_new(jlit_530)
+		tc := AlgorithmLocate_IndexedPointInAreaLocatorTest_new(jlit_544)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestComplexRing()
@@ -98,7 +98,7 @@ func TestAlgorithmLocate_IndexedPointInAreaLocatorTest_testComplexRing(t *testin
 }
 func TestAlgorithmLocate_IndexedPointInAreaLocatorTest_testEmpty(t *testing.T) {
 	junit.Run(t, func() {
-		tc := AlgorithmLocate_IndexedPointInAreaLocatorTest_new(jlit_557)
+		tc := AlgorithmLocate_IndexedPointInAreaLocatorTest_new(jlit_571)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestEmpty()
@@ -106,7 +106,7 @@ func TestAlgorithmLocate_IndexedPointInAreaLocatorTest_testEmpty(t *testing.T) {
 }
 func TestAlgorithmLocate_IndexedPointInAreaLocatorTest_testRepeatedPts(t *testing.T) {
 	junit.Run(t, func() {
-		tc := AlgorithmLocate_IndexedPointInAreaLocatorTest_new(jlit_531)
+		tc := AlgorithmLocate_IndexedPointInAreaLocatorTest_new(jlit_545)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestRepeatedPts()
@@ -114,7 +114,7 @@ func TestAlgorithmLocate_IndexedPointInAreaLocatorTest_testRepeatedPts(t *testin
 }
 func TestAlgorithmLocate_IndexedPointInAreaLocatorTest_testRobustStressTriangles(t *testing.T) {
 	junit.Run(t, func() {
-		tc := AlgorithmLocate_IndexedPointInAreaLocatorTest_new(jlit_532)
+		tc := AlgorithmLocate_IndexedPointInAreaLocatorTest_new(jlit_546)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestRobustStressTriangles()
@@ -122,7 +122,7 @@ func TestAlgorithmLocate_IndexedPointInAreaLocatorTest_testRobustStressTriangles
 }
 func TestAlgorithmLocate_IndexedPointInAreaLocatorTest_testRobustTriangle(t *testing.T) {
 	junit.Run(t, func() {
-		tc := AlgorithmLocate_IndexedPointInAreaLocatorTest_new(jlit_533)
+		tc := AlgorithmLocate_IndexedPointInAreaLocatorTest_new(jlit_547)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestRobustTriangle()

@@ -57,7 +57,7 @@ func Simplify_DouglasPeuckerSimplifier_simplify(geom *Geom_Geometry, distanceTol
 }
 func (this *Simplify_DouglasPeuckerSimplifier) SetDistanceTolerance_double(distanceTolerance float64) {
 	if distanceTolerance < float64(0.0) {
-		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_401)))
+		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_30)))
 	}
 	this.distanceTolerance = distanceTolerance
 }
@@ -105,20 +105,20 @@ func Simplify_DouglasPeuckerSimplifier_DPTransformer_isInstance(o any) bool {
 	return ok
 }
 func Simplify_DouglasPeuckerSimplifier_DPTransformer_isKind(p *GeomUtil_GeometryTransformer) bool {
-	return p != nil && p.jkind_ >= 52 && p.jkind_ <= 52
+	return p != nil && p.jkind_ >= 53 && p.jkind_ <= 53
 }
 func Simplify_DouglasPeuckerSimplifier_DPTransformer_downcast(p *GeomUtil_GeometryTransformer) *Simplify_DouglasPeuckerSimplifier_DPTransformer {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 52 || p.jkind_ > 52 {
+	if p.jkind_ < 53 || p.jkind_ > 53 {
 		panic(java.ClassCastError(GeomUtil_GeometryTransformer_toAny(p), "org.locationtech.jts.simplify.DouglasPeuckerSimplifier$DPTransformer"))
 	}
 	return (*Simplify_DouglasPeuckerSimplifier_DPTransformer)(unsafe.Pointer(p))
 }
 func Simplify_DouglasPeuckerSimplifier_DPTransformer_new(isEnsureValidTopology bool, distanceTolerance float64) *Simplify_DouglasPeuckerSimplifier_DPTransformer {
 	this := &Simplify_DouglasPeuckerSimplifier_DPTransformer{}
-	this.jkind_ = 52
+	this.jkind_ = 53
 	this.Simplify_DouglasPeuckerSimplifier_DPTransformer_init(isEnsureValidTopology, distanceTolerance)
 	return this
 }
@@ -164,7 +164,11 @@ func (this *Simplify_DouglasPeuckerSimplifier_DPTransformer) TransformMultiPolyg
 func (this *Simplify_DouglasPeuckerSimplifier_DPTransformer) createValidArea_Geometry(rawAreaGeom *Geom_Geometry) *Geom_Geometry {
 	var isValidArea bool = ((rawAreaGeom.GetDimension() == int32(2)) && rawAreaGeom.IsValid())
 	if this.isEnsureValidTopology && (!isValidArea) {
-		return rawAreaGeom.Buffer_double(float64(0.0))
+		var fixed *Geom_Geometry = GeomUtil_GeometryFixer_fix_Geometry(rawAreaGeom)
+		if fixed.IsEmpty() && (rawAreaGeom.GetDimension() < int32(2)) {
+			return (*Geom_Geometry)(unsafe.Pointer(rawAreaGeom.GetFactory().CreatePolygon()))
+		}
+		return fixed
 	}
 	return rawAreaGeom
 }

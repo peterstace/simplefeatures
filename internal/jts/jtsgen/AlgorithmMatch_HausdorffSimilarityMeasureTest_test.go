@@ -40,20 +40,20 @@ func AlgorithmMatch_HausdorffSimilarityMeasureTest_isInstance(o any) bool {
 	return ok
 }
 func AlgorithmMatch_HausdorffSimilarityMeasureTest_isKind(p *Testjts_GeometryTestCase) bool {
-	return p != nil && p.jkind_ >= 190 && p.jkind_ <= 190
+	return p != nil && p.jkind_ >= 197 && p.jkind_ <= 197
 }
 func AlgorithmMatch_HausdorffSimilarityMeasureTest_downcast(p *Testjts_GeometryTestCase) *AlgorithmMatch_HausdorffSimilarityMeasureTest {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 190 || p.jkind_ > 190 {
+	if p.jkind_ < 197 || p.jkind_ > 197 {
 		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.algorithm.match.HausdorffSimilarityMeasureTest"))
 	}
 	return (*AlgorithmMatch_HausdorffSimilarityMeasureTest)(unsafe.Pointer(p))
 }
 func AlgorithmMatch_HausdorffSimilarityMeasureTest_new(name *java.String) *AlgorithmMatch_HausdorffSimilarityMeasureTest {
 	this := &AlgorithmMatch_HausdorffSimilarityMeasureTest{}
-	this.jkind_ = 190
+	this.jkind_ = 197
 	this.JSetSelf(this)
 	this.AlgorithmMatch_HausdorffSimilarityMeasureTest_init(name)
 	return this
@@ -62,28 +62,28 @@ func (this *AlgorithmMatch_HausdorffSimilarityMeasureTest) AlgorithmMatch_Hausdo
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *AlgorithmMatch_HausdorffSimilarityMeasureTest) TestEqualGeometriesReturn1() {
-	var g1 *Geom_Geometry = this.Read_String(jlit_966)
-	var g2 *Geom_Geometry = this.Read_String(jlit_966)
-	junit.TestCase_assertEquals_String_Object_Object(jlit_59, any(float64(1.0)), any(float64(AlgorithmMatch_HausdorffSimilarityMeasure_new().Measure_Geometry_Geometry(g1, g2))))
-	g1 = this.Read_String(jlit_967)
-	g2 = this.Read_String(jlit_967)
-	junit.TestCase_assertEquals_String_Object_Object(jlit_61, any(float64(1.0)), any(float64(AlgorithmMatch_HausdorffSimilarityMeasure_new().Measure_Geometry_Geometry(g1, g2))))
-	g1 = this.Read_String(jlit_969)
-	g2 = this.Read_String(jlit_969)
-	junit.TestCase_assertEquals_String_Object_Object(jlit_198, any(float64(1.0)), any(float64(AlgorithmMatch_HausdorffSimilarityMeasure_new().Measure_Geometry_Geometry(g1, g2))))
+	var g1 *Geom_Geometry = this.Read_String(jlit_1138)
+	var g2 *Geom_Geometry = this.Read_String(jlit_1138)
+	junit.TestCase_assertEquals_String_Object_Object(jlit_67, any(float64(1.0)), any(float64(AlgorithmMatch_HausdorffSimilarityMeasure_new().Measure_Geometry_Geometry(g1, g2))))
+	g1 = this.Read_String(jlit_1139)
+	g2 = this.Read_String(jlit_1139)
+	junit.TestCase_assertEquals_String_Object_Object(jlit_69, any(float64(1.0)), any(float64(AlgorithmMatch_HausdorffSimilarityMeasure_new().Measure_Geometry_Geometry(g1, g2))))
+	g1 = this.Read_String(jlit_1141)
+	g2 = this.Read_String(jlit_1141)
+	junit.TestCase_assertEquals_String_Object_Object(jlit_211, any(float64(1.0)), any(float64(AlgorithmMatch_HausdorffSimilarityMeasure_new().Measure_Geometry_Geometry(g1, g2))))
 }
 func (this *AlgorithmMatch_HausdorffSimilarityMeasureTest) TestGreaterHausdorffDistanceReturnsPoorerSimilarity() {
-	var g1 *Geom_Geometry = this.Read_String(jlit_970)
-	var g2 *Geom_Geometry = this.Read_String(jlit_971)
-	var g3 *Geom_Geometry = this.Read_String(jlit_972)
+	var g1 *Geom_Geometry = this.Read_String(jlit_1142)
+	var g2 *Geom_Geometry = this.Read_String(jlit_1143)
+	var g3 *Geom_Geometry = this.Read_String(jlit_1144)
 	var sm AlgorithmMatch_SimilarityMeasure = java.AnyTo[AlgorithmMatch_SimilarityMeasure](java.Ref(AlgorithmMatch_HausdorffSimilarityMeasure_new()))
 	var m12 float64 = sm.Measure_Geometry_Geometry(g1, g2)
 	var m13 float64 = sm.Measure_Geometry_Geometry(g1, g3)
-	junit.TestCase_assertTrue_String_boolean(jlit_973, (m13 < m12))
+	junit.TestCase_assertTrue_String_boolean(jlit_1145, (m13 < m12))
 }
 func TestAlgorithmMatch_HausdorffSimilarityMeasureTest_testEqualGeometriesReturn1(t *testing.T) {
 	junit.Run(t, func() {
-		tc := AlgorithmMatch_HausdorffSimilarityMeasureTest_new(jlit_975)
+		tc := AlgorithmMatch_HausdorffSimilarityMeasureTest_new(jlit_1147)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestEqualGeometriesReturn1()
@@ -91,7 +91,7 @@ func TestAlgorithmMatch_HausdorffSimilarityMeasureTest_testEqualGeometriesReturn
 }
 func TestAlgorithmMatch_HausdorffSimilarityMeasureTest_testGreaterHausdorffDistanceReturnsPoorerSimilarity(t *testing.T) {
 	junit.Run(t, func() {
-		tc := AlgorithmMatch_HausdorffSimilarityMeasureTest_new(jlit_977)
+		tc := AlgorithmMatch_HausdorffSimilarityMeasureTest_new(jlit_1149)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestGreaterHausdorffDistanceReturnsPoorerSimilarity()

@@ -78,7 +78,7 @@ func OperationValid_PolygonTopologyAnalyzer_findNonEqualVertex(ring *Geom_Linear
 func OperationValid_PolygonTopologyAnalyzer_isIncidentSegmentInRing(p0 *Geom_Coordinate, p1 *Geom_Coordinate, ringPts []*Geom_Coordinate) bool {
 	var index int32 = OperationValid_PolygonTopologyAnalyzer_intersectingSegIndex(ringPts, p0)
 	if index < int32(0) {
-		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_382)))
+		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_393)))
 	}
 	var rPrev *Geom_Coordinate = OperationValid_PolygonTopologyAnalyzer_findRingVertexPrev(ringPts, index, p0)
 	var rNext *Geom_Coordinate = OperationValid_PolygonTopologyAnalyzer_findRingVertexNext(ringPts, index, p0)

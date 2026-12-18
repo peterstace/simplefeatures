@@ -36,13 +36,13 @@ func Linearref_AbstractIndexedLineTest_isInstance(o any) bool {
 	return ok
 }
 func Linearref_AbstractIndexedLineTest_isKind(p *Linearref_AbstractIndexedLineTest) bool {
-	return p != nil && p.jkind_ >= 133 && p.jkind_ <= 135
+	return p != nil && p.jkind_ >= 137 && p.jkind_ <= 139
 }
 func Linearref_AbstractIndexedLineTest_downcast(p *Linearref_AbstractIndexedLineTest) *Linearref_AbstractIndexedLineTest {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 133 || p.jkind_ > 135 {
+	if p.jkind_ < 137 || p.jkind_ > 139 {
 		panic(java.ClassCastError(Linearref_AbstractIndexedLineTest_toAny(p), "org.locationtech.jts.linearref.AbstractIndexedLineTest"))
 	}
 	return (*Linearref_AbstractIndexedLineTest)(unsafe.Pointer(p))
@@ -55,9 +55,9 @@ func Linearref_AbstractIndexedLineTest_toAny(p *Linearref_AbstractIndexedLineTes
 		return nil
 	}
 	switch p.jkind_ {
-	case 134:
+	case 138:
 		return (*Linearref_LengthIndexedLineTest)(unsafe.Pointer(p))
-	case 135:
+	case 139:
 		return (*Linearref_LocationIndexedLineTest)(unsafe.Pointer(p))
 	}
 	panic("jts: bad kind")
@@ -70,62 +70,62 @@ func (this *Linearref_AbstractIndexedLineTest) Linearref_AbstractIndexedLineTest
 	this.TestCase.TestCase_init_String(name)
 }
 func (this *Linearref_AbstractIndexedLineTest) TestFirst() {
-	this.RunOffsetTest_String_String_double_String(jlit_2355, jlit_2356, float64(0.0), jlit_2357)
+	this.RunOffsetTest_String_String_double_String(jlit_2687, jlit_2688, float64(0.0), jlit_2689)
 }
 func (this *Linearref_AbstractIndexedLineTest) TestML() {
-	this.RunIndicesOfThenExtract_String_String(jlit_2358, jlit_2359)
+	this.RunIndicesOfThenExtract_String_String(jlit_2690, jlit_2691)
 }
 func (this *Linearref_AbstractIndexedLineTest) TestPartOfSegmentNoVertex() {
-	this.RunIndicesOfThenExtract_String_String(jlit_2360, jlit_2361)
+	this.RunIndicesOfThenExtract_String_String(jlit_2692, jlit_2693)
 }
 func (this *Linearref_AbstractIndexedLineTest) TestPartOfSegmentContainingVertex() {
-	this.RunIndicesOfThenExtract_String_String(jlit_2360, jlit_2362)
+	this.RunIndicesOfThenExtract_String_String(jlit_2692, jlit_2694)
 }
 func (this *Linearref_AbstractIndexedLineTest) TestPartOfSegmentContainingDuplicateCoords() {
-	this.RunIndicesOfThenExtract_String_String(jlit_2363, jlit_2364)
+	this.RunIndicesOfThenExtract_String_String(jlit_2695, jlit_2696)
 }
 func (this *Linearref_AbstractIndexedLineTest) TestLoopWithStartSubLine() {
-	this.RunIndicesOfThenExtract_String_String(jlit_2365, jlit_2366)
+	this.RunIndicesOfThenExtract_String_String(jlit_2697, jlit_2698)
 }
 func (this *Linearref_AbstractIndexedLineTest) TestLoopWithEndingSubLine() {
-	this.RunIndicesOfThenExtract_String_String(jlit_2365, jlit_2367)
+	this.RunIndicesOfThenExtract_String_String(jlit_2697, jlit_2699)
 }
 func (this *Linearref_AbstractIndexedLineTest) TestLoopWithIdenticalSubLine() {
-	this.RunIndicesOfThenExtract_String_String(jlit_2365, jlit_2365)
+	this.RunIndicesOfThenExtract_String_String(jlit_2697, jlit_2697)
 }
 func (this *Linearref_AbstractIndexedLineTest) TestZeroLenSubLineAtStart() {
-	this.RunIndicesOfThenExtract_String_String(jlit_2365, jlit_2368)
+	this.RunIndicesOfThenExtract_String_String(jlit_2697, jlit_2700)
 }
 func (this *Linearref_AbstractIndexedLineTest) TestZeroLenSubLineAtMidVertex() {
-	this.RunIndicesOfThenExtract_String_String(jlit_2365, jlit_2369)
+	this.RunIndicesOfThenExtract_String_String(jlit_2697, jlit_2701)
 }
 func (this *Linearref_AbstractIndexedLineTest) TestIndexOfAfterSquare() {
-	this.RunIndexOfAfterTest_String_String(jlit_2365, jlit_471)
+	this.RunIndexOfAfterTest_String_String(jlit_2697, jlit_482)
 }
 func (this *Linearref_AbstractIndexedLineTest) TestIndexOfAfterRibbon() {
-	this.RunIndexOfAfterTest_String_String(jlit_2370, jlit_2371)
-	this.RunIndexOfAfterTest_String_String_String(jlit_2370, jlit_2371, jlit_2372)
+	this.RunIndexOfAfterTest_String_String(jlit_2702, jlit_2703)
+	this.RunIndexOfAfterTest_String_String_String(jlit_2702, jlit_2703, jlit_2704)
 }
 func (this *Linearref_AbstractIndexedLineTest) TestIndexOfAfterBeyondEndRibbon() {
-	this.RunIndexOfAfterTest_String_String_String(jlit_2370, jlit_2373, jlit_2374)
+	this.RunIndexOfAfterTest_String_String_String(jlit_2702, jlit_2705, jlit_2706)
 }
 func (this *Linearref_AbstractIndexedLineTest) TestOffsetStartPoint() {
-	this.RunOffsetTest_String_String_double_String(jlit_2360, jlit_1475, float64(1.0), jlit_2375)
-	this.RunOffsetTest_String_String_double_String(jlit_2360, jlit_1475, float64(-1.0), jlit_2376)
-	this.RunOffsetTest_String_String_double_String(jlit_2360, jlit_2377, float64(5.0), jlit_2378)
-	this.RunOffsetTest_String_String_double_String(jlit_2360, jlit_2377, float64(-5.0), jlit_2379)
+	this.RunOffsetTest_String_String_double_String(jlit_2692, jlit_1728, float64(1.0), jlit_2707)
+	this.RunOffsetTest_String_String_double_String(jlit_2692, jlit_1728, float64(-1.0), jlit_2708)
+	this.RunOffsetTest_String_String_double_String(jlit_2692, jlit_2709, float64(5.0), jlit_2710)
+	this.RunOffsetTest_String_String_double_String(jlit_2692, jlit_2709, float64(-5.0), jlit_2711)
 }
 func (this *Linearref_AbstractIndexedLineTest) TestOffsetStartPointRepeatedPoint_impl() {
-	this.RunOffsetTest_String_String_double_String(jlit_2363, jlit_1475, float64(1.0), jlit_2375)
-	this.RunOffsetTest_String_String_double_String(jlit_2363, jlit_1475, float64(-1.0), jlit_2376)
+	this.RunOffsetTest_String_String_double_String(jlit_2695, jlit_1728, float64(1.0), jlit_2707)
+	this.RunOffsetTest_String_String_double_String(jlit_2695, jlit_1728, float64(-1.0), jlit_2708)
 }
 func (this *Linearref_AbstractIndexedLineTest) TestOffsetEndPoint() {
-	this.RunOffsetTest_String_String_double_String(jlit_2355, jlit_2356, float64(0.0), jlit_2357)
-	this.RunOffsetTest_String_String_double_String(jlit_2380, jlit_2356, float64(0.0), jlit_2357)
-	this.RunOffsetTest_String_String_double_String(jlit_2381, jlit_2382, float64(1.0), jlit_2383)
-	this.RunOffsetTest_String_String_double_String(jlit_2384, jlit_2385, float64(1.0), jlit_2386)
-	this.RunOffsetTest_String_String_double_String(jlit_2387, jlit_2385, float64(-1.0), jlit_2388)
-	this.RunOffsetTest_String_String_double_String(jlit_2387, jlit_2382, float64(1.0), jlit_2383)
+	this.RunOffsetTest_String_String_double_String(jlit_2687, jlit_2688, float64(0.0), jlit_2689)
+	this.RunOffsetTest_String_String_double_String(jlit_2712, jlit_2688, float64(0.0), jlit_2689)
+	this.RunOffsetTest_String_String_double_String(jlit_2713, jlit_2714, float64(1.0), jlit_2715)
+	this.RunOffsetTest_String_String_double_String(jlit_2716, jlit_2717, float64(1.0), jlit_2718)
+	this.RunOffsetTest_String_String_double_String(jlit_2719, jlit_2717, float64(-1.0), jlit_2720)
+	this.RunOffsetTest_String_String_double_String(jlit_2719, jlit_2714, float64(1.0), jlit_2715)
 }
 func (this *Linearref_AbstractIndexedLineTest) Read_String(wkt *java.String) *Geom_Geometry {
 	var jret *Geom_Geometry
@@ -162,7 +162,7 @@ func (this *Linearref_AbstractIndexedLineTest) CheckExpected_Geometry_String(res
 	var subLine *Geom_Geometry = this.Read_String(expected)
 	var isEqual bool = result.EqualsExact_Geometry_double(subLine, float64(1.0e-5))
 	if !isEqual {
-		java.System_out.Println_String(java.Concat(jlit_2389, java.StrOfObject(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(result))))))
+		java.System_out.Println_String(java.Concat(jlit_2721, java.StrOfObject(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(result))))))
 	}
 	junit.TestCase_assertTrue_boolean(isEqual)
 }
@@ -191,49 +191,49 @@ func (this *Linearref_AbstractIndexedLineTest) RunOffsetTest_String_String_doubl
 	var offsetPt *Geom_Coordinate = this.ExtractOffsetAt_Geometry_Coordinate_double(input, testPt, offsetDistance)
 	var isOk bool = (offsetPt.Distance_Coordinate(expectedPt) < float64(0.001))
 	if !isOk {
-		java.System_out.Println_String(java.Concat(jlit_2390, java.StrOfObject(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(expectedPoint)))), jlit_2391, java.StrOfObject(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(offsetPt))))))
+		java.System_out.Println_String(java.Concat(jlit_2722, java.StrOfObject(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(expectedPoint)))), jlit_2723, java.StrOfObject(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(offsetPt))))))
 	}
 	junit.TestCase_assertTrue_boolean(isOk)
 }
 func (this *Linearref_AbstractIndexedLineTest) ExtractOffsetAt_Geometry_Coordinate_double(a0 *Geom_Geometry, a1 *Geom_Coordinate, a2 float64) *Geom_Coordinate {
 	switch this.jkind_ {
-	case 134:
+	case 138:
 		return (*Linearref_LengthIndexedLineTest)(unsafe.Pointer(this)).ExtractOffsetAt_Geometry_Coordinate_double_impl(a0, a1, a2)
-	case 135:
+	case 139:
 		return (*Linearref_LocationIndexedLineTest)(unsafe.Pointer(this)).ExtractOffsetAt_Geometry_Coordinate_double_impl(a0, a1, a2)
 	}
 	panic(java.AbstractMethodError("org.locationtech.jts.linearref.AbstractIndexedLineTest.ExtractOffsetAt_Geometry_Coordinate_double"))
 }
 func (this *Linearref_AbstractIndexedLineTest) IndexOfAfterCheck_Geometry_Coordinate(a0 *Geom_Geometry, a1 *Geom_Coordinate) bool {
 	switch this.jkind_ {
-	case 134:
+	case 138:
 		return (*Linearref_LengthIndexedLineTest)(unsafe.Pointer(this)).IndexOfAfterCheck_Geometry_Coordinate_impl(a0, a1)
-	case 135:
+	case 139:
 		return (*Linearref_LocationIndexedLineTest)(unsafe.Pointer(this)).IndexOfAfterCheck_Geometry_Coordinate_impl(a0, a1)
 	}
 	panic(java.AbstractMethodError("org.locationtech.jts.linearref.AbstractIndexedLineTest.IndexOfAfterCheck_Geometry_Coordinate"))
 }
 func (this *Linearref_AbstractIndexedLineTest) IndexOfAfterCheck_Geometry_Coordinate_Coordinate(a0 *Geom_Geometry, a1 *Geom_Coordinate, a2 *Geom_Coordinate) bool {
 	switch this.jkind_ {
-	case 134:
+	case 138:
 		return (*Linearref_LengthIndexedLineTest)(unsafe.Pointer(this)).IndexOfAfterCheck_Geometry_Coordinate_Coordinate_impl(a0, a1, a2)
-	case 135:
+	case 139:
 		return (*Linearref_LocationIndexedLineTest)(unsafe.Pointer(this)).IndexOfAfterCheck_Geometry_Coordinate_Coordinate_impl(a0, a1, a2)
 	}
 	panic(java.AbstractMethodError("org.locationtech.jts.linearref.AbstractIndexedLineTest.IndexOfAfterCheck_Geometry_Coordinate_Coordinate"))
 }
 func (this *Linearref_AbstractIndexedLineTest) IndicesOfThenExtract_Geometry_Geometry(a0 *Geom_Geometry, a1 *Geom_Geometry) *Geom_Geometry {
 	switch this.jkind_ {
-	case 134:
+	case 138:
 		return (*Linearref_LengthIndexedLineTest)(unsafe.Pointer(this)).IndicesOfThenExtract_Geometry_Geometry_impl(a0, a1)
-	case 135:
+	case 139:
 		return (*Linearref_LocationIndexedLineTest)(unsafe.Pointer(this)).IndicesOfThenExtract_Geometry_Geometry_impl(a0, a1)
 	}
 	panic(java.AbstractMethodError("org.locationtech.jts.linearref.AbstractIndexedLineTest.IndicesOfThenExtract_Geometry_Geometry"))
 }
 func (this *Linearref_AbstractIndexedLineTest) TestOffsetStartPointRepeatedPoint() {
 	switch this.jkind_ {
-	case 134:
+	case 138:
 		(*Linearref_LengthIndexedLineTest)(unsafe.Pointer(this)).TestOffsetStartPointRepeatedPoint_impl()
 		return
 	}

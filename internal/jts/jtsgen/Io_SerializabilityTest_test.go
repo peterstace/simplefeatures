@@ -53,7 +53,7 @@ func (this *Io_SerializabilityTest) TestSerializable() {
 }
 func TestIo_SerializabilityTest_testSerializable(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_SerializabilityTest_new(jlit_1768)
+		tc := Io_SerializabilityTest_new(jlit_2048)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestSerializable()

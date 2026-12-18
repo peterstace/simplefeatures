@@ -59,7 +59,7 @@ func (this *Geom_TopologyException) Geom_TopologyException_init_String_Coordinat
 }
 func Geom_TopologyException_msgWithCoord(msg *java.String, pt *Geom_Coordinate) *java.String {
 	if pt != nil {
-		return java.Concat(msg, jlit_98, java.StrOfObject(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(pt)))), jlit_99)
+		return java.Concat(msg, jlit_106, java.StrOfObject(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(pt)))), jlit_107)
 	}
 	return msg
 }

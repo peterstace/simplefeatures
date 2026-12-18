@@ -82,8 +82,8 @@ func (this *Algorithm_IntersectionTest) TestLineSegNone() {
 }
 func (this *Algorithm_IntersectionTest) TestIntersectionXY() {
 	var reader *Io_WKTReader = Io_WKTReader_new()
-	var poly1 *Geom_Geometry = reader.Read_String(jlit_515)
-	var clipArea *Geom_Geometry = reader.Read_String(jlit_516)
+	var poly1 *Geom_Geometry = reader.Read_String(jlit_529)
+	var clipArea *Geom_Geometry = reader.Read_String(jlit_530)
 	var clipped1 *Geom_Geometry = poly1.Intersection_Geometry(clipArea)
 	var gf *Geom_GeometryFactory = poly1.GetFactory()
 	var csf Geom_CoordinateSequenceFactory = gf.GetCoordinateSequenceFactory()
@@ -145,7 +145,7 @@ func (this *Algorithm_IntersectionTest) checkIntersectionLineSegmentNull_double_
 }
 func TestAlgorithm_IntersectionTest_testAlmostCollinear(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_IntersectionTest_new(jlit_517)
+		tc := Algorithm_IntersectionTest_new(jlit_531)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestAlmostCollinear()
@@ -153,7 +153,7 @@ func TestAlgorithm_IntersectionTest_testAlmostCollinear(t *testing.T) {
 }
 func TestAlgorithm_IntersectionTest_testAlmostCollinearCond(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_IntersectionTest_new(jlit_518)
+		tc := Algorithm_IntersectionTest_new(jlit_532)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestAlmostCollinearCond()
@@ -161,7 +161,7 @@ func TestAlgorithm_IntersectionTest_testAlmostCollinearCond(t *testing.T) {
 }
 func TestAlgorithm_IntersectionTest_testCollinear(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_IntersectionTest_new(jlit_519)
+		tc := Algorithm_IntersectionTest_new(jlit_533)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestCollinear()
@@ -169,7 +169,7 @@ func TestAlgorithm_IntersectionTest_testCollinear(t *testing.T) {
 }
 func TestAlgorithm_IntersectionTest_testIntersectionXY(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_IntersectionTest_new(jlit_520)
+		tc := Algorithm_IntersectionTest_new(jlit_534)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestIntersectionXY()
@@ -177,7 +177,7 @@ func TestAlgorithm_IntersectionTest_testIntersectionXY(t *testing.T) {
 }
 func TestAlgorithm_IntersectionTest_testLineSegCollinear(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_IntersectionTest_new(jlit_521)
+		tc := Algorithm_IntersectionTest_new(jlit_535)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestLineSegCollinear()
@@ -185,7 +185,7 @@ func TestAlgorithm_IntersectionTest_testLineSegCollinear(t *testing.T) {
 }
 func TestAlgorithm_IntersectionTest_testLineSegCross(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_IntersectionTest_new(jlit_522)
+		tc := Algorithm_IntersectionTest_new(jlit_536)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestLineSegCross()
@@ -193,7 +193,7 @@ func TestAlgorithm_IntersectionTest_testLineSegCross(t *testing.T) {
 }
 func TestAlgorithm_IntersectionTest_testLineSegNone(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_IntersectionTest_new(jlit_523)
+		tc := Algorithm_IntersectionTest_new(jlit_537)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestLineSegNone()
@@ -201,7 +201,7 @@ func TestAlgorithm_IntersectionTest_testLineSegNone(t *testing.T) {
 }
 func TestAlgorithm_IntersectionTest_testLineSegTouch(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_IntersectionTest_new(jlit_524)
+		tc := Algorithm_IntersectionTest_new(jlit_538)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestLineSegTouch()
@@ -209,7 +209,7 @@ func TestAlgorithm_IntersectionTest_testLineSegTouch(t *testing.T) {
 }
 func TestAlgorithm_IntersectionTest_testParallel(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_IntersectionTest_new(jlit_525)
+		tc := Algorithm_IntersectionTest_new(jlit_539)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestParallel()
@@ -217,7 +217,7 @@ func TestAlgorithm_IntersectionTest_testParallel(t *testing.T) {
 }
 func TestAlgorithm_IntersectionTest_testSimple(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_IntersectionTest_new(jlit_526)
+		tc := Algorithm_IntersectionTest_new(jlit_540)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestSimple()

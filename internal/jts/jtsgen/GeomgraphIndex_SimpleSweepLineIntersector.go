@@ -41,20 +41,20 @@ func GeomgraphIndex_SimpleSweepLineIntersector_isInstance(o any) bool {
 	return ok
 }
 func GeomgraphIndex_SimpleSweepLineIntersector_isKind(p *GeomgraphIndex_EdgeSetIntersector) bool {
-	return p != nil && p.jkind_ >= 90 && p.jkind_ <= 90
+	return p != nil && p.jkind_ >= 91 && p.jkind_ <= 91
 }
 func GeomgraphIndex_SimpleSweepLineIntersector_downcast(p *GeomgraphIndex_EdgeSetIntersector) *GeomgraphIndex_SimpleSweepLineIntersector {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 90 || p.jkind_ > 90 {
+	if p.jkind_ < 91 || p.jkind_ > 91 {
 		panic(java.ClassCastError(GeomgraphIndex_EdgeSetIntersector_toAny(p), "org.locationtech.jts.geomgraph.index.SimpleSweepLineIntersector"))
 	}
 	return (*GeomgraphIndex_SimpleSweepLineIntersector)(unsafe.Pointer(p))
 }
 func GeomgraphIndex_SimpleSweepLineIntersector_new() *GeomgraphIndex_SimpleSweepLineIntersector {
 	this := &GeomgraphIndex_SimpleSweepLineIntersector{}
-	this.jkind_ = 90
+	this.jkind_ = 91
 	this.GeomgraphIndex_SimpleSweepLineIntersector_init()
 	return this
 }

@@ -31,13 +31,13 @@ func IndexBintree_Root_isInstance(o any) bool {
 	return ok
 }
 func IndexBintree_Root_isKind(p *IndexBintree_NodeBase) bool {
-	return p != nil && p.jkind_ >= 111 && p.jkind_ <= 111
+	return p != nil && p.jkind_ >= 115 && p.jkind_ <= 115
 }
 func IndexBintree_Root_downcast(p *IndexBintree_NodeBase) *IndexBintree_Root {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 111 || p.jkind_ > 111 {
+	if p.jkind_ < 115 || p.jkind_ > 115 {
 		panic(java.ClassCastError(IndexBintree_NodeBase_toAny(p), "org.locationtech.jts.index.bintree.Root"))
 	}
 	return (*IndexBintree_Root)(unsafe.Pointer(p))
@@ -47,7 +47,7 @@ const IndexBintree_Root_origin float64 = float64(0.0)
 
 func IndexBintree_Root_new() *IndexBintree_Root {
 	this := &IndexBintree_Root{}
-	this.jkind_ = 111
+	this.jkind_ = 115
 	this.IndexBintree_Root_init()
 	return this
 }

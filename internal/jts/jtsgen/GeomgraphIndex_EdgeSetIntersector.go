@@ -35,13 +35,13 @@ func GeomgraphIndex_EdgeSetIntersector_isInstance(o any) bool {
 	return ok
 }
 func GeomgraphIndex_EdgeSetIntersector_isKind(p *GeomgraphIndex_EdgeSetIntersector) bool {
-	return p != nil && p.jkind_ >= 87 && p.jkind_ <= 90
+	return p != nil && p.jkind_ >= 88 && p.jkind_ <= 91
 }
 func GeomgraphIndex_EdgeSetIntersector_downcast(p *GeomgraphIndex_EdgeSetIntersector) *GeomgraphIndex_EdgeSetIntersector {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 87 || p.jkind_ > 90 {
+	if p.jkind_ < 88 || p.jkind_ > 91 {
 		panic(java.ClassCastError(GeomgraphIndex_EdgeSetIntersector_toAny(p), "org.locationtech.jts.geomgraph.index.EdgeSetIntersector"))
 	}
 	return (*GeomgraphIndex_EdgeSetIntersector)(unsafe.Pointer(p))
@@ -54,11 +54,11 @@ func GeomgraphIndex_EdgeSetIntersector_toAny(p *GeomgraphIndex_EdgeSetIntersecto
 		return nil
 	}
 	switch p.jkind_ {
-	case 88:
-		return (*GeomgraphIndex_SimpleEdgeSetIntersector)(unsafe.Pointer(p))
 	case 89:
-		return (*GeomgraphIndex_SimpleMCSweepLineIntersector)(unsafe.Pointer(p))
+		return (*GeomgraphIndex_SimpleEdgeSetIntersector)(unsafe.Pointer(p))
 	case 90:
+		return (*GeomgraphIndex_SimpleMCSweepLineIntersector)(unsafe.Pointer(p))
+	case 91:
 		return (*GeomgraphIndex_SimpleSweepLineIntersector)(unsafe.Pointer(p))
 	}
 	panic("jts: bad kind")
@@ -68,13 +68,13 @@ func (this *GeomgraphIndex_EdgeSetIntersector) GeomgraphIndex_EdgeSetIntersector
 }
 func (this *GeomgraphIndex_EdgeSetIntersector) ComputeIntersections_List_List_SegmentIntersector(a0 java.List, a1 java.List, a2 *GeomgraphIndex_SegmentIntersector) {
 	switch this.jkind_ {
-	case 88:
+	case 89:
 		(*GeomgraphIndex_SimpleEdgeSetIntersector)(unsafe.Pointer(this)).ComputeIntersections_List_List_SegmentIntersector_impl(a0, a1, a2)
 		return
-	case 89:
+	case 90:
 		(*GeomgraphIndex_SimpleMCSweepLineIntersector)(unsafe.Pointer(this)).ComputeIntersections_List_List_SegmentIntersector_impl(a0, a1, a2)
 		return
-	case 90:
+	case 91:
 		(*GeomgraphIndex_SimpleSweepLineIntersector)(unsafe.Pointer(this)).ComputeIntersections_List_List_SegmentIntersector_impl(a0, a1, a2)
 		return
 	}
@@ -82,13 +82,13 @@ func (this *GeomgraphIndex_EdgeSetIntersector) ComputeIntersections_List_List_Se
 }
 func (this *GeomgraphIndex_EdgeSetIntersector) ComputeIntersections_List_SegmentIntersector_boolean(a0 java.List, a1 *GeomgraphIndex_SegmentIntersector, a2 bool) {
 	switch this.jkind_ {
-	case 88:
+	case 89:
 		(*GeomgraphIndex_SimpleEdgeSetIntersector)(unsafe.Pointer(this)).ComputeIntersections_List_SegmentIntersector_boolean_impl(a0, a1, a2)
 		return
-	case 89:
+	case 90:
 		(*GeomgraphIndex_SimpleMCSweepLineIntersector)(unsafe.Pointer(this)).ComputeIntersections_List_SegmentIntersector_boolean_impl(a0, a1, a2)
 		return
-	case 90:
+	case 91:
 		(*GeomgraphIndex_SimpleSweepLineIntersector)(unsafe.Pointer(this)).ComputeIntersections_List_SegmentIntersector_boolean_impl(a0, a1, a2)
 		return
 	}

@@ -40,20 +40,20 @@ func Algorithm_PointLocationTest_isInstance(o any) bool {
 	return ok
 }
 func Algorithm_PointLocationTest_isKind(p *Testjts_GeometryTestCase) bool {
-	return p != nil && p.jkind_ >= 206 && p.jkind_ <= 206
+	return p != nil && p.jkind_ >= 214 && p.jkind_ <= 214
 }
 func Algorithm_PointLocationTest_downcast(p *Testjts_GeometryTestCase) *Algorithm_PointLocationTest {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 206 || p.jkind_ > 206 {
+	if p.jkind_ < 214 || p.jkind_ > 214 {
 		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.algorithm.PointLocationTest"))
 	}
 	return (*Algorithm_PointLocationTest)(unsafe.Pointer(p))
 }
 func Algorithm_PointLocationTest_new(name *java.String) *Algorithm_PointLocationTest {
 	this := &Algorithm_PointLocationTest{}
-	this.jkind_ = 206
+	this.jkind_ = 214
 	this.JSetSelf(this)
 	this.Algorithm_PointLocationTest_init(name)
 	return this
@@ -62,28 +62,28 @@ func (this *Algorithm_PointLocationTest) Algorithm_PointLocationTest_init(name *
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *Algorithm_PointLocationTest) TestOnLineOnVertex() {
-	this.CheckOnLine_double_double_String_boolean(float64(int32(20)), float64(int32(20)), jlit_670, true)
+	this.CheckOnLine_double_double_String_boolean(float64(int32(20)), float64(int32(20)), jlit_705, true)
 }
 func (this *Algorithm_PointLocationTest) TestOnLineInSegment() {
-	this.CheckOnLine_double_double_String_boolean(float64(int32(10)), float64(int32(10)), jlit_671, true)
-	this.CheckOnLine_double_double_String_boolean(float64(int32(10)), float64(int32(30)), jlit_671, true)
+	this.CheckOnLine_double_double_String_boolean(float64(int32(10)), float64(int32(10)), jlit_706, true)
+	this.CheckOnLine_double_double_String_boolean(float64(int32(10)), float64(int32(30)), jlit_706, true)
 }
 func (this *Algorithm_PointLocationTest) TestNotOnLine() {
-	this.CheckOnLine_double_double_String_boolean(float64(int32(0)), float64(int32(100)), jlit_672, false)
+	this.CheckOnLine_double_double_String_boolean(float64(int32(0)), float64(int32(100)), jlit_707, false)
 }
 func (this *Algorithm_PointLocationTest) TestOnSegment() {
-	this.checkOnSegment_double_double_String_boolean(float64(int32(5)), float64(int32(5)), jlit_673, true)
-	this.checkOnSegment_double_double_String_boolean(float64(int32(0)), float64(int32(0)), jlit_673, true)
-	this.checkOnSegment_double_double_String_boolean(float64(int32(9)), float64(int32(9)), jlit_673, true)
+	this.checkOnSegment_double_double_String_boolean(float64(int32(5)), float64(int32(5)), jlit_708, true)
+	this.checkOnSegment_double_double_String_boolean(float64(int32(0)), float64(int32(0)), jlit_708, true)
+	this.checkOnSegment_double_double_String_boolean(float64(int32(9)), float64(int32(9)), jlit_708, true)
 }
 func (this *Algorithm_PointLocationTest) TestNotOnSegment() {
-	this.checkOnSegment_double_double_String_boolean(float64(int32(5)), float64(int32(6)), jlit_673, false)
-	this.checkOnSegment_double_double_String_boolean(float64(int32(10)), float64(int32(10)), jlit_673, false)
-	this.checkOnSegment_double_double_String_boolean(float64(int32(9)), float64(9.00001), jlit_673, false)
+	this.checkOnSegment_double_double_String_boolean(float64(int32(5)), float64(int32(6)), jlit_708, false)
+	this.checkOnSegment_double_double_String_boolean(float64(int32(10)), float64(int32(10)), jlit_708, false)
+	this.checkOnSegment_double_double_String_boolean(float64(int32(9)), float64(9.00001), jlit_708, false)
 }
 func (this *Algorithm_PointLocationTest) TestOnZeroLengthSegment() {
-	this.checkOnSegment_double_double_String_boolean(float64(int32(1)), float64(int32(1)), jlit_674, true)
-	this.checkOnSegment_double_double_String_boolean(float64(int32(1)), float64(int32(2)), jlit_674, false)
+	this.checkOnSegment_double_double_String_boolean(float64(int32(1)), float64(int32(1)), jlit_709, true)
+	this.checkOnSegment_double_double_String_boolean(float64(int32(1)), float64(int32(2)), jlit_709, false)
 }
 func (this *Algorithm_PointLocationTest) checkOnSegment_double_double_String_boolean(x float64, y float64, wktLine *java.String, expected bool) {
 	var line *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.Read_String(wktLine))))
@@ -98,7 +98,7 @@ func (this *Algorithm_PointLocationTest) CheckOnLine_double_double_String_boolea
 }
 func TestAlgorithm_PointLocationTest_testNotOnLine(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_PointLocationTest_new(jlit_667)
+		tc := Algorithm_PointLocationTest_new(jlit_702)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestNotOnLine()
@@ -106,7 +106,7 @@ func TestAlgorithm_PointLocationTest_testNotOnLine(t *testing.T) {
 }
 func TestAlgorithm_PointLocationTest_testNotOnSegment(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_PointLocationTest_new(jlit_675)
+		tc := Algorithm_PointLocationTest_new(jlit_710)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestNotOnSegment()
@@ -114,7 +114,7 @@ func TestAlgorithm_PointLocationTest_testNotOnSegment(t *testing.T) {
 }
 func TestAlgorithm_PointLocationTest_testOnLineInSegment(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_PointLocationTest_new(jlit_676)
+		tc := Algorithm_PointLocationTest_new(jlit_711)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestOnLineInSegment()
@@ -122,7 +122,7 @@ func TestAlgorithm_PointLocationTest_testOnLineInSegment(t *testing.T) {
 }
 func TestAlgorithm_PointLocationTest_testOnLineOnVertex(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_PointLocationTest_new(jlit_677)
+		tc := Algorithm_PointLocationTest_new(jlit_712)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestOnLineOnVertex()
@@ -130,7 +130,7 @@ func TestAlgorithm_PointLocationTest_testOnLineOnVertex(t *testing.T) {
 }
 func TestAlgorithm_PointLocationTest_testOnSegment(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_PointLocationTest_new(jlit_668)
+		tc := Algorithm_PointLocationTest_new(jlit_703)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestOnSegment()
@@ -138,7 +138,7 @@ func TestAlgorithm_PointLocationTest_testOnSegment(t *testing.T) {
 }
 func TestAlgorithm_PointLocationTest_testOnZeroLengthSegment(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_PointLocationTest_new(jlit_678)
+		tc := Algorithm_PointLocationTest_new(jlit_713)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestOnZeroLengthSegment()

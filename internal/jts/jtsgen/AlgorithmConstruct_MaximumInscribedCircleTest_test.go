@@ -40,20 +40,20 @@ func AlgorithmConstruct_MaximumInscribedCircleTest_isInstance(o any) bool {
 	return ok
 }
 func AlgorithmConstruct_MaximumInscribedCircleTest_isKind(p *Testjts_GeometryTestCase) bool {
-	return p != nil && p.jkind_ >= 185 && p.jkind_ <= 185
+	return p != nil && p.jkind_ >= 190 && p.jkind_ <= 190
 }
 func AlgorithmConstruct_MaximumInscribedCircleTest_downcast(p *Testjts_GeometryTestCase) *AlgorithmConstruct_MaximumInscribedCircleTest {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 185 || p.jkind_ > 185 {
+	if p.jkind_ < 190 || p.jkind_ > 190 {
 		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.algorithm.construct.MaximumInscribedCircleTest"))
 	}
 	return (*AlgorithmConstruct_MaximumInscribedCircleTest)(unsafe.Pointer(p))
 }
 func AlgorithmConstruct_MaximumInscribedCircleTest_new(name *java.String) *AlgorithmConstruct_MaximumInscribedCircleTest {
 	this := &AlgorithmConstruct_MaximumInscribedCircleTest{}
-	this.jkind_ = 185
+	this.jkind_ = 190
 	this.JSetSelf(this)
 	this.AlgorithmConstruct_MaximumInscribedCircleTest_init(name)
 	return this
@@ -61,44 +61,66 @@ func AlgorithmConstruct_MaximumInscribedCircleTest_new(name *java.String) *Algor
 func (this *AlgorithmConstruct_MaximumInscribedCircleTest) AlgorithmConstruct_MaximumInscribedCircleTest_init(name *java.String) {
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
+func (this *AlgorithmConstruct_MaximumInscribedCircleTest) TestTriangleRight() {
+	this.checkCircle_String_double_double_double_double(jlit_867, float64(0.001), float64(3.0), float64(3.0), float64(2.0))
+}
+func (this *AlgorithmConstruct_MaximumInscribedCircleTest) TestTriangleObtuse() {
+	this.checkCircle_String_double_double_double_double(jlit_868, float64(0.001), float64(1.4852813742385702), float64(2.17157287525381), float64(0.4852813742385702))
+}
 func (this *AlgorithmConstruct_MaximumInscribedCircleTest) TestSquare() {
-	this.checkCircle_String_double_double_double_double(jlit_635, float64(0.001), float64(int32(150)), float64(int32(150)), float64(int32(50)))
+	this.checkCircle_String_double_double_double_double(jlit_670, float64(0.001), float64(int32(150)), float64(int32(150)), float64(int32(50)))
+}
+func (this *AlgorithmConstruct_MaximumInscribedCircleTest) TestThinQuad() {
+	this.checkCircle_String_double_double_double_double(jlit_869, float64(0.001), float64(8.06225774829855), float64(1.9377422517014502), float64(0.93774225170145))
 }
 func (this *AlgorithmConstruct_MaximumInscribedCircleTest) TestDiamond() {
-	this.checkCircle_String_double_double_double_double(jlit_826, float64(0.001), float64(int32(150)), float64(int32(150)), float64(70.71))
+	this.checkCircle_String_double_double_double_double(jlit_861, float64(0.001), float64(int32(150)), float64(int32(150)), float64(70.71))
+}
+func (this *AlgorithmConstruct_MaximumInscribedCircleTest) TestChevron() {
+	this.checkCircle_String_double_double_double_double(jlit_870, float64(0.001), float64(2.82), float64(2.008), float64(1.008))
+}
+func (this *AlgorithmConstruct_MaximumInscribedCircleTest) TestChevronFat() {
+	this.checkCircle_String_double_double_double_double(jlit_871, float64(0.001), float64(4.7545), float64(3.0809), float64(2.081))
 }
 func (this *AlgorithmConstruct_MaximumInscribedCircleTest) TestCircle() {
-	var centre *Geom_Geometry = this.Read_String(jlit_787)
+	var centre *Geom_Geometry = this.Read_String(jlit_822)
 	var circle *Geom_Geometry = centre.Buffer_double_int(float64(int32(100)), int32(20))
 	this.checkCircle_Geometry_double_double_double_double(circle, float64(0.01), float64(int32(100)), float64(int32(100)), float64(99.92))
 }
 func (this *AlgorithmConstruct_MaximumInscribedCircleTest) TestKite() {
-	this.checkCircle_String_double_double_double_double(jlit_827, float64(0.01), float64(238.19), float64(138.19), float64(61.8))
+	this.checkCircle_String_double_double_double_double(jlit_872, float64(0.01), float64(238.19660112501052), float64(138.19660112501052), float64(61.803398874989476))
 }
 func (this *AlgorithmConstruct_MaximumInscribedCircleTest) TestKiteWithHole() {
-	this.checkCircle_String_double_double_double_double(jlit_828, float64(0.01), float64(257.47), float64(157.47), float64(42.52))
+	var wkt *java.String = jlit_873
+	this.checkCircle_String_double_double_double_double(wkt, float64(0.01), float64(257.47), float64(157.47), float64(42.529))
+	this.checkCircleAutoTol_String_double_double_double_double(wkt, float64(0.001), float64(257.47), float64(157.47), float64(42.529))
 }
 func (this *AlgorithmConstruct_MaximumInscribedCircleTest) TestDoubleKite() {
-	this.checkCircle_String_double_double_double_double(jlit_829, float64(0.01), float64(411.38), float64(149.99), float64(78.75))
+	var wkt *java.String = jlit_874
+	this.checkCircle_String_double_double_double_double(wkt, float64(0.01), float64(411.38), float64(149.99), float64(78.75))
+	this.checkCircleAutoTol_String_double_double_double_double(wkt, float64(0.001), float64(411.392), float64(149.971), float64(78.7378))
 }
 func (this *AlgorithmConstruct_MaximumInscribedCircleTest) TestCollapsedLine() {
-	this.checkCircle_String_double(jlit_830, float64(0.01))
+	this.checkCircle_String_double(jlit_875, float64(0.01))
 }
 func (this *AlgorithmConstruct_MaximumInscribedCircleTest) TestCollapsedLineFlat() {
-	this.checkCircle_String_double(jlit_831, float64(0.01))
+	this.checkCircle_String_double(jlit_876, float64(0.01))
 }
 func (this *AlgorithmConstruct_MaximumInscribedCircleTest) TestCollapsedPoint() {
-	this.checkCircle_String_double_double_double_double(jlit_832, float64(0.01), float64(int32(100)), float64(int32(100)), float64(int32(0)))
+	this.checkCircle_String_double_double_double_double(jlit_877, float64(0.01), float64(int32(100)), float64(int32(100)), float64(int32(0)))
 }
 func (this *AlgorithmConstruct_MaximumInscribedCircleTest) TestNearlyFlat() {
-	this.checkCircle_String_double(jlit_833, float64(0.01))
+	this.checkCircle_String_double(jlit_878, float64(0.01))
 }
 func (this *AlgorithmConstruct_MaximumInscribedCircleTest) TestVeryThin() {
-	this.checkCircle_String_double(jlit_834, float64(0.01))
+	this.checkCircle_String_double(jlit_879, float64(0.01))
+}
+func (this *AlgorithmConstruct_MaximumInscribedCircleTest) TestQuadWithCollinearVertex() {
+	this.checkCircle_String_double_double_double_double(jlit_880, float64(0.001), float64(5.0), float64(3.34314575050762), float64(1.6568542494923801))
 }
 func (this *AlgorithmConstruct_MaximumInscribedCircleTest) checkCircle_String_double(wkt *java.String, tolerance float64) {
 	var geom *Geom_Geometry = this.Read_String(wkt)
-	var mic *AlgorithmConstruct_MaximumInscribedCircle = AlgorithmConstruct_MaximumInscribedCircle_new(geom, tolerance)
+	var mic *AlgorithmConstruct_MaximumInscribedCircle = AlgorithmConstruct_MaximumInscribedCircle_new_Geometry_double(geom, tolerance)
 	var centerPoint *Geom_Geometry = (*Geom_Geometry)(unsafe.Pointer(mic.GetCenter()))
 	var dist float64 = geom.GetBoundary().Distance_Geometry(centerPoint)
 	junit.TestCase_assertTrue_boolean((dist < float64(float64(int32(2))*tolerance)))
@@ -106,22 +128,48 @@ func (this *AlgorithmConstruct_MaximumInscribedCircleTest) checkCircle_String_do
 func (this *AlgorithmConstruct_MaximumInscribedCircleTest) checkCircle_String_double_double_double_double(wkt *java.String, tolerance float64, x float64, y float64, expectedRadius float64) {
 	this.checkCircle_Geometry_double_double_double_double(this.Read_String(wkt), tolerance, x, y, expectedRadius)
 }
+func (this *AlgorithmConstruct_MaximumInscribedCircleTest) checkCircleAutoTol_String_double_double_double_double(wkt *java.String, tolerance float64, x float64, y float64, expectedRadius float64) {
+	this.checkCircleAutoTol_Geometry_double_double_double_double(this.Read_String(wkt), tolerance, x, y, expectedRadius)
+}
 func (this *AlgorithmConstruct_MaximumInscribedCircleTest) checkCircle_Geometry_double_double_double_double(geom *Geom_Geometry, tolerance float64, x float64, y float64, expectedRadius float64) {
-	var mic *AlgorithmConstruct_MaximumInscribedCircle = AlgorithmConstruct_MaximumInscribedCircle_new(geom, tolerance)
+	var mic *AlgorithmConstruct_MaximumInscribedCircle = AlgorithmConstruct_MaximumInscribedCircle_new_Geometry_double(geom, tolerance)
+	this.checkMIC_MaximumInscribedCircle_double_double_double_double(mic, tolerance, x, y, expectedRadius)
+}
+func (this *AlgorithmConstruct_MaximumInscribedCircleTest) checkCircleAutoTol_Geometry_double_double_double_double(geom *Geom_Geometry, tolerance float64, x float64, y float64, expectedRadius float64) {
+	var mic *AlgorithmConstruct_MaximumInscribedCircle = AlgorithmConstruct_MaximumInscribedCircle_new_Geometry(geom)
+	this.checkMIC_MaximumInscribedCircle_double_double_double_double(mic, tolerance, x, y, expectedRadius)
+}
+func (this *AlgorithmConstruct_MaximumInscribedCircleTest) checkMIC_MaximumInscribedCircle_double_double_double_double(mic *AlgorithmConstruct_MaximumInscribedCircle, tolerance float64, x float64, y float64, expectedRadius float64) {
 	var centerPoint *Geom_Geometry = (*Geom_Geometry)(unsafe.Pointer(mic.GetCenter()))
+	var radiusLine *Geom_LineString = mic.GetRadiusLine()
+	var radiusPt *Geom_Coordinate = mic.GetRadiusPoint().GetCoordinate_impl()
 	var centerPt *Geom_Coordinate = centerPoint.GetCoordinate()
 	var expectedCenter *Geom_Coordinate = Geom_Coordinate_new_double_double(x, y)
 	this.CheckEqualXY_Coordinate_Coordinate_double(expectedCenter, centerPt, float64(float64(int32(2))*tolerance))
-	var radiusLine *Geom_LineString = mic.GetRadiusLine()
 	var actualRadius float64 = radiusLine.GetLength_impl()
-	junit.TestCase_assertEquals_String_double_double_double(jlit_805, expectedRadius, actualRadius, float64(float64(int32(2))*tolerance))
-	this.CheckEqualXY_String_Coordinate_Coordinate(jlit_806, centerPt, radiusLine.GetCoordinateN_int(int32(0)))
-	var radiusPt *Geom_Coordinate = mic.GetRadiusPoint().GetCoordinate_impl()
-	this.CheckEqualXY_String_Coordinate_Coordinate(jlit_807, radiusPt, radiusLine.GetCoordinateN_int(int32(1)))
+	junit.TestCase_assertEquals_String_double_double_double(jlit_840, expectedRadius, actualRadius, float64(float64(int32(2))*tolerance))
+	this.CheckEqualXY_String_Coordinate_Coordinate(jlit_841, centerPt, radiusLine.GetCoordinateN_int(int32(0)))
+	this.CheckEqualXY_String_Coordinate_Coordinate(jlit_842, radiusPt, radiusLine.GetCoordinateN_int(int32(1)))
+}
+func TestAlgorithmConstruct_MaximumInscribedCircleTest_testChevron(t *testing.T) {
+	junit.Run(t, func() {
+		tc := AlgorithmConstruct_MaximumInscribedCircleTest_new(jlit_881)
+		tc.SetUp_impl()
+		defer tc.TearDown()
+		tc.TestChevron()
+	})
+}
+func TestAlgorithmConstruct_MaximumInscribedCircleTest_testChevronFat(t *testing.T) {
+	junit.Run(t, func() {
+		tc := AlgorithmConstruct_MaximumInscribedCircleTest_new(jlit_882)
+		tc.SetUp_impl()
+		defer tc.TearDown()
+		tc.TestChevronFat()
+	})
 }
 func TestAlgorithmConstruct_MaximumInscribedCircleTest_testCircle(t *testing.T) {
 	junit.Run(t, func() {
-		tc := AlgorithmConstruct_MaximumInscribedCircleTest_new(jlit_835)
+		tc := AlgorithmConstruct_MaximumInscribedCircleTest_new(jlit_883)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestCircle()
@@ -129,7 +177,7 @@ func TestAlgorithmConstruct_MaximumInscribedCircleTest_testCircle(t *testing.T) 
 }
 func TestAlgorithmConstruct_MaximumInscribedCircleTest_testCollapsedLine(t *testing.T) {
 	junit.Run(t, func() {
-		tc := AlgorithmConstruct_MaximumInscribedCircleTest_new(jlit_836)
+		tc := AlgorithmConstruct_MaximumInscribedCircleTest_new(jlit_884)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestCollapsedLine()
@@ -137,7 +185,7 @@ func TestAlgorithmConstruct_MaximumInscribedCircleTest_testCollapsedLine(t *test
 }
 func TestAlgorithmConstruct_MaximumInscribedCircleTest_testCollapsedLineFlat(t *testing.T) {
 	junit.Run(t, func() {
-		tc := AlgorithmConstruct_MaximumInscribedCircleTest_new(jlit_837)
+		tc := AlgorithmConstruct_MaximumInscribedCircleTest_new(jlit_885)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestCollapsedLineFlat()
@@ -145,7 +193,7 @@ func TestAlgorithmConstruct_MaximumInscribedCircleTest_testCollapsedLineFlat(t *
 }
 func TestAlgorithmConstruct_MaximumInscribedCircleTest_testCollapsedPoint(t *testing.T) {
 	junit.Run(t, func() {
-		tc := AlgorithmConstruct_MaximumInscribedCircleTest_new(jlit_838)
+		tc := AlgorithmConstruct_MaximumInscribedCircleTest_new(jlit_886)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestCollapsedPoint()
@@ -153,7 +201,7 @@ func TestAlgorithmConstruct_MaximumInscribedCircleTest_testCollapsedPoint(t *tes
 }
 func TestAlgorithmConstruct_MaximumInscribedCircleTest_testDiamond(t *testing.T) {
 	junit.Run(t, func() {
-		tc := AlgorithmConstruct_MaximumInscribedCircleTest_new(jlit_839)
+		tc := AlgorithmConstruct_MaximumInscribedCircleTest_new(jlit_864)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestDiamond()
@@ -161,7 +209,7 @@ func TestAlgorithmConstruct_MaximumInscribedCircleTest_testDiamond(t *testing.T)
 }
 func TestAlgorithmConstruct_MaximumInscribedCircleTest_testDoubleKite(t *testing.T) {
 	junit.Run(t, func() {
-		tc := AlgorithmConstruct_MaximumInscribedCircleTest_new(jlit_840)
+		tc := AlgorithmConstruct_MaximumInscribedCircleTest_new(jlit_887)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestDoubleKite()
@@ -169,7 +217,7 @@ func TestAlgorithmConstruct_MaximumInscribedCircleTest_testDoubleKite(t *testing
 }
 func TestAlgorithmConstruct_MaximumInscribedCircleTest_testKite(t *testing.T) {
 	junit.Run(t, func() {
-		tc := AlgorithmConstruct_MaximumInscribedCircleTest_new(jlit_841)
+		tc := AlgorithmConstruct_MaximumInscribedCircleTest_new(jlit_888)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestKite()
@@ -177,7 +225,7 @@ func TestAlgorithmConstruct_MaximumInscribedCircleTest_testKite(t *testing.T) {
 }
 func TestAlgorithmConstruct_MaximumInscribedCircleTest_testKiteWithHole(t *testing.T) {
 	junit.Run(t, func() {
-		tc := AlgorithmConstruct_MaximumInscribedCircleTest_new(jlit_842)
+		tc := AlgorithmConstruct_MaximumInscribedCircleTest_new(jlit_889)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestKiteWithHole()
@@ -185,23 +233,55 @@ func TestAlgorithmConstruct_MaximumInscribedCircleTest_testKiteWithHole(t *testi
 }
 func TestAlgorithmConstruct_MaximumInscribedCircleTest_testNearlyFlat(t *testing.T) {
 	junit.Run(t, func() {
-		tc := AlgorithmConstruct_MaximumInscribedCircleTest_new(jlit_843)
+		tc := AlgorithmConstruct_MaximumInscribedCircleTest_new(jlit_890)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestNearlyFlat()
 	})
 }
+func TestAlgorithmConstruct_MaximumInscribedCircleTest_testQuadWithCollinearVertex(t *testing.T) {
+	junit.Run(t, func() {
+		tc := AlgorithmConstruct_MaximumInscribedCircleTest_new(jlit_891)
+		tc.SetUp_impl()
+		defer tc.TearDown()
+		tc.TestQuadWithCollinearVertex()
+	})
+}
 func TestAlgorithmConstruct_MaximumInscribedCircleTest_testSquare(t *testing.T) {
 	junit.Run(t, func() {
-		tc := AlgorithmConstruct_MaximumInscribedCircleTest_new(jlit_844)
+		tc := AlgorithmConstruct_MaximumInscribedCircleTest_new(jlit_892)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestSquare()
 	})
 }
+func TestAlgorithmConstruct_MaximumInscribedCircleTest_testThinQuad(t *testing.T) {
+	junit.Run(t, func() {
+		tc := AlgorithmConstruct_MaximumInscribedCircleTest_new(jlit_866)
+		tc.SetUp_impl()
+		defer tc.TearDown()
+		tc.TestThinQuad()
+	})
+}
+func TestAlgorithmConstruct_MaximumInscribedCircleTest_testTriangleObtuse(t *testing.T) {
+	junit.Run(t, func() {
+		tc := AlgorithmConstruct_MaximumInscribedCircleTest_new(jlit_893)
+		tc.SetUp_impl()
+		defer tc.TearDown()
+		tc.TestTriangleObtuse()
+	})
+}
+func TestAlgorithmConstruct_MaximumInscribedCircleTest_testTriangleRight(t *testing.T) {
+	junit.Run(t, func() {
+		tc := AlgorithmConstruct_MaximumInscribedCircleTest_new(jlit_894)
+		tc.SetUp_impl()
+		defer tc.TearDown()
+		tc.TestTriangleRight()
+	})
+}
 func TestAlgorithmConstruct_MaximumInscribedCircleTest_testVeryThin(t *testing.T) {
 	junit.Run(t, func() {
-		tc := AlgorithmConstruct_MaximumInscribedCircleTest_new(jlit_845)
+		tc := AlgorithmConstruct_MaximumInscribedCircleTest_new(jlit_895)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestVeryThin()

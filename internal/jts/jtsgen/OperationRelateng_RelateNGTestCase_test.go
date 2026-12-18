@@ -35,13 +35,13 @@ func OperationRelateng_RelateNGTestCase_isInstance(o any) bool {
 	return ok
 }
 func OperationRelateng_RelateNGTestCase_isKind(p *Testjts_GeometryTestCase) bool {
-	return p != nil && p.jkind_ >= 284 && p.jkind_ <= 287
+	return p != nil && p.jkind_ >= 296 && p.jkind_ <= 299
 }
 func OperationRelateng_RelateNGTestCase_downcast(p *Testjts_GeometryTestCase) *OperationRelateng_RelateNGTestCase {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 284 || p.jkind_ > 287 {
+	if p.jkind_ < 296 || p.jkind_ > 299 {
 		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.relateng.RelateNGTestCase"))
 	}
 	return (*OperationRelateng_RelateNGTestCase)(unsafe.Pointer(p))
@@ -83,6 +83,16 @@ func (this *OperationRelateng_RelateNGTestCase) CheckEquals_String_String_boolea
 func (this *OperationRelateng_RelateNGTestCase) CheckRelate_String_String_String(wkta *java.String, wktb *java.String, expectedValue *java.String) {
 	var a *Geom_Geometry = this.Read_String(wkta)
 	var b *Geom_Geometry = this.Read_String(wktb)
+	this.checkRelate_Geometry_Geometry_String(a, b, expectedValue)
+	var imTrans *java.String = Geom_IntersectionMatrix_transpose(expectedValue)
+	this.checkRelate_Geometry_Geometry_String(b, a, imTrans)
+}
+func (this *OperationRelateng_RelateNGTestCase) CheckRelateNoTranspose_String_String_String(wkta *java.String, wktb *java.String, expectedValue *java.String) {
+	var a *Geom_Geometry = this.Read_String(wkta)
+	var b *Geom_Geometry = this.Read_String(wktb)
+	this.checkRelate_Geometry_Geometry_String(a, b, expectedValue)
+}
+func (this *OperationRelateng_RelateNGTestCase) checkRelate_Geometry_Geometry_String(a *Geom_Geometry, b *Geom_Geometry, expectedValue *java.String) {
 	var pred *OperationRelateng_RelateMatrixPredicate = OperationRelateng_RelateMatrixPredicate_new()
 	var predTrace OperationRelateng_TopologyPredicate = this.Trace_TopologyPredicate(java.AnyTo[OperationRelateng_TopologyPredicate](OperationRelateng_BasicPredicate_toAny((*OperationRelateng_BasicPredicate)(unsafe.Pointer(pred)))))
 	OperationRelateng_RelateNG_relate_Geometry_Geometry_TopologyPredicate(a, b, predTrace)
@@ -104,21 +114,27 @@ func (this *OperationRelateng_RelateNGTestCase) CheckPrepared_String_String(wkta
 	var a *Geom_Geometry = this.Read_String(wkta)
 	var b *Geom_Geometry = this.Read_String(wktb)
 	var prep_a *OperationRelateng_RelateNG = OperationRelateng_RelateNG_prepare_Geometry(a)
-	junit.TestCase_assertEquals_String_boolean_boolean(jlit_4318, prep_a.Evaluate_Geometry_TopologyPredicate(b, OperationRelateng_RelatePredicate_equalsTopo()), OperationRelateng_RelateNG_relate_Geometry_Geometry_TopologyPredicate(a, b, OperationRelateng_RelatePredicate_equalsTopo()))
-	junit.TestCase_assertEquals_String_boolean_boolean(jlit_354, prep_a.Evaluate_Geometry_TopologyPredicate(b, OperationRelateng_RelatePredicate_intersects()), OperationRelateng_RelateNG_relate_Geometry_Geometry_TopologyPredicate(a, b, OperationRelateng_RelatePredicate_intersects()))
-	junit.TestCase_assertEquals_String_boolean_boolean(jlit_355, prep_a.Evaluate_Geometry_TopologyPredicate(b, OperationRelateng_RelatePredicate_disjoint()), OperationRelateng_RelateNG_relate_Geometry_Geometry_TopologyPredicate(a, b, OperationRelateng_RelatePredicate_disjoint()))
-	junit.TestCase_assertEquals_String_boolean_boolean(jlit_358, prep_a.Evaluate_Geometry_TopologyPredicate(b, OperationRelateng_RelatePredicate_covers()), OperationRelateng_RelateNG_relate_Geometry_Geometry_TopologyPredicate(a, b, OperationRelateng_RelatePredicate_covers()))
-	junit.TestCase_assertEquals_String_boolean_boolean(jlit_359, prep_a.Evaluate_Geometry_TopologyPredicate(b, OperationRelateng_RelatePredicate_coveredBy()), OperationRelateng_RelateNG_relate_Geometry_Geometry_TopologyPredicate(a, b, OperationRelateng_RelatePredicate_coveredBy()))
-	junit.TestCase_assertEquals_String_boolean_boolean(jlit_357, prep_a.Evaluate_Geometry_TopologyPredicate(b, OperationRelateng_RelatePredicate_within()), OperationRelateng_RelateNG_relate_Geometry_Geometry_TopologyPredicate(a, b, OperationRelateng_RelatePredicate_within()))
-	junit.TestCase_assertEquals_String_boolean_boolean(jlit_356, prep_a.Evaluate_Geometry_TopologyPredicate(b, OperationRelateng_RelatePredicate_contains()), OperationRelateng_RelateNG_relate_Geometry_Geometry_TopologyPredicate(a, b, OperationRelateng_RelatePredicate_contains()))
-	junit.TestCase_assertEquals_String_boolean_boolean(jlit_360, prep_a.Evaluate_Geometry_TopologyPredicate(b, OperationRelateng_RelatePredicate_crosses()), OperationRelateng_RelateNG_relate_Geometry_Geometry_TopologyPredicate(a, b, OperationRelateng_RelatePredicate_crosses()))
-	junit.TestCase_assertEquals_String_boolean_boolean(jlit_363, prep_a.Evaluate_Geometry_TopologyPredicate(b, OperationRelateng_RelatePredicate_touches()), OperationRelateng_RelateNG_relate_Geometry_Geometry_TopologyPredicate(a, b, OperationRelateng_RelatePredicate_touches()))
-	junit.TestCase_assertEquals_String_String_String(jlit_4319, prep_a.Evaluate_Geometry(b).ToString(), OperationRelateng_RelateNG_relate_Geometry_Geometry(a, b).ToString())
+	junit.TestCase_assertEquals_String_boolean_boolean(jlit_4732, prep_a.Evaluate_Geometry_TopologyPredicate(b, OperationRelateng_RelatePredicate_equalsTopo()), OperationRelateng_RelateNG_relate_Geometry_Geometry_TopologyPredicate(a, b, OperationRelateng_RelatePredicate_equalsTopo()))
+	junit.TestCase_assertEquals_String_boolean_boolean(jlit_365, prep_a.Evaluate_Geometry_TopologyPredicate(b, OperationRelateng_RelatePredicate_intersects()), OperationRelateng_RelateNG_relate_Geometry_Geometry_TopologyPredicate(a, b, OperationRelateng_RelatePredicate_intersects()))
+	junit.TestCase_assertEquals_String_boolean_boolean(jlit_366, prep_a.Evaluate_Geometry_TopologyPredicate(b, OperationRelateng_RelatePredicate_disjoint()), OperationRelateng_RelateNG_relate_Geometry_Geometry_TopologyPredicate(a, b, OperationRelateng_RelatePredicate_disjoint()))
+	junit.TestCase_assertEquals_String_boolean_boolean(jlit_369, prep_a.Evaluate_Geometry_TopologyPredicate(b, OperationRelateng_RelatePredicate_covers()), OperationRelateng_RelateNG_relate_Geometry_Geometry_TopologyPredicate(a, b, OperationRelateng_RelatePredicate_covers()))
+	junit.TestCase_assertEquals_String_boolean_boolean(jlit_370, prep_a.Evaluate_Geometry_TopologyPredicate(b, OperationRelateng_RelatePredicate_coveredBy()), OperationRelateng_RelateNG_relate_Geometry_Geometry_TopologyPredicate(a, b, OperationRelateng_RelatePredicate_coveredBy()))
+	junit.TestCase_assertEquals_String_boolean_boolean(jlit_368, prep_a.Evaluate_Geometry_TopologyPredicate(b, OperationRelateng_RelatePredicate_within()), OperationRelateng_RelateNG_relate_Geometry_Geometry_TopologyPredicate(a, b, OperationRelateng_RelatePredicate_within()))
+	junit.TestCase_assertEquals_String_boolean_boolean(jlit_367, prep_a.Evaluate_Geometry_TopologyPredicate(b, OperationRelateng_RelatePredicate_contains()), OperationRelateng_RelateNG_relate_Geometry_Geometry_TopologyPredicate(a, b, OperationRelateng_RelatePredicate_contains()))
+	junit.TestCase_assertEquals_String_boolean_boolean(jlit_371, prep_a.Evaluate_Geometry_TopologyPredicate(b, OperationRelateng_RelatePredicate_crosses()), OperationRelateng_RelateNG_relate_Geometry_Geometry_TopologyPredicate(a, b, OperationRelateng_RelatePredicate_crosses()))
+	junit.TestCase_assertEquals_String_boolean_boolean(jlit_374, prep_a.Evaluate_Geometry_TopologyPredicate(b, OperationRelateng_RelatePredicate_touches()), OperationRelateng_RelateNG_relate_Geometry_Geometry_TopologyPredicate(a, b, OperationRelateng_RelatePredicate_touches()))
+	junit.TestCase_assertEquals_String_String_String(jlit_4733, prep_a.Evaluate_Geometry(b).ToString(), OperationRelateng_RelateNG_relate_Geometry_Geometry(a, b).ToString())
+}
+func (this *OperationRelateng_RelateNGTestCase) CheckPreparedMatches_String_String_String(wkta *java.String, wktb *java.String, pattern *java.String) {
+	var a *Geom_Geometry = this.Read_String(wkta)
+	var b *Geom_Geometry = this.Read_String(wktb)
+	var prep_a *OperationRelateng_RelateNG = OperationRelateng_RelateNG_prepare_Geometry(a)
+	junit.TestCase_assertEquals_String_boolean_boolean(java.Concat(jlit_4734, pattern), prep_a.Evaluate_Geometry_TopologyPredicate(b, OperationRelateng_RelatePredicate_matches(pattern)), OperationRelateng_RelateNG_relate_Geometry_Geometry_TopologyPredicate(a, b, OperationRelateng_RelatePredicate_matches(pattern)))
 }
 func (this *OperationRelateng_RelateNGTestCase) Trace_TopologyPredicate(pred OperationRelateng_TopologyPredicate) OperationRelateng_TopologyPredicate {
 	if !this.isTrace {
 		return pred
 	}
-	java.System_out.Println_String(java.Concat(jlit_4320, pred.Name()))
+	java.System_out.Println_String(java.Concat(jlit_4735, pred.Name()))
 	return OperationRelateng_TopologyPredicateTracer_trace(pred)
 }

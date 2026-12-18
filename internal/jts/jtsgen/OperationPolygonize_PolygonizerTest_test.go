@@ -41,60 +41,60 @@ func OperationPolygonize_PolygonizerTest_isInstance(o any) bool {
 	return ok
 }
 func OperationPolygonize_PolygonizerTest_isKind(p *Testjts_GeometryTestCase) bool {
-	return p != nil && p.jkind_ >= 275 && p.jkind_ <= 275
+	return p != nil && p.jkind_ >= 287 && p.jkind_ <= 287
 }
 func OperationPolygonize_PolygonizerTest_downcast(p *Testjts_GeometryTestCase) *OperationPolygonize_PolygonizerTest {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 275 || p.jkind_ > 275 {
+	if p.jkind_ < 287 || p.jkind_ > 287 {
 		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.polygonize.PolygonizerTest"))
 	}
 	return (*OperationPolygonize_PolygonizerTest)(unsafe.Pointer(p))
 }
 func OperationPolygonize_PolygonizerTest_new(name *java.String) *OperationPolygonize_PolygonizerTest {
 	this := &OperationPolygonize_PolygonizerTest{}
-	this.jkind_ = 275
+	this.jkind_ = 287
 	this.JSetSelf(this)
 	this.OperationPolygonize_PolygonizerTest_init(name)
 	return this
 }
 func (this *OperationPolygonize_PolygonizerTest) OperationPolygonize_PolygonizerTest_init(name *java.String) {
-	this.LINES_CHECKERBOARD = []*java.String{jlit_3877, jlit_3878, jlit_3879, jlit_3880, jlit_3881, jlit_3882, jlit_3533, jlit_3883, jlit_3884, jlit_3885, jlit_3886, jlit_3887, jlit_3888, jlit_3889, jlit_3890, jlit_3891, jlit_3892, jlit_3893, jlit_3894, jlit_3895}
+	this.LINES_CHECKERBOARD = []*java.String{jlit_4261, jlit_4262, jlit_4263, jlit_4264, jlit_4265, jlit_4266, jlit_3917, jlit_4267, jlit_4268, jlit_4269, jlit_4270, jlit_4271, jlit_4272, jlit_4273, jlit_4274, jlit_4275, jlit_4276, jlit_4277, jlit_4278, jlit_4279}
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *OperationPolygonize_PolygonizerTest) TestEmptyInput() {
-	this.checkPolygonize_StringArr_StringArr([]*java.String{jlit_1038, jlit_1038}, []*java.String{})
+	this.checkPolygonize_StringArr_StringArr([]*java.String{jlit_896, jlit_896}, []*java.String{})
 }
 func (this *OperationPolygonize_PolygonizerTest) TestPolygonWithTouchingHole() {
-	this.checkPolygonize_StringArr_StringArr([]*java.String{jlit_3896, jlit_3897}, []*java.String{jlit_3898, jlit_3899})
+	this.checkPolygonize_StringArr_StringArr([]*java.String{jlit_4280, jlit_4281}, []*java.String{jlit_4282, jlit_4283})
 }
 func (this *OperationPolygonize_PolygonizerTest) TestPolygonWithTouchingHoleAndNotch() {
-	this.checkPolygonize_StringArr_StringArr([]*java.String{jlit_3900, jlit_3901, jlit_3902, jlit_3903, jlit_3904, jlit_3905}, []*java.String{jlit_3906, jlit_3907, jlit_3908})
+	this.checkPolygonize_StringArr_StringArr([]*java.String{jlit_4284, jlit_4285, jlit_4286, jlit_4287, jlit_4288, jlit_4289}, []*java.String{jlit_4290, jlit_4291, jlit_4292})
 }
 func (this *OperationPolygonize_PolygonizerTest) TestPolygonal1() {
-	this.checkPolygonize_boolean_StringArr_StringArr(true, []*java.String{jlit_3909, jlit_3910}, []*java.String{jlit_3911})
+	this.checkPolygonize_boolean_StringArr_StringArr(true, []*java.String{jlit_4293, jlit_4294}, []*java.String{jlit_4295})
 }
 func (this *OperationPolygonize_PolygonizerTest) TestPolygonal2() {
-	this.checkPolygonize_boolean_StringArr_StringArr(true, []*java.String{jlit_3912, jlit_3913, jlit_3914, jlit_3915, jlit_3916, jlit_3917, jlit_3918}, []*java.String{jlit_3919, jlit_3920})
+	this.checkPolygonize_boolean_StringArr_StringArr(true, []*java.String{jlit_4296, jlit_4297, jlit_4298, jlit_4299, jlit_4300, jlit_4301, jlit_4302}, []*java.String{jlit_4303, jlit_4304})
 }
 func (this *OperationPolygonize_PolygonizerTest) TestPolygonal_OuterOnly_1() {
-	this.checkPolygonize_boolean_StringArr_StringArr(true, []*java.String{jlit_3921, jlit_3533, jlit_3922, jlit_3923}, []*java.String{jlit_3924})
+	this.checkPolygonize_boolean_StringArr_StringArr(true, []*java.String{jlit_4305, jlit_3917, jlit_4306, jlit_4307}, []*java.String{jlit_4308})
 }
 func (this *OperationPolygonize_PolygonizerTest) TestPolygonal_OuterOnly_2() {
-	this.checkPolygonize_boolean_StringArr_StringArr(true, []*java.String{jlit_3925, jlit_3644, jlit_3926, jlit_3927, jlit_3928, jlit_3929, jlit_3930}, []*java.String{jlit_3931, jlit_3932})
+	this.checkPolygonize_boolean_StringArr_StringArr(true, []*java.String{jlit_4309, jlit_4027, jlit_4310, jlit_4311, jlit_4312, jlit_4313, jlit_4314}, []*java.String{jlit_4315, jlit_4316})
 }
 func (this *OperationPolygonize_PolygonizerTest) TestPolygonal_OuterOnly_Checkerboard() {
-	this.checkPolygonize_boolean_StringArr_StringArr(true, this.LINES_CHECKERBOARD, []*java.String{jlit_3531, jlit_3933, jlit_3934, jlit_3935, jlit_3936})
+	this.checkPolygonize_boolean_StringArr_StringArr(true, this.LINES_CHECKERBOARD, []*java.String{jlit_3915, jlit_4317, jlit_4318, jlit_4319, jlit_4320})
 }
 func (this *OperationPolygonize_PolygonizerTest) TestNonNodedWithHoleNotAssignable() {
-	this.checkPolygonizeNoError_StringArr([]*java.String{jlit_3937})
+	this.checkPolygonizeNoError_StringArr([]*java.String{jlit_4321})
 }
 func (this *OperationPolygonize_PolygonizerTest) TestUniqueInvalidRings() {
-	this.checkPolygonizeInvalidRings_String_String(jlit_3938, jlit_3939)
+	this.checkPolygonizeInvalidRings_String_String(jlit_4322, jlit_4323)
 }
 func (this *OperationPolygonize_PolygonizerTest) TestUniqueInvalidRings2() {
-	this.checkPolygonizeInvalidRings_String_String(jlit_3940, jlit_3941)
+	this.checkPolygonizeInvalidRings_String_String(jlit_4324, jlit_4325)
 }
 func (this *OperationPolygonize_PolygonizerTest) checkPolygonize_StringArr_StringArr(inputWKT []*java.String, expectedWKT []*java.String) {
 	this.checkPolygonize_boolean_StringArr_StringArr(false, inputWKT, expectedWKT)
@@ -123,7 +123,7 @@ func (this *OperationPolygonize_PolygonizerTest) checkPolygonizeNoError_StringAr
 			var ex *java.Throwable = java.Throwable_fromAny(jex)
 			{
 				ex.PrintStackTrace()
-				junit.TestCase_fail_String(jlit_3942)
+				junit.TestCase_fail_String(jlit_4326)
 			}
 			return 0, true
 		}
@@ -141,7 +141,7 @@ func (this *OperationPolygonize_PolygonizerTest) checkPolygonizeInvalidRings_Str
 }
 func TestOperationPolygonize_PolygonizerTest_testEmptyInput(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationPolygonize_PolygonizerTest_new(jlit_3943)
+		tc := OperationPolygonize_PolygonizerTest_new(jlit_4327)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestEmptyInput()
@@ -149,7 +149,7 @@ func TestOperationPolygonize_PolygonizerTest_testEmptyInput(t *testing.T) {
 }
 func TestOperationPolygonize_PolygonizerTest_testNonNodedWithHoleNotAssignable(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationPolygonize_PolygonizerTest_new(jlit_3944)
+		tc := OperationPolygonize_PolygonizerTest_new(jlit_4328)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestNonNodedWithHoleNotAssignable()
@@ -157,7 +157,7 @@ func TestOperationPolygonize_PolygonizerTest_testNonNodedWithHoleNotAssignable(t
 }
 func TestOperationPolygonize_PolygonizerTest_testPolygonWithTouchingHole(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationPolygonize_PolygonizerTest_new(jlit_3945)
+		tc := OperationPolygonize_PolygonizerTest_new(jlit_4329)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonWithTouchingHole()
@@ -165,7 +165,7 @@ func TestOperationPolygonize_PolygonizerTest_testPolygonWithTouchingHole(t *test
 }
 func TestOperationPolygonize_PolygonizerTest_testPolygonWithTouchingHoleAndNotch(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationPolygonize_PolygonizerTest_new(jlit_3946)
+		tc := OperationPolygonize_PolygonizerTest_new(jlit_4330)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonWithTouchingHoleAndNotch()
@@ -173,7 +173,7 @@ func TestOperationPolygonize_PolygonizerTest_testPolygonWithTouchingHoleAndNotch
 }
 func TestOperationPolygonize_PolygonizerTest_testPolygonal1(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationPolygonize_PolygonizerTest_new(jlit_3947)
+		tc := OperationPolygonize_PolygonizerTest_new(jlit_4331)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonal1()
@@ -181,7 +181,7 @@ func TestOperationPolygonize_PolygonizerTest_testPolygonal1(t *testing.T) {
 }
 func TestOperationPolygonize_PolygonizerTest_testPolygonal2(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationPolygonize_PolygonizerTest_new(jlit_3948)
+		tc := OperationPolygonize_PolygonizerTest_new(jlit_4332)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonal2()
@@ -189,7 +189,7 @@ func TestOperationPolygonize_PolygonizerTest_testPolygonal2(t *testing.T) {
 }
 func TestOperationPolygonize_PolygonizerTest_testPolygonal_OuterOnly_1(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationPolygonize_PolygonizerTest_new(jlit_3949)
+		tc := OperationPolygonize_PolygonizerTest_new(jlit_4333)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonal_OuterOnly_1()
@@ -197,7 +197,7 @@ func TestOperationPolygonize_PolygonizerTest_testPolygonal_OuterOnly_1(t *testin
 }
 func TestOperationPolygonize_PolygonizerTest_testPolygonal_OuterOnly_2(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationPolygonize_PolygonizerTest_new(jlit_3950)
+		tc := OperationPolygonize_PolygonizerTest_new(jlit_4334)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonal_OuterOnly_2()
@@ -205,7 +205,7 @@ func TestOperationPolygonize_PolygonizerTest_testPolygonal_OuterOnly_2(t *testin
 }
 func TestOperationPolygonize_PolygonizerTest_testPolygonal_OuterOnly_Checkerboard(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationPolygonize_PolygonizerTest_new(jlit_3951)
+		tc := OperationPolygonize_PolygonizerTest_new(jlit_4335)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonal_OuterOnly_Checkerboard()
@@ -213,7 +213,7 @@ func TestOperationPolygonize_PolygonizerTest_testPolygonal_OuterOnly_Checkerboar
 }
 func TestOperationPolygonize_PolygonizerTest_testUniqueInvalidRings(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationPolygonize_PolygonizerTest_new(jlit_3952)
+		tc := OperationPolygonize_PolygonizerTest_new(jlit_4336)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestUniqueInvalidRings()
@@ -221,7 +221,7 @@ func TestOperationPolygonize_PolygonizerTest_testUniqueInvalidRings(t *testing.T
 }
 func TestOperationPolygonize_PolygonizerTest_testUniqueInvalidRings2(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationPolygonize_PolygonizerTest_new(jlit_3953)
+		tc := OperationPolygonize_PolygonizerTest_new(jlit_4337)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestUniqueInvalidRings2()

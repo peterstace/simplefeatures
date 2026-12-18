@@ -40,20 +40,20 @@ func Simplify_TopologyPreservingSimplifierTest_isInstance(o any) bool {
 	return ok
 }
 func Simplify_TopologyPreservingSimplifierTest_isKind(p *Testjts_GeometryTestCase) bool {
-	return p != nil && p.jkind_ >= 301 && p.jkind_ <= 301
+	return p != nil && p.jkind_ >= 315 && p.jkind_ <= 315
 }
 func Simplify_TopologyPreservingSimplifierTest_downcast(p *Testjts_GeometryTestCase) *Simplify_TopologyPreservingSimplifierTest {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 301 || p.jkind_ > 301 {
+	if p.jkind_ < 315 || p.jkind_ > 315 {
 		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.simplify.TopologyPreservingSimplifierTest"))
 	}
 	return (*Simplify_TopologyPreservingSimplifierTest)(unsafe.Pointer(p))
 }
 func Simplify_TopologyPreservingSimplifierTest_new(name *java.String) *Simplify_TopologyPreservingSimplifierTest {
 	this := &Simplify_TopologyPreservingSimplifierTest{}
-	this.jkind_ = 301
+	this.jkind_ = 315
 	this.JSetSelf(this)
 	this.Simplify_TopologyPreservingSimplifierTest_init(name)
 	return this
@@ -62,105 +62,109 @@ func (this *Simplify_TopologyPreservingSimplifierTest) Simplify_TopologyPreservi
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *Simplify_TopologyPreservingSimplifierTest) TestPoint() {
-	this.checkTPSNoChange_String_double(jlit_568, float64(int32(1)))
+	this.checkTPSNoChange_String_double(jlit_582, float64(int32(1)))
 }
 func (this *Simplify_TopologyPreservingSimplifierTest) TestPolygonEmpty() {
-	this.checkTPSNoChange_String_double(jlit_4589, float64(int32(1)))
+	this.checkTPSNoChange_String_double(jlit_5026, float64(int32(1)))
 }
 func (this *Simplify_TopologyPreservingSimplifierTest) TestPolygonFlatVertices() {
-	this.checkTPS_String_double_String(jlit_4669, float64(int32(10)), jlit_4591)
+	this.checkTPS_String_double_String(jlit_5108, float64(int32(10)), jlit_5028)
 }
 func (this *Simplify_TopologyPreservingSimplifierTest) TestPolygonNoReduction() {
-	this.checkTPSNoChange_String_double(jlit_4591, float64(int32(10)))
+	this.checkTPSNoChange_String_double(jlit_5028, float64(int32(10)))
 }
 func (this *Simplify_TopologyPreservingSimplifierTest) TestPolygonNoReductionWithConflicts() {
-	this.checkTPSNoChange_String_double(jlit_4592, float64(int32(10)))
+	this.checkTPSNoChange_String_double(jlit_5029, float64(int32(10)))
 }
 func (this *Simplify_TopologyPreservingSimplifierTest) TestPolygonWithTouchingHole() {
-	this.checkTPS_String_double_String(jlit_4670, float64(int32(10)), jlit_4670)
+	this.checkTPS_String_double_String(jlit_5109, float64(int32(10)), jlit_5109)
 }
 func (this *Simplify_TopologyPreservingSimplifierTest) TestFlattishPolygon() {
-	this.checkTPS_String_double_String(jlit_4598, float64(int32(10)), jlit_4671)
+	this.checkTPS_String_double_String(jlit_5035, float64(int32(10)), jlit_5110)
 }
 func (this *Simplify_TopologyPreservingSimplifierTest) TestPolygonWithFlattishHole() {
-	this.checkTPS_String_double_String(jlit_4672, float64(int32(20)), jlit_4672)
+	this.checkTPS_String_double_String(jlit_5111, float64(int32(20)), jlit_5111)
 }
 func (this *Simplify_TopologyPreservingSimplifierTest) TestTinySquare() {
-	this.checkTPS_String_double_String(jlit_4599, float64(int32(10)), jlit_4673)
+	this.checkTPS_String_double_String(jlit_5036, float64(int32(10)), jlit_5112)
 }
 func (this *Simplify_TopologyPreservingSimplifierTest) TestTinyLineString() {
-	this.checkTPS_String_double_String(jlit_4602, float64(int32(10)), jlit_4603)
+	this.checkTPS_String_double_String(jlit_5039, float64(int32(10)), jlit_5040)
 }
 func (this *Simplify_TopologyPreservingSimplifierTest) TestTinyClosedLineString() {
-	this.checkTPSNoChange_String_double(jlit_4674, float64(int32(10)))
+	this.checkTPSNoChange_String_double(jlit_5113, float64(int32(10)))
 }
 func (this *Simplify_TopologyPreservingSimplifierTest) TestMultiPoint() {
-	this.checkTPSNoChange_String_double(jlit_4604, float64(int32(10)))
+	this.checkTPSNoChange_String_double(jlit_5043, float64(int32(10)))
 }
 func (this *Simplify_TopologyPreservingSimplifierTest) TestMultiLineString() {
-	this.checkTPS_String_double_String(jlit_4675, float64(int32(10)), jlit_4676)
+	this.checkTPS_String_double_String(jlit_5114, float64(int32(10)), jlit_5115)
 }
 func (this *Simplify_TopologyPreservingSimplifierTest) TestMultiLineStringWithEmpty() {
-	this.checkTPS_String_double_String(jlit_4677, float64(int32(10)), jlit_4676)
+	this.checkTPS_String_double_String(jlit_5116, float64(int32(10)), jlit_5115)
 }
 func (this *Simplify_TopologyPreservingSimplifierTest) TestMultiPolygonWithEmpty() {
-	this.checkTPS_String_double_String(jlit_4608, float64(int32(10)), jlit_4678)
+	this.checkTPS_String_double_String(jlit_5047, float64(int32(10)), jlit_5117)
 }
 func (this *Simplify_TopologyPreservingSimplifierTest) TestGeometryCollection() {
-	this.checkTPSNoChange_String_double(jlit_4610, float64(int32(10)))
+	this.checkTPSNoChange_String_double(jlit_5049, float64(int32(10)))
 }
 func (this *Simplify_TopologyPreservingSimplifierTest) TestNoCollapse_mL() {
-	this.checkTPS_String_double_String(jlit_4679, float64(10.0), jlit_4679)
+	this.checkTPS_String_double_String(jlit_5118, float64(10.0), jlit_5118)
 }
 func (this *Simplify_TopologyPreservingSimplifierTest) TestNoCollapseMany_mL() {
-	this.checkTPS_String_double_String(jlit_4680, float64(100.0), jlit_4681)
+	this.checkTPS_String_double_String(jlit_5119, float64(100.0), jlit_5120)
 }
 func (this *Simplify_TopologyPreservingSimplifierTest) TestNoCollapseSmallSquare() {
-	this.checkTPS_String_double_String(jlit_4599, float64(int32(100)), jlit_4673)
+	this.checkTPS_String_double_String(jlit_5036, float64(int32(100)), jlit_5112)
 }
 func (this *Simplify_TopologyPreservingSimplifierTest) TestPolygonRemoveEndpoint() {
-	this.checkTPS_String_double_String(jlit_4682, float64(int32(40)), jlit_4683)
+	this.checkTPS_String_double_String(jlit_5121, float64(int32(40)), jlit_5122)
 }
 func (this *Simplify_TopologyPreservingSimplifierTest) TestLinearRingRemoveEndpoint() {
-	this.checkTPS_String_double_String(jlit_4684, float64(int32(40)), jlit_4685)
+	this.checkTPS_String_double_String(jlit_5123, float64(int32(40)), jlit_5124)
 }
 func (this *Simplify_TopologyPreservingSimplifierTest) TestPolygonKeepFlatEndpointWithTouch() {
-	this.checkTPSNoChange_String_double(jlit_4686, float64(0.1))
+	this.checkTPSNoChange_String_double(jlit_5125, float64(0.1))
 }
 func (this *Simplify_TopologyPreservingSimplifierTest) TestPolygonKeepEndpointWithCross() {
-	this.checkTPS_String_double_String(jlit_4687, float64(int32(10)), jlit_4688)
+	this.checkTPS_String_double_String(jlit_5126, float64(int32(10)), jlit_5127)
 }
 func (this *Simplify_TopologyPreservingSimplifierTest) TestPolygonRemoveFlatEndpoint() {
-	this.checkTPS_String_double_String(jlit_4615, float64(int32(1)), jlit_4616)
+	this.checkTPS_String_double_String(jlit_5054, float64(int32(1)), jlit_5055)
 }
 func (this *Simplify_TopologyPreservingSimplifierTest) TestPolygonManyFlatSegments() {
-	this.checkTPS_String_double_String(jlit_4689, float64(int32(1)), jlit_4690)
+	this.checkTPS_String_double_String(jlit_5128, float64(int32(1)), jlit_5129)
 }
 func (this *Simplify_TopologyPreservingSimplifierTest) TestPolygonSize5NotSimplfied() {
-	this.checkTPS_String_double_String(jlit_4691, float64(int32(10)), jlit_4691)
+	this.checkTPS_String_double_String(jlit_5130, float64(int32(10)), jlit_5130)
 }
 func (this *Simplify_TopologyPreservingSimplifierTest) TestMultiPolygonWithSmallComponents() {
-	this.checkTPS_String_double_String(jlit_4692, float64(0.0057), jlit_4693)
+	this.checkTPS_String_double_String(jlit_5131, float64(0.0057), jlit_5132)
 }
 func (this *Simplify_TopologyPreservingSimplifierTest) TestPolygonWithSpike() {
-	this.checkTPS_String_double_String(jlit_4694, float64(int32(2)), jlit_4695)
+	this.checkTPS_String_double_String(jlit_5133, float64(int32(2)), jlit_5134)
 }
 func (this *Simplify_TopologyPreservingSimplifierTest) TestLineComponentCross() {
-	this.checkTPS_String_double_String(jlit_4696, float64(int32(4)), jlit_4696)
+	this.checkTPS_String_double_String(jlit_5135, float64(int32(4)), jlit_5135)
 }
 func (this *Simplify_TopologyPreservingSimplifierTest) TestPolygonComponentCrossAtEndpoint() {
-	this.checkTPS_String_double_String(jlit_4697, float64(int32(30)), jlit_4698)
+	this.checkTPS_String_double_String(jlit_5136, float64(int32(30)), jlit_5137)
 }
 func (this *Simplify_TopologyPreservingSimplifierTest) TestPolygonIntersectingSegments() {
-	this.checkTPS_String_double_String(jlit_4699, float64(int32(10)), jlit_4699)
+	this.checkTPS_String_double_String(jlit_5138, float64(int32(10)), jlit_5138)
 }
 func (this *Simplify_TopologyPreservingSimplifierTest) TestRingEndpointRemoval() {
-	this.checkTPS_String_double_String(jlit_4700, float64(int32(20)), jlit_4701)
+	this.checkTPS_String_double_String(jlit_5139, float64(int32(20)), jlit_5140)
+}
+func (this *Simplify_TopologyPreservingSimplifierTest) TestPolygonJumping() {
+	this.checkTPS_String_double_String(jlit_5141, float64(0.1), jlit_5142)
 }
 func (this *Simplify_TopologyPreservingSimplifierTest) checkTPS_String_double_String(wkt *java.String, tolerance float64, wktExpected *java.String) {
 	var geom *Geom_Geometry = this.Read_String(wkt)
 	var actual *Geom_Geometry = Simplify_TopologyPreservingSimplifier_simplify(geom, tolerance)
 	var expected *Geom_Geometry = this.Read_String(wktExpected)
+	this.CheckValid_Geometry(actual)
 	this.CheckEqual_Geometry_Geometry(expected, actual)
 }
 func (this *Simplify_TopologyPreservingSimplifierTest) checkTPSNoChange_String_double(wkt *java.String, tolerance float64) {
@@ -168,7 +172,7 @@ func (this *Simplify_TopologyPreservingSimplifierTest) checkTPSNoChange_String_d
 }
 func TestSimplify_TopologyPreservingSimplifierTest_testFlattishPolygon(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Simplify_TopologyPreservingSimplifierTest_new(jlit_4702)
+		tc := Simplify_TopologyPreservingSimplifierTest_new(jlit_5143)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestFlattishPolygon()
@@ -176,7 +180,7 @@ func TestSimplify_TopologyPreservingSimplifierTest_testFlattishPolygon(t *testin
 }
 func TestSimplify_TopologyPreservingSimplifierTest_testGeometryCollection(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Simplify_TopologyPreservingSimplifierTest_new(jlit_1429)
+		tc := Simplify_TopologyPreservingSimplifierTest_new(jlit_1680)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestGeometryCollection()
@@ -184,7 +188,7 @@ func TestSimplify_TopologyPreservingSimplifierTest_testGeometryCollection(t *tes
 }
 func TestSimplify_TopologyPreservingSimplifierTest_testLineComponentCross(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Simplify_TopologyPreservingSimplifierTest_new(jlit_4703)
+		tc := Simplify_TopologyPreservingSimplifierTest_new(jlit_5144)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestLineComponentCross()
@@ -192,7 +196,7 @@ func TestSimplify_TopologyPreservingSimplifierTest_testLineComponentCross(t *tes
 }
 func TestSimplify_TopologyPreservingSimplifierTest_testLinearRingRemoveEndpoint(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Simplify_TopologyPreservingSimplifierTest_new(jlit_4704)
+		tc := Simplify_TopologyPreservingSimplifierTest_new(jlit_5145)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestLinearRingRemoveEndpoint()
@@ -200,7 +204,7 @@ func TestSimplify_TopologyPreservingSimplifierTest_testLinearRingRemoveEndpoint(
 }
 func TestSimplify_TopologyPreservingSimplifierTest_testMultiLineString(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Simplify_TopologyPreservingSimplifierTest_new(jlit_1813)
+		tc := Simplify_TopologyPreservingSimplifierTest_new(jlit_2093)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMultiLineString()
@@ -208,7 +212,7 @@ func TestSimplify_TopologyPreservingSimplifierTest_testMultiLineString(t *testin
 }
 func TestSimplify_TopologyPreservingSimplifierTest_testMultiLineStringWithEmpty(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Simplify_TopologyPreservingSimplifierTest_new(jlit_1915)
+		tc := Simplify_TopologyPreservingSimplifierTest_new(jlit_2195)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMultiLineStringWithEmpty()
@@ -216,7 +220,7 @@ func TestSimplify_TopologyPreservingSimplifierTest_testMultiLineStringWithEmpty(
 }
 func TestSimplify_TopologyPreservingSimplifierTest_testMultiPoint(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Simplify_TopologyPreservingSimplifierTest_new(jlit_501)
+		tc := Simplify_TopologyPreservingSimplifierTest_new(jlit_515)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMultiPoint()
@@ -224,7 +228,7 @@ func TestSimplify_TopologyPreservingSimplifierTest_testMultiPoint(t *testing.T) 
 }
 func TestSimplify_TopologyPreservingSimplifierTest_testMultiPolygonWithEmpty(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Simplify_TopologyPreservingSimplifierTest_new(jlit_1927)
+		tc := Simplify_TopologyPreservingSimplifierTest_new(jlit_2207)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMultiPolygonWithEmpty()
@@ -232,7 +236,7 @@ func TestSimplify_TopologyPreservingSimplifierTest_testMultiPolygonWithEmpty(t *
 }
 func TestSimplify_TopologyPreservingSimplifierTest_testMultiPolygonWithSmallComponents(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Simplify_TopologyPreservingSimplifierTest_new(jlit_4705)
+		tc := Simplify_TopologyPreservingSimplifierTest_new(jlit_5146)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMultiPolygonWithSmallComponents()
@@ -240,7 +244,7 @@ func TestSimplify_TopologyPreservingSimplifierTest_testMultiPolygonWithSmallComp
 }
 func TestSimplify_TopologyPreservingSimplifierTest_testNoCollapseMany_mL(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Simplify_TopologyPreservingSimplifierTest_new(jlit_4706)
+		tc := Simplify_TopologyPreservingSimplifierTest_new(jlit_5147)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestNoCollapseMany_mL()
@@ -248,7 +252,7 @@ func TestSimplify_TopologyPreservingSimplifierTest_testNoCollapseMany_mL(t *test
 }
 func TestSimplify_TopologyPreservingSimplifierTest_testNoCollapseSmallSquare(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Simplify_TopologyPreservingSimplifierTest_new(jlit_4707)
+		tc := Simplify_TopologyPreservingSimplifierTest_new(jlit_5148)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestNoCollapseSmallSquare()
@@ -256,7 +260,7 @@ func TestSimplify_TopologyPreservingSimplifierTest_testNoCollapseSmallSquare(t *
 }
 func TestSimplify_TopologyPreservingSimplifierTest_testNoCollapse_mL(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Simplify_TopologyPreservingSimplifierTest_new(jlit_4708)
+		tc := Simplify_TopologyPreservingSimplifierTest_new(jlit_5149)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestNoCollapse_mL()
@@ -264,7 +268,7 @@ func TestSimplify_TopologyPreservingSimplifierTest_testNoCollapse_mL(t *testing.
 }
 func TestSimplify_TopologyPreservingSimplifierTest_testPoint(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Simplify_TopologyPreservingSimplifierTest_new(jlit_591)
+		tc := Simplify_TopologyPreservingSimplifierTest_new(jlit_605)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPoint()
@@ -272,7 +276,7 @@ func TestSimplify_TopologyPreservingSimplifierTest_testPoint(t *testing.T) {
 }
 func TestSimplify_TopologyPreservingSimplifierTest_testPolygonComponentCrossAtEndpoint(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Simplify_TopologyPreservingSimplifierTest_new(jlit_4709)
+		tc := Simplify_TopologyPreservingSimplifierTest_new(jlit_5150)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonComponentCrossAtEndpoint()
@@ -280,7 +284,7 @@ func TestSimplify_TopologyPreservingSimplifierTest_testPolygonComponentCrossAtEn
 }
 func TestSimplify_TopologyPreservingSimplifierTest_testPolygonEmpty(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Simplify_TopologyPreservingSimplifierTest_new(jlit_1228)
+		tc := Simplify_TopologyPreservingSimplifierTest_new(jlit_1464)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonEmpty()
@@ -288,7 +292,7 @@ func TestSimplify_TopologyPreservingSimplifierTest_testPolygonEmpty(t *testing.T
 }
 func TestSimplify_TopologyPreservingSimplifierTest_testPolygonFlatVertices(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Simplify_TopologyPreservingSimplifierTest_new(jlit_4710)
+		tc := Simplify_TopologyPreservingSimplifierTest_new(jlit_5151)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonFlatVertices()
@@ -296,15 +300,23 @@ func TestSimplify_TopologyPreservingSimplifierTest_testPolygonFlatVertices(t *te
 }
 func TestSimplify_TopologyPreservingSimplifierTest_testPolygonIntersectingSegments(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Simplify_TopologyPreservingSimplifierTest_new(jlit_4711)
+		tc := Simplify_TopologyPreservingSimplifierTest_new(jlit_5152)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonIntersectingSegments()
 	})
 }
+func TestSimplify_TopologyPreservingSimplifierTest_testPolygonJumping(t *testing.T) {
+	junit.Run(t, func() {
+		tc := Simplify_TopologyPreservingSimplifierTest_new(jlit_5153)
+		tc.SetUp_impl()
+		defer tc.TearDown()
+		tc.TestPolygonJumping()
+	})
+}
 func TestSimplify_TopologyPreservingSimplifierTest_testPolygonKeepEndpointWithCross(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Simplify_TopologyPreservingSimplifierTest_new(jlit_4712)
+		tc := Simplify_TopologyPreservingSimplifierTest_new(jlit_5154)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonKeepEndpointWithCross()
@@ -312,7 +324,7 @@ func TestSimplify_TopologyPreservingSimplifierTest_testPolygonKeepEndpointWithCr
 }
 func TestSimplify_TopologyPreservingSimplifierTest_testPolygonKeepFlatEndpointWithTouch(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Simplify_TopologyPreservingSimplifierTest_new(jlit_4713)
+		tc := Simplify_TopologyPreservingSimplifierTest_new(jlit_5155)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonKeepFlatEndpointWithTouch()
@@ -320,7 +332,7 @@ func TestSimplify_TopologyPreservingSimplifierTest_testPolygonKeepFlatEndpointWi
 }
 func TestSimplify_TopologyPreservingSimplifierTest_testPolygonManyFlatSegments(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Simplify_TopologyPreservingSimplifierTest_new(jlit_4714)
+		tc := Simplify_TopologyPreservingSimplifierTest_new(jlit_5156)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonManyFlatSegments()
@@ -328,7 +340,7 @@ func TestSimplify_TopologyPreservingSimplifierTest_testPolygonManyFlatSegments(t
 }
 func TestSimplify_TopologyPreservingSimplifierTest_testPolygonNoReduction(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Simplify_TopologyPreservingSimplifierTest_new(jlit_4715)
+		tc := Simplify_TopologyPreservingSimplifierTest_new(jlit_5157)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonNoReduction()
@@ -336,7 +348,7 @@ func TestSimplify_TopologyPreservingSimplifierTest_testPolygonNoReduction(t *tes
 }
 func TestSimplify_TopologyPreservingSimplifierTest_testPolygonNoReductionWithConflicts(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Simplify_TopologyPreservingSimplifierTest_new(jlit_4716)
+		tc := Simplify_TopologyPreservingSimplifierTest_new(jlit_5158)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonNoReductionWithConflicts()
@@ -344,7 +356,7 @@ func TestSimplify_TopologyPreservingSimplifierTest_testPolygonNoReductionWithCon
 }
 func TestSimplify_TopologyPreservingSimplifierTest_testPolygonRemoveEndpoint(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Simplify_TopologyPreservingSimplifierTest_new(jlit_4717)
+		tc := Simplify_TopologyPreservingSimplifierTest_new(jlit_5159)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonRemoveEndpoint()
@@ -352,7 +364,7 @@ func TestSimplify_TopologyPreservingSimplifierTest_testPolygonRemoveEndpoint(t *
 }
 func TestSimplify_TopologyPreservingSimplifierTest_testPolygonRemoveFlatEndpoint(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Simplify_TopologyPreservingSimplifierTest_new(jlit_4625)
+		tc := Simplify_TopologyPreservingSimplifierTest_new(jlit_5064)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonRemoveFlatEndpoint()
@@ -360,7 +372,7 @@ func TestSimplify_TopologyPreservingSimplifierTest_testPolygonRemoveFlatEndpoint
 }
 func TestSimplify_TopologyPreservingSimplifierTest_testPolygonSize5NotSimplfied(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Simplify_TopologyPreservingSimplifierTest_new(jlit_4718)
+		tc := Simplify_TopologyPreservingSimplifierTest_new(jlit_5160)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonSize5NotSimplfied()
@@ -368,7 +380,7 @@ func TestSimplify_TopologyPreservingSimplifierTest_testPolygonSize5NotSimplfied(
 }
 func TestSimplify_TopologyPreservingSimplifierTest_testPolygonWithFlattishHole(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Simplify_TopologyPreservingSimplifierTest_new(jlit_4719)
+		tc := Simplify_TopologyPreservingSimplifierTest_new(jlit_5161)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonWithFlattishHole()
@@ -376,7 +388,7 @@ func TestSimplify_TopologyPreservingSimplifierTest_testPolygonWithFlattishHole(t
 }
 func TestSimplify_TopologyPreservingSimplifierTest_testPolygonWithSpike(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Simplify_TopologyPreservingSimplifierTest_new(jlit_4720)
+		tc := Simplify_TopologyPreservingSimplifierTest_new(jlit_5162)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonWithSpike()
@@ -384,7 +396,7 @@ func TestSimplify_TopologyPreservingSimplifierTest_testPolygonWithSpike(t *testi
 }
 func TestSimplify_TopologyPreservingSimplifierTest_testPolygonWithTouchingHole(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Simplify_TopologyPreservingSimplifierTest_new(jlit_3945)
+		tc := Simplify_TopologyPreservingSimplifierTest_new(jlit_4329)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonWithTouchingHole()
@@ -392,7 +404,7 @@ func TestSimplify_TopologyPreservingSimplifierTest_testPolygonWithTouchingHole(t
 }
 func TestSimplify_TopologyPreservingSimplifierTest_testRingEndpointRemoval(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Simplify_TopologyPreservingSimplifierTest_new(jlit_4721)
+		tc := Simplify_TopologyPreservingSimplifierTest_new(jlit_5163)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestRingEndpointRemoval()
@@ -400,7 +412,7 @@ func TestSimplify_TopologyPreservingSimplifierTest_testRingEndpointRemoval(t *te
 }
 func TestSimplify_TopologyPreservingSimplifierTest_testTinyClosedLineString(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Simplify_TopologyPreservingSimplifierTest_new(jlit_4722)
+		tc := Simplify_TopologyPreservingSimplifierTest_new(jlit_5164)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestTinyClosedLineString()
@@ -408,7 +420,7 @@ func TestSimplify_TopologyPreservingSimplifierTest_testTinyClosedLineString(t *t
 }
 func TestSimplify_TopologyPreservingSimplifierTest_testTinyLineString(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Simplify_TopologyPreservingSimplifierTest_new(jlit_4723)
+		tc := Simplify_TopologyPreservingSimplifierTest_new(jlit_5165)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestTinyLineString()
@@ -416,7 +428,7 @@ func TestSimplify_TopologyPreservingSimplifierTest_testTinyLineString(t *testing
 }
 func TestSimplify_TopologyPreservingSimplifierTest_testTinySquare(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Simplify_TopologyPreservingSimplifierTest_new(jlit_4724)
+		tc := Simplify_TopologyPreservingSimplifierTest_new(jlit_5166)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestTinySquare()

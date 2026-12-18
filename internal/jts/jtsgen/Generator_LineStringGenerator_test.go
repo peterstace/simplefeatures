@@ -103,7 +103,7 @@ func Generator_LineStringGenerator_fillHorz(x float64, dx float64, y float64, dy
 }
 func Generator_LineStringGenerator_fillArc(x float64, dx float64, y float64, dy float64, coords []*Geom_Coordinate, gf *Geom_GeometryFactory) {
 	if int32(len(coords)) == int32(2) {
-		panic(java.Ref(java.IllegalStateException_new_String(jlit_1313)))
+		panic(java.Ref(java.IllegalStateException_new_String(jlit_1555)))
 	}
 	var theta float64 = float64((int32(360) / int32(len(coords))))
 	var start float64 = (theta / float64(int32(2)))
@@ -128,13 +128,13 @@ func Generator_LineStringGenerator_fillArc(x float64, dx float64, y float64, dy 
 }
 func (this *Generator_LineStringGenerator) Create_impl() *Geom_Geometry {
 	if this.geometryFactory == nil {
-		panic(java.Ref(java.NullPointerException_new_String(jlit_1309)))
+		panic(java.Ref(java.NullPointerException_new_String(jlit_1551)))
 	}
 	if (this.boundingBox == nil) || this.boundingBox.IsNull() {
-		panic(java.Ref(java.NullPointerException_new_String(jlit_1310)))
+		panic(java.Ref(java.NullPointerException_new_String(jlit_1552)))
 	}
 	if this.numberPoints < int32(2) {
-		panic(java.Ref(java.IllegalStateException_new_String(jlit_1314)))
+		panic(java.Ref(java.IllegalStateException_new_String(jlit_1556)))
 	}
 	var coords []*Geom_Coordinate = make([]*Geom_Coordinate, this.numberPoints)
 	var x float64 = this.boundingBox.GetMinX()
@@ -153,7 +153,7 @@ func (this *Generator_LineStringGenerator) Create_impl() *Geom_Geometry {
 				case int32(0):
 					Generator_LineStringGenerator_fillArc(x, dx, y, dy, coords, this.geometryFactory)
 				default:
-					panic(java.Ref(java.IllegalStateException_new_String(jlit_1315)))
+					panic(java.Ref(java.IllegalStateException_new_String(jlit_1557)))
 				}
 			}
 			var ls *Geom_LineString = this.geometryFactory.CreateLineString_CoordinateArr(coords)

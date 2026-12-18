@@ -39,20 +39,20 @@ func OperationOverlay_OverlayNodeFactory_isInstance(o any) bool {
 	return ok
 }
 func OperationOverlay_OverlayNodeFactory_isKind(p *Geomgraph_NodeFactory) bool {
-	return p != nil && p.jkind_ >= 105 && p.jkind_ <= 105
+	return p != nil && p.jkind_ >= 109 && p.jkind_ <= 109
 }
 func OperationOverlay_OverlayNodeFactory_downcast(p *Geomgraph_NodeFactory) *OperationOverlay_OverlayNodeFactory {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 105 || p.jkind_ > 105 {
+	if p.jkind_ < 109 || p.jkind_ > 109 {
 		panic(java.ClassCastError(Geomgraph_NodeFactory_toAny(p), "org.locationtech.jts.operation.overlay.OverlayNodeFactory"))
 	}
 	return (*OperationOverlay_OverlayNodeFactory)(unsafe.Pointer(p))
 }
 func OperationOverlay_OverlayNodeFactory_new() *OperationOverlay_OverlayNodeFactory {
 	this := &OperationOverlay_OverlayNodeFactory{}
-	this.jkind_ = 105
+	this.jkind_ = 109
 	this.OperationOverlay_OverlayNodeFactory_init()
 	return this
 }

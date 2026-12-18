@@ -95,7 +95,7 @@ func OperationOverlayng_PrecisionUtil_inherentScale_Geometry_Geometry(a *Geom_Ge
 }
 func OperationOverlayng_PrecisionUtil_numberOfDecimals(value float64) int32 {
 	var s *java.String = Io_OrdinateFormat_DEFAULT.Format_double(value)
-	if s.EndsWith_String(jlit_238) {
+	if s.EndsWith_String(jlit_251) {
 		return int32(0)
 	}
 	var len_ int32 = s.Length()

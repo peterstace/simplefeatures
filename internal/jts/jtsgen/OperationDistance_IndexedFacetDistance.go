@@ -65,31 +65,47 @@ func OperationDistance_IndexedFacetDistance_nearestPoints(g1 *Geom_Geometry, g2 
 	var dist *OperationDistance_IndexedFacetDistance = OperationDistance_IndexedFacetDistance_new(g1)
 	return dist.NearestPoints_Geometry(g2)
 }
-func OperationDistance_IndexedFacetDistance_toPoints(locations []*OperationDistance_GeometryLocation) []*Geom_Coordinate {
-	if locations == nil {
-		return nil
-	}
-	var nearestPts []*Geom_Coordinate = []*Geom_Coordinate{locations[int32(0)].GetCoordinate(), locations[int32(1)].GetCoordinate()}
-	return nearestPts
-}
-func (this *OperationDistance_IndexedFacetDistance) Distance_Geometry(g *Geom_Geometry) float64 {
+func (this *OperationDistance_IndexedFacetDistance) nearestFacets_Geometry(g *Geom_Geometry) []any {
 	var tree2 *IndexStrtree_STRtree = OperationDistance_FacetSequenceTreeBuilder_build(g)
 	var obj []any = this.cachedTree.NearestNeighbour_STRtree_ItemDistance(tree2, java.AnyTo[IndexStrtree_ItemDistance](java.Ref(OperationDistance_IndexedFacetDistance_FACET_SEQ_DIST)))
-	var fs1 *OperationDistance_FacetSequence = OperationDistance_FacetSequence_fromAny(obj[int32(0)])
-	var fs2 *OperationDistance_FacetSequence = OperationDistance_FacetSequence_fromAny(obj[int32(1)])
-	return fs1.Distance_FacetSequence(fs2)
+	return obj
 }
-func (this *OperationDistance_IndexedFacetDistance) NearestLocations_Geometry(g *Geom_Geometry) []*OperationDistance_GeometryLocation {
-	var tree2 *IndexStrtree_STRtree = OperationDistance_FacetSequenceTreeBuilder_build(g)
-	var obj []any = this.cachedTree.NearestNeighbour_STRtree_ItemDistance(tree2, java.AnyTo[IndexStrtree_ItemDistance](java.Ref(OperationDistance_IndexedFacetDistance_FACET_SEQ_DIST)))
+func (this *OperationDistance_IndexedFacetDistance) NearestPoints_Geometry(g *Geom_Geometry) []*Geom_Coordinate {
+	var obj []any = this.nearestFacets_Geometry(g)
 	var fs1 *OperationDistance_FacetSequence = OperationDistance_FacetSequence_fromAny(obj[int32(0)])
 	var fs2 *OperationDistance_FacetSequence = OperationDistance_FacetSequence_fromAny(obj[int32(1)])
 	return fs1.NearestLocations_FacetSequence(fs2)
 }
-func (this *OperationDistance_IndexedFacetDistance) NearestPoints_Geometry(g *Geom_Geometry) []*Geom_Coordinate {
-	var minDistanceLocation []*OperationDistance_GeometryLocation = this.NearestLocations_Geometry(g)
-	var nearestPts []*Geom_Coordinate = OperationDistance_IndexedFacetDistance_toPoints(minDistanceLocation)
-	return nearestPts
+func (this *OperationDistance_IndexedFacetDistance) NearestLocation_Coordinate(p *Geom_Coordinate) *OperationDistance_CoordinateSequenceLocation {
+	var seq Geom_CoordinateSequence = java.AnyTo[Geom_CoordinateSequence](java.Ref(GeomImpl_CoordinateArraySequence_new_CoordinateArr([]*Geom_Coordinate{p})))
+	var fs *OperationDistance_FacetSequence = OperationDistance_FacetSequence_new_CoordinateSequence_int(seq, int32(0))
+	var nearest any = this.cachedTree.NearestNeighbour_Envelope_Object_ItemDistance(fs.GetEnvelope(), java.Ref(fs), java.AnyTo[IndexStrtree_ItemDistance](java.Ref(OperationDistance_IndexedFacetDistance_FACET_SEQ_DIST)))
+	var fsN *OperationDistance_FacetSequence = OperationDistance_FacetSequence_fromAny(nearest)
+	return fsN.NearestLocation_Coordinate(p)
+}
+func (this *OperationDistance_IndexedFacetDistance) NearestPoint_Coordinate(p *Geom_Coordinate) *Geom_Coordinate {
+	var seq Geom_CoordinateSequence = java.AnyTo[Geom_CoordinateSequence](java.Ref(GeomImpl_CoordinateArraySequence_new_CoordinateArr([]*Geom_Coordinate{p})))
+	var fs *OperationDistance_FacetSequence = OperationDistance_FacetSequence_new_CoordinateSequence_int(seq, int32(0))
+	var nearest any = this.cachedTree.NearestNeighbour_Envelope_Object_ItemDistance(fs.GetEnvelope(), java.Ref(fs), java.AnyTo[IndexStrtree_ItemDistance](java.Ref(OperationDistance_IndexedFacetDistance_FACET_SEQ_DIST)))
+	var fsN *OperationDistance_FacetSequence = OperationDistance_FacetSequence_fromAny(nearest)
+	return fsN.NearestLocation_Coordinate(p).GetCoordinate()
+}
+func (this *OperationDistance_IndexedFacetDistance) Distance_Geometry(g *Geom_Geometry) float64 {
+	var obj []any = this.nearestFacets_Geometry(g)
+	var fs1 *OperationDistance_FacetSequence = OperationDistance_FacetSequence_fromAny(obj[int32(0)])
+	var fs2 *OperationDistance_FacetSequence = OperationDistance_FacetSequence_fromAny(obj[int32(1)])
+	return fs1.Distance_FacetSequence(fs2)
+}
+func (this *OperationDistance_IndexedFacetDistance) Distance_Coordinate(p *Geom_Coordinate) float64 {
+	return p.Distance_Coordinate(this.NearestPoint_Coordinate(p))
+}
+func (this *OperationDistance_IndexedFacetDistance) Distance_Coordinate_Coordinate(p0 *Geom_Coordinate, p1 *Geom_Coordinate) float64 {
+	var seq Geom_CoordinateSequence = java.AnyTo[Geom_CoordinateSequence](java.Ref(GeomImpl_CoordinateArraySequence_new_CoordinateArr([]*Geom_Coordinate{p0, p1})))
+	var fs2 *OperationDistance_FacetSequence = OperationDistance_FacetSequence_new_CoordinateSequence_int_int(seq, int32(0), int32(2))
+	var nearest any = this.cachedTree.NearestNeighbour_Envelope_Object_ItemDistance(fs2.GetEnvelope(), java.Ref(fs2), java.AnyTo[IndexStrtree_ItemDistance](java.Ref(OperationDistance_IndexedFacetDistance_FACET_SEQ_DIST)))
+	var fs1 *OperationDistance_FacetSequence = OperationDistance_FacetSequence_fromAny(nearest)
+	var loc []*Geom_Coordinate = fs1.NearestLocations_FacetSequence(fs2)
+	return loc[int32(0)].Distance_Coordinate(loc[int32(1)])
 }
 func (this *OperationDistance_IndexedFacetDistance) IsWithinDistance_Geometry_double(g *Geom_Geometry, maxDistance float64) bool {
 	var envDist float64 = this.baseGeometry.GetEnvelopeInternal().Distance_Envelope(g.GetEnvelopeInternal())

@@ -33,20 +33,20 @@ func Geomgraph_Node_isInstance(o any) bool {
 	return ok
 }
 func Geomgraph_Node_isKind(p *Geomgraph_GraphComponent) bool {
-	return p != nil && p.jkind_ >= 102 && p.jkind_ <= 103
+	return p != nil && p.jkind_ >= 105 && p.jkind_ <= 106
 }
 func Geomgraph_Node_downcast(p *Geomgraph_GraphComponent) *Geomgraph_Node {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 102 || p.jkind_ > 103 {
+	if p.jkind_ < 105 || p.jkind_ > 106 {
 		panic(java.ClassCastError(Geomgraph_GraphComponent_toAny(p), "org.locationtech.jts.geomgraph.Node"))
 	}
 	return (*Geomgraph_Node)(unsafe.Pointer(p))
 }
 func Geomgraph_Node_new(coord *Geom_Coordinate, edges *Geomgraph_EdgeEndStar) *Geomgraph_Node {
 	this := &Geomgraph_Node{}
-	this.jkind_ = 102
+	this.jkind_ = 105
 	this.Geomgraph_Node_init(coord, edges)
 	return this
 }
@@ -138,8 +138,8 @@ func (this *Geomgraph_Node) ComputeMergedLocation_Label_int(label2 *Geomgraph_La
 	return loc
 }
 func (this *Geomgraph_Node) Print_PrintStream(out *java.PrintStream) {
-	out.Println_String(java.Concat(jlit_153, java.StrOfObject(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(this.coord)))), jlit_154, java.StrOfObject(java.Ref(this.label.Load()))))
+	out.Println_String(java.Concat(jlit_162, java.StrOfObject(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(this.coord)))), jlit_163, java.StrOfObject(java.Ref(this.label.Load()))))
 }
 func (this *Geomgraph_Node) ToString_impl() *java.String {
-	return java.Concat(jlit_155, java.StrOfDouble(this.coord.x), jlit_39, java.StrOfDouble(this.coord.y), jlit_40)
+	return java.Concat(jlit_164, java.StrOfDouble(this.coord.x), jlit_47, java.StrOfDouble(this.coord.y), jlit_48)
 }

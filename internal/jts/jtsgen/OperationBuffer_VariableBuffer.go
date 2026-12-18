@@ -57,7 +57,7 @@ func (this *OperationBuffer_VariableBuffer) OperationBuffer_VariableBuffer_init(
 	this.distance = distance
 	this.geomFactory = line.GetFactory()
 	if int32(len(distance)) != this.line.GetNumPoints_impl() {
-		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_267)))
+		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_281)))
 	}
 }
 func OperationBuffer_VariableBuffer_buffer_Geometry_double_double(line *Geom_Geometry, startDistance float64, endDistance float64) *Geom_Geometry {

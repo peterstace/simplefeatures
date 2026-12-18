@@ -11,7 +11,7 @@ type AlgorithmConstruct_IndexedDistanceToPoint struct {
 	jhash_         int32
 	targetGeometry *Geom_Geometry
 	facetDistance  *OperationDistance_IndexedFacetDistance
-	ptLocater      *AlgorithmConstruct_IndexedPointInPolygonsLocator
+	ptLocater      *AlgorithmLocate_IndexedPointInPolygonsLocator
 }
 
 func (this *AlgorithmConstruct_IndexedDistanceToPoint) JClass_AlgorithmConstruct_IndexedDistanceToPoint() *AlgorithmConstruct_IndexedDistanceToPoint {
@@ -53,7 +53,7 @@ func (this *AlgorithmConstruct_IndexedDistanceToPoint) init() {
 		return
 	}
 	this.facetDistance = OperationDistance_IndexedFacetDistance_new(this.targetGeometry)
-	this.ptLocater = AlgorithmConstruct_IndexedPointInPolygonsLocator_new(this.targetGeometry)
+	this.ptLocater = AlgorithmLocate_IndexedPointInPolygonsLocator_new(this.targetGeometry)
 }
 func (this *AlgorithmConstruct_IndexedDistanceToPoint) Distance_Point(pt *Geom_Point) float64 {
 	this.init()

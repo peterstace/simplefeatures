@@ -35,29 +35,29 @@ func Testjts_GeometryTestData_isInstance(o any) bool {
 	return ok
 }
 
-var Testjts_GeometryTestData_WKT_POINT *java.String = jlit_568
-var Testjts_GeometryTestData_WKT_POINT_EMPTY *java.String = jlit_566
-var Testjts_GeometryTestData_WKT_LINESTRING *java.String = jlit_2188
-var Testjts_GeometryTestData_WKT_LINESTRING_EMPTY *java.String = jlit_1038
-var Testjts_GeometryTestData_WKT_LINEARRING *java.String = jlit_2191
-var Testjts_GeometryTestData_WKT_LINEARRING_EMPTY *java.String = jlit_1460
-var Testjts_GeometryTestData_WKT_POLY *java.String = jlit_1500
-var Testjts_GeometryTestData_WKT_POLY_HOLE *java.String = jlit_4868
-var Testjts_GeometryTestData_WKT_POLY_HOLE2 *java.String = jlit_4869
-var Testjts_GeometryTestData_WKT_POLY_EMPTY *java.String = jlit_534
-var Testjts_GeometryTestData_WKT_MULTIPOINT *java.String = jlit_569
-var Testjts_GeometryTestData_WKT_MULTIPOINT_SINGLE *java.String = jlit_4870
-var Testjts_GeometryTestData_WKT_MULTIPOINT_EMPTY *java.String = jlit_567
-var Testjts_GeometryTestData_WKT_MULTILINESTRING *java.String = jlit_2193
-var Testjts_GeometryTestData_WKT_MULTILINESTRING_SINGLE *java.String = jlit_4871
-var Testjts_GeometryTestData_WKT_MULTILINESTRING_EMPTY *java.String = jlit_1461
-var Testjts_GeometryTestData_WKT_MULTIPOLYGON *java.String = jlit_1607
-var Testjts_GeometryTestData_WKT_MULTIPOLYGON_SINGLE *java.String = jlit_4872
-var Testjts_GeometryTestData_WKT_MULTIPOLYGON_EMPTY *java.String = jlit_886
-var Testjts_GeometryTestData_WKT_GC *java.String = jlit_1499
-var Testjts_GeometryTestData_WKT_GC_ALP *java.String = jlit_4873
-var Testjts_GeometryTestData_WKT_GC_NESTED *java.String = jlit_4874
-var Testjts_GeometryTestData_WKT_GC_EMPTY *java.String = jlit_1187
+var Testjts_GeometryTestData_WKT_POINT *java.String = jlit_582
+var Testjts_GeometryTestData_WKT_POINT_EMPTY *java.String = jlit_580
+var Testjts_GeometryTestData_WKT_LINESTRING *java.String = jlit_2484
+var Testjts_GeometryTestData_WKT_LINESTRING_EMPTY *java.String = jlit_896
+var Testjts_GeometryTestData_WKT_LINEARRING *java.String = jlit_2485
+var Testjts_GeometryTestData_WKT_LINEARRING_EMPTY *java.String = jlit_1714
+var Testjts_GeometryTestData_WKT_POLY *java.String = jlit_1753
+var Testjts_GeometryTestData_WKT_POLY_HOLE *java.String = jlit_5319
+var Testjts_GeometryTestData_WKT_POLY_HOLE2 *java.String = jlit_5320
+var Testjts_GeometryTestData_WKT_POLY_EMPTY *java.String = jlit_548
+var Testjts_GeometryTestData_WKT_MULTIPOINT *java.String = jlit_583
+var Testjts_GeometryTestData_WKT_MULTIPOINT_SINGLE *java.String = jlit_5321
+var Testjts_GeometryTestData_WKT_MULTIPOINT_EMPTY *java.String = jlit_581
+var Testjts_GeometryTestData_WKT_MULTILINESTRING *java.String = jlit_2487
+var Testjts_GeometryTestData_WKT_MULTILINESTRING_SINGLE *java.String = jlit_5322
+var Testjts_GeometryTestData_WKT_MULTILINESTRING_EMPTY *java.String = jlit_1706
+var Testjts_GeometryTestData_WKT_MULTIPOLYGON *java.String = jlit_1886
+var Testjts_GeometryTestData_WKT_MULTIPOLYGON_SINGLE *java.String = jlit_5323
+var Testjts_GeometryTestData_WKT_MULTIPOLYGON_EMPTY *java.String = jlit_1052
+var Testjts_GeometryTestData_WKT_GC *java.String = jlit_1752
+var Testjts_GeometryTestData_WKT_GC_ALP *java.String = jlit_5324
+var Testjts_GeometryTestData_WKT_GC_NESTED *java.String = jlit_5325
+var Testjts_GeometryTestData_WKT_GC_EMPTY *java.String = jlit_1412
 var Testjts_GeometryTestData_WKT_ALL []*java.String = []*java.String{Testjts_GeometryTestData_WKT_POINT, Testjts_GeometryTestData_WKT_POINT_EMPTY, Testjts_GeometryTestData_WKT_LINESTRING, Testjts_GeometryTestData_WKT_LINESTRING_EMPTY, Testjts_GeometryTestData_WKT_LINEARRING, Testjts_GeometryTestData_WKT_LINEARRING_EMPTY, Testjts_GeometryTestData_WKT_POLY, Testjts_GeometryTestData_WKT_POLY_HOLE, Testjts_GeometryTestData_WKT_POLY_HOLE2, Testjts_GeometryTestData_WKT_POLY_EMPTY, Testjts_GeometryTestData_WKT_MULTIPOINT, Testjts_GeometryTestData_WKT_MULTIPOINT_SINGLE, Testjts_GeometryTestData_WKT_MULTIPOINT_EMPTY, Testjts_GeometryTestData_WKT_MULTILINESTRING, Testjts_GeometryTestData_WKT_MULTILINESTRING_SINGLE, Testjts_GeometryTestData_WKT_MULTILINESTRING_EMPTY, Testjts_GeometryTestData_WKT_MULTIPOLYGON, Testjts_GeometryTestData_WKT_MULTIPOLYGON_SINGLE, Testjts_GeometryTestData_WKT_MULTIPOLYGON_EMPTY, Testjts_GeometryTestData_WKT_GC, Testjts_GeometryTestData_WKT_GC_ALP, Testjts_GeometryTestData_WKT_GC_NESTED, Testjts_GeometryTestData_WKT_GC_EMPTY}
 
 func Testjts_GeometryTestData_new() *Testjts_GeometryTestData {

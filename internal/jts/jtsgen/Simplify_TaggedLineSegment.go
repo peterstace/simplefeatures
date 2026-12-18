@@ -40,20 +40,20 @@ func Simplify_TaggedLineSegment_isInstance(o any) bool {
 	return ok
 }
 func Simplify_TaggedLineSegment_isKind(p *Geom_LineSegment) bool {
-	return p != nil && p.jkind_ >= 86 && p.jkind_ <= 86
+	return p != nil && p.jkind_ >= 87 && p.jkind_ <= 87
 }
 func Simplify_TaggedLineSegment_downcast(p *Geom_LineSegment) *Simplify_TaggedLineSegment {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 86 || p.jkind_ > 86 {
+	if p.jkind_ < 87 || p.jkind_ > 87 {
 		panic(java.ClassCastError(Geom_LineSegment_toAny(p), "org.locationtech.jts.simplify.TaggedLineSegment"))
 	}
 	return (*Simplify_TaggedLineSegment)(unsafe.Pointer(p))
 }
 func Simplify_TaggedLineSegment_new_Coordinate_Coordinate_Geometry_int(p0 *Geom_Coordinate, p1 *Geom_Coordinate, parent *Geom_Geometry, index int32) *Simplify_TaggedLineSegment {
 	this := &Simplify_TaggedLineSegment{}
-	this.jkind_ = 86
+	this.jkind_ = 87
 	this.Simplify_TaggedLineSegment_init_Coordinate_Coordinate_Geometry_int(p0, p1, parent, index)
 	return this
 }
@@ -64,7 +64,7 @@ func (this *Simplify_TaggedLineSegment) Simplify_TaggedLineSegment_init_Coordina
 }
 func Simplify_TaggedLineSegment_new_Coordinate_Coordinate(p0 *Geom_Coordinate, p1 *Geom_Coordinate) *Simplify_TaggedLineSegment {
 	this := &Simplify_TaggedLineSegment{}
-	this.jkind_ = 86
+	this.jkind_ = 87
 	this.Simplify_TaggedLineSegment_init_Coordinate_Coordinate(p0, p1)
 	return this
 }

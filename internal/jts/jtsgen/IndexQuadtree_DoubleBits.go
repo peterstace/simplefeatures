@@ -53,7 +53,7 @@ func (this *IndexQuadtree_DoubleBits) IndexQuadtree_DoubleBits_init(x float64) {
 }
 func IndexQuadtree_DoubleBits_powerOf2(exp int32) float64 {
 	if (exp > int32(1023)) || (exp < int32(-1022)) {
-		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_161)))
+		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_172)))
 	}
 	var expBias int64 = int64((exp + int32(1023)))
 	var bits int64 = (expBias << (int32(52) & 63))
@@ -123,9 +123,9 @@ func (this *IndexQuadtree_DoubleBits) NumCommonMantissaBits_DoubleBits(db *Index
 }
 func (this *IndexQuadtree_DoubleBits) ToString() *java.String {
 	var numStr *java.String = java.Long_toBinaryString(this.xBits)
-	var zero64 *java.String = jlit_162
+	var zero64 *java.String = jlit_173
 	var padStr *java.String = java.Concat(zero64, numStr)
 	var bitStr *java.String = padStr.Substring_int((padStr.Length() - int32(64)))
-	var str *java.String = java.Concat(bitStr.Substring_int_int(int32(0), int32(1)), jlit_134, bitStr.Substring_int_int(int32(1), int32(12)), jlit_47, java.StrOfInt(int32(this.GetExponent())), jlit_163, bitStr.Substring_int(int32(12)), jlit_98, java.StrOfDouble(this.x), jlit_99)
+	var str *java.String = java.Concat(bitStr.Substring_int_int(int32(0), int32(1)), jlit_143, bitStr.Substring_int_int(int32(1), int32(12)), jlit_55, java.StrOfInt(int32(this.GetExponent())), jlit_174, bitStr.Substring_int(int32(12)), jlit_106, java.StrOfDouble(this.x), jlit_107)
 	return str
 }

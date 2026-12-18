@@ -31,18 +31,18 @@ func Io_WKTConstants_isInstance(o any) bool {
 	return ok
 }
 
-var Io_WKTConstants_GEOMETRYCOLLECTION *java.String = jlit_191
-var Io_WKTConstants_LINEARRING *java.String = jlit_192
-var Io_WKTConstants_LINESTRING *java.String = jlit_193
-var Io_WKTConstants_MULTIPOLYGON *java.String = jlit_194
-var Io_WKTConstants_MULTILINESTRING *java.String = jlit_195
-var Io_WKTConstants_MULTIPOINT *java.String = jlit_196
-var Io_WKTConstants_POINT *java.String = jlit_197
-var Io_WKTConstants_POLYGON *java.String = jlit_198
-var Io_WKTConstants_EMPTY *java.String = jlit_199
-var Io_WKTConstants_M *java.String = jlit_200
-var Io_WKTConstants_Z *java.String = jlit_201
-var Io_WKTConstants_ZM *java.String = jlit_202
+var Io_WKTConstants_GEOMETRYCOLLECTION *java.String = jlit_204
+var Io_WKTConstants_LINEARRING *java.String = jlit_205
+var Io_WKTConstants_LINESTRING *java.String = jlit_206
+var Io_WKTConstants_MULTIPOLYGON *java.String = jlit_207
+var Io_WKTConstants_MULTILINESTRING *java.String = jlit_208
+var Io_WKTConstants_MULTIPOINT *java.String = jlit_209
+var Io_WKTConstants_POINT *java.String = jlit_210
+var Io_WKTConstants_POLYGON *java.String = jlit_211
+var Io_WKTConstants_EMPTY *java.String = jlit_212
+var Io_WKTConstants_M *java.String = jlit_213
+var Io_WKTConstants_Z *java.String = jlit_214
+var Io_WKTConstants_ZM *java.String = jlit_215
 
 func Io_WKTConstants_new() *Io_WKTConstants {
 	this := &Io_WKTConstants{}

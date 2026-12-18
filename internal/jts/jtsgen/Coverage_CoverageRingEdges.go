@@ -227,8 +227,28 @@ func (this *Coverage_CoverageRingEdges) findBoundaryNodes_Set(boundarySegments j
 	var counter java.Map = java.AnyTo[java.Map](java.Ref(java.HashMap_new()))
 	for jt0 := boundarySegments.Iterator(); jt0.HasNext(); {
 		var seg *Geom_LineSegment = Geom_LineSegment_fromAny(jt0.Next())
-		counter.Put_Object_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(seg.p0))), any(int32(((counter.GetOrDefault_Object_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(seg.p0))), any(int32(0)))).(int32) + int32(1)))))
-		counter.Put_Object_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(seg.p1))), any(int32(((counter.GetOrDefault_Object_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(seg.p1))), any(int32(0)))).(int32) + int32(1)))))
+		java.Map_default_Compute_Object_BiFunction(counter, Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(seg.p0))), java.BiFunctionFunc(func(jl0 any, jl1 any) any {
+			var key *Geom_Coordinate = Geom_Coordinate_fromAny(jl0)
+			_ = key
+			var value any = jl1
+			return any(int32(func() int32 {
+				if value == nil {
+					return int32(1)
+				}
+				return ((value).(int32) + int32(1))
+			}()))
+		}))
+		java.Map_default_Compute_Object_BiFunction(counter, Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(seg.p1))), java.BiFunctionFunc(func(jl0 any, jl1 any) any {
+			var key *Geom_Coordinate = Geom_Coordinate_fromAny(jl0)
+			_ = key
+			var value any = jl1
+			return any(int32(func() int32 {
+				if value == nil {
+					return int32(1)
+				}
+				return ((value).(int32) + int32(1))
+			}()))
+		}))
 	}
 	return java.AnyTo[java.Set](java.Collection_default_Stream(counter.EntrySet()).Filter_Predicate(java.PredicateFunc(func(jl0 any) bool {
 		var e java.Map_Entry = java.AnyTo[java.Map_Entry](jl0)

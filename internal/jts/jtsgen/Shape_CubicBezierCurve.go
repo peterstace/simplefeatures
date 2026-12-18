@@ -116,128 +116,19 @@ func Shape_CubicBezierCurve_bezierCurve_Geometry_double_double(geom *Geom_Geomet
 	var curve *Shape_CubicBezierCurve = Shape_CubicBezierCurve_new_Geometry_double_double(geom, alpha, skew)
 	return curve.GetResult()
 }
+func Shape_CubicBezierCurve_controlPoints_Geometry_double(geom *Geom_Geometry, alpha float64) *Geom_Geometry {
+	var curve *Shape_CubicBezierCurve = Shape_CubicBezierCurve_new_Geometry_double(geom, alpha)
+	return curve.GetControlPoints()
+}
+func Shape_CubicBezierCurve_controlPoints_Geometry_double_double(geom *Geom_Geometry, alpha float64, skew float64) *Geom_Geometry {
+	var curve *Shape_CubicBezierCurve = Shape_CubicBezierCurve_new_Geometry_double_double(geom, alpha, skew)
+	return curve.GetControlPoints()
+}
 func Shape_CubicBezierCurve_bezierCurve_Geometry_Geometry(geom *Geom_Geometry, controlPoints *Geom_Geometry) *Geom_Geometry {
 	var curve *Shape_CubicBezierCurve = Shape_CubicBezierCurve_new_Geometry_Geometry(geom, controlPoints)
 	return curve.GetResult()
 }
-func Shape_CubicBezierCurve_aimedControlPoint(c *Geom_Coordinate, p1 *Geom_Coordinate, p0 *Geom_Coordinate) *Geom_Coordinate {
-	var len_ float64 = p1.Distance_Coordinate(c)
-	var ang float64 = Algorithm_Angle_angle_Coordinate_Coordinate(p0, p1)
-	return Algorithm_Angle_project(p0, ang, len_)
-}
-func Shape_CubicBezierCurve_mirrorControlPoint(c *Geom_Coordinate, p0 *Geom_Coordinate, p1 *Geom_Coordinate) *Geom_Coordinate {
-	var vlinex float64 = (p1.x - p0.x)
-	var vliney float64 = (p1.y - p0.y)
-	var vrotx float64 = (-(vliney))
-	var vroty float64 = vlinex
-	var midx float64 = ((p0.x + p1.x) / float64(int32(2)))
-	var midy float64 = ((p0.y + p1.y) / float64(int32(2)))
-	return Shape_CubicBezierCurve_reflectPointInLine(c, Geom_Coordinate_new_double_double(midx, midy), Geom_Coordinate_new_double_double((midx+vrotx), (midy+vroty)))
-}
-func Shape_CubicBezierCurve_reflectPointInLine(p *Geom_Coordinate, p0 *Geom_Coordinate, p1 *Geom_Coordinate) *Geom_Coordinate {
-	var vx float64 = (p1.x - p0.x)
-	var vy float64 = (p1.y - p0.y)
-	var x float64 = (p0.x - p.x)
-	var y float64 = (p0.y - p.y)
-	var r float64 = (float64(int32(1)) / (float64(vx*vx) + float64(vy*vy)))
-	var rx float64 = (p.x + float64(float64(int32(2))*((x-float64(float64(float64(x*vx)*vx)*r))-float64(float64(float64(y*vx)*vy)*r))))
-	var ry float64 = (p.y + float64(float64(int32(2))*((y-float64(float64(float64(y*vy)*vy)*r))-float64(float64(float64(x*vx)*vy)*r))))
-	return Geom_Coordinate_new_double_double(rx, ry)
-}
-func Shape_CubicBezierCurve_computeIterpolationParameters(n int32) [][]float64 {
-	var param [][]float64 = java.NewArray2[float64](n, int32(4))
-	{
-		var i int32 = int32(0)
-		for ; i < n; i++ {
-			var t_ float64 = (float64(i) / float64((n - int32(1))))
-			var tc float64 = (float64(1.0) - t_)
-			param[i][int32(0)] = float64(float64(tc*tc) * tc)
-			param[i][int32(1)] = float64(float64(float64(float64(3.0)*tc)*tc) * t_)
-			param[i][int32(2)] = float64(float64(float64(float64(3.0)*tc)*t_) * t_)
-			param[i][int32(3)] = float64(float64(t_*t_) * t_)
-		}
-	}
-	return param
-}
-func (this *Shape_CubicBezierCurve) GetResult() *Geom_Geometry {
-	this.bezierCurvePts = make([]*Geom_Coordinate, this.numVerticesPerSegment)
-	this.interpolationParam = Shape_CubicBezierCurve_computeIterpolationParameters(this.numVerticesPerSegment)
-	return GeomUtil_GeometryMapper_flatMap_Geometry_int_MapOp(this.inputGeom, int32(1), java.AnyTo[GeomUtil_GeometryMapper_MapOp](java.Ref(Shape_CubicBezierCurve_1_new(this))))
-}
-func (this *Shape_CubicBezierCurve) bezierLine_LineString(ls *Geom_LineString) *Geom_LineString {
-	var coords []*Geom_Coordinate = ls.GetCoordinates_impl()
-	var curvePts *Geom_CoordinateList = this.bezierCurve_CoordinateArr_boolean(coords, false)
-	curvePts.Add_Coordinate_boolean(coords[(int32(len(coords))-int32(1))].Copy(), false)
-	return this.geomFactory.CreateLineString_CoordinateArr(curvePts.ToCoordinateArray())
-}
-func (this *Shape_CubicBezierCurve) bezierRing_LinearRing(ring *Geom_LinearRing) *Geom_LinearRing {
-	var coords []*Geom_Coordinate = ring.GetCoordinates_impl()
-	var curvePts *Geom_CoordinateList = this.bezierCurve_CoordinateArr_boolean(coords, true)
-	curvePts.CloseRing()
-	return this.geomFactory.CreateLinearRing_CoordinateArr(curvePts.ToCoordinateArray())
-}
-func (this *Shape_CubicBezierCurve) bezierPolygon_Polygon(poly *Geom_Polygon) *Geom_Polygon {
-	var shell *Geom_LinearRing = this.bezierRing_LinearRing(poly.GetExteriorRing())
-	var holes []*Geom_LinearRing = nil
-	if poly.GetNumInteriorRing() > int32(0) {
-		holes = make([]*Geom_LinearRing, poly.GetNumInteriorRing())
-		{
-			var i int32 = int32(0)
-			for ; i < poly.GetNumInteriorRing(); i++ {
-				holes[i] = this.bezierRing_LinearRing(poly.GetInteriorRingN_int(i))
-			}
-		}
-	}
-	return this.geomFactory.CreatePolygon_LinearRing_LinearRingArr(shell, holes)
-}
-func (this *Shape_CubicBezierCurve) bezierCurve_CoordinateArr_boolean(coords []*Geom_Coordinate, isRing bool) *Geom_CoordinateList {
-	var control []*Geom_Coordinate = this.controlPoints_CoordinateArr_boolean(coords, isRing)
-	var curvePts *Geom_CoordinateList = Geom_CoordinateList_new()
-	{
-		var i int32 = int32(0)
-		for ; i < (int32(len(coords)) - int32(1)); i++ {
-			var ctrlIndex int32 = (int32(2) * i)
-			this.addCurve_Coordinate_Coordinate_Coordinate_Coordinate_CoordinateList(coords[i], coords[(i+int32(1))], control[ctrlIndex], control[(ctrlIndex+int32(1))], curvePts)
-		}
-	}
-	return curvePts
-}
-func (this *Shape_CubicBezierCurve) controlPoints_CoordinateArr_boolean(coords []*Geom_Coordinate, isRing bool) []*Geom_Coordinate {
-	if this.controlPoints != nil {
-		if this.controlPointIndex >= this.controlPoints.GetNumGeometries() {
-			panic(java.Ref(java.IllegalArgumentException_new_String(jlit_397)))
-		}
-		var ctrlPtsGeom *Geom_Geometry = this.controlPoints.GetGeometryN_int(java.PostInc(&this.controlPointIndex))
-		var ctrlPts []*Geom_Coordinate = ctrlPtsGeom.GetCoordinates()
-		var expectedNum1 int32 = ((int32(2) * int32(len(coords))) - int32(2))
-		var expectedNum2 int32 = func() int32 {
-			if isRing {
-				return (int32(len(coords)) - int32(1))
-			}
-			return int32(len(coords))
-		}()
-		if (expectedNum1 != int32(len(ctrlPts))) && (expectedNum2 != int32(len(ctrlPts))) {
-			panic(java.Ref(java.IllegalArgumentException_new_String(java.String_format_String_ObjectArr(jlit_398, []any{any(int32((this.controlPointIndex - int32(1)))), any(int32(expectedNum1)), any(int32(expectedNum2)), any(int32(len(ctrlPts)))}))))
-		}
-		return ctrlPts
-	}
-	return this.controlPoints_CoordinateArr_boolean_double_double(coords, isRing, this.alpha, this.skew)
-}
-func (this *Shape_CubicBezierCurve) addCurve_Coordinate_Coordinate_Coordinate_Coordinate_CoordinateList(p0 *Geom_Coordinate, p1 *Geom_Coordinate, ctrl0 *Geom_Coordinate, crtl1 *Geom_Coordinate, curvePts *Geom_CoordinateList) {
-	var len_ float64 = p0.Distance_Coordinate(p1)
-	if len_ < this.minSegmentLength {
-		curvePts.Add_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(Geom_Coordinate_new_Coordinate(p0)))))
-	} else {
-		this.cubicBezier_Coordinate_Coordinate_Coordinate_Coordinate_doubleArrArr_CoordinateArr(p0, p1, ctrl0, crtl1, this.interpolationParam, this.bezierCurvePts)
-		{
-			var i int32 = int32(0)
-			for ; i < (int32(len(this.bezierCurvePts)) - int32(1)); i++ {
-				curvePts.Add_Coordinate_boolean(this.bezierCurvePts[i], false)
-			}
-		}
-	}
-}
-func (this *Shape_CubicBezierCurve) controlPoints_CoordinateArr_boolean_double_double(coords []*Geom_Coordinate, isRing bool, alpha float64, skew float64) []*Geom_Coordinate {
+func Shape_CubicBezierCurve_controlPoints_CoordinateArr_boolean_double_double(coords []*Geom_Coordinate, isRing bool, alpha float64, skew float64) []*Geom_Coordinate {
 	var N int32 = int32(len(coords))
 	var start int32 = int32(1)
 	var end int32 = (N - int32(1))
@@ -309,14 +200,142 @@ func (this *Shape_CubicBezierCurve) controlPoints_CoordinateArr_boolean_double_d
 		}
 	}
 	if !isRing {
-		this.setLineEndControlPoints_CoordinateArr_CoordinateArr(coords, ctrl)
+		Shape_CubicBezierCurve_setLineEndControlPoints(coords, ctrl)
 	}
 	return ctrl
 }
-func (this *Shape_CubicBezierCurve) setLineEndControlPoints_CoordinateArr_CoordinateArr(coords []*Geom_Coordinate, ctrl []*Geom_Coordinate) {
+func Shape_CubicBezierCurve_setLineEndControlPoints(coords []*Geom_Coordinate, ctrl []*Geom_Coordinate) {
 	var N int32 = int32(len(ctrl))
 	ctrl[int32(0)] = Shape_CubicBezierCurve_mirrorControlPoint(ctrl[int32(1)], coords[int32(1)], coords[int32(0)])
 	ctrl[(N - int32(1))] = Shape_CubicBezierCurve_mirrorControlPoint(ctrl[(N-int32(2))], coords[(int32(len(coords))-int32(1))], coords[(int32(len(coords))-int32(2))])
+}
+func Shape_CubicBezierCurve_aimedControlPoint(c *Geom_Coordinate, p1 *Geom_Coordinate, p0 *Geom_Coordinate) *Geom_Coordinate {
+	var len_ float64 = p1.Distance_Coordinate(c)
+	var ang float64 = Algorithm_Angle_angle_Coordinate_Coordinate(p0, p1)
+	return Algorithm_Angle_project(p0, ang, len_)
+}
+func Shape_CubicBezierCurve_mirrorControlPoint(c *Geom_Coordinate, p0 *Geom_Coordinate, p1 *Geom_Coordinate) *Geom_Coordinate {
+	var vlinex float64 = (p1.x - p0.x)
+	var vliney float64 = (p1.y - p0.y)
+	var vrotx float64 = (-(vliney))
+	var vroty float64 = vlinex
+	var midx float64 = ((p0.x + p1.x) / float64(int32(2)))
+	var midy float64 = ((p0.y + p1.y) / float64(int32(2)))
+	return Shape_CubicBezierCurve_reflectPointInLine(c, Geom_Coordinate_new_double_double(midx, midy), Geom_Coordinate_new_double_double((midx+vrotx), (midy+vroty)))
+}
+func Shape_CubicBezierCurve_reflectPointInLine(p *Geom_Coordinate, p0 *Geom_Coordinate, p1 *Geom_Coordinate) *Geom_Coordinate {
+	var vx float64 = (p1.x - p0.x)
+	var vy float64 = (p1.y - p0.y)
+	var x float64 = (p0.x - p.x)
+	var y float64 = (p0.y - p.y)
+	var r float64 = (float64(int32(1)) / (float64(vx*vx) + float64(vy*vy)))
+	var rx float64 = (p.x + float64(float64(int32(2))*((x-float64(float64(float64(x*vx)*vx)*r))-float64(float64(float64(y*vx)*vy)*r))))
+	var ry float64 = (p.y + float64(float64(int32(2))*((y-float64(float64(float64(y*vy)*vy)*r))-float64(float64(float64(x*vx)*vy)*r))))
+	return Geom_Coordinate_new_double_double(rx, ry)
+}
+func Shape_CubicBezierCurve_computeInterpolationParameters(n int32) [][]float64 {
+	var param [][]float64 = java.NewArray2[float64](n, int32(4))
+	{
+		var i int32 = int32(0)
+		for ; i < n; i++ {
+			var t_ float64 = (float64(i) / float64((n - int32(1))))
+			var tc float64 = (float64(1.0) - t_)
+			param[i][int32(0)] = float64(float64(tc*tc) * tc)
+			param[i][int32(1)] = float64(float64(float64(float64(3.0)*tc)*tc) * t_)
+			param[i][int32(2)] = float64(float64(float64(float64(3.0)*tc)*t_) * t_)
+			param[i][int32(3)] = float64(float64(t_*t_) * t_)
+		}
+	}
+	return param
+}
+func (this *Shape_CubicBezierCurve) GetResult() *Geom_Geometry {
+	this.bezierCurvePts = make([]*Geom_Coordinate, this.numVerticesPerSegment)
+	this.interpolationParam = Shape_CubicBezierCurve_computeInterpolationParameters(this.numVerticesPerSegment)
+	return GeomUtil_GeometryMapper_flatMap_Geometry_int_MapOp(this.inputGeom, int32(1), java.AnyTo[GeomUtil_GeometryMapper_MapOp](java.Ref(Shape_CubicBezierCurve_1_new(this))))
+}
+func (this *Shape_CubicBezierCurve) GetControlPoints() *Geom_Geometry {
+	this.bezierCurvePts = make([]*Geom_Coordinate, this.numVerticesPerSegment)
+	this.interpolationParam = Shape_CubicBezierCurve_computeInterpolationParameters(this.numVerticesPerSegment)
+	return GeomUtil_GeometryMapper_flatMap_Geometry_int_MapOp(this.inputGeom, int32(1), java.AnyTo[GeomUtil_GeometryMapper_MapOp](java.Ref(Shape_CubicBezierCurve_2_new(this))))
+}
+func (this *Shape_CubicBezierCurve) bezierLine_LineString(ls *Geom_LineString) *Geom_LineString {
+	if ls.GetNumPoints_impl() <= int32(2) {
+		return Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(ls.Copy())))
+	}
+	var coords []*Geom_Coordinate = ls.GetCoordinates_impl()
+	var curvePts *Geom_CoordinateList = this.bezierCurve_CoordinateArr_boolean(coords, false)
+	curvePts.Add_Coordinate_boolean(coords[(int32(len(coords))-int32(1))].Copy(), false)
+	return this.geomFactory.CreateLineString_CoordinateArr(curvePts.ToCoordinateArray())
+}
+func (this *Shape_CubicBezierCurve) bezierRing_LinearRing(ring *Geom_LinearRing) *Geom_LinearRing {
+	var coords []*Geom_Coordinate = ring.GetCoordinates_impl()
+	var curvePts *Geom_CoordinateList = this.bezierCurve_CoordinateArr_boolean(coords, true)
+	curvePts.CloseRing()
+	return this.geomFactory.CreateLinearRing_CoordinateArr(curvePts.ToCoordinateArray())
+}
+func (this *Shape_CubicBezierCurve) bezierPolygon_Polygon(poly *Geom_Polygon) *Geom_Polygon {
+	var shell *Geom_LinearRing = this.bezierRing_LinearRing(poly.GetExteriorRing())
+	var holes []*Geom_LinearRing = nil
+	if poly.GetNumInteriorRing() > int32(0) {
+		holes = make([]*Geom_LinearRing, poly.GetNumInteriorRing())
+		{
+			var i int32 = int32(0)
+			for ; i < poly.GetNumInteriorRing(); i++ {
+				holes[i] = this.bezierRing_LinearRing(poly.GetInteriorRingN_int(i))
+			}
+		}
+	}
+	return this.geomFactory.CreatePolygon_LinearRing_LinearRingArr(shell, holes)
+}
+func (this *Shape_CubicBezierCurve) bezierCurve_CoordinateArr_boolean(coords []*Geom_Coordinate, isRing bool) *Geom_CoordinateList {
+	var curvePts *Geom_CoordinateList = Geom_CoordinateList_new()
+	if int32(len(coords)) <= int32(2) {
+		return curvePts
+	}
+	var control []*Geom_Coordinate = this.controlPoints_CoordinateArr_boolean(coords, isRing)
+	{
+		var i int32 = int32(0)
+		for ; i < (int32(len(coords)) - int32(1)); i++ {
+			var ctrlIndex int32 = (int32(2) * i)
+			this.addCurve_Coordinate_Coordinate_Coordinate_Coordinate_CoordinateList(coords[i], coords[(i+int32(1))], control[ctrlIndex], control[(ctrlIndex+int32(1))], curvePts)
+		}
+	}
+	return curvePts
+}
+func (this *Shape_CubicBezierCurve) controlPoints_CoordinateArr_boolean(coords []*Geom_Coordinate, isRing bool) []*Geom_Coordinate {
+	if this.controlPoints != nil {
+		if this.controlPointIndex >= this.controlPoints.GetNumGeometries() {
+			panic(java.Ref(java.IllegalArgumentException_new_String(jlit_408)))
+		}
+		var ctrlPtsGeom *Geom_Geometry = this.controlPoints.GetGeometryN_int(java.PostInc(&this.controlPointIndex))
+		var ctrlPts []*Geom_Coordinate = ctrlPtsGeom.GetCoordinates()
+		var expectedNum1 int32 = ((int32(2) * int32(len(coords))) - int32(2))
+		var expectedNum2 int32 = func() int32 {
+			if isRing {
+				return (int32(len(coords)) - int32(1))
+			}
+			return int32(len(coords))
+		}()
+		if (expectedNum1 != int32(len(ctrlPts))) && (expectedNum2 != int32(len(ctrlPts))) {
+			panic(java.Ref(java.IllegalArgumentException_new_String(java.String_format_String_ObjectArr(jlit_409, []any{any(int32((this.controlPointIndex - int32(1)))), any(int32(expectedNum1)), any(int32(expectedNum2)), any(int32(len(ctrlPts)))}))))
+		}
+		return ctrlPts
+	}
+	return Shape_CubicBezierCurve_controlPoints_CoordinateArr_boolean_double_double(coords, isRing, this.alpha, this.skew)
+}
+func (this *Shape_CubicBezierCurve) addCurve_Coordinate_Coordinate_Coordinate_Coordinate_CoordinateList(p0 *Geom_Coordinate, p1 *Geom_Coordinate, ctrl0 *Geom_Coordinate, crtl1 *Geom_Coordinate, curvePts *Geom_CoordinateList) {
+	var len_ float64 = p0.Distance_Coordinate(p1)
+	if len_ < this.minSegmentLength {
+		curvePts.Add_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(Geom_Coordinate_new_Coordinate(p0)))))
+	} else {
+		this.cubicBezier_Coordinate_Coordinate_Coordinate_Coordinate_doubleArrArr_CoordinateArr(p0, p1, ctrl0, crtl1, this.interpolationParam, this.bezierCurvePts)
+		{
+			var i int32 = int32(0)
+			for ; i < (int32(len(this.bezierCurvePts)) - int32(1)); i++ {
+				curvePts.Add_Coordinate_boolean(this.bezierCurvePts[i], false)
+			}
+		}
+	}
 }
 func (this *Shape_CubicBezierCurve) cubicBezier_Coordinate_Coordinate_Coordinate_Coordinate_doubleArrArr_CoordinateArr(p0 *Geom_Coordinate, p1 *Geom_Coordinate, ctrl1 *Geom_Coordinate, ctrl2 *Geom_Coordinate, param [][]float64, curve []*Geom_Coordinate) {
 	var n int32 = int32(len(curve))
@@ -386,3 +405,57 @@ func (this *Shape_CubicBezierCurve_1) Map_Geometry(geom *Geom_Geometry) *Geom_Ge
 	return geom.Copy()
 }
 func (this *Shape_CubicBezierCurve_1) JIface_GeomUtil_GeometryMapper_MapOp() {}
+
+// org.locationtech.jts.shape.CubicBezierCurve$2
+type Shape_CubicBezierCurve_2 struct {
+	jhash_ int32
+	outer_ *Shape_CubicBezierCurve
+}
+
+func (this *Shape_CubicBezierCurve_2) JClass_Shape_CubicBezierCurve_2() *Shape_CubicBezierCurve_2 {
+	return this
+}
+func (this *Shape_CubicBezierCurve_2) JClassName() string {
+	return "org.locationtech.jts.shape.CubicBezierCurve$2"
+}
+func (this *Shape_CubicBezierCurve_2) JIdentityHash() *int32 { return &this.jhash_ }
+func (this *Shape_CubicBezierCurve_2) JShallowCopy() any {
+	c := new(Shape_CubicBezierCurve_2)
+	*c = *this
+	c.jhash_ = 0
+	return c
+}
+func Shape_CubicBezierCurve_2_fromAny(o any) *Shape_CubicBezierCurve_2 {
+	if o == nil {
+		return nil
+	}
+	return o.(*Shape_CubicBezierCurve_2)
+}
+func Shape_CubicBezierCurve_2_isInstance(o any) bool {
+	_, ok := o.(interface {
+		JClass_Shape_CubicBezierCurve_2() *Shape_CubicBezierCurve_2
+	})
+	return ok
+}
+func Shape_CubicBezierCurve_2_new(outer_ *Shape_CubicBezierCurve) *Shape_CubicBezierCurve_2 {
+	this := &Shape_CubicBezierCurve_2{}
+	this.outer_ = outer_
+	this.Shape_CubicBezierCurve_2_init()
+	return this
+}
+func (this *Shape_CubicBezierCurve_2) Shape_CubicBezierCurve_2_init() {
+
+}
+func (this *Shape_CubicBezierCurve_2) Map_Geometry(geom *Geom_Geometry) *Geom_Geometry {
+	if Geom_LineString_isKind((*Geom_Geometry)(unsafe.Pointer(geom))) {
+		var control []*Geom_Coordinate = this.outer_.controlPoints_CoordinateArr_boolean(geom.GetCoordinates(), false)
+		return (*Geom_Geometry)(unsafe.Pointer(geom.GetFactory().CreateLineString_CoordinateArr(control)))
+	}
+	if Geom_Polygon_isKind((*Geom_Geometry)(unsafe.Pointer(geom))) {
+		var poly *Geom_Polygon = Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(geom)))
+		var control []*Geom_Coordinate = this.outer_.controlPoints_CoordinateArr_boolean(poly.GetExteriorRing().GetCoordinates_impl(), true)
+		return (*Geom_Geometry)(unsafe.Pointer(geom.GetFactory().CreateLineString_CoordinateArr(control)))
+	}
+	return geom.Copy()
+}
+func (this *Shape_CubicBezierCurve_2) JIface_GeomUtil_GeometryMapper_MapOp() {}

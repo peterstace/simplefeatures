@@ -29,13 +29,13 @@ func Geom_LineSegment_isInstance(o any) bool {
 	return ok
 }
 func Geom_LineSegment_isKind(p *Geom_LineSegment) bool {
-	return p != nil && p.jkind_ >= 82 && p.jkind_ <= 86
+	return p != nil && p.jkind_ >= 83 && p.jkind_ <= 87
 }
 func Geom_LineSegment_downcast(p *Geom_LineSegment) *Geom_LineSegment {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 82 || p.jkind_ > 86 {
+	if p.jkind_ < 83 || p.jkind_ > 87 {
 		panic(java.ClassCastError(Geom_LineSegment_toAny(p), "org.locationtech.jts.geom.LineSegment"))
 	}
 	return (*Geom_LineSegment)(unsafe.Pointer(p))
@@ -46,15 +46,15 @@ func Geom_LineSegment_toAny(p *Geom_LineSegment) any {
 		return nil
 	}
 	switch p.jkind_ {
-	case 82:
-		return (*Geom_LineSegment)(unsafe.Pointer(p))
 	case 83:
-		return (*Coverage_CoveragePolygonValidator_CoverageRingSegment)(unsafe.Pointer(p))
+		return (*Geom_LineSegment)(unsafe.Pointer(p))
 	case 84:
-		return (*Noding_BoundaryChainNoder_Segment)(unsafe.Pointer(p))
+		return (*Coverage_CoveragePolygonValidator_CoverageRingSegment)(unsafe.Pointer(p))
 	case 85:
-		return (*Noding_BoundarySegmentNoder_Segment)(unsafe.Pointer(p))
+		return (*Noding_BoundaryChainNoder_Segment)(unsafe.Pointer(p))
 	case 86:
+		return (*Noding_BoundarySegmentNoder_Segment)(unsafe.Pointer(p))
+	case 87:
 		return (*Simplify_TaggedLineSegment)(unsafe.Pointer(p))
 	}
 	panic("jts: bad kind")
@@ -64,7 +64,7 @@ const Geom_LineSegment_serialVersionUID int64 = int64(3252005833466256227)
 
 func Geom_LineSegment_new_Coordinate_Coordinate(p0 *Geom_Coordinate, p1 *Geom_Coordinate) *Geom_LineSegment {
 	this := &Geom_LineSegment{}
-	this.jkind_ = 82
+	this.jkind_ = 83
 	this.Geom_LineSegment_init_Coordinate_Coordinate(p0, p1)
 	return this
 }
@@ -75,7 +75,7 @@ func (this *Geom_LineSegment) Geom_LineSegment_init_Coordinate_Coordinate(p0 *Ge
 }
 func Geom_LineSegment_new_double_double_double_double(x0 float64, y0 float64, x1 float64, y1 float64) *Geom_LineSegment {
 	this := &Geom_LineSegment{}
-	this.jkind_ = 82
+	this.jkind_ = 83
 	this.Geom_LineSegment_init_double_double_double_double(x0, y0, x1, y1)
 	return this
 }
@@ -84,7 +84,7 @@ func (this *Geom_LineSegment) Geom_LineSegment_init_double_double_double_double(
 }
 func Geom_LineSegment_new_LineSegment(ls *Geom_LineSegment) *Geom_LineSegment {
 	this := &Geom_LineSegment{}
-	this.jkind_ = 82
+	this.jkind_ = 83
 	this.Geom_LineSegment_init_LineSegment(ls)
 	return this
 }
@@ -93,7 +93,7 @@ func (this *Geom_LineSegment) Geom_LineSegment_init_LineSegment(ls *Geom_LineSeg
 }
 func Geom_LineSegment_new() *Geom_LineSegment {
 	this := &Geom_LineSegment{}
-	this.jkind_ = 82
+	this.jkind_ = 83
 	this.Geom_LineSegment_init()
 	return this
 }
@@ -202,12 +202,12 @@ func (this *Geom_LineSegment) PointAlongOffset_double_double(segmentLengthFracti
 	var segy float64 = (this.p0.y + float64(segmentLengthFraction*(this.p1.y-this.p0.y)))
 	var dx float64 = (this.p1.x - this.p0.x)
 	var dy float64 = (this.p1.y - this.p0.y)
-	var len_ float64 = java.Math_hypot(dx, dy)
+	var len_ float64 = Math_MathUtil_hypot(dx, dy)
 	var ux float64 = float64(0.0)
 	var uy float64 = float64(0.0)
 	if offsetDistance != float64(0.0) {
 		if len_ <= float64(0.0) {
-			panic(java.Ref(java.IllegalStateException_new_String(jlit_77)))
+			panic(java.Ref(java.IllegalStateException_new_String(jlit_85)))
 		}
 		ux = (float64(offsetDistance*dx) / len_)
 		uy = (float64(offsetDistance*dy) / len_)
@@ -228,11 +228,11 @@ func (this *Geom_LineSegment) ProjectionFactor_Coordinate(p *Geom_Coordinate) fl
 	}
 	var dx float64 = (this.p1.x - this.p0.x)
 	var dy float64 = (this.p1.y - this.p0.y)
-	var len_ float64 = (float64(dx*dx) + float64(dy*dy))
-	if len_ <= float64(0.0) {
+	var lenSq float64 = (float64(dx*dx) + float64(dy*dy))
+	if lenSq <= float64(0.0) {
 		return math.Float64frombits(0x7ff8000000000000)
 	}
-	var r float64 = ((float64((p.x-this.p0.x)*dx) + float64((p.y-this.p0.y)*dy)) / len_)
+	var r float64 = ((float64((p.x-this.p0.x)*dx) + float64((p.y-this.p0.y)*dy)) / lenSq)
 	return r
 }
 func (this *Geom_LineSegment) SegmentFraction_Coordinate(inputPt *Geom_Coordinate) float64 {
@@ -262,25 +262,31 @@ func (this *Geom_LineSegment) project_Coordinate_double(p *Geom_Coordinate, proj
 func (this *Geom_LineSegment) Project_LineSegment(seg *Geom_LineSegment) *Geom_LineSegment {
 	var pf0 float64 = this.ProjectionFactor_Coordinate(seg.p0)
 	var pf1 float64 = this.ProjectionFactor_Coordinate(seg.p1)
-	if (pf0 >= float64(1.0)) && (pf1 >= float64(1.0)) {
+	if (pf0 > float64(1.0)) && (pf1 > float64(1.0)) {
 		return nil
 	}
-	if (pf0 <= float64(0.0)) && (pf1 <= float64(0.0)) {
+	if (pf0 < float64(0.0)) && (pf1 < float64(0.0)) {
 		return nil
 	}
-	var newp0 *Geom_Coordinate = this.project_Coordinate_double(seg.p0, pf0)
+	var newp0 *Geom_Coordinate
 	if pf0 < float64(0.0) {
 		newp0 = this.p0
+	} else {
+		if pf0 > float64(1.0) {
+			newp0 = this.p1
+		} else {
+			newp0 = this.project_Coordinate_double(seg.p0, pf0)
+		}
 	}
-	if pf0 > float64(1.0) {
-		newp0 = this.p1
-	}
-	var newp1 *Geom_Coordinate = this.project_Coordinate_double(seg.p1, pf1)
+	var newp1 *Geom_Coordinate
 	if pf1 < float64(0.0) {
 		newp1 = this.p0
-	}
-	if pf1 > float64(1.0) {
-		newp1 = this.p1
+	} else {
+		if pf1 > float64(1.0) {
+			newp1 = this.p1
+		} else {
+			newp1 = this.project_Coordinate_double(seg.p1, pf1)
+		}
 	}
 	return Geom_LineSegment_new_Coordinate_Coordinate(newp0, newp1)
 }
@@ -402,5 +408,5 @@ func (this *Geom_LineSegment) EqualsTopo_LineSegment(other *Geom_LineSegment) bo
 	return ((this.p0.Equals_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(other.p0)))) && this.p1.Equals_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(other.p1))))) || (this.p0.Equals_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(other.p1)))) && this.p1.Equals_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(other.p0))))))
 }
 func (this *Geom_LineSegment) ToString() *java.String {
-	return java.Concat(jlit_78, java.StrOfDouble(this.p0.x), jlit_2, java.StrOfDouble(this.p0.y), jlit_39, java.StrOfDouble(this.p1.x), jlit_2, java.StrOfDouble(this.p1.y), jlit_40)
+	return java.Concat(jlit_86, java.StrOfDouble(this.p0.x), jlit_2, java.StrOfDouble(this.p0.y), jlit_47, java.StrOfDouble(this.p1.x), jlit_2, java.StrOfDouble(this.p1.y), jlit_48)
 }

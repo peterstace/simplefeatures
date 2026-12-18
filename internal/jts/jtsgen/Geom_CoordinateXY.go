@@ -27,13 +27,13 @@ func Geom_CoordinateXY_isInstance(o any) bool {
 	return ok
 }
 func Geom_CoordinateXY_isKind(p *Geom_Coordinate) bool {
-	return p != nil && p.jkind_ >= 60 && p.jkind_ <= 60
+	return p != nil && p.jkind_ >= 61 && p.jkind_ <= 61
 }
 func Geom_CoordinateXY_downcast(p *Geom_Coordinate) *Geom_CoordinateXY {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 60 || p.jkind_ > 60 {
+	if p.jkind_ < 61 || p.jkind_ > 61 {
 		panic(java.ClassCastError(Geom_Coordinate_toAny(p), "org.locationtech.jts.geom.CoordinateXY"))
 	}
 	return (*Geom_CoordinateXY)(unsafe.Pointer(p))
@@ -47,7 +47,7 @@ const Geom_CoordinateXY_M int32 = int32(-1)
 
 func Geom_CoordinateXY_new() *Geom_CoordinateXY {
 	this := &Geom_CoordinateXY{}
-	this.jkind_ = 60
+	this.jkind_ = 61
 	this.Geom_CoordinateXY_init()
 	return this
 }
@@ -56,7 +56,7 @@ func (this *Geom_CoordinateXY) Geom_CoordinateXY_init() {
 }
 func Geom_CoordinateXY_new_double_double(x float64, y float64) *Geom_CoordinateXY {
 	this := &Geom_CoordinateXY{}
-	this.jkind_ = 60
+	this.jkind_ = 61
 	this.Geom_CoordinateXY_init_double_double(x, y)
 	return this
 }
@@ -65,7 +65,7 @@ func (this *Geom_CoordinateXY) Geom_CoordinateXY_init_double_double(x float64, y
 }
 func Geom_CoordinateXY_new_Coordinate(coord *Geom_Coordinate) *Geom_CoordinateXY {
 	this := &Geom_CoordinateXY{}
-	this.jkind_ = 60
+	this.jkind_ = 61
 	this.Geom_CoordinateXY_init_Coordinate(coord)
 	return this
 }
@@ -74,7 +74,7 @@ func (this *Geom_CoordinateXY) Geom_CoordinateXY_init_Coordinate(coord *Geom_Coo
 }
 func Geom_CoordinateXY_new_CoordinateXY(coord *Geom_CoordinateXY) *Geom_CoordinateXY {
 	this := &Geom_CoordinateXY{}
-	this.jkind_ = 60
+	this.jkind_ = 61
 	this.Geom_CoordinateXY_init_CoordinateXY(coord)
 	return this
 }
@@ -91,7 +91,7 @@ func (this *Geom_CoordinateXY) GetZ_impl() float64 {
 	return math.Float64frombits(0x7ff8000000000000)
 }
 func (this *Geom_CoordinateXY) SetZ_double_impl(z float64) {
-	panic(java.Ref(java.IllegalArgumentException_new_String(jlit_52)))
+	panic(java.Ref(java.IllegalArgumentException_new_String(jlit_60)))
 }
 func (this *Geom_CoordinateXY) SetCoordinate_Coordinate_impl(other *Geom_Coordinate) {
 	this.x = other.x
@@ -117,10 +117,10 @@ func (this *Geom_CoordinateXY) SetOrdinate_int_double_impl(ordinateIndex int32, 
 		case int32(1):
 			this.y = value
 		default:
-			panic(java.Ref(java.IllegalArgumentException_new_String(java.Concat(jlit_46, java.StrOfInt(int32(ordinateIndex))))))
+			panic(java.Ref(java.IllegalArgumentException_new_String(java.Concat(jlit_54, java.StrOfInt(int32(ordinateIndex))))))
 		}
 	}
 }
 func (this *Geom_CoordinateXY) ToString_impl() *java.String {
-	return java.Concat(jlit_47, java.StrOfDouble(this.x), jlit_39, java.StrOfDouble(this.y), jlit_40)
+	return java.Concat(jlit_55, java.StrOfDouble(this.x), jlit_47, java.StrOfDouble(this.y), jlit_48)
 }

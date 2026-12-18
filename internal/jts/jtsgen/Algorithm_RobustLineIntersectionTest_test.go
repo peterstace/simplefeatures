@@ -52,34 +52,34 @@ func Algorithm_RobustLineIntersectionTest_equals(p0 *Geom_Coordinate, p1 *Geom_C
 	return (p0.Distance_Coordinate(p1) <= distanceTolerance)
 }
 func (this *Algorithm_RobustLineIntersectionTest) TestCentralEndpointHeuristicFailure() {
-	this.CheckIntersection_String_String_int_String_double(jlit_712, jlit_713, int32(1), jlit_714, float64(int32(0)))
+	this.CheckIntersection_String_String_int_String_double(jlit_747, jlit_748, int32(1), jlit_749, float64(int32(0)))
 }
 func (this *Algorithm_RobustLineIntersectionTest) TestCentralEndpointHeuristicFailure2() {
-	this.CheckIntersection_String_String_int_String_double(jlit_715, jlit_716, int32(1), jlit_717, float64(int32(0)))
+	this.CheckIntersection_String_String_int_String_double(jlit_750, jlit_751, int32(1), jlit_752, float64(int32(0)))
 }
 func (this *Algorithm_RobustLineIntersectionTest) TestRoundedPointsNotAltered() {
-	this.CheckInputNotAltered_String_String_int(jlit_715, jlit_716, int32(100000))
+	this.CheckInputNotAltered_String_String_int(jlit_750, jlit_751, int32(100000))
 }
 func (this *Algorithm_RobustLineIntersectionTest) TestTomasFa_1() {
-	this.CheckIntersectionNone_String_String(jlit_718, jlit_719)
+	this.CheckIntersectionNone_String_String(jlit_753, jlit_754)
 }
 func (this *Algorithm_RobustLineIntersectionTest) TestTomasFa_2() {
-	this.CheckIntersectionNone_String_String(jlit_720, jlit_721)
+	this.CheckIntersectionNone_String_String(jlit_755, jlit_756)
 }
 func (this *Algorithm_RobustLineIntersectionTest) TestLeduc_1() {
-	this.CheckIntersection_String_String_int_String_double(jlit_722, jlit_723, int32(1), jlit_724, float64(int32(0)))
+	this.CheckIntersection_String_String_int_String_double(jlit_757, jlit_758, int32(1), jlit_759, float64(int32(0)))
 }
 func (this *Algorithm_RobustLineIntersectionTest) TestGEOS_1() {
-	this.CheckIntersection_String_String_int_String_double(jlit_725, jlit_726, int32(1), jlit_727, float64(int32(0)))
+	this.CheckIntersection_String_String_int_String_double(jlit_760, jlit_761, int32(1), jlit_762, float64(int32(0)))
 }
 func (this *Algorithm_RobustLineIntersectionTest) TestGEOS_2() {
-	this.CheckIntersection_String_String_int_String_double(jlit_728, jlit_729, int32(1), jlit_730, float64(int32(0)))
+	this.CheckIntersection_String_String_int_String_double(jlit_763, jlit_764, int32(1), jlit_765, float64(int32(0)))
 }
 func (this *Algorithm_RobustLineIntersectionTest) TestDaveSkeaCase() {
-	this.CheckIntersection_String_String_int_CoordinateArr_double(jlit_731, jlit_732, int32(1), []*Geom_Coordinate{Geom_Coordinate_new_double_double(float64(2087600.4716727887), float64(1187639.7426241424))}, float64(int32(0)))
+	this.CheckIntersection_String_String_int_CoordinateArr_double(jlit_766, jlit_767, int32(1), []*Geom_Coordinate{Geom_Coordinate_new_double_double(float64(2087600.4716727887), float64(1187639.7426241424))}, float64(int32(0)))
 }
 func (this *Algorithm_RobustLineIntersectionTest) TestCmp5CaseWKT() {
-	this.CheckIntersection_String_String_int_CoordinateArr_double(jlit_733, jlit_734, int32(1), []*Geom_Coordinate{Geom_Coordinate_new_double_double(float64(4348440.849387399), float64(5552599.27202212))}, float64(int32(0)))
+	this.CheckIntersection_String_String_int_CoordinateArr_double(jlit_768, jlit_769, int32(1), []*Geom_Coordinate{Geom_Coordinate_new_double_double(float64(4348440.849387399), float64(5552599.27202212))}, float64(int32(0)))
 }
 func (this *Algorithm_RobustLineIntersectionTest) TestCmp5CaseRaw() {
 	this.CheckIntersection_CoordinateArr_int_CoordinateArr_double([]*Geom_Coordinate{Geom_Coordinate_new_double_double(float64(4348433.262114629), float64(5552595.478385733)), Geom_Coordinate_new_double_double(float64(4348440.849387404), float64(5552599.272022122)), Geom_Coordinate_new_double_double(float64(4348433.26211463), float64(5552595.47838573)), Geom_Coordinate_new_double_double(float64(4348440.8493874), float64(5552599.27202212))}, int32(1), []*Geom_Coordinate{Geom_Coordinate_new_double_double(float64(4348440.849387399), float64(5552599.27202212))}, float64(int32(0)))
@@ -108,9 +108,9 @@ func (this *Algorithm_RobustLineIntersectionTest) CheckIntersection_CoordinateAr
 	var li *Algorithm_LineIntersector = (*Algorithm_LineIntersector)(unsafe.Pointer(Algorithm_RobustLineIntersector_new()))
 	li.ComputeIntersection_Coordinate_Coordinate_Coordinate_Coordinate(pt[int32(0)], pt[int32(1)], pt[int32(2)], pt[int32(3)])
 	var intNum int32 = li.GetIntersectionNum()
-	junit.TestCase_assertEquals_String_int_int(jlit_735, expectedIntersectionNum, intNum)
+	junit.TestCase_assertEquals_String_int_int(jlit_770, expectedIntersectionNum, intNum)
 	if expectedIntPt != nil {
-		junit.TestCase_assertEquals_String_int_int(jlit_736, intNum, int32(len(expectedIntPt)))
+		junit.TestCase_assertEquals_String_int_int(jlit_771, intNum, int32(len(expectedIntPt)))
 		var isIntPointsCorrect bool = true
 		_ = isIntPointsCorrect
 		if intNum == int32(1) {
@@ -134,7 +134,7 @@ func (this *Algorithm_RobustLineIntersectionTest) CheckIntersection_CoordinateAr
 }
 func (this *Algorithm_RobustLineIntersectionTest) CheckIntPoints_Coordinate_Coordinate_double(expectedPt *Geom_Coordinate, actualPt *Geom_Coordinate, distanceTolerance float64) {
 	var isEqual bool = Algorithm_RobustLineIntersectionTest_equals(expectedPt, actualPt, distanceTolerance)
-	junit.TestCase_assertTrue_String_boolean(java.Concat(jlit_737, Io_WKTWriter_toPoint(expectedPt), jlit_738, Io_WKTWriter_toPoint(actualPt)), isEqual)
+	junit.TestCase_assertTrue_String_boolean(java.Concat(jlit_772, Io_WKTWriter_toPoint(expectedPt), jlit_773, Io_WKTWriter_toPoint(actualPt)), isEqual)
 }
 func (this *Algorithm_RobustLineIntersectionTest) CheckInputNotAltered_String_String_int(wkt1 *java.String, wkt2 *java.String, scaleFactor int32) {
 	var l1 *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(wkt1))))
@@ -156,13 +156,13 @@ func (this *Algorithm_RobustLineIntersectionTest) CheckInputNotAltered_Coordinat
 	{
 		var i int32 = int32(0)
 		for ; i < int32(4); i++ {
-			junit.TestCase_assertEquals_String_Object_Object(java.Concat(jlit_739, java.StrOfInt(int32(i)), jlit_740), Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(savePt[i]))), Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(pt[i]))))
+			junit.TestCase_assertEquals_String_Object_Object(java.Concat(jlit_774, java.StrOfInt(int32(i)), jlit_775), Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(savePt[i]))), Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(pt[i]))))
 		}
 	}
 }
 func TestAlgorithm_RobustLineIntersectionTest_testCentralEndpointHeuristicFailure(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_RobustLineIntersectionTest_new(jlit_741)
+		tc := Algorithm_RobustLineIntersectionTest_new(jlit_776)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestCentralEndpointHeuristicFailure()
@@ -170,7 +170,7 @@ func TestAlgorithm_RobustLineIntersectionTest_testCentralEndpointHeuristicFailur
 }
 func TestAlgorithm_RobustLineIntersectionTest_testCentralEndpointHeuristicFailure2(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_RobustLineIntersectionTest_new(jlit_742)
+		tc := Algorithm_RobustLineIntersectionTest_new(jlit_777)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestCentralEndpointHeuristicFailure2()
@@ -178,7 +178,7 @@ func TestAlgorithm_RobustLineIntersectionTest_testCentralEndpointHeuristicFailur
 }
 func TestAlgorithm_RobustLineIntersectionTest_testCmp5CaseRaw(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_RobustLineIntersectionTest_new(jlit_743)
+		tc := Algorithm_RobustLineIntersectionTest_new(jlit_778)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestCmp5CaseRaw()
@@ -186,7 +186,7 @@ func TestAlgorithm_RobustLineIntersectionTest_testCmp5CaseRaw(t *testing.T) {
 }
 func TestAlgorithm_RobustLineIntersectionTest_testCmp5CaseWKT(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_RobustLineIntersectionTest_new(jlit_744)
+		tc := Algorithm_RobustLineIntersectionTest_new(jlit_779)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestCmp5CaseWKT()
@@ -194,7 +194,7 @@ func TestAlgorithm_RobustLineIntersectionTest_testCmp5CaseWKT(t *testing.T) {
 }
 func TestAlgorithm_RobustLineIntersectionTest_testDaveSkeaCase(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_RobustLineIntersectionTest_new(jlit_745)
+		tc := Algorithm_RobustLineIntersectionTest_new(jlit_780)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestDaveSkeaCase()
@@ -202,7 +202,7 @@ func TestAlgorithm_RobustLineIntersectionTest_testDaveSkeaCase(t *testing.T) {
 }
 func TestAlgorithm_RobustLineIntersectionTest_testGEOS_1(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_RobustLineIntersectionTest_new(jlit_746)
+		tc := Algorithm_RobustLineIntersectionTest_new(jlit_781)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestGEOS_1()
@@ -210,7 +210,7 @@ func TestAlgorithm_RobustLineIntersectionTest_testGEOS_1(t *testing.T) {
 }
 func TestAlgorithm_RobustLineIntersectionTest_testGEOS_2(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_RobustLineIntersectionTest_new(jlit_747)
+		tc := Algorithm_RobustLineIntersectionTest_new(jlit_782)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestGEOS_2()
@@ -218,7 +218,7 @@ func TestAlgorithm_RobustLineIntersectionTest_testGEOS_2(t *testing.T) {
 }
 func TestAlgorithm_RobustLineIntersectionTest_testLeduc_1(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_RobustLineIntersectionTest_new(jlit_748)
+		tc := Algorithm_RobustLineIntersectionTest_new(jlit_783)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestLeduc_1()
@@ -226,7 +226,7 @@ func TestAlgorithm_RobustLineIntersectionTest_testLeduc_1(t *testing.T) {
 }
 func TestAlgorithm_RobustLineIntersectionTest_testRoundedPointsNotAltered(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_RobustLineIntersectionTest_new(jlit_749)
+		tc := Algorithm_RobustLineIntersectionTest_new(jlit_784)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestRoundedPointsNotAltered()
@@ -234,7 +234,7 @@ func TestAlgorithm_RobustLineIntersectionTest_testRoundedPointsNotAltered(t *tes
 }
 func TestAlgorithm_RobustLineIntersectionTest_testTomasFa_1(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_RobustLineIntersectionTest_new(jlit_750)
+		tc := Algorithm_RobustLineIntersectionTest_new(jlit_785)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestTomasFa_1()
@@ -242,7 +242,7 @@ func TestAlgorithm_RobustLineIntersectionTest_testTomasFa_1(t *testing.T) {
 }
 func TestAlgorithm_RobustLineIntersectionTest_testTomasFa_2(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_RobustLineIntersectionTest_new(jlit_751)
+		tc := Algorithm_RobustLineIntersectionTest_new(jlit_786)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestTomasFa_2()

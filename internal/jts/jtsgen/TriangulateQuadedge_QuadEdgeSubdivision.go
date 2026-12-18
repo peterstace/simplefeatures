@@ -75,7 +75,7 @@ func TriangulateQuadedge_QuadEdgeSubdivision_getTriangleEdges(startQE *Triangula
 	triEdge[int32(1)] = triEdge[int32(0)].LNext()
 	triEdge[int32(2)] = triEdge[int32(1)].LNext()
 	if unsafe.Pointer(triEdge[int32(2)].LNext()) != unsafe.Pointer(triEdge[int32(0)]) {
-		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_417)))
+		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_427)))
 	}
 }
 func (this *TriangulateQuadedge_QuadEdgeSubdivision) createFrame_Envelope(env *Geom_Envelope) {
@@ -690,7 +690,7 @@ func (this *TriangulateQuadedge_QuadEdgeSubdivision_TriangleCoordinatesVisitor) 
 	}
 }
 func (this *TriangulateQuadedge_QuadEdgeSubdivision_TriangleCoordinatesVisitor) checkTriangleSize_CoordinateArr(pts []*Geom_Coordinate) {
-	var loc *java.String = jlit_0
+	var loc *java.String = jlit_141
 	_ = loc
 	if int32(len(pts)) >= int32(2) {
 		loc = Io_WKTWriter_toLineString_Coordinate_Coordinate(pts[int32(0)], pts[int32(1)])

@@ -4,13 +4,15 @@ package jtsgen
 
 import (
 	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"sync/atomic"
 	"unsafe"
 )
 
 // org.locationtech.jts.geom.GeometryCollection
 type Geom_GeometryCollection struct {
 	Geom_Geometry
-	geometries []*Geom_Geometry
+	geometries  []*Geom_Geometry
+	geomCollDim atomic.Pointer[Geom_GeometryCollectionDimension]
 }
 
 func (this *Geom_GeometryCollection) JClass_Geom_GeometryCollection() *Geom_GeometryCollection {
@@ -39,13 +41,13 @@ func Geom_GeometryCollection_isInstance(o any) bool {
 	return ok
 }
 func Geom_GeometryCollection_isKind(p *Geom_Geometry) bool {
-	return p != nil && p.jkind_ >= 64 && p.jkind_ <= 67
+	return p != nil && p.jkind_ >= 65 && p.jkind_ <= 68
 }
 func Geom_GeometryCollection_downcast(p *Geom_Geometry) *Geom_GeometryCollection {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 64 || p.jkind_ > 67 {
+	if p.jkind_ < 65 || p.jkind_ > 68 {
 		panic(java.ClassCastError(Geom_Geometry_toAny(p), "org.locationtech.jts.geom.GeometryCollection"))
 	}
 	return (*Geom_GeometryCollection)(unsafe.Pointer(p))
@@ -55,7 +57,7 @@ const Geom_GeometryCollection_serialVersionUID int64 = int64(-569472772639502146
 
 func Geom_GeometryCollection_new_GeometryArr_PrecisionModel_int(geometries []*Geom_Geometry, precisionModel *Geom_PrecisionModel, SRID int32) *Geom_GeometryCollection {
 	this := &Geom_GeometryCollection{}
-	this.jkind_ = 64
+	this.jkind_ = 65
 	this.Geom_GeometryCollection_init_GeometryArr_PrecisionModel_int(geometries, precisionModel, SRID)
 	return this
 }
@@ -64,7 +66,7 @@ func (this *Geom_GeometryCollection) Geom_GeometryCollection_init_GeometryArr_Pr
 }
 func Geom_GeometryCollection_new_GeometryArr_GeometryFactory(geometries []*Geom_Geometry, factory *Geom_GeometryFactory) *Geom_GeometryCollection {
 	this := &Geom_GeometryCollection{}
-	this.jkind_ = 64
+	this.jkind_ = 65
 	this.Geom_GeometryCollection_init_GeometryArr_GeometryFactory(geometries, factory)
 	return this
 }
@@ -74,7 +76,7 @@ func (this *Geom_GeometryCollection) Geom_GeometryCollection_init_GeometryArr_Ge
 		geometries = []*Geom_Geometry{}
 	}
 	if Geom_Geometry_hasNullElements(java.MapSlice(geometries, func(x *Geom_Geometry) any { return Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(x))) })) {
-		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_68)))
+		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_76)))
 	}
 	this.geometries = geometries
 }
@@ -119,25 +121,16 @@ func (this *Geom_GeometryCollection) IsEmpty_impl() bool {
 	return true
 }
 func (this *Geom_GeometryCollection) GetDimension_impl() int32 {
-	var dimension int32 = int32(-1)
-	{
-		var i int32 = int32(0)
-		for ; i < int32(len(this.geometries)); i++ {
-			dimension = java.Math_max_int_int(dimension, this.geometries[i].GetDimension())
-		}
+	if this.geomCollDim.Load() == nil {
+		this.geomCollDim.Store(Geom_GeometryCollectionDimension_new(this))
 	}
-	return dimension
+	return this.geomCollDim.Load().GetDimension()
 }
 func (this *Geom_GeometryCollection) HasDimension_int_impl(dim int32) bool {
-	{
-		var i int32 = int32(0)
-		for ; i < int32(len(this.geometries)); i++ {
-			if this.geometries[i].HasDimension_int(dim) {
-				return true
-			}
-		}
+	if this.geomCollDim.Load() == nil {
+		this.geomCollDim.Store(Geom_GeometryCollectionDimension_new(this))
 	}
-	return false
+	return this.geomCollDim.Load().HasDimension_int(dim)
 }
 func (this *Geom_GeometryCollection) GetBoundaryDimension_impl() int32 {
 	var dimension int32 = int32(-1)
@@ -166,7 +159,7 @@ func (this *Geom_GeometryCollection) GetNumPoints_impl() int32 {
 	return numPoints
 }
 func (this *Geom_GeometryCollection) GetGeometryType_impl() *java.String {
-	return jlit_66
+	return jlit_74
 }
 func (this *Geom_GeometryCollection) GetBoundary_impl() *Geom_Geometry {
 	Geom_Geometry_checkNotGeometryCollection((*Geom_Geometry)(unsafe.Pointer(this)))

@@ -140,16 +140,22 @@ func (this *OperationOverlayng_PolygonBuilder) findSingleShell_List(edgeRings ja
 			shellCount++
 		}
 	}
-	Util_Assert_isTrue_boolean_String((shellCount <= int32(1)), jlit_328)
+	Util_Assert_isTrue_boolean_String((shellCount <= int32(1)), jlit_342)
 	return shell
 }
 func (this *OperationOverlayng_PolygonBuilder) placeFreeHoles_List_List(shellList java.List, freeHoleList java.List) {
-	for jt0 := freeHoleList.Iterator(); jt0.HasNext(); {
-		var hole *OperationOverlayng_OverlayEdgeRing = OperationOverlayng_OverlayEdgeRing_fromAny(jt0.Next())
+	var index Index_SpatialIndex = java.AnyTo[Index_SpatialIndex](java.Ref(IndexHprtree_HPRtree_new()))
+	for jt0 := shellList.Iterator(); jt0.HasNext(); {
+		var shell *OperationOverlayng_OverlayEdgeRing = OperationOverlayng_OverlayEdgeRing_fromAny(jt0.Next())
+		index.Insert_Envelope_Object(shell.GetRing().GetEnvelopeInternal(), java.Ref(shell))
+	}
+	for jt1 := freeHoleList.Iterator(); jt1.HasNext(); {
+		var hole *OperationOverlayng_OverlayEdgeRing = OperationOverlayng_OverlayEdgeRing_fromAny(jt1.Next())
 		if hole.GetShell() == nil {
-			var shell *OperationOverlayng_OverlayEdgeRing = hole.FindEdgeRingContaining_List(shellList)
+			var shellListOverlaps java.List = index.Query_Envelope(hole.GetRing().GetEnvelopeInternal())
+			var shell *OperationOverlayng_OverlayEdgeRing = hole.FindEdgeRingContaining_List(shellListOverlaps)
 			if this.isEnforcePolygonal && (shell == nil) {
-				panic(java.Ref(Geom_TopologyException_new_String_Coordinate(jlit_329, hole.GetCoordinate())))
+				panic(java.Ref(Geom_TopologyException_new_String_Coordinate(jlit_343, hole.GetCoordinate())))
 			}
 			hole.SetShell_OverlayEdgeRing(shell)
 		}

@@ -106,7 +106,7 @@ func Geom_CoordinateSequencesTest_doTestReverse(factory Geom_CoordinateSequenceF
 func Geom_CoordinateSequencesTest_doTestCopy(factory Geom_CoordinateSequenceFactory, dimension int32) {
 	var sequence Geom_CoordinateSequence = Geom_CoordinateSequencesTest_createSequenceFromOrdinates(factory, dimension)
 	if sequence.Size() <= int32(7) {
-		java.System_out.Println_String(java.Concat(jlit_1350, java.StrOfInt(int32(sequence.Size())), jlit_1351))
+		java.System_out.Println_String(java.Concat(jlit_1602, java.StrOfInt(int32(sequence.Size())), jlit_1603))
 		return
 	}
 	var fullCopy Geom_CoordinateSequence = factory.Create_int_int(sequence.Size(), dimension)
@@ -165,7 +165,7 @@ func Geom_CoordinateSequencesTest_doTestIndexOf(factory Geom_CoordinateSequenceF
 func Geom_CoordinateSequencesTest_doTestMinCoordinateIndex(factory Geom_CoordinateSequenceFactory, dimension int32) {
 	var sequence Geom_CoordinateSequence = Geom_CoordinateSequencesTest_createSequenceFromOrdinates(factory, dimension)
 	if sequence.Size() <= int32(6) {
-		java.System_out.Println_String(java.Concat(jlit_1350, java.StrOfInt(int32(sequence.Size())), jlit_1352))
+		java.System_out.Println_String(java.Concat(jlit_1602, java.StrOfInt(int32(sequence.Size())), jlit_1604))
 		return
 	}
 	var minIndex int32 = (sequence.Size() / int32(2))
@@ -204,12 +204,12 @@ func Geom_CoordinateSequencesTest_doTestScrollRing(factory Geom_CoordinateSequen
 	Geom_CoordinateSequencesTest_checkCoordinateAt(scrolled, int32(0), scrolled, (scrolled.Size() - int32(1)), dimension)
 }
 func Geom_CoordinateSequencesTest_checkCoordinateAt(seq1 Geom_CoordinateSequence, pos1 int32, seq2 Geom_CoordinateSequence, pos2 int32, dim int32) {
-	junit.TestCase_assertEquals_String_Object_Object(java.Concat(jlit_1331, java.StrOfInt(int32(pos2))), any(float64(seq1.GetOrdinate_int_int(pos1, int32(0)))), any(float64(seq2.GetOrdinate_int_int(pos2, int32(0)))))
-	junit.TestCase_assertEquals_String_Object_Object(java.Concat(jlit_1332, java.StrOfInt(int32(pos2))), any(float64(seq1.GetOrdinate_int_int(pos1, int32(1)))), any(float64(seq2.GetOrdinate_int_int(pos2, int32(1)))))
+	junit.TestCase_assertEquals_String_Object_Object(java.Concat(jlit_1573, java.StrOfInt(int32(pos2))), any(float64(seq1.GetOrdinate_int_int(pos1, int32(0)))), any(float64(seq2.GetOrdinate_int_int(pos2, int32(0)))))
+	junit.TestCase_assertEquals_String_Object_Object(java.Concat(jlit_1574, java.StrOfInt(int32(pos2))), any(float64(seq1.GetOrdinate_int_int(pos1, int32(1)))), any(float64(seq2.GetOrdinate_int_int(pos2, int32(1)))))
 	{
 		var j int32 = int32(2)
 		for ; j < dim; j++ {
-			junit.TestCase_assertEquals_String_Object_Object(java.Concat(jlit_1353, java.StrOfInt(int32(j)), jlit_1354, java.StrOfInt(int32(pos2))), any(float64(seq1.GetOrdinate_int_int(pos1, j))), any(float64(seq2.GetOrdinate_int_int(pos2, j))))
+			junit.TestCase_assertEquals_String_Object_Object(java.Concat(jlit_1605, java.StrOfInt(int32(j)), jlit_1606, java.StrOfInt(int32(pos2))), any(float64(seq1.GetOrdinate_int_int(pos1, j))), any(float64(seq2.GetOrdinate_int_int(pos2, j))))
 		}
 	}
 }
@@ -311,7 +311,7 @@ func (this *Geom_CoordinateSequencesTest) TestCopyToSmallerDim() {
 	junit.TestCase_assertTrue_boolean(Geom_CoordinateSequences_isEqual(cs2D, cs3D))
 }
 func (this *Geom_CoordinateSequencesTest) TestScrollRing() {
-	java.System_out.Println_String(jlit_1355)
+	java.System_out.Println_String(jlit_1607)
 	Geom_CoordinateSequencesTest_doTestScrollRing(java.AnyTo[Geom_CoordinateSequenceFactory](java.Ref(GeomImpl_CoordinateArraySequenceFactory_instance())), int32(2))
 	Geom_CoordinateSequencesTest_doTestScrollRing(java.AnyTo[Geom_CoordinateSequenceFactory](java.Ref(GeomImpl_CoordinateArraySequenceFactory_instance())), int32(3))
 	Geom_CoordinateSequencesTest_doTestScrollRing(java.AnyTo[Geom_CoordinateSequenceFactory](java.Ref(GeomImpl_PackedCoordinateSequenceFactory_DOUBLE_FACTORY)), int32(2))
@@ -320,7 +320,7 @@ func (this *Geom_CoordinateSequencesTest) TestScrollRing() {
 	Geom_CoordinateSequencesTest_doTestScrollRing(java.AnyTo[Geom_CoordinateSequenceFactory](java.Ref(GeomImpl_PackedCoordinateSequenceFactory_FLOAT_FACTORY)), int32(4))
 }
 func (this *Geom_CoordinateSequencesTest) TestScroll() {
-	java.System_out.Println_String(jlit_1356)
+	java.System_out.Println_String(jlit_1608)
 	Geom_CoordinateSequencesTest_doTestScroll(java.AnyTo[Geom_CoordinateSequenceFactory](java.Ref(GeomImpl_CoordinateArraySequenceFactory_instance())), int32(2))
 	Geom_CoordinateSequencesTest_doTestScroll(java.AnyTo[Geom_CoordinateSequenceFactory](java.Ref(GeomImpl_CoordinateArraySequenceFactory_instance())), int32(3))
 	Geom_CoordinateSequencesTest_doTestScroll(java.AnyTo[Geom_CoordinateSequenceFactory](java.Ref(GeomImpl_PackedCoordinateSequenceFactory_DOUBLE_FACTORY)), int32(2))
@@ -329,31 +329,31 @@ func (this *Geom_CoordinateSequencesTest) TestScroll() {
 	Geom_CoordinateSequencesTest_doTestScroll(java.AnyTo[Geom_CoordinateSequenceFactory](java.Ref(GeomImpl_PackedCoordinateSequenceFactory_FLOAT_FACTORY)), int32(4))
 }
 func (this *Geom_CoordinateSequencesTest) TestIndexOf() {
-	java.System_out.Println_String(jlit_1357)
+	java.System_out.Println_String(jlit_1609)
 	Geom_CoordinateSequencesTest_doTestIndexOf(java.AnyTo[Geom_CoordinateSequenceFactory](java.Ref(GeomImpl_CoordinateArraySequenceFactory_instance())), int32(2))
 	Geom_CoordinateSequencesTest_doTestIndexOf(java.AnyTo[Geom_CoordinateSequenceFactory](java.Ref(GeomImpl_PackedCoordinateSequenceFactory_DOUBLE_FACTORY)), int32(5))
 	Geom_CoordinateSequencesTest_doTestIndexOf(java.AnyTo[Geom_CoordinateSequenceFactory](java.Ref(GeomImpl_PackedCoordinateSequenceFactory_FLOAT_FACTORY)), int32(7))
 }
 func (this *Geom_CoordinateSequencesTest) TestMinCoordinateIndex() {
-	java.System_out.Println_String(jlit_1358)
+	java.System_out.Println_String(jlit_1610)
 	Geom_CoordinateSequencesTest_doTestMinCoordinateIndex(java.AnyTo[Geom_CoordinateSequenceFactory](java.Ref(GeomImpl_CoordinateArraySequenceFactory_instance())), int32(2))
 	Geom_CoordinateSequencesTest_doTestMinCoordinateIndex(java.AnyTo[Geom_CoordinateSequenceFactory](java.Ref(GeomImpl_PackedCoordinateSequenceFactory_DOUBLE_FACTORY)), int32(5))
 	Geom_CoordinateSequencesTest_doTestMinCoordinateIndex(java.AnyTo[Geom_CoordinateSequenceFactory](java.Ref(GeomImpl_PackedCoordinateSequenceFactory_FLOAT_FACTORY)), int32(7))
 }
 func (this *Geom_CoordinateSequencesTest) TestIsRing() {
-	java.System_out.Println_String(jlit_1359)
+	java.System_out.Println_String(jlit_1611)
 	Geom_CoordinateSequencesTest_doTestIsRing(java.AnyTo[Geom_CoordinateSequenceFactory](java.Ref(GeomImpl_CoordinateArraySequenceFactory_instance())), int32(2))
 	Geom_CoordinateSequencesTest_doTestIsRing(java.AnyTo[Geom_CoordinateSequenceFactory](java.Ref(GeomImpl_PackedCoordinateSequenceFactory_DOUBLE_FACTORY)), int32(5))
 	Geom_CoordinateSequencesTest_doTestIsRing(java.AnyTo[Geom_CoordinateSequenceFactory](java.Ref(GeomImpl_PackedCoordinateSequenceFactory_FLOAT_FACTORY)), int32(7))
 }
 func (this *Geom_CoordinateSequencesTest) TestCopy() {
-	java.System_out.Println_String(jlit_1360)
+	java.System_out.Println_String(jlit_1612)
 	Geom_CoordinateSequencesTest_doTestCopy(java.AnyTo[Geom_CoordinateSequenceFactory](java.Ref(GeomImpl_CoordinateArraySequenceFactory_instance())), int32(2))
 	Geom_CoordinateSequencesTest_doTestCopy(java.AnyTo[Geom_CoordinateSequenceFactory](java.Ref(GeomImpl_PackedCoordinateSequenceFactory_DOUBLE_FACTORY)), int32(5))
 	Geom_CoordinateSequencesTest_doTestCopy(java.AnyTo[Geom_CoordinateSequenceFactory](java.Ref(GeomImpl_PackedCoordinateSequenceFactory_FLOAT_FACTORY)), int32(7))
 }
 func (this *Geom_CoordinateSequencesTest) TestReverse() {
-	java.System_out.Println_String(jlit_1361)
+	java.System_out.Println_String(jlit_1613)
 	Geom_CoordinateSequencesTest_doTestReverse(java.AnyTo[Geom_CoordinateSequenceFactory](java.Ref(GeomImpl_CoordinateArraySequenceFactory_instance())), int32(2))
 	Geom_CoordinateSequencesTest_doTestReverse(java.AnyTo[Geom_CoordinateSequenceFactory](java.Ref(GeomImpl_PackedCoordinateSequenceFactory_DOUBLE_FACTORY)), int32(5))
 	Geom_CoordinateSequencesTest_doTestReverse(java.AnyTo[Geom_CoordinateSequenceFactory](java.Ref(GeomImpl_PackedCoordinateSequenceFactory_FLOAT_FACTORY)), int32(7))
@@ -361,31 +361,31 @@ func (this *Geom_CoordinateSequencesTest) TestReverse() {
 func (this *Geom_CoordinateSequencesTest) TtestCreateRandomOrdinates() {
 	var sequence Geom_CoordinateSequence = Geom_CoordinateSequencesTest_createRandomTestSequence(java.AnyTo[Geom_CoordinateSequenceFactory](java.Ref(GeomImpl_CoordinateArraySequenceFactory_instance())), int32(20), int32(2), java.Random_new_long(int64(int32(7))), Geom_Envelope_new_double_double_double_double(float64(int32(10)), float64(int32(100)), float64(int32(10)), float64(int32(100))), Geom_PrecisionModel_new_double(float64(int32(100))))
 	var ordinates *java.StringBuilder
-	ordinates = java.StringBuilder_new_String(jlit_1362)
+	ordinates = java.StringBuilder_new_String(jlit_1614)
 	{
 		var i int32 = int32(0)
 		for ; i < sequence.Size(); i++ {
 			if (i % int32(6)) == int32(0) {
-				ordinates.Append_String(jlit_1363)
+				ordinates.Append_String(jlit_1615)
 			}
 			ordinates.Append_char(uint16(123))
 			ordinates.Append_double(sequence.GetOrdinate_int_int(i, int32(0)))
 			ordinates.Append_char(uint16(44))
 			ordinates.Append_double(sequence.GetOrdinate_int_int(i, int32(1)))
 			if i < (sequence.Size() - int32(1)) {
-				ordinates.Append_String(jlit_1364)
+				ordinates.Append_String(jlit_1616)
 			} else {
 				ordinates.Append_char(uint16(125))
 			}
 		}
 	}
-	ordinates.Append_String(jlit_1365)
+	ordinates.Append_String(jlit_1617)
 	java.System_out.Println_String(ordinates.ToString())
 	junit.TestCase_assertTrue_boolean(true)
 }
 func TestGeom_CoordinateSequencesTest_testCopy(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_CoordinateSequencesTest_new(jlit_1366)
+		tc := Geom_CoordinateSequencesTest_new(jlit_1618)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestCopy()
@@ -393,7 +393,7 @@ func TestGeom_CoordinateSequencesTest_testCopy(t *testing.T) {
 }
 func TestGeom_CoordinateSequencesTest_testCopyToLargerDim(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_CoordinateSequencesTest_new(jlit_1367)
+		tc := Geom_CoordinateSequencesTest_new(jlit_1619)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestCopyToLargerDim()
@@ -401,7 +401,7 @@ func TestGeom_CoordinateSequencesTest_testCopyToLargerDim(t *testing.T) {
 }
 func TestGeom_CoordinateSequencesTest_testCopyToSmallerDim(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_CoordinateSequencesTest_new(jlit_1368)
+		tc := Geom_CoordinateSequencesTest_new(jlit_1620)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestCopyToSmallerDim()
@@ -409,7 +409,7 @@ func TestGeom_CoordinateSequencesTest_testCopyToSmallerDim(t *testing.T) {
 }
 func TestGeom_CoordinateSequencesTest_testIndexOf(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_CoordinateSequencesTest_new(jlit_1369)
+		tc := Geom_CoordinateSequencesTest_new(jlit_1621)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestIndexOf()
@@ -417,7 +417,7 @@ func TestGeom_CoordinateSequencesTest_testIndexOf(t *testing.T) {
 }
 func TestGeom_CoordinateSequencesTest_testIsRing(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_CoordinateSequencesTest_new(jlit_1370)
+		tc := Geom_CoordinateSequencesTest_new(jlit_1622)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestIsRing()
@@ -425,7 +425,7 @@ func TestGeom_CoordinateSequencesTest_testIsRing(t *testing.T) {
 }
 func TestGeom_CoordinateSequencesTest_testMinCoordinateIndex(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_CoordinateSequencesTest_new(jlit_1371)
+		tc := Geom_CoordinateSequencesTest_new(jlit_1623)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestMinCoordinateIndex()
@@ -433,7 +433,7 @@ func TestGeom_CoordinateSequencesTest_testMinCoordinateIndex(t *testing.T) {
 }
 func TestGeom_CoordinateSequencesTest_testReverse(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_CoordinateSequencesTest_new(jlit_1349)
+		tc := Geom_CoordinateSequencesTest_new(jlit_1601)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestReverse()
@@ -441,7 +441,7 @@ func TestGeom_CoordinateSequencesTest_testReverse(t *testing.T) {
 }
 func TestGeom_CoordinateSequencesTest_testScroll(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_CoordinateSequencesTest_new(jlit_1346)
+		tc := Geom_CoordinateSequencesTest_new(jlit_1596)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestScroll()
@@ -449,7 +449,7 @@ func TestGeom_CoordinateSequencesTest_testScroll(t *testing.T) {
 }
 func TestGeom_CoordinateSequencesTest_testScrollRing(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_CoordinateSequencesTest_new(jlit_1347)
+		tc := Geom_CoordinateSequencesTest_new(jlit_1597)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestScrollRing()

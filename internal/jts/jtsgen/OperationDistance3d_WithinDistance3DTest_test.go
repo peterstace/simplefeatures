@@ -48,84 +48,84 @@ func OperationDistance3d_WithinDistance3DTest_new(name *java.String) *OperationD
 	return this
 }
 func (this *OperationDistance3d_WithinDistance3DTest) OperationDistance3d_WithinDistance3DTest_init(name *java.String) {
-	this.polyHoleFlat = jlit_3127
+	this.polyHoleFlat = jlit_3511
 	this.TestCase.TestCase_init_String(name)
 }
 func (this *OperationDistance3d_WithinDistance3DTest) TestEmpty() {
-	this.checkWithinDistance_String_String_double(jlit_566, jlit_566, float64(int32(0)))
-	this.checkWithinDistance_String_String_double_boolean(jlit_1038, jlit_3129, float64(int32(1)), true)
+	this.checkWithinDistance_String_String_double(jlit_580, jlit_580, float64(int32(0)))
+	this.checkWithinDistance_String_String_double_boolean(jlit_896, jlit_3513, float64(int32(1)), true)
 }
 func (this *OperationDistance3d_WithinDistance3DTest) TestPointPoint() {
-	this.checkWithinDistance_String_String_double(jlit_3138, jlit_3139, float64(int32(1)))
-	this.checkWithinDistance_String_String_double_boolean(jlit_3138, jlit_3139, float64(0.5), false)
-	this.checkWithinDistance_String_String_double(jlit_3140, jlit_3141, float64(1.733))
-	this.checkWithinDistance_String_String_double(jlit_3134, jlit_3142, float64(14.143))
+	this.checkWithinDistance_String_String_double(jlit_3522, jlit_3523, float64(int32(1)))
+	this.checkWithinDistance_String_String_double_boolean(jlit_3522, jlit_3523, float64(0.5), false)
+	this.checkWithinDistance_String_String_double(jlit_3524, jlit_3525, float64(1.733))
+	this.checkWithinDistance_String_String_double(jlit_3518, jlit_3526, float64(14.143))
 }
 func (this *OperationDistance3d_WithinDistance3DTest) TestPointSeg() {
-	this.checkWithinDistance_String_String_double(jlit_3145, jlit_3146, float64(int32(0)))
-	this.checkWithinDistance_String_String_double_boolean(jlit_3147, jlit_3148, float64(0.8), false)
+	this.checkWithinDistance_String_String_double(jlit_3529, jlit_3530, float64(int32(0)))
+	this.checkWithinDistance_String_String_double_boolean(jlit_3531, jlit_3532, float64(0.8), false)
 }
 func (this *OperationDistance3d_WithinDistance3DTest) TestCrossSegmentsFlat() {
-	this.checkWithinDistance_String_String_double(jlit_3152, jlit_3153, float64(int32(0)))
-	this.checkWithinDistance_String_String_double(jlit_3154, jlit_3155, float64(int32(0)))
+	this.checkWithinDistance_String_String_double(jlit_3536, jlit_3537, float64(int32(0)))
+	this.checkWithinDistance_String_String_double(jlit_3538, jlit_3539, float64(int32(0)))
 }
 func (this *OperationDistance3d_WithinDistance3DTest) TestCrossSegments() {
-	this.checkWithinDistance_String_String_double(jlit_3152, jlit_3156, float64(int32(1)))
-	this.checkWithinDistance_String_String_double(jlit_3157, jlit_3156, float64(int32(1)))
-	this.checkWithinDistance_String_String_double(jlit_3158, jlit_3159, float64(int32(0)))
+	this.checkWithinDistance_String_String_double(jlit_3536, jlit_3540, float64(int32(1)))
+	this.checkWithinDistance_String_String_double(jlit_3541, jlit_3540, float64(int32(1)))
+	this.checkWithinDistance_String_String_double(jlit_3542, jlit_3543, float64(int32(0)))
 }
 func (this *OperationDistance3d_WithinDistance3DTest) TestTSegmentsFlat() {
-	this.checkWithinDistance_String_String_double(jlit_3143, jlit_3167, float64(int32(10)))
+	this.checkWithinDistance_String_String_double(jlit_3527, jlit_3551, float64(int32(10)))
 }
 func (this *OperationDistance3d_WithinDistance3DTest) TestParallelSegmentsFlat() {
-	this.checkWithinDistance_String_String_double(jlit_3168, jlit_3169, float64(7.0710678118654755))
+	this.checkWithinDistance_String_String_double(jlit_3552, jlit_3553, float64(7.0710678118654755))
 }
 func (this *OperationDistance3d_WithinDistance3DTest) TestParallelSegments() {
-	this.checkWithinDistance_String_String_double(jlit_3170, jlit_3171, float64(int32(1)))
-	this.checkWithinDistance_String_String_double(jlit_3172, jlit_3173, float64(14.142135623730951))
-	this.checkWithinDistance_String_String_double(jlit_3168, jlit_3174, float64(12.24744871391589))
+	this.checkWithinDistance_String_String_double(jlit_3554, jlit_3555, float64(int32(1)))
+	this.checkWithinDistance_String_String_double(jlit_3556, jlit_3557, float64(14.142135623730951))
+	this.checkWithinDistance_String_String_double(jlit_3552, jlit_3558, float64(12.24744871391589))
 }
 func (this *OperationDistance3d_WithinDistance3DTest) TestLineLine() {
-	this.checkWithinDistance_String_String_double(jlit_3175, jlit_3176, float64(int32(1)))
-	this.checkWithinDistance_String_String_double(jlit_3177, jlit_3178, float64(0.7071067811865476))
+	this.checkWithinDistance_String_String_double(jlit_3559, jlit_3560, float64(int32(1)))
+	this.checkWithinDistance_String_String_double(jlit_3561, jlit_3562, float64(0.7071067811865476))
 }
 func (this *OperationDistance3d_WithinDistance3DTest) TestPointPolygon() {
-	this.checkWithinDistance_String_String_double(jlit_3179, jlit_3180, float64(int32(10)))
-	this.checkWithinDistance_String_String_double(jlit_3181, jlit_3180, float64(int32(10)))
-	this.checkWithinDistance_String_String_double(jlit_3182, jlit_3183, float64(int32(10)))
+	this.checkWithinDistance_String_String_double(jlit_3563, jlit_3564, float64(int32(10)))
+	this.checkWithinDistance_String_String_double(jlit_3565, jlit_3564, float64(int32(10)))
+	this.checkWithinDistance_String_String_double(jlit_3566, jlit_3567, float64(int32(10)))
 }
 func (this *OperationDistance3d_WithinDistance3DTest) TestPointPolygonFlat() {
-	this.checkWithinDistance_String_String_double(jlit_3184, jlit_3180, float64(int32(0)))
-	this.checkWithinDistance_String_String_double(jlit_3185, jlit_3180, float64(70.71067811865476))
-	this.checkWithinDistance_String_String_double(jlit_3186, jlit_3180, float64(int32(0)))
+	this.checkWithinDistance_String_String_double(jlit_3568, jlit_3564, float64(int32(0)))
+	this.checkWithinDistance_String_String_double(jlit_3569, jlit_3564, float64(70.71067811865476))
+	this.checkWithinDistance_String_String_double(jlit_3570, jlit_3564, float64(int32(0)))
 }
 func (this *OperationDistance3d_WithinDistance3DTest) TestLinePolygonFlat() {
-	this.checkWithinDistance_String_String_double(jlit_3187, jlit_3180, float64(int32(0)))
-	this.checkWithinDistance_String_String_double(jlit_3188, jlit_3180, float64(int32(50)))
-	this.checkWithinDistance_String_String_double(jlit_3189, jlit_3180, float64(int32(0)))
+	this.checkWithinDistance_String_String_double(jlit_3571, jlit_3564, float64(int32(0)))
+	this.checkWithinDistance_String_String_double(jlit_3572, jlit_3564, float64(int32(50)))
+	this.checkWithinDistance_String_String_double(jlit_3573, jlit_3564, float64(int32(0)))
 }
 func (this *OperationDistance3d_WithinDistance3DTest) TestLinePolygonSimple() {
-	this.checkWithinDistance_String_String_double(jlit_3190, jlit_3180, float64(int32(0)))
-	this.checkWithinDistance_String_String_double(jlit_3191, jlit_3180, float64(int32(10)))
-	this.checkWithinDistance_String_String_double(jlit_3192, jlit_3180, float64(int32(0)))
+	this.checkWithinDistance_String_String_double(jlit_3574, jlit_3564, float64(int32(0)))
+	this.checkWithinDistance_String_String_double(jlit_3575, jlit_3564, float64(int32(10)))
+	this.checkWithinDistance_String_String_double(jlit_3576, jlit_3564, float64(int32(0)))
 }
 func (this *OperationDistance3d_WithinDistance3DTest) TestLinePolygonHoleFlat() {
-	this.checkWithinDistance_String_String_double_boolean(jlit_3190, this.polyHoleFlat, float64(int32(20)), false)
-	this.checkWithinDistance_String_String_double(jlit_3193, this.polyHoleFlat, float64(int32(0)))
+	this.checkWithinDistance_String_String_double_boolean(jlit_3574, this.polyHoleFlat, float64(int32(20)), false)
+	this.checkWithinDistance_String_String_double(jlit_3577, this.polyHoleFlat, float64(int32(0)))
 }
 func (this *OperationDistance3d_WithinDistance3DTest) TestPointPolygonHoleFlat() {
-	this.checkWithinDistance_String_String_double(jlit_3196, this.polyHoleFlat, float64(14.143))
-	this.checkWithinDistance_String_String_double(jlit_3197, this.polyHoleFlat, float64(14.143))
-	this.checkWithinDistance_String_String_double(jlit_3198, this.polyHoleFlat, float64(int32(100)))
+	this.checkWithinDistance_String_String_double(jlit_3580, this.polyHoleFlat, float64(14.143))
+	this.checkWithinDistance_String_String_double(jlit_3581, this.polyHoleFlat, float64(14.143))
+	this.checkWithinDistance_String_String_double(jlit_3582, this.polyHoleFlat, float64(int32(100)))
 }
 func (this *OperationDistance3d_WithinDistance3DTest) TestMultiPoint() {
-	this.checkWithinDistance_String_String_double(jlit_3201, jlit_3202, float64(int32(1)))
+	this.checkWithinDistance_String_String_double(jlit_3585, jlit_3586, float64(int32(1)))
 }
 func (this *OperationDistance3d_WithinDistance3DTest) TestMultiLineString() {
-	this.checkWithinDistance_String_String_double(jlit_3203, jlit_3204, float64(int32(1)))
+	this.checkWithinDistance_String_String_double(jlit_3587, jlit_3588, float64(int32(1)))
 }
 func (this *OperationDistance3d_WithinDistance3DTest) TestMultiPolygon() {
-	this.checkWithinDistance_String_String_double(jlit_3205, jlit_3206, float64(int32(10)))
+	this.checkWithinDistance_String_String_double(jlit_3589, jlit_3590, float64(int32(10)))
 }
 func (this *OperationDistance3d_WithinDistance3DTest) checkWithinDistance_String_String_double(wkt1 *java.String, wkt2 *java.String, distance float64) {
 	this.checkWithinDistance_String_String_double_boolean(wkt1, wkt2, distance, true)
@@ -172,7 +172,7 @@ func (this *OperationDistance3d_WithinDistance3DTest) checkWithinDistance_Geomet
 }
 func TestOperationDistance3d_WithinDistance3DTest_testCrossSegments(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationDistance3d_WithinDistance3DTest_new(jlit_3208)
+		tc := OperationDistance3d_WithinDistance3DTest_new(jlit_3592)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestCrossSegments()
@@ -180,7 +180,7 @@ func TestOperationDistance3d_WithinDistance3DTest_testCrossSegments(t *testing.T
 }
 func TestOperationDistance3d_WithinDistance3DTest_testCrossSegmentsFlat(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationDistance3d_WithinDistance3DTest_new(jlit_3209)
+		tc := OperationDistance3d_WithinDistance3DTest_new(jlit_3593)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestCrossSegmentsFlat()
@@ -188,7 +188,7 @@ func TestOperationDistance3d_WithinDistance3DTest_testCrossSegmentsFlat(t *testi
 }
 func TestOperationDistance3d_WithinDistance3DTest_testEmpty(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationDistance3d_WithinDistance3DTest_new(jlit_557)
+		tc := OperationDistance3d_WithinDistance3DTest_new(jlit_571)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestEmpty()
@@ -196,7 +196,7 @@ func TestOperationDistance3d_WithinDistance3DTest_testEmpty(t *testing.T) {
 }
 func TestOperationDistance3d_WithinDistance3DTest_testLineLine(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationDistance3d_WithinDistance3DTest_new(jlit_3211)
+		tc := OperationDistance3d_WithinDistance3DTest_new(jlit_3595)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestLineLine()
@@ -204,7 +204,7 @@ func TestOperationDistance3d_WithinDistance3DTest_testLineLine(t *testing.T) {
 }
 func TestOperationDistance3d_WithinDistance3DTest_testLinePolygonFlat(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationDistance3d_WithinDistance3DTest_new(jlit_3212)
+		tc := OperationDistance3d_WithinDistance3DTest_new(jlit_3596)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestLinePolygonFlat()
@@ -212,7 +212,7 @@ func TestOperationDistance3d_WithinDistance3DTest_testLinePolygonFlat(t *testing
 }
 func TestOperationDistance3d_WithinDistance3DTest_testLinePolygonHoleFlat(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationDistance3d_WithinDistance3DTest_new(jlit_3213)
+		tc := OperationDistance3d_WithinDistance3DTest_new(jlit_3597)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestLinePolygonHoleFlat()
@@ -220,7 +220,7 @@ func TestOperationDistance3d_WithinDistance3DTest_testLinePolygonHoleFlat(t *tes
 }
 func TestOperationDistance3d_WithinDistance3DTest_testLinePolygonSimple(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationDistance3d_WithinDistance3DTest_new(jlit_3214)
+		tc := OperationDistance3d_WithinDistance3DTest_new(jlit_3598)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestLinePolygonSimple()
@@ -228,7 +228,7 @@ func TestOperationDistance3d_WithinDistance3DTest_testLinePolygonSimple(t *testi
 }
 func TestOperationDistance3d_WithinDistance3DTest_testMultiLineString(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationDistance3d_WithinDistance3DTest_new(jlit_1813)
+		tc := OperationDistance3d_WithinDistance3DTest_new(jlit_2093)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestMultiLineString()
@@ -236,7 +236,7 @@ func TestOperationDistance3d_WithinDistance3DTest_testMultiLineString(t *testing
 }
 func TestOperationDistance3d_WithinDistance3DTest_testMultiPoint(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationDistance3d_WithinDistance3DTest_new(jlit_501)
+		tc := OperationDistance3d_WithinDistance3DTest_new(jlit_515)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestMultiPoint()
@@ -244,7 +244,7 @@ func TestOperationDistance3d_WithinDistance3DTest_testMultiPoint(t *testing.T) {
 }
 func TestOperationDistance3d_WithinDistance3DTest_testMultiPolygon(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationDistance3d_WithinDistance3DTest_new(jlit_1225)
+		tc := OperationDistance3d_WithinDistance3DTest_new(jlit_1461)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestMultiPolygon()
@@ -252,7 +252,7 @@ func TestOperationDistance3d_WithinDistance3DTest_testMultiPolygon(t *testing.T)
 }
 func TestOperationDistance3d_WithinDistance3DTest_testParallelSegments(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationDistance3d_WithinDistance3DTest_new(jlit_3216)
+		tc := OperationDistance3d_WithinDistance3DTest_new(jlit_3600)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestParallelSegments()
@@ -260,7 +260,7 @@ func TestOperationDistance3d_WithinDistance3DTest_testParallelSegments(t *testin
 }
 func TestOperationDistance3d_WithinDistance3DTest_testParallelSegmentsFlat(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationDistance3d_WithinDistance3DTest_new(jlit_3217)
+		tc := OperationDistance3d_WithinDistance3DTest_new(jlit_3601)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestParallelSegmentsFlat()
@@ -268,7 +268,7 @@ func TestOperationDistance3d_WithinDistance3DTest_testParallelSegmentsFlat(t *te
 }
 func TestOperationDistance3d_WithinDistance3DTest_testPointPoint(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationDistance3d_WithinDistance3DTest_new(jlit_3219)
+		tc := OperationDistance3d_WithinDistance3DTest_new(jlit_996)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestPointPoint()
@@ -276,7 +276,7 @@ func TestOperationDistance3d_WithinDistance3DTest_testPointPoint(t *testing.T) {
 }
 func TestOperationDistance3d_WithinDistance3DTest_testPointPolygon(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationDistance3d_WithinDistance3DTest_new(jlit_3221)
+		tc := OperationDistance3d_WithinDistance3DTest_new(jlit_3604)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestPointPolygon()
@@ -284,7 +284,7 @@ func TestOperationDistance3d_WithinDistance3DTest_testPointPolygon(t *testing.T)
 }
 func TestOperationDistance3d_WithinDistance3DTest_testPointPolygonFlat(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationDistance3d_WithinDistance3DTest_new(jlit_3222)
+		tc := OperationDistance3d_WithinDistance3DTest_new(jlit_3605)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestPointPolygonFlat()
@@ -292,7 +292,7 @@ func TestOperationDistance3d_WithinDistance3DTest_testPointPolygonFlat(t *testin
 }
 func TestOperationDistance3d_WithinDistance3DTest_testPointPolygonHoleFlat(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationDistance3d_WithinDistance3DTest_new(jlit_3223)
+		tc := OperationDistance3d_WithinDistance3DTest_new(jlit_3606)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestPointPolygonHoleFlat()
@@ -300,7 +300,7 @@ func TestOperationDistance3d_WithinDistance3DTest_testPointPolygonHoleFlat(t *te
 }
 func TestOperationDistance3d_WithinDistance3DTest_testPointSeg(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationDistance3d_WithinDistance3DTest_new(jlit_3224)
+		tc := OperationDistance3d_WithinDistance3DTest_new(jlit_3607)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestPointSeg()
@@ -308,7 +308,7 @@ func TestOperationDistance3d_WithinDistance3DTest_testPointSeg(t *testing.T) {
 }
 func TestOperationDistance3d_WithinDistance3DTest_testTSegmentsFlat(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationDistance3d_WithinDistance3DTest_new(jlit_3228)
+		tc := OperationDistance3d_WithinDistance3DTest_new(jlit_3611)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestTSegmentsFlat()

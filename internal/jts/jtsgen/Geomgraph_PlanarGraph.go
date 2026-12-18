@@ -38,13 +38,13 @@ func Geomgraph_PlanarGraph_isInstance(o any) bool {
 	return ok
 }
 func Geomgraph_PlanarGraph_isKind(p *Geomgraph_PlanarGraph) bool {
-	return p != nil && p.jkind_ >= 107 && p.jkind_ <= 108
+	return p != nil && p.jkind_ >= 111 && p.jkind_ <= 112
 }
 func Geomgraph_PlanarGraph_downcast(p *Geomgraph_PlanarGraph) *Geomgraph_PlanarGraph {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 107 || p.jkind_ > 108 {
+	if p.jkind_ < 111 || p.jkind_ > 112 {
 		panic(java.ClassCastError(Geomgraph_PlanarGraph_toAny(p), "org.locationtech.jts.geomgraph.PlanarGraph"))
 	}
 	return (*Geomgraph_PlanarGraph)(unsafe.Pointer(p))
@@ -55,16 +55,16 @@ func Geomgraph_PlanarGraph_toAny(p *Geomgraph_PlanarGraph) any {
 		return nil
 	}
 	switch p.jkind_ {
-	case 107:
+	case 111:
 		return (*Geomgraph_PlanarGraph)(unsafe.Pointer(p))
-	case 108:
+	case 112:
 		return (*Geomgraph_GeometryGraph)(unsafe.Pointer(p))
 	}
 	panic("jts: bad kind")
 }
 func Geomgraph_PlanarGraph_new_NodeFactory(nodeFact *Geomgraph_NodeFactory) *Geomgraph_PlanarGraph {
 	this := &Geomgraph_PlanarGraph{}
-	this.jkind_ = 107
+	this.jkind_ = 111
 	this.Geomgraph_PlanarGraph_init_NodeFactory(nodeFact)
 	return this
 }
@@ -76,7 +76,7 @@ func (this *Geomgraph_PlanarGraph) Geomgraph_PlanarGraph_init_NodeFactory(nodeFa
 }
 func Geomgraph_PlanarGraph_new() *Geomgraph_PlanarGraph {
 	this := &Geomgraph_PlanarGraph{}
-	this.jkind_ = 107
+	this.jkind_ = 111
 	this.Geomgraph_PlanarGraph_init()
 	return this
 }
@@ -218,11 +218,11 @@ func (this *Geomgraph_PlanarGraph) matchInSameDirection_Coordinate_Coordinate_Co
 	return false
 }
 func (this *Geomgraph_PlanarGraph) PrintEdges_PrintStream(out *java.PrintStream) {
-	out.Println_String(jlit_156)
+	out.Println_String(jlit_165)
 	{
 		var i int32 = int32(0)
 		for ; i < this.edges.Size(); i++ {
-			out.Println_String(java.Concat(jlit_130, java.StrOfInt(int32(i)), jlit_135))
+			out.Println_String(java.Concat(jlit_138, java.StrOfInt(int32(i)), jlit_144))
 			var e *Geomgraph_Edge = Geomgraph_Edge_fromAny(this.edges.Get_int(i))
 			e.Print_PrintStream(out)
 			e.eiList.Print_PrintStream(out)

@@ -91,36 +91,24 @@ func (this *Io_WKBHexFileReader) SetOffset_int(offset int32) {
 func (this *Io_WKBHexFileReader) Read() java.List {
 	var jret java.List
 	_ = jret
+	var inputReader *java.Reader
 	if this.file != nil {
-		this.reader = (*java.Reader)(unsafe.Pointer(java.FileReader_new_File(this.file)))
+		inputReader = (*java.Reader)(unsafe.Pointer(java.FileReader_new_File(this.file)))
+	} else {
+		inputReader = this.reader
 	}
 	this.count = int32(0)
-	if jf := java.Try(func() int {
+	var bufferedReader *java.BufferedReader = java.BufferedReader_new_Reader(inputReader)
+	if jf := java.TryResource(func() int {
 		{
-			var bufferedReader *java.BufferedReader = java.BufferedReader_new_Reader(this.reader)
-			if jf := java.Try(func() int {
-				{
-					jret = this.read_BufferedReader(bufferedReader)
-					return 1
-				}
-				return 0
-			}, nil, func() int {
-				{
-					bufferedReader.Close()
-				}
-				return 0
-			}); jf != 0 {
-				if jf == 1 {
-					return 1
-				}
-			}
+			jret = this.read_BufferedReader(bufferedReader)
+			return 1
 		}
 		return 0
-	}, nil, func() int {
-		{
-			this.reader.Close()
+	}, func() {
+		if bufferedReader != nil {
+			bufferedReader.Close()
 		}
-		return 0
 	}); jf != 0 {
 		if jf == 1 {
 			return jret

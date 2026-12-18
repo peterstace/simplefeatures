@@ -182,8 +182,8 @@ func (this *OperationLinemerge_LineSequencer) computeSequence() {
 	this.sequencedGeometry = this.buildSequencedGeometry_List(sequences)
 	this.isSequenceable = true
 	var finalLineCount int32 = this.sequencedGeometry.GetNumGeometries()
-	Util_Assert_isTrue_boolean_String((this.lineCount == finalLineCount), jlit_289)
-	Util_Assert_isTrue_boolean_String((Geom_LineString_isKind((*Geom_Geometry)(unsafe.Pointer(this.sequencedGeometry))) || Geom_MultiLineString_isKind((*Geom_Geometry)(unsafe.Pointer(this.sequencedGeometry)))), jlit_290)
+	Util_Assert_isTrue_boolean_String((this.lineCount == finalLineCount), jlit_303)
+	Util_Assert_isTrue_boolean_String((Geom_LineString_isKind((*Geom_Geometry)(unsafe.Pointer(this.sequencedGeometry))) || Geom_MultiLineString_isKind((*Geom_Geometry)(unsafe.Pointer(this.sequencedGeometry)))), jlit_304)
 }
 func (this *OperationLinemerge_LineSequencer) findSequences() java.List {
 	var sequences java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
@@ -248,7 +248,7 @@ func (this *OperationLinemerge_LineSequencer) addReverseSubpath_DirectedEdge_Lis
 		de = unvisitedOutDE.GetSym()
 	}
 	if expectedClosed {
-		Util_Assert_isTrue_boolean_String((unsafe.Pointer(fromNode) == unsafe.Pointer(endNode)), jlit_291)
+		Util_Assert_isTrue_boolean_String((unsafe.Pointer(fromNode) == unsafe.Pointer(endNode)), jlit_305)
 	}
 }
 func (this *OperationLinemerge_LineSequencer) orient_List(seq java.List) java.List {

@@ -111,7 +111,7 @@ func (this *IndexStrtree_BoundablePair) ExpandToQueue_PriorityQueue_double(priQ 
 			}
 		}
 	}
-	panic(java.Ref(java.IllegalArgumentException_new_String(jlit_166)))
+	panic(java.Ref(java.IllegalArgumentException_new_String(jlit_177)))
 }
 func (this *IndexStrtree_BoundablePair) expand_Boundable_Boundable_boolean_PriorityQueue_double(bndComposite IndexStrtree_Boundable, bndOther IndexStrtree_Boundable, isFlipped bool, priQ *java.PriorityQueue, minDistance float64) {
 	var children java.List = (IndexStrtree_AbstractNode_fromAny(bndComposite)).GetChildBoundables()

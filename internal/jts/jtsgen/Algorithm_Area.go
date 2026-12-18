@@ -66,23 +66,17 @@ func Algorithm_Area_ofRingSigned_CoordinateSequence(ring Geom_CoordinateSequence
 	if n < int32(3) {
 		return float64(0.0)
 	}
-	var p0 *Geom_Coordinate = ring.CreateCoordinate()
-	var p1 *Geom_Coordinate = ring.CreateCoordinate()
-	var p2 *Geom_Coordinate = ring.CreateCoordinate()
-	ring.GetCoordinate_int_Coordinate(int32(0), p1)
-	ring.GetCoordinate_int_Coordinate(int32(1), p2)
-	var x0 float64 = p1.x
-	p2.x = (p2.x - x0)
+	var x0 float64 = ring.GetX_int(int32(0))
+	var yPrev float64 = ring.GetY_int(int32(0))
+	var yCurr float64 = ring.GetY_int(int32(1))
 	var sum float64 = float64(0.0)
 	{
 		var i int32 = int32(1)
 		for ; i < (n - int32(1)); i++ {
-			p0.y = p1.y
-			p1.x = p2.x
-			p1.y = p2.y
-			ring.GetCoordinate_int_Coordinate((i + int32(1)), p2)
-			p2.x = (p2.x - x0)
-			sum = (sum + float64(p1.x*(p0.y-p2.y)))
+			var yNext float64 = ring.GetY_int((i + int32(1)))
+			sum = (sum + float64((ring.GetX_int(i)-x0)*(yPrev-yNext)))
+			yPrev = yCurr
+			yCurr = yNext
 		}
 	}
 	return (sum / float64(2.0))

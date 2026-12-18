@@ -67,13 +67,13 @@ func (this *IndexQuadtree_QuadtreeTest) TestNullQuery() {
 	var qt *IndexQuadtree_Quadtree = IndexQuadtree_Quadtree_new()
 	var result1 java.List = qt.Query_Envelope(nil)
 	junit.TestCase_assertTrue_boolean((result1.Size() == int32(0)))
-	qt.Insert_Envelope_Object(Geom_Envelope_new_double_double_double_double(float64(int32(0)), float64(int32(10)), float64(int32(0)), float64(int32(10))), java.Ref(jlit_2007))
+	qt.Insert_Envelope_Object(Geom_Envelope_new_double_double_double_double(float64(int32(0)), float64(int32(10)), float64(int32(0)), float64(int32(10))), java.Ref(jlit_2294))
 	var result2 java.List = qt.Query_Envelope(nil)
 	junit.TestCase_assertTrue_boolean((result2.Size() == int32(0)))
 }
 func TestIndexQuadtree_QuadtreeTest_testNullQuery(t *testing.T) {
 	junit.Run(t, func() {
-		tc := IndexQuadtree_QuadtreeTest_new(jlit_2008)
+		tc := IndexQuadtree_QuadtreeTest_new(jlit_2295)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestNullQuery()
@@ -81,7 +81,7 @@ func TestIndexQuadtree_QuadtreeTest_testNullQuery(t *testing.T) {
 }
 func TestIndexQuadtree_QuadtreeTest_testSerialization(t *testing.T) {
 	junit.Run(t, func() {
-		tc := IndexQuadtree_QuadtreeTest_new(jlit_2009)
+		tc := IndexQuadtree_QuadtreeTest_new(jlit_2296)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestSerialization()
@@ -89,7 +89,7 @@ func TestIndexQuadtree_QuadtreeTest_testSerialization(t *testing.T) {
 }
 func TestIndexQuadtree_QuadtreeTest_testSpatialIndex(t *testing.T) {
 	junit.Run(t, func() {
-		tc := IndexQuadtree_QuadtreeTest_new(jlit_1979)
+		tc := IndexQuadtree_QuadtreeTest_new(jlit_2262)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestSpatialIndex()

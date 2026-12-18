@@ -3,12 +3,12 @@
 package jtsgen
 
 import (
+	"github.com/peterstace/simplefeatures/internal/jts/java"
 	"unsafe"
 )
 
 // org.locationtech.jts.noding.OrientedCoordinateArray
 type Noding_OrientedCoordinateArray struct {
-	jhash_      int32
 	pts         []*Geom_Coordinate
 	orientation bool
 }
@@ -19,11 +19,9 @@ func (this *Noding_OrientedCoordinateArray) JClass_Noding_OrientedCoordinateArra
 func (this *Noding_OrientedCoordinateArray) JClassName() string {
 	return "org.locationtech.jts.noding.OrientedCoordinateArray"
 }
-func (this *Noding_OrientedCoordinateArray) JIdentityHash() *int32 { return &this.jhash_ }
 func (this *Noding_OrientedCoordinateArray) JShallowCopy() any {
 	c := new(Noding_OrientedCoordinateArray)
 	*c = *this
-	c.jhash_ = 0
 	return c
 }
 func Noding_OrientedCoordinateArray_fromAny(o any) *Noding_OrientedCoordinateArray {
@@ -113,4 +111,39 @@ func (this *Noding_OrientedCoordinateArray) CompareTo_Object(o1 any) int32 {
 	var oca *Noding_OrientedCoordinateArray = Noding_OrientedCoordinateArray_fromAny(o1)
 	var comp int32 = Noding_OrientedCoordinateArray_compareOriented(this.pts, this.orientation, oca.pts, oca.orientation)
 	return comp
+}
+func (this *Noding_OrientedCoordinateArray) Equals_Object(o any) bool {
+	if java.Same(java.Ref(this), o) {
+		return true
+	}
+	if (o == nil) || (java.ObjectImpl_GetClass(java.Ref(this)) != java.Object_GetClass(o)) {
+		return false
+	}
+	return (this.CompareTo_Object(o) == int32(0))
+}
+func (this *Noding_OrientedCoordinateArray) HashCode() int32 {
+	var dir int32 = func() int32 {
+		if this.orientation {
+			return int32(1)
+		}
+		return int32(-1)
+	}()
+	var limit int32 = func() int32 {
+		if this.orientation {
+			return int32(len(this.pts))
+		}
+		return int32(-1)
+	}()
+	var i int32 = func() int32 {
+		if this.orientation {
+			return int32(0)
+		}
+		return (int32(len(this.pts)) - int32(1))
+	}()
+	var result int32 = int32(17)
+	for i != limit {
+		result = ((int32(31) * result) + this.pts[i].HashCode())
+		i = (i + dir)
+	}
+	return result
 }

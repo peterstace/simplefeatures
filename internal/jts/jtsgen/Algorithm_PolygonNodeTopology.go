@@ -93,8 +93,8 @@ func Algorithm_PolygonNodeTopology_compareBetween(origin *Geom_Coordinate, p *Ge
 	return int32(-1)
 }
 func Algorithm_PolygonNodeTopology_isAngleGreater(origin *Geom_Coordinate, p *Geom_Coordinate, q *Geom_Coordinate) bool {
-	var quadrantP int32 = Algorithm_PolygonNodeTopology_quadrant(origin, p)
-	var quadrantQ int32 = Algorithm_PolygonNodeTopology_quadrant(origin, q)
+	var quadrantP int32 = Geom_Quadrant_quadrant_Coordinate_Coordinate(origin, p)
+	var quadrantQ int32 = Geom_Quadrant_quadrant_Coordinate_Coordinate(origin, q)
 	if quadrantP > quadrantQ {
 		return true
 	}
@@ -105,8 +105,8 @@ func Algorithm_PolygonNodeTopology_isAngleGreater(origin *Geom_Coordinate, p *Ge
 	return (orient == int32(1))
 }
 func Algorithm_PolygonNodeTopology_compareAngle(origin *Geom_Coordinate, p *Geom_Coordinate, q *Geom_Coordinate) int32 {
-	var quadrantP int32 = Algorithm_PolygonNodeTopology_quadrant(origin, p)
-	var quadrantQ int32 = Algorithm_PolygonNodeTopology_quadrant(origin, q)
+	var quadrantP int32 = Geom_Quadrant_quadrant_Coordinate_Coordinate(origin, p)
+	var quadrantQ int32 = Geom_Quadrant_quadrant_Coordinate_Coordinate(origin, q)
 	if quadrantP > quadrantQ {
 		return int32(1)
 	}
@@ -125,9 +125,4 @@ func Algorithm_PolygonNodeTopology_compareAngle(origin *Geom_Coordinate, p *Geom
 		}
 	}
 	panic("unreachable")
-}
-func Algorithm_PolygonNodeTopology_quadrant(origin *Geom_Coordinate, p *Geom_Coordinate) int32 {
-	var dx float64 = (p.GetX() - origin.GetX())
-	var dy float64 = (p.GetY() - origin.GetY())
-	return Geom_Quadrant_quadrant_double_double(dx, dy)
 }

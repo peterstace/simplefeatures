@@ -135,7 +135,7 @@ func AlgorithmHull_ConcaveHull_findCandidateHoles(triList java.List, maxSizeInHu
 }
 func (this *AlgorithmHull_ConcaveHull) SetMaximumEdgeLength_double(edgeLength float64) {
 	if edgeLength < float64(int32(0)) {
-		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_29)))
+		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_33)))
 	}
 	this.maxSizeInHull = edgeLength
 	this.maxEdgeLengthRatio = float64(int32(-1))
@@ -143,7 +143,7 @@ func (this *AlgorithmHull_ConcaveHull) SetMaximumEdgeLength_double(edgeLength fl
 }
 func (this *AlgorithmHull_ConcaveHull) SetMaximumEdgeLengthRatio_double(edgeLengthRatio float64) {
 	if (edgeLengthRatio < float64(int32(0))) || (edgeLengthRatio > float64(int32(1))) {
-		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_30)))
+		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_34)))
 	}
 	this.maxEdgeLengthRatio = edgeLengthRatio
 	this.criteriaType = AlgorithmHull_ConcaveHull_PARAM_EDGE_LENGTH

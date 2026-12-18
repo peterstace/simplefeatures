@@ -59,50 +59,50 @@ func (this *Precision_SimpleGeometryPrecisionReducerTest) Precision_SimpleGeomet
 	this.reducerKeepCollapse.SetRemoveCollapsedComponents_boolean(false)
 }
 func (this *Precision_SimpleGeometryPrecisionReducerTest) TestSquare() {
-	var g *Geom_Geometry = this.reader.Read_String(jlit_4516)
-	var g2 *Geom_Geometry = this.reader.Read_String(jlit_4568)
+	var g *Geom_Geometry = this.reader.Read_String(jlit_4944)
+	var g2 *Geom_Geometry = this.reader.Read_String(jlit_4996)
 	var gReduce *Geom_Geometry = this.reducer.Reduce_Geometry(g)
 	junit.TestCase_assertTrue_boolean(gReduce.EqualsExact_Geometry(g2))
 }
 func (this *Precision_SimpleGeometryPrecisionReducerTest) TestTinySquareCollapse() {
-	var g *Geom_Geometry = this.reader.Read_String(jlit_4518)
-	var g2 *Geom_Geometry = this.reader.Read_String(jlit_534)
+	var g *Geom_Geometry = this.reader.Read_String(jlit_4946)
+	var g2 *Geom_Geometry = this.reader.Read_String(jlit_548)
 	var gReduce *Geom_Geometry = this.reducer.Reduce_Geometry(g)
 	junit.TestCase_assertTrue_boolean(gReduce.EqualsExact_Geometry(g2))
 }
 func (this *Precision_SimpleGeometryPrecisionReducerTest) TestSquareCollapse() {
-	var g *Geom_Geometry = this.reader.Read_String(jlit_4519)
-	var g2 *Geom_Geometry = this.reader.Read_String(jlit_534)
+	var g *Geom_Geometry = this.reader.Read_String(jlit_4947)
+	var g2 *Geom_Geometry = this.reader.Read_String(jlit_548)
 	var gReduce *Geom_Geometry = this.reducer.Reduce_Geometry(g)
 	junit.TestCase_assertTrue_boolean(gReduce.EqualsExact_Geometry(g2))
 }
 func (this *Precision_SimpleGeometryPrecisionReducerTest) TestSquareKeepCollapse() {
-	var g *Geom_Geometry = this.reader.Read_String(jlit_4519)
-	var g2 *Geom_Geometry = this.reader.Read_String(jlit_4569)
+	var g *Geom_Geometry = this.reader.Read_String(jlit_4947)
+	var g2 *Geom_Geometry = this.reader.Read_String(jlit_4997)
 	var gReduce *Geom_Geometry = this.reducerKeepCollapse.Reduce_Geometry(g)
 	junit.TestCase_assertTrue_boolean(gReduce.EqualsExact_Geometry(g2))
 }
 func (this *Precision_SimpleGeometryPrecisionReducerTest) TestLine() {
-	var g *Geom_Geometry = this.reader.Read_String(jlit_4507)
-	var g2 *Geom_Geometry = this.reader.Read_String(jlit_4508)
+	var g *Geom_Geometry = this.reader.Read_String(jlit_4935)
+	var g2 *Geom_Geometry = this.reader.Read_String(jlit_4936)
 	var gReduce *Geom_Geometry = this.reducer.Reduce_Geometry(g)
 	junit.TestCase_assertTrue_boolean(gReduce.EqualsExact_Geometry(g2))
 }
 func (this *Precision_SimpleGeometryPrecisionReducerTest) TestLineRemoveCollapse() {
-	var g *Geom_Geometry = this.reader.Read_String(jlit_4513)
-	var g2 *Geom_Geometry = this.reader.Read_String(jlit_1038)
+	var g *Geom_Geometry = this.reader.Read_String(jlit_4941)
+	var g2 *Geom_Geometry = this.reader.Read_String(jlit_896)
 	var gReduce *Geom_Geometry = this.reducer.Reduce_Geometry(g)
 	junit.TestCase_assertTrue_boolean(gReduce.EqualsExact_Geometry(g2))
 }
 func (this *Precision_SimpleGeometryPrecisionReducerTest) TestLineKeepCollapse() {
-	var g *Geom_Geometry = this.reader.Read_String(jlit_4513)
-	var g2 *Geom_Geometry = this.reader.Read_String(jlit_4533)
+	var g *Geom_Geometry = this.reader.Read_String(jlit_4941)
+	var g2 *Geom_Geometry = this.reader.Read_String(jlit_4961)
 	var gReduce *Geom_Geometry = this.reducerKeepCollapse.Reduce_Geometry(g)
 	junit.TestCase_assertTrue_boolean(gReduce.EqualsExact_Geometry(g2))
 }
 func TestPrecision_SimpleGeometryPrecisionReducerTest_testLine(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Precision_SimpleGeometryPrecisionReducerTest_new(jlit_1255)
+		tc := Precision_SimpleGeometryPrecisionReducerTest_new(jlit_1494)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestLine()
@@ -110,7 +110,7 @@ func TestPrecision_SimpleGeometryPrecisionReducerTest_testLine(t *testing.T) {
 }
 func TestPrecision_SimpleGeometryPrecisionReducerTest_testLineKeepCollapse(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Precision_SimpleGeometryPrecisionReducerTest_new(jlit_4570)
+		tc := Precision_SimpleGeometryPrecisionReducerTest_new(jlit_4998)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestLineKeepCollapse()
@@ -118,7 +118,7 @@ func TestPrecision_SimpleGeometryPrecisionReducerTest_testLineKeepCollapse(t *te
 }
 func TestPrecision_SimpleGeometryPrecisionReducerTest_testLineRemoveCollapse(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Precision_SimpleGeometryPrecisionReducerTest_new(jlit_4554)
+		tc := Precision_SimpleGeometryPrecisionReducerTest_new(jlit_4982)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestLineRemoveCollapse()
@@ -126,7 +126,7 @@ func TestPrecision_SimpleGeometryPrecisionReducerTest_testLineRemoveCollapse(t *
 }
 func TestPrecision_SimpleGeometryPrecisionReducerTest_testSquare(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Precision_SimpleGeometryPrecisionReducerTest_new(jlit_844)
+		tc := Precision_SimpleGeometryPrecisionReducerTest_new(jlit_892)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestSquare()
@@ -134,7 +134,7 @@ func TestPrecision_SimpleGeometryPrecisionReducerTest_testSquare(t *testing.T) {
 }
 func TestPrecision_SimpleGeometryPrecisionReducerTest_testSquareCollapse(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Precision_SimpleGeometryPrecisionReducerTest_new(jlit_4561)
+		tc := Precision_SimpleGeometryPrecisionReducerTest_new(jlit_4989)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestSquareCollapse()
@@ -142,7 +142,7 @@ func TestPrecision_SimpleGeometryPrecisionReducerTest_testSquareCollapse(t *test
 }
 func TestPrecision_SimpleGeometryPrecisionReducerTest_testSquareKeepCollapse(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Precision_SimpleGeometryPrecisionReducerTest_new(jlit_4571)
+		tc := Precision_SimpleGeometryPrecisionReducerTest_new(jlit_4999)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestSquareKeepCollapse()
@@ -150,7 +150,7 @@ func TestPrecision_SimpleGeometryPrecisionReducerTest_testSquareKeepCollapse(t *
 }
 func TestPrecision_SimpleGeometryPrecisionReducerTest_testTinySquareCollapse(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Precision_SimpleGeometryPrecisionReducerTest_new(jlit_4562)
+		tc := Precision_SimpleGeometryPrecisionReducerTest_new(jlit_4990)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestTinySquareCollapse()

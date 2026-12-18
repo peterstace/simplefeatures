@@ -41,20 +41,20 @@ func GeomUtil_GeometryFixerTest_isInstance(o any) bool {
 	return ok
 }
 func GeomUtil_GeometryFixerTest_isKind(p *Testjts_GeometryTestCase) bool {
-	return p != nil && p.jkind_ >= 219 && p.jkind_ <= 219
+	return p != nil && p.jkind_ >= 229 && p.jkind_ <= 229
 }
 func GeomUtil_GeometryFixerTest_downcast(p *Testjts_GeometryTestCase) *GeomUtil_GeometryFixerTest {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 219 || p.jkind_ > 219 {
+	if p.jkind_ < 229 || p.jkind_ > 229 {
 		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.geom.util.GeometryFixerTest"))
 	}
 	return (*GeomUtil_GeometryFixerTest)(unsafe.Pointer(p))
 }
 func GeomUtil_GeometryFixerTest_new(name *java.String) *GeomUtil_GeometryFixerTest {
 	this := &GeomUtil_GeometryFixerTest{}
-	this.jkind_ = 219
+	this.jkind_ = 229
 	this.JSetSelf(this)
 	this.GeomUtil_GeometryFixerTest_init(name)
 	return this
@@ -63,19 +63,19 @@ func (this *GeomUtil_GeometryFixerTest) GeomUtil_GeometryFixerTest_init(name *ja
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *GeomUtil_GeometryFixerTest) TestPoint() {
-	this.checkFix_String_String(jlit_471, jlit_471)
+	this.checkFix_String_String(jlit_482, jlit_482)
 }
 func (this *GeomUtil_GeometryFixerTest) TestPointNaN() {
-	this.checkFix_String_String(jlit_1825, jlit_566)
+	this.checkFix_String_String(jlit_2106, jlit_580)
 }
 func (this *GeomUtil_GeometryFixerTest) TestPointEmpty() {
-	this.checkFix_String_String(jlit_566, jlit_566)
+	this.checkFix_String_String(jlit_580, jlit_580)
 }
 func (this *GeomUtil_GeometryFixerTest) TestPointPosInf() {
-	this.checkFix_Geometry_String((*Geom_Geometry)(unsafe.Pointer(this.createPoint_double_double(float64(int32(0)), math.Inf(1)))), jlit_566)
+	this.checkFix_Geometry_String((*Geom_Geometry)(unsafe.Pointer(this.createPoint_double_double(float64(int32(0)), math.Inf(1)))), jlit_580)
 }
 func (this *GeomUtil_GeometryFixerTest) TestPointNegInf() {
-	this.checkFix_Geometry_String((*Geom_Geometry)(unsafe.Pointer(this.createPoint_double_double(float64(int32(0)), math.Inf(1)))), jlit_566)
+	this.checkFix_Geometry_String((*Geom_Geometry)(unsafe.Pointer(this.createPoint_double_double(float64(int32(0)), math.Inf(1)))), jlit_580)
 }
 func (this *GeomUtil_GeometryFixerTest) createPoint_double_double(x float64, y float64) *Geom_Point {
 	var p *Geom_Coordinate = Geom_Coordinate_new_double_double(x, y)
@@ -83,172 +83,172 @@ func (this *GeomUtil_GeometryFixerTest) createPoint_double_double(x float64, y f
 	return pt
 }
 func (this *GeomUtil_GeometryFixerTest) TestMultiPointNaN() {
-	this.checkFix_String_String(jlit_1826, jlit_567)
+	this.checkFix_String_String(jlit_2107, jlit_581)
 }
 func (this *GeomUtil_GeometryFixerTest) TestMultiPoint() {
-	this.checkFix_String_String(jlit_1827, jlit_1827)
+	this.checkFix_String_String(jlit_2108, jlit_2108)
 }
 func (this *GeomUtil_GeometryFixerTest) TestMultiPointWithEmptyKeepMulti() {
-	this.checkFix_String_String_boolean(jlit_1828, jlit_1829, true)
+	this.checkFix_String_String_boolean(jlit_2109, jlit_2110, true)
 }
 func (this *GeomUtil_GeometryFixerTest) TestMultiPointWithEmpty() {
-	this.checkFix_String_String_boolean(jlit_1828, jlit_471, false)
+	this.checkFix_String_String_boolean(jlit_2109, jlit_482, false)
 }
 func (this *GeomUtil_GeometryFixerTest) TestMultiPointWithMultiEmpty() {
-	this.checkFix_String_String(jlit_1830, jlit_567)
+	this.checkFix_String_String(jlit_2111, jlit_581)
 }
 func (this *GeomUtil_GeometryFixerTest) TestLineStringEmpty() {
-	this.checkFix_String_String(jlit_1038, jlit_1038)
+	this.checkFix_String_String(jlit_896, jlit_896)
 }
 func (this *GeomUtil_GeometryFixerTest) TestLineStringCollapse() {
-	this.checkFix_String_String(jlit_1831, jlit_1038)
+	this.checkFix_String_String(jlit_2112, jlit_896)
 }
 func (this *GeomUtil_GeometryFixerTest) TestLineStringCollapseMultipleRepeated() {
-	this.checkFix_String_String(jlit_1832, jlit_1038)
+	this.checkFix_String_String(jlit_2113, jlit_896)
 }
 func (this *GeomUtil_GeometryFixerTest) TestLineStringKeepCollapse() {
-	this.checkFixKeepCollapse_String_String(jlit_1832, jlit_471)
+	this.checkFixKeepCollapse_String_String(jlit_2113, jlit_482)
 }
 func (this *GeomUtil_GeometryFixerTest) TestLineStringRepeated() {
-	this.checkFix_String_String(jlit_1833, jlit_470)
+	this.checkFix_String_String(jlit_2114, jlit_481)
 }
 func (this *GeomUtil_GeometryFixerTest) TestLineStringSelfCross() {
-	this.checkFix_String_String(jlit_1834, jlit_1834)
+	this.checkFix_String_String(jlit_2115, jlit_2115)
 }
 func (this *GeomUtil_GeometryFixerTest) TestLinearRingEmpty() {
-	this.checkFix_String_String(jlit_1460, jlit_1460)
+	this.checkFix_String_String(jlit_1714, jlit_1714)
 }
 func (this *GeomUtil_GeometryFixerTest) TestLinearRingCollapsePoint() {
-	this.checkFix_String_String(jlit_1835, jlit_1460)
+	this.checkFix_String_String(jlit_2116, jlit_1714)
 }
 func (this *GeomUtil_GeometryFixerTest) TestLinearRingCollapseLine() {
-	this.checkFix_String_String(jlit_1836, jlit_1460)
+	this.checkFix_String_String(jlit_2117, jlit_1714)
 }
 func (this *GeomUtil_GeometryFixerTest) TestLinearRingKeepCollapsePoint() {
-	this.checkFixKeepCollapse_String_String(jlit_1835, jlit_471)
+	this.checkFixKeepCollapse_String_String(jlit_2116, jlit_482)
 }
 func (this *GeomUtil_GeometryFixerTest) TestLinearRingKeepCollapseLine() {
-	this.checkFixKeepCollapse_String_String(jlit_1836, jlit_1837)
+	this.checkFixKeepCollapse_String_String(jlit_2117, jlit_2118)
 }
 func (this *GeomUtil_GeometryFixerTest) TestLinearRingValid() {
-	this.checkFix_String_String(jlit_1838, jlit_1838)
+	this.checkFix_String_String(jlit_2119, jlit_2119)
 }
 func (this *GeomUtil_GeometryFixerTest) TestLinearRingFlat() {
-	this.checkFix_String_String(jlit_1839, jlit_1840)
+	this.checkFix_String_String(jlit_2120, jlit_2121)
 }
 func (this *GeomUtil_GeometryFixerTest) TestLinearRingSelfCross() {
-	this.checkFix_String_String(jlit_1841, jlit_1842)
+	this.checkFix_String_String(jlit_2122, jlit_2123)
 }
 func (this *GeomUtil_GeometryFixerTest) TestMultiLineStringSelfCross() {
-	this.checkFix_String_String(jlit_1843, jlit_1843)
+	this.checkFix_String_String(jlit_2124, jlit_2124)
 }
 func (this *GeomUtil_GeometryFixerTest) TestMultiLineStringWithCollapse() {
-	this.checkFix_String_String_boolean(jlit_1844, jlit_1845, false)
+	this.checkFix_String_String_boolean(jlit_2125, jlit_2126, false)
 }
 func (this *GeomUtil_GeometryFixerTest) TestMultiLineStringWithCollapseKeepMulti() {
-	this.checkFix_String_String_boolean(jlit_1844, jlit_1846, true)
+	this.checkFix_String_String_boolean(jlit_2125, jlit_2127, true)
 }
 func (this *GeomUtil_GeometryFixerTest) TestMultiLineStringKeepCollapse() {
-	this.checkFixKeepCollapse_String_String(jlit_1844, jlit_1847)
+	this.checkFixKeepCollapse_String_String(jlit_2125, jlit_2128)
 }
 func (this *GeomUtil_GeometryFixerTest) TestMultiLineStringWithEmpty() {
-	this.checkFix_String_String(jlit_1848, jlit_1849)
+	this.checkFix_String_String(jlit_2129, jlit_2130)
 }
 func (this *GeomUtil_GeometryFixerTest) TestMultiLineStringWithMultiEmpty() {
-	this.checkFix_String_String(jlit_1850, jlit_1461)
+	this.checkFix_String_String(jlit_2131, jlit_1706)
 }
 func (this *GeomUtil_GeometryFixerTest) TestPolygonEmpty() {
-	this.checkFix_String_String(jlit_534, jlit_534)
+	this.checkFix_String_String(jlit_548, jlit_548)
 }
 func (this *GeomUtil_GeometryFixerTest) TestPolygonBowtie() {
-	this.checkFix_String_String(jlit_1851, jlit_1852)
+	this.checkFix_String_String(jlit_2132, jlit_2133)
 }
 func (this *GeomUtil_GeometryFixerTest) TestPolygonHolesZeroAreaOverlapping() {
-	this.checkFix_String_String(jlit_1853, jlit_1854)
+	this.checkFix_String_String(jlit_2134, jlit_2135)
 }
 func (this *GeomUtil_GeometryFixerTest) TestPolygonPosAndNegOverlap() {
-	this.checkFix_String_String(jlit_1855, jlit_1856)
+	this.checkFix_String_String(jlit_2136, jlit_2137)
 }
 func (this *GeomUtil_GeometryFixerTest) TestHolesTouching() {
-	this.checkFix_String_String(jlit_1857, jlit_1858)
+	this.checkFix_String_String(jlit_2138, jlit_2139)
 }
 func (this *GeomUtil_GeometryFixerTest) TestPolygonNaN() {
-	this.checkFix_String_String(jlit_1859, jlit_1860)
+	this.checkFix_String_String(jlit_2140, jlit_2141)
 }
 func (this *GeomUtil_GeometryFixerTest) TestPolygonRepeated() {
-	this.checkFix_String_String(jlit_1861, jlit_1860)
+	this.checkFix_String_String(jlit_2142, jlit_2141)
 }
 func (this *GeomUtil_GeometryFixerTest) TestPolygonShellCollapse() {
-	this.checkFix_String_String(jlit_1862, jlit_534)
+	this.checkFix_String_String(jlit_2143, jlit_548)
 }
 func (this *GeomUtil_GeometryFixerTest) TestPolygonShellCollapseNaN() {
-	this.checkFix_String_String(jlit_1863, jlit_534)
+	this.checkFix_String_String(jlit_2144, jlit_548)
 }
 func (this *GeomUtil_GeometryFixerTest) TestPolygonShellKeepCollapseNaN() {
-	this.checkFixKeepCollapse_String_String(jlit_1863, jlit_568)
+	this.checkFixKeepCollapse_String_String(jlit_2144, jlit_582)
 }
 func (this *GeomUtil_GeometryFixerTest) TestPolygonShellKeepCollapse() {
-	this.checkFixKeepCollapse_String_String(jlit_1862, jlit_1840)
+	this.checkFixKeepCollapse_String_String(jlit_2143, jlit_2121)
 }
 func (this *GeomUtil_GeometryFixerTest) TestPolygonHoleCollapse() {
-	this.checkFix_String_String(jlit_1864, jlit_1865)
+	this.checkFix_String_String(jlit_2145, jlit_2146)
 }
 func (this *GeomUtil_GeometryFixerTest) TestPolygonHoleKeepCollapse() {
-	this.checkFixKeepCollapse_String_String(jlit_1864, jlit_1865)
+	this.checkFixKeepCollapse_String_String(jlit_2145, jlit_2146)
 }
 func (this *GeomUtil_GeometryFixerTest) TestPolygonHoleOverlapAndOutsideOverlap() {
-	this.checkFix_String_String(jlit_1866, jlit_1867)
+	this.checkFix_String_String(jlit_2147, jlit_2148)
 }
 func (this *GeomUtil_GeometryFixerTest) TestMultiPolygonEmpty() {
-	this.checkFix_String_String(jlit_886, jlit_886)
+	this.checkFix_String_String(jlit_1052, jlit_1052)
 }
 func (this *GeomUtil_GeometryFixerTest) TestMultiPolygonMultiEmpty() {
-	this.checkFix_String_String(jlit_1868, jlit_886)
+	this.checkFix_String_String(jlit_2149, jlit_1052)
 }
 func (this *GeomUtil_GeometryFixerTest) TestMultiPolygonWithEmpty() {
-	this.checkFix_String_String(jlit_1869, jlit_1870)
+	this.checkFix_String_String(jlit_2150, jlit_2151)
 }
 func (this *GeomUtil_GeometryFixerTest) TestMultiPolygonWithCollapseKeepMulti() {
-	this.checkFix_String_String_boolean(jlit_1871, jlit_1872, true)
+	this.checkFix_String_String_boolean(jlit_2152, jlit_2153, true)
 }
 func (this *GeomUtil_GeometryFixerTest) TestMultiPolygonWithCollapse() {
-	this.checkFix_String_String_boolean(jlit_1871, jlit_1873, false)
+	this.checkFix_String_String_boolean(jlit_2152, jlit_2154, false)
 }
 func (this *GeomUtil_GeometryFixerTest) TestMultiPolygonKeepCollapse() {
-	this.checkFixKeepCollapse_String_String(jlit_1871, jlit_1874)
+	this.checkFixKeepCollapse_String_String(jlit_2152, jlit_2155)
 }
 func (this *GeomUtil_GeometryFixerTest) TestGCEmpty() {
-	this.checkFix_String_String(jlit_1187, jlit_1187)
+	this.checkFix_String_String(jlit_1412, jlit_1412)
 }
 func (this *GeomUtil_GeometryFixerTest) TestGCWithAllEmpty() {
-	this.checkFix_String_String(jlit_1875, jlit_1875)
+	this.checkFix_String_String(jlit_2156, jlit_2156)
 }
 func (this *GeomUtil_GeometryFixerTest) TestGCKeepCollapse() {
-	this.checkFixKeepCollapse_String_String(jlit_1876, jlit_1877)
+	this.checkFixKeepCollapse_String_String(jlit_2157, jlit_2158)
 }
 func (this *GeomUtil_GeometryFixerTest) TestPolygonZBowtie() {
-	this.checkFixZ_String_String(jlit_1878, jlit_1879)
+	this.checkFixZ_String_String(jlit_2159, jlit_2160)
 }
 func (this *GeomUtil_GeometryFixerTest) TestPolygonZHoleOverlap() {
-	this.checkFixZ_String_String(jlit_1880, jlit_1881)
+	this.checkFixZ_String_String(jlit_2161, jlit_2162)
 }
 func (this *GeomUtil_GeometryFixerTest) TestMultiLineStringZKeepCollapse() {
-	this.checkFixZKeepCollapse_String_String(jlit_1882, jlit_1883)
+	this.checkFixZKeepCollapse_String_String(jlit_2163, jlit_2164)
 }
 func (this *GeomUtil_GeometryFixerTest) TestIssue852Case1() {
-	this.checkFix_String(jlit_1884)
+	this.checkFix_String(jlit_2165)
 }
 func (this *GeomUtil_GeometryFixerTest) TestIssue852Case2() {
-	this.checkFix_String(jlit_1885)
+	this.checkFix_String(jlit_2166)
 }
 func (this *GeomUtil_GeometryFixerTest) TestDimensionConsistence() {
 	var reader *Io_WKTReader = Io_WKTReader_new()
 	reader.SetIsOldJtsCoordinateSyntaxAllowed_boolean(false)
-	var geom2d *Geom_Geometry = Testjts_GeometryTestCase_read_WKTReader_String(reader, jlit_1886)
+	var geom2d *Geom_Geometry = Testjts_GeometryTestCase_read_WKTReader_String(reader, jlit_2167)
 	junit.TestCase_assertEquals_int_int(int32(2), Geom_CoordinateArrays_dimension(geom2d.GetCoordinates()))
 	var fix2d *Geom_Geometry = GeomUtil_GeometryFixer_fix_Geometry(geom2d)
 	junit.TestCase_assertEquals_int_int(int32(2), Geom_CoordinateArrays_dimension(fix2d.GetCoordinates()))
-	var geom3d *Geom_Geometry = Testjts_GeometryTestCase_read_WKTReader_String(reader, jlit_1880)
+	var geom3d *Geom_Geometry = Testjts_GeometryTestCase_read_WKTReader_String(reader, jlit_2161)
 	junit.TestCase_assertEquals_int_int(int32(3), Geom_CoordinateArrays_dimension(geom3d.GetCoordinates()))
 	var fix3d *Geom_Geometry = GeomUtil_GeometryFixer_fix_Geometry(geom3d)
 	junit.TestCase_assertEquals_int_int(int32(3), Geom_CoordinateArrays_dimension(fix3d.GetCoordinates()))
@@ -256,7 +256,7 @@ func (this *GeomUtil_GeometryFixerTest) TestDimensionConsistence() {
 func (this *GeomUtil_GeometryFixerTest) checkFix_String(wkt *java.String) {
 	var geom *Geom_Geometry = this.Read_String(wkt)
 	var fix *Geom_Geometry = GeomUtil_GeometryFixer_fix_Geometry(geom)
-	junit.TestCase_assertTrue_String_boolean(jlit_1887, fix.IsValid())
+	junit.TestCase_assertTrue_String_boolean(jlit_2168, fix.IsValid())
 }
 func (this *GeomUtil_GeometryFixerTest) checkFix_String_String(wkt *java.String, wktExpected *java.String) {
 	var geom *Geom_Geometry = this.Read_String(wkt)
@@ -286,9 +286,9 @@ func (this *GeomUtil_GeometryFixerTest) checkFix_Geometry_boolean_boolean_String
 	} else {
 		actual = GeomUtil_GeometryFixer_fix_Geometry_boolean(input, keepMulti)
 	}
-	junit.TestCase_assertTrue_String_boolean(jlit_1887, actual.IsValid())
-	junit.TestCase_assertTrue_String_boolean(jlit_1888, (unsafe.Pointer(input) != unsafe.Pointer(actual)))
-	junit.TestCase_assertTrue_String_boolean(jlit_1889, this.checkDeepCopy_Geometry_Geometry(input, actual))
+	junit.TestCase_assertTrue_String_boolean(jlit_2168, actual.IsValid())
+	junit.TestCase_assertTrue_String_boolean(jlit_2169, (unsafe.Pointer(input) != unsafe.Pointer(actual)))
+	junit.TestCase_assertTrue_String_boolean(jlit_2170, this.checkDeepCopy_Geometry_Geometry(input, actual))
 	var expected *Geom_Geometry = this.Read_String(wktExpected)
 	this.CheckEqual_Geometry_Geometry(expected, actual)
 }
@@ -331,13 +331,13 @@ func (this *GeomUtil_GeometryFixerTest) checkFixZ_Geometry_boolean_String(input 
 	} else {
 		actual = GeomUtil_GeometryFixer_fix_Geometry(input)
 	}
-	junit.TestCase_assertTrue_String_boolean(jlit_1887, actual.IsValid())
+	junit.TestCase_assertTrue_String_boolean(jlit_2168, actual.IsValid())
 	var expected *Geom_Geometry = this.Read_String(wktExpected)
 	this.CheckEqualXYZ_Geometry_Geometry(expected, actual)
 }
 func TestGeomUtil_GeometryFixerTest_testDimensionConsistence(t *testing.T) {
 	junit.Run(t, func() {
-		tc := GeomUtil_GeometryFixerTest_new(jlit_1890)
+		tc := GeomUtil_GeometryFixerTest_new(jlit_2171)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestDimensionConsistence()
@@ -345,7 +345,7 @@ func TestGeomUtil_GeometryFixerTest_testDimensionConsistence(t *testing.T) {
 }
 func TestGeomUtil_GeometryFixerTest_testGCEmpty(t *testing.T) {
 	junit.Run(t, func() {
-		tc := GeomUtil_GeometryFixerTest_new(jlit_1891)
+		tc := GeomUtil_GeometryFixerTest_new(jlit_2172)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestGCEmpty()
@@ -353,7 +353,7 @@ func TestGeomUtil_GeometryFixerTest_testGCEmpty(t *testing.T) {
 }
 func TestGeomUtil_GeometryFixerTest_testGCKeepCollapse(t *testing.T) {
 	junit.Run(t, func() {
-		tc := GeomUtil_GeometryFixerTest_new(jlit_1892)
+		tc := GeomUtil_GeometryFixerTest_new(jlit_2173)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestGCKeepCollapse()
@@ -361,7 +361,7 @@ func TestGeomUtil_GeometryFixerTest_testGCKeepCollapse(t *testing.T) {
 }
 func TestGeomUtil_GeometryFixerTest_testGCWithAllEmpty(t *testing.T) {
 	junit.Run(t, func() {
-		tc := GeomUtil_GeometryFixerTest_new(jlit_1893)
+		tc := GeomUtil_GeometryFixerTest_new(jlit_2174)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestGCWithAllEmpty()
@@ -369,7 +369,7 @@ func TestGeomUtil_GeometryFixerTest_testGCWithAllEmpty(t *testing.T) {
 }
 func TestGeomUtil_GeometryFixerTest_testHolesTouching(t *testing.T) {
 	junit.Run(t, func() {
-		tc := GeomUtil_GeometryFixerTest_new(jlit_1894)
+		tc := GeomUtil_GeometryFixerTest_new(jlit_1423)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestHolesTouching()
@@ -377,7 +377,7 @@ func TestGeomUtil_GeometryFixerTest_testHolesTouching(t *testing.T) {
 }
 func TestGeomUtil_GeometryFixerTest_testIssue852Case1(t *testing.T) {
 	junit.Run(t, func() {
-		tc := GeomUtil_GeometryFixerTest_new(jlit_1895)
+		tc := GeomUtil_GeometryFixerTest_new(jlit_2175)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestIssue852Case1()
@@ -385,7 +385,7 @@ func TestGeomUtil_GeometryFixerTest_testIssue852Case1(t *testing.T) {
 }
 func TestGeomUtil_GeometryFixerTest_testIssue852Case2(t *testing.T) {
 	junit.Run(t, func() {
-		tc := GeomUtil_GeometryFixerTest_new(jlit_1896)
+		tc := GeomUtil_GeometryFixerTest_new(jlit_2176)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestIssue852Case2()
@@ -393,7 +393,7 @@ func TestGeomUtil_GeometryFixerTest_testIssue852Case2(t *testing.T) {
 }
 func TestGeomUtil_GeometryFixerTest_testLineStringCollapse(t *testing.T) {
 	junit.Run(t, func() {
-		tc := GeomUtil_GeometryFixerTest_new(jlit_1897)
+		tc := GeomUtil_GeometryFixerTest_new(jlit_2177)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestLineStringCollapse()
@@ -401,7 +401,7 @@ func TestGeomUtil_GeometryFixerTest_testLineStringCollapse(t *testing.T) {
 }
 func TestGeomUtil_GeometryFixerTest_testLineStringCollapseMultipleRepeated(t *testing.T) {
 	junit.Run(t, func() {
-		tc := GeomUtil_GeometryFixerTest_new(jlit_1898)
+		tc := GeomUtil_GeometryFixerTest_new(jlit_2178)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestLineStringCollapseMultipleRepeated()
@@ -409,7 +409,7 @@ func TestGeomUtil_GeometryFixerTest_testLineStringCollapseMultipleRepeated(t *te
 }
 func TestGeomUtil_GeometryFixerTest_testLineStringEmpty(t *testing.T) {
 	junit.Run(t, func() {
-		tc := GeomUtil_GeometryFixerTest_new(jlit_1899)
+		tc := GeomUtil_GeometryFixerTest_new(jlit_2179)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestLineStringEmpty()
@@ -417,7 +417,7 @@ func TestGeomUtil_GeometryFixerTest_testLineStringEmpty(t *testing.T) {
 }
 func TestGeomUtil_GeometryFixerTest_testLineStringKeepCollapse(t *testing.T) {
 	junit.Run(t, func() {
-		tc := GeomUtil_GeometryFixerTest_new(jlit_1900)
+		tc := GeomUtil_GeometryFixerTest_new(jlit_2180)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestLineStringKeepCollapse()
@@ -425,7 +425,7 @@ func TestGeomUtil_GeometryFixerTest_testLineStringKeepCollapse(t *testing.T) {
 }
 func TestGeomUtil_GeometryFixerTest_testLineStringRepeated(t *testing.T) {
 	junit.Run(t, func() {
-		tc := GeomUtil_GeometryFixerTest_new(jlit_1901)
+		tc := GeomUtil_GeometryFixerTest_new(jlit_2181)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestLineStringRepeated()
@@ -433,7 +433,7 @@ func TestGeomUtil_GeometryFixerTest_testLineStringRepeated(t *testing.T) {
 }
 func TestGeomUtil_GeometryFixerTest_testLineStringSelfCross(t *testing.T) {
 	junit.Run(t, func() {
-		tc := GeomUtil_GeometryFixerTest_new(jlit_1902)
+		tc := GeomUtil_GeometryFixerTest_new(jlit_2182)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestLineStringSelfCross()
@@ -441,7 +441,7 @@ func TestGeomUtil_GeometryFixerTest_testLineStringSelfCross(t *testing.T) {
 }
 func TestGeomUtil_GeometryFixerTest_testLinearRingCollapseLine(t *testing.T) {
 	junit.Run(t, func() {
-		tc := GeomUtil_GeometryFixerTest_new(jlit_1903)
+		tc := GeomUtil_GeometryFixerTest_new(jlit_2183)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestLinearRingCollapseLine()
@@ -449,7 +449,7 @@ func TestGeomUtil_GeometryFixerTest_testLinearRingCollapseLine(t *testing.T) {
 }
 func TestGeomUtil_GeometryFixerTest_testLinearRingCollapsePoint(t *testing.T) {
 	junit.Run(t, func() {
-		tc := GeomUtil_GeometryFixerTest_new(jlit_1904)
+		tc := GeomUtil_GeometryFixerTest_new(jlit_2184)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestLinearRingCollapsePoint()
@@ -457,7 +457,7 @@ func TestGeomUtil_GeometryFixerTest_testLinearRingCollapsePoint(t *testing.T) {
 }
 func TestGeomUtil_GeometryFixerTest_testLinearRingEmpty(t *testing.T) {
 	junit.Run(t, func() {
-		tc := GeomUtil_GeometryFixerTest_new(jlit_1905)
+		tc := GeomUtil_GeometryFixerTest_new(jlit_2185)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestLinearRingEmpty()
@@ -465,7 +465,7 @@ func TestGeomUtil_GeometryFixerTest_testLinearRingEmpty(t *testing.T) {
 }
 func TestGeomUtil_GeometryFixerTest_testLinearRingFlat(t *testing.T) {
 	junit.Run(t, func() {
-		tc := GeomUtil_GeometryFixerTest_new(jlit_1906)
+		tc := GeomUtil_GeometryFixerTest_new(jlit_2186)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestLinearRingFlat()
@@ -473,7 +473,7 @@ func TestGeomUtil_GeometryFixerTest_testLinearRingFlat(t *testing.T) {
 }
 func TestGeomUtil_GeometryFixerTest_testLinearRingKeepCollapseLine(t *testing.T) {
 	junit.Run(t, func() {
-		tc := GeomUtil_GeometryFixerTest_new(jlit_1907)
+		tc := GeomUtil_GeometryFixerTest_new(jlit_2187)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestLinearRingKeepCollapseLine()
@@ -481,7 +481,7 @@ func TestGeomUtil_GeometryFixerTest_testLinearRingKeepCollapseLine(t *testing.T)
 }
 func TestGeomUtil_GeometryFixerTest_testLinearRingKeepCollapsePoint(t *testing.T) {
 	junit.Run(t, func() {
-		tc := GeomUtil_GeometryFixerTest_new(jlit_1908)
+		tc := GeomUtil_GeometryFixerTest_new(jlit_2188)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestLinearRingKeepCollapsePoint()
@@ -489,7 +489,7 @@ func TestGeomUtil_GeometryFixerTest_testLinearRingKeepCollapsePoint(t *testing.T
 }
 func TestGeomUtil_GeometryFixerTest_testLinearRingSelfCross(t *testing.T) {
 	junit.Run(t, func() {
-		tc := GeomUtil_GeometryFixerTest_new(jlit_1909)
+		tc := GeomUtil_GeometryFixerTest_new(jlit_2189)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestLinearRingSelfCross()
@@ -497,7 +497,7 @@ func TestGeomUtil_GeometryFixerTest_testLinearRingSelfCross(t *testing.T) {
 }
 func TestGeomUtil_GeometryFixerTest_testLinearRingValid(t *testing.T) {
 	junit.Run(t, func() {
-		tc := GeomUtil_GeometryFixerTest_new(jlit_1910)
+		tc := GeomUtil_GeometryFixerTest_new(jlit_2190)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestLinearRingValid()
@@ -505,7 +505,7 @@ func TestGeomUtil_GeometryFixerTest_testLinearRingValid(t *testing.T) {
 }
 func TestGeomUtil_GeometryFixerTest_testMultiLineStringKeepCollapse(t *testing.T) {
 	junit.Run(t, func() {
-		tc := GeomUtil_GeometryFixerTest_new(jlit_1911)
+		tc := GeomUtil_GeometryFixerTest_new(jlit_2191)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMultiLineStringKeepCollapse()
@@ -513,7 +513,7 @@ func TestGeomUtil_GeometryFixerTest_testMultiLineStringKeepCollapse(t *testing.T
 }
 func TestGeomUtil_GeometryFixerTest_testMultiLineStringSelfCross(t *testing.T) {
 	junit.Run(t, func() {
-		tc := GeomUtil_GeometryFixerTest_new(jlit_1912)
+		tc := GeomUtil_GeometryFixerTest_new(jlit_2192)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMultiLineStringSelfCross()
@@ -521,7 +521,7 @@ func TestGeomUtil_GeometryFixerTest_testMultiLineStringSelfCross(t *testing.T) {
 }
 func TestGeomUtil_GeometryFixerTest_testMultiLineStringWithCollapse(t *testing.T) {
 	junit.Run(t, func() {
-		tc := GeomUtil_GeometryFixerTest_new(jlit_1913)
+		tc := GeomUtil_GeometryFixerTest_new(jlit_2193)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMultiLineStringWithCollapse()
@@ -529,7 +529,7 @@ func TestGeomUtil_GeometryFixerTest_testMultiLineStringWithCollapse(t *testing.T
 }
 func TestGeomUtil_GeometryFixerTest_testMultiLineStringWithCollapseKeepMulti(t *testing.T) {
 	junit.Run(t, func() {
-		tc := GeomUtil_GeometryFixerTest_new(jlit_1914)
+		tc := GeomUtil_GeometryFixerTest_new(jlit_2194)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMultiLineStringWithCollapseKeepMulti()
@@ -537,7 +537,7 @@ func TestGeomUtil_GeometryFixerTest_testMultiLineStringWithCollapseKeepMulti(t *
 }
 func TestGeomUtil_GeometryFixerTest_testMultiLineStringWithEmpty(t *testing.T) {
 	junit.Run(t, func() {
-		tc := GeomUtil_GeometryFixerTest_new(jlit_1915)
+		tc := GeomUtil_GeometryFixerTest_new(jlit_2195)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMultiLineStringWithEmpty()
@@ -545,7 +545,7 @@ func TestGeomUtil_GeometryFixerTest_testMultiLineStringWithEmpty(t *testing.T) {
 }
 func TestGeomUtil_GeometryFixerTest_testMultiLineStringWithMultiEmpty(t *testing.T) {
 	junit.Run(t, func() {
-		tc := GeomUtil_GeometryFixerTest_new(jlit_1916)
+		tc := GeomUtil_GeometryFixerTest_new(jlit_2196)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMultiLineStringWithMultiEmpty()
@@ -553,7 +553,7 @@ func TestGeomUtil_GeometryFixerTest_testMultiLineStringWithMultiEmpty(t *testing
 }
 func TestGeomUtil_GeometryFixerTest_testMultiLineStringZKeepCollapse(t *testing.T) {
 	junit.Run(t, func() {
-		tc := GeomUtil_GeometryFixerTest_new(jlit_1917)
+		tc := GeomUtil_GeometryFixerTest_new(jlit_2197)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMultiLineStringZKeepCollapse()
@@ -561,7 +561,7 @@ func TestGeomUtil_GeometryFixerTest_testMultiLineStringZKeepCollapse(t *testing.
 }
 func TestGeomUtil_GeometryFixerTest_testMultiPoint(t *testing.T) {
 	junit.Run(t, func() {
-		tc := GeomUtil_GeometryFixerTest_new(jlit_501)
+		tc := GeomUtil_GeometryFixerTest_new(jlit_515)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMultiPoint()
@@ -569,7 +569,7 @@ func TestGeomUtil_GeometryFixerTest_testMultiPoint(t *testing.T) {
 }
 func TestGeomUtil_GeometryFixerTest_testMultiPointNaN(t *testing.T) {
 	junit.Run(t, func() {
-		tc := GeomUtil_GeometryFixerTest_new(jlit_1918)
+		tc := GeomUtil_GeometryFixerTest_new(jlit_2198)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMultiPointNaN()
@@ -577,7 +577,7 @@ func TestGeomUtil_GeometryFixerTest_testMultiPointNaN(t *testing.T) {
 }
 func TestGeomUtil_GeometryFixerTest_testMultiPointWithEmpty(t *testing.T) {
 	junit.Run(t, func() {
-		tc := GeomUtil_GeometryFixerTest_new(jlit_1919)
+		tc := GeomUtil_GeometryFixerTest_new(jlit_2199)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMultiPointWithEmpty()
@@ -585,7 +585,7 @@ func TestGeomUtil_GeometryFixerTest_testMultiPointWithEmpty(t *testing.T) {
 }
 func TestGeomUtil_GeometryFixerTest_testMultiPointWithEmptyKeepMulti(t *testing.T) {
 	junit.Run(t, func() {
-		tc := GeomUtil_GeometryFixerTest_new(jlit_1920)
+		tc := GeomUtil_GeometryFixerTest_new(jlit_2200)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMultiPointWithEmptyKeepMulti()
@@ -593,7 +593,7 @@ func TestGeomUtil_GeometryFixerTest_testMultiPointWithEmptyKeepMulti(t *testing.
 }
 func TestGeomUtil_GeometryFixerTest_testMultiPointWithMultiEmpty(t *testing.T) {
 	junit.Run(t, func() {
-		tc := GeomUtil_GeometryFixerTest_new(jlit_1921)
+		tc := GeomUtil_GeometryFixerTest_new(jlit_2201)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMultiPointWithMultiEmpty()
@@ -601,7 +601,7 @@ func TestGeomUtil_GeometryFixerTest_testMultiPointWithMultiEmpty(t *testing.T) {
 }
 func TestGeomUtil_GeometryFixerTest_testMultiPolygonEmpty(t *testing.T) {
 	junit.Run(t, func() {
-		tc := GeomUtil_GeometryFixerTest_new(jlit_1922)
+		tc := GeomUtil_GeometryFixerTest_new(jlit_2202)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMultiPolygonEmpty()
@@ -609,7 +609,7 @@ func TestGeomUtil_GeometryFixerTest_testMultiPolygonEmpty(t *testing.T) {
 }
 func TestGeomUtil_GeometryFixerTest_testMultiPolygonKeepCollapse(t *testing.T) {
 	junit.Run(t, func() {
-		tc := GeomUtil_GeometryFixerTest_new(jlit_1923)
+		tc := GeomUtil_GeometryFixerTest_new(jlit_2203)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMultiPolygonKeepCollapse()
@@ -617,7 +617,7 @@ func TestGeomUtil_GeometryFixerTest_testMultiPolygonKeepCollapse(t *testing.T) {
 }
 func TestGeomUtil_GeometryFixerTest_testMultiPolygonMultiEmpty(t *testing.T) {
 	junit.Run(t, func() {
-		tc := GeomUtil_GeometryFixerTest_new(jlit_1924)
+		tc := GeomUtil_GeometryFixerTest_new(jlit_2204)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMultiPolygonMultiEmpty()
@@ -625,7 +625,7 @@ func TestGeomUtil_GeometryFixerTest_testMultiPolygonMultiEmpty(t *testing.T) {
 }
 func TestGeomUtil_GeometryFixerTest_testMultiPolygonWithCollapse(t *testing.T) {
 	junit.Run(t, func() {
-		tc := GeomUtil_GeometryFixerTest_new(jlit_1925)
+		tc := GeomUtil_GeometryFixerTest_new(jlit_2205)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMultiPolygonWithCollapse()
@@ -633,7 +633,7 @@ func TestGeomUtil_GeometryFixerTest_testMultiPolygonWithCollapse(t *testing.T) {
 }
 func TestGeomUtil_GeometryFixerTest_testMultiPolygonWithCollapseKeepMulti(t *testing.T) {
 	junit.Run(t, func() {
-		tc := GeomUtil_GeometryFixerTest_new(jlit_1926)
+		tc := GeomUtil_GeometryFixerTest_new(jlit_2206)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMultiPolygonWithCollapseKeepMulti()
@@ -641,7 +641,7 @@ func TestGeomUtil_GeometryFixerTest_testMultiPolygonWithCollapseKeepMulti(t *tes
 }
 func TestGeomUtil_GeometryFixerTest_testMultiPolygonWithEmpty(t *testing.T) {
 	junit.Run(t, func() {
-		tc := GeomUtil_GeometryFixerTest_new(jlit_1927)
+		tc := GeomUtil_GeometryFixerTest_new(jlit_2207)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMultiPolygonWithEmpty()
@@ -649,7 +649,7 @@ func TestGeomUtil_GeometryFixerTest_testMultiPolygonWithEmpty(t *testing.T) {
 }
 func TestGeomUtil_GeometryFixerTest_testPoint(t *testing.T) {
 	junit.Run(t, func() {
-		tc := GeomUtil_GeometryFixerTest_new(jlit_591)
+		tc := GeomUtil_GeometryFixerTest_new(jlit_605)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPoint()
@@ -657,7 +657,7 @@ func TestGeomUtil_GeometryFixerTest_testPoint(t *testing.T) {
 }
 func TestGeomUtil_GeometryFixerTest_testPointEmpty(t *testing.T) {
 	junit.Run(t, func() {
-		tc := GeomUtil_GeometryFixerTest_new(jlit_1928)
+		tc := GeomUtil_GeometryFixerTest_new(jlit_2208)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPointEmpty()
@@ -665,7 +665,7 @@ func TestGeomUtil_GeometryFixerTest_testPointEmpty(t *testing.T) {
 }
 func TestGeomUtil_GeometryFixerTest_testPointNaN(t *testing.T) {
 	junit.Run(t, func() {
-		tc := GeomUtil_GeometryFixerTest_new(jlit_1929)
+		tc := GeomUtil_GeometryFixerTest_new(jlit_2209)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPointNaN()
@@ -673,7 +673,7 @@ func TestGeomUtil_GeometryFixerTest_testPointNaN(t *testing.T) {
 }
 func TestGeomUtil_GeometryFixerTest_testPointNegInf(t *testing.T) {
 	junit.Run(t, func() {
-		tc := GeomUtil_GeometryFixerTest_new(jlit_1930)
+		tc := GeomUtil_GeometryFixerTest_new(jlit_2210)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPointNegInf()
@@ -681,7 +681,7 @@ func TestGeomUtil_GeometryFixerTest_testPointNegInf(t *testing.T) {
 }
 func TestGeomUtil_GeometryFixerTest_testPointPosInf(t *testing.T) {
 	junit.Run(t, func() {
-		tc := GeomUtil_GeometryFixerTest_new(jlit_1931)
+		tc := GeomUtil_GeometryFixerTest_new(jlit_2211)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPointPosInf()
@@ -689,7 +689,7 @@ func TestGeomUtil_GeometryFixerTest_testPointPosInf(t *testing.T) {
 }
 func TestGeomUtil_GeometryFixerTest_testPolygonBowtie(t *testing.T) {
 	junit.Run(t, func() {
-		tc := GeomUtil_GeometryFixerTest_new(jlit_1932)
+		tc := GeomUtil_GeometryFixerTest_new(jlit_2212)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonBowtie()
@@ -697,7 +697,7 @@ func TestGeomUtil_GeometryFixerTest_testPolygonBowtie(t *testing.T) {
 }
 func TestGeomUtil_GeometryFixerTest_testPolygonEmpty(t *testing.T) {
 	junit.Run(t, func() {
-		tc := GeomUtil_GeometryFixerTest_new(jlit_1228)
+		tc := GeomUtil_GeometryFixerTest_new(jlit_1464)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonEmpty()
@@ -705,7 +705,7 @@ func TestGeomUtil_GeometryFixerTest_testPolygonEmpty(t *testing.T) {
 }
 func TestGeomUtil_GeometryFixerTest_testPolygonHoleCollapse(t *testing.T) {
 	junit.Run(t, func() {
-		tc := GeomUtil_GeometryFixerTest_new(jlit_1933)
+		tc := GeomUtil_GeometryFixerTest_new(jlit_2213)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonHoleCollapse()
@@ -713,7 +713,7 @@ func TestGeomUtil_GeometryFixerTest_testPolygonHoleCollapse(t *testing.T) {
 }
 func TestGeomUtil_GeometryFixerTest_testPolygonHoleKeepCollapse(t *testing.T) {
 	junit.Run(t, func() {
-		tc := GeomUtil_GeometryFixerTest_new(jlit_1934)
+		tc := GeomUtil_GeometryFixerTest_new(jlit_2214)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonHoleKeepCollapse()
@@ -721,7 +721,7 @@ func TestGeomUtil_GeometryFixerTest_testPolygonHoleKeepCollapse(t *testing.T) {
 }
 func TestGeomUtil_GeometryFixerTest_testPolygonHoleOverlapAndOutsideOverlap(t *testing.T) {
 	junit.Run(t, func() {
-		tc := GeomUtil_GeometryFixerTest_new(jlit_1935)
+		tc := GeomUtil_GeometryFixerTest_new(jlit_2215)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonHoleOverlapAndOutsideOverlap()
@@ -729,7 +729,7 @@ func TestGeomUtil_GeometryFixerTest_testPolygonHoleOverlapAndOutsideOverlap(t *t
 }
 func TestGeomUtil_GeometryFixerTest_testPolygonHolesZeroAreaOverlapping(t *testing.T) {
 	junit.Run(t, func() {
-		tc := GeomUtil_GeometryFixerTest_new(jlit_1936)
+		tc := GeomUtil_GeometryFixerTest_new(jlit_2216)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonHolesZeroAreaOverlapping()
@@ -737,7 +737,7 @@ func TestGeomUtil_GeometryFixerTest_testPolygonHolesZeroAreaOverlapping(t *testi
 }
 func TestGeomUtil_GeometryFixerTest_testPolygonNaN(t *testing.T) {
 	junit.Run(t, func() {
-		tc := GeomUtil_GeometryFixerTest_new(jlit_1937)
+		tc := GeomUtil_GeometryFixerTest_new(jlit_2217)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonNaN()
@@ -745,7 +745,7 @@ func TestGeomUtil_GeometryFixerTest_testPolygonNaN(t *testing.T) {
 }
 func TestGeomUtil_GeometryFixerTest_testPolygonPosAndNegOverlap(t *testing.T) {
 	junit.Run(t, func() {
-		tc := GeomUtil_GeometryFixerTest_new(jlit_1938)
+		tc := GeomUtil_GeometryFixerTest_new(jlit_2218)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonPosAndNegOverlap()
@@ -753,7 +753,7 @@ func TestGeomUtil_GeometryFixerTest_testPolygonPosAndNegOverlap(t *testing.T) {
 }
 func TestGeomUtil_GeometryFixerTest_testPolygonRepeated(t *testing.T) {
 	junit.Run(t, func() {
-		tc := GeomUtil_GeometryFixerTest_new(jlit_1939)
+		tc := GeomUtil_GeometryFixerTest_new(jlit_2219)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonRepeated()
@@ -761,7 +761,7 @@ func TestGeomUtil_GeometryFixerTest_testPolygonRepeated(t *testing.T) {
 }
 func TestGeomUtil_GeometryFixerTest_testPolygonShellCollapse(t *testing.T) {
 	junit.Run(t, func() {
-		tc := GeomUtil_GeometryFixerTest_new(jlit_1940)
+		tc := GeomUtil_GeometryFixerTest_new(jlit_2220)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonShellCollapse()
@@ -769,7 +769,7 @@ func TestGeomUtil_GeometryFixerTest_testPolygonShellCollapse(t *testing.T) {
 }
 func TestGeomUtil_GeometryFixerTest_testPolygonShellCollapseNaN(t *testing.T) {
 	junit.Run(t, func() {
-		tc := GeomUtil_GeometryFixerTest_new(jlit_1941)
+		tc := GeomUtil_GeometryFixerTest_new(jlit_2221)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonShellCollapseNaN()
@@ -777,7 +777,7 @@ func TestGeomUtil_GeometryFixerTest_testPolygonShellCollapseNaN(t *testing.T) {
 }
 func TestGeomUtil_GeometryFixerTest_testPolygonShellKeepCollapse(t *testing.T) {
 	junit.Run(t, func() {
-		tc := GeomUtil_GeometryFixerTest_new(jlit_1942)
+		tc := GeomUtil_GeometryFixerTest_new(jlit_2222)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonShellKeepCollapse()
@@ -785,7 +785,7 @@ func TestGeomUtil_GeometryFixerTest_testPolygonShellKeepCollapse(t *testing.T) {
 }
 func TestGeomUtil_GeometryFixerTest_testPolygonShellKeepCollapseNaN(t *testing.T) {
 	junit.Run(t, func() {
-		tc := GeomUtil_GeometryFixerTest_new(jlit_1943)
+		tc := GeomUtil_GeometryFixerTest_new(jlit_2223)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonShellKeepCollapseNaN()
@@ -793,7 +793,7 @@ func TestGeomUtil_GeometryFixerTest_testPolygonShellKeepCollapseNaN(t *testing.T
 }
 func TestGeomUtil_GeometryFixerTest_testPolygonZBowtie(t *testing.T) {
 	junit.Run(t, func() {
-		tc := GeomUtil_GeometryFixerTest_new(jlit_1944)
+		tc := GeomUtil_GeometryFixerTest_new(jlit_2224)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonZBowtie()
@@ -801,7 +801,7 @@ func TestGeomUtil_GeometryFixerTest_testPolygonZBowtie(t *testing.T) {
 }
 func TestGeomUtil_GeometryFixerTest_testPolygonZHoleOverlap(t *testing.T) {
 	junit.Run(t, func() {
-		tc := GeomUtil_GeometryFixerTest_new(jlit_1945)
+		tc := GeomUtil_GeometryFixerTest_new(jlit_2225)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonZHoleOverlap()

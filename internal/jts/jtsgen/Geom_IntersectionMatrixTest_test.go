@@ -55,74 +55,82 @@ func Geom_IntersectionMatrixTest_suite() junit.Test {
 }
 func (this *Geom_IntersectionMatrixTest) TestToString() {
 	var i *Geom_IntersectionMatrix = Geom_IntersectionMatrix_new()
-	i.Set_String(jlit_1522)
-	junit.TestCase_assertEquals_String_String(jlit_1522, i.ToString())
+	i.Set_String(jlit_1775)
+	junit.TestCase_assertEquals_String_String(jlit_1775, i.ToString())
 	var c *Geom_IntersectionMatrix = Geom_IntersectionMatrix_new_IntersectionMatrix(i)
-	junit.TestCase_assertEquals_String_String(jlit_1522, c.ToString())
+	junit.TestCase_assertEquals_String_String(jlit_1775, c.ToString())
 }
 func (this *Geom_IntersectionMatrixTest) TestTranspose() {
-	var x *Geom_IntersectionMatrix = Geom_IntersectionMatrix_new_String(jlit_1522)
+	var x *Geom_IntersectionMatrix = Geom_IntersectionMatrix_new_String(jlit_1775)
 	var i *Geom_IntersectionMatrix = Geom_IntersectionMatrix_new_IntersectionMatrix(x)
 	var j *Geom_IntersectionMatrix = i.Transpose()
 	junit.TestCase_assertSame_Object_Object(java.Ref(i), java.Ref(j))
-	junit.TestCase_assertEquals_String_String(jlit_1523, i.ToString())
-	junit.TestCase_assertEquals_String_String(jlit_1522, x.ToString())
+	junit.TestCase_assertEquals_String_String(jlit_1776, i.ToString())
+	junit.TestCase_assertEquals_String_String(jlit_1775, x.ToString())
+}
+func (this *Geom_IntersectionMatrixTest) TestTransposeString() {
+	this.checkTranspose_String_String(jlit_1777, jlit_1778)
+	this.checkTranspose_String_String(jlit_1775, jlit_1776)
+}
+func (this *Geom_IntersectionMatrixTest) checkTranspose_String_String(im *java.String, imTrans *java.String) {
+	junit.TestCase_assertEquals_String_String(Geom_IntersectionMatrix_transpose(im), imTrans)
+	junit.TestCase_assertEquals_String_String(Geom_IntersectionMatrix_transpose(imTrans), im)
 }
 func (this *Geom_IntersectionMatrixTest) TestIsDisjoint() {
-	junit.TestCase_assertTrue_boolean((Geom_IntersectionMatrix_new_String(jlit_1524)).IsDisjoint())
-	junit.TestCase_assertTrue_boolean((Geom_IntersectionMatrix_new_String(jlit_1525)).IsDisjoint())
-	junit.TestCase_assertTrue_boolean((!(Geom_IntersectionMatrix_new_String(jlit_1526)).IsDisjoint()))
+	junit.TestCase_assertTrue_boolean((Geom_IntersectionMatrix_new_String(jlit_1779)).IsDisjoint())
+	junit.TestCase_assertTrue_boolean((Geom_IntersectionMatrix_new_String(jlit_1780)).IsDisjoint())
+	junit.TestCase_assertTrue_boolean((!(Geom_IntersectionMatrix_new_String(jlit_1781)).IsDisjoint()))
 }
 func (this *Geom_IntersectionMatrixTest) TestIsTouches() {
-	junit.TestCase_assertTrue_boolean((Geom_IntersectionMatrix_new_String(jlit_1527)).IsTouches_int_int(Geom_IntersectionMatrixTest_P, Geom_IntersectionMatrixTest_A))
-	junit.TestCase_assertTrue_boolean((Geom_IntersectionMatrix_new_String(jlit_1527)).IsTouches_int_int(Geom_IntersectionMatrixTest_A, Geom_IntersectionMatrixTest_P))
-	junit.TestCase_assertTrue_boolean((!(Geom_IntersectionMatrix_new_String(jlit_1527)).IsTouches_int_int(Geom_IntersectionMatrixTest_P, Geom_IntersectionMatrixTest_P)))
+	junit.TestCase_assertTrue_boolean((Geom_IntersectionMatrix_new_String(jlit_1782)).IsTouches_int_int(Geom_IntersectionMatrixTest_P, Geom_IntersectionMatrixTest_A))
+	junit.TestCase_assertTrue_boolean((Geom_IntersectionMatrix_new_String(jlit_1782)).IsTouches_int_int(Geom_IntersectionMatrixTest_A, Geom_IntersectionMatrixTest_P))
+	junit.TestCase_assertTrue_boolean((!(Geom_IntersectionMatrix_new_String(jlit_1782)).IsTouches_int_int(Geom_IntersectionMatrixTest_P, Geom_IntersectionMatrixTest_P)))
 }
 func (this *Geom_IntersectionMatrixTest) TestIsIntersects() {
-	junit.TestCase_assertTrue_boolean((!(Geom_IntersectionMatrix_new_String(jlit_1524)).IsIntersects()))
-	junit.TestCase_assertTrue_boolean((!(Geom_IntersectionMatrix_new_String(jlit_1525)).IsIntersects()))
-	junit.TestCase_assertTrue_boolean((Geom_IntersectionMatrix_new_String(jlit_1526)).IsIntersects())
+	junit.TestCase_assertTrue_boolean((!(Geom_IntersectionMatrix_new_String(jlit_1779)).IsIntersects()))
+	junit.TestCase_assertTrue_boolean((!(Geom_IntersectionMatrix_new_String(jlit_1780)).IsIntersects()))
+	junit.TestCase_assertTrue_boolean((Geom_IntersectionMatrix_new_String(jlit_1781)).IsIntersects())
 }
 func (this *Geom_IntersectionMatrixTest) TestIsCrosses() {
-	junit.TestCase_assertTrue_boolean((Geom_IntersectionMatrix_new_String(jlit_1528)).IsCrosses_int_int(Geom_IntersectionMatrixTest_P, Geom_IntersectionMatrixTest_L))
-	junit.TestCase_assertTrue_boolean((!(Geom_IntersectionMatrix_new_String(jlit_1528)).IsCrosses_int_int(Geom_IntersectionMatrixTest_L, Geom_IntersectionMatrixTest_P)))
-	junit.TestCase_assertTrue_boolean((!(Geom_IntersectionMatrix_new_String(jlit_1529)).IsCrosses_int_int(Geom_IntersectionMatrixTest_P, Geom_IntersectionMatrixTest_L)))
-	junit.TestCase_assertTrue_boolean((Geom_IntersectionMatrix_new_String(jlit_1529)).IsCrosses_int_int(Geom_IntersectionMatrixTest_L, Geom_IntersectionMatrixTest_P))
-	junit.TestCase_assertTrue_boolean((Geom_IntersectionMatrix_new_String(jlit_339)).IsCrosses_int_int(Geom_IntersectionMatrixTest_L, Geom_IntersectionMatrixTest_L))
-	junit.TestCase_assertTrue_boolean((!(Geom_IntersectionMatrix_new_String(jlit_1530)).IsCrosses_int_int(Geom_IntersectionMatrixTest_L, Geom_IntersectionMatrixTest_L)))
+	junit.TestCase_assertTrue_boolean((Geom_IntersectionMatrix_new_String(jlit_1783)).IsCrosses_int_int(Geom_IntersectionMatrixTest_P, Geom_IntersectionMatrixTest_L))
+	junit.TestCase_assertTrue_boolean((!(Geom_IntersectionMatrix_new_String(jlit_1783)).IsCrosses_int_int(Geom_IntersectionMatrixTest_L, Geom_IntersectionMatrixTest_P)))
+	junit.TestCase_assertTrue_boolean((!(Geom_IntersectionMatrix_new_String(jlit_1784)).IsCrosses_int_int(Geom_IntersectionMatrixTest_P, Geom_IntersectionMatrixTest_L)))
+	junit.TestCase_assertTrue_boolean((Geom_IntersectionMatrix_new_String(jlit_1784)).IsCrosses_int_int(Geom_IntersectionMatrixTest_L, Geom_IntersectionMatrixTest_P))
+	junit.TestCase_assertTrue_boolean((Geom_IntersectionMatrix_new_String(jlit_353)).IsCrosses_int_int(Geom_IntersectionMatrixTest_L, Geom_IntersectionMatrixTest_L))
+	junit.TestCase_assertTrue_boolean((!(Geom_IntersectionMatrix_new_String(jlit_1785)).IsCrosses_int_int(Geom_IntersectionMatrixTest_L, Geom_IntersectionMatrixTest_L)))
 }
 func (this *Geom_IntersectionMatrixTest) TestIsWithin() {
-	junit.TestCase_assertTrue_boolean((Geom_IntersectionMatrix_new_String(jlit_1531)).IsWithin())
-	junit.TestCase_assertTrue_boolean((!(Geom_IntersectionMatrix_new_String(jlit_1532)).IsWithin()))
+	junit.TestCase_assertTrue_boolean((Geom_IntersectionMatrix_new_String(jlit_1786)).IsWithin())
+	junit.TestCase_assertTrue_boolean((!(Geom_IntersectionMatrix_new_String(jlit_1787)).IsWithin()))
 }
 func (this *Geom_IntersectionMatrixTest) TestIsContains() {
-	junit.TestCase_assertTrue_boolean((!(Geom_IntersectionMatrix_new_String(jlit_1531)).IsContains()))
-	junit.TestCase_assertTrue_boolean((Geom_IntersectionMatrix_new_String(jlit_1532)).IsContains())
+	junit.TestCase_assertTrue_boolean((!(Geom_IntersectionMatrix_new_String(jlit_1786)).IsContains()))
+	junit.TestCase_assertTrue_boolean((Geom_IntersectionMatrix_new_String(jlit_1787)).IsContains())
 }
 func (this *Geom_IntersectionMatrixTest) TestIsOverlaps() {
-	junit.TestCase_assertTrue_boolean((Geom_IntersectionMatrix_new_String(jlit_1533)).IsOverlaps_int_int(Geom_IntersectionMatrixTest_P, Geom_IntersectionMatrixTest_P))
-	junit.TestCase_assertTrue_boolean((Geom_IntersectionMatrix_new_String(jlit_1533)).IsOverlaps_int_int(Geom_IntersectionMatrixTest_A, Geom_IntersectionMatrixTest_A))
-	junit.TestCase_assertTrue_boolean((!(Geom_IntersectionMatrix_new_String(jlit_1533)).IsOverlaps_int_int(Geom_IntersectionMatrixTest_P, Geom_IntersectionMatrixTest_A)))
-	junit.TestCase_assertTrue_boolean((!(Geom_IntersectionMatrix_new_String(jlit_1533)).IsOverlaps_int_int(Geom_IntersectionMatrixTest_L, Geom_IntersectionMatrixTest_L)))
-	junit.TestCase_assertTrue_boolean((Geom_IntersectionMatrix_new_String(jlit_1534)).IsOverlaps_int_int(Geom_IntersectionMatrixTest_L, Geom_IntersectionMatrixTest_L))
-	junit.TestCase_assertTrue_boolean((!(Geom_IntersectionMatrix_new_String(jlit_1535)).IsOverlaps_int_int(Geom_IntersectionMatrixTest_P, Geom_IntersectionMatrixTest_P)))
-	junit.TestCase_assertTrue_boolean((!(Geom_IntersectionMatrix_new_String(jlit_1536)).IsOverlaps_int_int(Geom_IntersectionMatrixTest_L, Geom_IntersectionMatrixTest_L)))
-	junit.TestCase_assertTrue_boolean((!(Geom_IntersectionMatrix_new_String(jlit_1537)).IsOverlaps_int_int(Geom_IntersectionMatrixTest_A, Geom_IntersectionMatrixTest_A)))
+	junit.TestCase_assertTrue_boolean((Geom_IntersectionMatrix_new_String(jlit_1788)).IsOverlaps_int_int(Geom_IntersectionMatrixTest_P, Geom_IntersectionMatrixTest_P))
+	junit.TestCase_assertTrue_boolean((Geom_IntersectionMatrix_new_String(jlit_1788)).IsOverlaps_int_int(Geom_IntersectionMatrixTest_A, Geom_IntersectionMatrixTest_A))
+	junit.TestCase_assertTrue_boolean((!(Geom_IntersectionMatrix_new_String(jlit_1788)).IsOverlaps_int_int(Geom_IntersectionMatrixTest_P, Geom_IntersectionMatrixTest_A)))
+	junit.TestCase_assertTrue_boolean((!(Geom_IntersectionMatrix_new_String(jlit_1788)).IsOverlaps_int_int(Geom_IntersectionMatrixTest_L, Geom_IntersectionMatrixTest_L)))
+	junit.TestCase_assertTrue_boolean((Geom_IntersectionMatrix_new_String(jlit_1789)).IsOverlaps_int_int(Geom_IntersectionMatrixTest_L, Geom_IntersectionMatrixTest_L))
+	junit.TestCase_assertTrue_boolean((!(Geom_IntersectionMatrix_new_String(jlit_1790)).IsOverlaps_int_int(Geom_IntersectionMatrixTest_P, Geom_IntersectionMatrixTest_P)))
+	junit.TestCase_assertTrue_boolean((!(Geom_IntersectionMatrix_new_String(jlit_1791)).IsOverlaps_int_int(Geom_IntersectionMatrixTest_L, Geom_IntersectionMatrixTest_L)))
+	junit.TestCase_assertTrue_boolean((!(Geom_IntersectionMatrix_new_String(jlit_1792)).IsOverlaps_int_int(Geom_IntersectionMatrixTest_A, Geom_IntersectionMatrixTest_A)))
 }
 func (this *Geom_IntersectionMatrixTest) TestIsEquals() {
-	junit.TestCase_assertTrue_boolean((Geom_IntersectionMatrix_new_String(jlit_1535)).IsEquals_int_int(Geom_IntersectionMatrixTest_P, Geom_IntersectionMatrixTest_P))
-	junit.TestCase_assertTrue_boolean((Geom_IntersectionMatrix_new_String(jlit_1536)).IsEquals_int_int(Geom_IntersectionMatrixTest_L, Geom_IntersectionMatrixTest_L))
-	junit.TestCase_assertTrue_boolean((Geom_IntersectionMatrix_new_String(jlit_1537)).IsEquals_int_int(Geom_IntersectionMatrixTest_A, Geom_IntersectionMatrixTest_A))
-	junit.TestCase_assertTrue_boolean((!(Geom_IntersectionMatrix_new_String(jlit_1538)).IsEquals_int_int(Geom_IntersectionMatrixTest_P, Geom_IntersectionMatrixTest_P)))
-	junit.TestCase_assertTrue_boolean((Geom_IntersectionMatrix_new_String(jlit_1539)).IsEquals_int_int(Geom_IntersectionMatrixTest_L, Geom_IntersectionMatrixTest_L))
-	junit.TestCase_assertTrue_boolean((!(Geom_IntersectionMatrix_new_String(jlit_1540)).IsEquals_int_int(Geom_IntersectionMatrixTest_A, Geom_IntersectionMatrixTest_A)))
-	junit.TestCase_assertTrue_boolean((!(Geom_IntersectionMatrix_new_String(jlit_1535)).IsEquals_int_int(Geom_IntersectionMatrixTest_P, Geom_IntersectionMatrixTest_L)))
-	junit.TestCase_assertTrue_boolean((!(Geom_IntersectionMatrix_new_String(jlit_1536)).IsEquals_int_int(Geom_IntersectionMatrixTest_L, Geom_IntersectionMatrixTest_A)))
-	junit.TestCase_assertTrue_boolean((!(Geom_IntersectionMatrix_new_String(jlit_1537)).IsEquals_int_int(Geom_IntersectionMatrixTest_A, Geom_IntersectionMatrixTest_P)))
+	junit.TestCase_assertTrue_boolean((Geom_IntersectionMatrix_new_String(jlit_1790)).IsEquals_int_int(Geom_IntersectionMatrixTest_P, Geom_IntersectionMatrixTest_P))
+	junit.TestCase_assertTrue_boolean((Geom_IntersectionMatrix_new_String(jlit_1791)).IsEquals_int_int(Geom_IntersectionMatrixTest_L, Geom_IntersectionMatrixTest_L))
+	junit.TestCase_assertTrue_boolean((Geom_IntersectionMatrix_new_String(jlit_1792)).IsEquals_int_int(Geom_IntersectionMatrixTest_A, Geom_IntersectionMatrixTest_A))
+	junit.TestCase_assertTrue_boolean((!(Geom_IntersectionMatrix_new_String(jlit_1793)).IsEquals_int_int(Geom_IntersectionMatrixTest_P, Geom_IntersectionMatrixTest_P)))
+	junit.TestCase_assertTrue_boolean((Geom_IntersectionMatrix_new_String(jlit_1794)).IsEquals_int_int(Geom_IntersectionMatrixTest_L, Geom_IntersectionMatrixTest_L))
+	junit.TestCase_assertTrue_boolean((!(Geom_IntersectionMatrix_new_String(jlit_1795)).IsEquals_int_int(Geom_IntersectionMatrixTest_A, Geom_IntersectionMatrixTest_A)))
+	junit.TestCase_assertTrue_boolean((!(Geom_IntersectionMatrix_new_String(jlit_1790)).IsEquals_int_int(Geom_IntersectionMatrixTest_P, Geom_IntersectionMatrixTest_L)))
+	junit.TestCase_assertTrue_boolean((!(Geom_IntersectionMatrix_new_String(jlit_1791)).IsEquals_int_int(Geom_IntersectionMatrixTest_L, Geom_IntersectionMatrixTest_A)))
+	junit.TestCase_assertTrue_boolean((!(Geom_IntersectionMatrix_new_String(jlit_1792)).IsEquals_int_int(Geom_IntersectionMatrixTest_A, Geom_IntersectionMatrixTest_P)))
 }
 func TestGeom_IntersectionMatrixTest_testIsContains(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_IntersectionMatrixTest_new(jlit_1541)
+		tc := Geom_IntersectionMatrixTest_new(jlit_1796)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestIsContains()
@@ -130,7 +138,7 @@ func TestGeom_IntersectionMatrixTest_testIsContains(t *testing.T) {
 }
 func TestGeom_IntersectionMatrixTest_testIsCrosses(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_IntersectionMatrixTest_new(jlit_1542)
+		tc := Geom_IntersectionMatrixTest_new(jlit_1797)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestIsCrosses()
@@ -138,7 +146,7 @@ func TestGeom_IntersectionMatrixTest_testIsCrosses(t *testing.T) {
 }
 func TestGeom_IntersectionMatrixTest_testIsDisjoint(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_IntersectionMatrixTest_new(jlit_1543)
+		tc := Geom_IntersectionMatrixTest_new(jlit_1798)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestIsDisjoint()
@@ -146,7 +154,7 @@ func TestGeom_IntersectionMatrixTest_testIsDisjoint(t *testing.T) {
 }
 func TestGeom_IntersectionMatrixTest_testIsEquals(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_IntersectionMatrixTest_new(jlit_1544)
+		tc := Geom_IntersectionMatrixTest_new(jlit_1799)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestIsEquals()
@@ -154,7 +162,7 @@ func TestGeom_IntersectionMatrixTest_testIsEquals(t *testing.T) {
 }
 func TestGeom_IntersectionMatrixTest_testIsIntersects(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_IntersectionMatrixTest_new(jlit_1545)
+		tc := Geom_IntersectionMatrixTest_new(jlit_1800)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestIsIntersects()
@@ -162,7 +170,7 @@ func TestGeom_IntersectionMatrixTest_testIsIntersects(t *testing.T) {
 }
 func TestGeom_IntersectionMatrixTest_testIsOverlaps(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_IntersectionMatrixTest_new(jlit_1546)
+		tc := Geom_IntersectionMatrixTest_new(jlit_1801)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestIsOverlaps()
@@ -170,7 +178,7 @@ func TestGeom_IntersectionMatrixTest_testIsOverlaps(t *testing.T) {
 }
 func TestGeom_IntersectionMatrixTest_testIsTouches(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_IntersectionMatrixTest_new(jlit_1547)
+		tc := Geom_IntersectionMatrixTest_new(jlit_1802)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestIsTouches()
@@ -178,7 +186,7 @@ func TestGeom_IntersectionMatrixTest_testIsTouches(t *testing.T) {
 }
 func TestGeom_IntersectionMatrixTest_testIsWithin(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_IntersectionMatrixTest_new(jlit_1548)
+		tc := Geom_IntersectionMatrixTest_new(jlit_1803)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestIsWithin()
@@ -186,7 +194,7 @@ func TestGeom_IntersectionMatrixTest_testIsWithin(t *testing.T) {
 }
 func TestGeom_IntersectionMatrixTest_testToString(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_IntersectionMatrixTest_new(jlit_1397)
+		tc := Geom_IntersectionMatrixTest_new(jlit_1648)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestToString()
@@ -194,9 +202,17 @@ func TestGeom_IntersectionMatrixTest_testToString(t *testing.T) {
 }
 func TestGeom_IntersectionMatrixTest_testTranspose(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_IntersectionMatrixTest_new(jlit_1549)
+		tc := Geom_IntersectionMatrixTest_new(jlit_1804)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestTranspose()
+	})
+}
+func TestGeom_IntersectionMatrixTest_testTransposeString(t *testing.T) {
+	junit.Run(t, func() {
+		tc := Geom_IntersectionMatrixTest_new(jlit_1805)
+		tc.SetUp()
+		defer tc.TearDown()
+		tc.TestTransposeString()
 	})
 }

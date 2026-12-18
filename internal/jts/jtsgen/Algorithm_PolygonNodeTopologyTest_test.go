@@ -40,20 +40,20 @@ func Algorithm_PolygonNodeTopologyTest_isInstance(o any) bool {
 	return ok
 }
 func Algorithm_PolygonNodeTopologyTest_isKind(p *Testjts_GeometryTestCase) bool {
-	return p != nil && p.jkind_ >= 207 && p.jkind_ <= 207
+	return p != nil && p.jkind_ >= 215 && p.jkind_ <= 215
 }
 func Algorithm_PolygonNodeTopologyTest_downcast(p *Testjts_GeometryTestCase) *Algorithm_PolygonNodeTopologyTest {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 207 || p.jkind_ > 207 {
+	if p.jkind_ < 215 || p.jkind_ > 215 {
 		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.algorithm.PolygonNodeTopologyTest"))
 	}
 	return (*Algorithm_PolygonNodeTopologyTest)(unsafe.Pointer(p))
 }
 func Algorithm_PolygonNodeTopologyTest_new(name *java.String) *Algorithm_PolygonNodeTopologyTest {
 	this := &Algorithm_PolygonNodeTopologyTest{}
-	this.jkind_ = 207
+	this.jkind_ = 215
 	this.JSetSelf(this)
 	this.Algorithm_PolygonNodeTopologyTest_init(name)
 	return this
@@ -62,25 +62,25 @@ func (this *Algorithm_PolygonNodeTopologyTest) Algorithm_PolygonNodeTopologyTest
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *Algorithm_PolygonNodeTopologyTest) TestNonCrossing() {
-	this.checkCrossing_String_String(jlit_686, jlit_687)
+	this.checkCrossing_String_String(jlit_721, jlit_722)
 }
 func (this *Algorithm_PolygonNodeTopologyTest) TestNonCrossingQuadrant2() {
-	this.checkNonCrossing_String_String(jlit_686, jlit_688)
+	this.checkNonCrossing_String_String(jlit_721, jlit_723)
 }
 func (this *Algorithm_PolygonNodeTopologyTest) TestNonCrossingQuadrant4() {
-	this.checkNonCrossing_String_String(jlit_686, jlit_689)
+	this.checkNonCrossing_String_String(jlit_721, jlit_724)
 }
 func (this *Algorithm_PolygonNodeTopologyTest) TestNonCrossingCollinear() {
-	this.checkNonCrossing_String_String(jlit_690, jlit_691)
+	this.checkNonCrossing_String_String(jlit_725, jlit_726)
 }
 func (this *Algorithm_PolygonNodeTopologyTest) TestNonCrossingBothCollinear() {
-	this.checkNonCrossing_String_String(jlit_690, jlit_690)
+	this.checkNonCrossing_String_String(jlit_725, jlit_725)
 }
 func (this *Algorithm_PolygonNodeTopologyTest) TestInteriorSegment() {
-	this.checkInterior_String_String(jlit_692, jlit_584)
+	this.checkInterior_String_String(jlit_727, jlit_598)
 }
 func (this *Algorithm_PolygonNodeTopologyTest) TestExteriorSegment() {
-	this.checkExterior_String_String(jlit_692, jlit_693)
+	this.checkExterior_String_String(jlit_727, jlit_728)
 }
 func (this *Algorithm_PolygonNodeTopologyTest) checkCrossing_String_String(wktA *java.String, wktB *java.String) {
 	this.checkCrossing_String_String_boolean(wktA, wktB, true)
@@ -112,7 +112,7 @@ func (this *Algorithm_PolygonNodeTopologyTest) readPts_String(wkt *java.String) 
 }
 func TestAlgorithm_PolygonNodeTopologyTest_testExteriorSegment(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_PolygonNodeTopologyTest_new(jlit_694)
+		tc := Algorithm_PolygonNodeTopologyTest_new(jlit_729)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestExteriorSegment()
@@ -120,7 +120,7 @@ func TestAlgorithm_PolygonNodeTopologyTest_testExteriorSegment(t *testing.T) {
 }
 func TestAlgorithm_PolygonNodeTopologyTest_testInteriorSegment(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_PolygonNodeTopologyTest_new(jlit_695)
+		tc := Algorithm_PolygonNodeTopologyTest_new(jlit_730)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestInteriorSegment()
@@ -128,7 +128,7 @@ func TestAlgorithm_PolygonNodeTopologyTest_testInteriorSegment(t *testing.T) {
 }
 func TestAlgorithm_PolygonNodeTopologyTest_testNonCrossing(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_PolygonNodeTopologyTest_new(jlit_696)
+		tc := Algorithm_PolygonNodeTopologyTest_new(jlit_731)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestNonCrossing()
@@ -136,7 +136,7 @@ func TestAlgorithm_PolygonNodeTopologyTest_testNonCrossing(t *testing.T) {
 }
 func TestAlgorithm_PolygonNodeTopologyTest_testNonCrossingBothCollinear(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_PolygonNodeTopologyTest_new(jlit_697)
+		tc := Algorithm_PolygonNodeTopologyTest_new(jlit_732)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestNonCrossingBothCollinear()
@@ -144,7 +144,7 @@ func TestAlgorithm_PolygonNodeTopologyTest_testNonCrossingBothCollinear(t *testi
 }
 func TestAlgorithm_PolygonNodeTopologyTest_testNonCrossingCollinear(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_PolygonNodeTopologyTest_new(jlit_698)
+		tc := Algorithm_PolygonNodeTopologyTest_new(jlit_733)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestNonCrossingCollinear()
@@ -152,7 +152,7 @@ func TestAlgorithm_PolygonNodeTopologyTest_testNonCrossingCollinear(t *testing.T
 }
 func TestAlgorithm_PolygonNodeTopologyTest_testNonCrossingQuadrant2(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_PolygonNodeTopologyTest_new(jlit_699)
+		tc := Algorithm_PolygonNodeTopologyTest_new(jlit_734)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestNonCrossingQuadrant2()
@@ -160,7 +160,7 @@ func TestAlgorithm_PolygonNodeTopologyTest_testNonCrossingQuadrant2(t *testing.T
 }
 func TestAlgorithm_PolygonNodeTopologyTest_testNonCrossingQuadrant4(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_PolygonNodeTopologyTest_new(jlit_700)
+		tc := Algorithm_PolygonNodeTopologyTest_new(jlit_735)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestNonCrossingQuadrant4()

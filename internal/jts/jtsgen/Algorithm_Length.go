@@ -2,10 +2,6 @@
 
 package jtsgen
 
-import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
-)
-
 // org.locationtech.jts.algorithm.Length
 type Algorithm_Length struct {
 	jhash_ int32
@@ -44,19 +40,16 @@ func Algorithm_Length_ofLine(pts Geom_CoordinateSequence) float64 {
 		return float64(0.0)
 	}
 	var len_ float64 = float64(0.0)
-	var p *Geom_Coordinate = pts.CreateCoordinate()
-	pts.GetCoordinate_int_Coordinate(int32(0), p)
-	var x0 float64 = p.x
-	var y0 float64 = p.y
+	var x0 float64 = pts.GetX_int(int32(0))
+	var y0 float64 = pts.GetY_int(int32(0))
 	{
 		var i int32 = int32(1)
 		for ; i < n; i++ {
-			pts.GetCoordinate_int_Coordinate(i, p)
-			var x1 float64 = p.x
-			var y1 float64 = p.y
+			var x1 float64 = pts.GetX_int(i)
+			var y1 float64 = pts.GetY_int(i)
 			var dx float64 = (x1 - x0)
 			var dy float64 = (y1 - y0)
-			len_ = (len_ + java.Math_hypot(dx, dy))
+			len_ = (len_ + Math_MathUtil_hypot(dx, dy))
 			x0 = x1
 			y0 = y1
 		}

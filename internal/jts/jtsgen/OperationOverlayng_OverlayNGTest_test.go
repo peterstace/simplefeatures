@@ -40,20 +40,20 @@ func OperationOverlayng_OverlayNGTest_isInstance(o any) bool {
 	return ok
 }
 func OperationOverlayng_OverlayNGTest_isKind(p *Testjts_GeometryTestCase) bool {
-	return p != nil && p.jkind_ >= 268 && p.jkind_ <= 268
+	return p != nil && p.jkind_ >= 280 && p.jkind_ <= 280
 }
 func OperationOverlayng_OverlayNGTest_downcast(p *Testjts_GeometryTestCase) *OperationOverlayng_OverlayNGTest {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 268 || p.jkind_ > 268 {
+	if p.jkind_ < 280 || p.jkind_ > 280 {
 		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.overlayng.OverlayNGTest"))
 	}
 	return (*OperationOverlayng_OverlayNGTest)(unsafe.Pointer(p))
 }
 func OperationOverlayng_OverlayNGTest_new(name *java.String) *OperationOverlayng_OverlayNGTest {
 	this := &OperationOverlayng_OverlayNGTest{}
-	this.jkind_ = 268
+	this.jkind_ = 280
 	this.JSetSelf(this)
 	this.OperationOverlayng_OverlayNGTest_init(name)
 	return this
@@ -62,355 +62,360 @@ func (this *OperationOverlayng_OverlayNGTest) OperationOverlayng_OverlayNGTest_i
 	this.OperationOverlayng_OverlayNGTestCase.OperationOverlayng_OverlayNGTestCase_init(name)
 }
 func (this *OperationOverlayng_OverlayNGTest) TestAreaLineIntersection() {
-	var a *Geom_Geometry = this.Read_String(jlit_3550)
-	var b *Geom_Geometry = this.Read_String(jlit_3551)
-	var expected *Geom_Geometry = this.Read_String(jlit_3552)
+	var a *Geom_Geometry = this.Read_String(jlit_3934)
+	var b *Geom_Geometry = this.Read_String(jlit_3935)
+	var expected *Geom_Geometry = this.Read_String(jlit_3936)
 	var actual *Geom_Geometry = OperationOverlayng_OverlayNGTestCase_intersection_Geometry_Geometry_double(a, b, float64(int32(1)))
 	this.CheckEqual_Geometry_Geometry(expected, actual)
 }
 func (this *OperationOverlayng_OverlayNGTest) TestAreaLinePointIntersection() {
-	var a *Geom_Geometry = this.Read_String(jlit_3553)
-	var b *Geom_Geometry = this.Read_String(jlit_3554)
-	var expected *Geom_Geometry = this.Read_String(jlit_3555)
+	var a *Geom_Geometry = this.Read_String(jlit_3937)
+	var b *Geom_Geometry = this.Read_String(jlit_3938)
+	var expected *Geom_Geometry = this.Read_String(jlit_3939)
 	var actual *Geom_Geometry = OperationOverlayng_OverlayNGTestCase_intersection_Geometry_Geometry_double(a, b, float64(int32(1)))
 	this.CheckEqual_Geometry_Geometry(expected, actual)
 }
 func (this *OperationOverlayng_OverlayNGTest) TestTriangleFillingHoleUnion() {
-	var a *Geom_Geometry = this.Read_String(jlit_3556)
-	var b *Geom_Geometry = this.Read_String(jlit_3557)
-	var expected *Geom_Geometry = this.Read_String(jlit_3558)
+	var a *Geom_Geometry = this.Read_String(jlit_3940)
+	var b *Geom_Geometry = this.Read_String(jlit_3941)
+	var expected *Geom_Geometry = this.Read_String(jlit_3942)
 	this.CheckEqual_Geometry_Geometry(expected, OperationOverlayng_OverlayNGTestCase_union_Geometry_Geometry_double(a, b, float64(int32(1))))
 }
 func (this *OperationOverlayng_OverlayNGTest) TestTriangleFillingHoleUnionPrec10() {
-	var a *Geom_Geometry = this.Read_String(jlit_3556)
-	var b *Geom_Geometry = this.Read_String(jlit_3557)
-	var expected *Geom_Geometry = this.Read_String(jlit_3559)
+	var a *Geom_Geometry = this.Read_String(jlit_3940)
+	var b *Geom_Geometry = this.Read_String(jlit_3941)
+	var expected *Geom_Geometry = this.Read_String(jlit_3943)
 	this.CheckEqual_Geometry_Geometry(expected, OperationOverlayng_OverlayNGTestCase_union_Geometry_Geometry_double(a, b, float64(int32(10))))
 }
 func (this *OperationOverlayng_OverlayNGTest) TestBoxTriIntersection() {
-	var a *Geom_Geometry = this.Read_String(jlit_3560)
-	var b *Geom_Geometry = this.Read_String(jlit_3366)
-	var expected *Geom_Geometry = this.Read_String(jlit_3561)
+	var a *Geom_Geometry = this.Read_String(jlit_3944)
+	var b *Geom_Geometry = this.Read_String(jlit_3749)
+	var expected *Geom_Geometry = this.Read_String(jlit_3945)
 	var actual *Geom_Geometry = OperationOverlayng_OverlayNGTestCase_intersection_Geometry_Geometry_double(a, b, float64(int32(1)))
 	this.CheckEqual_Geometry_Geometry(expected, actual)
 }
 func (this *OperationOverlayng_OverlayNGTest) TestBoxTriUnion() {
-	var a *Geom_Geometry = this.Read_String(jlit_3560)
-	var b *Geom_Geometry = this.Read_String(jlit_3366)
-	var expected *Geom_Geometry = this.Read_String(jlit_3562)
+	var a *Geom_Geometry = this.Read_String(jlit_3944)
+	var b *Geom_Geometry = this.Read_String(jlit_3749)
+	var expected *Geom_Geometry = this.Read_String(jlit_3946)
 	var actual *Geom_Geometry = OperationOverlayng_OverlayNGTestCase_union_Geometry_Geometry_double(a, b, float64(int32(1)))
 	this.CheckEqual_Geometry_Geometry(expected, actual)
 }
 func (this *OperationOverlayng_OverlayNGTest) Test2spikesIntersection() {
-	var a *Geom_Geometry = this.Read_String(jlit_3563)
-	var b *Geom_Geometry = this.Read_String(jlit_3564)
-	var expected *Geom_Geometry = this.Read_String(jlit_3565)
+	var a *Geom_Geometry = this.Read_String(jlit_3947)
+	var b *Geom_Geometry = this.Read_String(jlit_3948)
+	var expected *Geom_Geometry = this.Read_String(jlit_3949)
 	var actual *Geom_Geometry = OperationOverlayng_OverlayNGTestCase_intersection_Geometry_Geometry_double(a, b, float64(int32(1)))
 	this.CheckEqual_Geometry_Geometry(expected, actual)
 }
 func (this *OperationOverlayng_OverlayNGTest) Test2spikesUnion() {
-	var a *Geom_Geometry = this.Read_String(jlit_3563)
-	var b *Geom_Geometry = this.Read_String(jlit_3564)
-	var expected *Geom_Geometry = this.Read_String(jlit_3566)
+	var a *Geom_Geometry = this.Read_String(jlit_3947)
+	var b *Geom_Geometry = this.Read_String(jlit_3948)
+	var expected *Geom_Geometry = this.Read_String(jlit_3950)
 	var actual *Geom_Geometry = OperationOverlayng_OverlayNGTestCase_union_Geometry_Geometry_double(a, b, float64(int32(1)))
 	this.CheckEqual_Geometry_Geometry(expected, actual)
 }
 func (this *OperationOverlayng_OverlayNGTest) TestTriBoxIntersection() {
-	var a *Geom_Geometry = this.Read_String(jlit_3567)
-	var b *Geom_Geometry = this.Read_String(jlit_3568)
-	var expected *Geom_Geometry = this.Read_String(jlit_3569)
+	var a *Geom_Geometry = this.Read_String(jlit_3951)
+	var b *Geom_Geometry = this.Read_String(jlit_3952)
+	var expected *Geom_Geometry = this.Read_String(jlit_3953)
 	var actual *Geom_Geometry = OperationOverlayng_OverlayNGTestCase_intersection_Geometry_Geometry_double(a, b, float64(int32(1)))
 	this.CheckEqual_Geometry_Geometry(expected, actual)
 }
 func (this *OperationOverlayng_OverlayNGTest) TestNestedShellsIntersection() {
-	var a *Geom_Geometry = this.Read_String(jlit_635)
-	var b *Geom_Geometry = this.Read_String(jlit_3570)
-	var expected *Geom_Geometry = this.Read_String(jlit_3570)
+	var a *Geom_Geometry = this.Read_String(jlit_670)
+	var b *Geom_Geometry = this.Read_String(jlit_3954)
+	var expected *Geom_Geometry = this.Read_String(jlit_3954)
 	var actual *Geom_Geometry = OperationOverlayng_OverlayNGTestCase_intersection_Geometry_Geometry_double(a, b, float64(int32(1)))
 	this.CheckEqual_Geometry_Geometry(expected, actual)
 }
 func (this *OperationOverlayng_OverlayNGTest) TestNestedShellsUnion() {
-	var a *Geom_Geometry = this.Read_String(jlit_635)
-	var b *Geom_Geometry = this.Read_String(jlit_3570)
-	var expected *Geom_Geometry = this.Read_String(jlit_635)
+	var a *Geom_Geometry = this.Read_String(jlit_670)
+	var b *Geom_Geometry = this.Read_String(jlit_3954)
+	var expected *Geom_Geometry = this.Read_String(jlit_670)
 	var actual *Geom_Geometry = OperationOverlayng_OverlayNGTestCase_union_Geometry_Geometry_double(a, b, float64(int32(1)))
 	this.CheckEqual_Geometry_Geometry(expected, actual)
 }
 func (this *OperationOverlayng_OverlayNGTest) TestATouchingNestedPolyUnion() {
-	var a *Geom_Geometry = this.Read_String(jlit_3571)
-	var b *Geom_Geometry = this.Read_String(jlit_3572)
-	var expected *Geom_Geometry = this.Read_String(jlit_3573)
+	var a *Geom_Geometry = this.Read_String(jlit_3955)
+	var b *Geom_Geometry = this.Read_String(jlit_3956)
+	var expected *Geom_Geometry = this.Read_String(jlit_3957)
 	var actual *Geom_Geometry = OperationOverlayng_OverlayNGTestCase_union_Geometry_Geometry_double(a, b, float64(int32(1)))
 	this.CheckEqual_Geometry_Geometry(expected, actual)
 }
 func (this *OperationOverlayng_OverlayNGTest) TestTouchingPolyDifference() {
-	var a *Geom_Geometry = this.Read_String(jlit_3574)
-	var b *Geom_Geometry = this.Read_String(jlit_3575)
-	var expected *Geom_Geometry = this.Read_String(jlit_3576)
+	var a *Geom_Geometry = this.Read_String(jlit_3958)
+	var b *Geom_Geometry = this.Read_String(jlit_3959)
+	var expected *Geom_Geometry = this.Read_String(jlit_3960)
 	var actual *Geom_Geometry = OperationOverlayng_OverlayNGTestCase_difference_Geometry_Geometry_double(a, b, float64(int32(1)))
 	this.CheckEqual_Geometry_Geometry(expected, actual)
 }
 func (this *OperationOverlayng_OverlayNGTest) TestTouchingHoleUnion() {
-	var a *Geom_Geometry = this.Read_String(jlit_3577)
-	var b *Geom_Geometry = this.Read_String(jlit_3578)
-	var expected *Geom_Geometry = this.Read_String(jlit_3579)
+	var a *Geom_Geometry = this.Read_String(jlit_3961)
+	var b *Geom_Geometry = this.Read_String(jlit_3962)
+	var expected *Geom_Geometry = this.Read_String(jlit_3963)
 	var actual *Geom_Geometry = OperationOverlayng_OverlayNGTestCase_union_Geometry_Geometry_double(a, b, float64(int32(1)))
 	this.CheckEqual_Geometry_Geometry(expected, actual)
 }
 func (this *OperationOverlayng_OverlayNGTest) TestTouchingMultiHoleUnion() {
-	var a *Geom_Geometry = this.Read_String(jlit_3580)
-	var b *Geom_Geometry = this.Read_String(jlit_3578)
-	var expected *Geom_Geometry = this.Read_String(jlit_3581)
+	var a *Geom_Geometry = this.Read_String(jlit_3964)
+	var b *Geom_Geometry = this.Read_String(jlit_3962)
+	var expected *Geom_Geometry = this.Read_String(jlit_3965)
 	var actual *Geom_Geometry = OperationOverlayng_OverlayNGTestCase_union_Geometry_Geometry_double(a, b, float64(int32(1)))
 	this.CheckEqual_Geometry_Geometry(expected, actual)
 }
 func (this *OperationOverlayng_OverlayNGTest) TestBoxLineIntersection() {
-	var a *Geom_Geometry = this.Read_String(jlit_635)
-	var b *Geom_Geometry = this.Read_String(jlit_3582)
-	var expected *Geom_Geometry = this.Read_String(jlit_3583)
+	var a *Geom_Geometry = this.Read_String(jlit_670)
+	var b *Geom_Geometry = this.Read_String(jlit_3966)
+	var expected *Geom_Geometry = this.Read_String(jlit_3967)
 	var actual *Geom_Geometry = OperationOverlayng_OverlayNGTestCase_intersection_Geometry_Geometry_double(a, b, float64(int32(1)))
 	this.CheckEqual_Geometry_Geometry(expected, actual)
 }
 func (this *OperationOverlayng_OverlayNGTest) TestBoxLineUnion() {
-	var a *Geom_Geometry = this.Read_String(jlit_635)
-	var b *Geom_Geometry = this.Read_String(jlit_3582)
-	var expected *Geom_Geometry = this.Read_String(jlit_3584)
+	var a *Geom_Geometry = this.Read_String(jlit_670)
+	var b *Geom_Geometry = this.Read_String(jlit_3966)
+	var expected *Geom_Geometry = this.Read_String(jlit_3968)
 	var actual *Geom_Geometry = OperationOverlayng_OverlayNGTestCase_union_Geometry_Geometry_double(a, b, float64(int32(1)))
 	this.CheckEqual_Geometry_Geometry(expected, actual)
 }
 func (this *OperationOverlayng_OverlayNGTest) TestAdjacentBoxesIntersection() {
-	var a *Geom_Geometry = this.Read_String(jlit_635)
-	var b *Geom_Geometry = this.Read_String(jlit_3585)
-	var expected *Geom_Geometry = this.Read_String(jlit_3586)
+	var a *Geom_Geometry = this.Read_String(jlit_670)
+	var b *Geom_Geometry = this.Read_String(jlit_3969)
+	var expected *Geom_Geometry = this.Read_String(jlit_3970)
 	var actual *Geom_Geometry = OperationOverlayng_OverlayNGTestCase_intersection_Geometry_Geometry_double(a, b, float64(int32(1)))
 	this.CheckEqual_Geometry_Geometry(expected, actual)
 }
 func (this *OperationOverlayng_OverlayNGTest) TestAdjacentBoxesUnion() {
-	var a *Geom_Geometry = this.Read_String(jlit_635)
-	var b *Geom_Geometry = this.Read_String(jlit_3585)
-	var expected *Geom_Geometry = this.Read_String(jlit_3587)
+	var a *Geom_Geometry = this.Read_String(jlit_670)
+	var b *Geom_Geometry = this.Read_String(jlit_3969)
+	var expected *Geom_Geometry = this.Read_String(jlit_3971)
 	var actual *Geom_Geometry = OperationOverlayng_OverlayNGTestCase_union_Geometry_Geometry_double(a, b, float64(int32(1)))
 	this.CheckEqual_Geometry_Geometry(expected, actual)
 }
 func (this *OperationOverlayng_OverlayNGTest) TestCollapseBoxGoreIntersection() {
-	var a *Geom_Geometry = this.Read_String(jlit_3588)
-	var b *Geom_Geometry = this.Read_String(jlit_3589)
-	var expected *Geom_Geometry = this.Read_String(jlit_3590)
+	var a *Geom_Geometry = this.Read_String(jlit_3972)
+	var b *Geom_Geometry = this.Read_String(jlit_3973)
+	var expected *Geom_Geometry = this.Read_String(jlit_3974)
 	var actual *Geom_Geometry = OperationOverlayng_OverlayNGTestCase_intersection_Geometry_Geometry_double(a, b, float64(int32(1)))
 	this.CheckEqual_Geometry_Geometry(expected, actual)
 }
 func (this *OperationOverlayng_OverlayNGTest) TestCollapseBoxGoreUnion() {
-	var a *Geom_Geometry = this.Read_String(jlit_3588)
-	var b *Geom_Geometry = this.Read_String(jlit_3589)
-	var expected *Geom_Geometry = this.Read_String(jlit_3591)
+	var a *Geom_Geometry = this.Read_String(jlit_3972)
+	var b *Geom_Geometry = this.Read_String(jlit_3973)
+	var expected *Geom_Geometry = this.Read_String(jlit_3975)
 	var actual *Geom_Geometry = OperationOverlayng_OverlayNGTestCase_union_Geometry_Geometry_double(a, b, float64(int32(1)))
 	this.CheckEqual_Geometry_Geometry(expected, actual)
 }
 func (this *OperationOverlayng_OverlayNGTest) TestSnapBoxGoreIntersection() {
-	var a *Geom_Geometry = this.Read_String(jlit_3588)
-	var b *Geom_Geometry = this.Read_String(jlit_3592)
-	var expected *Geom_Geometry = this.Read_String(jlit_3593)
+	var a *Geom_Geometry = this.Read_String(jlit_3972)
+	var b *Geom_Geometry = this.Read_String(jlit_3976)
+	var expected *Geom_Geometry = this.Read_String(jlit_3977)
 	var actual *Geom_Geometry = OperationOverlayng_OverlayNGTestCase_intersection_Geometry_Geometry_double(a, b, float64(int32(1)))
 	this.CheckEqual_Geometry_Geometry(expected, actual)
 }
 func (this *OperationOverlayng_OverlayNGTest) TestSnapBoxGoreUnion() {
-	var a *Geom_Geometry = this.Read_String(jlit_3588)
-	var b *Geom_Geometry = this.Read_String(jlit_3592)
-	var expected *Geom_Geometry = this.Read_String(jlit_3594)
+	var a *Geom_Geometry = this.Read_String(jlit_3972)
+	var b *Geom_Geometry = this.Read_String(jlit_3976)
+	var expected *Geom_Geometry = this.Read_String(jlit_3978)
 	var actual *Geom_Geometry = OperationOverlayng_OverlayNGTestCase_union_Geometry_Geometry_double(a, b, float64(int32(1)))
 	this.CheckEqual_Geometry_Geometry(expected, actual)
 }
 func (this *OperationOverlayng_OverlayNGTest) TestCollapseTriBoxIntersection() {
-	var a *Geom_Geometry = this.Read_String(jlit_3595)
-	var b *Geom_Geometry = this.Read_String(jlit_3596)
-	var expected *Geom_Geometry = this.Read_String(jlit_3597)
+	var a *Geom_Geometry = this.Read_String(jlit_3979)
+	var b *Geom_Geometry = this.Read_String(jlit_3980)
+	var expected *Geom_Geometry = this.Read_String(jlit_3981)
 	var actual *Geom_Geometry = OperationOverlayng_OverlayNGTestCase_intersection_Geometry_Geometry_double(a, b, float64(int32(1)))
 	this.CheckEqual_Geometry_Geometry(expected, actual)
 }
 func (this *OperationOverlayng_OverlayNGTest) TestCollapseTriBoxUnion() {
-	var a *Geom_Geometry = this.Read_String(jlit_3595)
-	var b *Geom_Geometry = this.Read_String(jlit_3596)
-	var expected *Geom_Geometry = this.Read_String(jlit_3598)
+	var a *Geom_Geometry = this.Read_String(jlit_3979)
+	var b *Geom_Geometry = this.Read_String(jlit_3980)
+	var expected *Geom_Geometry = this.Read_String(jlit_3982)
 	var actual *Geom_Geometry = OperationOverlayng_OverlayNGTestCase_union_Geometry_Geometry_double(a, b, float64(int32(1)))
 	this.CheckEqual_Geometry_Geometry(expected, actual)
 }
 func (this *OperationOverlayng_OverlayNGTest) TestCollapseAIncompleteRingUnion() {
-	var a *Geom_Geometry = this.Read_String(jlit_3599)
-	var b *Geom_Geometry = this.Read_String(jlit_3600)
-	var expected *Geom_Geometry = this.Read_String(jlit_3601)
+	var a *Geom_Geometry = this.Read_String(jlit_3983)
+	var b *Geom_Geometry = this.Read_String(jlit_3984)
+	var expected *Geom_Geometry = this.Read_String(jlit_3985)
 	var actual *Geom_Geometry = OperationOverlayng_OverlayNGTestCase_union_Geometry_Geometry_double(a, b, float64(int32(1)))
 	this.CheckEqual_Geometry_Geometry(expected, actual)
 }
 func (this *OperationOverlayng_OverlayNGTest) TestCollapseResultShouldHavePolygonUnion() {
-	var a *Geom_Geometry = this.Read_String(jlit_3602)
-	var b *Geom_Geometry = this.Read_String(jlit_3603)
-	var expected *Geom_Geometry = this.Read_String(jlit_3604)
+	var a *Geom_Geometry = this.Read_String(jlit_3986)
+	var b *Geom_Geometry = this.Read_String(jlit_3987)
+	var expected *Geom_Geometry = this.Read_String(jlit_3988)
 	var actual *Geom_Geometry = OperationOverlayng_OverlayNGTestCase_union_Geometry_Geometry_double(a, b, float64(int32(1)))
 	this.CheckEqual_Geometry_Geometry(expected, actual)
 }
 func (this *OperationOverlayng_OverlayNGTest) TestCollapseHoleAlongEdgeOfBIntersection() {
-	var a *Geom_Geometry = this.Read_String(jlit_3605)
-	var b *Geom_Geometry = this.Read_String(jlit_3606)
-	var expected *Geom_Geometry = this.Read_String(jlit_3606)
+	var a *Geom_Geometry = this.Read_String(jlit_3989)
+	var b *Geom_Geometry = this.Read_String(jlit_3990)
+	var expected *Geom_Geometry = this.Read_String(jlit_3990)
 	var actual *Geom_Geometry = OperationOverlayng_OverlayNGTestCase_intersection_Geometry_Geometry_double(a, b, float64(int32(1)))
 	this.CheckEqual_Geometry_Geometry(expected, actual)
 }
 func (this *OperationOverlayng_OverlayNGTest) TestCollapseHolesAlongAllEdgesOfBIntersection() {
-	var a *Geom_Geometry = this.Read_String(jlit_3607)
-	var b *Geom_Geometry = this.Read_String(jlit_3608)
-	var expected *Geom_Geometry = this.Read_String(jlit_3608)
+	var a *Geom_Geometry = this.Read_String(jlit_3991)
+	var b *Geom_Geometry = this.Read_String(jlit_3992)
+	var expected *Geom_Geometry = this.Read_String(jlit_3992)
 	var actual *Geom_Geometry = OperationOverlayng_OverlayNGTestCase_intersection_Geometry_Geometry_double(a, b, float64(int32(1)))
 	this.CheckEqual_Geometry_Geometry(expected, actual)
 }
 func (this *OperationOverlayng_OverlayNGTest) TestVerySmallBIntersection() {
-	var a *Geom_Geometry = this.Read_String(jlit_3609)
-	var b *Geom_Geometry = this.Read_String(jlit_3610)
-	var expected *Geom_Geometry = this.Read_String(jlit_534)
+	var a *Geom_Geometry = this.Read_String(jlit_3993)
+	var b *Geom_Geometry = this.Read_String(jlit_3994)
+	var expected *Geom_Geometry = this.Read_String(jlit_548)
 	var actual *Geom_Geometry = OperationOverlayng_OverlayNGTestCase_intersection_Geometry_Geometry_double(a, b, float64(int32(100000000)))
 	this.CheckEqual_Geometry_Geometry(expected, actual)
 }
 func (this *OperationOverlayng_OverlayNGTest) TestEdgeDisappears() {
-	var a *Geom_Geometry = this.Read_String(jlit_2685)
-	var b *Geom_Geometry = this.Read_String(jlit_1038)
-	var expected *Geom_Geometry = this.Read_String(jlit_1038)
+	var a *Geom_Geometry = this.Read_String(jlit_3019)
+	var b *Geom_Geometry = this.Read_String(jlit_896)
+	var expected *Geom_Geometry = this.Read_String(jlit_896)
 	var actual *Geom_Geometry = OperationOverlayng_OverlayNGTestCase_intersection_Geometry_Geometry_double(a, b, float64(int32(1000000)))
 	this.CheckEqual_Geometry_Geometry(expected, actual)
 }
 func (this *OperationOverlayng_OverlayNGTest) TestBcollapseLocateIssue() {
-	var a *Geom_Geometry = this.Read_String(jlit_3611)
-	var b *Geom_Geometry = this.Read_String(jlit_3612)
-	var expected *Geom_Geometry = this.Read_String(jlit_3613)
+	var a *Geom_Geometry = this.Read_String(jlit_3995)
+	var b *Geom_Geometry = this.Read_String(jlit_3996)
+	var expected *Geom_Geometry = this.Read_String(jlit_3997)
 	var actual *Geom_Geometry = OperationOverlayng_OverlayNGTestCase_intersection_Geometry_Geometry_double(a, b, float64(int32(1000)))
 	this.CheckEqual_Geometry_Geometry(expected, actual)
 }
 func (this *OperationOverlayng_OverlayNGTest) TestBcollapseEdgeLabeledInterior() {
-	var a *Geom_Geometry = this.Read_String(jlit_3614)
-	var b *Geom_Geometry = this.Read_String(jlit_3615)
-	var expected *Geom_Geometry = this.Read_String(jlit_3616)
+	var a *Geom_Geometry = this.Read_String(jlit_3998)
+	var b *Geom_Geometry = this.Read_String(jlit_3999)
+	var expected *Geom_Geometry = this.Read_String(jlit_4000)
 	var actual *Geom_Geometry = OperationOverlayng_OverlayNGTestCase_intersection_Geometry_Geometry_double(a, b, float64(int32(600)))
 	this.CheckEqual_Geometry_Geometry(expected, actual)
 }
 func (this *OperationOverlayng_OverlayNGTest) TestBNearVertexSnappingCausesInversion() {
-	var a *Geom_Geometry = this.Read_String(jlit_3617)
-	var b *Geom_Geometry = this.Read_String(jlit_3618)
-	var expected *Geom_Geometry = this.Read_String(jlit_3619)
+	var a *Geom_Geometry = this.Read_String(jlit_4001)
+	var b *Geom_Geometry = this.Read_String(jlit_4002)
+	var expected *Geom_Geometry = this.Read_String(jlit_4003)
 	var actual *Geom_Geometry = OperationOverlayng_OverlayNGTestCase_intersection_Geometry_Geometry_double(a, b, float64(int32(200)))
 	this.CheckEqual_Geometry_Geometry(expected, actual)
 }
 func (this *OperationOverlayng_OverlayNGTest) TestBCollapsedHoleEdgeLabelledExterior() {
-	var a *Geom_Geometry = this.Read_String(jlit_3620)
-	var b *Geom_Geometry = this.Read_String(jlit_3621)
-	var expected *Geom_Geometry = this.Read_String(jlit_3622)
+	var a *Geom_Geometry = this.Read_String(jlit_4004)
+	var b *Geom_Geometry = this.Read_String(jlit_4005)
+	var expected *Geom_Geometry = this.Read_String(jlit_4006)
 	var actual *Geom_Geometry = OperationOverlayng_OverlayNGTestCase_intersection_Geometry_Geometry_double(a, b, float64(int32(100)))
 	this.CheckEqual_Geometry_Geometry(expected, actual)
 }
 func (this *OperationOverlayng_OverlayNGTest) TestLineUnion() {
-	var a *Geom_Geometry = this.Read_String(jlit_470)
-	var b *Geom_Geometry = this.Read_String(jlit_864)
-	var expected *Geom_Geometry = this.Read_String(jlit_3623)
+	var a *Geom_Geometry = this.Read_String(jlit_481)
+	var b *Geom_Geometry = this.Read_String(jlit_1028)
+	var expected *Geom_Geometry = this.Read_String(jlit_4007)
 	var actual *Geom_Geometry = OperationOverlayng_OverlayNGTestCase_union_Geometry_Geometry_double(a, b, float64(int32(1)))
 	this.CheckEqual_Geometry_Geometry(expected, actual)
 }
 func (this *OperationOverlayng_OverlayNGTest) TestLine2Union() {
-	var a *Geom_Geometry = this.Read_String(jlit_3624)
-	var b *Geom_Geometry = this.Read_String(jlit_1262)
-	var expected *Geom_Geometry = this.Read_String(jlit_3625)
+	var a *Geom_Geometry = this.Read_String(jlit_4008)
+	var b *Geom_Geometry = this.Read_String(jlit_1501)
+	var expected *Geom_Geometry = this.Read_String(jlit_4009)
 	var actual *Geom_Geometry = OperationOverlayng_OverlayNGTestCase_union_Geometry_Geometry_double(a, b, float64(int32(1)))
 	this.CheckEqual_Geometry_Geometry(expected, actual)
 }
 func (this *OperationOverlayng_OverlayNGTest) TestLine3Union() {
-	var a *Geom_Geometry = this.Read_String(jlit_3626)
-	var b *Geom_Geometry = this.Read_String(jlit_1263)
-	var expected *Geom_Geometry = this.Read_String(jlit_3627)
+	var a *Geom_Geometry = this.Read_String(jlit_4010)
+	var b *Geom_Geometry = this.Read_String(jlit_1502)
+	var expected *Geom_Geometry = this.Read_String(jlit_4011)
 	var actual *Geom_Geometry = OperationOverlayng_OverlayNGTestCase_union_Geometry_Geometry_double(a, b, float64(int32(1)))
 	this.CheckEqual_Geometry_Geometry(expected, actual)
 }
 func (this *OperationOverlayng_OverlayNGTest) TestLine4Union() {
-	var a *Geom_Geometry = this.Read_String(jlit_3628)
-	var b *Geom_Geometry = this.Read_String(jlit_3629)
-	var expected *Geom_Geometry = this.Read_String(jlit_3630)
+	var a *Geom_Geometry = this.Read_String(jlit_4012)
+	var b *Geom_Geometry = this.Read_String(jlit_4013)
+	var expected *Geom_Geometry = this.Read_String(jlit_4014)
 	var actual *Geom_Geometry = OperationOverlayng_OverlayNGTestCase_union_Geometry_Geometry_double(a, b, float64(int32(1)))
 	this.CheckEqual_Geometry_Geometry(expected, actual)
 }
 func (this *OperationOverlayng_OverlayNGTest) TestLineFigure8Union() {
-	var a *Geom_Geometry = this.Read_String(jlit_3631)
-	var b *Geom_Geometry = this.Read_String(jlit_3632)
-	var expected *Geom_Geometry = this.Read_String(jlit_3633)
+	var a *Geom_Geometry = this.Read_String(jlit_4015)
+	var b *Geom_Geometry = this.Read_String(jlit_4016)
+	var expected *Geom_Geometry = this.Read_String(jlit_4017)
 	var actual *Geom_Geometry = OperationOverlayng_OverlayNGTestCase_union_Geometry_Geometry_double(a, b, float64(int32(1)))
 	this.CheckEqual_Geometry_Geometry(expected, actual)
 }
 func (this *OperationOverlayng_OverlayNGTest) TestLineRingUnion() {
-	var a *Geom_Geometry = this.Read_String(jlit_995)
-	var b *Geom_Geometry = this.Read_String(jlit_3442)
-	var expected *Geom_Geometry = this.Read_String(jlit_3634)
+	var a *Geom_Geometry = this.Read_String(jlit_1224)
+	var b *Geom_Geometry = this.Read_String(jlit_3823)
+	var expected *Geom_Geometry = this.Read_String(jlit_4018)
 	var actual *Geom_Geometry = OperationOverlayng_OverlayNGTestCase_union_Geometry_Geometry_double(a, b, float64(int32(1)))
 	this.CheckEqual_Geometry_Geometry(expected, actual)
 }
 func (this *OperationOverlayng_OverlayNGTest) TestDisjointLinesRoundedIntersection() {
-	var a *Geom_Geometry = this.Read_String(jlit_3635)
-	var b *Geom_Geometry = this.Read_String(jlit_3636)
-	var expected *Geom_Geometry = this.Read_String(jlit_3637)
+	var a *Geom_Geometry = this.Read_String(jlit_4019)
+	var b *Geom_Geometry = this.Read_String(jlit_4020)
+	var expected *Geom_Geometry = this.Read_String(jlit_1825)
 	this.CheckEqual_Geometry_Geometry(expected, OperationOverlayng_OverlayNGTestCase_intersection_Geometry_Geometry_double(a, b, float64(int32(1))))
 }
 func (this *OperationOverlayng_OverlayNGTest) TestPolygonMultiLineUnion() {
-	var a *Geom_Geometry = this.Read_String(jlit_635)
-	var b *Geom_Geometry = this.Read_String(jlit_3638)
-	var expected *Geom_Geometry = this.Read_String(jlit_3639)
+	var a *Geom_Geometry = this.Read_String(jlit_670)
+	var b *Geom_Geometry = this.Read_String(jlit_4021)
+	var expected *Geom_Geometry = this.Read_String(jlit_4022)
 	var actual *Geom_Geometry = OperationOverlayng_OverlayNGTestCase_union_Geometry_Geometry_double(a, b, float64(int32(1)))
 	this.CheckEqual_Geometry_Geometry(expected, actual)
 }
 func (this *OperationOverlayng_OverlayNGTest) TestLinePolygonUnion() {
-	var a *Geom_Geometry = this.Read_String(jlit_3582)
-	var b *Geom_Geometry = this.Read_String(jlit_635)
-	var expected *Geom_Geometry = this.Read_String(jlit_3640)
+	var a *Geom_Geometry = this.Read_String(jlit_3966)
+	var b *Geom_Geometry = this.Read_String(jlit_670)
+	var expected *Geom_Geometry = this.Read_String(jlit_4023)
 	var actual *Geom_Geometry = OperationOverlayng_OverlayNGTestCase_union_Geometry_Geometry_double(a, b, float64(int32(1)))
 	this.CheckEqual_Geometry_Geometry(expected, actual)
 }
 func (this *OperationOverlayng_OverlayNGTest) TestLinePolygonUnionAlongPolyBoundary() {
-	var a *Geom_Geometry = this.Read_String(jlit_3641)
-	var b *Geom_Geometry = this.Read_String(jlit_3642)
-	var expected *Geom_Geometry = this.Read_String(jlit_3643)
+	var a *Geom_Geometry = this.Read_String(jlit_4024)
+	var b *Geom_Geometry = this.Read_String(jlit_4025)
+	var expected *Geom_Geometry = this.Read_String(jlit_4026)
 	var actual *Geom_Geometry = OperationOverlayng_OverlayNGTestCase_union_Geometry_Geometry_double(a, b, float64(int32(1)))
 	this.CheckEqual_Geometry_Geometry(expected, actual)
 }
 func (this *OperationOverlayng_OverlayNGTest) TestLinePolygonIntersectionAlongPolyBoundary() {
-	var a *Geom_Geometry = this.Read_String(jlit_3641)
-	var b *Geom_Geometry = this.Read_String(jlit_3642)
-	var expected *Geom_Geometry = this.Read_String(jlit_3644)
+	var a *Geom_Geometry = this.Read_String(jlit_4024)
+	var b *Geom_Geometry = this.Read_String(jlit_4025)
+	var expected *Geom_Geometry = this.Read_String(jlit_4027)
 	var actual *Geom_Geometry = OperationOverlayng_OverlayNGTestCase_intersection_Geometry_Geometry_double(a, b, float64(int32(1)))
 	this.CheckEqual_Geometry_Geometry(expected, actual)
 }
 func (this *OperationOverlayng_OverlayNGTest) TestPolygonFlatCollapseIntersection() {
-	var a *Geom_Geometry = this.Read_String(jlit_3645)
-	var b *Geom_Geometry = this.Read_String(jlit_3646)
-	var expected *Geom_Geometry = this.Read_String(jlit_3647)
+	var a *Geom_Geometry = this.Read_String(jlit_4028)
+	var b *Geom_Geometry = this.Read_String(jlit_4029)
+	var expected *Geom_Geometry = this.Read_String(jlit_4030)
 	var actual *Geom_Geometry = OperationOverlayng_OverlayNGTestCase_intersection_Geometry_Geometry_double(a, b, float64(int32(1)))
 	this.CheckEqual_Geometry_Geometry(expected, actual)
 }
 func (this *OperationOverlayng_OverlayNGTest) TestPolygonLineIntersectionOrder() {
-	var a *Geom_Geometry = this.Read_String(jlit_3648)
-	var b *Geom_Geometry = this.Read_String(jlit_3649)
-	var expected *Geom_Geometry = this.Read_String(jlit_3650)
+	var a *Geom_Geometry = this.Read_String(jlit_4031)
+	var b *Geom_Geometry = this.Read_String(jlit_4032)
+	var expected *Geom_Geometry = this.Read_String(jlit_4033)
 	var actual *Geom_Geometry = OperationOverlayng_OverlayNGTestCase_intersection_Geometry_Geometry_double(a, b, float64(int32(1)))
 	this.CheckEqualExact_Geometry_Geometry(expected, actual)
 }
 func (this *OperationOverlayng_OverlayNGTest) TestPolygonLineVerticalntersection() {
-	var a *Geom_Geometry = this.Read_String(jlit_3651)
-	var b *Geom_Geometry = this.Read_String(jlit_3652)
-	var expected *Geom_Geometry = this.Read_String(jlit_3652)
+	var a *Geom_Geometry = this.Read_String(jlit_4034)
+	var b *Geom_Geometry = this.Read_String(jlit_4035)
+	var expected *Geom_Geometry = this.Read_String(jlit_4035)
 	var actual *Geom_Geometry = OperationOverlayng_OverlayNGTestCase_intersection_Geometry_Geometry(a, b)
 	this.CheckEqual_Geometry_Geometry(expected, actual)
 }
 func (this *OperationOverlayng_OverlayNGTest) TestPolygonLineHorizontalIntersection() {
-	var a *Geom_Geometry = this.Read_String(jlit_3653)
-	var b *Geom_Geometry = this.Read_String(jlit_3654)
-	var expected *Geom_Geometry = this.Read_String(jlit_3654)
+	var a *Geom_Geometry = this.Read_String(jlit_4036)
+	var b *Geom_Geometry = this.Read_String(jlit_4037)
+	var expected *Geom_Geometry = this.Read_String(jlit_4037)
 	var actual *Geom_Geometry = OperationOverlayng_OverlayNGTestCase_intersection_Geometry_Geometry(a, b)
 	this.CheckEqual_Geometry_Geometry(expected, actual)
 }
+func (this *OperationOverlayng_OverlayNGTest) TestRingsNonRotated() {
+	var a *Geom_Geometry = this.Read_String(jlit_834)
+	var actual *Geom_Geometry = OperationOverlayng_OverlayNGTestCase_intersection_Geometry_Geometry(a, a)
+	this.CheckEqualExact_Geometry_Geometry(a, actual)
+}
 func TestOperationOverlayng_OverlayNGTest_test2spikesIntersection(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_OverlayNGTest_new(jlit_3655)
+		tc := OperationOverlayng_OverlayNGTest_new(jlit_4038)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.Test2spikesIntersection()
@@ -418,7 +423,7 @@ func TestOperationOverlayng_OverlayNGTest_test2spikesIntersection(t *testing.T) 
 }
 func TestOperationOverlayng_OverlayNGTest_test2spikesUnion(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_OverlayNGTest_new(jlit_3656)
+		tc := OperationOverlayng_OverlayNGTest_new(jlit_4039)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.Test2spikesUnion()
@@ -426,7 +431,7 @@ func TestOperationOverlayng_OverlayNGTest_test2spikesUnion(t *testing.T) {
 }
 func TestOperationOverlayng_OverlayNGTest_testATouchingNestedPolyUnion(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_OverlayNGTest_new(jlit_3657)
+		tc := OperationOverlayng_OverlayNGTest_new(jlit_4040)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestATouchingNestedPolyUnion()
@@ -434,7 +439,7 @@ func TestOperationOverlayng_OverlayNGTest_testATouchingNestedPolyUnion(t *testin
 }
 func TestOperationOverlayng_OverlayNGTest_testAdjacentBoxesIntersection(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_OverlayNGTest_new(jlit_3658)
+		tc := OperationOverlayng_OverlayNGTest_new(jlit_4041)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestAdjacentBoxesIntersection()
@@ -442,7 +447,7 @@ func TestOperationOverlayng_OverlayNGTest_testAdjacentBoxesIntersection(t *testi
 }
 func TestOperationOverlayng_OverlayNGTest_testAdjacentBoxesUnion(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_OverlayNGTest_new(jlit_3659)
+		tc := OperationOverlayng_OverlayNGTest_new(jlit_4042)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestAdjacentBoxesUnion()
@@ -450,7 +455,7 @@ func TestOperationOverlayng_OverlayNGTest_testAdjacentBoxesUnion(t *testing.T) {
 }
 func TestOperationOverlayng_OverlayNGTest_testAreaLineIntersection(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_OverlayNGTest_new(jlit_3660)
+		tc := OperationOverlayng_OverlayNGTest_new(jlit_4043)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestAreaLineIntersection()
@@ -458,7 +463,7 @@ func TestOperationOverlayng_OverlayNGTest_testAreaLineIntersection(t *testing.T)
 }
 func TestOperationOverlayng_OverlayNGTest_testAreaLinePointIntersection(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_OverlayNGTest_new(jlit_3661)
+		tc := OperationOverlayng_OverlayNGTest_new(jlit_4044)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestAreaLinePointIntersection()
@@ -466,7 +471,7 @@ func TestOperationOverlayng_OverlayNGTest_testAreaLinePointIntersection(t *testi
 }
 func TestOperationOverlayng_OverlayNGTest_testBCollapsedHoleEdgeLabelledExterior(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_OverlayNGTest_new(jlit_3662)
+		tc := OperationOverlayng_OverlayNGTest_new(jlit_4045)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestBCollapsedHoleEdgeLabelledExterior()
@@ -474,7 +479,7 @@ func TestOperationOverlayng_OverlayNGTest_testBCollapsedHoleEdgeLabelledExterior
 }
 func TestOperationOverlayng_OverlayNGTest_testBNearVertexSnappingCausesInversion(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_OverlayNGTest_new(jlit_3663)
+		tc := OperationOverlayng_OverlayNGTest_new(jlit_4046)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestBNearVertexSnappingCausesInversion()
@@ -482,7 +487,7 @@ func TestOperationOverlayng_OverlayNGTest_testBNearVertexSnappingCausesInversion
 }
 func TestOperationOverlayng_OverlayNGTest_testBcollapseEdgeLabeledInterior(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_OverlayNGTest_new(jlit_3664)
+		tc := OperationOverlayng_OverlayNGTest_new(jlit_4047)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestBcollapseEdgeLabeledInterior()
@@ -490,7 +495,7 @@ func TestOperationOverlayng_OverlayNGTest_testBcollapseEdgeLabeledInterior(t *te
 }
 func TestOperationOverlayng_OverlayNGTest_testBcollapseLocateIssue(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_OverlayNGTest_new(jlit_3665)
+		tc := OperationOverlayng_OverlayNGTest_new(jlit_4048)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestBcollapseLocateIssue()
@@ -498,7 +503,7 @@ func TestOperationOverlayng_OverlayNGTest_testBcollapseLocateIssue(t *testing.T)
 }
 func TestOperationOverlayng_OverlayNGTest_testBoxLineIntersection(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_OverlayNGTest_new(jlit_3666)
+		tc := OperationOverlayng_OverlayNGTest_new(jlit_4049)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestBoxLineIntersection()
@@ -506,7 +511,7 @@ func TestOperationOverlayng_OverlayNGTest_testBoxLineIntersection(t *testing.T) 
 }
 func TestOperationOverlayng_OverlayNGTest_testBoxLineUnion(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_OverlayNGTest_new(jlit_3667)
+		tc := OperationOverlayng_OverlayNGTest_new(jlit_4050)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestBoxLineUnion()
@@ -514,7 +519,7 @@ func TestOperationOverlayng_OverlayNGTest_testBoxLineUnion(t *testing.T) {
 }
 func TestOperationOverlayng_OverlayNGTest_testBoxTriIntersection(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_OverlayNGTest_new(jlit_3668)
+		tc := OperationOverlayng_OverlayNGTest_new(jlit_4051)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestBoxTriIntersection()
@@ -522,7 +527,7 @@ func TestOperationOverlayng_OverlayNGTest_testBoxTriIntersection(t *testing.T) {
 }
 func TestOperationOverlayng_OverlayNGTest_testBoxTriUnion(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_OverlayNGTest_new(jlit_3669)
+		tc := OperationOverlayng_OverlayNGTest_new(jlit_4052)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestBoxTriUnion()
@@ -530,7 +535,7 @@ func TestOperationOverlayng_OverlayNGTest_testBoxTriUnion(t *testing.T) {
 }
 func TestOperationOverlayng_OverlayNGTest_testCollapseAIncompleteRingUnion(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_OverlayNGTest_new(jlit_3670)
+		tc := OperationOverlayng_OverlayNGTest_new(jlit_4053)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestCollapseAIncompleteRingUnion()
@@ -538,7 +543,7 @@ func TestOperationOverlayng_OverlayNGTest_testCollapseAIncompleteRingUnion(t *te
 }
 func TestOperationOverlayng_OverlayNGTest_testCollapseBoxGoreIntersection(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_OverlayNGTest_new(jlit_3671)
+		tc := OperationOverlayng_OverlayNGTest_new(jlit_4054)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestCollapseBoxGoreIntersection()
@@ -546,7 +551,7 @@ func TestOperationOverlayng_OverlayNGTest_testCollapseBoxGoreIntersection(t *tes
 }
 func TestOperationOverlayng_OverlayNGTest_testCollapseBoxGoreUnion(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_OverlayNGTest_new(jlit_3672)
+		tc := OperationOverlayng_OverlayNGTest_new(jlit_4055)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestCollapseBoxGoreUnion()
@@ -554,7 +559,7 @@ func TestOperationOverlayng_OverlayNGTest_testCollapseBoxGoreUnion(t *testing.T)
 }
 func TestOperationOverlayng_OverlayNGTest_testCollapseHoleAlongEdgeOfBIntersection(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_OverlayNGTest_new(jlit_3673)
+		tc := OperationOverlayng_OverlayNGTest_new(jlit_4056)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestCollapseHoleAlongEdgeOfBIntersection()
@@ -562,7 +567,7 @@ func TestOperationOverlayng_OverlayNGTest_testCollapseHoleAlongEdgeOfBIntersecti
 }
 func TestOperationOverlayng_OverlayNGTest_testCollapseHolesAlongAllEdgesOfBIntersection(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_OverlayNGTest_new(jlit_3674)
+		tc := OperationOverlayng_OverlayNGTest_new(jlit_4057)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestCollapseHolesAlongAllEdgesOfBIntersection()
@@ -570,7 +575,7 @@ func TestOperationOverlayng_OverlayNGTest_testCollapseHolesAlongAllEdgesOfBInter
 }
 func TestOperationOverlayng_OverlayNGTest_testCollapseResultShouldHavePolygonUnion(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_OverlayNGTest_new(jlit_3675)
+		tc := OperationOverlayng_OverlayNGTest_new(jlit_4058)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestCollapseResultShouldHavePolygonUnion()
@@ -578,7 +583,7 @@ func TestOperationOverlayng_OverlayNGTest_testCollapseResultShouldHavePolygonUni
 }
 func TestOperationOverlayng_OverlayNGTest_testCollapseTriBoxIntersection(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_OverlayNGTest_new(jlit_3676)
+		tc := OperationOverlayng_OverlayNGTest_new(jlit_4059)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestCollapseTriBoxIntersection()
@@ -586,7 +591,7 @@ func TestOperationOverlayng_OverlayNGTest_testCollapseTriBoxIntersection(t *test
 }
 func TestOperationOverlayng_OverlayNGTest_testCollapseTriBoxUnion(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_OverlayNGTest_new(jlit_3677)
+		tc := OperationOverlayng_OverlayNGTest_new(jlit_4060)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestCollapseTriBoxUnion()
@@ -594,7 +599,7 @@ func TestOperationOverlayng_OverlayNGTest_testCollapseTriBoxUnion(t *testing.T) 
 }
 func TestOperationOverlayng_OverlayNGTest_testDisjointLinesRoundedIntersection(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_OverlayNGTest_new(jlit_3678)
+		tc := OperationOverlayng_OverlayNGTest_new(jlit_4061)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestDisjointLinesRoundedIntersection()
@@ -602,7 +607,7 @@ func TestOperationOverlayng_OverlayNGTest_testDisjointLinesRoundedIntersection(t
 }
 func TestOperationOverlayng_OverlayNGTest_testEdgeDisappears(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_OverlayNGTest_new(jlit_3679)
+		tc := OperationOverlayng_OverlayNGTest_new(jlit_4062)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestEdgeDisappears()
@@ -610,7 +615,7 @@ func TestOperationOverlayng_OverlayNGTest_testEdgeDisappears(t *testing.T) {
 }
 func TestOperationOverlayng_OverlayNGTest_testLine2Union(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_OverlayNGTest_new(jlit_3680)
+		tc := OperationOverlayng_OverlayNGTest_new(jlit_4063)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestLine2Union()
@@ -618,7 +623,7 @@ func TestOperationOverlayng_OverlayNGTest_testLine2Union(t *testing.T) {
 }
 func TestOperationOverlayng_OverlayNGTest_testLine3Union(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_OverlayNGTest_new(jlit_3681)
+		tc := OperationOverlayng_OverlayNGTest_new(jlit_4064)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestLine3Union()
@@ -626,7 +631,7 @@ func TestOperationOverlayng_OverlayNGTest_testLine3Union(t *testing.T) {
 }
 func TestOperationOverlayng_OverlayNGTest_testLine4Union(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_OverlayNGTest_new(jlit_3682)
+		tc := OperationOverlayng_OverlayNGTest_new(jlit_4065)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestLine4Union()
@@ -634,7 +639,7 @@ func TestOperationOverlayng_OverlayNGTest_testLine4Union(t *testing.T) {
 }
 func TestOperationOverlayng_OverlayNGTest_testLineFigure8Union(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_OverlayNGTest_new(jlit_3683)
+		tc := OperationOverlayng_OverlayNGTest_new(jlit_4066)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestLineFigure8Union()
@@ -642,7 +647,7 @@ func TestOperationOverlayng_OverlayNGTest_testLineFigure8Union(t *testing.T) {
 }
 func TestOperationOverlayng_OverlayNGTest_testLinePolygonIntersectionAlongPolyBoundary(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_OverlayNGTest_new(jlit_3684)
+		tc := OperationOverlayng_OverlayNGTest_new(jlit_4067)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestLinePolygonIntersectionAlongPolyBoundary()
@@ -650,7 +655,7 @@ func TestOperationOverlayng_OverlayNGTest_testLinePolygonIntersectionAlongPolyBo
 }
 func TestOperationOverlayng_OverlayNGTest_testLinePolygonUnion(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_OverlayNGTest_new(jlit_3685)
+		tc := OperationOverlayng_OverlayNGTest_new(jlit_4068)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestLinePolygonUnion()
@@ -658,7 +663,7 @@ func TestOperationOverlayng_OverlayNGTest_testLinePolygonUnion(t *testing.T) {
 }
 func TestOperationOverlayng_OverlayNGTest_testLinePolygonUnionAlongPolyBoundary(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_OverlayNGTest_new(jlit_3686)
+		tc := OperationOverlayng_OverlayNGTest_new(jlit_4069)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestLinePolygonUnionAlongPolyBoundary()
@@ -666,7 +671,7 @@ func TestOperationOverlayng_OverlayNGTest_testLinePolygonUnionAlongPolyBoundary(
 }
 func TestOperationOverlayng_OverlayNGTest_testLineRingUnion(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_OverlayNGTest_new(jlit_3687)
+		tc := OperationOverlayng_OverlayNGTest_new(jlit_4070)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestLineRingUnion()
@@ -674,7 +679,7 @@ func TestOperationOverlayng_OverlayNGTest_testLineRingUnion(t *testing.T) {
 }
 func TestOperationOverlayng_OverlayNGTest_testLineUnion(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_OverlayNGTest_new(jlit_3688)
+		tc := OperationOverlayng_OverlayNGTest_new(jlit_4071)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestLineUnion()
@@ -682,7 +687,7 @@ func TestOperationOverlayng_OverlayNGTest_testLineUnion(t *testing.T) {
 }
 func TestOperationOverlayng_OverlayNGTest_testNestedShellsIntersection(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_OverlayNGTest_new(jlit_3689)
+		tc := OperationOverlayng_OverlayNGTest_new(jlit_4072)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestNestedShellsIntersection()
@@ -690,7 +695,7 @@ func TestOperationOverlayng_OverlayNGTest_testNestedShellsIntersection(t *testin
 }
 func TestOperationOverlayng_OverlayNGTest_testNestedShellsUnion(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_OverlayNGTest_new(jlit_3690)
+		tc := OperationOverlayng_OverlayNGTest_new(jlit_4073)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestNestedShellsUnion()
@@ -698,7 +703,7 @@ func TestOperationOverlayng_OverlayNGTest_testNestedShellsUnion(t *testing.T) {
 }
 func TestOperationOverlayng_OverlayNGTest_testPolygonFlatCollapseIntersection(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_OverlayNGTest_new(jlit_3691)
+		tc := OperationOverlayng_OverlayNGTest_new(jlit_4074)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonFlatCollapseIntersection()
@@ -706,7 +711,7 @@ func TestOperationOverlayng_OverlayNGTest_testPolygonFlatCollapseIntersection(t 
 }
 func TestOperationOverlayng_OverlayNGTest_testPolygonLineHorizontalIntersection(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_OverlayNGTest_new(jlit_3692)
+		tc := OperationOverlayng_OverlayNGTest_new(jlit_4075)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonLineHorizontalIntersection()
@@ -714,7 +719,7 @@ func TestOperationOverlayng_OverlayNGTest_testPolygonLineHorizontalIntersection(
 }
 func TestOperationOverlayng_OverlayNGTest_testPolygonLineIntersectionOrder(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_OverlayNGTest_new(jlit_3693)
+		tc := OperationOverlayng_OverlayNGTest_new(jlit_4076)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonLineIntersectionOrder()
@@ -722,7 +727,7 @@ func TestOperationOverlayng_OverlayNGTest_testPolygonLineIntersectionOrder(t *te
 }
 func TestOperationOverlayng_OverlayNGTest_testPolygonLineVerticalntersection(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_OverlayNGTest_new(jlit_3694)
+		tc := OperationOverlayng_OverlayNGTest_new(jlit_4077)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonLineVerticalntersection()
@@ -730,15 +735,23 @@ func TestOperationOverlayng_OverlayNGTest_testPolygonLineVerticalntersection(t *
 }
 func TestOperationOverlayng_OverlayNGTest_testPolygonMultiLineUnion(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_OverlayNGTest_new(jlit_3695)
+		tc := OperationOverlayng_OverlayNGTest_new(jlit_4078)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonMultiLineUnion()
 	})
 }
+func TestOperationOverlayng_OverlayNGTest_testRingsNonRotated(t *testing.T) {
+	junit.Run(t, func() {
+		tc := OperationOverlayng_OverlayNGTest_new(jlit_4079)
+		tc.SetUp_impl()
+		defer tc.TearDown()
+		tc.TestRingsNonRotated()
+	})
+}
 func TestOperationOverlayng_OverlayNGTest_testSnapBoxGoreIntersection(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_OverlayNGTest_new(jlit_3696)
+		tc := OperationOverlayng_OverlayNGTest_new(jlit_4080)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestSnapBoxGoreIntersection()
@@ -746,7 +759,7 @@ func TestOperationOverlayng_OverlayNGTest_testSnapBoxGoreIntersection(t *testing
 }
 func TestOperationOverlayng_OverlayNGTest_testSnapBoxGoreUnion(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_OverlayNGTest_new(jlit_3697)
+		tc := OperationOverlayng_OverlayNGTest_new(jlit_4081)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestSnapBoxGoreUnion()
@@ -754,7 +767,7 @@ func TestOperationOverlayng_OverlayNGTest_testSnapBoxGoreUnion(t *testing.T) {
 }
 func TestOperationOverlayng_OverlayNGTest_testTouchingHoleUnion(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_OverlayNGTest_new(jlit_3698)
+		tc := OperationOverlayng_OverlayNGTest_new(jlit_4082)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestTouchingHoleUnion()
@@ -762,7 +775,7 @@ func TestOperationOverlayng_OverlayNGTest_testTouchingHoleUnion(t *testing.T) {
 }
 func TestOperationOverlayng_OverlayNGTest_testTouchingMultiHoleUnion(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_OverlayNGTest_new(jlit_3699)
+		tc := OperationOverlayng_OverlayNGTest_new(jlit_4083)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestTouchingMultiHoleUnion()
@@ -770,7 +783,7 @@ func TestOperationOverlayng_OverlayNGTest_testTouchingMultiHoleUnion(t *testing.
 }
 func TestOperationOverlayng_OverlayNGTest_testTouchingPolyDifference(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_OverlayNGTest_new(jlit_3700)
+		tc := OperationOverlayng_OverlayNGTest_new(jlit_4084)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestTouchingPolyDifference()
@@ -778,7 +791,7 @@ func TestOperationOverlayng_OverlayNGTest_testTouchingPolyDifference(t *testing.
 }
 func TestOperationOverlayng_OverlayNGTest_testTriBoxIntersection(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_OverlayNGTest_new(jlit_3701)
+		tc := OperationOverlayng_OverlayNGTest_new(jlit_4085)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestTriBoxIntersection()
@@ -786,7 +799,7 @@ func TestOperationOverlayng_OverlayNGTest_testTriBoxIntersection(t *testing.T) {
 }
 func TestOperationOverlayng_OverlayNGTest_testTriangleFillingHoleUnion(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_OverlayNGTest_new(jlit_3702)
+		tc := OperationOverlayng_OverlayNGTest_new(jlit_4086)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestTriangleFillingHoleUnion()
@@ -794,7 +807,7 @@ func TestOperationOverlayng_OverlayNGTest_testTriangleFillingHoleUnion(t *testin
 }
 func TestOperationOverlayng_OverlayNGTest_testTriangleFillingHoleUnionPrec10(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_OverlayNGTest_new(jlit_3703)
+		tc := OperationOverlayng_OverlayNGTest_new(jlit_4087)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestTriangleFillingHoleUnionPrec10()
@@ -802,7 +815,7 @@ func TestOperationOverlayng_OverlayNGTest_testTriangleFillingHoleUnionPrec10(t *
 }
 func TestOperationOverlayng_OverlayNGTest_testVerySmallBIntersection(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_OverlayNGTest_new(jlit_3704)
+		tc := OperationOverlayng_OverlayNGTest_new(jlit_4088)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestVerySmallBIntersection()

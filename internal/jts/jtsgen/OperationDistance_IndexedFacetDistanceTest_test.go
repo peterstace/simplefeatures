@@ -40,20 +40,20 @@ func OperationDistance_IndexedFacetDistanceTest_isInstance(o any) bool {
 	return ok
 }
 func OperationDistance_IndexedFacetDistanceTest_isKind(p *Testjts_GeometryTestCase) bool {
-	return p != nil && p.jkind_ >= 251 && p.jkind_ <= 251
+	return p != nil && p.jkind_ >= 263 && p.jkind_ <= 263
 }
 func OperationDistance_IndexedFacetDistanceTest_downcast(p *Testjts_GeometryTestCase) *OperationDistance_IndexedFacetDistanceTest {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 251 || p.jkind_ > 251 {
+	if p.jkind_ < 263 || p.jkind_ > 263 {
 		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.distance.IndexedFacetDistanceTest"))
 	}
 	return (*OperationDistance_IndexedFacetDistanceTest)(unsafe.Pointer(p))
 }
 func OperationDistance_IndexedFacetDistanceTest_new(name *java.String) *OperationDistance_IndexedFacetDistanceTest {
 	this := &OperationDistance_IndexedFacetDistanceTest{}
-	this.jkind_ = 251
+	this.jkind_ = 263
 	this.JSetSelf(this)
 	this.OperationDistance_IndexedFacetDistanceTest_init(name)
 	return this
@@ -74,7 +74,7 @@ func (this *OperationDistance_IndexedFacetDistanceTest) IsWithinDistance_Geometr
 }
 func TestOperationDistance_IndexedFacetDistanceTest_testClosestPoints1(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationDistance_IndexedFacetDistanceTest_new(jlit_3116)
+		tc := OperationDistance_IndexedFacetDistanceTest_new(jlit_3500)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestClosestPoints1()
@@ -82,7 +82,7 @@ func TestOperationDistance_IndexedFacetDistanceTest_testClosestPoints1(t *testin
 }
 func TestOperationDistance_IndexedFacetDistanceTest_testClosestPoints2(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationDistance_IndexedFacetDistanceTest_new(jlit_3117)
+		tc := OperationDistance_IndexedFacetDistanceTest_new(jlit_3501)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestClosestPoints2()
@@ -90,7 +90,7 @@ func TestOperationDistance_IndexedFacetDistanceTest_testClosestPoints2(t *testin
 }
 func TestOperationDistance_IndexedFacetDistanceTest_testClosestPoints3(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationDistance_IndexedFacetDistanceTest_new(jlit_3118)
+		tc := OperationDistance_IndexedFacetDistanceTest_new(jlit_3502)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestClosestPoints3()
@@ -98,7 +98,7 @@ func TestOperationDistance_IndexedFacetDistanceTest_testClosestPoints3(t *testin
 }
 func TestOperationDistance_IndexedFacetDistanceTest_testClosestPoints4(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationDistance_IndexedFacetDistanceTest_new(jlit_3119)
+		tc := OperationDistance_IndexedFacetDistanceTest_new(jlit_3503)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestClosestPoints4()
@@ -106,7 +106,7 @@ func TestOperationDistance_IndexedFacetDistanceTest_testClosestPoints4(t *testin
 }
 func TestOperationDistance_IndexedFacetDistanceTest_testClosestPoints5(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationDistance_IndexedFacetDistanceTest_new(jlit_3120)
+		tc := OperationDistance_IndexedFacetDistanceTest_new(jlit_3504)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestClosestPoints5()
@@ -114,7 +114,7 @@ func TestOperationDistance_IndexedFacetDistanceTest_testClosestPoints5(t *testin
 }
 func TestOperationDistance_IndexedFacetDistanceTest_testClosestPoints6(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationDistance_IndexedFacetDistanceTest_new(jlit_3121)
+		tc := OperationDistance_IndexedFacetDistanceTest_new(jlit_3505)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestClosestPoints6()
@@ -122,7 +122,7 @@ func TestOperationDistance_IndexedFacetDistanceTest_testClosestPoints6(t *testin
 }
 func TestOperationDistance_IndexedFacetDistanceTest_testClosestPoints7(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationDistance_IndexedFacetDistanceTest_new(jlit_3122)
+		tc := OperationDistance_IndexedFacetDistanceTest_new(jlit_3506)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestClosestPoints7_impl()
@@ -130,7 +130,7 @@ func TestOperationDistance_IndexedFacetDistanceTest_testClosestPoints7(t *testin
 }
 func TestOperationDistance_IndexedFacetDistanceTest_testDisjointCollinearSegments(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationDistance_IndexedFacetDistanceTest_new(jlit_3123)
+		tc := OperationDistance_IndexedFacetDistanceTest_new(jlit_3507)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestDisjointCollinearSegments()
@@ -138,7 +138,7 @@ func TestOperationDistance_IndexedFacetDistanceTest_testDisjointCollinearSegment
 }
 func TestOperationDistance_IndexedFacetDistanceTest_testEmpty(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationDistance_IndexedFacetDistanceTest_new(jlit_557)
+		tc := OperationDistance_IndexedFacetDistanceTest_new(jlit_571)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestEmpty()
@@ -146,7 +146,7 @@ func TestOperationDistance_IndexedFacetDistanceTest_testEmpty(t *testing.T) {
 }
 func TestOperationDistance_IndexedFacetDistanceTest_testLinesIdentical(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationDistance_IndexedFacetDistanceTest_new(jlit_3124)
+		tc := OperationDistance_IndexedFacetDistanceTest_new(jlit_3508)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestLinesIdentical()
@@ -154,7 +154,7 @@ func TestOperationDistance_IndexedFacetDistanceTest_testLinesIdentical(t *testin
 }
 func TestOperationDistance_IndexedFacetDistanceTest_testPolygonsDisjoint(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationDistance_IndexedFacetDistanceTest_new(jlit_3125)
+		tc := OperationDistance_IndexedFacetDistanceTest_new(jlit_3509)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonsDisjoint()
@@ -162,7 +162,7 @@ func TestOperationDistance_IndexedFacetDistanceTest_testPolygonsDisjoint(t *test
 }
 func TestOperationDistance_IndexedFacetDistanceTest_testPolygonsOverlapping(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationDistance_IndexedFacetDistanceTest_new(jlit_3126)
+		tc := OperationDistance_IndexedFacetDistanceTest_new(jlit_3510)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonsOverlapping()

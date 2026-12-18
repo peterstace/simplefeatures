@@ -150,26 +150,26 @@ func OperationOverlayng_Edge_toStringPts(pts []*Geom_Coordinate) *java.String {
 	var dest *Geom_Coordinate = pts[(int32(len(pts)) - int32(1))]
 	var dirPtStr *java.String = func() *java.String {
 		if int32(len(pts)) > int32(2) {
-			return java.Concat(jlit_39, Io_WKTWriter_format_Coordinate(pts[int32(1)]))
+			return java.Concat(jlit_47, Io_WKTWriter_format_Coordinate(pts[int32(1)]))
 		}
-		return jlit_0
+		return jlit_141
 	}()
-	var ptsStr *java.String = java.Concat(Io_WKTWriter_format_Coordinate(orig), dirPtStr, jlit_299, Io_WKTWriter_format_Coordinate(dest))
+	var ptsStr *java.String = java.Concat(Io_WKTWriter_format_Coordinate(orig), dirPtStr, jlit_313, Io_WKTWriter_format_Coordinate(dest))
 	return ptsStr
 }
 func OperationOverlayng_Edge_infoString(index int32, dim int32, isHole bool, depthDelta int32) *java.String {
 	return java.Concat((func() *java.String {
 		if index == int32(0) {
-			return jlit_151
+			return jlit_160
 		}
-		return jlit_300
+		return jlit_314
 	}()), java.StrOfChar(OperationOverlayng_OverlayLabel_dimensionSymbol(dim)), OperationOverlayng_Edge_ringRoleSymbol(dim, isHole), java.Integer_toString_int(depthDelta))
 }
 func OperationOverlayng_Edge_ringRoleSymbol(dim int32, isHole bool) *java.String {
 	if OperationOverlayng_Edge_hasAreaParent(dim) {
-		return java.Concat(jlit_0, java.StrOfChar(OperationOverlayng_OverlayLabel_ringRoleSymbol(isHole)))
+		return java.Concat(jlit_141, java.StrOfChar(OperationOverlayng_OverlayLabel_ringRoleSymbol(isHole)))
 	}
-	return jlit_0
+	return jlit_141
 }
 func OperationOverlayng_Edge_hasAreaParent(dim int32) bool {
 	return ((dim == int32(2)) || (dim == int32(3)))
@@ -186,7 +186,7 @@ func (this *OperationOverlayng_Edge) Size() int32 {
 func (this *OperationOverlayng_Edge) Direction() bool {
 	var pts []*Geom_Coordinate = this.GetCoordinates()
 	if int32(len(pts)) < int32(2) {
-		panic(java.Ref(java.IllegalStateException_new_String(jlit_301)))
+		panic(java.Ref(java.IllegalStateException_new_String(jlit_315)))
 	}
 	var p0 *Geom_Coordinate = pts[int32(0)]
 	var p1 *Geom_Coordinate = pts[int32(1)]
@@ -204,7 +204,7 @@ func (this *OperationOverlayng_Edge) Direction() bool {
 		}
 	}
 	if cmp == int32(0) {
-		panic(java.Ref(java.IllegalStateException_new_String(jlit_302)))
+		panic(java.Ref(java.IllegalStateException_new_String(jlit_316)))
 	}
 	return (cmp == int32(-1))
 }
@@ -263,7 +263,7 @@ func (this *OperationOverlayng_Edge) ToString() *java.String {
 	var ptsStr *java.String = OperationOverlayng_Edge_toStringPts(this.pts)
 	var aInfo *java.String = OperationOverlayng_Edge_infoString(int32(0), this.aDim, this.aIsHole, this.aDepthDelta)
 	var bInfo *java.String = OperationOverlayng_Edge_infoString(int32(1), this.bDim, this.bIsHole, this.bDepthDelta)
-	return java.Concat(jlit_303, ptsStr, jlit_304, aInfo, jlit_119, bInfo)
+	return java.Concat(jlit_317, ptsStr, jlit_318, aInfo, jlit_127, bInfo)
 }
 func (this *OperationOverlayng_Edge) ToLineString() *java.String {
 	return Io_WKTWriter_toLineString_CoordinateArr(this.pts)

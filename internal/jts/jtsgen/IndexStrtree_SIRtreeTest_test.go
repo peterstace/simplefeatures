@@ -47,13 +47,13 @@ func (this *IndexStrtree_SIRtreeTest) IndexStrtree_SIRtreeTest_init(Name_ *java.
 }
 func (this *IndexStrtree_SIRtreeTest) Test() {
 	var t_ *IndexStrtree_SIRtreeTest_TestTree = IndexStrtree_SIRtreeTest_TestTree_new(int32(2))
-	t_.Insert_double_double_Object(float64(int32(2)), float64(int32(6)), java.Ref(jlit_349))
-	t_.Insert_double_double_Object(float64(int32(2)), float64(int32(4)), java.Ref(jlit_350))
-	t_.Insert_double_double_Object(float64(int32(2)), float64(int32(3)), java.Ref(jlit_2018))
-	t_.Insert_double_double_Object(float64(int32(2)), float64(int32(4)), java.Ref(jlit_2019))
-	t_.Insert_double_double_Object(float64(int32(0)), float64(int32(1)), java.Ref(jlit_229))
-	t_.Insert_double_double_Object(float64(int32(2)), float64(int32(4)), java.Ref(jlit_2020))
-	t_.Insert_double_double_Object(float64(int32(5)), float64(int32(6)), java.Ref(jlit_2021))
+	t_.Insert_double_double_Object(float64(int32(2)), float64(int32(6)), java.Ref(jlit_360))
+	t_.Insert_double_double_Object(float64(int32(2)), float64(int32(4)), java.Ref(jlit_361))
+	t_.Insert_double_double_Object(float64(int32(2)), float64(int32(3)), java.Ref(jlit_2305))
+	t_.Insert_double_double_Object(float64(int32(2)), float64(int32(4)), java.Ref(jlit_2306))
+	t_.Insert_double_double_Object(float64(int32(0)), float64(int32(1)), java.Ref(jlit_242))
+	t_.Insert_double_double_Object(float64(int32(2)), float64(int32(4)), java.Ref(jlit_2307))
+	t_.Insert_double_double_Object(float64(int32(5)), float64(int32(6)), java.Ref(jlit_2308))
 	t_.Build()
 	junit.TestCase_assertEquals_int_int(int32(2), t_.GetRoot_impl().GetLevel())
 	junit.TestCase_assertEquals_int_int(int32(4), t_.BoundablesAtLevel_int_impl(int32(0)).Size())
@@ -74,7 +74,7 @@ func (this *IndexStrtree_SIRtreeTest) TestEmptyTree() {
 }
 func TestIndexStrtree_SIRtreeTest_test(t *testing.T) {
 	junit.Run(t, func() {
-		tc := IndexStrtree_SIRtreeTest_new(jlit_2006)
+		tc := IndexStrtree_SIRtreeTest_new(jlit_2293)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.Test()
@@ -82,7 +82,7 @@ func TestIndexStrtree_SIRtreeTest_test(t *testing.T) {
 }
 func TestIndexStrtree_SIRtreeTest_testEmptyTree(t *testing.T) {
 	junit.Run(t, func() {
-		tc := IndexStrtree_SIRtreeTest_new(jlit_2022)
+		tc := IndexStrtree_SIRtreeTest_new(jlit_2309)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestEmptyTree()

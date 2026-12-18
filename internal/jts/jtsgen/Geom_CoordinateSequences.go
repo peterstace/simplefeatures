@@ -171,7 +171,7 @@ func Geom_CoordinateSequences_isEqual(cs1 Geom_CoordinateSequence, cs2 Geom_Coor
 func Geom_CoordinateSequences_toString(cs Geom_CoordinateSequence) *java.String {
 	var size int32 = cs.Size()
 	if size == int32(0) {
-		return jlit_50
+		return jlit_58
 	}
 	var dim int32 = cs.GetDimension()
 	var builder *java.StringBuilder = java.StringBuilder_new()
@@ -186,7 +186,7 @@ func Geom_CoordinateSequences_toString(cs Geom_CoordinateSequence) *java.String 
 				var d int32 = int32(0)
 				for ; d < dim; d++ {
 					if d > int32(0) {
-						builder.Append_String(jlit_51)
+						builder.Append_String(jlit_59)
 					}
 					builder.Append_String(Io_OrdinateFormat_DEFAULT.Format_double(cs.GetOrdinate_int_int(i, d)))
 				}

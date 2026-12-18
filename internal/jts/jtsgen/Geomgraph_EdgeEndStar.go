@@ -32,13 +32,13 @@ func Geomgraph_EdgeEndStar_isInstance(o any) bool {
 	return ok
 }
 func Geomgraph_EdgeEndStar_isKind(p *Geomgraph_EdgeEndStar) bool {
-	return p != nil && p.jkind_ >= 94 && p.jkind_ <= 96
+	return p != nil && p.jkind_ >= 95 && p.jkind_ <= 97
 }
 func Geomgraph_EdgeEndStar_downcast(p *Geomgraph_EdgeEndStar) *Geomgraph_EdgeEndStar {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 94 || p.jkind_ > 96 {
+	if p.jkind_ < 95 || p.jkind_ > 97 {
 		panic(java.ClassCastError(Geomgraph_EdgeEndStar_toAny(p), "org.locationtech.jts.geomgraph.EdgeEndStar"))
 	}
 	return (*Geomgraph_EdgeEndStar)(unsafe.Pointer(p))
@@ -49,9 +49,9 @@ func Geomgraph_EdgeEndStar_toAny(p *Geomgraph_EdgeEndStar) any {
 		return nil
 	}
 	switch p.jkind_ {
-	case 95:
-		return (*Geomgraph_DirectedEdgeStar)(unsafe.Pointer(p))
 	case 96:
+		return (*Geomgraph_DirectedEdgeStar)(unsafe.Pointer(p))
+	case 97:
 		return (*OperationRelate_EdgeEndBundleStar)(unsafe.Pointer(p))
 	}
 	panic("jts: bad kind")
@@ -164,14 +164,14 @@ func (this *Geomgraph_EdgeEndStar) checkAreaLabelsConsistent_int(geomIndex int32
 	var lastEdgeIndex int32 = (edges.Size() - int32(1))
 	var startLabel *Geomgraph_Label = (Geomgraph_EdgeEnd_fromAny(edges.Get_int(lastEdgeIndex))).GetLabel()
 	var startLoc int32 = startLabel.GetLocation_int_int(geomIndex, int32(1))
-	Util_Assert_isTrue_boolean_String((startLoc != int32(-1)), jlit_137)
+	Util_Assert_isTrue_boolean_String((startLoc != int32(-1)), jlit_146)
 	var currLoc int32 = startLoc
 	{
 		var it java.Iterator = this.Iterator()
 		for it.HasNext() {
 			var e *Geomgraph_EdgeEnd = Geomgraph_EdgeEnd_fromAny(it.Next())
 			var label *Geomgraph_Label = e.GetLabel()
-			Util_Assert_isTrue_boolean_String(label.IsArea_int(geomIndex), jlit_138)
+			Util_Assert_isTrue_boolean_String(label.IsArea_int(geomIndex), jlit_147)
 			var leftLoc int32 = label.GetLocation_int_int(geomIndex, int32(1))
 			var rightLoc int32 = label.GetLocation_int_int(geomIndex, int32(2))
 			if leftLoc == rightLoc {
@@ -214,14 +214,14 @@ func (this *Geomgraph_EdgeEndStar) PropagateSideLabels_int(geomIndex int32) {
 				var rightLoc int32 = label.GetLocation_int_int(geomIndex, int32(2))
 				if rightLoc != int32(-1) {
 					if rightLoc != currLoc {
-						panic(java.Ref(Geom_TopologyException_new_String_Coordinate(jlit_139, e.GetCoordinate())))
+						panic(java.Ref(Geom_TopologyException_new_String_Coordinate(jlit_148, e.GetCoordinate())))
 					}
 					if leftLoc == int32(-1) {
-						Util_Assert_shouldNeverReachHere_String(java.Concat(jlit_140, java.StrOfObject(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(e.GetCoordinate())))), jlit_40))
+						Util_Assert_shouldNeverReachHere_String(java.Concat(jlit_149, java.StrOfObject(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(e.GetCoordinate())))), jlit_48))
 					}
 					currLoc = leftLoc
 				} else {
-					Util_Assert_isTrue_boolean_String((label.GetLocation_int_int(geomIndex, int32(1)) == int32(-1)), jlit_141)
+					Util_Assert_isTrue_boolean_String((label.GetLocation_int_int(geomIndex, int32(1)) == int32(-1)), jlit_150)
 					label.SetLocation_int_int_int(geomIndex, int32(2), currLoc)
 					label.SetLocation_int_int_int(geomIndex, int32(1), currLoc)
 				}
@@ -243,7 +243,7 @@ func (this *Geomgraph_EdgeEndStar) FindIndex_EdgeEnd(eSearch *Geomgraph_EdgeEnd)
 	return int32(-1)
 }
 func (this *Geomgraph_EdgeEndStar) Print_PrintStream_impl(out *java.PrintStream) {
-	out.Println_String(java.Concat(jlit_142, java.StrOfObject(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(this.GetCoordinate()))))))
+	out.Println_String(java.Concat(jlit_151, java.StrOfObject(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(this.GetCoordinate()))))))
 	{
 		var it java.Iterator = this.Iterator()
 		for it.HasNext() {
@@ -254,21 +254,21 @@ func (this *Geomgraph_EdgeEndStar) Print_PrintStream_impl(out *java.PrintStream)
 }
 func (this *Geomgraph_EdgeEndStar) ToString() *java.String {
 	var buf *java.StringBuffer = java.StringBuffer_new()
-	buf.Append_String(java.Concat(jlit_142, java.StrOfObject(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(this.GetCoordinate()))))))
-	buf.Append_String(jlit_44)
+	buf.Append_String(java.Concat(jlit_151, java.StrOfObject(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(this.GetCoordinate()))))))
+	buf.Append_String(jlit_52)
 	{
 		var it java.Iterator = this.Iterator()
 		for it.HasNext() {
 			var e *Geomgraph_EdgeEnd = Geomgraph_EdgeEnd_fromAny(it.Next())
 			buf.Append_Object(Geomgraph_EdgeEnd_toAny((*Geomgraph_EdgeEnd)(unsafe.Pointer(e))))
-			buf.Append_String(jlit_44)
+			buf.Append_String(jlit_52)
 		}
 	}
 	return buf.ToString()
 }
 func (this *Geomgraph_EdgeEndStar) ComputeLabelling_GeometryGraphArr(a0 []*Geomgraph_GeometryGraph) {
 	switch this.jkind_ {
-	case 95:
+	case 96:
 		(*Geomgraph_DirectedEdgeStar)(unsafe.Pointer(this)).ComputeLabelling_GeometryGraphArr_impl(a0)
 		return
 	}
@@ -276,10 +276,10 @@ func (this *Geomgraph_EdgeEndStar) ComputeLabelling_GeometryGraphArr(a0 []*Geomg
 }
 func (this *Geomgraph_EdgeEndStar) Insert_EdgeEnd(a0 *Geomgraph_EdgeEnd) {
 	switch this.jkind_ {
-	case 95:
+	case 96:
 		(*Geomgraph_DirectedEdgeStar)(unsafe.Pointer(this)).Insert_EdgeEnd_impl(a0)
 		return
-	case 96:
+	case 97:
 		(*OperationRelate_EdgeEndBundleStar)(unsafe.Pointer(this)).Insert_EdgeEnd_impl(a0)
 		return
 	}
@@ -287,7 +287,7 @@ func (this *Geomgraph_EdgeEndStar) Insert_EdgeEnd(a0 *Geomgraph_EdgeEnd) {
 }
 func (this *Geomgraph_EdgeEndStar) Print_PrintStream(a0 *java.PrintStream) {
 	switch this.jkind_ {
-	case 95:
+	case 96:
 		(*Geomgraph_DirectedEdgeStar)(unsafe.Pointer(this)).Print_PrintStream_impl(a0)
 		return
 	}

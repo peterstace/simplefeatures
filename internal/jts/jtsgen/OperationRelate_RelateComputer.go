@@ -110,28 +110,28 @@ func (this *OperationRelate_RelateComputer) computeProperIntersectionIM_SegmentI
 	var hasProperInterior bool = intersector.HasProperInteriorIntersection()
 	if (dimA == int32(2)) && (dimB == int32(2)) {
 		if hasProper {
-			im.SetAtLeast_String(jlit_334)
+			im.SetAtLeast_String(jlit_348)
 		}
 	} else {
 		if (dimA == int32(2)) && (dimB == int32(1)) {
 			if hasProper {
-				im.SetAtLeast_String(jlit_335)
+				im.SetAtLeast_String(jlit_349)
 			}
 			if hasProperInterior {
-				im.SetAtLeast_String(jlit_336)
+				im.SetAtLeast_String(jlit_350)
 			}
 		} else {
 			if (dimA == int32(1)) && (dimB == int32(2)) {
 				if hasProper {
-					im.SetAtLeast_String(jlit_337)
+					im.SetAtLeast_String(jlit_351)
 				}
 				if hasProperInterior {
-					im.SetAtLeast_String(jlit_338)
+					im.SetAtLeast_String(jlit_352)
 				}
 			} else {
 				if (dimA == int32(1)) && (dimB == int32(1)) {
 					if hasProperInterior {
-						im.SetAtLeast_String(jlit_339)
+						im.SetAtLeast_String(jlit_353)
 					}
 				}
 			}
@@ -258,7 +258,7 @@ func (this *OperationRelate_RelateComputer) labelIsolatedNodes() {
 		for ni.HasNext() {
 			var n *Geomgraph_Node = Geomgraph_Node_fromAny(ni.Next())
 			var label *Geomgraph_Label = n.GetLabel()
-			Util_Assert_isTrue_boolean_String((label.GetGeometryCount() > int32(0)), jlit_340)
+			Util_Assert_isTrue_boolean_String((label.GetGeometryCount() > int32(0)), jlit_354)
 			if n.IsIsolated_impl() {
 				if label.IsNull_int(int32(0)) {
 					this.labelIsolatedNode_Node_int(n, int32(0))

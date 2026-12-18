@@ -53,7 +53,7 @@ func Simplify_VWSimplifier_simplify(geom *Geom_Geometry, distanceTolerance float
 }
 func (this *Simplify_VWSimplifier) SetDistanceTolerance_double(distanceTolerance float64) {
 	if distanceTolerance < float64(0.0) {
-		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_401)))
+		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_30)))
 	}
 	this.distanceTolerance = distanceTolerance
 }
@@ -101,20 +101,20 @@ func Simplify_VWSimplifier_VWTransformer_isInstance(o any) bool {
 	return ok
 }
 func Simplify_VWSimplifier_VWTransformer_isKind(p *GeomUtil_GeometryTransformer) bool {
-	return p != nil && p.jkind_ >= 54 && p.jkind_ <= 54
+	return p != nil && p.jkind_ >= 55 && p.jkind_ <= 55
 }
 func Simplify_VWSimplifier_VWTransformer_downcast(p *GeomUtil_GeometryTransformer) *Simplify_VWSimplifier_VWTransformer {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 54 || p.jkind_ > 54 {
+	if p.jkind_ < 55 || p.jkind_ > 55 {
 		panic(java.ClassCastError(GeomUtil_GeometryTransformer_toAny(p), "org.locationtech.jts.simplify.VWSimplifier$VWTransformer"))
 	}
 	return (*Simplify_VWSimplifier_VWTransformer)(unsafe.Pointer(p))
 }
 func Simplify_VWSimplifier_VWTransformer_new(isEnsureValidTopology bool, distanceTolerance float64) *Simplify_VWSimplifier_VWTransformer {
 	this := &Simplify_VWSimplifier_VWTransformer{}
-	this.jkind_ = 54
+	this.jkind_ = 55
 	this.Simplify_VWSimplifier_VWTransformer_init(isEnsureValidTopology, distanceTolerance)
 	return this
 }

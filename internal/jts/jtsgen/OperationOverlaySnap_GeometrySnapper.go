@@ -162,20 +162,20 @@ func OperationOverlaySnap_SnapTransformer_isInstance(o any) bool {
 	return ok
 }
 func OperationOverlaySnap_SnapTransformer_isKind(p *GeomUtil_GeometryTransformer) bool {
-	return p != nil && p.jkind_ >= 49 && p.jkind_ <= 49
+	return p != nil && p.jkind_ >= 50 && p.jkind_ <= 50
 }
 func OperationOverlaySnap_SnapTransformer_downcast(p *GeomUtil_GeometryTransformer) *OperationOverlaySnap_SnapTransformer {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 49 || p.jkind_ > 49 {
+	if p.jkind_ < 50 || p.jkind_ > 50 {
 		panic(java.ClassCastError(GeomUtil_GeometryTransformer_toAny(p), "org.locationtech.jts.operation.overlay.snap.SnapTransformer"))
 	}
 	return (*OperationOverlaySnap_SnapTransformer)(unsafe.Pointer(p))
 }
 func OperationOverlaySnap_SnapTransformer_new_double_CoordinateArr(snapTolerance float64, snapPts []*Geom_Coordinate) *OperationOverlaySnap_SnapTransformer {
 	this := &OperationOverlaySnap_SnapTransformer{}
-	this.jkind_ = 49
+	this.jkind_ = 50
 	this.OperationOverlaySnap_SnapTransformer_init_double_CoordinateArr(snapTolerance, snapPts)
 	return this
 }
@@ -187,7 +187,7 @@ func (this *OperationOverlaySnap_SnapTransformer) OperationOverlaySnap_SnapTrans
 }
 func OperationOverlaySnap_SnapTransformer_new_double_CoordinateArr_boolean(snapTolerance float64, snapPts []*Geom_Coordinate, isSelfSnap bool) *OperationOverlaySnap_SnapTransformer {
 	this := &OperationOverlaySnap_SnapTransformer{}
-	this.jkind_ = 49
+	this.jkind_ = 50
 	this.OperationOverlaySnap_SnapTransformer_init_double_CoordinateArr_boolean(snapTolerance, snapPts, isSelfSnap)
 	return this
 }

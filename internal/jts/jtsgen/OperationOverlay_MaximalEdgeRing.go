@@ -39,20 +39,20 @@ func OperationOverlay_MaximalEdgeRing_isInstance(o any) bool {
 	return ok
 }
 func OperationOverlay_MaximalEdgeRing_isKind(p *Geomgraph_EdgeRing) bool {
-	return p != nil && p.jkind_ >= 98 && p.jkind_ <= 98
+	return p != nil && p.jkind_ >= 101 && p.jkind_ <= 101
 }
 func OperationOverlay_MaximalEdgeRing_downcast(p *Geomgraph_EdgeRing) *OperationOverlay_MaximalEdgeRing {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 98 || p.jkind_ > 98 {
+	if p.jkind_ < 101 || p.jkind_ > 101 {
 		panic(java.ClassCastError(Geomgraph_EdgeRing_toAny(p), "org.locationtech.jts.operation.overlay.MaximalEdgeRing"))
 	}
 	return (*OperationOverlay_MaximalEdgeRing)(unsafe.Pointer(p))
 }
 func OperationOverlay_MaximalEdgeRing_new(start *Geomgraph_DirectedEdge, geometryFactory *Geom_GeometryFactory) *OperationOverlay_MaximalEdgeRing {
 	this := &OperationOverlay_MaximalEdgeRing{}
-	this.jkind_ = 98
+	this.jkind_ = 101
 	this.OperationOverlay_MaximalEdgeRing_init(start, geometryFactory)
 	return this
 }

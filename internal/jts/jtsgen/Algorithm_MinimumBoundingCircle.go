@@ -3,7 +3,6 @@
 package jtsgen
 
 import (
-	"github.com/peterstace/simplefeatures/internal/jts/java"
 	"unsafe"
 )
 
@@ -92,7 +91,7 @@ func Algorithm_MinimumBoundingCircle_pointWitMinAngleWithX(pts []*Geom_Coordinat
 			if dy < float64(int32(0)) {
 				dy = (-(dy))
 			}
-			var len_ float64 = java.Math_hypot(dx, dy)
+			var len_ float64 = Math_MathUtil_hypot(dx, dy)
 			var sin float64 = (dy / len_)
 			if sin < minSin {
 				minSin = sin

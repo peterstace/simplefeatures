@@ -116,7 +116,7 @@ func (this *Math_Vector3D) Normalize() *Math_Vector3D {
 	return Math_Vector3D_create_double_double_double(float64(0.0), float64(0.0), float64(0.0))
 }
 func (this *Math_Vector3D) ToString() *java.String {
-	return java.Concat(jlit_157, java.StrOfDouble(this.x), jlit_39, java.StrOfDouble(this.y), jlit_39, java.StrOfDouble(this.z), jlit_58)
+	return java.Concat(jlit_166, java.StrOfDouble(this.x), jlit_47, java.StrOfDouble(this.y), jlit_47, java.StrOfDouble(this.z), jlit_66)
 }
 func (this *Math_Vector3D) Equals_Object(o any) bool {
 	if !(Math_Vector3D_isInstance(o)) {

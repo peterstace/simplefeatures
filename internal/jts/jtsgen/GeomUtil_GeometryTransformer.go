@@ -47,13 +47,13 @@ func GeomUtil_GeometryTransformer_isInstance(o any) bool {
 	return ok
 }
 func GeomUtil_GeometryTransformer_isKind(p *GeomUtil_GeometryTransformer) bool {
-	return p != nil && p.jkind_ >= 47 && p.jkind_ <= 54
+	return p != nil && p.jkind_ >= 48 && p.jkind_ <= 55
 }
 func GeomUtil_GeometryTransformer_downcast(p *GeomUtil_GeometryTransformer) *GeomUtil_GeometryTransformer {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 47 || p.jkind_ > 54 {
+	if p.jkind_ < 48 || p.jkind_ > 55 {
 		panic(java.ClassCastError(GeomUtil_GeometryTransformer_toAny(p), "org.locationtech.jts.geom.util.GeometryTransformer"))
 	}
 	return (*GeomUtil_GeometryTransformer)(unsafe.Pointer(p))
@@ -66,28 +66,28 @@ func GeomUtil_GeometryTransformer_toAny(p *GeomUtil_GeometryTransformer) any {
 		return nil
 	}
 	switch p.jkind_ {
-	case 47:
-		return (*GeomUtil_GeometryTransformer)(unsafe.Pointer(p))
 	case 48:
-		return (*Densify_Densifier_DensifyTransformer)(unsafe.Pointer(p))
+		return (*GeomUtil_GeometryTransformer)(unsafe.Pointer(p))
 	case 49:
-		return (*OperationOverlaySnap_SnapTransformer)(unsafe.Pointer(p))
+		return (*Densify_Densifier_DensifyTransformer)(unsafe.Pointer(p))
 	case 50:
-		return (*Precision_PointwisePrecisionReducerTransformer)(unsafe.Pointer(p))
+		return (*OperationOverlaySnap_SnapTransformer)(unsafe.Pointer(p))
 	case 51:
-		return (*Precision_PrecisionReducerTransformer)(unsafe.Pointer(p))
+		return (*Precision_PointwisePrecisionReducerTransformer)(unsafe.Pointer(p))
 	case 52:
-		return (*Simplify_DouglasPeuckerSimplifier_DPTransformer)(unsafe.Pointer(p))
+		return (*Precision_PrecisionReducerTransformer)(unsafe.Pointer(p))
 	case 53:
-		return (*Simplify_TopologyPreservingSimplifier_LineStringTransformer)(unsafe.Pointer(p))
+		return (*Simplify_DouglasPeuckerSimplifier_DPTransformer)(unsafe.Pointer(p))
 	case 54:
+		return (*Simplify_TopologyPreservingSimplifier_LineStringTransformer)(unsafe.Pointer(p))
+	case 55:
 		return (*Simplify_VWSimplifier_VWTransformer)(unsafe.Pointer(p))
 	}
 	panic("jts: bad kind")
 }
 func GeomUtil_GeometryTransformer_new() *GeomUtil_GeometryTransformer {
 	this := &GeomUtil_GeometryTransformer{}
-	this.jkind_ = 47
+	this.jkind_ = 48
 	this.GeomUtil_GeometryTransformer_init()
 	return this
 }
@@ -129,7 +129,7 @@ func (this *GeomUtil_GeometryTransformer) Transform_Geometry(inputGeom *Geom_Geo
 	if Geom_GeometryCollection_isKind((*Geom_Geometry)(unsafe.Pointer(inputGeom))) {
 		return this.TransformGeometryCollection_GeometryCollection_Geometry(Geom_GeometryCollection_downcast((*Geom_Geometry)(unsafe.Pointer(inputGeom))), nil)
 	}
-	panic(java.Ref(java.IllegalArgumentException_new_String(java.Concat(jlit_115, java.ObjectImpl_GetClass(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(inputGeom)))).GetName()))))
+	panic(java.Ref(java.IllegalArgumentException_new_String(java.Concat(jlit_123, java.ObjectImpl_GetClass(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(inputGeom)))).GetName()))))
 }
 func (this *GeomUtil_GeometryTransformer) CreateCoordinateSequence_CoordinateArr(coords []*Geom_Coordinate) Geom_CoordinateSequence {
 	return this.factory.GetCoordinateSequenceFactory().Create_CoordinateArr(coords)
@@ -275,54 +275,54 @@ func (this *GeomUtil_GeometryTransformer) TransformGeometryCollection_GeometryCo
 }
 func (this *GeomUtil_GeometryTransformer) TransformCoordinates_CoordinateSequence_Geometry(a0 Geom_CoordinateSequence, a1 *Geom_Geometry) Geom_CoordinateSequence {
 	switch this.jkind_ {
-	case 48:
-		return (*Densify_Densifier_DensifyTransformer)(unsafe.Pointer(this)).TransformCoordinates_CoordinateSequence_Geometry_impl(a0, a1)
 	case 49:
-		return (*OperationOverlaySnap_SnapTransformer)(unsafe.Pointer(this)).TransformCoordinates_CoordinateSequence_Geometry_impl(a0, a1)
+		return (*Densify_Densifier_DensifyTransformer)(unsafe.Pointer(this)).TransformCoordinates_CoordinateSequence_Geometry_impl(a0, a1)
 	case 50:
-		return (*Precision_PointwisePrecisionReducerTransformer)(unsafe.Pointer(this)).TransformCoordinates_CoordinateSequence_Geometry_impl(a0, a1)
+		return (*OperationOverlaySnap_SnapTransformer)(unsafe.Pointer(this)).TransformCoordinates_CoordinateSequence_Geometry_impl(a0, a1)
 	case 51:
-		return (*Precision_PrecisionReducerTransformer)(unsafe.Pointer(this)).TransformCoordinates_CoordinateSequence_Geometry_impl(a0, a1)
+		return (*Precision_PointwisePrecisionReducerTransformer)(unsafe.Pointer(this)).TransformCoordinates_CoordinateSequence_Geometry_impl(a0, a1)
 	case 52:
-		return (*Simplify_DouglasPeuckerSimplifier_DPTransformer)(unsafe.Pointer(this)).TransformCoordinates_CoordinateSequence_Geometry_impl(a0, a1)
+		return (*Precision_PrecisionReducerTransformer)(unsafe.Pointer(this)).TransformCoordinates_CoordinateSequence_Geometry_impl(a0, a1)
 	case 53:
-		return (*Simplify_TopologyPreservingSimplifier_LineStringTransformer)(unsafe.Pointer(this)).TransformCoordinates_CoordinateSequence_Geometry_impl(a0, a1)
+		return (*Simplify_DouglasPeuckerSimplifier_DPTransformer)(unsafe.Pointer(this)).TransformCoordinates_CoordinateSequence_Geometry_impl(a0, a1)
 	case 54:
+		return (*Simplify_TopologyPreservingSimplifier_LineStringTransformer)(unsafe.Pointer(this)).TransformCoordinates_CoordinateSequence_Geometry_impl(a0, a1)
+	case 55:
 		return (*Simplify_VWSimplifier_VWTransformer)(unsafe.Pointer(this)).TransformCoordinates_CoordinateSequence_Geometry_impl(a0, a1)
 	}
 	return this.TransformCoordinates_CoordinateSequence_Geometry_impl(a0, a1)
 }
 func (this *GeomUtil_GeometryTransformer) TransformLinearRing_LinearRing_Geometry(a0 *Geom_LinearRing, a1 *Geom_Geometry) *Geom_Geometry {
 	switch this.jkind_ {
-	case 52:
+	case 53:
 		return (*Simplify_DouglasPeuckerSimplifier_DPTransformer)(unsafe.Pointer(this)).TransformLinearRing_LinearRing_Geometry_impl(a0, a1)
-	case 54:
+	case 55:
 		return (*Simplify_VWSimplifier_VWTransformer)(unsafe.Pointer(this)).TransformLinearRing_LinearRing_Geometry_impl(a0, a1)
 	}
 	return this.TransformLinearRing_LinearRing_Geometry_impl(a0, a1)
 }
 func (this *GeomUtil_GeometryTransformer) TransformMultiPolygon_MultiPolygon_Geometry(a0 *Geom_MultiPolygon, a1 *Geom_Geometry) *Geom_Geometry {
 	switch this.jkind_ {
-	case 48:
+	case 49:
 		return (*Densify_Densifier_DensifyTransformer)(unsafe.Pointer(this)).TransformMultiPolygon_MultiPolygon_Geometry_impl(a0, a1)
-	case 51:
-		return (*Precision_PrecisionReducerTransformer)(unsafe.Pointer(this)).TransformMultiPolygon_MultiPolygon_Geometry_impl(a0, a1)
 	case 52:
+		return (*Precision_PrecisionReducerTransformer)(unsafe.Pointer(this)).TransformMultiPolygon_MultiPolygon_Geometry_impl(a0, a1)
+	case 53:
 		return (*Simplify_DouglasPeuckerSimplifier_DPTransformer)(unsafe.Pointer(this)).TransformMultiPolygon_MultiPolygon_Geometry_impl(a0, a1)
-	case 54:
+	case 55:
 		return (*Simplify_VWSimplifier_VWTransformer)(unsafe.Pointer(this)).TransformMultiPolygon_MultiPolygon_Geometry_impl(a0, a1)
 	}
 	return this.TransformMultiPolygon_MultiPolygon_Geometry_impl(a0, a1)
 }
 func (this *GeomUtil_GeometryTransformer) TransformPolygon_Polygon_Geometry(a0 *Geom_Polygon, a1 *Geom_Geometry) *Geom_Geometry {
 	switch this.jkind_ {
-	case 48:
+	case 49:
 		return (*Densify_Densifier_DensifyTransformer)(unsafe.Pointer(this)).TransformPolygon_Polygon_Geometry_impl(a0, a1)
-	case 51:
-		return (*Precision_PrecisionReducerTransformer)(unsafe.Pointer(this)).TransformPolygon_Polygon_Geometry_impl(a0, a1)
 	case 52:
+		return (*Precision_PrecisionReducerTransformer)(unsafe.Pointer(this)).TransformPolygon_Polygon_Geometry_impl(a0, a1)
+	case 53:
 		return (*Simplify_DouglasPeuckerSimplifier_DPTransformer)(unsafe.Pointer(this)).TransformPolygon_Polygon_Geometry_impl(a0, a1)
-	case 54:
+	case 55:
 		return (*Simplify_VWSimplifier_VWTransformer)(unsafe.Pointer(this)).TransformPolygon_Polygon_Geometry_impl(a0, a1)
 	}
 	return this.TransformPolygon_Polygon_Geometry_impl(a0, a1)

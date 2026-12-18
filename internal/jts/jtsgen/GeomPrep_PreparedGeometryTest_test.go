@@ -40,20 +40,20 @@ func GeomPrep_PreparedGeometryTest_isInstance(o any) bool {
 	return ok
 }
 func GeomPrep_PreparedGeometryTest_isKind(p *Testjts_GeometryTestCase) bool {
-	return p != nil && p.jkind_ >= 218 && p.jkind_ <= 218
+	return p != nil && p.jkind_ >= 227 && p.jkind_ <= 227
 }
 func GeomPrep_PreparedGeometryTest_downcast(p *Testjts_GeometryTestCase) *GeomPrep_PreparedGeometryTest {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 218 || p.jkind_ > 218 {
+	if p.jkind_ < 227 || p.jkind_ > 227 {
 		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.geom.prep.PreparedGeometryTest"))
 	}
 	return (*GeomPrep_PreparedGeometryTest)(unsafe.Pointer(p))
 }
 func GeomPrep_PreparedGeometryTest_new(name *java.String) *GeomPrep_PreparedGeometryTest {
 	this := &GeomPrep_PreparedGeometryTest{}
-	this.jkind_ = 218
+	this.jkind_ = 227
 	this.JSetSelf(this)
 	this.GeomPrep_PreparedGeometryTest_init(name)
 	return this
@@ -62,8 +62,8 @@ func (this *GeomPrep_PreparedGeometryTest) GeomPrep_PreparedGeometryTest_init(na
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *GeomPrep_PreparedGeometryTest) TestEmptyElement() {
-	var geomA *Geom_Geometry = this.Read_String(jlit_1220)
-	var geomB *Geom_Geometry = this.Read_String(jlit_1782)
+	var geomA *Geom_Geometry = this.Read_String(jlit_1456)
+	var geomB *Geom_Geometry = this.Read_String(jlit_2062)
 	var prepA GeomPrep_PreparedGeometry = GeomPrep_PreparedGeometryFactory_prepare(geomA)
 	junit.TestCase_assertTrue_boolean(prepA.Covers_Geometry(geomB))
 	junit.TestCase_assertTrue_boolean(prepA.Contains_Geometry(geomB))
@@ -71,7 +71,7 @@ func (this *GeomPrep_PreparedGeometryTest) TestEmptyElement() {
 }
 func TestGeomPrep_PreparedGeometryTest_testEmptyElement(t *testing.T) {
 	junit.Run(t, func() {
-		tc := GeomPrep_PreparedGeometryTest_new(jlit_1783)
+		tc := GeomPrep_PreparedGeometryTest_new(jlit_2063)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestEmptyElement()

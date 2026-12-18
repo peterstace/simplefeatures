@@ -50,11 +50,11 @@ func (this *Geom_RectanglePredicateTest) Geom_RectanglePredicateTest_init(name *
 	this.TestCase.TestCase_init_String(name)
 }
 func (this *Geom_RectanglePredicateTest) TestShortAngleOnBoundary() {
-	var onBoundary []*java.String = []*java.String{jlit_1717, jlit_1718}
+	var onBoundary []*java.String = []*java.String{jlit_1995, jlit_1996}
 	this.runRectanglePred_StringArr(onBoundary)
 }
 func (this *Geom_RectanglePredicateTest) TestAngleOnBoundary() {
-	var onBoundary []*java.String = []*java.String{jlit_1717, jlit_1719}
+	var onBoundary []*java.String = []*java.String{jlit_1995, jlit_1997}
 	this.runRectanglePred_StringArr(onBoundary)
 }
 func (this *Geom_RectanglePredicateTest) runRectanglePred_StringArr(wkt []*java.String) {
@@ -76,7 +76,7 @@ func (this *Geom_RectanglePredicateTest) runRectanglePred_Geometry_Geometry(rect
 }
 func TestGeom_RectanglePredicateTest_testAngleOnBoundary(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_RectanglePredicateTest_new(jlit_1720)
+		tc := Geom_RectanglePredicateTest_new(jlit_1998)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestAngleOnBoundary()
@@ -84,7 +84,7 @@ func TestGeom_RectanglePredicateTest_testAngleOnBoundary(t *testing.T) {
 }
 func TestGeom_RectanglePredicateTest_testShortAngleOnBoundary(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_RectanglePredicateTest_new(jlit_1721)
+		tc := Geom_RectanglePredicateTest_new(jlit_1999)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestShortAngleOnBoundary()

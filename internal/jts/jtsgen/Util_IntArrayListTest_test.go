@@ -90,7 +90,7 @@ func (this *Util_IntArrayListTest) TestAddAll() {
 }
 func TestUtil_IntArrayListTest_testAddAll(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Util_IntArrayListTest_new(jlit_4850)
+		tc := Util_IntArrayListTest_new(jlit_5300)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestAddAll()
@@ -98,7 +98,7 @@ func TestUtil_IntArrayListTest_testAddAll(t *testing.T) {
 }
 func TestUtil_IntArrayListTest_testAddFew(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Util_IntArrayListTest_new(jlit_4851)
+		tc := Util_IntArrayListTest_new(jlit_5301)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestAddFew()
@@ -106,7 +106,7 @@ func TestUtil_IntArrayListTest_testAddFew(t *testing.T) {
 }
 func TestUtil_IntArrayListTest_testAddMany(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Util_IntArrayListTest_new(jlit_4852)
+		tc := Util_IntArrayListTest_new(jlit_5302)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestAddMany()
@@ -114,7 +114,7 @@ func TestUtil_IntArrayListTest_testAddMany(t *testing.T) {
 }
 func TestUtil_IntArrayListTest_testEmpty(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Util_IntArrayListTest_new(jlit_557)
+		tc := Util_IntArrayListTest_new(jlit_571)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestEmpty()

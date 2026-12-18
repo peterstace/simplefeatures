@@ -204,6 +204,15 @@ func TestLayout(t *testing.T) {
 	if unsafe.Offsetof(NodingSnapround_MCIndexPointSnapper_HotPixelSnapAction{}.IndexChain_MonotoneChainSelectAction) != 0 {
 		t.Error("NodingSnapround_MCIndexPointSnapper_HotPixelSnapAction")
 	}
+	if unsafe.Offsetof(OperationBuffer_BufferNodeFactory{}.Geomgraph_NodeFactory) != 0 {
+		t.Error("OperationBuffer_BufferNodeFactory")
+	}
+	if unsafe.Offsetof(OperationBuffer_MaximalEdgeRing{}.Geomgraph_EdgeRing) != 0 {
+		t.Error("OperationBuffer_MaximalEdgeRing")
+	}
+	if unsafe.Offsetof(OperationBuffer_MinimalEdgeRing{}.Geomgraph_EdgeRing) != 0 {
+		t.Error("OperationBuffer_MinimalEdgeRing")
+	}
 	if unsafe.Offsetof(OperationBuffer_OffsetCurve_MatchCurveSegmentAction{}.IndexChain_MonotoneChainSelectAction) != 0 {
 		t.Error("OperationBuffer_OffsetCurve_MatchCurveSegmentAction")
 	}
@@ -417,6 +426,9 @@ func TestLayout(t *testing.T) {
 	if unsafe.Offsetof(Algorithm_MinimumBoundingCircleTest{}.Testjts_GeometryTestCase) != 0 {
 		t.Error("Algorithm_MinimumBoundingCircleTest")
 	}
+	if unsafe.Offsetof(Algorithm_MinimumBoundingTriangleTest{}.Testjts_GeometryTestCase) != 0 {
+		t.Error("Algorithm_MinimumBoundingTriangleTest")
+	}
 	if unsafe.Offsetof(Algorithm_MinimumDiameterTest{}.TestCase) != 0 {
 		t.Error("Algorithm_MinimumDiameterTest")
 	}
@@ -471,8 +483,14 @@ func TestLayout(t *testing.T) {
 	if unsafe.Offsetof(AlgorithmConstruct_LargestEmptyCircleTest{}.Testjts_GeometryTestCase) != 0 {
 		t.Error("AlgorithmConstruct_LargestEmptyCircleTest")
 	}
+	if unsafe.Offsetof(AlgorithmConstruct_MaxInscribedCircleRadiusWithinTest{}.Testjts_GeometryTestCase) != 0 {
+		t.Error("AlgorithmConstruct_MaxInscribedCircleRadiusWithinTest")
+	}
 	if unsafe.Offsetof(AlgorithmConstruct_MaximumInscribedCircleTest{}.Testjts_GeometryTestCase) != 0 {
 		t.Error("AlgorithmConstruct_MaximumInscribedCircleTest")
+	}
+	if unsafe.Offsetof(AlgorithmDistance_DirectedHausdorffDistanceTest{}.Testjts_GeometryTestCase) != 0 {
+		t.Error("AlgorithmDistance_DirectedHausdorffDistanceTest")
 	}
 	if unsafe.Offsetof(AlgorithmDistance_DiscreteFrechetDistanceDiagonalTest{}.TestCase) != 0 {
 		t.Error("AlgorithmDistance_DiscreteFrechetDistanceDiagonalTest")
@@ -480,7 +498,7 @@ func TestLayout(t *testing.T) {
 	if unsafe.Offsetof(AlgorithmDistance_DiscreteFrechetDistanceTest{}.Testjts_GeometryTestCase) != 0 {
 		t.Error("AlgorithmDistance_DiscreteFrechetDistanceTest")
 	}
-	if unsafe.Offsetof(AlgorithmDistance_DiscreteHausdorffDistanceTest{}.TestCase) != 0 {
+	if unsafe.Offsetof(AlgorithmDistance_DiscreteHausdorffDistanceTest{}.Testjts_GeometryTestCase) != 0 {
 		t.Error("AlgorithmDistance_DiscreteHausdorffDistanceTest")
 	}
 	if unsafe.Offsetof(AlgorithmDistance_MatrixStorageTest{}.TestCase) != 0 {
@@ -503,6 +521,9 @@ func TestLayout(t *testing.T) {
 	}
 	if unsafe.Offsetof(AlgorithmMatch_HausdorffSimilarityMeasureTest{}.Testjts_GeometryTestCase) != 0 {
 		t.Error("AlgorithmMatch_HausdorffSimilarityMeasureTest")
+	}
+	if unsafe.Offsetof(Coverage_CoverageCleanerTest{}.Testjts_GeometryTestCase) != 0 {
+		t.Error("Coverage_CoverageCleanerTest")
 	}
 	if unsafe.Offsetof(Coverage_CoverageGapFinderTest{}.Testjts_GeometryTestCase) != 0 {
 		t.Error("Coverage_CoverageGapFinderTest")
@@ -585,7 +606,7 @@ func TestLayout(t *testing.T) {
 	if unsafe.Offsetof(Geom_GeometryCopyTest{}.Testjts_GeometryTestCase) != 0 {
 		t.Error("Geom_GeometryCopyTest")
 	}
-	if unsafe.Offsetof(Geom_GeometryFactoryTest{}.TestCase) != 0 {
+	if unsafe.Offsetof(Geom_GeometryFactoryTest{}.Testjts_GeometryTestCase) != 0 {
 		t.Error("Geom_GeometryFactoryTest")
 	}
 	if unsafe.Offsetof(Geom_GeometryImplTest{}.TestCase) != 0 {
@@ -636,7 +657,7 @@ func TestLayout(t *testing.T) {
 	if unsafe.Offsetof(Geom_IsRectangleTest{}.TestCase) != 0 {
 		t.Error("Geom_IsRectangleTest")
 	}
-	if unsafe.Offsetof(Geom_LineSegmentTest{}.TestCase) != 0 {
+	if unsafe.Offsetof(Geom_LineSegmentTest{}.Testjts_GeometryTestCase) != 0 {
 		t.Error("Geom_LineSegmentTest")
 	}
 	if unsafe.Offsetof(Geom_LineStringImplTest{}.Testjts_GeometryTestCase) != 0 {
@@ -708,6 +729,12 @@ func TestLayout(t *testing.T) {
 	if unsafe.Offsetof(GeomUtil_AffineTransformationTest{}.TestCase) != 0 {
 		t.Error("GeomUtil_AffineTransformationTest")
 	}
+	if unsafe.Offsetof(GeomUtil_GeometryEditorTest{}.Testjts_GeometryTestCase) != 0 {
+		t.Error("GeomUtil_GeometryEditorTest")
+	}
+	if unsafe.Offsetof(GeomUtil_GeometryEditorTest_CoordSeqCloneOp{}.GeomUtil_GeometryEditor_CoordinateSequenceOperation) != 0 {
+		t.Error("GeomUtil_GeometryEditorTest_CoordSeqCloneOp")
+	}
 	if unsafe.Offsetof(GeomUtil_GeometryExtracterTest{}.TestCase) != 0 {
 		t.Error("GeomUtil_GeometryExtracterTest")
 	}
@@ -716,6 +743,9 @@ func TestLayout(t *testing.T) {
 	}
 	if unsafe.Offsetof(GeomUtil_GeometryMapperTest{}.Testjts_GeometryTestCase) != 0 {
 		t.Error("GeomUtil_GeometryMapperTest")
+	}
+	if unsafe.Offsetof(Geomgraph_EdgeIntersectionTest{}.TestCase) != 0 {
+		t.Error("Geomgraph_EdgeIntersectionTest")
 	}
 	if unsafe.Offsetof(Index_VertexSequencePackedRtreeTest{}.TestCase) != 0 {
 		t.Error("Index_VertexSequencePackedRtreeTest")
@@ -831,6 +861,9 @@ func TestLayout(t *testing.T) {
 	if unsafe.Offsetof(Noding_NodedSegmentStringTest{}.Testjts_GeometryTestCase) != 0 {
 		t.Error("Noding_NodedSegmentStringTest")
 	}
+	if unsafe.Offsetof(Noding_OrientedCoordinateArrayTest{}.TestCase) != 0 {
+		t.Error("Noding_OrientedCoordinateArrayTest")
+	}
 	if unsafe.Offsetof(Noding_SegmentPointComparatorFullTest{}.TestCase) != 0 {
 		t.Error("Noding_SegmentPointComparatorFullTest")
 	}
@@ -857,6 +890,9 @@ func TestLayout(t *testing.T) {
 	}
 	if unsafe.Offsetof(Operation_BoundaryTest{}.Testjts_GeometryTestCase) != 0 {
 		t.Error("Operation_BoundaryTest")
+	}
+	if unsafe.Offsetof(OperationBuffer_BufferInputLineSimplifierTest{}.TestCase) != 0 {
+		t.Error("OperationBuffer_BufferInputLineSimplifierTest")
 	}
 	if unsafe.Offsetof(OperationBuffer_BufferParameterTest{}.Testjts_GeometryTestCase) != 0 {
 		t.Error("OperationBuffer_BufferParameterTest")
@@ -1005,6 +1041,9 @@ func TestLayout(t *testing.T) {
 	if unsafe.Offsetof(OperationRelateng_LinearBoundaryTest{}.Testjts_GeometryTestCase) != 0 {
 		t.Error("OperationRelateng_LinearBoundaryTest")
 	}
+	if unsafe.Offsetof(OperationRelateng_NodeSectionTest{}.TestCase) != 0 {
+		t.Error("OperationRelateng_NodeSectionTest")
+	}
 	if unsafe.Offsetof(OperationRelateng_PolygonNodeConverterTest{}.Testjts_GeometryTestCase) != 0 {
 		t.Error("OperationRelateng_PolygonNodeConverterTest")
 	}
@@ -1083,6 +1122,12 @@ func TestLayout(t *testing.T) {
 	if unsafe.Offsetof(ShapeFractal_MortonCodeTest{}.TestCase) != 0 {
 		t.Error("ShapeFractal_MortonCodeTest")
 	}
+	if unsafe.Offsetof(ShapeRandom_RandomPointsBuilderTest{}.Testjts_GeometryTestCase) != 0 {
+		t.Error("ShapeRandom_RandomPointsBuilderTest")
+	}
+	if unsafe.Offsetof(ShapeRandom_RandomPointsInGridBuilderTest{}.Testjts_GeometryTestCase) != 0 {
+		t.Error("ShapeRandom_RandomPointsInGridBuilderTest")
+	}
 	if unsafe.Offsetof(Simplify_DouglasPeuckerSimplifierTest{}.Testjts_GeometryTestCase) != 0 {
 		t.Error("Simplify_DouglasPeuckerSimplifierTest")
 	}
@@ -1092,7 +1137,7 @@ func TestLayout(t *testing.T) {
 	if unsafe.Offsetof(Simplify_TopologyPreservingSimplifierTest{}.Testjts_GeometryTestCase) != 0 {
 		t.Error("Simplify_TopologyPreservingSimplifierTest")
 	}
-	if unsafe.Offsetof(Simplify_VWSimplifierTest{}.TestCase) != 0 {
+	if unsafe.Offsetof(Simplify_VWSimplifierTest{}.Testjts_GeometryTestCase) != 0 {
 		t.Error("Simplify_VWSimplifierTest")
 	}
 	if unsafe.Offsetof(Triangulate_ConformingDelaunayTest{}.TestCase) != 0 {

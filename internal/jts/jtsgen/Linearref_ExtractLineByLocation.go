@@ -61,7 +61,7 @@ func (this *Linearref_ExtractLineByLocation) reverse_Geometry(linear *Geom_Geome
 	if java.InstanceOf[Geom_Lineal](Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(linear)))) {
 		return linear.Reverse()
 	}
-	Util_Assert_shouldNeverReachHere_String(jlit_223)
+	Util_Assert_shouldNeverReachHere_String(jlit_236)
 	return nil
 }
 func (this *Linearref_ExtractLineByLocation) computeLine_LinearLocation_LinearLocation(start *Linearref_LinearLocation, end *Linearref_LinearLocation) *Geom_LineString {

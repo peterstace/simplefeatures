@@ -63,7 +63,7 @@ func OperationOverlayng_PrecisionReducer_reducePrecision(geom *Geom_Geometry, pm
 			var ex *Geom_TopologyException = Geom_TopologyException_fromAny(jex)
 			_ = ex
 			{
-				panic(java.Ref(java.IllegalArgumentException_new_String(jlit_330)))
+				panic(java.Ref(java.IllegalArgumentException_new_String(jlit_344)))
 			}
 			return 0, true
 		}

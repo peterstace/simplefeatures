@@ -48,12 +48,12 @@ func (this *NodingSnapround_SegmentStringNodingTest) NodingSnapround_SegmentStri
 	this.TestCase.TestCase_init_String(name)
 }
 func (this *NodingSnapround_SegmentStringNodingTest) TestThinTriangle() {
-	var wkt *java.String = jlit_2662
+	var wkt *java.String = jlit_2996
 	var pm *Geom_PrecisionModel = Geom_PrecisionModel_new_double(float64(1.1131949079327356e11))
 	this.checkNodedStrings_String_PrecisionModel(wkt, pm)
 }
 func (this *NodingSnapround_SegmentStringNodingTest) TestSegmentLength1Failure() {
-	var wkt *java.String = jlit_2663
+	var wkt *java.String = jlit_2997
 	var pm *Geom_PrecisionModel = Geom_PrecisionModel_new_double(float64(1.11e10))
 	this.checkNodedStrings_String_PrecisionModel(wkt, pm)
 }
@@ -65,8 +65,8 @@ func (this *NodingSnapround_SegmentStringNodingTest) checkNodedStrings_String_Pr
 	var noded java.List = Noding_NodedSegmentString_getNodedSubstrings_Collection(java.AnyTo[java.Collection](strings))
 	for jt0 := noded.Iterator(); jt0.HasNext(); {
 		var s *Noding_NodedSegmentString = Noding_NodedSegmentString_fromAny(jt0.Next())
-		junit.TestCase_assertTrue_String_boolean(jlit_2664, (s.Size() >= int32(2)))
-		junit.TestCase_assertTrue_String_boolean(jlit_2665, (!this.isCollapsed_SegmentString(java.AnyTo[Noding_SegmentString](java.Ref(s)))))
+		junit.TestCase_assertTrue_String_boolean(jlit_2998, (s.Size() >= int32(2)))
+		junit.TestCase_assertTrue_String_boolean(jlit_2999, (!this.isCollapsed_SegmentString(java.AnyTo[Noding_SegmentString](java.Ref(s)))))
 	}
 }
 func (this *NodingSnapround_SegmentStringNodingTest) isCollapsed_SegmentString(s Noding_SegmentString) bool {
@@ -80,7 +80,7 @@ func (this *NodingSnapround_SegmentStringNodingTest) isCollapsed_SegmentString(s
 }
 func TestNodingSnapround_SegmentStringNodingTest_testSegmentLength1Failure(t *testing.T) {
 	junit.Run(t, func() {
-		tc := NodingSnapround_SegmentStringNodingTest_new(jlit_2666)
+		tc := NodingSnapround_SegmentStringNodingTest_new(jlit_3000)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestSegmentLength1Failure()
@@ -88,7 +88,7 @@ func TestNodingSnapround_SegmentStringNodingTest_testSegmentLength1Failure(t *te
 }
 func TestNodingSnapround_SegmentStringNodingTest_testThinTriangle(t *testing.T) {
 	junit.Run(t, func() {
-		tc := NodingSnapround_SegmentStringNodingTest_new(jlit_2667)
+		tc := NodingSnapround_SegmentStringNodingTest_new(jlit_3001)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestThinTriangle()

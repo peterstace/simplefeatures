@@ -40,20 +40,20 @@ func Geom_GeometryCoordinateTest_isInstance(o any) bool {
 	return ok
 }
 func Geom_GeometryCoordinateTest_isKind(p *Testjts_GeometryTestCase) bool {
-	return p != nil && p.jkind_ >= 225 && p.jkind_ <= 225
+	return p != nil && p.jkind_ >= 235 && p.jkind_ <= 235
 }
 func Geom_GeometryCoordinateTest_downcast(p *Testjts_GeometryTestCase) *Geom_GeometryCoordinateTest {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 225 || p.jkind_ > 225 {
+	if p.jkind_ < 235 || p.jkind_ > 235 {
 		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.geom.GeometryCoordinateTest"))
 	}
 	return (*Geom_GeometryCoordinateTest)(unsafe.Pointer(p))
 }
 func Geom_GeometryCoordinateTest_new(name *java.String) *Geom_GeometryCoordinateTest {
 	this := &Geom_GeometryCoordinateTest{}
-	this.jkind_ = 225
+	this.jkind_ = 235
 	this.JSetSelf(this)
 	this.Geom_GeometryCoordinateTest_init(name)
 	return this
@@ -62,25 +62,25 @@ func (this *Geom_GeometryCoordinateTest) Geom_GeometryCoordinateTest_init(name *
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *Geom_GeometryCoordinateTest) TestPoint() {
-	this.checkCoordinate_String_int_int(jlit_536, int32(1), int32(1))
+	this.checkCoordinate_String_int_int(jlit_550, int32(1), int32(1))
 }
 func (this *Geom_GeometryCoordinateTest) TestLineString() {
-	this.checkCoordinate_String_int_int(jlit_864, int32(1), int32(1))
+	this.checkCoordinate_String_int_int(jlit_1028, int32(1), int32(1))
 }
 func (this *Geom_GeometryCoordinateTest) TestPolygon() {
-	this.checkCoordinate_String_int_int(jlit_1439, int32(1), int32(1))
+	this.checkCoordinate_String_int_int(jlit_1690, int32(1), int32(1))
 }
 func (this *Geom_GeometryCoordinateTest) TestEmptyElementsAll() {
-	this.checkCoordinate_String(jlit_1440)
+	this.checkCoordinate_String(jlit_1691)
 }
 func (this *Geom_GeometryCoordinateTest) TestEmptyFirstElementPolygonal() {
-	this.checkCoordinate_String_int_int(jlit_1441, int32(1), int32(1))
+	this.checkCoordinate_String_int_int(jlit_1692, int32(1), int32(1))
 }
 func (this *Geom_GeometryCoordinateTest) TestEmptyFirstElement() {
-	this.checkCoordinate_String_int_int(jlit_1442, int32(1), int32(1))
+	this.checkCoordinate_String_int_int(jlit_1693, int32(1), int32(1))
 }
 func (this *Geom_GeometryCoordinateTest) TestEmptySecondElement() {
-	this.checkCoordinate_String_int_int(jlit_1443, int32(1), int32(1))
+	this.checkCoordinate_String_int_int(jlit_1694, int32(1), int32(1))
 }
 func (this *Geom_GeometryCoordinateTest) checkCoordinate_String_int_int(wkt *java.String, x int32, y int32) {
 	this.checkCoordinate_Geometry_Coordinate(this.Read_String(wkt), Geom_Coordinate_new_double_double(float64(x), float64(y)))
@@ -96,7 +96,7 @@ func (this *Geom_GeometryCoordinateTest) checkCoordinate_String(wkt *java.String
 }
 func TestGeom_GeometryCoordinateTest_testEmptyElementsAll(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_GeometryCoordinateTest_new(jlit_1444)
+		tc := Geom_GeometryCoordinateTest_new(jlit_1695)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestEmptyElementsAll()
@@ -104,7 +104,7 @@ func TestGeom_GeometryCoordinateTest_testEmptyElementsAll(t *testing.T) {
 }
 func TestGeom_GeometryCoordinateTest_testEmptyFirstElement(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_GeometryCoordinateTest_new(jlit_1445)
+		tc := Geom_GeometryCoordinateTest_new(jlit_1696)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestEmptyFirstElement()
@@ -112,7 +112,7 @@ func TestGeom_GeometryCoordinateTest_testEmptyFirstElement(t *testing.T) {
 }
 func TestGeom_GeometryCoordinateTest_testEmptyFirstElementPolygonal(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_GeometryCoordinateTest_new(jlit_1446)
+		tc := Geom_GeometryCoordinateTest_new(jlit_1697)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestEmptyFirstElementPolygonal()
@@ -120,7 +120,7 @@ func TestGeom_GeometryCoordinateTest_testEmptyFirstElementPolygonal(t *testing.T
 }
 func TestGeom_GeometryCoordinateTest_testEmptySecondElement(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_GeometryCoordinateTest_new(jlit_1447)
+		tc := Geom_GeometryCoordinateTest_new(jlit_1698)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestEmptySecondElement()
@@ -128,7 +128,7 @@ func TestGeom_GeometryCoordinateTest_testEmptySecondElement(t *testing.T) {
 }
 func TestGeom_GeometryCoordinateTest_testLineString(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_GeometryCoordinateTest_new(jlit_1448)
+		tc := Geom_GeometryCoordinateTest_new(jlit_1699)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestLineString()
@@ -136,7 +136,7 @@ func TestGeom_GeometryCoordinateTest_testLineString(t *testing.T) {
 }
 func TestGeom_GeometryCoordinateTest_testPoint(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_GeometryCoordinateTest_new(jlit_591)
+		tc := Geom_GeometryCoordinateTest_new(jlit_605)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPoint()
@@ -144,7 +144,7 @@ func TestGeom_GeometryCoordinateTest_testPoint(t *testing.T) {
 }
 func TestGeom_GeometryCoordinateTest_testPolygon(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_GeometryCoordinateTest_new(jlit_684)
+		tc := Geom_GeometryCoordinateTest_new(jlit_719)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygon()

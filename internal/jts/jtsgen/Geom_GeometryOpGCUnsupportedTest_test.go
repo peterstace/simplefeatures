@@ -40,24 +40,24 @@ func Geom_GeometryOpGCUnsupportedTest_isInstance(o any) bool {
 	return ok
 }
 func Geom_GeometryOpGCUnsupportedTest_isKind(p *Testjts_GeometryTestCase) bool {
-	return p != nil && p.jkind_ >= 227 && p.jkind_ <= 227
+	return p != nil && p.jkind_ >= 238 && p.jkind_ <= 238
 }
 func Geom_GeometryOpGCUnsupportedTest_downcast(p *Testjts_GeometryTestCase) *Geom_GeometryOpGCUnsupportedTest {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 227 || p.jkind_ > 227 {
+	if p.jkind_ < 238 || p.jkind_ > 238 {
 		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.geom.GeometryOpGCUnsupportedTest"))
 	}
 	return (*Geom_GeometryOpGCUnsupportedTest)(unsafe.Pointer(p))
 }
 
-var Geom_GeometryOpGCUnsupportedTest_WKT_GC *java.String = jlit_1499
-var Geom_GeometryOpGCUnsupportedTest_WKT_POLY *java.String = jlit_1500
+var Geom_GeometryOpGCUnsupportedTest_WKT_GC *java.String = jlit_1752
+var Geom_GeometryOpGCUnsupportedTest_WKT_POLY *java.String = jlit_1753
 
 func Geom_GeometryOpGCUnsupportedTest_new(name *java.String) *Geom_GeometryOpGCUnsupportedTest {
 	this := &Geom_GeometryOpGCUnsupportedTest{}
-	this.jkind_ = 227
+	this.jkind_ = 238
 	this.JSetSelf(this)
 	this.Geom_GeometryOpGCUnsupportedTest_init(name)
 	return this
@@ -97,7 +97,7 @@ func (this *Geom_GeometryOpGCUnsupportedTest) TestSymDifference() {
 }
 func TestGeom_GeometryOpGCUnsupportedTest_testBoundary(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_GeometryOpGCUnsupportedTest_new(jlit_1501)
+		tc := Geom_GeometryOpGCUnsupportedTest_new(jlit_1754)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestBoundary()
@@ -105,7 +105,7 @@ func TestGeom_GeometryOpGCUnsupportedTest_testBoundary(t *testing.T) {
 }
 func TestGeom_GeometryOpGCUnsupportedTest_testDifference(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_GeometryOpGCUnsupportedTest_new(jlit_1502)
+		tc := Geom_GeometryOpGCUnsupportedTest_new(jlit_1755)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestDifference()
@@ -113,7 +113,7 @@ func TestGeom_GeometryOpGCUnsupportedTest_testDifference(t *testing.T) {
 }
 func TestGeom_GeometryOpGCUnsupportedTest_testRelate(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_GeometryOpGCUnsupportedTest_new(jlit_1503)
+		tc := Geom_GeometryOpGCUnsupportedTest_new(jlit_1756)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestRelate()
@@ -121,7 +121,7 @@ func TestGeom_GeometryOpGCUnsupportedTest_testRelate(t *testing.T) {
 }
 func TestGeom_GeometryOpGCUnsupportedTest_testSymDifference(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_GeometryOpGCUnsupportedTest_new(jlit_1504)
+		tc := Geom_GeometryOpGCUnsupportedTest_new(jlit_1757)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestSymDifference()
@@ -129,7 +129,7 @@ func TestGeom_GeometryOpGCUnsupportedTest_testSymDifference(t *testing.T) {
 }
 func TestGeom_GeometryOpGCUnsupportedTest_testUnion(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_GeometryOpGCUnsupportedTest_new(jlit_1505)
+		tc := Geom_GeometryOpGCUnsupportedTest_new(jlit_1758)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestUnion()
@@ -170,20 +170,20 @@ func Geom_GeometryOpGCUnsupportedTest_1_isInstance(o any) bool {
 	return ok
 }
 func Geom_GeometryOpGCUnsupportedTest_1_isKind(p *Geom_GeometryOpGCUnsupportedTest_FailureChecker) bool {
-	return p != nil && p.jkind_ >= 73 && p.jkind_ <= 73
+	return p != nil && p.jkind_ >= 74 && p.jkind_ <= 74
 }
 func Geom_GeometryOpGCUnsupportedTest_1_downcast(p *Geom_GeometryOpGCUnsupportedTest_FailureChecker) *Geom_GeometryOpGCUnsupportedTest_1 {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 73 || p.jkind_ > 73 {
+	if p.jkind_ < 74 || p.jkind_ > 74 {
 		panic(java.ClassCastError(Geom_GeometryOpGCUnsupportedTest_FailureChecker_toAny(p), "org.locationtech.jts.geom.GeometryOpGCUnsupportedTest$1"))
 	}
 	return (*Geom_GeometryOpGCUnsupportedTest_1)(unsafe.Pointer(p))
 }
 func Geom_GeometryOpGCUnsupportedTest_1_new(outer_ *Geom_GeometryOpGCUnsupportedTest, cap_a *Geom_Geometry) *Geom_GeometryOpGCUnsupportedTest_1 {
 	this := &Geom_GeometryOpGCUnsupportedTest_1{}
-	this.jkind_ = 73
+	this.jkind_ = 74
 	this.outer_ = outer_
 	this.cap_a = cap_a
 	this.Geom_GeometryOpGCUnsupportedTest_1_init()
@@ -231,20 +231,20 @@ func Geom_GeometryOpGCUnsupportedTest_2_isInstance(o any) bool {
 	return ok
 }
 func Geom_GeometryOpGCUnsupportedTest_2_isKind(p *Geom_GeometryOpGCUnsupportedTest_FailureChecker) bool {
-	return p != nil && p.jkind_ >= 74 && p.jkind_ <= 74
+	return p != nil && p.jkind_ >= 75 && p.jkind_ <= 75
 }
 func Geom_GeometryOpGCUnsupportedTest_2_downcast(p *Geom_GeometryOpGCUnsupportedTest_FailureChecker) *Geom_GeometryOpGCUnsupportedTest_2 {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 74 || p.jkind_ > 74 {
+	if p.jkind_ < 75 || p.jkind_ > 75 {
 		panic(java.ClassCastError(Geom_GeometryOpGCUnsupportedTest_FailureChecker_toAny(p), "org.locationtech.jts.geom.GeometryOpGCUnsupportedTest$2"))
 	}
 	return (*Geom_GeometryOpGCUnsupportedTest_2)(unsafe.Pointer(p))
 }
 func Geom_GeometryOpGCUnsupportedTest_2_new(outer_ *Geom_GeometryOpGCUnsupportedTest, cap_a *Geom_Geometry, cap_b *Geom_Geometry) *Geom_GeometryOpGCUnsupportedTest_2 {
 	this := &Geom_GeometryOpGCUnsupportedTest_2{}
-	this.jkind_ = 74
+	this.jkind_ = 75
 	this.outer_ = outer_
 	this.cap_a = cap_a
 	this.cap_b = cap_b
@@ -293,20 +293,20 @@ func Geom_GeometryOpGCUnsupportedTest_3_isInstance(o any) bool {
 	return ok
 }
 func Geom_GeometryOpGCUnsupportedTest_3_isKind(p *Geom_GeometryOpGCUnsupportedTest_FailureChecker) bool {
-	return p != nil && p.jkind_ >= 75 && p.jkind_ <= 75
+	return p != nil && p.jkind_ >= 76 && p.jkind_ <= 76
 }
 func Geom_GeometryOpGCUnsupportedTest_3_downcast(p *Geom_GeometryOpGCUnsupportedTest_FailureChecker) *Geom_GeometryOpGCUnsupportedTest_3 {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 75 || p.jkind_ > 75 {
+	if p.jkind_ < 76 || p.jkind_ > 76 {
 		panic(java.ClassCastError(Geom_GeometryOpGCUnsupportedTest_FailureChecker_toAny(p), "org.locationtech.jts.geom.GeometryOpGCUnsupportedTest$3"))
 	}
 	return (*Geom_GeometryOpGCUnsupportedTest_3)(unsafe.Pointer(p))
 }
 func Geom_GeometryOpGCUnsupportedTest_3_new(outer_ *Geom_GeometryOpGCUnsupportedTest, cap_b *Geom_Geometry, cap_a *Geom_Geometry) *Geom_GeometryOpGCUnsupportedTest_3 {
 	this := &Geom_GeometryOpGCUnsupportedTest_3{}
-	this.jkind_ = 75
+	this.jkind_ = 76
 	this.outer_ = outer_
 	this.cap_b = cap_b
 	this.cap_a = cap_a
@@ -355,20 +355,20 @@ func Geom_GeometryOpGCUnsupportedTest_4_isInstance(o any) bool {
 	return ok
 }
 func Geom_GeometryOpGCUnsupportedTest_4_isKind(p *Geom_GeometryOpGCUnsupportedTest_FailureChecker) bool {
-	return p != nil && p.jkind_ >= 76 && p.jkind_ <= 76
+	return p != nil && p.jkind_ >= 77 && p.jkind_ <= 77
 }
 func Geom_GeometryOpGCUnsupportedTest_4_downcast(p *Geom_GeometryOpGCUnsupportedTest_FailureChecker) *Geom_GeometryOpGCUnsupportedTest_4 {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 76 || p.jkind_ > 76 {
+	if p.jkind_ < 77 || p.jkind_ > 77 {
 		panic(java.ClassCastError(Geom_GeometryOpGCUnsupportedTest_FailureChecker_toAny(p), "org.locationtech.jts.geom.GeometryOpGCUnsupportedTest$4"))
 	}
 	return (*Geom_GeometryOpGCUnsupportedTest_4)(unsafe.Pointer(p))
 }
 func Geom_GeometryOpGCUnsupportedTest_4_new(outer_ *Geom_GeometryOpGCUnsupportedTest, cap_a *Geom_Geometry, cap_b *Geom_Geometry) *Geom_GeometryOpGCUnsupportedTest_4 {
 	this := &Geom_GeometryOpGCUnsupportedTest_4{}
-	this.jkind_ = 76
+	this.jkind_ = 77
 	this.outer_ = outer_
 	this.cap_a = cap_a
 	this.cap_b = cap_b
@@ -417,20 +417,20 @@ func Geom_GeometryOpGCUnsupportedTest_5_isInstance(o any) bool {
 	return ok
 }
 func Geom_GeometryOpGCUnsupportedTest_5_isKind(p *Geom_GeometryOpGCUnsupportedTest_FailureChecker) bool {
-	return p != nil && p.jkind_ >= 77 && p.jkind_ <= 77
+	return p != nil && p.jkind_ >= 78 && p.jkind_ <= 78
 }
 func Geom_GeometryOpGCUnsupportedTest_5_downcast(p *Geom_GeometryOpGCUnsupportedTest_FailureChecker) *Geom_GeometryOpGCUnsupportedTest_5 {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 77 || p.jkind_ > 77 {
+	if p.jkind_ < 78 || p.jkind_ > 78 {
 		panic(java.ClassCastError(Geom_GeometryOpGCUnsupportedTest_FailureChecker_toAny(p), "org.locationtech.jts.geom.GeometryOpGCUnsupportedTest$5"))
 	}
 	return (*Geom_GeometryOpGCUnsupportedTest_5)(unsafe.Pointer(p))
 }
 func Geom_GeometryOpGCUnsupportedTest_5_new(outer_ *Geom_GeometryOpGCUnsupportedTest, cap_b *Geom_Geometry, cap_a *Geom_Geometry) *Geom_GeometryOpGCUnsupportedTest_5 {
 	this := &Geom_GeometryOpGCUnsupportedTest_5{}
-	this.jkind_ = 77
+	this.jkind_ = 78
 	this.outer_ = outer_
 	this.cap_b = cap_b
 	this.cap_a = cap_a
@@ -479,20 +479,20 @@ func Geom_GeometryOpGCUnsupportedTest_6_isInstance(o any) bool {
 	return ok
 }
 func Geom_GeometryOpGCUnsupportedTest_6_isKind(p *Geom_GeometryOpGCUnsupportedTest_FailureChecker) bool {
-	return p != nil && p.jkind_ >= 78 && p.jkind_ <= 78
+	return p != nil && p.jkind_ >= 79 && p.jkind_ <= 79
 }
 func Geom_GeometryOpGCUnsupportedTest_6_downcast(p *Geom_GeometryOpGCUnsupportedTest_FailureChecker) *Geom_GeometryOpGCUnsupportedTest_6 {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 78 || p.jkind_ > 78 {
+	if p.jkind_ < 79 || p.jkind_ > 79 {
 		panic(java.ClassCastError(Geom_GeometryOpGCUnsupportedTest_FailureChecker_toAny(p), "org.locationtech.jts.geom.GeometryOpGCUnsupportedTest$6"))
 	}
 	return (*Geom_GeometryOpGCUnsupportedTest_6)(unsafe.Pointer(p))
 }
 func Geom_GeometryOpGCUnsupportedTest_6_new(outer_ *Geom_GeometryOpGCUnsupportedTest, cap_a *Geom_Geometry, cap_b *Geom_Geometry) *Geom_GeometryOpGCUnsupportedTest_6 {
 	this := &Geom_GeometryOpGCUnsupportedTest_6{}
-	this.jkind_ = 78
+	this.jkind_ = 79
 	this.outer_ = outer_
 	this.cap_a = cap_a
 	this.cap_b = cap_b
@@ -541,20 +541,20 @@ func Geom_GeometryOpGCUnsupportedTest_7_isInstance(o any) bool {
 	return ok
 }
 func Geom_GeometryOpGCUnsupportedTest_7_isKind(p *Geom_GeometryOpGCUnsupportedTest_FailureChecker) bool {
-	return p != nil && p.jkind_ >= 79 && p.jkind_ <= 79
+	return p != nil && p.jkind_ >= 80 && p.jkind_ <= 80
 }
 func Geom_GeometryOpGCUnsupportedTest_7_downcast(p *Geom_GeometryOpGCUnsupportedTest_FailureChecker) *Geom_GeometryOpGCUnsupportedTest_7 {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 79 || p.jkind_ > 79 {
+	if p.jkind_ < 80 || p.jkind_ > 80 {
 		panic(java.ClassCastError(Geom_GeometryOpGCUnsupportedTest_FailureChecker_toAny(p), "org.locationtech.jts.geom.GeometryOpGCUnsupportedTest$7"))
 	}
 	return (*Geom_GeometryOpGCUnsupportedTest_7)(unsafe.Pointer(p))
 }
 func Geom_GeometryOpGCUnsupportedTest_7_new(outer_ *Geom_GeometryOpGCUnsupportedTest, cap_b *Geom_Geometry, cap_a *Geom_Geometry) *Geom_GeometryOpGCUnsupportedTest_7 {
 	this := &Geom_GeometryOpGCUnsupportedTest_7{}
-	this.jkind_ = 79
+	this.jkind_ = 80
 	this.outer_ = outer_
 	this.cap_b = cap_b
 	this.cap_a = cap_a
@@ -603,20 +603,20 @@ func Geom_GeometryOpGCUnsupportedTest_8_isInstance(o any) bool {
 	return ok
 }
 func Geom_GeometryOpGCUnsupportedTest_8_isKind(p *Geom_GeometryOpGCUnsupportedTest_FailureChecker) bool {
-	return p != nil && p.jkind_ >= 80 && p.jkind_ <= 80
+	return p != nil && p.jkind_ >= 81 && p.jkind_ <= 81
 }
 func Geom_GeometryOpGCUnsupportedTest_8_downcast(p *Geom_GeometryOpGCUnsupportedTest_FailureChecker) *Geom_GeometryOpGCUnsupportedTest_8 {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 80 || p.jkind_ > 80 {
+	if p.jkind_ < 81 || p.jkind_ > 81 {
 		panic(java.ClassCastError(Geom_GeometryOpGCUnsupportedTest_FailureChecker_toAny(p), "org.locationtech.jts.geom.GeometryOpGCUnsupportedTest$8"))
 	}
 	return (*Geom_GeometryOpGCUnsupportedTest_8)(unsafe.Pointer(p))
 }
 func Geom_GeometryOpGCUnsupportedTest_8_new(outer_ *Geom_GeometryOpGCUnsupportedTest, cap_a *Geom_Geometry, cap_b *Geom_Geometry) *Geom_GeometryOpGCUnsupportedTest_8 {
 	this := &Geom_GeometryOpGCUnsupportedTest_8{}
-	this.jkind_ = 80
+	this.jkind_ = 81
 	this.outer_ = outer_
 	this.cap_a = cap_a
 	this.cap_b = cap_b
@@ -665,20 +665,20 @@ func Geom_GeometryOpGCUnsupportedTest_9_isInstance(o any) bool {
 	return ok
 }
 func Geom_GeometryOpGCUnsupportedTest_9_isKind(p *Geom_GeometryOpGCUnsupportedTest_FailureChecker) bool {
-	return p != nil && p.jkind_ >= 81 && p.jkind_ <= 81
+	return p != nil && p.jkind_ >= 82 && p.jkind_ <= 82
 }
 func Geom_GeometryOpGCUnsupportedTest_9_downcast(p *Geom_GeometryOpGCUnsupportedTest_FailureChecker) *Geom_GeometryOpGCUnsupportedTest_9 {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 81 || p.jkind_ > 81 {
+	if p.jkind_ < 82 || p.jkind_ > 82 {
 		panic(java.ClassCastError(Geom_GeometryOpGCUnsupportedTest_FailureChecker_toAny(p), "org.locationtech.jts.geom.GeometryOpGCUnsupportedTest$9"))
 	}
 	return (*Geom_GeometryOpGCUnsupportedTest_9)(unsafe.Pointer(p))
 }
 func Geom_GeometryOpGCUnsupportedTest_9_new(outer_ *Geom_GeometryOpGCUnsupportedTest, cap_b *Geom_Geometry, cap_a *Geom_Geometry) *Geom_GeometryOpGCUnsupportedTest_9 {
 	this := &Geom_GeometryOpGCUnsupportedTest_9{}
-	this.jkind_ = 81
+	this.jkind_ = 82
 	this.outer_ = outer_
 	this.cap_b = cap_b
 	this.cap_a = cap_a
@@ -722,13 +722,13 @@ func Geom_GeometryOpGCUnsupportedTest_FailureChecker_isInstance(o any) bool {
 	return ok
 }
 func Geom_GeometryOpGCUnsupportedTest_FailureChecker_isKind(p *Geom_GeometryOpGCUnsupportedTest_FailureChecker) bool {
-	return p != nil && p.jkind_ >= 72 && p.jkind_ <= 81
+	return p != nil && p.jkind_ >= 73 && p.jkind_ <= 82
 }
 func Geom_GeometryOpGCUnsupportedTest_FailureChecker_downcast(p *Geom_GeometryOpGCUnsupportedTest_FailureChecker) *Geom_GeometryOpGCUnsupportedTest_FailureChecker {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 72 || p.jkind_ > 81 {
+	if p.jkind_ < 73 || p.jkind_ > 82 {
 		panic(java.ClassCastError(Geom_GeometryOpGCUnsupportedTest_FailureChecker_toAny(p), "org.locationtech.jts.geom.GeometryOpGCUnsupportedTest$FailureChecker"))
 	}
 	return (*Geom_GeometryOpGCUnsupportedTest_FailureChecker)(unsafe.Pointer(p))
@@ -741,23 +741,23 @@ func Geom_GeometryOpGCUnsupportedTest_FailureChecker_toAny(p *Geom_GeometryOpGCU
 		return nil
 	}
 	switch p.jkind_ {
-	case 73:
-		return (*Geom_GeometryOpGCUnsupportedTest_1)(unsafe.Pointer(p))
 	case 74:
-		return (*Geom_GeometryOpGCUnsupportedTest_2)(unsafe.Pointer(p))
+		return (*Geom_GeometryOpGCUnsupportedTest_1)(unsafe.Pointer(p))
 	case 75:
-		return (*Geom_GeometryOpGCUnsupportedTest_3)(unsafe.Pointer(p))
+		return (*Geom_GeometryOpGCUnsupportedTest_2)(unsafe.Pointer(p))
 	case 76:
-		return (*Geom_GeometryOpGCUnsupportedTest_4)(unsafe.Pointer(p))
+		return (*Geom_GeometryOpGCUnsupportedTest_3)(unsafe.Pointer(p))
 	case 77:
-		return (*Geom_GeometryOpGCUnsupportedTest_5)(unsafe.Pointer(p))
+		return (*Geom_GeometryOpGCUnsupportedTest_4)(unsafe.Pointer(p))
 	case 78:
-		return (*Geom_GeometryOpGCUnsupportedTest_6)(unsafe.Pointer(p))
+		return (*Geom_GeometryOpGCUnsupportedTest_5)(unsafe.Pointer(p))
 	case 79:
-		return (*Geom_GeometryOpGCUnsupportedTest_7)(unsafe.Pointer(p))
+		return (*Geom_GeometryOpGCUnsupportedTest_6)(unsafe.Pointer(p))
 	case 80:
-		return (*Geom_GeometryOpGCUnsupportedTest_8)(unsafe.Pointer(p))
+		return (*Geom_GeometryOpGCUnsupportedTest_7)(unsafe.Pointer(p))
 	case 81:
+		return (*Geom_GeometryOpGCUnsupportedTest_8)(unsafe.Pointer(p))
+	case 82:
 		return (*Geom_GeometryOpGCUnsupportedTest_9)(unsafe.Pointer(p))
 	}
 	panic("jts: bad kind")
@@ -799,31 +799,31 @@ func (this *Geom_GeometryOpGCUnsupportedTest_FailureChecker) IsError_Class(exClz
 }
 func (this *Geom_GeometryOpGCUnsupportedTest_FailureChecker) Operation() {
 	switch this.jkind_ {
-	case 73:
+	case 74:
 		(*Geom_GeometryOpGCUnsupportedTest_1)(unsafe.Pointer(this)).Operation_impl()
 		return
-	case 74:
+	case 75:
 		(*Geom_GeometryOpGCUnsupportedTest_2)(unsafe.Pointer(this)).Operation_impl()
 		return
-	case 75:
+	case 76:
 		(*Geom_GeometryOpGCUnsupportedTest_3)(unsafe.Pointer(this)).Operation_impl()
 		return
-	case 76:
+	case 77:
 		(*Geom_GeometryOpGCUnsupportedTest_4)(unsafe.Pointer(this)).Operation_impl()
 		return
-	case 77:
+	case 78:
 		(*Geom_GeometryOpGCUnsupportedTest_5)(unsafe.Pointer(this)).Operation_impl()
 		return
-	case 78:
+	case 79:
 		(*Geom_GeometryOpGCUnsupportedTest_6)(unsafe.Pointer(this)).Operation_impl()
 		return
-	case 79:
+	case 80:
 		(*Geom_GeometryOpGCUnsupportedTest_7)(unsafe.Pointer(this)).Operation_impl()
 		return
-	case 80:
+	case 81:
 		(*Geom_GeometryOpGCUnsupportedTest_8)(unsafe.Pointer(this)).Operation_impl()
 		return
-	case 81:
+	case 82:
 		(*Geom_GeometryOpGCUnsupportedTest_9)(unsafe.Pointer(this)).Operation_impl()
 		return
 	}

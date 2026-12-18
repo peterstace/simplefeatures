@@ -85,7 +85,7 @@ func Densify_Densifier_densifyPoints(pts []*Geom_Coordinate, distanceTolerance f
 }
 func (this *Densify_Densifier) SetDistanceTolerance_double(distanceTolerance float64) {
 	if distanceTolerance <= float64(0.0) {
-		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_24)))
+		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_45)))
 	}
 	this.distanceTolerance = distanceTolerance
 }
@@ -130,20 +130,20 @@ func Densify_Densifier_DensifyTransformer_isInstance(o any) bool {
 	return ok
 }
 func Densify_Densifier_DensifyTransformer_isKind(p *GeomUtil_GeometryTransformer) bool {
-	return p != nil && p.jkind_ >= 48 && p.jkind_ <= 48
+	return p != nil && p.jkind_ >= 49 && p.jkind_ <= 49
 }
 func Densify_Densifier_DensifyTransformer_downcast(p *GeomUtil_GeometryTransformer) *Densify_Densifier_DensifyTransformer {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 48 || p.jkind_ > 48 {
+	if p.jkind_ < 49 || p.jkind_ > 49 {
 		panic(java.ClassCastError(GeomUtil_GeometryTransformer_toAny(p), "org.locationtech.jts.densify.Densifier$DensifyTransformer"))
 	}
 	return (*Densify_Densifier_DensifyTransformer)(unsafe.Pointer(p))
 }
 func Densify_Densifier_DensifyTransformer_new(distanceTolerance float64, isValidated bool) *Densify_Densifier_DensifyTransformer {
 	this := &Densify_Densifier_DensifyTransformer{}
-	this.jkind_ = 48
+	this.jkind_ = 49
 	this.Densify_Densifier_DensifyTransformer_init(distanceTolerance, isValidated)
 	return this
 }
@@ -175,5 +175,5 @@ func (this *Densify_Densifier_DensifyTransformer) createValidArea_Geometry(rough
 	if (!this.isValidated) || roughAreaGeom.IsValid() {
 		return roughAreaGeom
 	}
-	return roughAreaGeom.Buffer_double(float64(0.0))
+	return GeomUtil_GeometryFixer_fix_Geometry(roughAreaGeom)
 }

@@ -40,20 +40,20 @@ func OperationOverlayng_OverlayNGStrictModeTest_isInstance(o any) bool {
 	return ok
 }
 func OperationOverlayng_OverlayNGStrictModeTest_isKind(p *Testjts_GeometryTestCase) bool {
-	return p != nil && p.jkind_ >= 263 && p.jkind_ <= 263
+	return p != nil && p.jkind_ >= 275 && p.jkind_ <= 275
 }
 func OperationOverlayng_OverlayNGStrictModeTest_downcast(p *Testjts_GeometryTestCase) *OperationOverlayng_OverlayNGStrictModeTest {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 263 || p.jkind_ > 263 {
+	if p.jkind_ < 275 || p.jkind_ > 275 {
 		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.overlayng.OverlayNGStrictModeTest"))
 	}
 	return (*OperationOverlayng_OverlayNGStrictModeTest)(unsafe.Pointer(p))
 }
 func OperationOverlayng_OverlayNGStrictModeTest_new(name *java.String) *OperationOverlayng_OverlayNGStrictModeTest {
 	this := &OperationOverlayng_OverlayNGStrictModeTest{}
-	this.jkind_ = 263
+	this.jkind_ = 275
 	this.JSetSelf(this)
 	this.OperationOverlayng_OverlayNGStrictModeTest_init(name)
 	return this
@@ -88,78 +88,78 @@ func OperationOverlayng_OverlayNGStrictModeTest_overlay_Geometry_Geometry_double
 	return ov.GetResult()
 }
 func (this *OperationOverlayng_OverlayNGStrictModeTest) TestPolygonTouchALPIntersection() {
-	var a *Geom_Geometry = this.Read_String(jlit_1463)
-	var b *Geom_Geometry = this.Read_String(jlit_3521)
-	var expected *Geom_Geometry = this.Read_String(jlit_3522)
+	var a *Geom_Geometry = this.Read_String(jlit_1716)
+	var b *Geom_Geometry = this.Read_String(jlit_3905)
+	var expected *Geom_Geometry = this.Read_String(jlit_3906)
 	var actual *Geom_Geometry = OperationOverlayng_OverlayNGStrictModeTest_intersection_Geometry_Geometry(a, b)
 	this.CheckEqual_Geometry_Geometry(expected, actual)
 }
 func (this *OperationOverlayng_OverlayNGStrictModeTest) TestPolygonTouchALIntersection() {
-	var a *Geom_Geometry = this.Read_String(jlit_3523)
-	var b *Geom_Geometry = this.Read_String(jlit_3524)
-	var expected *Geom_Geometry = this.Read_String(jlit_3525)
+	var a *Geom_Geometry = this.Read_String(jlit_3907)
+	var b *Geom_Geometry = this.Read_String(jlit_3908)
+	var expected *Geom_Geometry = this.Read_String(jlit_3909)
 	var actual *Geom_Geometry = OperationOverlayng_OverlayNGStrictModeTest_intersection_Geometry_Geometry(a, b)
 	this.CheckEqual_Geometry_Geometry(expected, actual)
 }
 func (this *OperationOverlayng_OverlayNGStrictModeTest) TestPolygonTouchLPIntersection() {
-	var a *Geom_Geometry = this.Read_String(jlit_1463)
-	var b *Geom_Geometry = this.Read_String(jlit_3526)
-	var expected *Geom_Geometry = this.Read_String(jlit_3527)
+	var a *Geom_Geometry = this.Read_String(jlit_1716)
+	var b *Geom_Geometry = this.Read_String(jlit_3910)
+	var expected *Geom_Geometry = this.Read_String(jlit_3911)
 	var actual *Geom_Geometry = OperationOverlayng_OverlayNGStrictModeTest_intersection_Geometry_Geometry(a, b)
 	this.CheckEqual_Geometry_Geometry(expected, actual)
 }
 func (this *OperationOverlayng_OverlayNGStrictModeTest) TestLineTouchLPIntersection() {
-	var a *Geom_Geometry = this.Read_String(jlit_3528)
-	var b *Geom_Geometry = this.Read_String(jlit_3529)
-	var expected *Geom_Geometry = this.Read_String(jlit_3530)
+	var a *Geom_Geometry = this.Read_String(jlit_3912)
+	var b *Geom_Geometry = this.Read_String(jlit_3913)
+	var expected *Geom_Geometry = this.Read_String(jlit_3914)
 	var actual *Geom_Geometry = OperationOverlayng_OverlayNGStrictModeTest_intersection_Geometry_Geometry(a, b)
 	this.CheckEqual_Geometry_Geometry(expected, actual)
 }
 func (this *OperationOverlayng_OverlayNGStrictModeTest) TestPolygonResultMixedIntersection() {
-	var a *Geom_Geometry = this.Read_String(jlit_3523)
-	var b *Geom_Geometry = this.Read_String(jlit_3524)
-	var expected *Geom_Geometry = this.Read_String(jlit_3525)
+	var a *Geom_Geometry = this.Read_String(jlit_3907)
+	var b *Geom_Geometry = this.Read_String(jlit_3908)
+	var expected *Geom_Geometry = this.Read_String(jlit_3909)
 	var actual *Geom_Geometry = OperationOverlayng_OverlayNGStrictModeTest_intersection_Geometry_Geometry(a, b)
 	this.CheckEqual_Geometry_Geometry(expected, actual)
 }
 func (this *OperationOverlayng_OverlayNGStrictModeTest) TestPolygonResultLineIntersection() {
-	var a *Geom_Geometry = this.Read_String(jlit_3531)
-	var b *Geom_Geometry = this.Read_String(jlit_3532)
-	var expected *Geom_Geometry = this.Read_String(jlit_3533)
+	var a *Geom_Geometry = this.Read_String(jlit_3915)
+	var b *Geom_Geometry = this.Read_String(jlit_3916)
+	var expected *Geom_Geometry = this.Read_String(jlit_3917)
 	var actual *Geom_Geometry = OperationOverlayng_OverlayNGStrictModeTest_intersection_Geometry_Geometry(a, b)
 	this.CheckEqual_Geometry_Geometry(expected, actual)
 }
 func (this *OperationOverlayng_OverlayNGStrictModeTest) TestPolygonLineSymDifference() {
-	var a *Geom_Geometry = this.Read_String(jlit_3531)
-	var b *Geom_Geometry = this.Read_String(jlit_3534)
-	var expected *Geom_Geometry = this.Read_String(jlit_3535)
+	var a *Geom_Geometry = this.Read_String(jlit_3915)
+	var b *Geom_Geometry = this.Read_String(jlit_3918)
+	var expected *Geom_Geometry = this.Read_String(jlit_3919)
 	var actual *Geom_Geometry = OperationOverlayng_OverlayNGStrictModeTest_symDifference(a, b)
 	this.CheckEqual_Geometry_Geometry(expected, actual)
 }
 func (this *OperationOverlayng_OverlayNGStrictModeTest) TestPolygonLineUnion() {
-	var a *Geom_Geometry = this.Read_String(jlit_3531)
-	var b *Geom_Geometry = this.Read_String(jlit_3534)
-	var expected *Geom_Geometry = this.Read_String(jlit_3535)
+	var a *Geom_Geometry = this.Read_String(jlit_3915)
+	var b *Geom_Geometry = this.Read_String(jlit_3918)
+	var expected *Geom_Geometry = this.Read_String(jlit_3919)
 	var actual *Geom_Geometry = OperationOverlayng_OverlayNGStrictModeTest_union_Geometry_Geometry(a, b)
 	this.CheckEqual_Geometry_Geometry(expected, actual)
 }
 func (this *OperationOverlayng_OverlayNGStrictModeTest) TestPolygonIntersectionCollapse() {
-	var a *Geom_Geometry = this.Read_String(jlit_3536)
-	var b *Geom_Geometry = this.Read_String(jlit_3537)
-	var expected *Geom_Geometry = this.Read_String(jlit_534)
+	var a *Geom_Geometry = this.Read_String(jlit_3920)
+	var b *Geom_Geometry = this.Read_String(jlit_3921)
+	var expected *Geom_Geometry = this.Read_String(jlit_548)
 	var actual *Geom_Geometry = OperationOverlayng_OverlayNGStrictModeTest_intersection_Geometry_Geometry_double(a, b, float64(int32(1)))
 	this.CheckEqual_Geometry_Geometry(expected, actual)
 }
 func (this *OperationOverlayng_OverlayNGStrictModeTest) TestPolygonUnionCollapse() {
-	var a *Geom_Geometry = this.Read_String(jlit_3538)
-	var b *Geom_Geometry = this.Read_String(jlit_3537)
-	var expected *Geom_Geometry = this.Read_String(jlit_3539)
+	var a *Geom_Geometry = this.Read_String(jlit_3922)
+	var b *Geom_Geometry = this.Read_String(jlit_3921)
+	var expected *Geom_Geometry = this.Read_String(jlit_3923)
 	var actual *Geom_Geometry = OperationOverlayng_OverlayNGStrictModeTest_union_Geometry_Geometry_double(a, b, float64(int32(1)))
 	this.CheckEqual_Geometry_Geometry(expected, actual)
 }
 func TestOperationOverlayng_OverlayNGStrictModeTest_testLineTouchLPIntersection(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_OverlayNGStrictModeTest_new(jlit_3540)
+		tc := OperationOverlayng_OverlayNGStrictModeTest_new(jlit_3924)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestLineTouchLPIntersection()
@@ -167,7 +167,7 @@ func TestOperationOverlayng_OverlayNGStrictModeTest_testLineTouchLPIntersection(
 }
 func TestOperationOverlayng_OverlayNGStrictModeTest_testPolygonIntersectionCollapse(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_OverlayNGStrictModeTest_new(jlit_3541)
+		tc := OperationOverlayng_OverlayNGStrictModeTest_new(jlit_3925)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonIntersectionCollapse()
@@ -175,7 +175,7 @@ func TestOperationOverlayng_OverlayNGStrictModeTest_testPolygonIntersectionColla
 }
 func TestOperationOverlayng_OverlayNGStrictModeTest_testPolygonLineSymDifference(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_OverlayNGStrictModeTest_new(jlit_3542)
+		tc := OperationOverlayng_OverlayNGStrictModeTest_new(jlit_3926)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonLineSymDifference()
@@ -183,7 +183,7 @@ func TestOperationOverlayng_OverlayNGStrictModeTest_testPolygonLineSymDifference
 }
 func TestOperationOverlayng_OverlayNGStrictModeTest_testPolygonLineUnion(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_OverlayNGStrictModeTest_new(jlit_3543)
+		tc := OperationOverlayng_OverlayNGStrictModeTest_new(jlit_3927)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonLineUnion()
@@ -191,7 +191,7 @@ func TestOperationOverlayng_OverlayNGStrictModeTest_testPolygonLineUnion(t *test
 }
 func TestOperationOverlayng_OverlayNGStrictModeTest_testPolygonResultLineIntersection(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_OverlayNGStrictModeTest_new(jlit_3544)
+		tc := OperationOverlayng_OverlayNGStrictModeTest_new(jlit_3928)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonResultLineIntersection()
@@ -199,7 +199,7 @@ func TestOperationOverlayng_OverlayNGStrictModeTest_testPolygonResultLineInterse
 }
 func TestOperationOverlayng_OverlayNGStrictModeTest_testPolygonResultMixedIntersection(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_OverlayNGStrictModeTest_new(jlit_3545)
+		tc := OperationOverlayng_OverlayNGStrictModeTest_new(jlit_3929)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonResultMixedIntersection()
@@ -207,7 +207,7 @@ func TestOperationOverlayng_OverlayNGStrictModeTest_testPolygonResultMixedInters
 }
 func TestOperationOverlayng_OverlayNGStrictModeTest_testPolygonTouchALIntersection(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_OverlayNGStrictModeTest_new(jlit_3546)
+		tc := OperationOverlayng_OverlayNGStrictModeTest_new(jlit_3930)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonTouchALIntersection()
@@ -215,7 +215,7 @@ func TestOperationOverlayng_OverlayNGStrictModeTest_testPolygonTouchALIntersecti
 }
 func TestOperationOverlayng_OverlayNGStrictModeTest_testPolygonTouchALPIntersection(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_OverlayNGStrictModeTest_new(jlit_3547)
+		tc := OperationOverlayng_OverlayNGStrictModeTest_new(jlit_3931)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonTouchALPIntersection()
@@ -223,7 +223,7 @@ func TestOperationOverlayng_OverlayNGStrictModeTest_testPolygonTouchALPIntersect
 }
 func TestOperationOverlayng_OverlayNGStrictModeTest_testPolygonTouchLPIntersection(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_OverlayNGStrictModeTest_new(jlit_3548)
+		tc := OperationOverlayng_OverlayNGStrictModeTest_new(jlit_3932)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonTouchLPIntersection()
@@ -231,7 +231,7 @@ func TestOperationOverlayng_OverlayNGStrictModeTest_testPolygonTouchLPIntersecti
 }
 func TestOperationOverlayng_OverlayNGStrictModeTest_testPolygonUnionCollapse(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_OverlayNGStrictModeTest_new(jlit_3549)
+		tc := OperationOverlayng_OverlayNGStrictModeTest_new(jlit_3933)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonUnionCollapse()

@@ -43,20 +43,20 @@ func Geom_GeometryCollectionImplTest_isInstance(o any) bool {
 	return ok
 }
 func Geom_GeometryCollectionImplTest_isKind(p *Testjts_GeometryTestCase) bool {
-	return p != nil && p.jkind_ >= 222 && p.jkind_ <= 222
+	return p != nil && p.jkind_ >= 232 && p.jkind_ <= 232
 }
 func Geom_GeometryCollectionImplTest_downcast(p *Testjts_GeometryTestCase) *Geom_GeometryCollectionImplTest {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 222 || p.jkind_ > 222 {
+	if p.jkind_ < 232 || p.jkind_ > 232 {
 		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.geom.GeometryCollectionImplTest"))
 	}
 	return (*Geom_GeometryCollectionImplTest)(unsafe.Pointer(p))
 }
 func Geom_GeometryCollectionImplTest_new(name *java.String) *Geom_GeometryCollectionImplTest {
 	this := &Geom_GeometryCollectionImplTest{}
-	this.jkind_ = 222
+	this.jkind_ = 232
 	this.JSetSelf(this)
 	this.Geom_GeometryCollectionImplTest_init(name)
 	return this
@@ -71,29 +71,29 @@ func Geom_GeometryCollectionImplTest_suite() junit.Test {
 	panic(java.Unsupported("runtime junit.TestSuite_new_Class"))
 }
 func (this *Geom_GeometryCollectionImplTest) TestGetDimension() {
-	var g *Geom_GeometryCollection = Geom_GeometryCollection_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1417))))
+	var g *Geom_GeometryCollection = Geom_GeometryCollection_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1668))))
 	junit.TestCase_assertEquals_int_int(int32(1), g.GetDimension())
 }
 func (this *Geom_GeometryCollectionImplTest) TestHasDimension() {
-	var mixedGC *Geom_Geometry = this.Read_String(jlit_1418)
+	var mixedGC *Geom_Geometry = this.Read_String(jlit_1669)
 	junit.TestCase_assertTrue_boolean(mixedGC.HasDimension_int(int32(0)))
 	junit.TestCase_assertTrue_boolean(mixedGC.HasDimension_int(int32(1)))
 	junit.TestCase_assertTrue_boolean(mixedGC.HasDimension_int(int32(2)))
-	var mA *Geom_Geometry = this.Read_String(jlit_1419)
+	var mA *Geom_Geometry = this.Read_String(jlit_1670)
 	junit.TestCase_assertFalse_boolean(mA.HasDimension_int(int32(0)))
 	junit.TestCase_assertFalse_boolean(mA.HasDimension_int(int32(1)))
 	junit.TestCase_assertTrue_boolean(mA.HasDimension_int(int32(2)))
-	var mL *Geom_Geometry = this.Read_String(jlit_1420)
+	var mL *Geom_Geometry = this.Read_String(jlit_1671)
 	junit.TestCase_assertFalse_boolean(mL.HasDimension_int(int32(0)))
 	junit.TestCase_assertTrue_boolean(mL.HasDimension_int(int32(1)))
 	junit.TestCase_assertFalse_boolean(mL.HasDimension_int(int32(2)))
-	var mP *Geom_Geometry = this.Read_String(jlit_569)
+	var mP *Geom_Geometry = this.Read_String(jlit_583)
 	junit.TestCase_assertTrue_boolean(mP.HasDimension_int(int32(0)))
 	junit.TestCase_assertFalse_boolean(mP.HasDimension_int(int32(1)))
 	junit.TestCase_assertFalse_boolean(mP.HasDimension_int(int32(2)))
 }
 func (this *Geom_GeometryCollectionImplTest) TestGetCoordinates() {
-	var g *Geom_GeometryCollection = Geom_GeometryCollection_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1417))))
+	var g *Geom_GeometryCollection = Geom_GeometryCollection_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1668))))
 	var coordinates []*Geom_Coordinate = g.GetCoordinates_impl()
 	junit.TestCase_assertEquals_int_int(int32(4), g.GetNumPoints_impl())
 	junit.TestCase_assertEquals_int_int(int32(4), int32(len(coordinates)))
@@ -101,7 +101,7 @@ func (this *Geom_GeometryCollectionImplTest) TestGetCoordinates() {
 	junit.TestCase_assertEquals_Object_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(Geom_Coordinate_new_double_double(float64(int32(20)), float64(int32(20)))))), Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(coordinates[int32(3)]))))
 }
 func (this *Geom_GeometryCollectionImplTest) TestGeometryCollectionIterator() {
-	var g *Geom_GeometryCollection = Geom_GeometryCollection_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1421))))
+	var g *Geom_GeometryCollection = Geom_GeometryCollection_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1672))))
 	var i *Geom_GeometryCollectionIterator = Geom_GeometryCollectionIterator_new((*Geom_Geometry)(unsafe.Pointer(g)))
 	junit.TestCase_assertTrue_boolean(i.HasNext())
 	junit.TestCase_assertTrue_boolean(Geom_GeometryCollection_isInstance(i.Next()))
@@ -109,12 +109,12 @@ func (this *Geom_GeometryCollectionImplTest) TestGeometryCollectionIterator() {
 	junit.TestCase_assertTrue_boolean(Geom_Point_isInstance(i.Next()))
 }
 func (this *Geom_GeometryCollectionImplTest) TestGetLength() {
-	var g *Geom_GeometryCollection = Geom_GeometryCollection_downcast((*Geom_Geometry)(unsafe.Pointer(Io_WKTReader_new().Read_String(jlit_1422))))
+	var g *Geom_GeometryCollection = Geom_GeometryCollection_downcast((*Geom_Geometry)(unsafe.Pointer(Io_WKTReader_new().Read_String(jlit_1673))))
 	junit.TestCase_assertEquals_double_double_double(float64(int32(112)), g.GetLength_impl(), float64(1.0e-15))
 }
 func TestGeom_GeometryCollectionImplTest_testGeometryCollectionIterator(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_GeometryCollectionImplTest_new(jlit_1423)
+		tc := Geom_GeometryCollectionImplTest_new(jlit_1674)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestGeometryCollectionIterator()
@@ -122,7 +122,7 @@ func TestGeom_GeometryCollectionImplTest_testGeometryCollectionIterator(t *testi
 }
 func TestGeom_GeometryCollectionImplTest_testGetCoordinates(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_GeometryCollectionImplTest_new(jlit_1424)
+		tc := Geom_GeometryCollectionImplTest_new(jlit_1675)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestGetCoordinates()
@@ -130,7 +130,7 @@ func TestGeom_GeometryCollectionImplTest_testGetCoordinates(t *testing.T) {
 }
 func TestGeom_GeometryCollectionImplTest_testGetDimension(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_GeometryCollectionImplTest_new(jlit_1425)
+		tc := Geom_GeometryCollectionImplTest_new(jlit_1676)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestGetDimension()
@@ -138,7 +138,7 @@ func TestGeom_GeometryCollectionImplTest_testGetDimension(t *testing.T) {
 }
 func TestGeom_GeometryCollectionImplTest_testGetLength(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_GeometryCollectionImplTest_new(jlit_1426)
+		tc := Geom_GeometryCollectionImplTest_new(jlit_1677)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestGetLength()
@@ -146,7 +146,7 @@ func TestGeom_GeometryCollectionImplTest_testGetLength(t *testing.T) {
 }
 func TestGeom_GeometryCollectionImplTest_testHasDimension(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_GeometryCollectionImplTest_new(jlit_1427)
+		tc := Geom_GeometryCollectionImplTest_new(jlit_1678)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestHasDimension()

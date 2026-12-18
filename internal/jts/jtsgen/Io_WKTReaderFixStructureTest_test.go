@@ -42,20 +42,20 @@ func Io_WKTReaderFixStructureTest_isInstance(o any) bool {
 	return ok
 }
 func Io_WKTReaderFixStructureTest_isKind(p *Testjts_GeometryTestCase) bool {
-	return p != nil && p.jkind_ >= 236 && p.jkind_ <= 236
+	return p != nil && p.jkind_ >= 248 && p.jkind_ <= 248
 }
 func Io_WKTReaderFixStructureTest_downcast(p *Testjts_GeometryTestCase) *Io_WKTReaderFixStructureTest {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 236 || p.jkind_ > 236 {
+	if p.jkind_ < 248 || p.jkind_ > 248 {
 		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.io.WKTReaderFixStructureTest"))
 	}
 	return (*Io_WKTReaderFixStructureTest)(unsafe.Pointer(p))
 }
 func Io_WKTReaderFixStructureTest_new(name *java.String) *Io_WKTReaderFixStructureTest {
 	this := &Io_WKTReaderFixStructureTest{}
-	this.jkind_ = 236
+	this.jkind_ = 248
 	this.JSetSelf(this)
 	this.Io_WKTReaderFixStructureTest_init(name)
 	return this
@@ -67,25 +67,25 @@ func (this *Io_WKTReaderFixStructureTest) Io_WKTReaderFixStructureTest_init(name
 	this.readerFix.SetFixStructure_boolean(true)
 }
 func (this *Io_WKTReaderFixStructureTest) TestLineaStringShort() {
-	this.checkFixStructure_String(jlit_2220)
+	this.checkFixStructure_String(jlit_2513)
 }
 func (this *Io_WKTReaderFixStructureTest) TestLinearRingUnclosed() {
-	this.checkFixStructure_String(jlit_2221)
+	this.checkFixStructure_String(jlit_2514)
 }
 func (this *Io_WKTReaderFixStructureTest) TestLinearRingShort() {
-	this.checkFixStructure_String(jlit_2222)
+	this.checkFixStructure_String(jlit_2515)
 }
 func (this *Io_WKTReaderFixStructureTest) TestPolygonShort() {
-	this.checkFixStructure_String(jlit_2223)
+	this.checkFixStructure_String(jlit_2516)
 }
 func (this *Io_WKTReaderFixStructureTest) TestPolygonUnclosed() {
-	this.checkFixStructure_String(jlit_2224)
+	this.checkFixStructure_String(jlit_2517)
 }
 func (this *Io_WKTReaderFixStructureTest) TestPolygonUnclosedHole() {
-	this.checkFixStructure_String(jlit_2225)
+	this.checkFixStructure_String(jlit_2518)
 }
 func (this *Io_WKTReaderFixStructureTest) TestCollection() {
-	this.checkFixStructure_String(jlit_2226)
+	this.checkFixStructure_String(jlit_2519)
 }
 func (this *Io_WKTReaderFixStructureTest) checkFixStructure_String(wkt *java.String) {
 	this.checkHasBadStructure_String(wkt)
@@ -98,7 +98,7 @@ func (this *Io_WKTReaderFixStructureTest) checkHasBadStructure_String(wkt *java.
 	java.Try(func() int {
 		{
 			this.reader.Read_String(wkt)
-			junit.TestCase_fail_String(jlit_2227)
+			junit.TestCase_fail_String(jlit_2520)
 		}
 		return 0
 	}, func(jex any) (int, bool) {
@@ -114,7 +114,7 @@ func (this *Io_WKTReaderFixStructureTest) checkHasBadStructure_String(wkt *java.
 }
 func TestIo_WKTReaderFixStructureTest_testCollection(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKTReaderFixStructureTest_new(jlit_2228)
+		tc := Io_WKTReaderFixStructureTest_new(jlit_2521)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestCollection()
@@ -122,7 +122,7 @@ func TestIo_WKTReaderFixStructureTest_testCollection(t *testing.T) {
 }
 func TestIo_WKTReaderFixStructureTest_testLineaStringShort(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKTReaderFixStructureTest_new(jlit_2229)
+		tc := Io_WKTReaderFixStructureTest_new(jlit_2522)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestLineaStringShort()
@@ -130,7 +130,7 @@ func TestIo_WKTReaderFixStructureTest_testLineaStringShort(t *testing.T) {
 }
 func TestIo_WKTReaderFixStructureTest_testLinearRingShort(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKTReaderFixStructureTest_new(jlit_2230)
+		tc := Io_WKTReaderFixStructureTest_new(jlit_2523)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestLinearRingShort()
@@ -138,7 +138,7 @@ func TestIo_WKTReaderFixStructureTest_testLinearRingShort(t *testing.T) {
 }
 func TestIo_WKTReaderFixStructureTest_testLinearRingUnclosed(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKTReaderFixStructureTest_new(jlit_2231)
+		tc := Io_WKTReaderFixStructureTest_new(jlit_2524)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestLinearRingUnclosed()
@@ -146,7 +146,7 @@ func TestIo_WKTReaderFixStructureTest_testLinearRingUnclosed(t *testing.T) {
 }
 func TestIo_WKTReaderFixStructureTest_testPolygonShort(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKTReaderFixStructureTest_new(jlit_2232)
+		tc := Io_WKTReaderFixStructureTest_new(jlit_2525)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonShort()
@@ -154,7 +154,7 @@ func TestIo_WKTReaderFixStructureTest_testPolygonShort(t *testing.T) {
 }
 func TestIo_WKTReaderFixStructureTest_testPolygonUnclosed(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKTReaderFixStructureTest_new(jlit_2233)
+		tc := Io_WKTReaderFixStructureTest_new(jlit_2526)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonUnclosed()
@@ -162,7 +162,7 @@ func TestIo_WKTReaderFixStructureTest_testPolygonUnclosed(t *testing.T) {
 }
 func TestIo_WKTReaderFixStructureTest_testPolygonUnclosedHole(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKTReaderFixStructureTest_new(jlit_2234)
+		tc := Io_WKTReaderFixStructureTest_new(jlit_2527)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonUnclosedHole()

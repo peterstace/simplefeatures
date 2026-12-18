@@ -53,7 +53,7 @@ const OperationValid_TopologyValidationError_TOO_FEW_POINTS int32 = int32(9)
 const OperationValid_TopologyValidationError_INVALID_COORDINATE int32 = int32(10)
 const OperationValid_TopologyValidationError_RING_NOT_CLOSED int32 = int32(11)
 
-var OperationValid_TopologyValidationError_errMsg []*java.String = []*java.String{jlit_383, jlit_384, jlit_385, jlit_386, jlit_387, jlit_388, jlit_389, jlit_390, jlit_391, jlit_392, jlit_393, jlit_394}
+var OperationValid_TopologyValidationError_errMsg []*java.String = []*java.String{jlit_394, jlit_395, jlit_396, jlit_397, jlit_398, jlit_399, jlit_400, jlit_401, jlit_402, jlit_403, jlit_404, jlit_405}
 
 func OperationValid_TopologyValidationError_new_int_Coordinate(errorType int32, pt *Geom_Coordinate) *OperationValid_TopologyValidationError {
 	this := &OperationValid_TopologyValidationError{}
@@ -85,9 +85,9 @@ func (this *OperationValid_TopologyValidationError) GetMessage() *java.String {
 	return OperationValid_TopologyValidationError_errMsg[this.errorType]
 }
 func (this *OperationValid_TopologyValidationError) ToString() *java.String {
-	var locStr *java.String = jlit_0
+	var locStr *java.String = jlit_141
 	if this.pt != nil {
-		locStr = java.Concat(jlit_395, java.StrOfObject(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(this.pt)))))
+		locStr = java.Concat(jlit_406, java.StrOfObject(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(this.pt)))))
 	}
 	return java.Concat(this.GetMessage(), locStr)
 }

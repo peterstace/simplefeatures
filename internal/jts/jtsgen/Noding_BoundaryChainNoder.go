@@ -85,11 +85,66 @@ func Noding_BoundaryChainNoder_extractChains(boundaryChains []*Noding_BoundaryCh
 	return chainList
 }
 func (this *Noding_BoundaryChainNoder) ComputeNodes_Collection(segStrings java.Collection) {
-	var segSet *java.HashSet = java.HashSet_new()
+	var boundarySegSet *java.HashSet = java.HashSet_new()
 	var boundaryChains []*Noding_BoundaryChainNoder_BoundaryChainMap = make([]*Noding_BoundaryChainNoder_BoundaryChainMap, segStrings.Size())
-	Noding_BoundaryChainNoder_addSegments_Collection_HashSet_BoundaryChainMapArr(segStrings, segSet, boundaryChains)
-	Noding_BoundaryChainNoder_markBoundarySegments(segSet)
+	Noding_BoundaryChainNoder_addSegments_Collection_HashSet_BoundaryChainMapArr(segStrings, boundarySegSet, boundaryChains)
+	Noding_BoundaryChainNoder_markBoundarySegments(boundarySegSet)
 	this.chainList = Noding_BoundaryChainNoder_extractChains(boundaryChains)
+	var nodePts java.Set = this.findNodePts_List(this.chainList)
+	if nodePts.Size() > int32(0) {
+		this.chainList = this.nodeChains_List_Set(this.chainList, nodePts)
+	}
+}
+func (this *Noding_BoundaryChainNoder) findNodePts_List(segStrings java.List) java.Set {
+	var interorVertices java.Set = java.AnyTo[java.Set](java.Ref(java.HashSet_new()))
+	var nodes java.Set = java.AnyTo[java.Set](java.Ref(java.HashSet_new()))
+	for jt0 := segStrings.Iterator(); jt0.HasNext(); {
+		var ss Noding_SegmentString = java.AnyTo[Noding_SegmentString](jt0.Next())
+		nodes.Add_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(ss.GetCoordinate_int(int32(0))))))
+		nodes.Add_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(ss.GetCoordinate_int((ss.Size() - int32(1)))))))
+		{
+			var i int32 = int32(1)
+			for ; i < (ss.Size() - int32(1)); i++ {
+				var p *Geom_Coordinate = ss.GetCoordinate_int(i)
+				if interorVertices.Contains_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(p)))) {
+					nodes.Add_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(p))))
+				}
+				interorVertices.Add_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(p))))
+			}
+		}
+	}
+	return nodes
+}
+func (this *Noding_BoundaryChainNoder) nodeChains_List_Set(chains java.List, nodePts java.Set) java.List {
+	var nodedChains java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	for jt0 := chains.Iterator(); jt0.HasNext(); {
+		var chain Noding_SegmentString = java.AnyTo[Noding_SegmentString](jt0.Next())
+		this.nodeChain_SegmentString_Set_List(chain, nodePts, nodedChains)
+	}
+	return nodedChains
+}
+func (this *Noding_BoundaryChainNoder) nodeChain_SegmentString_Set_List(chain Noding_SegmentString, nodePts java.Set, nodedChains java.List) {
+	var start int32 = int32(0)
+	for start < (chain.Size() - int32(1)) {
+		var end int32 = this.findNodeIndex_SegmentString_int_Set(chain, start, nodePts)
+		if (start == int32(0)) && (end == (chain.Size() - int32(1))) {
+			nodedChains.Add_Object(chain)
+			return
+		}
+		nodedChains.Add_Object(Noding_BasicSegmentString_toAny((*Noding_BasicSegmentString)(unsafe.Pointer(Noding_BasicSegmentString_substring(chain, start, end)))))
+		start = end
+	}
+}
+func (this *Noding_BoundaryChainNoder) findNodeIndex_SegmentString_int_Set(chain Noding_SegmentString, start int32, nodePts java.Set) int32 {
+	{
+		var i int32 = (start + int32(1))
+		for ; i < chain.Size(); i++ {
+			if nodePts.Contains_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(chain.GetCoordinate_int(i))))) {
+				return i
+			}
+		}
+	}
+	return (chain.Size() - int32(1))
 }
 func (this *Noding_BoundaryChainNoder) GetNodedSubstrings() java.Collection {
 	return java.AnyTo[java.Collection](this.chainList)
@@ -211,20 +266,20 @@ func Noding_BoundaryChainNoder_Segment_isInstance(o any) bool {
 	return ok
 }
 func Noding_BoundaryChainNoder_Segment_isKind(p *Geom_LineSegment) bool {
-	return p != nil && p.jkind_ >= 84 && p.jkind_ <= 84
+	return p != nil && p.jkind_ >= 85 && p.jkind_ <= 85
 }
 func Noding_BoundaryChainNoder_Segment_downcast(p *Geom_LineSegment) *Noding_BoundaryChainNoder_Segment {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 84 || p.jkind_ > 84 {
+	if p.jkind_ < 85 || p.jkind_ > 85 {
 		panic(java.ClassCastError(Geom_LineSegment_toAny(p), "org.locationtech.jts.noding.BoundaryChainNoder$Segment"))
 	}
 	return (*Noding_BoundaryChainNoder_Segment)(unsafe.Pointer(p))
 }
 func Noding_BoundaryChainNoder_Segment_new(p0 *Geom_Coordinate, p1 *Geom_Coordinate, segMap *Noding_BoundaryChainNoder_BoundaryChainMap, index int32) *Noding_BoundaryChainNoder_Segment {
 	this := &Noding_BoundaryChainNoder_Segment{}
-	this.jkind_ = 84
+	this.jkind_ = 85
 	this.Noding_BoundaryChainNoder_Segment_init(p0, p1, segMap, index)
 	return this
 }

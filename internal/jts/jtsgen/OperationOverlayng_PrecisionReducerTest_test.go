@@ -40,20 +40,20 @@ func OperationOverlayng_PrecisionReducerTest_isInstance(o any) bool {
 	return ok
 }
 func OperationOverlayng_PrecisionReducerTest_isKind(p *Testjts_GeometryTestCase) bool {
-	return p != nil && p.jkind_ >= 271 && p.jkind_ <= 271
+	return p != nil && p.jkind_ >= 283 && p.jkind_ <= 283
 }
 func OperationOverlayng_PrecisionReducerTest_downcast(p *Testjts_GeometryTestCase) *OperationOverlayng_PrecisionReducerTest {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 271 || p.jkind_ > 271 {
+	if p.jkind_ < 283 || p.jkind_ > 283 {
 		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.overlayng.PrecisionReducerTest"))
 	}
 	return (*OperationOverlayng_PrecisionReducerTest)(unsafe.Pointer(p))
 }
 func OperationOverlayng_PrecisionReducerTest_new(name *java.String) *OperationOverlayng_PrecisionReducerTest {
 	this := &OperationOverlayng_PrecisionReducerTest{}
-	this.jkind_ = 271
+	this.jkind_ = 283
 	this.JSetSelf(this)
 	this.OperationOverlayng_PrecisionReducerTest_init(name)
 	return this
@@ -62,43 +62,43 @@ func (this *OperationOverlayng_PrecisionReducerTest) OperationOverlayng_Precisio
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *OperationOverlayng_PrecisionReducerTest) TestPolygonBoxEmpty() {
-	this.checkReduce_String_double_String(jlit_3789, float64(int32(1)), jlit_534)
+	this.checkReduce_String_double_String(jlit_4173, float64(int32(1)), jlit_548)
 }
 func (this *OperationOverlayng_PrecisionReducerTest) TestPolygonThinEmpty() {
-	this.checkReduce_String_double_String(jlit_3790, float64(int32(1)), jlit_534)
+	this.checkReduce_String_double_String(jlit_4174, float64(int32(1)), jlit_548)
 }
 func (this *OperationOverlayng_PrecisionReducerTest) TestPolygonGore() {
-	this.checkReduce_String_double_String(jlit_3791, float64(int32(1)), jlit_3792)
+	this.checkReduce_String_double_String(jlit_4175, float64(int32(1)), jlit_4176)
 }
 func (this *OperationOverlayng_PrecisionReducerTest) TestPolygonGore2() {
-	this.checkReduce_String_double_String(jlit_3793, float64(int32(1)), jlit_3794)
+	this.checkReduce_String_double_String(jlit_4177, float64(int32(1)), jlit_4178)
 }
 func (this *OperationOverlayng_PrecisionReducerTest) TestPolygonGoreToHole() {
-	this.checkReduce_String_double_String(jlit_3795, float64(int32(1)), jlit_3796)
+	this.checkReduce_String_double_String(jlit_4179, float64(int32(1)), jlit_4180)
 }
 func (this *OperationOverlayng_PrecisionReducerTest) TestPolygonSpike() {
-	this.checkReduce_String_double_String(jlit_3797, float64(int32(1)), jlit_3798)
+	this.checkReduce_String_double_String(jlit_4181, float64(int32(1)), jlit_4182)
 }
 func (this *OperationOverlayng_PrecisionReducerTest) TestPolygonNarrowHole() {
-	this.checkReduce_String_double_String(jlit_3799, float64(int32(1)), jlit_3800)
+	this.checkReduce_String_double_String(jlit_4183, float64(int32(1)), jlit_4184)
 }
 func (this *OperationOverlayng_PrecisionReducerTest) TestPolygonWideHole() {
-	this.checkReduce_String_double_String(jlit_3801, float64(int32(1)), jlit_3802)
+	this.checkReduce_String_double_String(jlit_4185, float64(int32(1)), jlit_4186)
 }
 func (this *OperationOverlayng_PrecisionReducerTest) TestMultiPolygonGap() {
-	this.checkReduce_String_double_String(jlit_3803, float64(int32(1)), jlit_3804)
+	this.checkReduce_String_double_String(jlit_4187, float64(int32(1)), jlit_4188)
 }
 func (this *OperationOverlayng_PrecisionReducerTest) TestMultiPolygonGapToHole() {
-	this.checkReduce_String_double_String(jlit_3805, float64(int32(1)), jlit_3806)
+	this.checkReduce_String_double_String(jlit_4189, float64(int32(1)), jlit_4190)
 }
 func (this *OperationOverlayng_PrecisionReducerTest) TestLine() {
-	this.checkReduce_String_double_String(jlit_3807, float64(0.5), jlit_3808)
+	this.checkReduce_String_double_String(jlit_4191, float64(0.5), jlit_4192)
 }
 func (this *OperationOverlayng_PrecisionReducerTest) TestCollapsedLine() {
-	this.checkReduce_String_double_String(jlit_3809, float64(int32(1)), jlit_540)
+	this.checkReduce_String_double_String(jlit_4193, float64(int32(1)), jlit_554)
 }
 func (this *OperationOverlayng_PrecisionReducerTest) TestCollapsedNodedLine() {
-	this.checkReduce_String_double_String(jlit_3810, float64(int32(1)), jlit_3811)
+	this.checkReduce_String_double_String(jlit_4194, float64(int32(1)), jlit_4195)
 }
 func (this *OperationOverlayng_PrecisionReducerTest) checkReduce_String_double_String(wkt *java.String, scaleFactor float64, wktExpected *java.String) {
 	var geom *Geom_Geometry = this.Read_String(wkt)
@@ -109,7 +109,7 @@ func (this *OperationOverlayng_PrecisionReducerTest) checkReduce_String_double_S
 }
 func TestOperationOverlayng_PrecisionReducerTest_testCollapsedLine(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_PrecisionReducerTest_new(jlit_836)
+		tc := OperationOverlayng_PrecisionReducerTest_new(jlit_884)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestCollapsedLine()
@@ -117,7 +117,7 @@ func TestOperationOverlayng_PrecisionReducerTest_testCollapsedLine(t *testing.T)
 }
 func TestOperationOverlayng_PrecisionReducerTest_testCollapsedNodedLine(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_PrecisionReducerTest_new(jlit_3812)
+		tc := OperationOverlayng_PrecisionReducerTest_new(jlit_4196)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestCollapsedNodedLine()
@@ -125,7 +125,7 @@ func TestOperationOverlayng_PrecisionReducerTest_testCollapsedNodedLine(t *testi
 }
 func TestOperationOverlayng_PrecisionReducerTest_testLine(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_PrecisionReducerTest_new(jlit_1255)
+		tc := OperationOverlayng_PrecisionReducerTest_new(jlit_1494)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestLine()
@@ -133,7 +133,7 @@ func TestOperationOverlayng_PrecisionReducerTest_testLine(t *testing.T) {
 }
 func TestOperationOverlayng_PrecisionReducerTest_testMultiPolygonGap(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_PrecisionReducerTest_new(jlit_3813)
+		tc := OperationOverlayng_PrecisionReducerTest_new(jlit_4197)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMultiPolygonGap()
@@ -141,7 +141,7 @@ func TestOperationOverlayng_PrecisionReducerTest_testMultiPolygonGap(t *testing.
 }
 func TestOperationOverlayng_PrecisionReducerTest_testMultiPolygonGapToHole(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_PrecisionReducerTest_new(jlit_3814)
+		tc := OperationOverlayng_PrecisionReducerTest_new(jlit_4198)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMultiPolygonGapToHole()
@@ -149,7 +149,7 @@ func TestOperationOverlayng_PrecisionReducerTest_testMultiPolygonGapToHole(t *te
 }
 func TestOperationOverlayng_PrecisionReducerTest_testPolygonBoxEmpty(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_PrecisionReducerTest_new(jlit_3815)
+		tc := OperationOverlayng_PrecisionReducerTest_new(jlit_4199)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonBoxEmpty()
@@ -157,7 +157,7 @@ func TestOperationOverlayng_PrecisionReducerTest_testPolygonBoxEmpty(t *testing.
 }
 func TestOperationOverlayng_PrecisionReducerTest_testPolygonGore(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_PrecisionReducerTest_new(jlit_3816)
+		tc := OperationOverlayng_PrecisionReducerTest_new(jlit_4200)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonGore()
@@ -165,7 +165,7 @@ func TestOperationOverlayng_PrecisionReducerTest_testPolygonGore(t *testing.T) {
 }
 func TestOperationOverlayng_PrecisionReducerTest_testPolygonGore2(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_PrecisionReducerTest_new(jlit_3817)
+		tc := OperationOverlayng_PrecisionReducerTest_new(jlit_4201)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonGore2()
@@ -173,7 +173,7 @@ func TestOperationOverlayng_PrecisionReducerTest_testPolygonGore2(t *testing.T) 
 }
 func TestOperationOverlayng_PrecisionReducerTest_testPolygonGoreToHole(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_PrecisionReducerTest_new(jlit_3818)
+		tc := OperationOverlayng_PrecisionReducerTest_new(jlit_4202)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonGoreToHole()
@@ -181,7 +181,7 @@ func TestOperationOverlayng_PrecisionReducerTest_testPolygonGoreToHole(t *testin
 }
 func TestOperationOverlayng_PrecisionReducerTest_testPolygonNarrowHole(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_PrecisionReducerTest_new(jlit_3819)
+		tc := OperationOverlayng_PrecisionReducerTest_new(jlit_4203)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonNarrowHole()
@@ -189,7 +189,7 @@ func TestOperationOverlayng_PrecisionReducerTest_testPolygonNarrowHole(t *testin
 }
 func TestOperationOverlayng_PrecisionReducerTest_testPolygonSpike(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_PrecisionReducerTest_new(jlit_3820)
+		tc := OperationOverlayng_PrecisionReducerTest_new(jlit_4204)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonSpike()
@@ -197,7 +197,7 @@ func TestOperationOverlayng_PrecisionReducerTest_testPolygonSpike(t *testing.T) 
 }
 func TestOperationOverlayng_PrecisionReducerTest_testPolygonThinEmpty(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_PrecisionReducerTest_new(jlit_3821)
+		tc := OperationOverlayng_PrecisionReducerTest_new(jlit_4205)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonThinEmpty()
@@ -205,7 +205,7 @@ func TestOperationOverlayng_PrecisionReducerTest_testPolygonThinEmpty(t *testing
 }
 func TestOperationOverlayng_PrecisionReducerTest_testPolygonWideHole(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_PrecisionReducerTest_new(jlit_3822)
+		tc := OperationOverlayng_PrecisionReducerTest_new(jlit_4206)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonWideHole()

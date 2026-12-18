@@ -40,20 +40,20 @@ func OperationOverlayng_CoverageUnionTest_isInstance(o any) bool {
 	return ok
 }
 func OperationOverlayng_CoverageUnionTest_isKind(p *Testjts_GeometryTestCase) bool {
-	return p != nil && p.jkind_ >= 253 && p.jkind_ <= 253
+	return p != nil && p.jkind_ >= 265 && p.jkind_ <= 265
 }
 func OperationOverlayng_CoverageUnionTest_downcast(p *Testjts_GeometryTestCase) *OperationOverlayng_CoverageUnionTest {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 253 || p.jkind_ > 253 {
+	if p.jkind_ < 265 || p.jkind_ > 265 {
 		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.overlayng.CoverageUnionTest"))
 	}
 	return (*OperationOverlayng_CoverageUnionTest)(unsafe.Pointer(p))
 }
 func OperationOverlayng_CoverageUnionTest_new(name *java.String) *OperationOverlayng_CoverageUnionTest {
 	this := &OperationOverlayng_CoverageUnionTest{}
-	this.jkind_ = 253
+	this.jkind_ = 265
 	this.JSetSelf(this)
 	this.OperationOverlayng_CoverageUnionTest_init(name)
 	return this
@@ -62,31 +62,40 @@ func (this *OperationOverlayng_CoverageUnionTest) OperationOverlayng_CoverageUni
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *OperationOverlayng_CoverageUnionTest) TestPolygonsSimple() {
-	this.checkUnion_String_String(jlit_3301, jlit_3302)
+	this.checkUnion_String_String(jlit_3684, jlit_3685)
 }
 func (this *OperationOverlayng_CoverageUnionTest) TestPolygonsConcentricDonuts() {
-	this.checkUnion_String_String(jlit_3303, jlit_3304)
+	this.checkUnion_String_String(jlit_3686, jlit_3687)
 }
 func (this *OperationOverlayng_CoverageUnionTest) TestPolygonsConcentricHalfDonuts() {
-	this.checkUnion_String_String(jlit_3305, jlit_3306)
+	this.checkUnion_String_String(jlit_3688, jlit_3689)
 }
-func (this *OperationOverlayng_CoverageUnionTest) TestPolygonsNested() {
-	this.checkUnion_String_String(jlit_3307, jlit_3308)
+func (this *OperationOverlayng_CoverageUnionTest) TestHoleTouchingSide() {
+	this.checkUnion_String_String(jlit_1413, jlit_1414)
+}
+func (this *OperationOverlayng_CoverageUnionTest) TestHolesTouchingSide() {
+	this.checkUnion_String_String(jlit_1415, jlit_1416)
+}
+func (this *OperationOverlayng_CoverageUnionTest) TestHolesTouching() {
+	this.checkUnion_String_String(jlit_1417, jlit_1418)
 }
 func (this *OperationOverlayng_CoverageUnionTest) TestPolygonsFormingHole() {
-	this.checkUnion_String_String(jlit_3309, jlit_3310)
+	this.checkUnion_String_String(jlit_3690, jlit_3691)
 }
 func (this *OperationOverlayng_CoverageUnionTest) TestPolygonsSquareGrid() {
-	this.checkUnion_String_String(jlit_3311, jlit_3312)
+	this.checkUnion_String_String(jlit_3692, jlit_3693)
+}
+func (this *OperationOverlayng_CoverageUnionTest) TestPolygonsNested() {
+	this.checkUnion_String_String(jlit_3694, jlit_3695)
 }
 func (this *OperationOverlayng_CoverageUnionTest) TestLinesSequential() {
-	this.checkUnion_String_String(jlit_3313, jlit_3314)
+	this.checkUnion_String_String(jlit_3696, jlit_3697)
 }
 func (this *OperationOverlayng_CoverageUnionTest) TestLinesOverlapping() {
-	this.checkUnion_String_String(jlit_3315, jlit_3316)
+	this.checkUnion_String_String(jlit_3698, jlit_3699)
 }
 func (this *OperationOverlayng_CoverageUnionTest) TestLinesNetwork() {
-	this.checkUnion_String_String(jlit_3317, jlit_3318)
+	this.checkUnion_String_String(jlit_3700, jlit_3701)
 }
 func (this *OperationOverlayng_CoverageUnionTest) checkUnion_String_String(wkt *java.String, wktExpected *java.String) {
 	var coverage *Geom_Geometry = this.Read_String(wkt)
@@ -94,9 +103,33 @@ func (this *OperationOverlayng_CoverageUnionTest) checkUnion_String_String(wkt *
 	var result *Geom_Geometry = OperationOverlayng_CoverageUnion_union(coverage)
 	this.CheckEqual_Geometry_Geometry(expected, result)
 }
+func TestOperationOverlayng_CoverageUnionTest_testHoleTouchingSide(t *testing.T) {
+	junit.Run(t, func() {
+		tc := OperationOverlayng_CoverageUnionTest_new(jlit_1422)
+		tc.SetUp_impl()
+		defer tc.TearDown()
+		tc.TestHoleTouchingSide()
+	})
+}
+func TestOperationOverlayng_CoverageUnionTest_testHolesTouching(t *testing.T) {
+	junit.Run(t, func() {
+		tc := OperationOverlayng_CoverageUnionTest_new(jlit_1423)
+		tc.SetUp_impl()
+		defer tc.TearDown()
+		tc.TestHolesTouching()
+	})
+}
+func TestOperationOverlayng_CoverageUnionTest_testHolesTouchingSide(t *testing.T) {
+	junit.Run(t, func() {
+		tc := OperationOverlayng_CoverageUnionTest_new(jlit_1424)
+		tc.SetUp_impl()
+		defer tc.TearDown()
+		tc.TestHolesTouchingSide()
+	})
+}
 func TestOperationOverlayng_CoverageUnionTest_testLinesNetwork(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_CoverageUnionTest_new(jlit_3319)
+		tc := OperationOverlayng_CoverageUnionTest_new(jlit_3702)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestLinesNetwork()
@@ -104,7 +137,7 @@ func TestOperationOverlayng_CoverageUnionTest_testLinesNetwork(t *testing.T) {
 }
 func TestOperationOverlayng_CoverageUnionTest_testLinesOverlapping(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_CoverageUnionTest_new(jlit_3320)
+		tc := OperationOverlayng_CoverageUnionTest_new(jlit_3703)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestLinesOverlapping()
@@ -112,7 +145,7 @@ func TestOperationOverlayng_CoverageUnionTest_testLinesOverlapping(t *testing.T)
 }
 func TestOperationOverlayng_CoverageUnionTest_testLinesSequential(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_CoverageUnionTest_new(jlit_3321)
+		tc := OperationOverlayng_CoverageUnionTest_new(jlit_3704)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestLinesSequential()
@@ -120,7 +153,7 @@ func TestOperationOverlayng_CoverageUnionTest_testLinesSequential(t *testing.T) 
 }
 func TestOperationOverlayng_CoverageUnionTest_testPolygonsConcentricDonuts(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_CoverageUnionTest_new(jlit_3322)
+		tc := OperationOverlayng_CoverageUnionTest_new(jlit_3705)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonsConcentricDonuts()
@@ -128,7 +161,7 @@ func TestOperationOverlayng_CoverageUnionTest_testPolygonsConcentricDonuts(t *te
 }
 func TestOperationOverlayng_CoverageUnionTest_testPolygonsConcentricHalfDonuts(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_CoverageUnionTest_new(jlit_3323)
+		tc := OperationOverlayng_CoverageUnionTest_new(jlit_3706)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonsConcentricHalfDonuts()
@@ -136,7 +169,7 @@ func TestOperationOverlayng_CoverageUnionTest_testPolygonsConcentricHalfDonuts(t
 }
 func TestOperationOverlayng_CoverageUnionTest_testPolygonsFormingHole(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_CoverageUnionTest_new(jlit_3324)
+		tc := OperationOverlayng_CoverageUnionTest_new(jlit_3707)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonsFormingHole()
@@ -144,7 +177,7 @@ func TestOperationOverlayng_CoverageUnionTest_testPolygonsFormingHole(t *testing
 }
 func TestOperationOverlayng_CoverageUnionTest_testPolygonsNested(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_CoverageUnionTest_new(jlit_3325)
+		tc := OperationOverlayng_CoverageUnionTest_new(jlit_3708)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonsNested()
@@ -152,7 +185,7 @@ func TestOperationOverlayng_CoverageUnionTest_testPolygonsNested(t *testing.T) {
 }
 func TestOperationOverlayng_CoverageUnionTest_testPolygonsSimple(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_CoverageUnionTest_new(jlit_3326)
+		tc := OperationOverlayng_CoverageUnionTest_new(jlit_3709)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonsSimple()
@@ -160,7 +193,7 @@ func TestOperationOverlayng_CoverageUnionTest_testPolygonsSimple(t *testing.T) {
 }
 func TestOperationOverlayng_CoverageUnionTest_testPolygonsSquareGrid(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_CoverageUnionTest_new(jlit_3327)
+		tc := OperationOverlayng_CoverageUnionTest_new(jlit_3710)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonsSquareGrid()

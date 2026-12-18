@@ -48,7 +48,7 @@ func (this *Algorithm_OrientationIndexFailureTest) Algorithm_OrientationIndexFai
 func Algorithm_OrientationIndexFailureTest_isAllOrientationsEqual(p0x float64, p0y float64, p1x float64, p1y float64, p2x float64, p2y float64) bool {
 	var pts []*Geom_Coordinate = []*Geom_Coordinate{Geom_Coordinate_new_double_double(p0x, p0y), Geom_Coordinate_new_double_double(p1x, p1y), Geom_Coordinate_new_double_double(p2x, p2y)}
 	if !Algorithm_OrientationIndexFailureTest_isAllOrientationsEqualDD(pts) {
-		panic(java.Ref(java.IllegalStateException_new_String(jlit_611)))
+		panic(java.Ref(java.IllegalStateException_new_String(jlit_646)))
 	}
 	return Algorithm_OrientationIndexTest_isAllOrientationsEqual_CoordinateArr(pts)
 }
@@ -72,7 +72,7 @@ func Algorithm_OrientationIndexFailureTest_isAllOrientationsEqualRD(pts []*Geom_
 	return ((orient[int32(0)] == orient[int32(1)]) && (orient[int32(0)] == orient[int32(2)]))
 }
 func (this *Algorithm_OrientationIndexFailureTest) TestSanity() {
-	junit.TestCase_assertTrue_boolean(Algorithm_OrientationIndexTest_isAllOrientationsEqual_CoordinateArr(Algorithm_OrientationIndexTest_getCoordinates(jlit_612)))
+	junit.TestCase_assertTrue_boolean(Algorithm_OrientationIndexTest_isAllOrientationsEqual_CoordinateArr(Algorithm_OrientationIndexTest_getCoordinates(jlit_647)))
 }
 func (this *Algorithm_OrientationIndexFailureTest) TestBadCCW() {
 	var pts []*Geom_Coordinate = []*Geom_Coordinate{Geom_Coordinate_new_double_double(float64(1.4540766091864998), float64(-7.989685402102996)), Geom_Coordinate_new_double_double(float64(23.131039116367354), float64(-7.004368924503866)), Geom_Coordinate_new_double_double(float64(1.4540766091865), float64(-7.989685402102996))}
@@ -116,8 +116,8 @@ func (this *Algorithm_OrientationIndexFailureTest) TestSimpleFail() {
 	var q *Geom_Coordinate = Geom_Coordinate_new_double_double(float64(2.6), float64(int32(3)))
 	var indexDD int32 = Algorithm_CGAlgorithmsDD_orientationIndex_Coordinate_Coordinate_Coordinate(p1, p2, q)
 	var index int32 = Algorithm_NonRobustCGAlgorithms_orientationIndex(p1, p2, q)
-	junit.TestCase_assertTrue_String_boolean(jlit_613, (indexDD != int32(0)))
-	junit.TestCase_assertTrue_String_boolean(jlit_614, (index != int32(0)))
+	junit.TestCase_assertTrue_String_boolean(jlit_648, (indexDD != int32(0)))
+	junit.TestCase_assertTrue_String_boolean(jlit_649, (index != int32(0)))
 }
 func (this *Algorithm_OrientationIndexFailureTest) CheckOrientation_CoordinateArr(pts []*Geom_Coordinate) {
 	this.checkDD_CoordinateArr_boolean(pts, true)
@@ -125,17 +125,17 @@ func (this *Algorithm_OrientationIndexFailureTest) CheckOrientation_CoordinateAr
 	this.checkOriginalJTS_CoordinateArr_boolean(pts, false)
 }
 func (this *Algorithm_OrientationIndexFailureTest) checkShewchuk_CoordinateArr_boolean(pts []*Geom_Coordinate, expected bool) {
-	junit.TestCase_assertTrue_String_boolean(jlit_615, (expected == Algorithm_OrientationIndexFailureTest_isAllOrientationsEqualSD(pts)))
+	junit.TestCase_assertTrue_String_boolean(jlit_650, (expected == Algorithm_OrientationIndexFailureTest_isAllOrientationsEqualSD(pts)))
 }
 func (this *Algorithm_OrientationIndexFailureTest) checkOriginalJTS_CoordinateArr_boolean(pts []*Geom_Coordinate, expected bool) {
-	junit.TestCase_assertTrue_String_boolean(jlit_616, (expected == Algorithm_OrientationIndexFailureTest_isAllOrientationsEqualRD(pts)))
+	junit.TestCase_assertTrue_String_boolean(jlit_651, (expected == Algorithm_OrientationIndexFailureTest_isAllOrientationsEqualRD(pts)))
 }
 func (this *Algorithm_OrientationIndexFailureTest) checkDD_CoordinateArr_boolean(pts []*Geom_Coordinate, expected bool) {
-	junit.TestCase_assertTrue_String_boolean(jlit_617, (expected == Algorithm_OrientationIndexFailureTest_isAllOrientationsEqualDD(pts)))
+	junit.TestCase_assertTrue_String_boolean(jlit_652, (expected == Algorithm_OrientationIndexFailureTest_isAllOrientationsEqualDD(pts)))
 }
 func TestAlgorithm_OrientationIndexFailureTest_testBadCCW(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_OrientationIndexFailureTest_new(jlit_618)
+		tc := Algorithm_OrientationIndexFailureTest_new(jlit_653)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestBadCCW()
@@ -143,7 +143,7 @@ func TestAlgorithm_OrientationIndexFailureTest_testBadCCW(t *testing.T) {
 }
 func TestAlgorithm_OrientationIndexFailureTest_testBadCCW2(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_OrientationIndexFailureTest_new(jlit_619)
+		tc := Algorithm_OrientationIndexFailureTest_new(jlit_654)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestBadCCW2()
@@ -151,7 +151,7 @@ func TestAlgorithm_OrientationIndexFailureTest_testBadCCW2(t *testing.T) {
 }
 func TestAlgorithm_OrientationIndexFailureTest_testBadCCW3(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_OrientationIndexFailureTest_new(jlit_620)
+		tc := Algorithm_OrientationIndexFailureTest_new(jlit_655)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestBadCCW3()
@@ -159,7 +159,7 @@ func TestAlgorithm_OrientationIndexFailureTest_testBadCCW3(t *testing.T) {
 }
 func TestAlgorithm_OrientationIndexFailureTest_testBadCCW4(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_OrientationIndexFailureTest_new(jlit_621)
+		tc := Algorithm_OrientationIndexFailureTest_new(jlit_656)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestBadCCW4()
@@ -167,7 +167,7 @@ func TestAlgorithm_OrientationIndexFailureTest_testBadCCW4(t *testing.T) {
 }
 func TestAlgorithm_OrientationIndexFailureTest_testBadCCW5(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_OrientationIndexFailureTest_new(jlit_622)
+		tc := Algorithm_OrientationIndexFailureTest_new(jlit_657)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestBadCCW5()
@@ -175,7 +175,7 @@ func TestAlgorithm_OrientationIndexFailureTest_testBadCCW5(t *testing.T) {
 }
 func TestAlgorithm_OrientationIndexFailureTest_testBadCCW6(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_OrientationIndexFailureTest_new(jlit_623)
+		tc := Algorithm_OrientationIndexFailureTest_new(jlit_658)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestBadCCW6()
@@ -183,7 +183,7 @@ func TestAlgorithm_OrientationIndexFailureTest_testBadCCW6(t *testing.T) {
 }
 func TestAlgorithm_OrientationIndexFailureTest_testBadCCW7(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_OrientationIndexFailureTest_new(jlit_624)
+		tc := Algorithm_OrientationIndexFailureTest_new(jlit_659)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestBadCCW7()
@@ -191,7 +191,7 @@ func TestAlgorithm_OrientationIndexFailureTest_testBadCCW7(t *testing.T) {
 }
 func TestAlgorithm_OrientationIndexFailureTest_testBadCCW7_2(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_OrientationIndexFailureTest_new(jlit_625)
+		tc := Algorithm_OrientationIndexFailureTest_new(jlit_660)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestBadCCW7_2()
@@ -199,7 +199,7 @@ func TestAlgorithm_OrientationIndexFailureTest_testBadCCW7_2(t *testing.T) {
 }
 func TestAlgorithm_OrientationIndexFailureTest_testSanity(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_OrientationIndexFailureTest_new(jlit_626)
+		tc := Algorithm_OrientationIndexFailureTest_new(jlit_661)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestSanity()
@@ -207,7 +207,7 @@ func TestAlgorithm_OrientationIndexFailureTest_testSanity(t *testing.T) {
 }
 func TestAlgorithm_OrientationIndexFailureTest_testSimpleFail(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_OrientationIndexFailureTest_new(jlit_627)
+		tc := Algorithm_OrientationIndexFailureTest_new(jlit_662)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestSimpleFail()

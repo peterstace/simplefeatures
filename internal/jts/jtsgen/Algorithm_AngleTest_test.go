@@ -64,6 +64,13 @@ func (this *Algorithm_AngleTest) TestIsAcute() {
 	junit.TestCase_assertEquals_boolean_boolean(Algorithm_Angle_isAcute(Algorithm_AngleTest_p(float64(int32(10)), float64(int32(0))), Algorithm_AngleTest_p(float64(int32(0)), float64(int32(0))), Algorithm_AngleTest_p(float64(int32(-5)), float64(int32(10)))), false)
 	junit.TestCase_assertEquals_boolean_boolean(Algorithm_Angle_isAcute(Algorithm_AngleTest_p(float64(int32(10)), float64(int32(0))), Algorithm_AngleTest_p(float64(int32(0)), float64(int32(0))), Algorithm_AngleTest_p(float64(int32(-5)), float64(int32(-10)))), false)
 }
+func (this *Algorithm_AngleTest) TestIsObtuse() {
+	junit.TestCase_assertEquals_boolean_boolean(Algorithm_Angle_isObtuse(Algorithm_AngleTest_p(float64(int32(10)), float64(int32(0))), Algorithm_AngleTest_p(float64(int32(0)), float64(int32(0))), Algorithm_AngleTest_p(float64(int32(5)), float64(int32(10)))), false)
+	junit.TestCase_assertEquals_boolean_boolean(Algorithm_Angle_isObtuse(Algorithm_AngleTest_p(float64(int32(10)), float64(int32(0))), Algorithm_AngleTest_p(float64(int32(0)), float64(int32(0))), Algorithm_AngleTest_p(float64(int32(5)), float64(int32(-10)))), false)
+	junit.TestCase_assertEquals_boolean_boolean(Algorithm_Angle_isObtuse(Algorithm_AngleTest_p(float64(int32(10)), float64(int32(0))), Algorithm_AngleTest_p(float64(int32(0)), float64(int32(0))), Algorithm_AngleTest_p(float64(int32(10)), float64(int32(0)))), false)
+	junit.TestCase_assertEquals_boolean_boolean(Algorithm_Angle_isObtuse(Algorithm_AngleTest_p(float64(int32(10)), float64(int32(0))), Algorithm_AngleTest_p(float64(int32(0)), float64(int32(0))), Algorithm_AngleTest_p(float64(int32(-5)), float64(int32(10)))), true)
+	junit.TestCase_assertEquals_boolean_boolean(Algorithm_Angle_isObtuse(Algorithm_AngleTest_p(float64(int32(10)), float64(int32(0))), Algorithm_AngleTest_p(float64(int32(0)), float64(int32(0))), Algorithm_AngleTest_p(float64(int32(-5)), float64(int32(-10)))), true)
+}
 func (this *Algorithm_AngleTest) TestNormalizePositive() {
 	junit.TestCase_assertEquals_double_double_double(Algorithm_Angle_normalizePositive(float64(0.0)), float64(0.0), float64(1.0e-5))
 	junit.TestCase_assertEquals_double_double_double(Algorithm_Angle_normalizePositive(float64(-1.5707963267948966)), float64(4.71238898038469), float64(1.0e-5))
@@ -126,7 +133,7 @@ func (this *Algorithm_AngleTest) TestInteriorAngle_randomTriangles() {
 				return triangle.GetCoordinates_impl()
 			}()
 			var sumOfInteriorAngles float64 = ((Algorithm_Angle_interiorAngle(c[int32(0)], c[int32(1)], c[int32(2)]) + Algorithm_Angle_interiorAngle(c[int32(1)], c[int32(2)], c[int32(0)])) + Algorithm_Angle_interiorAngle(c[int32(2)], c[int32(0)], c[int32(1)]))
-			junit.TestCase_assertEquals_String_double_double_double(java.Concat(java.StrOfInt(int32(i)), jlit_453, java.Arrays_toString_ObjectArr(java.ArrRef(c))), float64(3.141592653589793), sumOfInteriorAngles, float64(0.01))
+			junit.TestCase_assertEquals_String_double_double_double(java.Concat(java.StrOfInt(int32(i)), jlit_463, java.Arrays_toString_ObjectArr(java.ArrRef(c))), float64(3.141592653589793), sumOfInteriorAngles, float64(0.01))
 		}
 	}
 }
@@ -168,7 +175,7 @@ func (this *Algorithm_AngleTest) TestSinCosSnap() {
 }
 func TestAlgorithm_AngleTest_testAngle(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_AngleTest_new(jlit_454)
+		tc := Algorithm_AngleTest_new(jlit_464)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestAngle()
@@ -176,7 +183,7 @@ func TestAlgorithm_AngleTest_testAngle(t *testing.T) {
 }
 func TestAlgorithm_AngleTest_testAngleBisector(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_AngleTest_new(jlit_455)
+		tc := Algorithm_AngleTest_new(jlit_465)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestAngleBisector()
@@ -184,7 +191,7 @@ func TestAlgorithm_AngleTest_testAngleBisector(t *testing.T) {
 }
 func TestAlgorithm_AngleTest_testInteriorAngle(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_AngleTest_new(jlit_456)
+		tc := Algorithm_AngleTest_new(jlit_466)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestInteriorAngle()
@@ -192,7 +199,7 @@ func TestAlgorithm_AngleTest_testInteriorAngle(t *testing.T) {
 }
 func TestAlgorithm_AngleTest_testInteriorAngle_randomTriangles(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_AngleTest_new(jlit_457)
+		tc := Algorithm_AngleTest_new(jlit_467)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestInteriorAngle_randomTriangles()
@@ -200,15 +207,23 @@ func TestAlgorithm_AngleTest_testInteriorAngle_randomTriangles(t *testing.T) {
 }
 func TestAlgorithm_AngleTest_testIsAcute(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_AngleTest_new(jlit_458)
+		tc := Algorithm_AngleTest_new(jlit_468)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestIsAcute()
 	})
 }
+func TestAlgorithm_AngleTest_testIsObtuse(t *testing.T) {
+	junit.Run(t, func() {
+		tc := Algorithm_AngleTest_new(jlit_469)
+		tc.SetUp()
+		defer tc.TearDown()
+		tc.TestIsObtuse()
+	})
+}
 func TestAlgorithm_AngleTest_testNormalize(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_AngleTest_new(jlit_459)
+		tc := Algorithm_AngleTest_new(jlit_470)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestNormalize()
@@ -216,7 +231,7 @@ func TestAlgorithm_AngleTest_testNormalize(t *testing.T) {
 }
 func TestAlgorithm_AngleTest_testNormalizePositive(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_AngleTest_new(jlit_460)
+		tc := Algorithm_AngleTest_new(jlit_471)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestNormalizePositive()
@@ -224,7 +239,7 @@ func TestAlgorithm_AngleTest_testNormalizePositive(t *testing.T) {
 }
 func TestAlgorithm_AngleTest_testSinCosSnap(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_AngleTest_new(jlit_461)
+		tc := Algorithm_AngleTest_new(jlit_472)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestSinCosSnap()

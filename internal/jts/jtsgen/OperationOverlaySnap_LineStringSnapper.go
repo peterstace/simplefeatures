@@ -10,8 +10,8 @@ import (
 type OperationOverlaySnap_LineStringSnapper struct {
 	jhash_                        int32
 	snapTolerance                 float64
+	snapToleranceSq               float64
 	srcPts                        []*Geom_Coordinate
-	seg                           *Geom_LineSegment
 	allowSnappingToSourceVertices bool
 	isClosed                      bool
 }
@@ -48,7 +48,7 @@ func OperationOverlaySnap_LineStringSnapper_new_LineString_double(srcLine *Geom_
 }
 func (this *OperationOverlaySnap_LineStringSnapper) OperationOverlaySnap_LineStringSnapper_init_LineString_double(srcLine *Geom_LineString, snapTolerance float64) {
 	this.snapTolerance = float64(0.0)
-	this.seg = Geom_LineSegment_new()
+	this.snapToleranceSq = float64(0.0)
 	this.allowSnappingToSourceVertices = false
 	this.isClosed = false
 	this.OperationOverlaySnap_LineStringSnapper_init_CoordinateArr_double(srcLine.GetCoordinates_impl(), snapTolerance)
@@ -60,13 +60,14 @@ func OperationOverlaySnap_LineStringSnapper_new_CoordinateArr_double(srcPts []*G
 }
 func (this *OperationOverlaySnap_LineStringSnapper) OperationOverlaySnap_LineStringSnapper_init_CoordinateArr_double(srcPts []*Geom_Coordinate, snapTolerance float64) {
 	this.snapTolerance = float64(0.0)
-	this.seg = Geom_LineSegment_new()
+	this.snapToleranceSq = float64(0.0)
 	this.allowSnappingToSourceVertices = false
 	this.isClosed = false
 
 	this.srcPts = srcPts
 	this.isClosed = OperationOverlaySnap_LineStringSnapper_isClosed(srcPts)
 	this.snapTolerance = snapTolerance
+	this.snapToleranceSq = float64(snapTolerance * snapTolerance)
 }
 func OperationOverlaySnap_LineStringSnapper_isClosed(pts []*Geom_Coordinate) bool {
 	if int32(len(pts)) <= int32(1) {
@@ -144,17 +145,17 @@ func (this *OperationOverlaySnap_LineStringSnapper) findSegmentIndexToSnap_Coord
 	{
 		var i int32 = int32(0)
 		for ; i < (srcCoords.Size() - int32(1)); i++ {
-			this.seg.p0 = Geom_Coordinate_fromAny(srcCoords.Get_int(i))
-			this.seg.p1 = Geom_Coordinate_fromAny(srcCoords.Get_int((i + int32(1))))
-			if this.seg.p0.Equals2D_Coordinate(snapPt) || this.seg.p1.Equals2D_Coordinate(snapPt) {
+			var p0 *Geom_Coordinate = Geom_Coordinate_fromAny(srcCoords.Get_int(i))
+			var p1 *Geom_Coordinate = Geom_Coordinate_fromAny(srcCoords.Get_int((i + int32(1))))
+			if p0.Equals2D_Coordinate(snapPt) || p1.Equals2D_Coordinate(snapPt) {
 				if this.allowSnappingToSourceVertices {
 					continue
 				} else {
 					return int32(-1)
 				}
 			}
-			var dist float64 = this.seg.Distance_Coordinate(snapPt)
-			if (dist < this.snapTolerance) && (dist < minDist) {
+			var dist float64 = Algorithm_Distance_pointToSegmentSq(snapPt, p0, p1)
+			if (dist < this.snapToleranceSq) && (dist < minDist) {
 				minDist = dist
 				snapIndex = i
 			}

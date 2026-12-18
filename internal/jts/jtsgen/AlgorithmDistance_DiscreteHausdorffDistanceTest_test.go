@@ -6,11 +6,12 @@ import (
 	"github.com/peterstace/simplefeatures/internal/jts/java"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
+	"unsafe"
 )
 
 // org.locationtech.jts.algorithm.distance.DiscreteHausdorffDistanceTest
 type AlgorithmDistance_DiscreteHausdorffDistanceTest struct {
-	junit.TestCase
+	Testjts_GeometryTestCase
 }
 
 func (this *AlgorithmDistance_DiscreteHausdorffDistanceTest) JClass_AlgorithmDistance_DiscreteHausdorffDistanceTest() *AlgorithmDistance_DiscreteHausdorffDistanceTest {
@@ -28,7 +29,9 @@ func AlgorithmDistance_DiscreteHausdorffDistanceTest_fromAny(o any) *AlgorithmDi
 	if o == nil {
 		return nil
 	}
-	return o.(*AlgorithmDistance_DiscreteHausdorffDistanceTest)
+	return o.(interface {
+		JClass_AlgorithmDistance_DiscreteHausdorffDistanceTest() *AlgorithmDistance_DiscreteHausdorffDistanceTest
+	}).JClass_AlgorithmDistance_DiscreteHausdorffDistanceTest()
 }
 func AlgorithmDistance_DiscreteHausdorffDistanceTest_isInstance(o any) bool {
 	_, ok := o.(interface {
@@ -36,72 +39,145 @@ func AlgorithmDistance_DiscreteHausdorffDistanceTest_isInstance(o any) bool {
 	})
 	return ok
 }
+func AlgorithmDistance_DiscreteHausdorffDistanceTest_isKind(p *Testjts_GeometryTestCase) bool {
+	return p != nil && p.jkind_ >= 193 && p.jkind_ <= 193
+}
+func AlgorithmDistance_DiscreteHausdorffDistanceTest_downcast(p *Testjts_GeometryTestCase) *AlgorithmDistance_DiscreteHausdorffDistanceTest {
+	if p == nil {
+		return nil
+	}
+	if p.jkind_ < 193 || p.jkind_ > 193 {
+		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.algorithm.distance.DiscreteHausdorffDistanceTest"))
+	}
+	return (*AlgorithmDistance_DiscreteHausdorffDistanceTest)(unsafe.Pointer(p))
+}
 
 const AlgorithmDistance_DiscreteHausdorffDistanceTest_TOLERANCE float64 = float64(1.0e-5)
 
 func AlgorithmDistance_DiscreteHausdorffDistanceTest_new(name *java.String) *AlgorithmDistance_DiscreteHausdorffDistanceTest {
 	this := &AlgorithmDistance_DiscreteHausdorffDistanceTest{}
+	this.jkind_ = 193
 	this.JSetSelf(this)
 	this.AlgorithmDistance_DiscreteHausdorffDistanceTest_init(name)
 	return this
 }
 func (this *AlgorithmDistance_DiscreteHausdorffDistanceTest) AlgorithmDistance_DiscreteHausdorffDistanceTest_init(name *java.String) {
-	this.TestCase.TestCase_init_String(name)
+	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *AlgorithmDistance_DiscreteHausdorffDistanceTest) TestLineSegments() {
-	this.runTest_String_String_double(jlit_878, jlit_879, float64(1.0))
+	this.runTest_String_String_String(jlit_897, jlit_915, jlit_916)
 }
 func (this *AlgorithmDistance_DiscreteHausdorffDistanceTest) TestLineSegments2() {
-	this.runTest_String_String_double(jlit_879, jlit_880, float64(2.0))
+	this.runTest_String_String_String(jlit_915, jlit_917, jlit_918)
 }
 func (this *AlgorithmDistance_DiscreteHausdorffDistanceTest) TestLinePoints() {
-	this.runTest_String_String_double(jlit_879, jlit_881, float64(1.0))
+	this.runTest_String_String_String(jlit_915, jlit_919, jlit_920)
 }
 func (this *AlgorithmDistance_DiscreteHausdorffDistanceTest) TestLinesShowingDiscretenessEffect() {
-	this.runTest_String_String_double(jlit_858, jlit_859, float64(14.142135623730951))
-	this.runTest_String_String_double_double(jlit_858, jlit_859, float64(0.5), float64(70.0))
+	var wkt1 *java.String = jlit_1022
+	var wkt2 *java.String = jlit_1023
+	this.runTest_String_String_String(wkt1, wkt2, jlit_1041)
+	this.runTest_String_String_double_String(wkt1, wkt2, float64(0.5), jlit_1042)
+	this.runOriented_String_String_String(wkt1, wkt2, jlit_1041)
+	this.runOriented_String_String_double_String(wkt1, wkt2, float64(0.1), jlit_1043)
 }
-func (this *AlgorithmDistance_DiscreteHausdorffDistanceTest) runTest_String_String_double(wkt1 *java.String, wkt2 *java.String, expectedDistance float64) {
-	var g1 *Geom_Geometry = TestjtsUtil_IOUtil_readWKT_String(wkt1)
-	var g2 *Geom_Geometry = TestjtsUtil_IOUtil_readWKT_String(wkt2)
-	var distance float64 = AlgorithmDistance_DiscreteHausdorffDistance_distance_Geometry_Geometry(g1, g2)
-	junit.TestCase_assertEquals_double_double_double(distance, expectedDistance, float64(1.0e-5))
+func (this *AlgorithmDistance_DiscreteHausdorffDistanceTest) TestOrientedLines() {
+	var wkt1 *java.String = jlit_951
+	var wkt2 *java.String = jlit_1044
+	this.runOriented_String_String_String(wkt1, wkt2, jlit_1045)
+	this.runOriented_String_String_String(wkt2, wkt1, jlit_1046)
 }
-func (this *AlgorithmDistance_DiscreteHausdorffDistanceTest) runTest_String_String_double_double(wkt1 *java.String, wkt2 *java.String, densifyFrac float64, expectedDistance float64) {
-	var g1 *Geom_Geometry = TestjtsUtil_IOUtil_readWKT_String(wkt1)
-	var g2 *Geom_Geometry = TestjtsUtil_IOUtil_readWKT_String(wkt2)
-	var distance float64 = AlgorithmDistance_DiscreteHausdorffDistance_distance_Geometry_Geometry_double(g1, g2, densifyFrac)
-	junit.TestCase_assertEquals_double_double_double(distance, expectedDistance, float64(1.0e-5))
+func (this *AlgorithmDistance_DiscreteHausdorffDistanceTest) TestOrientedLines2() {
+	var wkt1 *java.String = jlit_951
+	var wkt2 *java.String = jlit_955
+	this.runOriented_String_String_String(wkt1, wkt2, jlit_1047)
+	this.runOriented_String_String_String(wkt2, wkt1, jlit_1046)
+}
+func (this *AlgorithmDistance_DiscreteHausdorffDistanceTest) runTest_String_String_String(wkt1 *java.String, wkt2 *java.String, wktExpected *java.String) {
+	var g1 *Geom_Geometry = this.Read_String(wkt1)
+	var g2 *Geom_Geometry = this.Read_String(wkt2)
+	var result *Geom_Geometry = (*Geom_Geometry)(unsafe.Pointer(AlgorithmDistance_DiscreteHausdorffDistance_distanceLine_Geometry_Geometry(g1, g2)))
+	var expected *Geom_Geometry = this.Read_String(wktExpected)
+	this.CheckEqual_Geometry_Geometry_double(expected, result, float64(1.0e-5))
+	var resultDistance float64 = AlgorithmDistance_DiscreteHausdorffDistance_distance_Geometry_Geometry(g1, g2)
+	var expectedDistance float64 = expected.GetLength()
+	junit.TestCase_assertEquals_double_double_double(expectedDistance, resultDistance, float64(1.0e-5))
+}
+func (this *AlgorithmDistance_DiscreteHausdorffDistanceTest) runTest_String_String_double_String(wkt1 *java.String, wkt2 *java.String, densifyFrac float64, wktExpected *java.String) {
+	var g1 *Geom_Geometry = this.Read_String(wkt1)
+	var g2 *Geom_Geometry = this.Read_String(wkt2)
+	var result *Geom_Geometry = (*Geom_Geometry)(unsafe.Pointer(AlgorithmDistance_DiscreteHausdorffDistance_distanceLine_Geometry_Geometry_double(g1, g2, densifyFrac)))
+	var expected *Geom_Geometry = this.Read_String(wktExpected)
+	this.CheckEqual_Geometry_Geometry_double(expected, result, float64(1.0e-5))
+	var resultDistance float64 = AlgorithmDistance_DiscreteHausdorffDistance_distance_Geometry_Geometry_double(g1, g2, densifyFrac)
+	var expectedDistance float64 = expected.GetLength()
+	junit.TestCase_assertEquals_double_double_double(expectedDistance, resultDistance, float64(1.0e-5))
+}
+func (this *AlgorithmDistance_DiscreteHausdorffDistanceTest) runOriented_String_String_String(wkt1 *java.String, wkt2 *java.String, wktExpected *java.String) {
+	var g1 *Geom_Geometry = this.Read_String(wkt1)
+	var g2 *Geom_Geometry = this.Read_String(wkt2)
+	var result *Geom_Geometry = (*Geom_Geometry)(unsafe.Pointer(AlgorithmDistance_DiscreteHausdorffDistance_orientedDistanceLine_Geometry_Geometry(g1, g2)))
+	var expected *Geom_Geometry = this.Read_String(wktExpected)
+	this.CheckEqual_Geometry_Geometry_double(expected, result, float64(1.0e-5))
+	var resultDistance float64 = AlgorithmDistance_DiscreteHausdorffDistance_orientedDistance_Geometry_Geometry(g1, g2)
+	var expectedDistance float64 = expected.GetLength()
+	junit.TestCase_assertEquals_double_double_double(expectedDistance, resultDistance, float64(1.0e-5))
+}
+func (this *AlgorithmDistance_DiscreteHausdorffDistanceTest) runOriented_String_String_double_String(wkt1 *java.String, wkt2 *java.String, densifyFrac float64, wktExpected *java.String) {
+	var g1 *Geom_Geometry = this.Read_String(wkt1)
+	var g2 *Geom_Geometry = this.Read_String(wkt2)
+	var result *Geom_Geometry = (*Geom_Geometry)(unsafe.Pointer(AlgorithmDistance_DiscreteHausdorffDistance_orientedDistanceLine_Geometry_Geometry_double(g1, g2, densifyFrac)))
+	var expected *Geom_Geometry = this.Read_String(wktExpected)
+	this.CheckEqual_Geometry_Geometry_double(expected, result, float64(1.0e-5))
+	var resultDistance float64 = AlgorithmDistance_DiscreteHausdorffDistance_orientedDistance_Geometry_Geometry_double(g1, g2, densifyFrac)
+	var expectedDistance float64 = expected.GetLength()
+	junit.TestCase_assertEquals_double_double_double(expectedDistance, resultDistance, float64(1.0e-5))
 }
 func TestAlgorithmDistance_DiscreteHausdorffDistanceTest_testLinePoints(t *testing.T) {
 	junit.Run(t, func() {
-		tc := AlgorithmDistance_DiscreteHausdorffDistanceTest_new(jlit_882)
-		tc.SetUp()
+		tc := AlgorithmDistance_DiscreteHausdorffDistanceTest_new(jlit_985)
+		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestLinePoints()
 	})
 }
 func TestAlgorithmDistance_DiscreteHausdorffDistanceTest_testLineSegments(t *testing.T) {
 	junit.Run(t, func() {
-		tc := AlgorithmDistance_DiscreteHausdorffDistanceTest_new(jlit_874)
-		tc.SetUp()
+		tc := AlgorithmDistance_DiscreteHausdorffDistanceTest_new(jlit_987)
+		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestLineSegments()
 	})
 }
 func TestAlgorithmDistance_DiscreteHausdorffDistanceTest_testLineSegments2(t *testing.T) {
 	junit.Run(t, func() {
-		tc := AlgorithmDistance_DiscreteHausdorffDistanceTest_new(jlit_883)
-		tc.SetUp()
+		tc := AlgorithmDistance_DiscreteHausdorffDistanceTest_new(jlit_988)
+		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestLineSegments2()
 	})
 }
 func TestAlgorithmDistance_DiscreteHausdorffDistanceTest_testLinesShowingDiscretenessEffect(t *testing.T) {
 	junit.Run(t, func() {
-		tc := AlgorithmDistance_DiscreteHausdorffDistanceTest_new(jlit_884)
-		tc.SetUp()
+		tc := AlgorithmDistance_DiscreteHausdorffDistanceTest_new(jlit_1048)
+		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestLinesShowingDiscretenessEffect()
+	})
+}
+func TestAlgorithmDistance_DiscreteHausdorffDistanceTest_testOrientedLines(t *testing.T) {
+	junit.Run(t, func() {
+		tc := AlgorithmDistance_DiscreteHausdorffDistanceTest_new(jlit_1049)
+		tc.SetUp_impl()
+		defer tc.TearDown()
+		tc.TestOrientedLines()
+	})
+}
+func TestAlgorithmDistance_DiscreteHausdorffDistanceTest_testOrientedLines2(t *testing.T) {
+	junit.Run(t, func() {
+		tc := AlgorithmDistance_DiscreteHausdorffDistanceTest_new(jlit_1050)
+		tc.SetUp_impl()
+		defer tc.TearDown()
+		tc.TestOrientedLines2()
 	})
 }

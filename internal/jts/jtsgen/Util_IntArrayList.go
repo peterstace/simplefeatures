@@ -51,6 +51,9 @@ func (this *Util_IntArrayList) Util_IntArrayList_init_int(initialCapacity int32)
 
 	this.data = make([]int32, initialCapacity)
 }
+func (this *Util_IntArrayList) Get_int(index int32) int32 {
+	return this.data[index]
+}
 func (this *Util_IntArrayList) Size() int32 {
 	return this.size
 }
@@ -81,4 +84,19 @@ func (this *Util_IntArrayList) ToArray() []int32 {
 	var array []int32 = make([]int32, this.size)
 	java.System_arraycopy(java.ArrRef(this.data), int32(0), java.ArrRef(array), int32(0), this.size)
 	return array
+}
+func (this *Util_IntArrayList) ToString() *java.String {
+	var s *java.StringBuilder = java.StringBuilder_new()
+	s.Append_char(uint16(91))
+	{
+		var i int32 = int32(0)
+		for ; i < this.size; i++ {
+			if i > int32(0) {
+				s.Append_String(jlit_47)
+			}
+			s.Append_int(this.data[i])
+		}
+	}
+	s.Append_char(uint16(93))
+	return s.ToString()
 }

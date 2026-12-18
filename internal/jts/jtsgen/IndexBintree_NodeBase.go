@@ -31,13 +31,13 @@ func IndexBintree_NodeBase_isInstance(o any) bool {
 	return ok
 }
 func IndexBintree_NodeBase_isKind(p *IndexBintree_NodeBase) bool {
-	return p != nil && p.jkind_ >= 109 && p.jkind_ <= 111
+	return p != nil && p.jkind_ >= 113 && p.jkind_ <= 115
 }
 func IndexBintree_NodeBase_downcast(p *IndexBintree_NodeBase) *IndexBintree_NodeBase {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 109 || p.jkind_ > 111 {
+	if p.jkind_ < 113 || p.jkind_ > 115 {
 		panic(java.ClassCastError(IndexBintree_NodeBase_toAny(p), "org.locationtech.jts.index.bintree.NodeBase"))
 	}
 	return (*IndexBintree_NodeBase)(unsafe.Pointer(p))
@@ -48,9 +48,9 @@ func IndexBintree_NodeBase_toAny(p *IndexBintree_NodeBase) any {
 		return nil
 	}
 	switch p.jkind_ {
-	case 110:
+	case 114:
 		return (*IndexBintree_Node)(unsafe.Pointer(p))
-	case 111:
+	case 115:
 		return (*IndexBintree_Root)(unsafe.Pointer(p))
 	}
 	panic("jts: bad kind")
@@ -183,9 +183,9 @@ func (this *IndexBintree_NodeBase) NodeSize() int32 {
 }
 func (this *IndexBintree_NodeBase) IsSearchMatch_Interval(a0 *IndexBintree_Interval) bool {
 	switch this.jkind_ {
-	case 110:
+	case 114:
 		return (*IndexBintree_Node)(unsafe.Pointer(this)).IsSearchMatch_Interval_impl(a0)
-	case 111:
+	case 115:
 		return (*IndexBintree_Root)(unsafe.Pointer(this)).IsSearchMatch_Interval_impl(a0)
 	}
 	panic(java.AbstractMethodError("org.locationtech.jts.index.bintree.NodeBase.IsSearchMatch_Interval"))

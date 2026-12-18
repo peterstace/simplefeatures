@@ -43,20 +43,20 @@ func Geom_LineStringImplTest_isInstance(o any) bool {
 	return ok
 }
 func Geom_LineStringImplTest_isKind(p *Testjts_GeometryTestCase) bool {
-	return p != nil && p.jkind_ >= 231 && p.jkind_ <= 231
+	return p != nil && p.jkind_ >= 243 && p.jkind_ <= 243
 }
 func Geom_LineStringImplTest_downcast(p *Testjts_GeometryTestCase) *Geom_LineStringImplTest {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 231 || p.jkind_ > 231 {
+	if p.jkind_ < 243 || p.jkind_ > 243 {
 		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.geom.LineStringImplTest"))
 	}
 	return (*Geom_LineStringImplTest)(unsafe.Pointer(p))
 }
 func Geom_LineStringImplTest_new(name *java.String) *Geom_LineStringImplTest {
 	this := &Geom_LineStringImplTest{}
-	this.jkind_ = 231
+	this.jkind_ = 243
 	this.JSetSelf(this)
 	this.Geom_LineStringImplTest_init(name)
 	return this
@@ -71,13 +71,13 @@ func Geom_LineStringImplTest_suite() junit.Test {
 	panic(java.Unsupported("runtime junit.TestSuite_new_Class"))
 }
 func (this *Geom_LineStringImplTest) TestIsSimple() {
-	var l1 *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1576))))
+	var l1 *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1855))))
 	junit.TestCase_assertTrue_boolean((!l1.IsSimple_impl()))
-	var l2 *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1577))))
+	var l2 *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1856))))
 	junit.TestCase_assertTrue_boolean((!l2.IsSimple_impl()))
 }
 func (this *Geom_LineStringImplTest) TestIsCoordinate() {
-	var l *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1578))))
+	var l *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1857))))
 	junit.TestCase_assertTrue_boolean(l.IsCoordinate_Coordinate(Geom_Coordinate_new_double_double(float64(int32(0)), float64(int32(0)))))
 	junit.TestCase_assertTrue_boolean((!l.IsCoordinate_Coordinate(Geom_Coordinate_new_double_double(float64(int32(5)), float64(int32(0))))))
 }
@@ -100,47 +100,47 @@ func (this *Geom_LineStringImplTest) TestUnclosedLinearRing() {
 	}, nil)
 }
 func (this *Geom_LineStringImplTest) TestEquals1() {
-	var l1 *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1579))))
-	var l2 *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1579))))
+	var l1 *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1858))))
+	var l2 *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1858))))
 	junit.TestCase_assertTrue_boolean(l1.Equals_Geometry((*Geom_Geometry)(unsafe.Pointer(l2))))
 }
 func (this *Geom_LineStringImplTest) TestEquals2() {
-	var l1 *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1579))))
-	var l2 *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1580))))
+	var l1 *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1858))))
+	var l2 *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1859))))
 	junit.TestCase_assertTrue_boolean(l1.Equals_Geometry((*Geom_Geometry)(unsafe.Pointer(l2))))
 }
 func (this *Geom_LineStringImplTest) TestEquals3() {
-	var l1 *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1579))))
-	var l2 *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1581))))
+	var l1 *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1858))))
+	var l2 *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1860))))
 	junit.TestCase_assertTrue_boolean((!l1.Equals_Geometry((*Geom_Geometry)(unsafe.Pointer(l2)))))
 }
 func (this *Geom_LineStringImplTest) TestEquals4() {
-	var l1 *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1579))))
-	var l2 *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1582))))
+	var l1 *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1858))))
+	var l2 *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1861))))
 	junit.TestCase_assertTrue_boolean((!l1.Equals_Geometry((*Geom_Geometry)(unsafe.Pointer(l2)))))
 }
 func (this *Geom_LineStringImplTest) TestEquals5() {
-	var l1 *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1579))))
-	var l2 *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1583))))
+	var l1 *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1858))))
+	var l2 *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1862))))
 	junit.TestCase_assertTrue_boolean((!l1.Equals_Geometry((*Geom_Geometry)(unsafe.Pointer(l2)))))
 }
 func (this *Geom_LineStringImplTest) TestEquals6() {
-	var l1 *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1584))))
-	var l2 *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1584))))
+	var l1 *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1863))))
+	var l2 *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1863))))
 	junit.TestCase_assertTrue_boolean(l1.Equals_Geometry((*Geom_Geometry)(unsafe.Pointer(l2))))
 }
 func (this *Geom_LineStringImplTest) TestEquals7() {
-	var l1 *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1585))))
-	var l2 *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1584))))
+	var l1 *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1864))))
+	var l2 *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1863))))
 	junit.TestCase_assertTrue_boolean((!l1.Equals_Geometry((*Geom_Geometry)(unsafe.Pointer(l2)))))
 }
 func (this *Geom_LineStringImplTest) TestGetCoordinates() {
-	var l *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1585))))
+	var l *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1864))))
 	var coordinates []*Geom_Coordinate = l.GetCoordinates_impl()
 	junit.TestCase_assertEquals_Object_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(Geom_Coordinate_new_double_double(float64(5.555), float64(6.666))))), Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(coordinates[int32(1)]))))
 }
 func (this *Geom_LineStringImplTest) TestIsClosed() {
-	var l *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1038))))
+	var l *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_896))))
 	junit.TestCase_assertTrue_boolean(l.IsEmpty_impl())
 	junit.TestCase_assertTrue_boolean((!l.IsClosed()))
 	var r *Geom_LinearRing = this.geometryFactory.CreateLinearRing_CoordinateSequence(nil)
@@ -152,25 +152,25 @@ func (this *Geom_LineStringImplTest) TestIsClosed() {
 	junit.TestCase_assertTrue_boolean((!m2.IsClosed()))
 }
 func (this *Geom_LineStringImplTest) TestGetGeometryType() {
-	var l *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1038))))
-	junit.TestCase_assertEquals_String_String(jlit_61, l.GetGeometryType())
+	var l *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_896))))
+	junit.TestCase_assertEquals_String_String(jlit_69, l.GetGeometryType())
 }
 func (this *Geom_LineStringImplTest) TestEquals8() {
 	var reader *Io_WKTReader = Io_WKTReader_new_GeometryFactory(Geom_GeometryFactory_new_PrecisionModel_int(Geom_PrecisionModel_new_double(float64(int32(1000))), int32(0)))
-	var l1 *Geom_MultiLineString = Geom_MultiLineString_downcast((*Geom_Geometry)(unsafe.Pointer(reader.Read_String(jlit_1586))))
-	var l2 *Geom_MultiLineString = Geom_MultiLineString_downcast((*Geom_Geometry)(unsafe.Pointer(reader.Read_String(jlit_1587))))
+	var l1 *Geom_MultiLineString = Geom_MultiLineString_downcast((*Geom_Geometry)(unsafe.Pointer(reader.Read_String(jlit_1865))))
+	var l2 *Geom_MultiLineString = Geom_MultiLineString_downcast((*Geom_Geometry)(unsafe.Pointer(reader.Read_String(jlit_1866))))
 	junit.TestCase_assertTrue_boolean(l1.Equals_Geometry((*Geom_Geometry)(unsafe.Pointer(l2))))
 }
 func (this *Geom_LineStringImplTest) TestEquals9() {
 	var reader *Io_WKTReader = Io_WKTReader_new_GeometryFactory(Geom_GeometryFactory_new_PrecisionModel_int(Geom_PrecisionModel_new_double(float64(int32(1))), int32(0)))
-	var l1 *Geom_MultiLineString = Geom_MultiLineString_downcast((*Geom_Geometry)(unsafe.Pointer(reader.Read_String(jlit_1586))))
-	var l2 *Geom_MultiLineString = Geom_MultiLineString_downcast((*Geom_Geometry)(unsafe.Pointer(reader.Read_String(jlit_1587))))
+	var l1 *Geom_MultiLineString = Geom_MultiLineString_downcast((*Geom_Geometry)(unsafe.Pointer(reader.Read_String(jlit_1865))))
+	var l2 *Geom_MultiLineString = Geom_MultiLineString_downcast((*Geom_Geometry)(unsafe.Pointer(reader.Read_String(jlit_1866))))
 	junit.TestCase_assertTrue_boolean(l1.Equals_Geometry((*Geom_Geometry)(unsafe.Pointer(l2))))
 }
 func (this *Geom_LineStringImplTest) TestEquals10() {
 	var reader *Io_WKTReader = Io_WKTReader_new_GeometryFactory(Geom_GeometryFactory_new_PrecisionModel_int(Geom_PrecisionModel_new_double(float64(int32(1))), int32(0)))
-	var l1 *Geom_Geometry = reader.Read_String(jlit_1588)
-	var l2 *Geom_Geometry = reader.Read_String(jlit_1589)
+	var l1 *Geom_Geometry = reader.Read_String(jlit_1867)
+	var l2 *Geom_Geometry = reader.Read_String(jlit_1868)
 	l1.Normalize()
 	l2.Normalize()
 	junit.TestCase_assertTrue_boolean(l1.EqualsExact_Geometry(l2))
@@ -181,12 +181,12 @@ func (this *Geom_LineStringImplTest) TestFiveZeros() {
 }
 func (this *Geom_LineStringImplTest) TestLinearRingConstructor() {
 	var ring *Geom_LinearRing = Geom_GeometryFactory_new().CreateLinearRing_CoordinateArr([]*Geom_Coordinate{Geom_Coordinate_new_double_double(float64(int32(0)), float64(int32(0))), Geom_Coordinate_new_double_double(float64(int32(10)), float64(int32(10))), Geom_Coordinate_new_double_double(float64(int32(0)), float64(int32(0)))})
-	var ringFromWKT *Geom_Geometry = this.Read_String(jlit_1590)
+	var ringFromWKT *Geom_Geometry = this.Read_String(jlit_1869)
 	this.CheckEqual_Geometry_Geometry((*Geom_Geometry)(unsafe.Pointer(ring)), ringFromWKT)
 }
 func TestGeom_LineStringImplTest_testEquals1(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_LineStringImplTest_new(jlit_1485)
+		tc := Geom_LineStringImplTest_new(jlit_1738)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestEquals1()
@@ -194,7 +194,7 @@ func TestGeom_LineStringImplTest_testEquals1(t *testing.T) {
 }
 func TestGeom_LineStringImplTest_testEquals10(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_LineStringImplTest_new(jlit_1591)
+		tc := Geom_LineStringImplTest_new(jlit_1870)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestEquals10()
@@ -202,7 +202,7 @@ func TestGeom_LineStringImplTest_testEquals10(t *testing.T) {
 }
 func TestGeom_LineStringImplTest_testEquals2(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_LineStringImplTest_new(jlit_1409)
+		tc := Geom_LineStringImplTest_new(jlit_1660)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestEquals2()
@@ -210,7 +210,7 @@ func TestGeom_LineStringImplTest_testEquals2(t *testing.T) {
 }
 func TestGeom_LineStringImplTest_testEquals3(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_LineStringImplTest_new(jlit_1592)
+		tc := Geom_LineStringImplTest_new(jlit_1871)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestEquals3()
@@ -218,7 +218,7 @@ func TestGeom_LineStringImplTest_testEquals3(t *testing.T) {
 }
 func TestGeom_LineStringImplTest_testEquals4(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_LineStringImplTest_new(jlit_1593)
+		tc := Geom_LineStringImplTest_new(jlit_1872)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestEquals4()
@@ -226,7 +226,7 @@ func TestGeom_LineStringImplTest_testEquals4(t *testing.T) {
 }
 func TestGeom_LineStringImplTest_testEquals5(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_LineStringImplTest_new(jlit_1594)
+		tc := Geom_LineStringImplTest_new(jlit_1873)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestEquals5()
@@ -234,7 +234,7 @@ func TestGeom_LineStringImplTest_testEquals5(t *testing.T) {
 }
 func TestGeom_LineStringImplTest_testEquals6(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_LineStringImplTest_new(jlit_1595)
+		tc := Geom_LineStringImplTest_new(jlit_1874)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestEquals6()
@@ -242,7 +242,7 @@ func TestGeom_LineStringImplTest_testEquals6(t *testing.T) {
 }
 func TestGeom_LineStringImplTest_testEquals7(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_LineStringImplTest_new(jlit_1596)
+		tc := Geom_LineStringImplTest_new(jlit_1875)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestEquals7()
@@ -250,7 +250,7 @@ func TestGeom_LineStringImplTest_testEquals7(t *testing.T) {
 }
 func TestGeom_LineStringImplTest_testEquals8(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_LineStringImplTest_new(jlit_1597)
+		tc := Geom_LineStringImplTest_new(jlit_1876)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestEquals8()
@@ -258,7 +258,7 @@ func TestGeom_LineStringImplTest_testEquals8(t *testing.T) {
 }
 func TestGeom_LineStringImplTest_testEquals9(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_LineStringImplTest_new(jlit_1598)
+		tc := Geom_LineStringImplTest_new(jlit_1877)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestEquals9()
@@ -266,7 +266,7 @@ func TestGeom_LineStringImplTest_testEquals9(t *testing.T) {
 }
 func TestGeom_LineStringImplTest_testFiveZeros(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_LineStringImplTest_new(jlit_1599)
+		tc := Geom_LineStringImplTest_new(jlit_1878)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestFiveZeros()
@@ -274,7 +274,7 @@ func TestGeom_LineStringImplTest_testFiveZeros(t *testing.T) {
 }
 func TestGeom_LineStringImplTest_testGetCoordinates(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_LineStringImplTest_new(jlit_1424)
+		tc := Geom_LineStringImplTest_new(jlit_1675)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestGetCoordinates()
@@ -282,7 +282,7 @@ func TestGeom_LineStringImplTest_testGetCoordinates(t *testing.T) {
 }
 func TestGeom_LineStringImplTest_testGetGeometryType(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_LineStringImplTest_new(jlit_1600)
+		tc := Geom_LineStringImplTest_new(jlit_1879)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestGetGeometryType()
@@ -290,7 +290,7 @@ func TestGeom_LineStringImplTest_testGetGeometryType(t *testing.T) {
 }
 func TestGeom_LineStringImplTest_testIsClosed(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_LineStringImplTest_new(jlit_1601)
+		tc := Geom_LineStringImplTest_new(jlit_1880)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestIsClosed()
@@ -298,7 +298,7 @@ func TestGeom_LineStringImplTest_testIsClosed(t *testing.T) {
 }
 func TestGeom_LineStringImplTest_testIsCoordinate(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_LineStringImplTest_new(jlit_1602)
+		tc := Geom_LineStringImplTest_new(jlit_1881)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestIsCoordinate()
@@ -306,7 +306,7 @@ func TestGeom_LineStringImplTest_testIsCoordinate(t *testing.T) {
 }
 func TestGeom_LineStringImplTest_testIsSimple(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_LineStringImplTest_new(jlit_1603)
+		tc := Geom_LineStringImplTest_new(jlit_1882)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestIsSimple()
@@ -314,7 +314,7 @@ func TestGeom_LineStringImplTest_testIsSimple(t *testing.T) {
 }
 func TestGeom_LineStringImplTest_testLinearRingConstructor(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_LineStringImplTest_new(jlit_1604)
+		tc := Geom_LineStringImplTest_new(jlit_1883)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestLinearRingConstructor()
@@ -322,7 +322,7 @@ func TestGeom_LineStringImplTest_testLinearRingConstructor(t *testing.T) {
 }
 func TestGeom_LineStringImplTest_testUnclosedLinearRing(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_LineStringImplTest_new(jlit_1605)
+		tc := Geom_LineStringImplTest_new(jlit_1884)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestUnclosedLinearRing()

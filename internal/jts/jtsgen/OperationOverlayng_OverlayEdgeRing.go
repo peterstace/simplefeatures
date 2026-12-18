@@ -89,12 +89,12 @@ func (this *OperationOverlayng_OverlayEdgeRing) computeRingPts_OverlayEdge(start
 	var pts *Geom_CoordinateList = Geom_CoordinateList_new()
 	for jfirst := true; jfirst || (unsafe.Pointer(edge) != unsafe.Pointer(start)); jfirst = false {
 		if unsafe.Pointer(edge.GetEdgeRing()) == unsafe.Pointer(this) {
-			panic(java.Ref(Geom_TopologyException_new_String_Coordinate(java.Concat(jlit_318, java.StrOfObject(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(edge.GetCoordinate()))))), edge.GetCoordinate())))
+			panic(java.Ref(Geom_TopologyException_new_String_Coordinate(java.Concat(jlit_332, java.StrOfObject(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(edge.GetCoordinate()))))), edge.GetCoordinate())))
 		}
 		edge.AddCoordinates_CoordinateList(pts)
 		edge.SetEdgeRing_OverlayEdgeRing(this)
 		if edge.NextResult() == nil {
-			panic(java.Ref(Geom_TopologyException_new_String_Coordinate(jlit_319, edge.Dest())))
+			panic(java.Ref(Geom_TopologyException_new_String_Coordinate(jlit_333, edge.Dest())))
 		}
 		edge = edge.NextResult()
 	}

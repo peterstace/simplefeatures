@@ -37,13 +37,13 @@ func Io_WKTReaderTest_isInstance(o any) bool {
 	return ok
 }
 func Io_WKTReaderTest_isKind(p *Testjts_GeometryTestCase) bool {
-	return p != nil && p.jkind_ >= 237 && p.jkind_ <= 237
+	return p != nil && p.jkind_ >= 249 && p.jkind_ <= 249
 }
 func Io_WKTReaderTest_downcast(p *Testjts_GeometryTestCase) *Io_WKTReaderTest {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 237 || p.jkind_ > 237 {
+	if p.jkind_ < 249 || p.jkind_ > 249 {
 		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.io.WKTReaderTest"))
 	}
 	return (*Io_WKTReaderTest)(unsafe.Pointer(p))
@@ -53,7 +53,7 @@ var Io_WKTReaderTest_mpCoords [][]float64 = [][]float64{[]float64{float64(int32(
 
 func Io_WKTReaderTest_new(name *java.String) *Io_WKTReaderTest {
 	this := &Io_WKTReaderTest{}
-	this.jkind_ = 237
+	this.jkind_ = 249
 	this.JSetSelf(this)
 	this.Io_WKTReaderTest_init(name)
 	return this
@@ -89,7 +89,7 @@ func Io_WKTReaderTest_createSequence(ordinateFlags *java.EnumSet, xy []float64) 
 	var dimension int32 = Io_WKTReaderTest_requiredDimension(ordinateFlags)
 	var ordinateValues []float64 = Io_WKTReaderTest_injectZM(ordinateFlags, xy)
 	if (int32(len(ordinateValues)) % dimension) != int32(0) {
-		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_2263)))
+		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_2592)))
 	}
 	var size int32 = (int32(len(ordinateValues)) / dimension)
 	var res Geom_CoordinateSequence = Testjts_GeometryTestCase_getCSFactory(ordinateFlags).Create_int_int(size, Io_WKTReaderTest_requiredDimension(ordinateFlags))
@@ -138,12 +138,12 @@ func (this *Io_WKTReaderTest) TestPoint() {
 	var seqPt3D Geom_CoordinateSequence = Io_WKTReaderTest_createSequence(Io_Ordinate_createXYZ(), coordinates)
 	var seqPt2DM Geom_CoordinateSequence = Io_WKTReaderTest_createSequence(Io_Ordinate_createXYM(), coordinates)
 	var seqPt3DM Geom_CoordinateSequence = Io_WKTReaderTest_createSequence(Io_Ordinate_createXYZM(), coordinates)
-	var pt2D *Geom_Point = Geom_Point_downcast((*Geom_Geometry)(unsafe.Pointer(this.readerXY.Read_String(jlit_568))))
-	var pt2DE *Geom_Point = Geom_Point_downcast((*Geom_Geometry)(unsafe.Pointer(this.readerXY.Read_String(jlit_566))))
-	var pt3D *Geom_Point = Geom_Point_downcast((*Geom_Geometry)(unsafe.Pointer(this.readerXYZ.Read_String(jlit_2264))))
-	var pt2DM *Geom_Point = Geom_Point_downcast((*Geom_Geometry)(unsafe.Pointer(this.readerXYM.Read_String(jlit_2265))))
-	var pt2DM2 *Geom_Point = Geom_Point_downcast((*Geom_Geometry)(unsafe.Pointer(Io_WKTReader_new().Read_String(jlit_2265))))
-	var pt3DM *Geom_Point = Geom_Point_downcast((*Geom_Geometry)(unsafe.Pointer(this.readerXYZM.Read_String(jlit_2266))))
+	var pt2D *Geom_Point = Geom_Point_downcast((*Geom_Geometry)(unsafe.Pointer(this.readerXY.Read_String(jlit_582))))
+	var pt2DE *Geom_Point = Geom_Point_downcast((*Geom_Geometry)(unsafe.Pointer(this.readerXY.Read_String(jlit_580))))
+	var pt3D *Geom_Point = Geom_Point_downcast((*Geom_Geometry)(unsafe.Pointer(this.readerXYZ.Read_String(jlit_2593))))
+	var pt2DM *Geom_Point = Geom_Point_downcast((*Geom_Geometry)(unsafe.Pointer(this.readerXYM.Read_String(jlit_2594))))
+	var pt2DM2 *Geom_Point = Geom_Point_downcast((*Geom_Geometry)(unsafe.Pointer(Io_WKTReader_new().Read_String(jlit_2594))))
+	var pt3DM *Geom_Point = Geom_Point_downcast((*Geom_Geometry)(unsafe.Pointer(this.readerXYZM.Read_String(jlit_2595))))
 	junit.TestCase_assertTrue_boolean(Testjts_GeometryTestCase_isEqual_CoordinateSequence_CoordinateSequence(seqPt2D, pt2D.GetCoordinateSequence()))
 	junit.TestCase_assertTrue_boolean(Testjts_GeometryTestCase_isEqual_CoordinateSequence_CoordinateSequence(seqPt2DE, pt2DE.GetCoordinateSequence()))
 	junit.TestCase_assertTrue_boolean(Testjts_GeometryTestCase_isEqual_CoordinateSequence_CoordinateSequence(seqPt3D, pt3D.GetCoordinateSequence()))
@@ -160,11 +160,11 @@ func (this *Io_WKTReaderTest) TestLineString() {
 	var seqLs3D Geom_CoordinateSequence = Io_WKTReaderTest_createSequence(Io_Ordinate_createXYZ(), coordinates)
 	var seqLs2DM Geom_CoordinateSequence = Io_WKTReaderTest_createSequence(Io_Ordinate_createXYM(), coordinates)
 	var seqLs3DM Geom_CoordinateSequence = Io_WKTReaderTest_createSequence(Io_Ordinate_createXYZM(), coordinates)
-	var ls2D *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.readerXY.Read_String(jlit_2188))))
-	var ls2DE *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.readerXY.Read_String(jlit_1038))))
-	var ls3D *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.readerXYZ.Read_String(jlit_2267))))
-	var ls2DM *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.readerXYM.Read_String(jlit_2268))))
-	var ls3DM *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.readerXYZM.Read_String(jlit_2269))))
+	var ls2D *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.readerXY.Read_String(jlit_2484))))
+	var ls2DE *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.readerXY.Read_String(jlit_896))))
+	var ls3D *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.readerXYZ.Read_String(jlit_2596))))
+	var ls2DM *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.readerXYM.Read_String(jlit_2597))))
+	var ls3DM *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.readerXYZM.Read_String(jlit_2598))))
 	junit.TestCase_assertTrue_boolean(Testjts_GeometryTestCase_isEqual_CoordinateSequence_CoordinateSequence(seqLs2D, ls2D.GetCoordinateSequence()))
 	junit.TestCase_assertTrue_boolean(Testjts_GeometryTestCase_isEqual_CoordinateSequence_CoordinateSequence(seqLs2DE, ls2DE.GetCoordinateSequence()))
 	junit.TestCase_assertTrue_boolean(Testjts_GeometryTestCase_isEqual_CoordinateSequence_CoordinateSequence(seqLs3D, ls3D.GetCoordinateSequence()))
@@ -178,11 +178,11 @@ func (this *Io_WKTReaderTest) TestLinearRing() {
 	var seqLs3D Geom_CoordinateSequence = Io_WKTReaderTest_createSequence(Io_Ordinate_createXYZ(), coordinates)
 	var seqLs2DM Geom_CoordinateSequence = Io_WKTReaderTest_createSequence(Io_Ordinate_createXYM(), coordinates)
 	var seqLs3DM Geom_CoordinateSequence = Io_WKTReaderTest_createSequence(Io_Ordinate_createXYZM(), coordinates)
-	var ls2D *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.readerXY.Read_String(jlit_2191))))
-	var ls2DE *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.readerXY.Read_String(jlit_1460))))
-	var ls3D *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.readerXYZ.Read_String(jlit_2270))))
-	var ls2DM *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.readerXYM.Read_String(jlit_2271))))
-	var ls3DM *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.readerXYZM.Read_String(jlit_2272))))
+	var ls2D *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.readerXY.Read_String(jlit_2485))))
+	var ls2DE *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.readerXY.Read_String(jlit_1714))))
+	var ls3D *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.readerXYZ.Read_String(jlit_2599))))
+	var ls2DM *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.readerXYM.Read_String(jlit_2600))))
+	var ls3DM *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.readerXYZM.Read_String(jlit_2601))))
 	junit.TestCase_assertTrue_boolean(Testjts_GeometryTestCase_isEqual_CoordinateSequence_CoordinateSequence(seqLs2D, ls2D.GetCoordinateSequence()))
 	junit.TestCase_assertTrue_boolean(Testjts_GeometryTestCase_isEqual_CoordinateSequence_CoordinateSequence(seqLs2DE, ls2DE.GetCoordinateSequence()))
 	junit.TestCase_assertTrue_boolean(Testjts_GeometryTestCase_isEqual_CoordinateSequence_CoordinateSequence(seqLs3D, ls3D.GetCoordinateSequence()))
@@ -192,7 +192,7 @@ func (this *Io_WKTReaderTest) TestLinearRing() {
 func (this *Io_WKTReaderTest) TestLinearRingNotClosed() {
 	java.Try(func() int {
 		{
-			this.readerXY.Read_String(jlit_2189)
+			this.readerXY.Read_String(jlit_2602)
 			junit.TestCase_fail()
 		}
 		return 0
@@ -201,7 +201,7 @@ func (this *Io_WKTReaderTest) TestLinearRingNotClosed() {
 			var e *java.Throwable = java.Throwable_fromAny(jex)
 			{
 				junit.TestCase_assertTrue_boolean(java.IllegalArgumentException_isInstance(java.Ref(e)))
-				junit.TestCase_assertTrue_boolean(e.GetMessage().Contains_CharSequence(java.Ref(jlit_2190)))
+				junit.TestCase_assertTrue_boolean(e.GetMessage().Contains_CharSequence(java.Ref(jlit_2603)))
 			}
 			return 0, true
 		}
@@ -218,14 +218,14 @@ func (this *Io_WKTReaderTest) TestPolygon() {
 	var csPoly2DM []Geom_CoordinateSequence = []Geom_CoordinateSequence{Io_WKTReaderTest_createSequence(Io_Ordinate_createXYM(), shell), Io_WKTReaderTest_createSequence(Io_Ordinate_createXYM(), ring1), Io_WKTReaderTest_createSequence(Io_Ordinate_createXYM(), ring2)}
 	var csPoly3DM []Geom_CoordinateSequence = []Geom_CoordinateSequence{Io_WKTReaderTest_createSequence(Io_Ordinate_createXYZM(), shell), Io_WKTReaderTest_createSequence(Io_Ordinate_createXYZM(), ring1), Io_WKTReaderTest_createSequence(Io_Ordinate_createXYZM(), ring2)}
 	var rdr *Io_WKTReader = this.readerXY
-	var poly2D []*Geom_Polygon = []*Geom_Polygon{Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(rdr.Read_String(jlit_2192)))), Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(rdr.Read_String(jlit_2273)))), Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(rdr.Read_String(jlit_2274))))}
-	var poly2DE *Geom_Polygon = Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(rdr.Read_String(jlit_534))))
+	var poly2D []*Geom_Polygon = []*Geom_Polygon{Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(rdr.Read_String(jlit_2486)))), Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(rdr.Read_String(jlit_2604)))), Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(rdr.Read_String(jlit_2605))))}
+	var poly2DE *Geom_Polygon = Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(rdr.Read_String(jlit_548))))
 	rdr = this.readerXYZ
-	var poly3D []*Geom_Polygon = []*Geom_Polygon{Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(rdr.Read_String(jlit_2275)))), Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(rdr.Read_String(jlit_2276)))), Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(rdr.Read_String(jlit_2277))))}
+	var poly3D []*Geom_Polygon = []*Geom_Polygon{Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(rdr.Read_String(jlit_2606)))), Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(rdr.Read_String(jlit_2607)))), Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(rdr.Read_String(jlit_2608))))}
 	rdr = this.readerXYM
-	var poly2DM []*Geom_Polygon = []*Geom_Polygon{Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(rdr.Read_String(jlit_2278)))), Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(rdr.Read_String(jlit_2279)))), Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(rdr.Read_String(jlit_2280))))}
+	var poly2DM []*Geom_Polygon = []*Geom_Polygon{Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(rdr.Read_String(jlit_2609)))), Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(rdr.Read_String(jlit_2610)))), Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(rdr.Read_String(jlit_2611))))}
 	rdr = this.readerXYZM
-	var poly3DM []*Geom_Polygon = []*Geom_Polygon{Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(rdr.Read_String(jlit_2281)))), Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(rdr.Read_String(jlit_2282)))), Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(rdr.Read_String(jlit_2283))))}
+	var poly3DM []*Geom_Polygon = []*Geom_Polygon{Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(rdr.Read_String(jlit_2612)))), Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(rdr.Read_String(jlit_2613)))), Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(rdr.Read_String(jlit_2614))))}
 	junit.TestCase_assertTrue_boolean(Testjts_GeometryTestCase_isEqual_CoordinateSequence_CoordinateSequence(csPoly2D[int32(0)], poly2D[int32(2)].GetExteriorRing().GetCoordinateSequence()))
 	junit.TestCase_assertTrue_boolean(Testjts_GeometryTestCase_isEqual_CoordinateSequence_CoordinateSequence(csPoly2D[int32(1)], poly2D[int32(2)].GetInteriorRingN_int(int32(0)).GetCoordinateSequence()))
 	junit.TestCase_assertTrue_boolean(Testjts_GeometryTestCase_isEqual_CoordinateSequence_CoordinateSequence(csPoly2D[int32(2)], poly2D[int32(2)].GetInteriorRingN_int(int32(1)).GetCoordinateSequence()))
@@ -241,94 +241,94 @@ func (this *Io_WKTReaderTest) TestPolygon() {
 	junit.TestCase_assertTrue_boolean(Testjts_GeometryTestCase_isEqual_CoordinateSequence_CoordinateSequence(csPoly3DM[int32(2)], poly3DM[int32(2)].GetInteriorRingN_int(int32(1)).GetCoordinateSequence()))
 }
 func (this *Io_WKTReaderTest) TestMultiPointXY() {
-	var mp *Geom_MultiPoint = Geom_MultiPoint_downcast((*Geom_Geometry)(unsafe.Pointer(this.readerXY.Read_String(jlit_569))))
+	var mp *Geom_MultiPoint = Geom_MultiPoint_downcast((*Geom_Geometry)(unsafe.Pointer(this.readerXY.Read_String(jlit_583))))
 	var cs []Geom_CoordinateSequence = Io_WKTReaderTest_createSequences(Io_Ordinate_createXY(), Io_WKTReaderTest_mpCoords)
 	this.checkCS_CoordinateSequence_Geometry(cs[int32(0)], mp.GetGeometryN_int_impl(int32(0)))
 	this.checkCS_CoordinateSequence_Geometry(cs[int32(1)], mp.GetGeometryN_int_impl(int32(1)))
 }
 func (this *Io_WKTReaderTest) TestMultiPointXYOldSyntax() {
-	var mp *Geom_MultiPoint = Geom_MultiPoint_downcast((*Geom_Geometry)(unsafe.Pointer(this.readerXY.Read_String(jlit_2284))))
+	var mp *Geom_MultiPoint = Geom_MultiPoint_downcast((*Geom_Geometry)(unsafe.Pointer(this.readerXY.Read_String(jlit_2615))))
 	var cs []Geom_CoordinateSequence = Io_WKTReaderTest_createSequences(Io_Ordinate_createXY(), Io_WKTReaderTest_mpCoords)
 	this.checkCS_CoordinateSequence_Geometry(cs[int32(0)], mp.GetGeometryN_int_impl(int32(0)))
 	this.checkCS_CoordinateSequence_Geometry(cs[int32(1)], mp.GetGeometryN_int_impl(int32(1)))
 }
 func (this *Io_WKTReaderTest) TestMultiPointXY_Empty() {
-	var mp *Geom_MultiPoint = Geom_MultiPoint_downcast((*Geom_Geometry)(unsafe.Pointer(this.readerXY.Read_String(jlit_567))))
+	var mp *Geom_MultiPoint = Geom_MultiPoint_downcast((*Geom_Geometry)(unsafe.Pointer(this.readerXY.Read_String(jlit_581))))
 	this.checkEmpty_Geometry((*Geom_Geometry)(unsafe.Pointer(mp)))
 }
 func (this *Io_WKTReaderTest) TestMultiPointXY_WithEmpty() {
-	var mp *Geom_MultiPoint = Geom_MultiPoint_downcast((*Geom_Geometry)(unsafe.Pointer(this.readerXY.Read_String(jlit_2285))))
+	var mp *Geom_MultiPoint = Geom_MultiPoint_downcast((*Geom_Geometry)(unsafe.Pointer(this.readerXY.Read_String(jlit_2616))))
 	var cs []Geom_CoordinateSequence = Io_WKTReaderTest_createSequences(Io_Ordinate_createXY(), Io_WKTReaderTest_mpCoords)
 	this.checkCS_CoordinateSequence_Geometry(cs[int32(0)], mp.GetGeometryN_int_impl(int32(0)))
 	this.checkEmpty_Geometry(mp.GetGeometryN_int_impl(int32(1)))
 	this.checkCS_CoordinateSequence_Geometry(cs[int32(1)], mp.GetGeometryN_int_impl(int32(2)))
 }
 func (this *Io_WKTReaderTest) TestMultiPointXYM() {
-	var mp *Geom_MultiPoint = Geom_MultiPoint_downcast((*Geom_Geometry)(unsafe.Pointer(this.readerXYM.Read_String(jlit_2286))))
+	var mp *Geom_MultiPoint = Geom_MultiPoint_downcast((*Geom_Geometry)(unsafe.Pointer(this.readerXYM.Read_String(jlit_2617))))
 	var cs []Geom_CoordinateSequence = Io_WKTReaderTest_createSequences(Io_Ordinate_createXYM(), Io_WKTReaderTest_mpCoords)
 	this.checkCS_CoordinateSequence_Geometry(cs[int32(0)], mp.GetGeometryN_int_impl(int32(0)))
 	this.checkCS_CoordinateSequence_Geometry(cs[int32(1)], mp.GetGeometryN_int_impl(int32(1)))
 }
 func (this *Io_WKTReaderTest) TestMultiPointXYZ() {
-	var mp *Geom_MultiPoint = Geom_MultiPoint_downcast((*Geom_Geometry)(unsafe.Pointer(this.readerXYZ.Read_String(jlit_2287))))
+	var mp *Geom_MultiPoint = Geom_MultiPoint_downcast((*Geom_Geometry)(unsafe.Pointer(this.readerXYZ.Read_String(jlit_2618))))
 	var cs []Geom_CoordinateSequence = Io_WKTReaderTest_createSequences(Io_Ordinate_createXYZ(), Io_WKTReaderTest_mpCoords)
 	this.checkCS_CoordinateSequence_Geometry(cs[int32(0)], mp.GetGeometryN_int_impl(int32(0)))
 	this.checkCS_CoordinateSequence_Geometry(cs[int32(1)], mp.GetGeometryN_int_impl(int32(1)))
 }
 func (this *Io_WKTReaderTest) TestMultiPointXYZM() {
-	var mp *Geom_MultiPoint = Geom_MultiPoint_downcast((*Geom_Geometry)(unsafe.Pointer(this.readerXYZM.Read_String(jlit_2288))))
+	var mp *Geom_MultiPoint = Geom_MultiPoint_downcast((*Geom_Geometry)(unsafe.Pointer(this.readerXYZM.Read_String(jlit_2619))))
 	var cs []Geom_CoordinateSequence = Io_WKTReaderTest_createSequences(Io_Ordinate_createXYZM(), Io_WKTReaderTest_mpCoords)
 	this.checkCS_CoordinateSequence_Geometry(cs[int32(0)], mp.GetGeometryN_int_impl(int32(0)))
 	this.checkCS_CoordinateSequence_Geometry(cs[int32(1)], mp.GetGeometryN_int_impl(int32(1)))
 }
 func (this *Io_WKTReaderTest) TestMultiLineStringXY() {
-	var mp *Geom_MultiLineString = Geom_MultiLineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.readerXY.Read_String(jlit_2193))))
+	var mp *Geom_MultiLineString = Geom_MultiLineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.readerXY.Read_String(jlit_2487))))
 	var cs []Geom_CoordinateSequence = Io_WKTReaderTest_createSequences(Io_Ordinate_createXY(), this.mLcoords)
 	this.checkCS_CoordinateSequence_Geometry(cs[int32(0)], mp.GetGeometryN_int_impl(int32(0)))
 	this.checkCS_CoordinateSequence_Geometry(cs[int32(1)], mp.GetGeometryN_int_impl(int32(1)))
 }
 func (this *Io_WKTReaderTest) TestMultiLineStringXY_Empty() {
-	var mp *Geom_MultiLineString = Geom_MultiLineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.readerXY.Read_String(jlit_1461))))
+	var mp *Geom_MultiLineString = Geom_MultiLineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.readerXY.Read_String(jlit_1706))))
 	this.checkEmpty_Geometry((*Geom_Geometry)(unsafe.Pointer(mp)))
 }
 func (this *Io_WKTReaderTest) TestMultiLineStringXY_WithEmpty() {
-	var mp *Geom_MultiLineString = Geom_MultiLineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.readerXY.Read_String(jlit_2289))))
+	var mp *Geom_MultiLineString = Geom_MultiLineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.readerXY.Read_String(jlit_2620))))
 	var cs []Geom_CoordinateSequence = Io_WKTReaderTest_createSequences(Io_Ordinate_createXY(), this.mLcoords)
 	this.checkCS_CoordinateSequence_Geometry(cs[int32(0)], mp.GetGeometryN_int_impl(int32(0)))
 	this.checkEmpty_Geometry(mp.GetGeometryN_int_impl(int32(1)))
 	this.checkCS_CoordinateSequence_Geometry(cs[int32(1)], mp.GetGeometryN_int_impl(int32(2)))
 }
 func (this *Io_WKTReaderTest) TestMultiLineStringXYM() {
-	var mp *Geom_MultiLineString = Geom_MultiLineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.readerXYM.Read_String(jlit_2290))))
+	var mp *Geom_MultiLineString = Geom_MultiLineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.readerXYM.Read_String(jlit_2621))))
 	var cs []Geom_CoordinateSequence = Io_WKTReaderTest_createSequences(Io_Ordinate_createXYM(), this.mLcoords)
 	this.checkCS_CoordinateSequence_Geometry(cs[int32(0)], mp.GetGeometryN_int_impl(int32(0)))
 	this.checkCS_CoordinateSequence_Geometry(cs[int32(1)], mp.GetGeometryN_int_impl(int32(1)))
 }
 func (this *Io_WKTReaderTest) TestMultiLineStringXYZ() {
-	var mp *Geom_MultiLineString = Geom_MultiLineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.readerXYZ.Read_String(jlit_2291))))
+	var mp *Geom_MultiLineString = Geom_MultiLineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.readerXYZ.Read_String(jlit_2622))))
 	var cs []Geom_CoordinateSequence = Io_WKTReaderTest_createSequences(Io_Ordinate_createXYZ(), this.mLcoords)
 	this.checkCS_CoordinateSequence_Geometry(cs[int32(0)], mp.GetGeometryN_int_impl(int32(0)))
 	this.checkCS_CoordinateSequence_Geometry(cs[int32(1)], mp.GetGeometryN_int_impl(int32(1)))
 }
 func (this *Io_WKTReaderTest) TestMultiLineStringYZM() {
-	var mp *Geom_MultiLineString = Geom_MultiLineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.readerXYZM.Read_String(jlit_2292))))
+	var mp *Geom_MultiLineString = Geom_MultiLineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.readerXYZM.Read_String(jlit_2623))))
 	var cs []Geom_CoordinateSequence = Io_WKTReaderTest_createSequences(Io_Ordinate_createXYZM(), this.mLcoords)
 	this.checkCS_CoordinateSequence_Geometry(cs[int32(0)], mp.GetGeometryN_int_impl(int32(0)))
 	this.checkCS_CoordinateSequence_Geometry(cs[int32(1)], mp.GetGeometryN_int_impl(int32(1)))
 }
 func (this *Io_WKTReaderTest) TestMultiPolygonXY() {
-	var mp *Geom_MultiPolygon = Geom_MultiPolygon_downcast((*Geom_Geometry)(unsafe.Pointer(this.readerXY.Read_String(jlit_2293))))
+	var mp *Geom_MultiPolygon = Geom_MultiPolygon_downcast((*Geom_Geometry)(unsafe.Pointer(this.readerXY.Read_String(jlit_2624))))
 	var cs []Geom_CoordinateSequence = Io_WKTReaderTest_createSequences(Io_Ordinate_createXY(), this.mAcoords)
 	this.checkCS_CoordinateSequence_Geometry(cs[int32(0)], (*Geom_Geometry)(unsafe.Pointer((Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(mp.GetGeometryN_int_impl(int32(0)))))).GetExteriorRing())))
 	this.checkCS_CoordinateSequence_Geometry(cs[int32(1)], (*Geom_Geometry)(unsafe.Pointer((Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(mp.GetGeometryN_int_impl(int32(0)))))).GetInteriorRingN_int(int32(0)))))
 	this.checkCS_CoordinateSequence_Geometry(cs[int32(2)], (*Geom_Geometry)(unsafe.Pointer((Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(mp.GetGeometryN_int_impl(int32(1)))))).GetExteriorRing())))
 }
 func (this *Io_WKTReaderTest) TestMultiPolygonXY_Empty() {
-	var mp *Geom_MultiPolygon = Geom_MultiPolygon_downcast((*Geom_Geometry)(unsafe.Pointer(this.readerXY.Read_String(jlit_886))))
+	var mp *Geom_MultiPolygon = Geom_MultiPolygon_downcast((*Geom_Geometry)(unsafe.Pointer(this.readerXY.Read_String(jlit_1052))))
 	this.checkEmpty_Geometry((*Geom_Geometry)(unsafe.Pointer(mp)))
 }
 func (this *Io_WKTReaderTest) TestMultiPolygonXY_WithEmpty() {
-	var mp *Geom_MultiPolygon = Geom_MultiPolygon_downcast((*Geom_Geometry)(unsafe.Pointer(this.readerXY.Read_String(jlit_2294))))
+	var mp *Geom_MultiPolygon = Geom_MultiPolygon_downcast((*Geom_Geometry)(unsafe.Pointer(this.readerXY.Read_String(jlit_2625))))
 	var cs []Geom_CoordinateSequence = Io_WKTReaderTest_createSequences(Io_Ordinate_createXY(), this.mAcoords)
 	this.checkCS_CoordinateSequence_Geometry(cs[int32(0)], (*Geom_Geometry)(unsafe.Pointer((Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(mp.GetGeometryN_int_impl(int32(0)))))).GetExteriorRing())))
 	this.checkCS_CoordinateSequence_Geometry(cs[int32(1)], (*Geom_Geometry)(unsafe.Pointer((Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(mp.GetGeometryN_int_impl(int32(0)))))).GetInteriorRingN_int(int32(0)))))
@@ -336,21 +336,21 @@ func (this *Io_WKTReaderTest) TestMultiPolygonXY_WithEmpty() {
 	this.checkCS_CoordinateSequence_Geometry(cs[int32(2)], (*Geom_Geometry)(unsafe.Pointer((Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(mp.GetGeometryN_int_impl(int32(2)))))).GetExteriorRing())))
 }
 func (this *Io_WKTReaderTest) TestMultiPolygonXYM() {
-	var mp *Geom_MultiPolygon = Geom_MultiPolygon_downcast((*Geom_Geometry)(unsafe.Pointer(this.readerXYM.Read_String(jlit_2295))))
+	var mp *Geom_MultiPolygon = Geom_MultiPolygon_downcast((*Geom_Geometry)(unsafe.Pointer(this.readerXYM.Read_String(jlit_2626))))
 	var cs []Geom_CoordinateSequence = Io_WKTReaderTest_createSequences(Io_Ordinate_createXYM(), this.mAcoords)
 	this.checkCS_CoordinateSequence_Geometry(cs[int32(0)], (*Geom_Geometry)(unsafe.Pointer((Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(mp.GetGeometryN_int_impl(int32(0)))))).GetExteriorRing())))
 	this.checkCS_CoordinateSequence_Geometry(cs[int32(1)], (*Geom_Geometry)(unsafe.Pointer((Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(mp.GetGeometryN_int_impl(int32(0)))))).GetInteriorRingN_int(int32(0)))))
 	this.checkCS_CoordinateSequence_Geometry(cs[int32(2)], (*Geom_Geometry)(unsafe.Pointer((Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(mp.GetGeometryN_int_impl(int32(1)))))).GetExteriorRing())))
 }
 func (this *Io_WKTReaderTest) TestMultiPolygonXYZ() {
-	var mp *Geom_MultiPolygon = Geom_MultiPolygon_downcast((*Geom_Geometry)(unsafe.Pointer(this.readerXYZ.Read_String(jlit_2296))))
+	var mp *Geom_MultiPolygon = Geom_MultiPolygon_downcast((*Geom_Geometry)(unsafe.Pointer(this.readerXYZ.Read_String(jlit_2627))))
 	var cs []Geom_CoordinateSequence = Io_WKTReaderTest_createSequences(Io_Ordinate_createXYZ(), this.mAcoords)
 	this.checkCS_CoordinateSequence_Geometry(cs[int32(0)], (*Geom_Geometry)(unsafe.Pointer((Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(mp.GetGeometryN_int_impl(int32(0)))))).GetExteriorRing())))
 	this.checkCS_CoordinateSequence_Geometry(cs[int32(1)], (*Geom_Geometry)(unsafe.Pointer((Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(mp.GetGeometryN_int_impl(int32(0)))))).GetInteriorRingN_int(int32(0)))))
 	this.checkCS_CoordinateSequence_Geometry(cs[int32(2)], (*Geom_Geometry)(unsafe.Pointer((Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(mp.GetGeometryN_int_impl(int32(1)))))).GetExteriorRing())))
 }
 func (this *Io_WKTReaderTest) TestMultiPolygonYZM() {
-	var mp *Geom_MultiPolygon = Geom_MultiPolygon_downcast((*Geom_Geometry)(unsafe.Pointer(this.readerXYZM.Read_String(jlit_2297))))
+	var mp *Geom_MultiPolygon = Geom_MultiPolygon_downcast((*Geom_Geometry)(unsafe.Pointer(this.readerXYZM.Read_String(jlit_2628))))
 	var cs []Geom_CoordinateSequence = Io_WKTReaderTest_createSequences(Io_Ordinate_createXYZM(), this.mAcoords)
 	this.checkCS_CoordinateSequence_Geometry(cs[int32(0)], (*Geom_Geometry)(unsafe.Pointer((Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(mp.GetGeometryN_int_impl(int32(0)))))).GetExteriorRing())))
 	this.checkCS_CoordinateSequence_Geometry(cs[int32(1)], (*Geom_Geometry)(unsafe.Pointer((Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(mp.GetGeometryN_int_impl(int32(0)))))).GetInteriorRingN_int(int32(0)))))
@@ -360,10 +360,10 @@ func (this *Io_WKTReaderTest) TestGeometryCollection() {
 	var coordinates [][]float64 = [][]float64{[]float64{float64(int32(10)), float64(int32(10))}, []float64{float64(int32(30)), float64(int32(30))}, []float64{float64(int32(15)), float64(int32(15)), float64(int32(20)), float64(int32(20))}, make([]float64, int32(0)), []float64{float64(int32(10)), float64(int32(10)), float64(int32(20)), float64(int32(20)), float64(int32(30)), float64(int32(40)), float64(int32(10)), float64(int32(10))}}
 	var css []Geom_CoordinateSequence = []Geom_CoordinateSequence{Io_WKTReaderTest_createSequence(Io_Ordinate_createXY(), coordinates[int32(0)]), Io_WKTReaderTest_createSequence(Io_Ordinate_createXY(), coordinates[int32(1)]), Io_WKTReaderTest_createSequence(Io_Ordinate_createXY(), coordinates[int32(2)]), Io_WKTReaderTest_createSequence(Io_Ordinate_createXY(), coordinates[int32(3)]), Io_WKTReaderTest_createSequence(Io_Ordinate_createXY(), coordinates[int32(4)])}
 	var rdr *Io_WKTReader = Testjts_GeometryTestCase_getWKTReader_EnumSet_double(Io_Ordinate_createXY(), float64(int32(1)))
-	var gc0 *Geom_GeometryCollection = Geom_GeometryCollection_downcast((*Geom_Geometry)(unsafe.Pointer(rdr.Read_String(jlit_1417))))
-	var gc1 *Geom_GeometryCollection = Geom_GeometryCollection_downcast((*Geom_Geometry)(unsafe.Pointer(rdr.Read_String(jlit_2194))))
-	var gc2 *Geom_GeometryCollection = Geom_GeometryCollection_downcast((*Geom_Geometry)(unsafe.Pointer(rdr.Read_String(jlit_2195))))
-	var gc3 *Geom_GeometryCollection = Geom_GeometryCollection_downcast((*Geom_Geometry)(unsafe.Pointer(rdr.Read_String(jlit_1187))))
+	var gc0 *Geom_GeometryCollection = Geom_GeometryCollection_downcast((*Geom_Geometry)(unsafe.Pointer(rdr.Read_String(jlit_1668))))
+	var gc1 *Geom_GeometryCollection = Geom_GeometryCollection_downcast((*Geom_Geometry)(unsafe.Pointer(rdr.Read_String(jlit_2488))))
+	var gc2 *Geom_GeometryCollection = Geom_GeometryCollection_downcast((*Geom_Geometry)(unsafe.Pointer(rdr.Read_String(jlit_2489))))
+	var gc3 *Geom_GeometryCollection = Geom_GeometryCollection_downcast((*Geom_Geometry)(unsafe.Pointer(rdr.Read_String(jlit_1412))))
 	junit.TestCase_assertTrue_boolean(Testjts_GeometryTestCase_isEqual_CoordinateSequence_CoordinateSequence(css[int32(0)], (Geom_Point_downcast((*Geom_Geometry)(unsafe.Pointer(gc0.GetGeometryN_int_impl(int32(0)))))).GetCoordinateSequence()))
 	junit.TestCase_assertTrue_boolean(Testjts_GeometryTestCase_isEqual_CoordinateSequence_CoordinateSequence(css[int32(1)], (Geom_Point_downcast((*Geom_Geometry)(unsafe.Pointer(gc0.GetGeometryN_int_impl(int32(1)))))).GetCoordinateSequence()))
 	junit.TestCase_assertTrue_boolean(Testjts_GeometryTestCase_isEqual_CoordinateSequence_CoordinateSequence(css[int32(2)], (Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(gc0.GetGeometryN_int_impl(int32(2)))))).GetCoordinateSequence()))
@@ -377,7 +377,7 @@ func (this *Io_WKTReaderTest) TestGeometryCollection() {
 }
 func (this *Io_WKTReaderTest) TestEmptyLineDimOldSyntax() {
 	var wktReader *Io_WKTReader = Io_WKTReader_new()
-	var geom *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(wktReader.Read_String(jlit_1038))))
+	var geom *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(wktReader.Read_String(jlit_896))))
 	var dim int32 = geom.GetCoordinateSequence().GetDimension()
 	_ = dim
 	this.checkCSDim_CoordinateSequence_int(geom.GetCoordinateSequence(), int32(3))
@@ -385,30 +385,38 @@ func (this *Io_WKTReaderTest) TestEmptyLineDimOldSyntax() {
 func (this *Io_WKTReaderTest) TestEmptyLineDim() {
 	var wktReader *Io_WKTReader = Io_WKTReader_new()
 	wktReader.SetIsOldJtsCoordinateSyntaxAllowed_boolean(false)
-	var geom *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(wktReader.Read_String(jlit_1038))))
+	var geom *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(wktReader.Read_String(jlit_896))))
 	this.checkCSDim_CoordinateSequence_int(geom.GetCoordinateSequence(), int32(2))
 }
 func (this *Io_WKTReaderTest) TestEmptyPolygonDim() {
 	var wktReader *Io_WKTReader = Io_WKTReader_new()
 	wktReader.SetIsOldJtsCoordinateSyntaxAllowed_boolean(false)
-	var geom *Geom_Polygon = Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(wktReader.Read_String(jlit_534))))
+	var geom *Geom_Polygon = Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(wktReader.Read_String(jlit_548))))
 	this.checkCSDim_CoordinateSequence_int(geom.GetExteriorRing().GetCoordinateSequence(), int32(2))
 }
 func (this *Io_WKTReaderTest) TestNaN() {
 	var seq Geom_CoordinateSequence = Io_WKTReaderTest_createSequence(Io_Ordinate_createXYZ(), []float64{float64(int32(10)), float64(int32(10))})
 	seq.SetOrdinate_int_int_double(int32(0), int32(2), math.Float64frombits(0x7ff8000000000000))
-	var pt1 *Geom_Point = Geom_Point_downcast((*Geom_Geometry)(unsafe.Pointer(this.readerXYOld.Read_String(jlit_2185))))
-	var pt2 *Geom_Point = Geom_Point_downcast((*Geom_Geometry)(unsafe.Pointer(this.readerXYOld.Read_String(jlit_2186))))
-	var pt3 *Geom_Point = Geom_Point_downcast((*Geom_Geometry)(unsafe.Pointer(this.readerXYOld.Read_String(jlit_2187))))
+	var pt1 *Geom_Point = Geom_Point_downcast((*Geom_Geometry)(unsafe.Pointer(this.readerXYOld.Read_String(jlit_2480))))
+	var pt2 *Geom_Point = Geom_Point_downcast((*Geom_Geometry)(unsafe.Pointer(this.readerXYOld.Read_String(jlit_2481))))
+	var pt3 *Geom_Point = Geom_Point_downcast((*Geom_Geometry)(unsafe.Pointer(this.readerXYOld.Read_String(jlit_2482))))
 	junit.TestCase_assertTrue_boolean(Testjts_GeometryTestCase_isEqual_CoordinateSequence_CoordinateSequence(seq, pt1.GetCoordinateSequence()))
 	junit.TestCase_assertTrue_boolean(Testjts_GeometryTestCase_isEqual_CoordinateSequence_CoordinateSequence(seq, pt2.GetCoordinateSequence()))
 	junit.TestCase_assertTrue_boolean(Testjts_GeometryTestCase_isEqual_CoordinateSequence_CoordinateSequence(seq, pt3.GetCoordinateSequence()))
+}
+func (this *Io_WKTReaderTest) TestInf() {
+	var pt *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.readerXY.Read_String(jlit_2629))))
+	var cs Geom_CoordinateSequence = pt.GetCoordinateSequence()
+	junit.TestCase_assertEquals_Object_Object(any(float64(math.Inf(1))), any(float64(cs.GetOrdinate_int_int(int32(0), int32(0)))))
+	junit.TestCase_assertEquals_Object_Object(any(float64(math.Inf(-1))), any(float64(cs.GetOrdinate_int_int(int32(0), int32(1)))))
+	junit.TestCase_assertEquals_Object_Object(any(float64(math.Inf(-1))), any(float64(cs.GetOrdinate_int_int(int32(1), int32(0)))))
+	junit.TestCase_assertEquals_Object_Object(any(float64(math.Inf(1))), any(float64(cs.GetOrdinate_int_int(int32(1), int32(1)))))
 }
 func (this *Io_WKTReaderTest) TestLargeNumbers() {
 	var precisionModel *Geom_PrecisionModel = Geom_PrecisionModel_new_double(float64(1.0e9))
 	var geometryFactory *Geom_GeometryFactory = Geom_GeometryFactory_new_PrecisionModel_int(precisionModel, int32(0))
 	var reader *Io_WKTReader = Io_WKTReader_new_GeometryFactory(geometryFactory)
-	var point1 Geom_CoordinateSequence = (Geom_Point_downcast((*Geom_Geometry)(unsafe.Pointer(reader.Read_String(jlit_2298))))).GetCoordinateSequence()
+	var point1 Geom_CoordinateSequence = (Geom_Point_downcast((*Geom_Geometry)(unsafe.Pointer(reader.Read_String(jlit_2630))))).GetCoordinateSequence()
 	var point2 Geom_CoordinateSequence = geometryFactory.CreatePoint_Coordinate(Geom_Coordinate_new_double_double(float64(1.2345678901234567e8), float64(int32(10)))).GetCoordinateSequence()
 	junit.TestCase_assertEquals_double_double_double(point1.GetOrdinate_int_int(int32(0), int32(0)), point2.GetOrdinate_int_int(int32(0), int32(0)), float64(1.0e-7))
 	junit.TestCase_assertEquals_double_double_double(point1.GetOrdinate_int_int(int32(0), int32(1)), point2.GetOrdinate_int_int(int32(0), int32(1)), float64(1.0e-7))
@@ -417,8 +425,8 @@ func (this *Io_WKTReaderTest) TestTurkishLocale() {
 	var original *java.Locale = java.Locale_getDefault()
 	java.Try(func() int {
 		{
-			java.Locale_setDefault_Locale(java.Locale_forLanguageTag(jlit_2299))
-			var point *Geom_Point = Geom_Point_downcast((*Geom_Geometry)(unsafe.Pointer(this.readerXY.Read_String(jlit_2300))))
+			java.Locale_setDefault_Locale(java.Locale_forLanguageTag(jlit_2631))
+			var point *Geom_Point = Geom_Point_downcast((*Geom_Geometry)(unsafe.Pointer(this.readerXY.Read_String(jlit_2632))))
 			junit.TestCase_assertEquals_double_double_double(float64(10.0), point.GetX(), float64(1.0e-7))
 			junit.TestCase_assertEquals_double_double_double(float64(20.0), point.GetY(), float64(1.0e-7))
 		}
@@ -440,7 +448,7 @@ func (this *Io_WKTReaderTest) extractCS_Geometry(geom *Geom_Geometry) Geom_Coord
 	if Geom_LineString_isKind((*Geom_Geometry)(unsafe.Pointer(geom))) {
 		return (Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(geom)))).GetCoordinateSequence()
 	}
-	panic(java.Ref(java.IllegalArgumentException_new_String(java.Concat(jlit_2301, geom.GetGeometryType()))))
+	panic(java.Ref(java.IllegalArgumentException_new_String(java.Concat(jlit_2633, geom.GetGeometryType()))))
 }
 func (this *Io_WKTReaderTest) checkEmpty_Geometry(geom *Geom_Geometry) {
 	junit.TestCase_assertTrue_boolean(geom.IsEmpty())
@@ -454,7 +462,7 @@ func (this *Io_WKTReaderTest) checkCSDim_CoordinateSequence_int(cs Geom_Coordina
 }
 func TestIo_WKTReaderTest_testEmptyLineDim(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKTReaderTest_new(jlit_2302)
+		tc := Io_WKTReaderTest_new(jlit_2634)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestEmptyLineDim()
@@ -462,7 +470,7 @@ func TestIo_WKTReaderTest_testEmptyLineDim(t *testing.T) {
 }
 func TestIo_WKTReaderTest_testEmptyLineDimOldSyntax(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKTReaderTest_new(jlit_2303)
+		tc := Io_WKTReaderTest_new(jlit_2635)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestEmptyLineDimOldSyntax()
@@ -470,7 +478,7 @@ func TestIo_WKTReaderTest_testEmptyLineDimOldSyntax(t *testing.T) {
 }
 func TestIo_WKTReaderTest_testEmptyPolygonDim(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKTReaderTest_new(jlit_2304)
+		tc := Io_WKTReaderTest_new(jlit_2636)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestEmptyPolygonDim()
@@ -478,15 +486,23 @@ func TestIo_WKTReaderTest_testEmptyPolygonDim(t *testing.T) {
 }
 func TestIo_WKTReaderTest_testGeometryCollection(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKTReaderTest_new(jlit_1429)
+		tc := Io_WKTReaderTest_new(jlit_1680)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestGeometryCollection()
 	})
 }
+func TestIo_WKTReaderTest_testInf(t *testing.T) {
+	junit.Run(t, func() {
+		tc := Io_WKTReaderTest_new(jlit_2348)
+		tc.SetUp_impl()
+		defer tc.TearDown()
+		tc.TestInf()
+	})
+}
 func TestIo_WKTReaderTest_testLargeNumbers(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKTReaderTest_new(jlit_2305)
+		tc := Io_WKTReaderTest_new(jlit_2637)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestLargeNumbers()
@@ -494,7 +510,7 @@ func TestIo_WKTReaderTest_testLargeNumbers(t *testing.T) {
 }
 func TestIo_WKTReaderTest_testLineString(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKTReaderTest_new(jlit_1448)
+		tc := Io_WKTReaderTest_new(jlit_1699)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestLineString()
@@ -502,7 +518,7 @@ func TestIo_WKTReaderTest_testLineString(t *testing.T) {
 }
 func TestIo_WKTReaderTest_testLinearRing(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKTReaderTest_new(jlit_2306)
+		tc := Io_WKTReaderTest_new(jlit_2638)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestLinearRing()
@@ -510,7 +526,7 @@ func TestIo_WKTReaderTest_testLinearRing(t *testing.T) {
 }
 func TestIo_WKTReaderTest_testLinearRingNotClosed(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKTReaderTest_new(jlit_2307)
+		tc := Io_WKTReaderTest_new(jlit_2639)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestLinearRingNotClosed()
@@ -518,7 +534,7 @@ func TestIo_WKTReaderTest_testLinearRingNotClosed(t *testing.T) {
 }
 func TestIo_WKTReaderTest_testMultiLineStringXY(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKTReaderTest_new(jlit_2308)
+		tc := Io_WKTReaderTest_new(jlit_2640)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMultiLineStringXY()
@@ -526,7 +542,7 @@ func TestIo_WKTReaderTest_testMultiLineStringXY(t *testing.T) {
 }
 func TestIo_WKTReaderTest_testMultiLineStringXYM(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKTReaderTest_new(jlit_2309)
+		tc := Io_WKTReaderTest_new(jlit_2641)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMultiLineStringXYM()
@@ -534,7 +550,7 @@ func TestIo_WKTReaderTest_testMultiLineStringXYM(t *testing.T) {
 }
 func TestIo_WKTReaderTest_testMultiLineStringXYZ(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKTReaderTest_new(jlit_2310)
+		tc := Io_WKTReaderTest_new(jlit_2642)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMultiLineStringXYZ()
@@ -542,7 +558,7 @@ func TestIo_WKTReaderTest_testMultiLineStringXYZ(t *testing.T) {
 }
 func TestIo_WKTReaderTest_testMultiLineStringXY_Empty(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKTReaderTest_new(jlit_2311)
+		tc := Io_WKTReaderTest_new(jlit_2643)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMultiLineStringXY_Empty()
@@ -550,7 +566,7 @@ func TestIo_WKTReaderTest_testMultiLineStringXY_Empty(t *testing.T) {
 }
 func TestIo_WKTReaderTest_testMultiLineStringXY_WithEmpty(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKTReaderTest_new(jlit_2312)
+		tc := Io_WKTReaderTest_new(jlit_2644)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMultiLineStringXY_WithEmpty()
@@ -558,7 +574,7 @@ func TestIo_WKTReaderTest_testMultiLineStringXY_WithEmpty(t *testing.T) {
 }
 func TestIo_WKTReaderTest_testMultiLineStringYZM(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKTReaderTest_new(jlit_2313)
+		tc := Io_WKTReaderTest_new(jlit_2645)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMultiLineStringYZM()
@@ -566,7 +582,7 @@ func TestIo_WKTReaderTest_testMultiLineStringYZM(t *testing.T) {
 }
 func TestIo_WKTReaderTest_testMultiPointXY(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKTReaderTest_new(jlit_2314)
+		tc := Io_WKTReaderTest_new(jlit_2646)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMultiPointXY()
@@ -574,7 +590,7 @@ func TestIo_WKTReaderTest_testMultiPointXY(t *testing.T) {
 }
 func TestIo_WKTReaderTest_testMultiPointXYM(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKTReaderTest_new(jlit_2315)
+		tc := Io_WKTReaderTest_new(jlit_2647)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMultiPointXYM()
@@ -582,7 +598,7 @@ func TestIo_WKTReaderTest_testMultiPointXYM(t *testing.T) {
 }
 func TestIo_WKTReaderTest_testMultiPointXYOldSyntax(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKTReaderTest_new(jlit_2316)
+		tc := Io_WKTReaderTest_new(jlit_2648)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMultiPointXYOldSyntax()
@@ -590,7 +606,7 @@ func TestIo_WKTReaderTest_testMultiPointXYOldSyntax(t *testing.T) {
 }
 func TestIo_WKTReaderTest_testMultiPointXYZ(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKTReaderTest_new(jlit_2317)
+		tc := Io_WKTReaderTest_new(jlit_2649)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMultiPointXYZ()
@@ -598,7 +614,7 @@ func TestIo_WKTReaderTest_testMultiPointXYZ(t *testing.T) {
 }
 func TestIo_WKTReaderTest_testMultiPointXYZM(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKTReaderTest_new(jlit_2318)
+		tc := Io_WKTReaderTest_new(jlit_2650)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMultiPointXYZM()
@@ -606,7 +622,7 @@ func TestIo_WKTReaderTest_testMultiPointXYZM(t *testing.T) {
 }
 func TestIo_WKTReaderTest_testMultiPointXY_Empty(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKTReaderTest_new(jlit_2319)
+		tc := Io_WKTReaderTest_new(jlit_2651)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMultiPointXY_Empty()
@@ -614,7 +630,7 @@ func TestIo_WKTReaderTest_testMultiPointXY_Empty(t *testing.T) {
 }
 func TestIo_WKTReaderTest_testMultiPointXY_WithEmpty(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKTReaderTest_new(jlit_2320)
+		tc := Io_WKTReaderTest_new(jlit_2652)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMultiPointXY_WithEmpty()
@@ -622,7 +638,7 @@ func TestIo_WKTReaderTest_testMultiPointXY_WithEmpty(t *testing.T) {
 }
 func TestIo_WKTReaderTest_testMultiPolygonXY(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKTReaderTest_new(jlit_2321)
+		tc := Io_WKTReaderTest_new(jlit_2653)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMultiPolygonXY()
@@ -630,7 +646,7 @@ func TestIo_WKTReaderTest_testMultiPolygonXY(t *testing.T) {
 }
 func TestIo_WKTReaderTest_testMultiPolygonXYM(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKTReaderTest_new(jlit_2322)
+		tc := Io_WKTReaderTest_new(jlit_2654)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMultiPolygonXYM()
@@ -638,7 +654,7 @@ func TestIo_WKTReaderTest_testMultiPolygonXYM(t *testing.T) {
 }
 func TestIo_WKTReaderTest_testMultiPolygonXYZ(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKTReaderTest_new(jlit_2323)
+		tc := Io_WKTReaderTest_new(jlit_2655)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMultiPolygonXYZ()
@@ -646,7 +662,7 @@ func TestIo_WKTReaderTest_testMultiPolygonXYZ(t *testing.T) {
 }
 func TestIo_WKTReaderTest_testMultiPolygonXY_Empty(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKTReaderTest_new(jlit_2324)
+		tc := Io_WKTReaderTest_new(jlit_2656)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMultiPolygonXY_Empty()
@@ -654,7 +670,7 @@ func TestIo_WKTReaderTest_testMultiPolygonXY_Empty(t *testing.T) {
 }
 func TestIo_WKTReaderTest_testMultiPolygonXY_WithEmpty(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKTReaderTest_new(jlit_2325)
+		tc := Io_WKTReaderTest_new(jlit_2657)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMultiPolygonXY_WithEmpty()
@@ -662,7 +678,7 @@ func TestIo_WKTReaderTest_testMultiPolygonXY_WithEmpty(t *testing.T) {
 }
 func TestIo_WKTReaderTest_testMultiPolygonYZM(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKTReaderTest_new(jlit_2326)
+		tc := Io_WKTReaderTest_new(jlit_2658)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMultiPolygonYZM()
@@ -670,7 +686,7 @@ func TestIo_WKTReaderTest_testMultiPolygonYZM(t *testing.T) {
 }
 func TestIo_WKTReaderTest_testNaN(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKTReaderTest_new(jlit_2065)
+		tc := Io_WKTReaderTest_new(jlit_2352)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestNaN()
@@ -678,7 +694,7 @@ func TestIo_WKTReaderTest_testNaN(t *testing.T) {
 }
 func TestIo_WKTReaderTest_testPoint(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKTReaderTest_new(jlit_591)
+		tc := Io_WKTReaderTest_new(jlit_605)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPoint()
@@ -686,7 +702,7 @@ func TestIo_WKTReaderTest_testPoint(t *testing.T) {
 }
 func TestIo_WKTReaderTest_testPolygon(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKTReaderTest_new(jlit_684)
+		tc := Io_WKTReaderTest_new(jlit_719)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygon()
@@ -694,7 +710,7 @@ func TestIo_WKTReaderTest_testPolygon(t *testing.T) {
 }
 func TestIo_WKTReaderTest_testTurkishLocale(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKTReaderTest_new(jlit_2327)
+		tc := Io_WKTReaderTest_new(jlit_2659)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestTurkishLocale()

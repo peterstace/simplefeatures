@@ -40,20 +40,20 @@ func Noding_SegmentStringTest_isInstance(o any) bool {
 	return ok
 }
 func Noding_SegmentStringTest_isKind(p *Testjts_GeometryTestCase) bool {
-	return p != nil && p.jkind_ >= 244 && p.jkind_ <= 244
+	return p != nil && p.jkind_ >= 256 && p.jkind_ <= 256
 }
 func Noding_SegmentStringTest_downcast(p *Testjts_GeometryTestCase) *Noding_SegmentStringTest {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 244 || p.jkind_ > 244 {
+	if p.jkind_ < 256 || p.jkind_ > 256 {
 		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.noding.SegmentStringTest"))
 	}
 	return (*Noding_SegmentStringTest)(unsafe.Pointer(p))
 }
 func Noding_SegmentStringTest_new(name *java.String) *Noding_SegmentStringTest {
 	this := &Noding_SegmentStringTest{}
-	this.jkind_ = 244
+	this.jkind_ = 256
 	this.JSetSelf(this)
 	this.Noding_SegmentStringTest_init(name)
 	return this
@@ -62,7 +62,7 @@ func (this *Noding_SegmentStringTest) Noding_SegmentStringTest_init(name *java.S
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *Noding_SegmentStringTest) TestNextInRing() {
-	var ss Noding_SegmentString = this.create_String(jlit_2603)
+	var ss Noding_SegmentString = this.create_String(jlit_2937)
 	junit.TestCase_assertTrue_boolean(ss.IsClosed())
 	this.CheckEqualXY_Coordinate_Coordinate(ss.NextInRing_int(int32(0)), Geom_Coordinate_new_double_double(float64(int32(1)), float64(int32(2))))
 	this.CheckEqualXY_Coordinate_Coordinate(ss.NextInRing_int(int32(1)), Geom_Coordinate_new_double_double(float64(int32(3)), float64(int32(1))))
@@ -70,7 +70,7 @@ func (this *Noding_SegmentStringTest) TestNextInRing() {
 	this.CheckEqualXY_Coordinate_Coordinate(ss.NextInRing_int(int32(3)), Geom_Coordinate_new_double_double(float64(int32(1)), float64(int32(2))))
 }
 func (this *Noding_SegmentStringTest) TestPrevInRing() {
-	var ss Noding_SegmentString = this.create_String(jlit_2603)
+	var ss Noding_SegmentString = this.create_String(jlit_2937)
 	junit.TestCase_assertTrue_boolean(ss.IsClosed())
 	this.CheckEqualXY_Coordinate_Coordinate(ss.PrevInRing_int(int32(0)), Geom_Coordinate_new_double_double(float64(int32(3)), float64(int32(1))))
 	this.CheckEqualXY_Coordinate_Coordinate(ss.PrevInRing_int(int32(1)), Geom_Coordinate_new_double_double(float64(int32(0)), float64(int32(0))))
@@ -83,7 +83,7 @@ func (this *Noding_SegmentStringTest) create_String(wkt *java.String) Noding_Seg
 }
 func TestNoding_SegmentStringTest_testNextInRing(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Noding_SegmentStringTest_new(jlit_2604)
+		tc := Noding_SegmentStringTest_new(jlit_2938)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestNextInRing()
@@ -91,7 +91,7 @@ func TestNoding_SegmentStringTest_testNextInRing(t *testing.T) {
 }
 func TestNoding_SegmentStringTest_testPrevInRing(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Noding_SegmentStringTest_new(jlit_2605)
+		tc := Noding_SegmentStringTest_new(jlit_2939)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPrevInRing()

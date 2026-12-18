@@ -98,7 +98,7 @@ func (this *Coverage_CoverageSimplifier) SetRemovableRingSizeFactor_double(remov
 }
 func (this *Coverage_CoverageSimplifier) SetSmoothWeight_double(smoothWeight float64) {
 	if (smoothWeight < float64(0.0)) || (smoothWeight > float64(1.0)) {
-		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_36)))
+		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_43)))
 	}
 	this.smoothWeight = smoothWeight
 }
@@ -110,7 +110,7 @@ func (this *Coverage_CoverageSimplifier) Simplify_double_double(toleranceInner f
 }
 func (this *Coverage_CoverageSimplifier) Simplify_doubleArr(tolerances []float64) []*Geom_Geometry {
 	if int32(len(tolerances)) != int32(len(this.coverage)) {
-		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_37)))
+		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_44)))
 	}
 	return this.simplifyEdges_doubleArr(tolerances)
 }

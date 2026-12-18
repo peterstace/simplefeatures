@@ -6,11 +6,12 @@ import (
 	"github.com/peterstace/simplefeatures/internal/jts/java"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
 	"testing"
+	"unsafe"
 )
 
 // org.locationtech.jts.simplify.VWSimplifierTest
 type Simplify_VWSimplifierTest struct {
-	junit.TestCase
+	Testjts_GeometryTestCase
 }
 
 func (this *Simplify_VWSimplifierTest) JClass_Simplify_VWSimplifierTest() *Simplify_VWSimplifierTest {
@@ -28,7 +29,9 @@ func Simplify_VWSimplifierTest_fromAny(o any) *Simplify_VWSimplifierTest {
 	if o == nil {
 		return nil
 	}
-	return o.(*Simplify_VWSimplifierTest)
+	return o.(interface {
+		JClass_Simplify_VWSimplifierTest() *Simplify_VWSimplifierTest
+	}).JClass_Simplify_VWSimplifierTest()
 }
 func Simplify_VWSimplifierTest_isInstance(o any) bool {
 	_, ok := o.(interface {
@@ -36,56 +39,82 @@ func Simplify_VWSimplifierTest_isInstance(o any) bool {
 	})
 	return ok
 }
+func Simplify_VWSimplifierTest_isKind(p *Testjts_GeometryTestCase) bool {
+	return p != nil && p.jkind_ >= 316 && p.jkind_ <= 316
+}
+func Simplify_VWSimplifierTest_downcast(p *Testjts_GeometryTestCase) *Simplify_VWSimplifierTest {
+	if p == nil {
+		return nil
+	}
+	if p.jkind_ < 316 || p.jkind_ > 316 {
+		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.simplify.VWSimplifierTest"))
+	}
+	return (*Simplify_VWSimplifierTest)(unsafe.Pointer(p))
+}
 func Simplify_VWSimplifierTest_new(name *java.String) *Simplify_VWSimplifierTest {
 	this := &Simplify_VWSimplifierTest{}
+	this.jkind_ = 316
 	this.JSetSelf(this)
 	this.Simplify_VWSimplifierTest_init(name)
 	return this
 }
 func (this *Simplify_VWSimplifierTest) Simplify_VWSimplifierTest_init(name *java.String) {
-	this.TestCase.TestCase_init_String(name)
+	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *Simplify_VWSimplifierTest) TestEmptyPolygon() {
-	var geomStr *java.String = jlit_4589
+	var geomStr *java.String = jlit_5026
 	Simplify_GeometryOperationValidator_new(Simplify_VWSimplifierResult_getResult(geomStr, float64(int32(1)))).SetExpectedResult_String(geomStr).Test()
 }
 func (this *Simplify_VWSimplifierTest) TestPolygonNoReduction() {
-	Simplify_GeometryOperationValidator_new(Simplify_VWSimplifierResult_getResult(jlit_4590, float64(1.0))).Test()
+	Simplify_GeometryOperationValidator_new(Simplify_VWSimplifierResult_getResult(jlit_5027, float64(1.0))).Test()
 }
 func (this *Simplify_VWSimplifierTest) TestPolygonSpikeInShell() {
-	Simplify_GeometryOperationValidator_new(Simplify_VWSimplifierResult_getResult(jlit_4726, float64(10.0))).SetExpectedResult_String(jlit_4725).Test()
+	Simplify_GeometryOperationValidator_new(Simplify_VWSimplifierResult_getResult(jlit_5168, float64(10.0))).SetExpectedResult_String(jlit_5167).Test()
 }
 func (this *Simplify_VWSimplifierTest) TestPolygonSpikeInHole() {
-	Simplify_GeometryOperationValidator_new(Simplify_VWSimplifierResult_getResult(jlit_4728, float64(10.0))).SetExpectedResult_String(jlit_4727).Test()
+	Simplify_GeometryOperationValidator_new(Simplify_VWSimplifierResult_getResult(jlit_5170, float64(10.0))).SetExpectedResult_String(jlit_5169).Test()
+}
+func (this *Simplify_VWSimplifierTest) TestNoAlias() {
+	var geom *Geom_Geometry = this.Read_String(jlit_5171)
+	var result *Geom_Geometry = Simplify_VWSimplifier_simplify(geom, float64(int32(2)))
+	this.CheckNoAlias_Geometry_Geometry(geom, result)
 }
 func TestSimplify_VWSimplifierTest_testEmptyPolygon(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Simplify_VWSimplifierTest_new(jlit_1630)
-		tc.SetUp()
+		tc := Simplify_VWSimplifierTest_new(jlit_974)
+		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestEmptyPolygon()
 	})
 }
+func TestSimplify_VWSimplifierTest_testNoAlias(t *testing.T) {
+	junit.Run(t, func() {
+		tc := Simplify_VWSimplifierTest_new(jlit_5172)
+		tc.SetUp_impl()
+		defer tc.TearDown()
+		tc.TestNoAlias()
+	})
+}
 func TestSimplify_VWSimplifierTest_testPolygonNoReduction(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Simplify_VWSimplifierTest_new(jlit_4715)
-		tc.SetUp()
+		tc := Simplify_VWSimplifierTest_new(jlit_5157)
+		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonNoReduction()
 	})
 }
 func TestSimplify_VWSimplifierTest_testPolygonSpikeInHole(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Simplify_VWSimplifierTest_new(jlit_4729)
-		tc.SetUp()
+		tc := Simplify_VWSimplifierTest_new(jlit_5173)
+		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonSpikeInHole()
 	})
 }
 func TestSimplify_VWSimplifierTest_testPolygonSpikeInShell(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Simplify_VWSimplifierTest_new(jlit_4730)
-		tc.SetUp()
+		tc := Simplify_VWSimplifierTest_new(jlit_5174)
+		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonSpikeInShell()
 	})

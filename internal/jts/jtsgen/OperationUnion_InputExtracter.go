@@ -86,7 +86,7 @@ func (this *OperationUnion_InputExtracter) GetExtract_int(dim int32) java.List {
 			return this.polygons
 		}
 	}
-	Util_Assert_shouldNeverReachHere_String(java.Concat(jlit_70, java.StrOfInt(int32(dim))))
+	Util_Assert_shouldNeverReachHere_String(java.Concat(jlit_78, java.StrOfInt(int32(dim))))
 	return nil
 }
 func (this *OperationUnion_InputExtracter) add_Collection(geoms java.Collection) {
@@ -123,7 +123,7 @@ func (this *OperationUnion_InputExtracter) Filter_Geometry(geom *Geom_Geometry) 
 			}
 		}
 	}
-	Util_Assert_shouldNeverReachHere_String(java.Concat(jlit_380, geom.GetGeometryType()))
+	Util_Assert_shouldNeverReachHere_String(java.Concat(jlit_391, geom.GetGeometryType()))
 }
 func (this *OperationUnion_InputExtracter) recordDimension_int(dim int32) {
 	if dim > this.dimension {

@@ -73,10 +73,10 @@ func (this *Generator_MultiGenerator) Generator_MultiGenerator_init(generator *G
 }
 func (this *Generator_MultiGenerator) Create_impl() *Geom_Geometry {
 	if this.generator == nil {
-		panic(java.Ref(java.NullPointerException_new_String(jlit_1316)))
+		panic(java.Ref(java.NullPointerException_new_String(jlit_1558)))
 	}
 	if this.numberGeometries < int32(1) {
-		panic(java.Ref(java.IllegalStateException_new_String(jlit_1317)))
+		panic(java.Ref(java.IllegalStateException_new_String(jlit_1559)))
 	}
 	var geoms *java.ArrayList = java.ArrayList_new_int(this.numberGeometries)
 	var grid *Generator_GridGenerator = Generator_GeometryGenerator_createGridGenerator()
@@ -98,7 +98,7 @@ func (this *Generator_MultiGenerator) Create_impl() *Geom_Geometry {
 			grid.SetNumberRows_int(this.numberGeometries)
 			grid.SetNumberColumns_int(int32(1))
 		default:
-			panic(java.Ref(java.IllegalStateException_new_String(jlit_1315)))
+			panic(java.Ref(java.IllegalStateException_new_String(jlit_1557)))
 		}
 	}
 	for grid.CanCreate() {

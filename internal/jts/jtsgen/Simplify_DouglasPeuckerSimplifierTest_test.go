@@ -40,20 +40,20 @@ func Simplify_DouglasPeuckerSimplifierTest_isInstance(o any) bool {
 	return ok
 }
 func Simplify_DouglasPeuckerSimplifierTest_isKind(p *Testjts_GeometryTestCase) bool {
-	return p != nil && p.jkind_ >= 299 && p.jkind_ <= 299
+	return p != nil && p.jkind_ >= 313 && p.jkind_ <= 313
 }
 func Simplify_DouglasPeuckerSimplifierTest_downcast(p *Testjts_GeometryTestCase) *Simplify_DouglasPeuckerSimplifierTest {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 299 || p.jkind_ > 299 {
+	if p.jkind_ < 313 || p.jkind_ > 313 {
 		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.simplify.DouglasPeuckerSimplifierTest"))
 	}
 	return (*Simplify_DouglasPeuckerSimplifierTest)(unsafe.Pointer(p))
 }
 func Simplify_DouglasPeuckerSimplifierTest_new(name *java.String) *Simplify_DouglasPeuckerSimplifierTest {
 	this := &Simplify_DouglasPeuckerSimplifierTest{}
-	this.jkind_ = 299
+	this.jkind_ = 313
 	this.JSetSelf(this)
 	this.Simplify_DouglasPeuckerSimplifierTest_init(name)
 	return this
@@ -62,61 +62,64 @@ func (this *Simplify_DouglasPeuckerSimplifierTest) Simplify_DouglasPeuckerSimpli
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *Simplify_DouglasPeuckerSimplifierTest) TestPoint() {
-	this.checkDPNoChange_String_double(jlit_568, float64(int32(1)))
+	this.checkDPNoChange_String_double(jlit_582, float64(int32(1)))
 }
 func (this *Simplify_DouglasPeuckerSimplifierTest) TestPolygonEmpty() {
-	this.checkDPNoChange_String_double(jlit_4589, float64(int32(1)))
+	this.checkDPNoChange_String_double(jlit_5026, float64(int32(1)))
 }
 func (this *Simplify_DouglasPeuckerSimplifierTest) TestPolygonWithFlatVertices() {
-	this.checkDP_String_double_String(jlit_4590, float64(10.0), jlit_4591)
+	this.checkDP_String_double_String(jlit_5027, float64(10.0), jlit_5028)
 }
 func (this *Simplify_DouglasPeuckerSimplifierTest) TestPolygonReductionWithSplit() {
-	this.checkDP_String_double_String(jlit_4592, float64(int32(1)), jlit_4593)
+	this.checkDP_String_double_String(jlit_5029, float64(int32(1)), jlit_5030)
 }
 func (this *Simplify_DouglasPeuckerSimplifierTest) TestPolygonReduction() {
-	this.checkDP_String_double_String(jlit_4594, float64(int32(10)), jlit_4595)
+	this.checkDP_String_double_String(jlit_5031, float64(int32(10)), jlit_5032)
 }
 func (this *Simplify_DouglasPeuckerSimplifierTest) TestPolygonWithTouchingHole() {
-	this.checkDP_String_double_String(jlit_4596, float64(int32(10)), jlit_4597)
+	this.checkDP_String_double_String(jlit_5033, float64(int32(10)), jlit_5034)
 }
 func (this *Simplify_DouglasPeuckerSimplifierTest) TestPolygonFlattish() {
-	this.checkDP_String_double_String(jlit_4598, float64(int32(10)), jlit_534)
+	this.checkDP_String_double_String(jlit_5035, float64(int32(10)), jlit_548)
 }
 func (this *Simplify_DouglasPeuckerSimplifierTest) TestPolygonTinySquare() {
-	this.checkDP_String_double_String(jlit_4599, float64(int32(10)), jlit_534)
+	this.checkDP_String_double_String(jlit_5036, float64(int32(10)), jlit_548)
 }
 func (this *Simplify_DouglasPeuckerSimplifierTest) TestPolygonTinyHole() {
-	this.checkDP_String_double_String(jlit_4600, float64(int32(30)), jlit_4601)
+	this.checkDP_String_double_String(jlit_5037, float64(int32(30)), jlit_5038)
 }
 func (this *Simplify_DouglasPeuckerSimplifierTest) TestLineStringTiny() {
-	this.checkDP_String_double_String(jlit_4602, float64(int32(10)), jlit_4603)
+	this.checkDP_String_double_String(jlit_5039, float64(int32(10)), jlit_5040)
+}
+func (this *Simplify_DouglasPeuckerSimplifierTest) TestLineStringWithFourDimensions() {
+	this.checkDPXYZM_String_double_String(jlit_5041, float64(int32(10)), jlit_5042)
 }
 func (this *Simplify_DouglasPeuckerSimplifierTest) TestMultiPoint() {
-	this.checkDPNoChange_String_double(jlit_4604, float64(int32(10)))
+	this.checkDPNoChange_String_double(jlit_5043, float64(int32(10)))
 }
 func (this *Simplify_DouglasPeuckerSimplifierTest) TestMultiLineString() {
-	this.checkDP_String_double_String(jlit_4605, float64(int32(10)), jlit_4606)
+	this.checkDP_String_double_String(jlit_5044, float64(int32(10)), jlit_5045)
 }
 func (this *Simplify_DouglasPeuckerSimplifierTest) TestMultiLineStringWithEmpty() {
-	this.checkDP_String_double_String(jlit_4607, float64(int32(10)), jlit_4606)
+	this.checkDP_String_double_String(jlit_5046, float64(int32(10)), jlit_5045)
 }
 func (this *Simplify_DouglasPeuckerSimplifierTest) TestMultiPolygonWithEmpty() {
-	this.checkDP_String_double_String(jlit_4608, float64(int32(10)), jlit_4609)
+	this.checkDP_String_double_String(jlit_5047, float64(int32(10)), jlit_5048)
 }
 func (this *Simplify_DouglasPeuckerSimplifierTest) TestGeometryCollection() {
-	this.checkDPNoChange_String_double(jlit_4610, float64(10.0))
+	this.checkDPNoChange_String_double(jlit_5049, float64(10.0))
 }
 func (this *Simplify_DouglasPeuckerSimplifierTest) TestInvalidPolygonFixed() {
-	this.checkDP_String_double_String(jlit_4611, float64(0.0036), jlit_4612)
+	this.checkDP_String_double_String(jlit_5050, float64(0.0036), jlit_5051)
 }
 func (this *Simplify_DouglasPeuckerSimplifierTest) TestPolygonCollapseRemoved() {
-	this.checkDP_String_double_String(jlit_4613, float64(0.05), jlit_4614)
+	this.checkDP_String_double_String(jlit_5052, float64(0.05), jlit_5053)
 }
 func (this *Simplify_DouglasPeuckerSimplifierTest) TestPolygonRemoveFlatEndpoint() {
-	this.checkDP_String_double_String(jlit_4615, float64(int32(1)), jlit_4616)
+	this.checkDP_String_double_String(jlit_5054, float64(int32(1)), jlit_5055)
 }
 func (this *Simplify_DouglasPeuckerSimplifierTest) TestPolygonEndpointCollapse() {
-	this.checkDP_String_double_String(jlit_4617, float64(int32(1)), jlit_534)
+	this.checkDP_String_double_String(jlit_5056, float64(int32(1)), jlit_548)
 }
 func (this *Simplify_DouglasPeuckerSimplifierTest) checkDP_String_double_String(wkt *java.String, tolerance float64, wktExpected *java.String) {
 	var geom *Geom_Geometry = this.Read_String(wkt)
@@ -124,12 +127,18 @@ func (this *Simplify_DouglasPeuckerSimplifierTest) checkDP_String_double_String(
 	var expected *Geom_Geometry = this.Read_String(wktExpected)
 	this.CheckEqual_Geometry_Geometry(expected, result)
 }
+func (this *Simplify_DouglasPeuckerSimplifierTest) checkDPXYZM_String_double_String(wkt *java.String, tolerance float64, wktExpected *java.String) {
+	var geom *Geom_Geometry = this.Read_String(wkt)
+	var result *Geom_Geometry = Simplify_DouglasPeuckerSimplifier_simplify(geom, tolerance)
+	var expected *Geom_Geometry = this.Read_String(wktExpected)
+	this.CheckEqualXYZM_Geometry_Geometry(expected, result)
+}
 func (this *Simplify_DouglasPeuckerSimplifierTest) checkDPNoChange_String_double(wkt *java.String, tolerance float64) {
 	this.checkDP_String_double_String(wkt, tolerance, wkt)
 }
 func TestSimplify_DouglasPeuckerSimplifierTest_testGeometryCollection(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Simplify_DouglasPeuckerSimplifierTest_new(jlit_1429)
+		tc := Simplify_DouglasPeuckerSimplifierTest_new(jlit_1680)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestGeometryCollection()
@@ -137,7 +146,7 @@ func TestSimplify_DouglasPeuckerSimplifierTest_testGeometryCollection(t *testing
 }
 func TestSimplify_DouglasPeuckerSimplifierTest_testInvalidPolygonFixed(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Simplify_DouglasPeuckerSimplifierTest_new(jlit_4618)
+		tc := Simplify_DouglasPeuckerSimplifierTest_new(jlit_1493)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestInvalidPolygonFixed()
@@ -145,15 +154,23 @@ func TestSimplify_DouglasPeuckerSimplifierTest_testInvalidPolygonFixed(t *testin
 }
 func TestSimplify_DouglasPeuckerSimplifierTest_testLineStringTiny(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Simplify_DouglasPeuckerSimplifierTest_new(jlit_4619)
+		tc := Simplify_DouglasPeuckerSimplifierTest_new(jlit_5057)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestLineStringTiny()
 	})
 }
+func TestSimplify_DouglasPeuckerSimplifierTest_testLineStringWithFourDimensions(t *testing.T) {
+	junit.Run(t, func() {
+		tc := Simplify_DouglasPeuckerSimplifierTest_new(jlit_5058)
+		tc.SetUp_impl()
+		defer tc.TearDown()
+		tc.TestLineStringWithFourDimensions()
+	})
+}
 func TestSimplify_DouglasPeuckerSimplifierTest_testMultiLineString(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Simplify_DouglasPeuckerSimplifierTest_new(jlit_1813)
+		tc := Simplify_DouglasPeuckerSimplifierTest_new(jlit_2093)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMultiLineString()
@@ -161,7 +178,7 @@ func TestSimplify_DouglasPeuckerSimplifierTest_testMultiLineString(t *testing.T)
 }
 func TestSimplify_DouglasPeuckerSimplifierTest_testMultiLineStringWithEmpty(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Simplify_DouglasPeuckerSimplifierTest_new(jlit_1915)
+		tc := Simplify_DouglasPeuckerSimplifierTest_new(jlit_2195)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMultiLineStringWithEmpty()
@@ -169,7 +186,7 @@ func TestSimplify_DouglasPeuckerSimplifierTest_testMultiLineStringWithEmpty(t *t
 }
 func TestSimplify_DouglasPeuckerSimplifierTest_testMultiPoint(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Simplify_DouglasPeuckerSimplifierTest_new(jlit_501)
+		tc := Simplify_DouglasPeuckerSimplifierTest_new(jlit_515)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMultiPoint()
@@ -177,7 +194,7 @@ func TestSimplify_DouglasPeuckerSimplifierTest_testMultiPoint(t *testing.T) {
 }
 func TestSimplify_DouglasPeuckerSimplifierTest_testMultiPolygonWithEmpty(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Simplify_DouglasPeuckerSimplifierTest_new(jlit_1927)
+		tc := Simplify_DouglasPeuckerSimplifierTest_new(jlit_2207)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMultiPolygonWithEmpty()
@@ -185,7 +202,7 @@ func TestSimplify_DouglasPeuckerSimplifierTest_testMultiPolygonWithEmpty(t *test
 }
 func TestSimplify_DouglasPeuckerSimplifierTest_testPoint(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Simplify_DouglasPeuckerSimplifierTest_new(jlit_591)
+		tc := Simplify_DouglasPeuckerSimplifierTest_new(jlit_605)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPoint()
@@ -193,7 +210,7 @@ func TestSimplify_DouglasPeuckerSimplifierTest_testPoint(t *testing.T) {
 }
 func TestSimplify_DouglasPeuckerSimplifierTest_testPolygonCollapseRemoved(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Simplify_DouglasPeuckerSimplifierTest_new(jlit_4620)
+		tc := Simplify_DouglasPeuckerSimplifierTest_new(jlit_5059)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonCollapseRemoved()
@@ -201,7 +218,7 @@ func TestSimplify_DouglasPeuckerSimplifierTest_testPolygonCollapseRemoved(t *tes
 }
 func TestSimplify_DouglasPeuckerSimplifierTest_testPolygonEmpty(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Simplify_DouglasPeuckerSimplifierTest_new(jlit_1228)
+		tc := Simplify_DouglasPeuckerSimplifierTest_new(jlit_1464)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonEmpty()
@@ -209,7 +226,7 @@ func TestSimplify_DouglasPeuckerSimplifierTest_testPolygonEmpty(t *testing.T) {
 }
 func TestSimplify_DouglasPeuckerSimplifierTest_testPolygonEndpointCollapse(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Simplify_DouglasPeuckerSimplifierTest_new(jlit_4621)
+		tc := Simplify_DouglasPeuckerSimplifierTest_new(jlit_5060)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonEndpointCollapse()
@@ -217,7 +234,7 @@ func TestSimplify_DouglasPeuckerSimplifierTest_testPolygonEndpointCollapse(t *te
 }
 func TestSimplify_DouglasPeuckerSimplifierTest_testPolygonFlattish(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Simplify_DouglasPeuckerSimplifierTest_new(jlit_4622)
+		tc := Simplify_DouglasPeuckerSimplifierTest_new(jlit_5061)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonFlattish()
@@ -225,7 +242,7 @@ func TestSimplify_DouglasPeuckerSimplifierTest_testPolygonFlattish(t *testing.T)
 }
 func TestSimplify_DouglasPeuckerSimplifierTest_testPolygonReduction(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Simplify_DouglasPeuckerSimplifierTest_new(jlit_4623)
+		tc := Simplify_DouglasPeuckerSimplifierTest_new(jlit_5062)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonReduction()
@@ -233,7 +250,7 @@ func TestSimplify_DouglasPeuckerSimplifierTest_testPolygonReduction(t *testing.T
 }
 func TestSimplify_DouglasPeuckerSimplifierTest_testPolygonReductionWithSplit(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Simplify_DouglasPeuckerSimplifierTest_new(jlit_4624)
+		tc := Simplify_DouglasPeuckerSimplifierTest_new(jlit_5063)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonReductionWithSplit()
@@ -241,7 +258,7 @@ func TestSimplify_DouglasPeuckerSimplifierTest_testPolygonReductionWithSplit(t *
 }
 func TestSimplify_DouglasPeuckerSimplifierTest_testPolygonRemoveFlatEndpoint(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Simplify_DouglasPeuckerSimplifierTest_new(jlit_4625)
+		tc := Simplify_DouglasPeuckerSimplifierTest_new(jlit_5064)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonRemoveFlatEndpoint()
@@ -249,7 +266,7 @@ func TestSimplify_DouglasPeuckerSimplifierTest_testPolygonRemoveFlatEndpoint(t *
 }
 func TestSimplify_DouglasPeuckerSimplifierTest_testPolygonTinyHole(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Simplify_DouglasPeuckerSimplifierTest_new(jlit_4626)
+		tc := Simplify_DouglasPeuckerSimplifierTest_new(jlit_5065)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonTinyHole()
@@ -257,7 +274,7 @@ func TestSimplify_DouglasPeuckerSimplifierTest_testPolygonTinyHole(t *testing.T)
 }
 func TestSimplify_DouglasPeuckerSimplifierTest_testPolygonTinySquare(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Simplify_DouglasPeuckerSimplifierTest_new(jlit_4627)
+		tc := Simplify_DouglasPeuckerSimplifierTest_new(jlit_5066)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonTinySquare()
@@ -265,7 +282,7 @@ func TestSimplify_DouglasPeuckerSimplifierTest_testPolygonTinySquare(t *testing.
 }
 func TestSimplify_DouglasPeuckerSimplifierTest_testPolygonWithFlatVertices(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Simplify_DouglasPeuckerSimplifierTest_new(jlit_4628)
+		tc := Simplify_DouglasPeuckerSimplifierTest_new(jlit_5067)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonWithFlatVertices()
@@ -273,7 +290,7 @@ func TestSimplify_DouglasPeuckerSimplifierTest_testPolygonWithFlatVertices(t *te
 }
 func TestSimplify_DouglasPeuckerSimplifierTest_testPolygonWithTouchingHole(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Simplify_DouglasPeuckerSimplifierTest_new(jlit_3945)
+		tc := Simplify_DouglasPeuckerSimplifierTest_new(jlit_4329)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonWithTouchingHole()

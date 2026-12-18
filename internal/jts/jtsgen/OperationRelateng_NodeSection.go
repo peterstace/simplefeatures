@@ -9,7 +9,6 @@ import (
 
 // org.locationtech.jts.operation.relateng.NodeSection
 type OperationRelateng_NodeSection struct {
-	jhash_         int32
 	isA            bool
 	dim            int32
 	id             int32
@@ -27,14 +26,12 @@ func (this *OperationRelateng_NodeSection) JClass_OperationRelateng_NodeSection(
 func (this *OperationRelateng_NodeSection) JClassName() string {
 	return "org.locationtech.jts.operation.relateng.NodeSection"
 }
-func (this *OperationRelateng_NodeSection) JIdentityHash() *int32 { return &this.jhash_ }
 func (this *OperationRelateng_NodeSection) JComparableSelf() string {
 	return "org.locationtech.jts.operation.relateng.NodeSection"
 }
 func (this *OperationRelateng_NodeSection) JShallowCopy() any {
 	c := new(OperationRelateng_NodeSection)
 	*c = *this
-	c.jhash_ = 0
 	return c
 }
 func OperationRelateng_NodeSection_fromAny(o any) *OperationRelateng_NodeSection {
@@ -132,21 +129,21 @@ func (this *OperationRelateng_NodeSection) ToString() *java.String {
 	var geomName *java.String = OperationRelateng_RelateGeometry_name(this.isA)
 	var atVertexInd *java.String = func() *java.String {
 		if this.isNodeAtVertex {
-			return jlit_345
+			return jlit_357
 		}
-		return jlit_346
+		return jlit_358
 	}()
 	var polyId *java.String = func() *java.String {
 		if this.id >= int32(0) {
-			return java.Concat(jlit_157, java.StrOfInt(int32(this.id)), jlit_135, java.StrOfInt(int32(this.ringId)), jlit_58)
+			return java.Concat(jlit_166, java.StrOfInt(int32(this.id)), jlit_144, java.StrOfInt(int32(this.ringId)), jlit_66)
 		}
-		return jlit_0
+		return jlit_141
 	}()
-	return java.String_format_String_ObjectArr(jlit_347, []any{java.Ref(geomName), any(int32(this.dim)), java.Ref(polyId), java.Ref(this.edgeRep_Coordinate_Coordinate(this.v0, this.nodePt)), java.Ref(atVertexInd), java.Ref(this.edgeRep_Coordinate_Coordinate(this.nodePt, this.v1))})
+	return java.String_format_String_ObjectArr(jlit_359, []any{java.Ref(geomName), any(int32(this.dim)), java.Ref(polyId), java.Ref(this.edgeRep_Coordinate_Coordinate(this.v0, this.nodePt)), java.Ref(atVertexInd), java.Ref(this.edgeRep_Coordinate_Coordinate(this.nodePt, this.v1))})
 }
 func (this *OperationRelateng_NodeSection) edgeRep_Coordinate_Coordinate(p0 *Geom_Coordinate, p1 *Geom_Coordinate) *java.String {
 	if (p0 == nil) || (p1 == nil) {
-		return jlit_348
+		return jlit_171
 	}
 	return Io_WKTWriter_toLineString_Coordinate_Coordinate(p0, p1)
 }
@@ -176,6 +173,18 @@ func (this *OperationRelateng_NodeSection) CompareTo_Object(jp_o any) int32 {
 		return compV0
 	}
 	return OperationRelateng_NodeSection_compareWithNull(this.v1, o.v1)
+}
+func (this *OperationRelateng_NodeSection) Equals_Object(o any) bool {
+	if java.Same(java.Ref(this), o) {
+		return true
+	}
+	if (o == nil) || (java.ObjectImpl_GetClass(java.Ref(this)) != java.Object_GetClass(o)) {
+		return false
+	}
+	return (this.CompareTo_Object(java.Ref(OperationRelateng_NodeSection_fromAny(o))) == int32(0))
+}
+func (this *OperationRelateng_NodeSection) HashCode() int32 {
+	return java.Objects_hash([]any{any(bool(this.isA)), any(int32(this.dim)), any(int32(this.id)), any(int32(this.ringId)), Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(this.v0))), Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(this.v1)))})
 }
 
 // org.locationtech.jts.operation.relateng.NodeSection$EdgeAngleComparator

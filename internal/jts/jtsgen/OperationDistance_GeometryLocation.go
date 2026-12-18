@@ -78,5 +78,5 @@ func (this *OperationDistance_GeometryLocation) IsInsideArea() bool {
 	return (this.segIndex == int32(-1))
 }
 func (this *OperationDistance_GeometryLocation) ToString() *java.String {
-	return java.Concat(this.component.GetGeometryType(), jlit_157, java.StrOfInt(int32(this.segIndex)), jlit_288, Io_WKTWriter_toPoint(this.pt))
+	return java.Concat(this.component.GetGeometryType(), jlit_166, java.StrOfInt(int32(this.segIndex)), jlit_302, Io_WKTWriter_toPoint(this.pt))
 }

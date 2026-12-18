@@ -41,20 +41,20 @@ func Algorithm_RayCrossingCounterTest_isInstance(o any) bool {
 	return ok
 }
 func Algorithm_RayCrossingCounterTest_isKind(p *Testjts_GeometryTestCase) bool {
-	return p != nil && p.jkind_ >= 196 && p.jkind_ <= 196
+	return p != nil && p.jkind_ >= 203 && p.jkind_ <= 203
 }
 func Algorithm_RayCrossingCounterTest_downcast(p *Testjts_GeometryTestCase) *Algorithm_RayCrossingCounterTest {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 196 || p.jkind_ > 196 {
+	if p.jkind_ < 203 || p.jkind_ > 203 {
 		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.algorithm.RayCrossingCounterTest"))
 	}
 	return (*Algorithm_RayCrossingCounterTest)(unsafe.Pointer(p))
 }
 func Algorithm_RayCrossingCounterTest_new(name *java.String) *Algorithm_RayCrossingCounterTest {
 	this := &Algorithm_RayCrossingCounterTest{}
-	this.jkind_ = 196
+	this.jkind_ = 203
 	this.JSetSelf(this)
 	this.Algorithm_RayCrossingCounterTest_init(name)
 	return this
@@ -73,7 +73,7 @@ func (this *Algorithm_RayCrossingCounterTest) TestRunPtInRing4d() {
 }
 func TestAlgorithm_RayCrossingCounterTest_testBox(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_RayCrossingCounterTest_new(jlit_528)
+		tc := Algorithm_RayCrossingCounterTest_new(jlit_542)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestBox()
@@ -81,7 +81,7 @@ func TestAlgorithm_RayCrossingCounterTest_testBox(t *testing.T) {
 }
 func TestAlgorithm_RayCrossingCounterTest_testComb(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_RayCrossingCounterTest_new(jlit_529)
+		tc := Algorithm_RayCrossingCounterTest_new(jlit_543)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestComb()
@@ -89,7 +89,7 @@ func TestAlgorithm_RayCrossingCounterTest_testComb(t *testing.T) {
 }
 func TestAlgorithm_RayCrossingCounterTest_testComplexRing(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_RayCrossingCounterTest_new(jlit_530)
+		tc := Algorithm_RayCrossingCounterTest_new(jlit_544)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestComplexRing()
@@ -97,7 +97,7 @@ func TestAlgorithm_RayCrossingCounterTest_testComplexRing(t *testing.T) {
 }
 func TestAlgorithm_RayCrossingCounterTest_testRepeatedPts(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_RayCrossingCounterTest_new(jlit_531)
+		tc := Algorithm_RayCrossingCounterTest_new(jlit_545)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestRepeatedPts()
@@ -105,7 +105,7 @@ func TestAlgorithm_RayCrossingCounterTest_testRepeatedPts(t *testing.T) {
 }
 func TestAlgorithm_RayCrossingCounterTest_testRobustStressTriangles(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_RayCrossingCounterTest_new(jlit_532)
+		tc := Algorithm_RayCrossingCounterTest_new(jlit_546)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestRobustStressTriangles()
@@ -113,7 +113,7 @@ func TestAlgorithm_RayCrossingCounterTest_testRobustStressTriangles(t *testing.T
 }
 func TestAlgorithm_RayCrossingCounterTest_testRobustTriangle(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_RayCrossingCounterTest_new(jlit_533)
+		tc := Algorithm_RayCrossingCounterTest_new(jlit_547)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestRobustTriangle()
@@ -121,7 +121,7 @@ func TestAlgorithm_RayCrossingCounterTest_testRobustTriangle(t *testing.T) {
 }
 func TestAlgorithm_RayCrossingCounterTest_testRunPtInRing4d(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_RayCrossingCounterTest_new(jlit_701)
+		tc := Algorithm_RayCrossingCounterTest_new(jlit_736)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestRunPtInRing4d()

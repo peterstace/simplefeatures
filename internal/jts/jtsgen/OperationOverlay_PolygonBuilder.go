@@ -150,7 +150,7 @@ func (this *OperationOverlay_PolygonBuilder) findShell_List(minEdgeRings java.Li
 			}
 		}
 	}
-	Util_Assert_isTrue_boolean_String((shellCount <= int32(1)), jlit_294)
+	Util_Assert_isTrue_boolean_String((shellCount <= int32(1)), jlit_278)
 	return shell
 }
 func (this *OperationOverlay_PolygonBuilder) placePolygonHoles_EdgeRing_List(shell *Geomgraph_EdgeRing, minEdgeRings java.List) {
@@ -185,7 +185,7 @@ func (this *OperationOverlay_PolygonBuilder) placeFreeHoles_List_List(shellList 
 			if hole.GetShell() == nil {
 				var shell *Geomgraph_EdgeRing = OperationOverlay_PolygonBuilder_findEdgeRingContaining(hole, shellList)
 				if shell == nil {
-					panic(java.Ref(Geom_TopologyException_new_String_Coordinate(jlit_295, hole.GetCoordinate_int(int32(0)))))
+					panic(java.Ref(Geom_TopologyException_new_String_Coordinate(jlit_308, hole.GetCoordinate_int(int32(0)))))
 				}
 				hole.SetShell_EdgeRing(shell)
 			}

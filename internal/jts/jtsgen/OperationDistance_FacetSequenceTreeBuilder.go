@@ -67,7 +67,7 @@ func OperationDistance_FacetSequenceTreeBuilder_computeFacetSequences(g *Geom_Ge
 	g.Apply_GeometryComponentFilter(java.AnyTo[Geom_GeometryComponentFilter](java.Ref(OperationDistance_FacetSequenceTreeBuilder_1_new(sections))))
 	return sections
 }
-func OperationDistance_FacetSequenceTreeBuilder_addFacetSequences(geom *Geom_Geometry, pts Geom_CoordinateSequence, sections java.List) {
+func OperationDistance_FacetSequenceTreeBuilder_addFacetSequences(pts Geom_CoordinateSequence, sections java.List) {
 	var i int32 = int32(0)
 	var size int32 = pts.Size()
 	for i <= (size - int32(1)) {
@@ -75,7 +75,7 @@ func OperationDistance_FacetSequenceTreeBuilder_addFacetSequences(geom *Geom_Geo
 		if end >= (size - int32(1)) {
 			end = size
 		}
-		var sect *OperationDistance_FacetSequence = OperationDistance_FacetSequence_new_Geometry_CoordinateSequence_int_int(geom, pts, i, end)
+		var sect *OperationDistance_FacetSequence = OperationDistance_FacetSequence_new_CoordinateSequence_int_int(pts, i, end)
 		sections.Add_Object(java.Ref(sect))
 		i = (i + int32(6))
 	}
@@ -125,11 +125,11 @@ func (this *OperationDistance_FacetSequenceTreeBuilder_1) Filter_Geometry(geom *
 	var seq Geom_CoordinateSequence = nil
 	if Geom_LineString_isKind((*Geom_Geometry)(unsafe.Pointer(geom))) {
 		seq = (Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(geom)))).GetCoordinateSequence()
-		OperationDistance_FacetSequenceTreeBuilder_addFacetSequences(geom, seq, this.cap_sections)
+		OperationDistance_FacetSequenceTreeBuilder_addFacetSequences(seq, this.cap_sections)
 	} else {
 		if Geom_Point_isKind((*Geom_Geometry)(unsafe.Pointer(geom))) {
 			seq = (Geom_Point_downcast((*Geom_Geometry)(unsafe.Pointer(geom)))).GetCoordinateSequence()
-			OperationDistance_FacetSequenceTreeBuilder_addFacetSequences(geom, seq, this.cap_sections)
+			OperationDistance_FacetSequenceTreeBuilder_addFacetSequences(seq, this.cap_sections)
 		}
 	}
 }

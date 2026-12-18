@@ -40,20 +40,20 @@ func OperationOverlayng_OverlayNGSnappingNoderTest_isInstance(o any) bool {
 	return ok
 }
 func OperationOverlayng_OverlayNGSnappingNoderTest_isKind(p *Testjts_GeometryTestCase) bool {
-	return p != nil && p.jkind_ >= 261 && p.jkind_ <= 261
+	return p != nil && p.jkind_ >= 273 && p.jkind_ <= 273
 }
 func OperationOverlayng_OverlayNGSnappingNoderTest_downcast(p *Testjts_GeometryTestCase) *OperationOverlayng_OverlayNGSnappingNoderTest {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 261 || p.jkind_ > 261 {
+	if p.jkind_ < 273 || p.jkind_ > 273 {
 		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.overlayng.OverlayNGSnappingNoderTest"))
 	}
 	return (*OperationOverlayng_OverlayNGSnappingNoderTest)(unsafe.Pointer(p))
 }
 func OperationOverlayng_OverlayNGSnappingNoderTest_new(name *java.String) *OperationOverlayng_OverlayNGSnappingNoderTest {
 	this := &OperationOverlayng_OverlayNGSnappingNoderTest{}
-	this.jkind_ = 261
+	this.jkind_ = 273
 	this.JSetSelf(this)
 	this.OperationOverlayng_OverlayNGSnappingNoderTest_init(name)
 	return this
@@ -74,44 +74,44 @@ func OperationOverlayng_OverlayNGSnappingNoderTest_getNoder(tolerance float64) N
 	return java.AnyTo[Noding_Noder](java.Ref(Noding_ValidatingNoder_new(java.AnyTo[Noding_Noder](java.Ref(snapNoder)))))
 }
 func (this *OperationOverlayng_OverlayNGSnappingNoderTest) TestRectanglesOneAjarUnion() {
-	var a *Geom_Geometry = this.Read_String(jlit_3501)
-	var b *Geom_Geometry = this.Read_String(jlit_3502)
-	var expected *Geom_Geometry = this.Read_String(jlit_3503)
+	var a *Geom_Geometry = this.Read_String(jlit_3885)
+	var b *Geom_Geometry = this.Read_String(jlit_3886)
+	var expected *Geom_Geometry = this.Read_String(jlit_3887)
 	this.CheckEqual_Geometry_Geometry(expected, OperationOverlayng_OverlayNGSnappingNoderTest_union(a, b, float64(int32(1))))
 }
 func (this *OperationOverlayng_OverlayNGSnappingNoderTest) TestRectanglesBothAjarUnion() {
-	var a *Geom_Geometry = this.Read_String(jlit_3504)
-	var b *Geom_Geometry = this.Read_String(jlit_3502)
-	var expected *Geom_Geometry = this.Read_String(jlit_3505)
+	var a *Geom_Geometry = this.Read_String(jlit_3888)
+	var b *Geom_Geometry = this.Read_String(jlit_3886)
+	var expected *Geom_Geometry = this.Read_String(jlit_3889)
 	this.CheckEqual_Geometry_Geometry(expected, OperationOverlayng_OverlayNGSnappingNoderTest_union(a, b, float64(int32(1))))
 }
 func (this *OperationOverlayng_OverlayNGSnappingNoderTest) TestRandomUnion() {
-	var a *Geom_Geometry = this.Read_String(jlit_3506)
-	var b *Geom_Geometry = this.Read_String(jlit_3507)
-	var expected *Geom_Geometry = this.Read_String(jlit_3508)
+	var a *Geom_Geometry = this.Read_String(jlit_3890)
+	var b *Geom_Geometry = this.Read_String(jlit_3891)
+	var expected *Geom_Geometry = this.Read_String(jlit_3892)
 	this.CheckEqual_Geometry_Geometry(expected, OperationOverlayng_OverlayNGSnappingNoderTest_union(a, b, float64(1.0e-8)))
 }
 func (this *OperationOverlayng_OverlayNGSnappingNoderTest) TestTrianglesBSegmentsDisplacedSmallTolUnion() {
-	var a *Geom_Geometry = this.Read_String(jlit_3509)
-	var b *Geom_Geometry = this.Read_String(jlit_3510)
-	var expected *Geom_Geometry = this.Read_String(jlit_3511)
+	var a *Geom_Geometry = this.Read_String(jlit_3893)
+	var b *Geom_Geometry = this.Read_String(jlit_3894)
+	var expected *Geom_Geometry = this.Read_String(jlit_3895)
 	this.CheckEqual_Geometry_Geometry(expected, OperationOverlayng_OverlayNGSnappingNoderTest_union(a, b, float64(0.01)))
 }
 func (this *OperationOverlayng_OverlayNGSnappingNoderTest) TestTrianglesBSegmentsDisplacedUnion() {
-	var a *Geom_Geometry = this.Read_String(jlit_3509)
-	var b *Geom_Geometry = this.Read_String(jlit_3510)
-	var expected *Geom_Geometry = this.Read_String(jlit_3512)
+	var a *Geom_Geometry = this.Read_String(jlit_3893)
+	var b *Geom_Geometry = this.Read_String(jlit_3894)
+	var expected *Geom_Geometry = this.Read_String(jlit_3896)
 	this.CheckEqual_Geometry_Geometry(expected, OperationOverlayng_OverlayNGSnappingNoderTest_union(a, b, float64(0.1)))
 }
 func (this *OperationOverlayng_OverlayNGSnappingNoderTest) TestRotatedVerticesDifference() {
-	var a *Geom_Geometry = this.Read_String(jlit_3513)
-	var b *Geom_Geometry = this.Read_String(jlit_3514)
-	var expected *Geom_Geometry = this.Read_String(jlit_534)
+	var a *Geom_Geometry = this.Read_String(jlit_3897)
+	var b *Geom_Geometry = this.Read_String(jlit_3898)
+	var expected *Geom_Geometry = this.Read_String(jlit_548)
 	this.CheckEqual_Geometry_Geometry(expected, OperationOverlayng_OverlayNGSnappingNoderTest_difference(a, b, float64(1.0e-5)))
 }
 func TestOperationOverlayng_OverlayNGSnappingNoderTest_testRandomUnion(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_OverlayNGSnappingNoderTest_new(jlit_3515)
+		tc := OperationOverlayng_OverlayNGSnappingNoderTest_new(jlit_3899)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestRandomUnion()
@@ -119,7 +119,7 @@ func TestOperationOverlayng_OverlayNGSnappingNoderTest_testRandomUnion(t *testin
 }
 func TestOperationOverlayng_OverlayNGSnappingNoderTest_testRectanglesBothAjarUnion(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_OverlayNGSnappingNoderTest_new(jlit_3516)
+		tc := OperationOverlayng_OverlayNGSnappingNoderTest_new(jlit_3900)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestRectanglesBothAjarUnion()
@@ -127,7 +127,7 @@ func TestOperationOverlayng_OverlayNGSnappingNoderTest_testRectanglesBothAjarUni
 }
 func TestOperationOverlayng_OverlayNGSnappingNoderTest_testRectanglesOneAjarUnion(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_OverlayNGSnappingNoderTest_new(jlit_3517)
+		tc := OperationOverlayng_OverlayNGSnappingNoderTest_new(jlit_3901)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestRectanglesOneAjarUnion()
@@ -135,7 +135,7 @@ func TestOperationOverlayng_OverlayNGSnappingNoderTest_testRectanglesOneAjarUnio
 }
 func TestOperationOverlayng_OverlayNGSnappingNoderTest_testRotatedVerticesDifference(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_OverlayNGSnappingNoderTest_new(jlit_3518)
+		tc := OperationOverlayng_OverlayNGSnappingNoderTest_new(jlit_3902)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestRotatedVerticesDifference()
@@ -143,7 +143,7 @@ func TestOperationOverlayng_OverlayNGSnappingNoderTest_testRotatedVerticesDiffer
 }
 func TestOperationOverlayng_OverlayNGSnappingNoderTest_testTrianglesBSegmentsDisplacedSmallTolUnion(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_OverlayNGSnappingNoderTest_new(jlit_3519)
+		tc := OperationOverlayng_OverlayNGSnappingNoderTest_new(jlit_3903)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestTrianglesBSegmentsDisplacedSmallTolUnion()
@@ -151,7 +151,7 @@ func TestOperationOverlayng_OverlayNGSnappingNoderTest_testTrianglesBSegmentsDis
 }
 func TestOperationOverlayng_OverlayNGSnappingNoderTest_testTrianglesBSegmentsDisplacedUnion(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_OverlayNGSnappingNoderTest_new(jlit_3520)
+		tc := OperationOverlayng_OverlayNGSnappingNoderTest_new(jlit_3904)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestTrianglesBSegmentsDisplacedUnion()

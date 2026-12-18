@@ -40,20 +40,20 @@ func OperationRelate_EdgeEndBundle_isInstance(o any) bool {
 	return ok
 }
 func OperationRelate_EdgeEndBundle_isKind(p *Geomgraph_EdgeEnd) bool {
-	return p != nil && p.jkind_ >= 93 && p.jkind_ <= 93
+	return p != nil && p.jkind_ >= 94 && p.jkind_ <= 94
 }
 func OperationRelate_EdgeEndBundle_downcast(p *Geomgraph_EdgeEnd) *OperationRelate_EdgeEndBundle {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 93 || p.jkind_ > 93 {
+	if p.jkind_ < 94 || p.jkind_ > 94 {
 		panic(java.ClassCastError(Geomgraph_EdgeEnd_toAny(p), "org.locationtech.jts.operation.relate.EdgeEndBundle"))
 	}
 	return (*OperationRelate_EdgeEndBundle)(unsafe.Pointer(p))
 }
 func OperationRelate_EdgeEndBundle_new_BoundaryNodeRule_EdgeEnd(boundaryNodeRule Algorithm_BoundaryNodeRule, e *Geomgraph_EdgeEnd) *OperationRelate_EdgeEndBundle {
 	this := &OperationRelate_EdgeEndBundle{}
-	this.jkind_ = 93
+	this.jkind_ = 94
 	this.OperationRelate_EdgeEndBundle_init_BoundaryNodeRule_EdgeEnd(boundaryNodeRule, e)
 	return this
 }
@@ -64,7 +64,7 @@ func (this *OperationRelate_EdgeEndBundle) OperationRelate_EdgeEndBundle_init_Bo
 }
 func OperationRelate_EdgeEndBundle_new_EdgeEnd(e *Geomgraph_EdgeEnd) *OperationRelate_EdgeEndBundle {
 	this := &OperationRelate_EdgeEndBundle{}
-	this.jkind_ = 93
+	this.jkind_ = 94
 	this.OperationRelate_EdgeEndBundle_init_EdgeEnd(e)
 	return this
 }
@@ -162,7 +162,7 @@ func (this *OperationRelate_EdgeEndBundle) UpdateIM_IntersectionMatrix(im *Geom_
 	Geomgraph_Edge_updateIM(this.label, im)
 }
 func (this *OperationRelate_EdgeEndBundle) Print_PrintStream_impl(out *java.PrintStream) {
-	out.Println_String(java.Concat(jlit_333, java.StrOfObject(java.Ref(this.label))))
+	out.Println_String(java.Concat(jlit_347, java.StrOfObject(java.Ref(this.label))))
 	{
 		var it java.Iterator = this.Iterator()
 		for it.HasNext() {

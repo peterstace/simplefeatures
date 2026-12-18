@@ -41,13 +41,13 @@ func Geom_CoordinateArraysTest_isInstance(o any) bool {
 	return ok
 }
 func Geom_CoordinateArraysTest_isKind(p *Testjts_GeometryTestCase) bool {
-	return p != nil && p.jkind_ >= 221 && p.jkind_ <= 221
+	return p != nil && p.jkind_ >= 231 && p.jkind_ <= 231
 }
 func Geom_CoordinateArraysTest_downcast(p *Testjts_GeometryTestCase) *Geom_CoordinateArraysTest {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 221 || p.jkind_ > 221 {
+	if p.jkind_ < 231 || p.jkind_ > 231 {
 		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.geom.CoordinateArraysTest"))
 	}
 	return (*Geom_CoordinateArraysTest)(unsafe.Pointer(p))
@@ -60,7 +60,7 @@ var Geom_CoordinateArraysTest_COORDS_EMPTY []*Geom_Coordinate = make([]*Geom_Coo
 
 func Geom_CoordinateArraysTest_new(name *java.String) *Geom_CoordinateArraysTest {
 	this := &Geom_CoordinateArraysTest{}
-	this.jkind_ = 221
+	this.jkind_ = 231
 	this.JSetSelf(this)
 	this.Geom_CoordinateArraysTest_init(name)
 	return this
@@ -71,8 +71,8 @@ func (this *Geom_CoordinateArraysTest) Geom_CoordinateArraysTest_init(name *java
 func Geom_CoordinateArraysTest_checkCoordinateAt(seq1 []*Geom_Coordinate, pos1 int32, seq2 []*Geom_Coordinate, pos2 int32) {
 	var c1 *Geom_Coordinate = seq1[pos1]
 	var c2 *Geom_Coordinate = seq2[pos2]
-	junit.TestCase_assertEquals_String_Object_Object(java.Concat(jlit_1331, java.StrOfInt(int32(pos2))), any(float64(c1.GetX())), any(float64(c2.GetX())))
-	junit.TestCase_assertEquals_String_Object_Object(java.Concat(jlit_1332, java.StrOfInt(int32(pos2))), any(float64(c1.GetY())), any(float64(c2.GetY())))
+	junit.TestCase_assertEquals_String_Object_Object(java.Concat(jlit_1573, java.StrOfInt(int32(pos2))), any(float64(c1.GetX())), any(float64(c2.GetX())))
+	junit.TestCase_assertEquals_String_Object_Object(java.Concat(jlit_1574, java.StrOfInt(int32(pos2))), any(float64(c1.GetY())), any(float64(c2.GetY())))
 }
 func Geom_CoordinateArraysTest_createCircle(center *Geom_Coordinate, radius float64) []*Geom_Coordinate {
 	var res []*Geom_Coordinate = Geom_CoordinateArraysTest_createCircularString(center, radius, float64(0.0), int32(49))
@@ -196,9 +196,41 @@ func (this *Geom_CoordinateArraysTest) TestEnforceConsistency() {
 	junit.TestCase_assertTrue_boolean((unsafe.Pointer(array[int32(0)]) != unsafe.Pointer(fixed[int32(0)])))
 	junit.TestCase_assertTrue_boolean((unsafe.Pointer(array[int32(1)]) != unsafe.Pointer(fixed[int32(1)])))
 }
+func (this *Geom_CoordinateArraysTest) TestOrientCW() {
+	this.checkOrient_String(jlit_1575)
+}
+func (this *Geom_CoordinateArraysTest) TestOrientCCW() {
+	this.checkOrient_String(jlit_1576)
+}
+func (this *Geom_CoordinateArraysTest) TestRemoveInvalidStartPoint() {
+	this.checkRemoveInvalidPoints_String_String(jlit_1577, jlit_1028)
+}
+func (this *Geom_CoordinateArraysTest) TestRemoveInvalidPoints() {
+	this.checkRemoveInvalidPoints_String_String(jlit_1578, jlit_1028)
+}
+func (this *Geom_CoordinateArraysTest) checkOrient_String(wkt *java.String) {
+	var pts []*Geom_Coordinate = this.Read_String(wkt).GetCoordinates()
+	var ptsCW []*Geom_Coordinate = Geom_CoordinateArrays_orient(pts, true)
+	junit.TestCase_assertEquals_boolean_boolean(false, Algorithm_Orientation_isCCW_CoordinateArr(ptsCW))
+	var ptsCCW []*Geom_Coordinate = Geom_CoordinateArrays_orient(pts, false)
+	junit.TestCase_assertEquals_boolean_boolean(true, Algorithm_Orientation_isCCW_CoordinateArr(ptsCCW))
+	var isCCW bool = Algorithm_Orientation_isCCW_CoordinateArr(pts)
+	if isCCW {
+		junit.TestCase_assertTrue_boolean(java.Same(java.ArrRef(pts), java.ArrRef(ptsCCW)))
+	} else {
+		junit.TestCase_assertTrue_boolean(java.Same(java.ArrRef(pts), java.ArrRef(ptsCW)))
+	}
+}
+func (this *Geom_CoordinateArraysTest) checkRemoveInvalidPoints_String_String(wkt *java.String, wktExpected *java.String) {
+	var pts []*Geom_Coordinate = this.Read_String(wkt).GetCoordinates()
+	junit.TestCase_assertTrue_boolean(Geom_CoordinateArrays_hasRepeatedOrInvalidPoints(pts))
+	var ptsFix []*Geom_Coordinate = Geom_CoordinateArrays_removeRepeatedOrInvalidPoints(pts)
+	var ptsExpected []*Geom_Coordinate = this.Read_String(wktExpected).GetCoordinates()
+	junit.TestCase_assertTrue_boolean(Geom_CoordinateArrays_equals_CoordinateArr_CoordinateArr(ptsFix, ptsExpected))
+}
 func TestGeom_CoordinateArraysTest_testEnforceConsistency(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_CoordinateArraysTest_new(jlit_1333)
+		tc := Geom_CoordinateArraysTest_new(jlit_1579)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestEnforceConsistency()
@@ -206,7 +238,7 @@ func TestGeom_CoordinateArraysTest_testEnforceConsistency(t *testing.T) {
 }
 func TestGeom_CoordinateArraysTest_testEnvelope1(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_CoordinateArraysTest_new(jlit_1334)
+		tc := Geom_CoordinateArraysTest_new(jlit_1580)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestEnvelope1()
@@ -214,7 +246,7 @@ func TestGeom_CoordinateArraysTest_testEnvelope1(t *testing.T) {
 }
 func TestGeom_CoordinateArraysTest_testEnvelopeEmpty(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_CoordinateArraysTest_new(jlit_1335)
+		tc := Geom_CoordinateArraysTest_new(jlit_1581)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestEnvelopeEmpty()
@@ -222,7 +254,7 @@ func TestGeom_CoordinateArraysTest_testEnvelopeEmpty(t *testing.T) {
 }
 func TestGeom_CoordinateArraysTest_testIntersection_coords_emptyEnvelope(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_CoordinateArraysTest_new(jlit_1336)
+		tc := Geom_CoordinateArraysTest_new(jlit_1582)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestIntersection_coords_emptyEnvelope()
@@ -230,7 +262,7 @@ func TestGeom_CoordinateArraysTest_testIntersection_coords_emptyEnvelope(t *test
 }
 func TestGeom_CoordinateArraysTest_testIntersection_empty_envelope(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_CoordinateArraysTest_new(jlit_1337)
+		tc := Geom_CoordinateArraysTest_new(jlit_1583)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestIntersection_empty_envelope()
@@ -238,7 +270,7 @@ func TestGeom_CoordinateArraysTest_testIntersection_empty_envelope(t *testing.T)
 }
 func TestGeom_CoordinateArraysTest_testIntersection_envelope1(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_CoordinateArraysTest_new(jlit_1338)
+		tc := Geom_CoordinateArraysTest_new(jlit_1584)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestIntersection_envelope1()
@@ -246,15 +278,31 @@ func TestGeom_CoordinateArraysTest_testIntersection_envelope1(t *testing.T) {
 }
 func TestGeom_CoordinateArraysTest_testIntersection_envelopeDisjoint(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_CoordinateArraysTest_new(jlit_1339)
+		tc := Geom_CoordinateArraysTest_new(jlit_1585)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestIntersection_envelopeDisjoint()
 	})
 }
+func TestGeom_CoordinateArraysTest_testOrientCCW(t *testing.T) {
+	junit.Run(t, func() {
+		tc := Geom_CoordinateArraysTest_new(jlit_1586)
+		tc.SetUp_impl()
+		defer tc.TearDown()
+		tc.TestOrientCCW()
+	})
+}
+func TestGeom_CoordinateArraysTest_testOrientCW(t *testing.T) {
+	junit.Run(t, func() {
+		tc := Geom_CoordinateArraysTest_new(jlit_1587)
+		tc.SetUp_impl()
+		defer tc.TearDown()
+		tc.TestOrientCW()
+	})
+}
 func TestGeom_CoordinateArraysTest_testPtNotInList1(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_CoordinateArraysTest_new(jlit_1340)
+		tc := Geom_CoordinateArraysTest_new(jlit_1588)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPtNotInList1()
@@ -262,15 +310,31 @@ func TestGeom_CoordinateArraysTest_testPtNotInList1(t *testing.T) {
 }
 func TestGeom_CoordinateArraysTest_testPtNotInList2(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_CoordinateArraysTest_new(jlit_1341)
+		tc := Geom_CoordinateArraysTest_new(jlit_1589)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPtNotInList2()
 	})
 }
+func TestGeom_CoordinateArraysTest_testRemoveInvalidPoints(t *testing.T) {
+	junit.Run(t, func() {
+		tc := Geom_CoordinateArraysTest_new(jlit_1590)
+		tc.SetUp_impl()
+		defer tc.TearDown()
+		tc.TestRemoveInvalidPoints()
+	})
+}
+func TestGeom_CoordinateArraysTest_testRemoveInvalidStartPoint(t *testing.T) {
+	junit.Run(t, func() {
+		tc := Geom_CoordinateArraysTest_new(jlit_1591)
+		tc.SetUp_impl()
+		defer tc.TearDown()
+		tc.TestRemoveInvalidStartPoint()
+	})
+}
 func TestGeom_CoordinateArraysTest_testReverse2(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_CoordinateArraysTest_new(jlit_1342)
+		tc := Geom_CoordinateArraysTest_new(jlit_1592)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestReverse2()
@@ -278,7 +342,7 @@ func TestGeom_CoordinateArraysTest_testReverse2(t *testing.T) {
 }
 func TestGeom_CoordinateArraysTest_testReverse3(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_CoordinateArraysTest_new(jlit_1343)
+		tc := Geom_CoordinateArraysTest_new(jlit_1593)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestReverse3()
@@ -286,7 +350,7 @@ func TestGeom_CoordinateArraysTest_testReverse3(t *testing.T) {
 }
 func TestGeom_CoordinateArraysTest_testReverseEmpty(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_CoordinateArraysTest_new(jlit_1344)
+		tc := Geom_CoordinateArraysTest_new(jlit_1594)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestReverseEmpty()
@@ -294,7 +358,7 @@ func TestGeom_CoordinateArraysTest_testReverseEmpty(t *testing.T) {
 }
 func TestGeom_CoordinateArraysTest_testReverseSingleElement(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_CoordinateArraysTest_new(jlit_1345)
+		tc := Geom_CoordinateArraysTest_new(jlit_1595)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestReverseSingleElement()
@@ -302,7 +366,7 @@ func TestGeom_CoordinateArraysTest_testReverseSingleElement(t *testing.T) {
 }
 func TestGeom_CoordinateArraysTest_testScroll(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_CoordinateArraysTest_new(jlit_1346)
+		tc := Geom_CoordinateArraysTest_new(jlit_1596)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestScroll()
@@ -310,7 +374,7 @@ func TestGeom_CoordinateArraysTest_testScroll(t *testing.T) {
 }
 func TestGeom_CoordinateArraysTest_testScrollRing(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_CoordinateArraysTest_new(jlit_1347)
+		tc := Geom_CoordinateArraysTest_new(jlit_1597)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestScrollRing()

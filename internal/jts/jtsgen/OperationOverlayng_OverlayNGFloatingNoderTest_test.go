@@ -40,20 +40,20 @@ func OperationOverlayng_OverlayNGFloatingNoderTest_isInstance(o any) bool {
 	return ok
 }
 func OperationOverlayng_OverlayNGFloatingNoderTest_isKind(p *Testjts_GeometryTestCase) bool {
-	return p != nil && p.jkind_ >= 257 && p.jkind_ <= 257
+	return p != nil && p.jkind_ >= 269 && p.jkind_ <= 269
 }
 func OperationOverlayng_OverlayNGFloatingNoderTest_downcast(p *Testjts_GeometryTestCase) *OperationOverlayng_OverlayNGFloatingNoderTest {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 257 || p.jkind_ > 257 {
+	if p.jkind_ < 269 || p.jkind_ > 269 {
 		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.overlayng.OverlayNGFloatingNoderTest"))
 	}
 	return (*OperationOverlayng_OverlayNGFloatingNoderTest)(unsafe.Pointer(p))
 }
 func OperationOverlayng_OverlayNGFloatingNoderTest_new(name *java.String) *OperationOverlayng_OverlayNGFloatingNoderTest {
 	this := &OperationOverlayng_OverlayNGFloatingNoderTest{}
-	this.jkind_ = 257
+	this.jkind_ = 269
 	this.JSetSelf(this)
 	this.OperationOverlayng_OverlayNGFloatingNoderTest_init(name)
 	return this
@@ -91,57 +91,57 @@ func OperationOverlayng_OverlayNGFloatingNoderTest_intersection(a *Geom_Geometry
 	return OperationOverlayng_OverlayNG_overlay_Geometry_Geometry_int(a, b, int32(1))
 }
 func (this *OperationOverlayng_OverlayNGFloatingNoderTest) TestTriangleIntersection() {
-	var a *Geom_Geometry = this.Read_String(jlit_3381)
-	var b *Geom_Geometry = this.Read_String(jlit_3382)
-	var expected *Geom_Geometry = this.Read_String(jlit_3383)
+	var a *Geom_Geometry = this.Read_String(jlit_3764)
+	var b *Geom_Geometry = this.Read_String(jlit_3765)
+	var expected *Geom_Geometry = this.Read_String(jlit_3766)
 	var actual *Geom_Geometry = OperationOverlayng_OverlayNGFloatingNoderTest_intersection(a, b)
 	this.CheckEqual_Geometry_Geometry_double(expected, actual, float64(1.0e-10))
 }
 func (this *OperationOverlayng_OverlayNGFloatingNoderTest) TestPolygonWithRepeatedPointIntersection() {
-	var a *Geom_Geometry = this.Read_String(jlit_3384)
-	var b *Geom_Geometry = this.Read_String(jlit_3385)
+	var a *Geom_Geometry = this.Read_String(jlit_3767)
+	var b *Geom_Geometry = this.Read_String(jlit_3768)
 	var actual *Geom_Geometry = OperationOverlayng_OverlayNGFloatingNoderTest_intersection(a, b)
 	var isCorrect bool = (actual.GetArea() < float64(int32(1)))
-	junit.TestCase_assertTrue_String_boolean(jlit_3386, isCorrect)
+	junit.TestCase_assertTrue_String_boolean(jlit_3769, isCorrect)
 }
 func (this *OperationOverlayng_OverlayNGFloatingNoderTest) TestPolygonWithRepeatedPointIntersectionSimple() {
-	var a *Geom_Geometry = this.Read_String(jlit_3387)
-	var b *Geom_Geometry = this.Read_String(jlit_3388)
-	var expected *Geom_Geometry = this.Read_String(jlit_3389)
+	var a *Geom_Geometry = this.Read_String(jlit_3770)
+	var b *Geom_Geometry = this.Read_String(jlit_3771)
+	var expected *Geom_Geometry = this.Read_String(jlit_3772)
 	var actual *Geom_Geometry = OperationOverlayng_OverlayNGFloatingNoderTest_intersection(a, b)
 	this.CheckEqual_Geometry_Geometry_double(expected, actual, float64(1.0e-10))
 }
 func (this *OperationOverlayng_OverlayNGFloatingNoderTest) TestLineWithRepeatedPointIntersection() {
-	var a *Geom_Geometry = this.Read_String(jlit_3390)
-	var b *Geom_Geometry = this.Read_String(jlit_3391)
-	var expected *Geom_Geometry = this.Read_String(jlit_3392)
+	var a *Geom_Geometry = this.Read_String(jlit_3773)
+	var b *Geom_Geometry = this.Read_String(jlit_3774)
+	var expected *Geom_Geometry = this.Read_String(jlit_3775)
 	var actual *Geom_Geometry = OperationOverlayng_OverlayNGFloatingNoderTest_intersection(a, b)
 	this.CheckEqual_Geometry_Geometry_double(expected, actual, float64(1.0e-10))
 }
 func (this *OperationOverlayng_OverlayNGFloatingNoderTest) TestNarrowBoxesLineIntersection() {
-	var a *Geom_Geometry = this.Read_String(jlit_3393)
-	var b *Geom_Geometry = this.Read_String(jlit_3394)
-	var expected *Geom_Geometry = this.Read_String(jlit_3395)
+	var a *Geom_Geometry = this.Read_String(jlit_3776)
+	var b *Geom_Geometry = this.Read_String(jlit_3777)
+	var expected *Geom_Geometry = this.Read_String(jlit_3778)
 	var actual *Geom_Geometry = OperationOverlayng_OverlayNGFloatingNoderTest_intersection(a, b)
 	this.CheckEqual_Geometry_Geometry_double(expected, actual, float64(1.0e-10))
 }
 func (this *OperationOverlayng_OverlayNGFloatingNoderTest) XtestPolygonsWithClippingPerturbationIntersection() {
-	var a *Geom_Geometry = this.Read_String(jlit_3396)
-	var b *Geom_Geometry = this.Read_String(jlit_3397)
+	var a *Geom_Geometry = this.Read_String(jlit_3779)
+	var b *Geom_Geometry = this.Read_String(jlit_3780)
 	var area float64 = OperationOverlayng_OverlayNGFloatingNoderTest_intersectionAreaExpectError(a, b)
 	var isCorrect bool = (area < float64(int32(1)))
-	junit.TestCase_assertTrue_String_boolean(jlit_3386, isCorrect)
+	junit.TestCase_assertTrue_String_boolean(jlit_3769, isCorrect)
 }
 func (this *OperationOverlayng_OverlayNGFloatingNoderTest) XtestPolygonsWithClippingPerturbation2Intersection() {
-	var a *Geom_Geometry = this.Read_String(jlit_3398)
-	var b *Geom_Geometry = this.Read_String(jlit_3399)
+	var a *Geom_Geometry = this.Read_String(jlit_3781)
+	var b *Geom_Geometry = this.Read_String(jlit_3782)
 	var area float64 = OperationOverlayng_OverlayNGFloatingNoderTest_intersectionAreaExpectError(a, b)
 	var isCorrect bool = (area < float64(int32(1)))
-	junit.TestCase_assertTrue_String_boolean(jlit_3386, isCorrect)
+	junit.TestCase_assertTrue_String_boolean(jlit_3769, isCorrect)
 }
 func TestOperationOverlayng_OverlayNGFloatingNoderTest_testLineWithRepeatedPointIntersection(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_OverlayNGFloatingNoderTest_new(jlit_3400)
+		tc := OperationOverlayng_OverlayNGFloatingNoderTest_new(jlit_3783)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestLineWithRepeatedPointIntersection()
@@ -149,7 +149,7 @@ func TestOperationOverlayng_OverlayNGFloatingNoderTest_testLineWithRepeatedPoint
 }
 func TestOperationOverlayng_OverlayNGFloatingNoderTest_testNarrowBoxesLineIntersection(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_OverlayNGFloatingNoderTest_new(jlit_3401)
+		tc := OperationOverlayng_OverlayNGFloatingNoderTest_new(jlit_3784)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestNarrowBoxesLineIntersection()
@@ -157,7 +157,7 @@ func TestOperationOverlayng_OverlayNGFloatingNoderTest_testNarrowBoxesLineInters
 }
 func TestOperationOverlayng_OverlayNGFloatingNoderTest_testPolygonWithRepeatedPointIntersection(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_OverlayNGFloatingNoderTest_new(jlit_3402)
+		tc := OperationOverlayng_OverlayNGFloatingNoderTest_new(jlit_3785)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonWithRepeatedPointIntersection()
@@ -165,7 +165,7 @@ func TestOperationOverlayng_OverlayNGFloatingNoderTest_testPolygonWithRepeatedPo
 }
 func TestOperationOverlayng_OverlayNGFloatingNoderTest_testPolygonWithRepeatedPointIntersectionSimple(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_OverlayNGFloatingNoderTest_new(jlit_3403)
+		tc := OperationOverlayng_OverlayNGFloatingNoderTest_new(jlit_3786)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonWithRepeatedPointIntersectionSimple()
@@ -173,7 +173,7 @@ func TestOperationOverlayng_OverlayNGFloatingNoderTest_testPolygonWithRepeatedPo
 }
 func TestOperationOverlayng_OverlayNGFloatingNoderTest_testTriangleIntersection(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_OverlayNGFloatingNoderTest_new(jlit_3404)
+		tc := OperationOverlayng_OverlayNGFloatingNoderTest_new(jlit_3787)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestTriangleIntersection()

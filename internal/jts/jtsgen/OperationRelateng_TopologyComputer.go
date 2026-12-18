@@ -42,7 +42,7 @@ func OperationRelateng_TopologyComputer_isInstance(o any) bool {
 	return ok
 }
 
-var OperationRelateng_TopologyComputer_MSG_GEOMETRY_DIMENSION_UNEXPECTED *java.String = jlit_364
+var OperationRelateng_TopologyComputer_MSG_GEOMETRY_DIMENSION_UNEXPECTED *java.String = jlit_375
 
 func OperationRelateng_TopologyComputer_new(predicate OperationRelateng_TopologyPredicate, geomA *OperationRelateng_RelateGeometry, geomB *OperationRelateng_RelateGeometry) *OperationRelateng_TopologyComputer {
 	this := &OperationRelateng_TopologyComputer{}
@@ -127,10 +127,11 @@ func (this *OperationRelateng_TopologyComputer) IsAreaArea() bool {
 	return ((this.GetDimension_boolean(true) == int32(2)) && (this.GetDimension_boolean(false) == int32(2)))
 }
 func (this *OperationRelateng_TopologyComputer) IsSelfNodingRequired() bool {
-	if this.predicate.RequireSelfNoding() {
-		if this.geomA.IsSelfNodingRequired() || this.geomB.IsSelfNodingRequired() {
-			return true
-		}
+	if !this.predicate.RequireSelfNoding() {
+		return false
+	}
+	if this.geomA.IsSelfNodingRequired() || this.geomB.IsSelfNodingRequired() {
+		return true
 	}
 	return false
 }
@@ -199,8 +200,11 @@ func (this *OperationRelateng_TopologyComputer) AddPointOnPointInterior_Coordina
 func (this *OperationRelateng_TopologyComputer) AddPointOnPointExterior_boolean_Coordinate(isGeomA bool, pt *Geom_Coordinate) {
 	this.updateDim_boolean_int_int_int(isGeomA, int32(0), int32(2), int32(0))
 }
-func (this *OperationRelateng_TopologyComputer) AddPointOnGeometry_boolean_int_int_Coordinate(isA bool, locTarget int32, dimTarget int32, pt *Geom_Coordinate) {
-	this.updateDim_boolean_int_int_int(isA, int32(0), locTarget, int32(0))
+func (this *OperationRelateng_TopologyComputer) AddPointOnGeometry_boolean_int_int_Coordinate(isPointA bool, locTarget int32, dimTarget int32, pt *Geom_Coordinate) {
+	this.updateDim_boolean_int_int_int(isPointA, int32(0), locTarget, int32(0))
+	if this.getGeometry_boolean((!isPointA)).IsEmpty() {
+		return
+	}
 	{
 		switch dimTarget {
 		case int32(0):
@@ -208,15 +212,18 @@ func (this *OperationRelateng_TopologyComputer) AddPointOnGeometry_boolean_int_i
 		case int32(1):
 			return
 		case int32(2):
-			this.updateDim_boolean_int_int_int(isA, int32(2), int32(0), int32(2))
-			this.updateDim_boolean_int_int_int(isA, int32(2), int32(1), int32(1))
+			this.updateDim_boolean_int_int_int(isPointA, int32(2), int32(0), int32(2))
+			this.updateDim_boolean_int_int_int(isPointA, int32(2), int32(1), int32(1))
 			return
 		}
 	}
-	panic(java.Ref(java.IllegalStateException_new_String(java.Concat(jlit_365, java.StrOfInt(int32(dimTarget))))))
+	panic(java.Ref(java.IllegalStateException_new_String(java.Concat(jlit_376, java.StrOfInt(int32(dimTarget))))))
 }
 func (this *OperationRelateng_TopologyComputer) AddLineEndOnGeometry_boolean_int_int_int_Coordinate(isLineA bool, locLineEnd int32, locTarget int32, dimTarget int32, pt *Geom_Coordinate) {
 	this.updateDim_boolean_int_int_int(isLineA, locLineEnd, locTarget, int32(0))
+	if this.getGeometry_boolean((!isLineA)).IsEmpty() {
+		return
+	}
 	{
 		switch dimTarget {
 		case int32(0):
@@ -229,7 +236,7 @@ func (this *OperationRelateng_TopologyComputer) AddLineEndOnGeometry_boolean_int
 			return
 		}
 	}
-	panic(java.Ref(java.IllegalStateException_new_String(java.Concat(jlit_365, java.StrOfInt(int32(dimTarget))))))
+	panic(java.Ref(java.IllegalStateException_new_String(java.Concat(jlit_376, java.StrOfInt(int32(dimTarget))))))
 }
 func (this *OperationRelateng_TopologyComputer) addLineEndOnLine_boolean_int_int_Coordinate(isLineA bool, locLineEnd int32, locLine int32, pt *Geom_Coordinate) {
 	if locLine == int32(2) {
@@ -264,7 +271,7 @@ func (this *OperationRelateng_TopologyComputer) AddAreaVertex_boolean_int_int_in
 			return
 		}
 	}
-	panic(java.Ref(java.IllegalStateException_new_String(java.Concat(jlit_365, java.StrOfInt(int32(dimTarget))))))
+	panic(java.Ref(java.IllegalStateException_new_String(java.Concat(jlit_376, java.StrOfInt(int32(dimTarget))))))
 }
 func (this *OperationRelateng_TopologyComputer) addAreaVertexOnPoint_boolean_int_Coordinate(isAreaA bool, locArea int32, pt *Geom_Coordinate) {
 	this.updateDim_boolean_int_int_int(isAreaA, locArea, int32(0), int32(0))

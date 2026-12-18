@@ -151,7 +151,7 @@ func (this *Algorithm_RobustLineIntersectorTest) TestA() {
 }
 func TestAlgorithm_RobustLineIntersectorTest_test2Lines(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_RobustLineIntersectorTest_new(jlit_752)
+		tc := Algorithm_RobustLineIntersectorTest_new(jlit_787)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.Test2Lines()
@@ -159,7 +159,7 @@ func TestAlgorithm_RobustLineIntersectorTest_test2Lines(t *testing.T) {
 }
 func TestAlgorithm_RobustLineIntersectorTest_testA(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_RobustLineIntersectorTest_new(jlit_753)
+		tc := Algorithm_RobustLineIntersectorTest_new(jlit_788)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestA()
@@ -167,7 +167,7 @@ func TestAlgorithm_RobustLineIntersectorTest_testA(t *testing.T) {
 }
 func TestAlgorithm_RobustLineIntersectorTest_testCollinear1(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_RobustLineIntersectorTest_new(jlit_754)
+		tc := Algorithm_RobustLineIntersectorTest_new(jlit_789)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestCollinear1()
@@ -175,7 +175,7 @@ func TestAlgorithm_RobustLineIntersectorTest_testCollinear1(t *testing.T) {
 }
 func TestAlgorithm_RobustLineIntersectorTest_testCollinear2(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_RobustLineIntersectorTest_new(jlit_755)
+		tc := Algorithm_RobustLineIntersectorTest_new(jlit_790)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestCollinear2()
@@ -183,7 +183,7 @@ func TestAlgorithm_RobustLineIntersectorTest_testCollinear2(t *testing.T) {
 }
 func TestAlgorithm_RobustLineIntersectorTest_testCollinear3(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_RobustLineIntersectorTest_new(jlit_756)
+		tc := Algorithm_RobustLineIntersectorTest_new(jlit_791)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestCollinear3()
@@ -191,7 +191,7 @@ func TestAlgorithm_RobustLineIntersectorTest_testCollinear3(t *testing.T) {
 }
 func TestAlgorithm_RobustLineIntersectorTest_testCollinear4(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_RobustLineIntersectorTest_new(jlit_757)
+		tc := Algorithm_RobustLineIntersectorTest_new(jlit_792)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestCollinear4()
@@ -199,7 +199,7 @@ func TestAlgorithm_RobustLineIntersectorTest_testCollinear4(t *testing.T) {
 }
 func TestAlgorithm_RobustLineIntersectorTest_testEndpointIntersection(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_RobustLineIntersectorTest_new(jlit_758)
+		tc := Algorithm_RobustLineIntersectorTest_new(jlit_793)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestEndpointIntersection()
@@ -207,7 +207,7 @@ func TestAlgorithm_RobustLineIntersectorTest_testEndpointIntersection(t *testing
 }
 func TestAlgorithm_RobustLineIntersectorTest_testEndpointIntersection2(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_RobustLineIntersectorTest_new(jlit_759)
+		tc := Algorithm_RobustLineIntersectorTest_new(jlit_794)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestEndpointIntersection2()
@@ -215,7 +215,7 @@ func TestAlgorithm_RobustLineIntersectorTest_testEndpointIntersection2(t *testin
 }
 func TestAlgorithm_RobustLineIntersectorTest_testIsCCW(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_RobustLineIntersectorTest_new(jlit_760)
+		tc := Algorithm_RobustLineIntersectorTest_new(jlit_795)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestIsCCW()
@@ -223,7 +223,7 @@ func TestAlgorithm_RobustLineIntersectorTest_testIsCCW(t *testing.T) {
 }
 func TestAlgorithm_RobustLineIntersectorTest_testIsCCW2(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_RobustLineIntersectorTest_new(jlit_761)
+		tc := Algorithm_RobustLineIntersectorTest_new(jlit_796)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestIsCCW2()
@@ -231,7 +231,7 @@ func TestAlgorithm_RobustLineIntersectorTest_testIsCCW2(t *testing.T) {
 }
 func TestAlgorithm_RobustLineIntersectorTest_testIsProper1(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_RobustLineIntersectorTest_new(jlit_762)
+		tc := Algorithm_RobustLineIntersectorTest_new(jlit_797)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestIsProper1()
@@ -239,7 +239,7 @@ func TestAlgorithm_RobustLineIntersectorTest_testIsProper1(t *testing.T) {
 }
 func TestAlgorithm_RobustLineIntersectorTest_testIsProper2(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_RobustLineIntersectorTest_new(jlit_763)
+		tc := Algorithm_RobustLineIntersectorTest_new(jlit_798)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestIsProper2()
@@ -247,7 +247,7 @@ func TestAlgorithm_RobustLineIntersectorTest_testIsProper2(t *testing.T) {
 }
 func TestAlgorithm_RobustLineIntersectorTest_testOverlap(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_RobustLineIntersectorTest_new(jlit_764)
+		tc := Algorithm_RobustLineIntersectorTest_new(jlit_799)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestOverlap()

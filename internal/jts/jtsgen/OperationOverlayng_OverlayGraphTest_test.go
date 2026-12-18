@@ -40,20 +40,20 @@ func OperationOverlayng_OverlayGraphTest_isInstance(o any) bool {
 	return ok
 }
 func OperationOverlayng_OverlayGraphTest_isKind(p *Testjts_GeometryTestCase) bool {
-	return p != nil && p.jkind_ >= 256 && p.jkind_ <= 256
+	return p != nil && p.jkind_ >= 268 && p.jkind_ <= 268
 }
 func OperationOverlayng_OverlayGraphTest_downcast(p *Testjts_GeometryTestCase) *OperationOverlayng_OverlayGraphTest {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 256 || p.jkind_ > 256 {
+	if p.jkind_ < 268 || p.jkind_ > 268 {
 		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.overlayng.OverlayGraphTest"))
 	}
 	return (*OperationOverlayng_OverlayGraphTest)(unsafe.Pointer(p))
 }
 func OperationOverlayng_OverlayGraphTest_new(name *java.String) *OperationOverlayng_OverlayGraphTest {
 	this := &OperationOverlayng_OverlayGraphTest{}
-	this.jkind_ = 256
+	this.jkind_ = 268
 	this.JSetSelf(this)
 	this.OperationOverlayng_OverlayGraphTest_init(name)
 	return this
@@ -147,7 +147,7 @@ func (this *OperationOverlayng_OverlayGraphTest) checkPrev_OverlayEdge_OverlayEd
 }
 func (this *OperationOverlayng_OverlayGraphTest) checkNodeValid_OverlayEdge(e *OperationOverlayng_OverlayEdge) {
 	var isNodeValid bool = e.IsEdgesSorted()
-	junit.TestCase_assertTrue_String_boolean(java.Concat(jlit_1301, e.ToStringNode()), isNodeValid)
+	junit.TestCase_assertTrue_String_boolean(java.Concat(jlit_1542, e.ToStringNode()), isNodeValid)
 }
 func (this *OperationOverlayng_OverlayGraphTest) createGraph_CoordinateArrArr(edges [][]*Geom_Coordinate) *OperationOverlayng_OverlayGraph {
 	var graph *OperationOverlayng_OverlayGraph = OperationOverlayng_OverlayGraph_new()
@@ -177,7 +177,7 @@ func (this *OperationOverlayng_OverlayGraphTest) toCoordinates_doubleArr(ord []f
 }
 func TestOperationOverlayng_OverlayGraphTest_testCCWAfterInserts(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_OverlayGraphTest_new(jlit_1302)
+		tc := OperationOverlayng_OverlayGraphTest_new(jlit_1543)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestCCWAfterInserts()
@@ -185,7 +185,7 @@ func TestOperationOverlayng_OverlayGraphTest_testCCWAfterInserts(t *testing.T) {
 }
 func TestOperationOverlayng_OverlayGraphTest_testCCWAfterInserts2(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_OverlayGraphTest_new(jlit_1303)
+		tc := OperationOverlayng_OverlayGraphTest_new(jlit_1544)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestCCWAfterInserts2()
@@ -193,7 +193,7 @@ func TestOperationOverlayng_OverlayGraphTest_testCCWAfterInserts2(t *testing.T) 
 }
 func TestOperationOverlayng_OverlayGraphTest_testStar(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_OverlayGraphTest_new(jlit_3365)
+		tc := OperationOverlayng_OverlayGraphTest_new(jlit_3748)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestStar()
@@ -201,7 +201,7 @@ func TestOperationOverlayng_OverlayGraphTest_testStar(t *testing.T) {
 }
 func TestOperationOverlayng_OverlayGraphTest_testTriangle(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_OverlayGraphTest_new(jlit_565)
+		tc := OperationOverlayng_OverlayGraphTest_new(jlit_579)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestTriangle()

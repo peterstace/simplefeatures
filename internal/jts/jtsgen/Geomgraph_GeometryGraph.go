@@ -49,20 +49,20 @@ func Geomgraph_GeometryGraph_isInstance(o any) bool {
 	return ok
 }
 func Geomgraph_GeometryGraph_isKind(p *Geomgraph_PlanarGraph) bool {
-	return p != nil && p.jkind_ >= 108 && p.jkind_ <= 108
+	return p != nil && p.jkind_ >= 112 && p.jkind_ <= 112
 }
 func Geomgraph_GeometryGraph_downcast(p *Geomgraph_PlanarGraph) *Geomgraph_GeometryGraph {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 108 || p.jkind_ > 108 {
+	if p.jkind_ < 112 || p.jkind_ > 112 {
 		panic(java.ClassCastError(Geomgraph_PlanarGraph_toAny(p), "org.locationtech.jts.geomgraph.GeometryGraph"))
 	}
 	return (*Geomgraph_GeometryGraph)(unsafe.Pointer(p))
 }
 func Geomgraph_GeometryGraph_new_int_Geometry(argIndex int32, parentGeom *Geom_Geometry) *Geomgraph_GeometryGraph {
 	this := &Geomgraph_GeometryGraph{}
-	this.jkind_ = 108
+	this.jkind_ = 112
 	this.Geomgraph_GeometryGraph_init_int_Geometry(argIndex, parentGeom)
 	return this
 }
@@ -78,7 +78,7 @@ func (this *Geomgraph_GeometryGraph) Geomgraph_GeometryGraph_init_int_Geometry(a
 }
 func Geomgraph_GeometryGraph_new_int_Geometry_BoundaryNodeRule(argIndex int32, parentGeom *Geom_Geometry, boundaryNodeRule Algorithm_BoundaryNodeRule) *Geomgraph_GeometryGraph {
 	this := &Geomgraph_GeometryGraph{}
-	this.jkind_ = 108
+	this.jkind_ = 112
 	this.Geomgraph_GeometryGraph_init_int_Geometry_BoundaryNodeRule(argIndex, parentGeom, boundaryNodeRule)
 	return this
 }
@@ -242,7 +242,7 @@ func (this *Geomgraph_GeometryGraph) addLineString_LineString(line *Geom_LineStr
 	var e *Geomgraph_Edge = Geomgraph_Edge_new_CoordinateArr_Label(coord, Geomgraph_Label_new_int_int(this.argIndex, int32(0)))
 	this.lineEdgeMap.Put_Object_Object(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(line))), Geomgraph_GraphComponent_toAny((*Geomgraph_GraphComponent)(unsafe.Pointer(e))))
 	this.InsertEdge_Edge(e)
-	Util_Assert_isTrue_boolean_String((int32(len(coord)) >= int32(2)), jlit_149)
+	Util_Assert_isTrue_boolean_String((int32(len(coord)) >= int32(2)), jlit_158)
 	this.insertBoundaryPoint_int_Coordinate(this.argIndex, coord[int32(0)])
 	this.insertBoundaryPoint_int_Coordinate(this.argIndex, coord[(int32(len(coord))-int32(1))])
 }

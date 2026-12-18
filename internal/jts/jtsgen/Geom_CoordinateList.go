@@ -179,7 +179,7 @@ func (this *Geom_CoordinateList) Clone() any {
 	{
 		var i int32 = int32(0)
 		for ; i < this.Size(); i++ {
-			clone.Add_int_Object(i, Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(Geom_Coordinate_fromAny(Geom_Coordinate_fromAny(this.Get_int(i)).Clone())))))
+			clone.Set_int_Object(i, Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(Geom_Coordinate_fromAny(Geom_Coordinate_fromAny(this.Get_int(i)).Clone())))))
 		}
 	}
 	return java.Ref(clone)

@@ -39,20 +39,20 @@ func OperationOverlay_MinimalEdgeRing_isInstance(o any) bool {
 	return ok
 }
 func OperationOverlay_MinimalEdgeRing_isKind(p *Geomgraph_EdgeRing) bool {
-	return p != nil && p.jkind_ >= 99 && p.jkind_ <= 99
+	return p != nil && p.jkind_ >= 102 && p.jkind_ <= 102
 }
 func OperationOverlay_MinimalEdgeRing_downcast(p *Geomgraph_EdgeRing) *OperationOverlay_MinimalEdgeRing {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 99 || p.jkind_ > 99 {
+	if p.jkind_ < 102 || p.jkind_ > 102 {
 		panic(java.ClassCastError(Geomgraph_EdgeRing_toAny(p), "org.locationtech.jts.operation.overlay.MinimalEdgeRing"))
 	}
 	return (*OperationOverlay_MinimalEdgeRing)(unsafe.Pointer(p))
 }
 func OperationOverlay_MinimalEdgeRing_new(start *Geomgraph_DirectedEdge, geometryFactory *Geom_GeometryFactory) *OperationOverlay_MinimalEdgeRing {
 	this := &OperationOverlay_MinimalEdgeRing{}
-	this.jkind_ = 99
+	this.jkind_ = 102
 	this.OperationOverlay_MinimalEdgeRing_init(start, geometryFactory)
 	return this
 }

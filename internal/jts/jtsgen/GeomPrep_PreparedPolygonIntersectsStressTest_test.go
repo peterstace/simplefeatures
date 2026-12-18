@@ -115,7 +115,7 @@ func (this *GeomPrep_PreparedPolygonIntersectsStressTest) TestResultsEqual_Geome
 	var fastIntersects bool = prepGeom.Intersects_Geometry((*Geom_Geometry)(unsafe.Pointer(line)))
 	if slowIntersects != fastIntersects {
 		java.System_out.Println_Object(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(line))))
-		java.System_out.Println_String(java.Concat(jlit_1784, java.StrOfBool(slowIntersects), jlit_1785, java.StrOfBool(fastIntersects)))
-		panic(java.Ref(java.RuntimeException_new_String(jlit_1786)))
+		java.System_out.Println_String(java.Concat(jlit_2064, java.StrOfBool(slowIntersects), jlit_2065, java.StrOfBool(fastIntersects)))
+		panic(java.Ref(java.RuntimeException_new_String(jlit_2066)))
 	}
 }

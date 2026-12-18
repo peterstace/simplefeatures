@@ -39,20 +39,20 @@ func OperationRelate_RelateNode_isInstance(o any) bool {
 	return ok
 }
 func OperationRelate_RelateNode_isKind(p *Geomgraph_GraphComponent) bool {
-	return p != nil && p.jkind_ >= 103 && p.jkind_ <= 103
+	return p != nil && p.jkind_ >= 106 && p.jkind_ <= 106
 }
 func OperationRelate_RelateNode_downcast(p *Geomgraph_GraphComponent) *OperationRelate_RelateNode {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 103 || p.jkind_ > 103 {
+	if p.jkind_ < 106 || p.jkind_ > 106 {
 		panic(java.ClassCastError(Geomgraph_GraphComponent_toAny(p), "org.locationtech.jts.operation.relate.RelateNode"))
 	}
 	return (*OperationRelate_RelateNode)(unsafe.Pointer(p))
 }
 func OperationRelate_RelateNode_new(coord *Geom_Coordinate, edges *Geomgraph_EdgeEndStar) *OperationRelate_RelateNode {
 	this := &OperationRelate_RelateNode{}
-	this.jkind_ = 103
+	this.jkind_ = 106
 	this.OperationRelate_RelateNode_init(coord, edges)
 	return this
 }

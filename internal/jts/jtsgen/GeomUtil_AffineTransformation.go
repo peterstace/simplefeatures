@@ -87,7 +87,7 @@ func GeomUtil_AffineTransformation_new_Coordinate_Coordinate_Coordinate_Coordina
 }
 func (this *GeomUtil_AffineTransformation) GeomUtil_AffineTransformation_init_Coordinate_Coordinate_Coordinate_Coordinate_Coordinate_Coordinate(src0 *Geom_Coordinate, src1 *Geom_Coordinate, src2 *Geom_Coordinate, dest0 *Geom_Coordinate, dest1 *Geom_Coordinate, dest2 *Geom_Coordinate) {
 
-	panic(java.Ref(java.UnsupportedOperationException_new_String(jlit_104)))
+	panic(java.Ref(java.UnsupportedOperationException_new_String(jlit_112)))
 }
 func GeomUtil_AffineTransformation_reflectionInstance_double_double_double_double(x0 float64, y0 float64, x1 float64, y1 float64) *GeomUtil_AffineTransformation {
 	var trans *GeomUtil_AffineTransformation = GeomUtil_AffineTransformation_new()
@@ -173,7 +173,7 @@ func (this *GeomUtil_AffineTransformation) GetDeterminant() float64 {
 func (this *GeomUtil_AffineTransformation) GetInverse() *GeomUtil_AffineTransformation {
 	var det float64 = this.GetDeterminant()
 	if det == float64(int32(0)) {
-		panic(java.Ref(GeomUtil_NoninvertibleTransformationException_new_String(jlit_105)))
+		panic(java.Ref(GeomUtil_NoninvertibleTransformationException_new_String(jlit_113)))
 	}
 	var im00 float64 = (this.m11 / det)
 	var im10 float64 = ((-(this.m10)) / det)
@@ -185,11 +185,11 @@ func (this *GeomUtil_AffineTransformation) GetInverse() *GeomUtil_AffineTransfor
 }
 func (this *GeomUtil_AffineTransformation) SetToReflectionBasic_double_double_double_double(x0 float64, y0 float64, x1 float64, y1 float64) *GeomUtil_AffineTransformation {
 	if (x0 == x1) && (y0 == y1) {
-		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_106)))
+		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_114)))
 	}
 	var dx float64 = (x1 - x0)
 	var dy float64 = (y1 - y0)
-	var d float64 = java.Math_hypot(dx, dy)
+	var d float64 = Math_MathUtil_hypot(dx, dy)
 	var sin float64 = (dy / d)
 	var cos float64 = (dx / d)
 	var cs2 float64 = float64(float64(float64(int32(2))*sin) * cos)
@@ -204,12 +204,12 @@ func (this *GeomUtil_AffineTransformation) SetToReflectionBasic_double_double_do
 }
 func (this *GeomUtil_AffineTransformation) SetToReflection_double_double_double_double(x0 float64, y0 float64, x1 float64, y1 float64) *GeomUtil_AffineTransformation {
 	if (x0 == x1) && (y0 == y1) {
-		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_106)))
+		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_114)))
 	}
 	this.SetToTranslation_double_double((-(x0)), (-(y0)))
 	var dx float64 = (x1 - x0)
 	var dy float64 = (y1 - y0)
-	var d float64 = java.Math_hypot(dx, dy)
+	var d float64 = Math_MathUtil_hypot(dx, dy)
 	var sin float64 = (dy / d)
 	var cos float64 = (dx / d)
 	this.Rotate_double_double((-(sin)), cos)
@@ -220,7 +220,7 @@ func (this *GeomUtil_AffineTransformation) SetToReflection_double_double_double_
 }
 func (this *GeomUtil_AffineTransformation) SetToReflection_double_double(x float64, y float64) *GeomUtil_AffineTransformation {
 	if (x == float64(0.0)) && (y == float64(0.0)) {
-		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_107)))
+		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_115)))
 	}
 	if x == y {
 		this.m00 = float64(0.0)
@@ -231,7 +231,7 @@ func (this *GeomUtil_AffineTransformation) SetToReflection_double_double(x float
 		this.m12 = float64(0.0)
 		return this
 	}
-	var d float64 = java.Math_hypot(x, y)
+	var d float64 = Math_MathUtil_hypot(x, y)
 	var sin float64 = (y / d)
 	var cos float64 = (x / d)
 	this.Rotate_double_double((-(sin)), cos)
@@ -418,7 +418,7 @@ func (this *GeomUtil_AffineTransformation) HashCode() int32 {
 	return result
 }
 func (this *GeomUtil_AffineTransformation) ToString() *java.String {
-	return java.Concat(jlit_108, java.StrOfDouble(this.m00), jlit_39, java.StrOfDouble(this.m01), jlit_39, java.StrOfDouble(this.m02), jlit_109, java.StrOfDouble(this.m10), jlit_39, java.StrOfDouble(this.m11), jlit_39, java.StrOfDouble(this.m12), jlit_110)
+	return java.Concat(jlit_116, java.StrOfDouble(this.m00), jlit_47, java.StrOfDouble(this.m01), jlit_47, java.StrOfDouble(this.m02), jlit_117, java.StrOfDouble(this.m10), jlit_47, java.StrOfDouble(this.m11), jlit_47, java.StrOfDouble(this.m12), jlit_118)
 }
 func (this *GeomUtil_AffineTransformation) Clone() any {
 	var jret any

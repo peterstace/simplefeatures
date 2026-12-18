@@ -69,7 +69,7 @@ func Geom_Dimension_toDimensionSymbol(dimensionValue int32) uint16 {
 			return uint16(50)
 		}
 	}
-	panic(java.Ref(java.IllegalArgumentException_new_String(java.Concat(jlit_54, java.StrOfInt(int32(dimensionValue))))))
+	panic(java.Ref(java.IllegalArgumentException_new_String(java.Concat(jlit_62, java.StrOfInt(int32(dimensionValue))))))
 }
 func Geom_Dimension_toDimensionValue(dimensionSymbol uint16) int32 {
 	{
@@ -88,5 +88,5 @@ func Geom_Dimension_toDimensionValue(dimensionSymbol uint16) int32 {
 			return int32(2)
 		}
 	}
-	panic(java.Ref(java.IllegalArgumentException_new_String(java.Concat(jlit_55, java.StrOfChar(dimensionSymbol)))))
+	panic(java.Ref(java.IllegalArgumentException_new_String(java.Concat(jlit_63, java.StrOfChar(dimensionSymbol)))))
 }

@@ -84,7 +84,7 @@ func (this *AlgorithmDistance_DiscreteFrechetDistanceDiagonalTest) checkDiagonal
 }
 func TestAlgorithmDistance_DiscreteFrechetDistanceDiagonalTest_test1x1(t *testing.T) {
 	junit.Run(t, func() {
-		tc := AlgorithmDistance_DiscreteFrechetDistanceDiagonalTest_new(jlit_846)
+		tc := AlgorithmDistance_DiscreteFrechetDistanceDiagonalTest_new(jlit_1010)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.Test1x1()
@@ -92,7 +92,7 @@ func TestAlgorithmDistance_DiscreteFrechetDistanceDiagonalTest_test1x1(t *testin
 }
 func TestAlgorithmDistance_DiscreteFrechetDistanceDiagonalTest_test2x2(t *testing.T) {
 	junit.Run(t, func() {
-		tc := AlgorithmDistance_DiscreteFrechetDistanceDiagonalTest_new(jlit_847)
+		tc := AlgorithmDistance_DiscreteFrechetDistanceDiagonalTest_new(jlit_1011)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.Test2x2()
@@ -100,7 +100,7 @@ func TestAlgorithmDistance_DiscreteFrechetDistanceDiagonalTest_test2x2(t *testin
 }
 func TestAlgorithmDistance_DiscreteFrechetDistanceDiagonalTest_test2x6(t *testing.T) {
 	junit.Run(t, func() {
-		tc := AlgorithmDistance_DiscreteFrechetDistanceDiagonalTest_new(jlit_848)
+		tc := AlgorithmDistance_DiscreteFrechetDistanceDiagonalTest_new(jlit_1012)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.Test2x6()
@@ -108,7 +108,7 @@ func TestAlgorithmDistance_DiscreteFrechetDistanceDiagonalTest_test2x6(t *testin
 }
 func TestAlgorithmDistance_DiscreteFrechetDistanceDiagonalTest_test3x3(t *testing.T) {
 	junit.Run(t, func() {
-		tc := AlgorithmDistance_DiscreteFrechetDistanceDiagonalTest_new(jlit_849)
+		tc := AlgorithmDistance_DiscreteFrechetDistanceDiagonalTest_new(jlit_1013)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.Test3x3()
@@ -116,7 +116,7 @@ func TestAlgorithmDistance_DiscreteFrechetDistanceDiagonalTest_test3x3(t *testin
 }
 func TestAlgorithmDistance_DiscreteFrechetDistanceDiagonalTest_test3x4(t *testing.T) {
 	junit.Run(t, func() {
-		tc := AlgorithmDistance_DiscreteFrechetDistanceDiagonalTest_new(jlit_850)
+		tc := AlgorithmDistance_DiscreteFrechetDistanceDiagonalTest_new(jlit_1014)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.Test3x4()
@@ -124,7 +124,7 @@ func TestAlgorithmDistance_DiscreteFrechetDistanceDiagonalTest_test3x4(t *testin
 }
 func TestAlgorithmDistance_DiscreteFrechetDistanceDiagonalTest_test3x5(t *testing.T) {
 	junit.Run(t, func() {
-		tc := AlgorithmDistance_DiscreteFrechetDistanceDiagonalTest_new(jlit_851)
+		tc := AlgorithmDistance_DiscreteFrechetDistanceDiagonalTest_new(jlit_1015)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.Test3x5()
@@ -132,7 +132,7 @@ func TestAlgorithmDistance_DiscreteFrechetDistanceDiagonalTest_test3x5(t *testin
 }
 func TestAlgorithmDistance_DiscreteFrechetDistanceDiagonalTest_test3x6(t *testing.T) {
 	junit.Run(t, func() {
-		tc := AlgorithmDistance_DiscreteFrechetDistanceDiagonalTest_new(jlit_852)
+		tc := AlgorithmDistance_DiscreteFrechetDistanceDiagonalTest_new(jlit_1016)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.Test3x6()
@@ -140,7 +140,7 @@ func TestAlgorithmDistance_DiscreteFrechetDistanceDiagonalTest_test3x6(t *testin
 }
 func TestAlgorithmDistance_DiscreteFrechetDistanceDiagonalTest_test6x2(t *testing.T) {
 	junit.Run(t, func() {
-		tc := AlgorithmDistance_DiscreteFrechetDistanceDiagonalTest_new(jlit_853)
+		tc := AlgorithmDistance_DiscreteFrechetDistanceDiagonalTest_new(jlit_1017)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.Test6x2()

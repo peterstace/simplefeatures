@@ -222,7 +222,7 @@ func (this *TriangulatePolygon_PolygonHoleJoiner) findJoinableVertex_Coordinate(
 	for this.intersectsBoundary_Coordinate_Coordinate(holeJoinCoord, candidate) {
 		candidate = Geom_Coordinate_fromAny(this.joinedPts.Lower_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(candidate)))))
 		if candidate == nil {
-			panic(java.Ref(java.IllegalStateException_new_String(jlit_413)))
+			panic(java.Ref(java.IllegalStateException_new_String(jlit_423)))
 		}
 	}
 	return candidate
@@ -238,7 +238,7 @@ func (this *TriangulatePolygon_PolygonHoleJoiner) findJoinIndex_Coordinate_Coord
 			}
 		}
 	}
-	panic(java.Ref(java.IllegalStateException_new_String(jlit_414)))
+	panic(java.Ref(java.IllegalStateException_new_String(jlit_424)))
 }
 func (this *TriangulatePolygon_PolygonHoleJoiner) isLineInterior_List_int_Coordinate(ring java.List, ringIndex int32, linePt *Geom_Coordinate) bool {
 	var nodePt *Geom_Coordinate = Geom_Coordinate_fromAny(ring.Get_int(ringIndex))

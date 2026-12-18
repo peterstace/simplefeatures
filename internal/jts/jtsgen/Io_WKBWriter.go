@@ -107,7 +107,7 @@ func (this *Io_WKBWriter) Io_WKBWriter_init_int_int_boolean(outputDimension int3
 	this.byteOrder = byteOrder
 	this.includeSRID = includeSRID
 	if (outputDimension < int32(2)) || (outputDimension > int32(4)) {
-		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_187)))
+		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_200)))
 	}
 	this.outputOrdinates = java.EnumSet_of_Enum_Enum((*java.Enum)(unsafe.Pointer(Io_Ordinate_X)), (*java.Enum)(unsafe.Pointer(Io_Ordinate_Y)))
 	if outputDimension > int32(2) {
@@ -134,7 +134,7 @@ func Io_WKBWriter_toHex(bytes []int8) *java.String {
 }
 func Io_WKBWriter_toHexDigit(n int32) uint16 {
 	if (n < int32(0)) || (n > int32(15)) {
-		panic(java.Ref(java.IllegalArgumentException_new_String(java.Concat(jlit_188, java.StrOfInt(int32(n))))))
+		panic(java.Ref(java.IllegalArgumentException_new_String(java.Concat(jlit_201, java.StrOfInt(int32(n))))))
 	}
 	if n <= int32(9) {
 		return uint16((int32(uint16(48)) + n))
@@ -178,7 +178,7 @@ func (this *Io_WKBWriter) Write_Geometry(geom *Geom_Geometry) []int8 {
 		if java.IOException_isInstance(jex) {
 			var ex *java.IOException = java.IOException_fromAny(jex)
 			{
-				panic(java.Ref(java.RuntimeException_new_String(java.Concat(jlit_189, ex.GetMessage()))))
+				panic(java.Ref(java.RuntimeException_new_String(java.Concat(jlit_202, ex.GetMessage()))))
 			}
 			return 0, true
 		}
@@ -187,28 +187,34 @@ func (this *Io_WKBWriter) Write_Geometry(geom *Geom_Geometry) []int8 {
 	return this.byteArrayOS.ToByteArray()
 }
 func (this *Io_WKBWriter) Write_Geometry_OutStream(geom *Geom_Geometry, os Io_OutStream) {
+	var actualOutputOrdinates *java.EnumSet = this.outputOrdinates
+	if !geom.IsEmpty() {
+		var cof *Io_CheckOrdinatesFilter = Io_CheckOrdinatesFilter_new(this.outputOrdinates)
+		geom.Apply_CoordinateSequenceFilter(java.AnyTo[Geom_CoordinateSequenceFilter](java.Ref(cof)))
+		actualOutputOrdinates = cof.GetOutputOrdinates()
+	}
 	if Geom_Point_isKind((*Geom_Geometry)(unsafe.Pointer(geom))) {
-		this.writePoint_Point_OutStream(Geom_Point_downcast((*Geom_Geometry)(unsafe.Pointer(geom))), os)
+		this.writePoint_Point_EnumSet_OutStream(Geom_Point_downcast((*Geom_Geometry)(unsafe.Pointer(geom))), actualOutputOrdinates, os)
 	} else {
 		if Geom_LineString_isKind((*Geom_Geometry)(unsafe.Pointer(geom))) {
-			this.writeLineString_LineString_OutStream(Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(geom))), os)
+			this.writeLineString_LineString_EnumSet_OutStream(Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(geom))), actualOutputOrdinates, os)
 		} else {
 			if Geom_Polygon_isKind((*Geom_Geometry)(unsafe.Pointer(geom))) {
-				this.writePolygon_Polygon_OutStream(Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(geom))), os)
+				this.writePolygon_Polygon_EnumSet_OutStream(Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(geom))), actualOutputOrdinates, os)
 			} else {
 				if Geom_MultiPoint_isKind((*Geom_Geometry)(unsafe.Pointer(geom))) {
-					this.writeGeometryCollection_int_GeometryCollection_OutStream(int32(4), (*Geom_GeometryCollection)(unsafe.Pointer(Geom_MultiPoint_downcast((*Geom_Geometry)(unsafe.Pointer(geom))))), os)
+					this.writeGeometryCollection_int_GeometryCollection_EnumSet_OutStream(int32(4), (*Geom_GeometryCollection)(unsafe.Pointer(Geom_MultiPoint_downcast((*Geom_Geometry)(unsafe.Pointer(geom))))), actualOutputOrdinates, os)
 				} else {
 					if Geom_MultiLineString_isKind((*Geom_Geometry)(unsafe.Pointer(geom))) {
-						this.writeGeometryCollection_int_GeometryCollection_OutStream(int32(5), (*Geom_GeometryCollection)(unsafe.Pointer(Geom_MultiLineString_downcast((*Geom_Geometry)(unsafe.Pointer(geom))))), os)
+						this.writeGeometryCollection_int_GeometryCollection_EnumSet_OutStream(int32(5), (*Geom_GeometryCollection)(unsafe.Pointer(Geom_MultiLineString_downcast((*Geom_Geometry)(unsafe.Pointer(geom))))), actualOutputOrdinates, os)
 					} else {
 						if Geom_MultiPolygon_isKind((*Geom_Geometry)(unsafe.Pointer(geom))) {
-							this.writeGeometryCollection_int_GeometryCollection_OutStream(int32(6), (*Geom_GeometryCollection)(unsafe.Pointer(Geom_MultiPolygon_downcast((*Geom_Geometry)(unsafe.Pointer(geom))))), os)
+							this.writeGeometryCollection_int_GeometryCollection_EnumSet_OutStream(int32(6), (*Geom_GeometryCollection)(unsafe.Pointer(Geom_MultiPolygon_downcast((*Geom_Geometry)(unsafe.Pointer(geom))))), actualOutputOrdinates, os)
 						} else {
 							if Geom_GeometryCollection_isKind((*Geom_Geometry)(unsafe.Pointer(geom))) {
-								this.writeGeometryCollection_int_GeometryCollection_OutStream(int32(7), Geom_GeometryCollection_downcast((*Geom_Geometry)(unsafe.Pointer(geom))), os)
+								this.writeGeometryCollection_int_GeometryCollection_EnumSet_OutStream(int32(7), Geom_GeometryCollection_downcast((*Geom_Geometry)(unsafe.Pointer(geom))), actualOutputOrdinates, os)
 							} else {
-								Util_Assert_shouldNeverReachHere_String(jlit_190)
+								Util_Assert_shouldNeverReachHere_String(jlit_203)
 							}
 						}
 					}
@@ -217,39 +223,39 @@ func (this *Io_WKBWriter) Write_Geometry_OutStream(geom *Geom_Geometry, os Io_Ou
 		}
 	}
 }
-func (this *Io_WKBWriter) writePoint_Point_OutStream(pt *Geom_Point, os Io_OutStream) {
+func (this *Io_WKBWriter) writePoint_Point_EnumSet_OutStream(pt *Geom_Point, outputOrdinates *java.EnumSet, os Io_OutStream) {
 	this.writeByteOrder_OutStream(os)
-	this.writeGeometryType_int_Geometry_OutStream(int32(1), (*Geom_Geometry)(unsafe.Pointer(pt)), os)
+	this.writeGeometryType_int_EnumSet_Geometry_OutStream(int32(1), outputOrdinates, (*Geom_Geometry)(unsafe.Pointer(pt)), os)
 	if pt.GetCoordinateSequence().Size() == int32(0) {
-		this.writeNaNs_int_OutStream(this.outputDimension, os)
+		this.writeNaNs_EnumSet_OutStream(outputOrdinates, os)
 	} else {
-		this.writeCoordinateSequence_CoordinateSequence_boolean_OutStream(pt.GetCoordinateSequence(), false, os)
+		this.writeCoordinateSequence_CoordinateSequence_EnumSet_boolean_OutStream(pt.GetCoordinateSequence(), outputOrdinates, false, os)
 	}
 }
-func (this *Io_WKBWriter) writeLineString_LineString_OutStream(line *Geom_LineString, os Io_OutStream) {
+func (this *Io_WKBWriter) writeLineString_LineString_EnumSet_OutStream(line *Geom_LineString, outputOrdinates *java.EnumSet, os Io_OutStream) {
 	this.writeByteOrder_OutStream(os)
-	this.writeGeometryType_int_Geometry_OutStream(int32(2), (*Geom_Geometry)(unsafe.Pointer(line)), os)
-	this.writeCoordinateSequence_CoordinateSequence_boolean_OutStream(line.GetCoordinateSequence(), true, os)
+	this.writeGeometryType_int_EnumSet_Geometry_OutStream(int32(2), outputOrdinates, (*Geom_Geometry)(unsafe.Pointer(line)), os)
+	this.writeCoordinateSequence_CoordinateSequence_EnumSet_boolean_OutStream(line.GetCoordinateSequence(), outputOrdinates, true, os)
 }
-func (this *Io_WKBWriter) writePolygon_Polygon_OutStream(poly *Geom_Polygon, os Io_OutStream) {
+func (this *Io_WKBWriter) writePolygon_Polygon_EnumSet_OutStream(poly *Geom_Polygon, outputOrdinates *java.EnumSet, os Io_OutStream) {
 	this.writeByteOrder_OutStream(os)
-	this.writeGeometryType_int_Geometry_OutStream(int32(3), (*Geom_Geometry)(unsafe.Pointer(poly)), os)
+	this.writeGeometryType_int_EnumSet_Geometry_OutStream(int32(3), outputOrdinates, (*Geom_Geometry)(unsafe.Pointer(poly)), os)
 	if poly.IsEmpty_impl() {
 		this.writeInt_int_OutStream(int32(0), os)
 		return
 	}
 	this.writeInt_int_OutStream((poly.GetNumInteriorRing() + int32(1)), os)
-	this.writeCoordinateSequence_CoordinateSequence_boolean_OutStream(poly.GetExteriorRing().GetCoordinateSequence(), true, os)
+	this.writeCoordinateSequence_CoordinateSequence_EnumSet_boolean_OutStream(poly.GetExteriorRing().GetCoordinateSequence(), outputOrdinates, true, os)
 	{
 		var i int32 = int32(0)
 		for ; i < poly.GetNumInteriorRing(); i++ {
-			this.writeCoordinateSequence_CoordinateSequence_boolean_OutStream(poly.GetInteriorRingN_int(i).GetCoordinateSequence(), true, os)
+			this.writeCoordinateSequence_CoordinateSequence_EnumSet_boolean_OutStream(poly.GetInteriorRingN_int(i).GetCoordinateSequence(), outputOrdinates, true, os)
 		}
 	}
 }
-func (this *Io_WKBWriter) writeGeometryCollection_int_GeometryCollection_OutStream(geometryType int32, gc *Geom_GeometryCollection, os Io_OutStream) {
+func (this *Io_WKBWriter) writeGeometryCollection_int_GeometryCollection_EnumSet_OutStream(geometryType int32, gc *Geom_GeometryCollection, outputOrdinates *java.EnumSet, os Io_OutStream) {
 	this.writeByteOrder_OutStream(os)
-	this.writeGeometryType_int_Geometry_OutStream(geometryType, (*Geom_Geometry)(unsafe.Pointer(gc)), os)
+	this.writeGeometryType_int_EnumSet_Geometry_OutStream(geometryType, outputOrdinates, (*Geom_Geometry)(unsafe.Pointer(gc)), os)
 	this.writeInt_int_OutStream(gc.GetNumGeometries_impl(), os)
 	var originalIncludeSRID bool = this.includeSRID
 	this.includeSRID = false
@@ -269,12 +275,12 @@ func (this *Io_WKBWriter) writeByteOrder_OutStream(os Io_OutStream) {
 	}
 	os.Write_byteArr_int(this.buf, int32(1))
 }
-func (this *Io_WKBWriter) writeGeometryType_int_Geometry_OutStream(geometryType int32, g *Geom_Geometry, os Io_OutStream) {
+func (this *Io_WKBWriter) writeGeometryType_int_EnumSet_Geometry_OutStream(geometryType int32, outputOrdinates *java.EnumSet, g *Geom_Geometry, os Io_OutStream) {
 	var ordinals int32 = int32(0)
-	if this.outputOrdinates.Contains_Object(java.Ref(Io_Ordinate_Z)) {
+	if outputOrdinates.Contains_Object(java.Ref(Io_Ordinate_Z)) {
 		ordinals = (ordinals | int32(-2147483648))
 	}
-	if this.outputOrdinates.Contains_Object(java.Ref(Io_Ordinate_M)) {
+	if outputOrdinates.Contains_Object(java.Ref(Io_Ordinate_M)) {
 		ordinals = (ordinals | int32(1073741824))
 	}
 	var flag3D int32 = func() int32 {
@@ -299,37 +305,40 @@ func (this *Io_WKBWriter) writeInt_int_OutStream(intValue int32, os Io_OutStream
 	Io_ByteOrderValues_putInt(intValue, this.buf, this.byteOrder)
 	os.Write_byteArr_int(this.buf, int32(4))
 }
-func (this *Io_WKBWriter) writeCoordinateSequence_CoordinateSequence_boolean_OutStream(seq Geom_CoordinateSequence, writeSize bool, os Io_OutStream) {
+func (this *Io_WKBWriter) writeCoordinateSequence_CoordinateSequence_EnumSet_boolean_OutStream(seq Geom_CoordinateSequence, outputOrdinates *java.EnumSet, writeSize bool, os Io_OutStream) {
 	if writeSize {
 		this.writeInt_int_OutStream(seq.Size(), os)
 	}
+	var hasZ bool = outputOrdinates.Contains_Object(java.Ref(Io_Ordinate_Z))
+	var hasM bool = outputOrdinates.Contains_Object(java.Ref(Io_Ordinate_M))
 	{
 		var i int32 = int32(0)
 		for ; i < seq.Size(); i++ {
-			this.writeCoordinate_CoordinateSequence_int_OutStream(seq, i, os)
+			this.writeCoordinate_CoordinateSequence_boolean_boolean_int_OutStream(seq, hasZ, hasM, i, os)
 		}
 	}
 }
-func (this *Io_WKBWriter) writeCoordinate_CoordinateSequence_int_OutStream(seq Geom_CoordinateSequence, index int32, os Io_OutStream) {
+func (this *Io_WKBWriter) writeCoordinate_CoordinateSequence_boolean_boolean_int_OutStream(seq Geom_CoordinateSequence, hasZ bool, hasM bool, index int32, os Io_OutStream) {
 	Io_ByteOrderValues_putDouble(seq.GetX_int(index), this.buf, this.byteOrder)
 	os.Write_byteArr_int(this.buf, int32(8))
 	Io_ByteOrderValues_putDouble(seq.GetY_int(index), this.buf, this.byteOrder)
 	os.Write_byteArr_int(this.buf, int32(8))
-	if this.outputDimension >= int32(3) {
-		var ordVal float64 = seq.GetOrdinate_int_int(index, int32(2))
+	if hasZ {
+		var ordVal float64 = seq.GetZ_int(index)
 		Io_ByteOrderValues_putDouble(ordVal, this.buf, this.byteOrder)
 		os.Write_byteArr_int(this.buf, int32(8))
 	}
-	if this.outputDimension == int32(4) {
-		var ordVal float64 = seq.GetOrdinate_int_int(index, int32(3))
+	if hasM {
+		var ordVal float64 = seq.GetM_int(index)
 		Io_ByteOrderValues_putDouble(ordVal, this.buf, this.byteOrder)
 		os.Write_byteArr_int(this.buf, int32(8))
 	}
 }
-func (this *Io_WKBWriter) writeNaNs_int_OutStream(numNaNs int32, os Io_OutStream) {
+func (this *Io_WKBWriter) writeNaNs_EnumSet_OutStream(outputOrdinates *java.EnumSet, os Io_OutStream) {
+	var dims int32 = outputOrdinates.Size()
 	{
 		var i int32 = int32(0)
-		for ; i < numNaNs; i++ {
+		for ; i < dims; i++ {
 			Io_ByteOrderValues_putDouble(math.Float64frombits(0x7ff8000000000000), this.buf, this.byteOrder)
 			os.Write_byteArr_int(this.buf, int32(8))
 		}

@@ -60,7 +60,7 @@ func (this *Noding_SegmentNodeList) Add_Coordinate_int(intPt *Geom_Coordinate, s
 	var eiNew *Noding_SegmentNode = Noding_SegmentNode_new(this.edge, intPt, segmentIndex, this.edge.GetSegmentOctant_int(segmentIndex))
 	var ei *Noding_SegmentNode = Noding_SegmentNode_fromAny(this.nodeMap.Get_Object(java.Ref(eiNew)))
 	if ei != nil {
-		Util_Assert_isTrue_boolean_String(ei.coord.Equals2D_Coordinate(intPt), jlit_257)
+		Util_Assert_isTrue_boolean_String(ei.coord.Equals2D_Coordinate(intPt), jlit_270)
 		return ei
 	}
 	this.nodeMap.Put_Object_Object(java.Ref(eiNew), java.Ref(eiNew))
@@ -144,13 +144,13 @@ func (this *Noding_SegmentNodeList) checkSplitEdgesCorrectness_List(splitEdges j
 	var split0 Noding_SegmentString = java.AnyTo[Noding_SegmentString](splitEdges.Get_int(int32(0)))
 	var pt0 *Geom_Coordinate = split0.GetCoordinate_int(int32(0))
 	if !pt0.Equals2D_Coordinate(edgePts[int32(0)]) {
-		panic(java.Ref(java.RuntimeException_new_String(java.Concat(jlit_258, java.StrOfObject(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(pt0))))))))
+		panic(java.Ref(java.RuntimeException_new_String(java.Concat(jlit_271, java.StrOfObject(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(pt0))))))))
 	}
 	var splitn Noding_SegmentString = java.AnyTo[Noding_SegmentString](splitEdges.Get_int((splitEdges.Size() - int32(1))))
 	var splitnPts []*Geom_Coordinate = splitn.GetCoordinates()
 	var ptn *Geom_Coordinate = splitnPts[(int32(len(splitnPts)) - int32(1))]
 	if !ptn.Equals2D_Coordinate(edgePts[(int32(len(edgePts)) - int32(1))]) {
-		panic(java.Ref(java.RuntimeException_new_String(java.Concat(jlit_259, java.StrOfObject(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(ptn))))))))
+		panic(java.Ref(java.RuntimeException_new_String(java.Concat(jlit_272, java.StrOfObject(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(ptn))))))))
 	}
 }
 func (this *Noding_SegmentNodeList) createSplitEdge_SegmentNode_SegmentNode(ei0 *Noding_SegmentNode, ei1 *Noding_SegmentNode) Noding_SegmentString {
@@ -198,7 +198,7 @@ func (this *Noding_SegmentNodeList) addEdgeCoordinates_SegmentNode_SegmentNode_C
 	coordList.Add_CoordinateArr_boolean(pts, false)
 }
 func (this *Noding_SegmentNodeList) Print_PrintStream(out *java.PrintStream) {
-	out.Println_String(jlit_145)
+	out.Println_String(jlit_154)
 	{
 		var it java.Iterator = this.Iterator()
 		for it.HasNext() {

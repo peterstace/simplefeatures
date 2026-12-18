@@ -49,10 +49,10 @@ func (this *Geom_BidirectionalComparatorTest) Geom_BidirectionalComparatorTest_i
 	this.TestCase.TestCase_init_String(name)
 }
 func (this *Geom_BidirectionalComparatorTest) TestLineString1() {
-	junit.TestCase_assertTrue_boolean((int32(0) == this.CompareBiDir_String_String(jlit_1325, jlit_1326)))
+	junit.TestCase_assertTrue_boolean((int32(0) == this.CompareBiDir_String_String(jlit_1567, jlit_1568)))
 }
 func (this *Geom_BidirectionalComparatorTest) TestLineString2() {
-	junit.TestCase_assertTrue_boolean((int32(0) == this.CompareBiDir_String_String(jlit_1327, jlit_1328)))
+	junit.TestCase_assertTrue_boolean((int32(0) == this.CompareBiDir_String_String(jlit_1569, jlit_1570)))
 }
 func (this *Geom_BidirectionalComparatorTest) CompareBiDir_String_String(wkt0 *java.String, wkt1 *java.String) int32 {
 	var g0 *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.rdr.Read_String(wkt0))))
@@ -64,7 +64,7 @@ func (this *Geom_BidirectionalComparatorTest) CompareBiDir_String_String(wkt0 *j
 }
 func TestGeom_BidirectionalComparatorTest_testLineString1(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_BidirectionalComparatorTest_new(jlit_1329)
+		tc := Geom_BidirectionalComparatorTest_new(jlit_1571)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestLineString1()
@@ -72,7 +72,7 @@ func TestGeom_BidirectionalComparatorTest_testLineString1(t *testing.T) {
 }
 func TestGeom_BidirectionalComparatorTest_testLineString2(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_BidirectionalComparatorTest_new(jlit_1330)
+		tc := Geom_BidirectionalComparatorTest_new(jlit_1572)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestLineString2()

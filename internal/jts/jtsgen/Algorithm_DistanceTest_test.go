@@ -40,20 +40,20 @@ func Algorithm_DistanceTest_isInstance(o any) bool {
 	return ok
 }
 func Algorithm_DistanceTest_isKind(p *Testjts_GeometryTestCase) bool {
-	return p != nil && p.jkind_ >= 199 && p.jkind_ <= 199
+	return p != nil && p.jkind_ >= 206 && p.jkind_ <= 206
 }
 func Algorithm_DistanceTest_downcast(p *Testjts_GeometryTestCase) *Algorithm_DistanceTest {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 199 || p.jkind_ > 199 {
+	if p.jkind_ < 206 || p.jkind_ > 206 {
 		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.algorithm.DistanceTest"))
 	}
 	return (*Algorithm_DistanceTest)(unsafe.Pointer(p))
 }
 func Algorithm_DistanceTest_new(name *java.String) *Algorithm_DistanceTest {
 	this := &Algorithm_DistanceTest{}
-	this.jkind_ = 199
+	this.jkind_ = 206
 	this.JSetSelf(this)
 	this.Algorithm_DistanceTest_init(name)
 	return this
@@ -75,7 +75,7 @@ func (this *Algorithm_DistanceTest) TestDistanceLineLineDisjointCollinear() {
 }
 func TestAlgorithm_DistanceTest_testDistanceLineLineDisjointCollinear(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_DistanceTest_new(jlit_506)
+		tc := Algorithm_DistanceTest_new(jlit_520)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestDistanceLineLineDisjointCollinear()
@@ -83,7 +83,7 @@ func TestAlgorithm_DistanceTest_testDistanceLineLineDisjointCollinear(t *testing
 }
 func TestAlgorithm_DistanceTest_testDistancePointLine(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_DistanceTest_new(jlit_507)
+		tc := Algorithm_DistanceTest_new(jlit_521)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestDistancePointLine()
@@ -91,7 +91,7 @@ func TestAlgorithm_DistanceTest_testDistancePointLine(t *testing.T) {
 }
 func TestAlgorithm_DistanceTest_testDistancePointLinePerpendicular(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_DistanceTest_new(jlit_508)
+		tc := Algorithm_DistanceTest_new(jlit_522)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestDistancePointLinePerpendicular()

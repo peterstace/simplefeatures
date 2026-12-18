@@ -71,7 +71,7 @@ func (this *GeomImpl_PackedCoordinateSequenceFloatTest) Test4dCoordinateSequence
 }
 func TestGeomImpl_PackedCoordinateSequenceFloatTest_test2DZOrdinate(t *testing.T) {
 	junit.Run(t, func() {
-		tc := GeomImpl_PackedCoordinateSequenceFloatTest_new(jlit_1761)
+		tc := GeomImpl_PackedCoordinateSequenceFloatTest_new(jlit_2041)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.Test2DZOrdinate()
@@ -79,7 +79,7 @@ func TestGeomImpl_PackedCoordinateSequenceFloatTest_test2DZOrdinate(t *testing.T
 }
 func TestGeomImpl_PackedCoordinateSequenceFloatTest_test4dCoordinateSequence(t *testing.T) {
 	junit.Run(t, func() {
-		tc := GeomImpl_PackedCoordinateSequenceFloatTest_new(jlit_1771)
+		tc := GeomImpl_PackedCoordinateSequenceFloatTest_new(jlit_2051)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.Test4dCoordinateSequence()
@@ -87,7 +87,7 @@ func TestGeomImpl_PackedCoordinateSequenceFloatTest_test4dCoordinateSequence(t *
 }
 func TestGeomImpl_PackedCoordinateSequenceFloatTest_testCreateByInit(t *testing.T) {
 	junit.Run(t, func() {
-		tc := GeomImpl_PackedCoordinateSequenceFloatTest_new(jlit_1762)
+		tc := GeomImpl_PackedCoordinateSequenceFloatTest_new(jlit_2042)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestCreateByInit()
@@ -95,7 +95,7 @@ func TestGeomImpl_PackedCoordinateSequenceFloatTest_testCreateByInit(t *testing.
 }
 func TestGeomImpl_PackedCoordinateSequenceFloatTest_testCreateByInitAndCopy(t *testing.T) {
 	junit.Run(t, func() {
-		tc := GeomImpl_PackedCoordinateSequenceFloatTest_new(jlit_1763)
+		tc := GeomImpl_PackedCoordinateSequenceFloatTest_new(jlit_2043)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestCreateByInitAndCopy()
@@ -103,7 +103,7 @@ func TestGeomImpl_PackedCoordinateSequenceFloatTest_testCreateByInitAndCopy(t *t
 }
 func TestGeomImpl_PackedCoordinateSequenceFloatTest_testCreateBySizeAndModify(t *testing.T) {
 	junit.Run(t, func() {
-		tc := GeomImpl_PackedCoordinateSequenceFloatTest_new(jlit_1764)
+		tc := GeomImpl_PackedCoordinateSequenceFloatTest_new(jlit_2044)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestCreateBySizeAndModify()
@@ -111,7 +111,7 @@ func TestGeomImpl_PackedCoordinateSequenceFloatTest_testCreateBySizeAndModify(t 
 }
 func TestGeomImpl_PackedCoordinateSequenceFloatTest_testSerializable(t *testing.T) {
 	junit.Run(t, func() {
-		tc := GeomImpl_PackedCoordinateSequenceFloatTest_new(jlit_1768)
+		tc := GeomImpl_PackedCoordinateSequenceFloatTest_new(jlit_2048)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestSerializable()
@@ -119,7 +119,7 @@ func TestGeomImpl_PackedCoordinateSequenceFloatTest_testSerializable(t *testing.
 }
 func TestGeomImpl_PackedCoordinateSequenceFloatTest_testZeroLength(t *testing.T) {
 	junit.Run(t, func() {
-		tc := GeomImpl_PackedCoordinateSequenceFloatTest_new(jlit_1769)
+		tc := GeomImpl_PackedCoordinateSequenceFloatTest_new(jlit_2049)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestZeroLength()

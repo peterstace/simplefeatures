@@ -39,20 +39,20 @@ func Noding_MCIndexNoder_isInstance(o any) bool {
 	return ok
 }
 func Noding_MCIndexNoder_isKind(p *Noding_SinglePassNoder) bool {
-	return p != nil && p.jkind_ >= 140 && p.jkind_ <= 140
+	return p != nil && p.jkind_ >= 144 && p.jkind_ <= 144
 }
 func Noding_MCIndexNoder_downcast(p *Noding_SinglePassNoder) *Noding_MCIndexNoder {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 140 || p.jkind_ > 140 {
+	if p.jkind_ < 144 || p.jkind_ > 144 {
 		panic(java.ClassCastError(Noding_SinglePassNoder_toAny(p), "org.locationtech.jts.noding.MCIndexNoder"))
 	}
 	return (*Noding_MCIndexNoder)(unsafe.Pointer(p))
 }
 func Noding_MCIndexNoder_new() *Noding_MCIndexNoder {
 	this := &Noding_MCIndexNoder{}
-	this.jkind_ = 140
+	this.jkind_ = 144
 	this.Noding_MCIndexNoder_init()
 	return this
 }
@@ -66,7 +66,7 @@ func (this *Noding_MCIndexNoder) Noding_MCIndexNoder_init() {
 }
 func Noding_MCIndexNoder_new_SegmentIntersector(si Noding_SegmentIntersector) *Noding_MCIndexNoder {
 	this := &Noding_MCIndexNoder{}
-	this.jkind_ = 140
+	this.jkind_ = 144
 	this.Noding_MCIndexNoder_init_SegmentIntersector(si)
 	return this
 }
@@ -80,7 +80,7 @@ func (this *Noding_MCIndexNoder) Noding_MCIndexNoder_init_SegmentIntersector(si 
 }
 func Noding_MCIndexNoder_new_SegmentIntersector_double(si Noding_SegmentIntersector, overlapTolerance float64) *Noding_MCIndexNoder {
 	this := &Noding_MCIndexNoder{}
-	this.jkind_ = 140
+	this.jkind_ = 144
 	this.Noding_MCIndexNoder_init_SegmentIntersector_double(si, overlapTolerance)
 	return this
 }
@@ -182,20 +182,20 @@ func Noding_MCIndexNoder_SegmentOverlapAction_isInstance(o any) bool {
 	return ok
 }
 func Noding_MCIndexNoder_SegmentOverlapAction_isKind(p *IndexChain_MonotoneChainOverlapAction) bool {
-	return p != nil && p.jkind_ >= 113 && p.jkind_ <= 113
+	return p != nil && p.jkind_ >= 117 && p.jkind_ <= 117
 }
 func Noding_MCIndexNoder_SegmentOverlapAction_downcast(p *IndexChain_MonotoneChainOverlapAction) *Noding_MCIndexNoder_SegmentOverlapAction {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 113 || p.jkind_ > 113 {
+	if p.jkind_ < 117 || p.jkind_ > 117 {
 		panic(java.ClassCastError(IndexChain_MonotoneChainOverlapAction_toAny(p), "org.locationtech.jts.noding.MCIndexNoder$SegmentOverlapAction"))
 	}
 	return (*Noding_MCIndexNoder_SegmentOverlapAction)(unsafe.Pointer(p))
 }
 func Noding_MCIndexNoder_SegmentOverlapAction_new(si Noding_SegmentIntersector) *Noding_MCIndexNoder_SegmentOverlapAction {
 	this := &Noding_MCIndexNoder_SegmentOverlapAction{}
-	this.jkind_ = 113
+	this.jkind_ = 117
 	this.Noding_MCIndexNoder_SegmentOverlapAction_init(si)
 	return this
 }

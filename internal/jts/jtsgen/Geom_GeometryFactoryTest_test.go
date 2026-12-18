@@ -11,7 +11,7 @@ import (
 
 // org.locationtech.jts.geom.GeometryFactoryTest
 type Geom_GeometryFactoryTest struct {
-	junit.TestCase
+	Testjts_GeometryTestCase
 	precisionModel  *Geom_PrecisionModel
 	geometryFactory *Geom_GeometryFactory
 	reader          *Io_WKTReader
@@ -32,7 +32,9 @@ func Geom_GeometryFactoryTest_fromAny(o any) *Geom_GeometryFactoryTest {
 	if o == nil {
 		return nil
 	}
-	return o.(*Geom_GeometryFactoryTest)
+	return o.(interface {
+		JClass_Geom_GeometryFactoryTest() *Geom_GeometryFactoryTest
+	}).JClass_Geom_GeometryFactoryTest()
 }
 func Geom_GeometryFactoryTest_isInstance(o any) bool {
 	_, ok := o.(interface {
@@ -40,8 +42,21 @@ func Geom_GeometryFactoryTest_isInstance(o any) bool {
 	})
 	return ok
 }
+func Geom_GeometryFactoryTest_isKind(p *Testjts_GeometryTestCase) bool {
+	return p != nil && p.jkind_ >= 237 && p.jkind_ <= 237
+}
+func Geom_GeometryFactoryTest_downcast(p *Testjts_GeometryTestCase) *Geom_GeometryFactoryTest {
+	if p == nil {
+		return nil
+	}
+	if p.jkind_ < 237 || p.jkind_ > 237 {
+		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.geom.GeometryFactoryTest"))
+	}
+	return (*Geom_GeometryFactoryTest)(unsafe.Pointer(p))
+}
 func Geom_GeometryFactoryTest_new(name *java.String) *Geom_GeometryFactoryTest {
 	this := &Geom_GeometryFactoryTest{}
+	this.jkind_ = 237
 	this.JSetSelf(this)
 	this.Geom_GeometryFactoryTest_init(name)
 	return this
@@ -50,17 +65,25 @@ func (this *Geom_GeometryFactoryTest) Geom_GeometryFactoryTest_init(name *java.S
 	this.precisionModel = Geom_PrecisionModel_new()
 	this.geometryFactory = Geom_GeometryFactory_new_PrecisionModel_int(this.precisionModel, int32(0))
 	this.reader = Io_WKTReader_new_GeometryFactory(this.geometryFactory)
-	this.TestCase.TestCase_init_String(name)
+	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *Geom_GeometryFactoryTest) TestCreateGeometry() {
-	this.checkCreateGeometryExact_String(jlit_566)
-	this.checkCreateGeometryExact_String(jlit_1449)
-	this.checkCreateGeometryExact_String(jlit_1038)
-	this.checkCreateGeometryExact_String(jlit_1450)
-	this.checkCreateGeometryExact_String(jlit_1451)
-	this.checkCreateGeometryExact_String(jlit_635)
-	this.checkCreateGeometryExact_String(jlit_1452)
-	this.checkCreateGeometryExact_String(jlit_1453)
+	this.checkCreateGeometryExact_String(jlit_1700)
+	this.checkCreateGeometryExact_String(jlit_1701)
+	this.checkCreateGeometryExact_String(jlit_1702)
+	this.checkCreateGeometryExact_String(jlit_1703)
+	this.checkCreateGeometryExact_String(jlit_670)
+	this.checkCreateGeometryExact_String(jlit_1704)
+	this.checkCreateGeometryExact_String(jlit_1705)
+}
+func (this *Geom_GeometryFactoryTest) TestCreateGeometryEmpty() {
+	this.checkCreateGeometryExact_String(jlit_580)
+	this.checkCreateGeometryExact_String(jlit_896)
+	this.checkCreateGeometryExact_String(jlit_548)
+	this.checkCreateGeometryExact_String(jlit_581)
+	this.checkCreateGeometryExact_String(jlit_1706)
+	this.checkCreateGeometryExact_String(jlit_1052)
+	this.checkCreateGeometryExact_String(jlit_1412)
 }
 func (this *Geom_GeometryFactoryTest) TestCreateEmpty() {
 	this.checkEmpty_Geometry_Class(this.geometryFactory.CreateEmpty_int(int32(0)), java.ClassOf("org.locationtech.jts.geom.Point"))
@@ -79,7 +102,7 @@ func (this *Geom_GeometryFactoryTest) checkEmpty_Geometry_Class(geom *Geom_Geome
 	junit.TestCase_assertTrue_boolean((java.ObjectImpl_GetClass(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(geom)))) == clz))
 }
 func (this *Geom_GeometryFactoryTest) TestDeepCopy() {
-	var g *Geom_Point = Geom_Point_downcast((*Geom_Geometry)(unsafe.Pointer(this.read_String(jlit_1454))))
+	var g *Geom_Point = Geom_Point_downcast((*Geom_Geometry)(unsafe.Pointer(this.Read_String(jlit_1707))))
 	var g2 *Geom_Geometry = this.geometryFactory.CreateGeometry_Geometry((*Geom_Geometry)(unsafe.Pointer(g)))
 	g.GetCoordinateSequence().SetOrdinate_int_int_double(int32(0), int32(0), float64(int32(99)))
 	junit.TestCase_assertTrue_boolean((!g.EqualsExact_Geometry(g2)))
@@ -113,49 +136,55 @@ func (this *Geom_GeometryFactoryTest) TestCopyGeometryWithNonDefaultDimension() 
 	junit.TestCase_assertEquals_int_int(int32(2), g2.GetCoordinateSequence().GetDimension())
 }
 func (this *Geom_GeometryFactoryTest) checkCreateGeometryExact_String(wkt *java.String) {
-	var g *Geom_Geometry = this.read_String(wkt)
+	var g *Geom_Geometry = this.Read_String(wkt)
 	var g2 *Geom_Geometry = this.geometryFactory.CreateGeometry_Geometry(g)
 	junit.TestCase_assertTrue_boolean(g.EqualsExact_Geometry(g2))
-}
-func (this *Geom_GeometryFactoryTest) read_String(wkt *java.String) *Geom_Geometry {
-	return this.reader.Read_String(wkt)
+	junit.TestCase_assertTrue_boolean((unsafe.Pointer(g) != unsafe.Pointer(g2)))
 }
 func TestGeom_GeometryFactoryTest_testCopyGeometryWithNonDefaultDimension(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_GeometryFactoryTest_new(jlit_1455)
-		tc.SetUp()
+		tc := Geom_GeometryFactoryTest_new(jlit_1708)
+		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestCopyGeometryWithNonDefaultDimension()
 	})
 }
 func TestGeom_GeometryFactoryTest_testCreateEmpty(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_GeometryFactoryTest_new(jlit_1456)
-		tc.SetUp()
+		tc := Geom_GeometryFactoryTest_new(jlit_1709)
+		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestCreateEmpty()
 	})
 }
 func TestGeom_GeometryFactoryTest_testCreateGeometry(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_GeometryFactoryTest_new(jlit_1457)
-		tc.SetUp()
+		tc := Geom_GeometryFactoryTest_new(jlit_1710)
+		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestCreateGeometry()
 	})
 }
+func TestGeom_GeometryFactoryTest_testCreateGeometryEmpty(t *testing.T) {
+	junit.Run(t, func() {
+		tc := Geom_GeometryFactoryTest_new(jlit_1711)
+		tc.SetUp_impl()
+		defer tc.TearDown()
+		tc.TestCreateGeometryEmpty()
+	})
+}
 func TestGeom_GeometryFactoryTest_testDeepCopy(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_GeometryFactoryTest_new(jlit_1458)
-		tc.SetUp()
+		tc := Geom_GeometryFactoryTest_new(jlit_1712)
+		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestDeepCopy()
 	})
 }
 func TestGeom_GeometryFactoryTest_testMultiPointCS(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_GeometryFactoryTest_new(jlit_1459)
-		tc.SetUp()
+		tc := Geom_GeometryFactoryTest_new(jlit_1713)
+		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMultiPointCS()
 	})

@@ -83,7 +83,7 @@ func Noding_NodingTestUtil_nodeValidated(geom1 *Geom_Geometry, geom2 *Geom_Geome
 }
 func (this *Noding_NodingTestUtil) CreateNSS_doubleArr(ords []float64) *Noding_NodedSegmentString {
 	if (int32(len(ords)) % int32(2)) != int32(0) {
-		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_2597)))
+		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_2930)))
 	}
 	var pts []*Geom_Coordinate = make([]*Geom_Coordinate, (int32(len(ords)) / int32(2)))
 	{

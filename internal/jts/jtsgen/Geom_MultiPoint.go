@@ -26,13 +26,13 @@ func Geom_MultiPoint_isInstance(o any) bool {
 	return ok
 }
 func Geom_MultiPoint_isKind(p *Geom_Geometry) bool {
-	return p != nil && p.jkind_ >= 66 && p.jkind_ <= 66
+	return p != nil && p.jkind_ >= 67 && p.jkind_ <= 67
 }
 func Geom_MultiPoint_downcast(p *Geom_Geometry) *Geom_MultiPoint {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 66 || p.jkind_ > 66 {
+	if p.jkind_ < 67 || p.jkind_ > 67 {
 		panic(java.ClassCastError(Geom_Geometry_toAny(p), "org.locationtech.jts.geom.MultiPoint"))
 	}
 	return (*Geom_MultiPoint)(unsafe.Pointer(p))
@@ -42,7 +42,7 @@ const Geom_MultiPoint_serialVersionUID int64 = int64(-8048474874175355449)
 
 func Geom_MultiPoint_new_PointArr_PrecisionModel_int(points []*Geom_Point, precisionModel *Geom_PrecisionModel, SRID int32) *Geom_MultiPoint {
 	this := &Geom_MultiPoint{}
-	this.jkind_ = 66
+	this.jkind_ = 67
 	this.Geom_MultiPoint_init_PointArr_PrecisionModel_int(points, precisionModel, SRID)
 	return this
 }
@@ -51,7 +51,7 @@ func (this *Geom_MultiPoint) Geom_MultiPoint_init_PointArr_PrecisionModel_int(po
 }
 func Geom_MultiPoint_new_PointArr_GeometryFactory(points []*Geom_Point, factory *Geom_GeometryFactory) *Geom_MultiPoint {
 	this := &Geom_MultiPoint{}
-	this.jkind_ = 66
+	this.jkind_ = 67
 	this.Geom_MultiPoint_init_PointArr_GeometryFactory(points, factory)
 	return this
 }
@@ -68,7 +68,7 @@ func (this *Geom_MultiPoint) GetBoundaryDimension_impl() int32 {
 	return int32(-1)
 }
 func (this *Geom_MultiPoint) GetGeometryType_impl() *java.String {
-	return jlit_60
+	return jlit_68
 }
 func (this *Geom_MultiPoint) GetBoundary_impl() *Geom_Geometry {
 	return (*Geom_Geometry)(unsafe.Pointer(this.GetFactory().CreateGeometryCollection()))

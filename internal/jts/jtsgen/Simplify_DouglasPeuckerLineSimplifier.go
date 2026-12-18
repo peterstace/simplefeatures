@@ -78,7 +78,7 @@ func (this *Simplify_DouglasPeuckerLineSimplifier) Simplify() []*Geom_Coordinate
 		var i int32 = int32(0)
 		for ; i < int32(len(this.pts)); i++ {
 			if this.usePt[i] {
-				coordList.Add_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(Geom_Coordinate_new_Coordinate(this.pts[i])))))
+				coordList.Add_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(this.pts[i].Copy()))))
 			}
 		}
 	}

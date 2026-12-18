@@ -40,20 +40,20 @@ func OperationOverlayng_OverlayNGRobustTest_isInstance(o any) bool {
 	return ok
 }
 func OperationOverlayng_OverlayNGRobustTest_isKind(p *Testjts_GeometryTestCase) bool {
-	return p != nil && p.jkind_ >= 260 && p.jkind_ <= 260
+	return p != nil && p.jkind_ >= 272 && p.jkind_ <= 272
 }
 func OperationOverlayng_OverlayNGRobustTest_downcast(p *Testjts_GeometryTestCase) *OperationOverlayng_OverlayNGRobustTest {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 260 || p.jkind_ > 260 {
+	if p.jkind_ < 272 || p.jkind_ > 272 {
 		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.overlayng.OverlayNGRobustTest"))
 	}
 	return (*OperationOverlayng_OverlayNGRobustTest)(unsafe.Pointer(p))
 }
 func OperationOverlayng_OverlayNGRobustTest_new(name *java.String) *OperationOverlayng_OverlayNGRobustTest {
 	this := &OperationOverlayng_OverlayNGRobustTest{}
-	this.jkind_ = 260
+	this.jkind_ = 272
 	this.JSetSelf(this)
 	this.OperationOverlayng_OverlayNGRobustTest_init(name)
 	return this
@@ -74,7 +74,7 @@ func OperationOverlayng_OverlayNGRobustTest_checkOverlaySuccess(a *Geom_Geometry
 		if java.Throwable_isInstance(jex) {
 			var ex *java.Throwable = java.Throwable_fromAny(jex)
 			{
-				junit.TestCase_fail_String(java.Concat(jlit_3484, java.StrOfObject(java.Ref(ex))))
+				junit.TestCase_fail_String(java.Concat(jlit_3865, java.StrOfObject(java.Ref(ex))))
 			}
 			return 0, true
 		}
@@ -85,7 +85,7 @@ func OperationOverlayng_OverlayNGRobustTest_checkOverlayFail(a *Geom_Geometry, b
 	java.Try(func() int {
 		{
 			OperationOverlayng_OverlayNGRobust_overlay(a, b, opCode)
-			junit.TestCase_fail_String(jlit_3485)
+			junit.TestCase_fail_String(jlit_3866)
 		}
 		return 0
 	}, func(jex any) (int, bool) {
@@ -100,28 +100,38 @@ func OperationOverlayng_OverlayNGRobustTest_checkOverlayFail(a *Geom_Geometry, b
 	}, nil)
 }
 func (this *OperationOverlayng_OverlayNGRobustTest) TestInvalidGeomUnion() {
-	var a *Geom_Geometry = this.Read_String(jlit_3486)
-	var b *Geom_Geometry = this.Read_String(jlit_1248)
+	var a *Geom_Geometry = this.Read_String(jlit_3867)
+	var b *Geom_Geometry = this.Read_String(jlit_1484)
 	OperationOverlayng_OverlayNGRobustTest_checkOverlayFail(a, b, int32(2))
 }
 func (this *OperationOverlayng_OverlayNGRobustTest) TestSnappingUnion() {
-	var a *Geom_Geometry = this.Read_String(jlit_3487)
-	var b *Geom_Geometry = this.Read_String(jlit_3488)
+	var a *Geom_Geometry = this.Read_String(jlit_3868)
+	var b *Geom_Geometry = this.Read_String(jlit_3869)
 	OperationOverlayng_OverlayNGRobustTest_checkUnionSuccess(a, b)
 }
 func (this *OperationOverlayng_OverlayNGRobustTest) TestSegmentNodeOrderingIntersection() {
-	var a *Geom_Geometry = this.Read_String(jlit_3489)
-	var b *Geom_Geometry = this.Read_String(jlit_3490)
+	var a *Geom_Geometry = this.Read_String(jlit_3870)
+	var b *Geom_Geometry = this.Read_String(jlit_3871)
 	OperationOverlayng_OverlayNGRobustTest_checkOverlaySuccess(a, b, int32(1))
 }
+func (this *OperationOverlayng_OverlayNGRobustTest) TestUnionFixed() {
+	var wkt1 *java.String = jlit_3872
+	_ = wkt1
+	var wkt2 *java.String = jlit_3873
+	_ = wkt2
+	var geom1 *Geom_Geometry = this.Read_String(jlit_3872)
+	var geom2 *Geom_Geometry = this.Read_String(jlit_3873)
+	var pm *Geom_PrecisionModel = Geom_PrecisionModel_new_double(float64(2.0e10))
+	OperationOverlayng_OverlayNG_overlay_Geometry_Geometry_int_PrecisionModel(geom1, geom2, int32(2), pm)
+}
 func (this *OperationOverlayng_OverlayNGRobustTest) TestPolygonsOverlapping() {
-	this.checkUnaryUnion_String_String(jlit_3491, jlit_3492)
+	this.checkUnaryUnion_String_String(jlit_3874, jlit_3875)
 }
 func (this *OperationOverlayng_OverlayNGRobustTest) TestCollection() {
-	this.checkUnaryUnion_StringArr_String([]*java.String{jlit_635, jlit_3493, jlit_3494, jlit_3495}, jlit_3496)
+	this.checkUnaryUnion_StringArr_String([]*java.String{jlit_670, jlit_3876, jlit_3877, jlit_3878}, jlit_3879)
 }
 func (this *OperationOverlayng_OverlayNGRobustTest) TestCollectionEmpty() {
-	this.checkUnaryUnion_StringArr_String(make([]*java.String, int32(0)), jlit_1187)
+	this.checkUnaryUnion_StringArr_String(make([]*java.String, int32(0)), jlit_1412)
 }
 func (this *OperationOverlayng_OverlayNGRobustTest) checkUnaryUnion_String_String(wkt *java.String, wktExpected *java.String) {
 	var geom *Geom_Geometry = this.Read_String(wkt)
@@ -142,7 +152,7 @@ func (this *OperationOverlayng_OverlayNGRobustTest) checkUnaryUnion_StringArr_St
 }
 func TestOperationOverlayng_OverlayNGRobustTest_testCollection(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_OverlayNGRobustTest_new(jlit_2228)
+		tc := OperationOverlayng_OverlayNGRobustTest_new(jlit_2521)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestCollection()
@@ -150,7 +160,7 @@ func TestOperationOverlayng_OverlayNGRobustTest_testCollection(t *testing.T) {
 }
 func TestOperationOverlayng_OverlayNGRobustTest_testCollectionEmpty(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_OverlayNGRobustTest_new(jlit_3497)
+		tc := OperationOverlayng_OverlayNGRobustTest_new(jlit_3880)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestCollectionEmpty()
@@ -158,7 +168,7 @@ func TestOperationOverlayng_OverlayNGRobustTest_testCollectionEmpty(t *testing.T
 }
 func TestOperationOverlayng_OverlayNGRobustTest_testInvalidGeomUnion(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_OverlayNGRobustTest_new(jlit_3498)
+		tc := OperationOverlayng_OverlayNGRobustTest_new(jlit_3881)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestInvalidGeomUnion()
@@ -166,7 +176,7 @@ func TestOperationOverlayng_OverlayNGRobustTest_testInvalidGeomUnion(t *testing.
 }
 func TestOperationOverlayng_OverlayNGRobustTest_testPolygonsOverlapping(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_OverlayNGRobustTest_new(jlit_3126)
+		tc := OperationOverlayng_OverlayNGRobustTest_new(jlit_3510)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonsOverlapping()
@@ -174,7 +184,7 @@ func TestOperationOverlayng_OverlayNGRobustTest_testPolygonsOverlapping(t *testi
 }
 func TestOperationOverlayng_OverlayNGRobustTest_testSegmentNodeOrderingIntersection(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_OverlayNGRobustTest_new(jlit_3499)
+		tc := OperationOverlayng_OverlayNGRobustTest_new(jlit_3882)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestSegmentNodeOrderingIntersection()
@@ -182,9 +192,17 @@ func TestOperationOverlayng_OverlayNGRobustTest_testSegmentNodeOrderingIntersect
 }
 func TestOperationOverlayng_OverlayNGRobustTest_testSnappingUnion(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_OverlayNGRobustTest_new(jlit_3500)
+		tc := OperationOverlayng_OverlayNGRobustTest_new(jlit_3883)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestSnappingUnion()
+	})
+}
+func TestOperationOverlayng_OverlayNGRobustTest_testUnionFixed(t *testing.T) {
+	junit.Run(t, func() {
+		tc := OperationOverlayng_OverlayNGRobustTest_new(jlit_3884)
+		tc.SetUp_impl()
+		defer tc.TearDown()
+		tc.TestUnionFixed()
 	})
 }

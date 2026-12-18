@@ -35,13 +35,13 @@ func Geomgraph_NodeFactory_isInstance(o any) bool {
 	return ok
 }
 func Geomgraph_NodeFactory_isKind(p *Geomgraph_NodeFactory) bool {
-	return p != nil && p.jkind_ >= 104 && p.jkind_ <= 106
+	return p != nil && p.jkind_ >= 107 && p.jkind_ <= 110
 }
 func Geomgraph_NodeFactory_downcast(p *Geomgraph_NodeFactory) *Geomgraph_NodeFactory {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 104 || p.jkind_ > 106 {
+	if p.jkind_ < 107 || p.jkind_ > 110 {
 		panic(java.ClassCastError(Geomgraph_NodeFactory_toAny(p), "org.locationtech.jts.geomgraph.NodeFactory"))
 	}
 	return (*Geomgraph_NodeFactory)(unsafe.Pointer(p))
@@ -52,18 +52,20 @@ func Geomgraph_NodeFactory_toAny(p *Geomgraph_NodeFactory) any {
 		return nil
 	}
 	switch p.jkind_ {
-	case 104:
+	case 107:
 		return (*Geomgraph_NodeFactory)(unsafe.Pointer(p))
-	case 105:
+	case 108:
+		return (*OperationBuffer_BufferNodeFactory)(unsafe.Pointer(p))
+	case 109:
 		return (*OperationOverlay_OverlayNodeFactory)(unsafe.Pointer(p))
-	case 106:
+	case 110:
 		return (*OperationRelate_RelateNodeFactory)(unsafe.Pointer(p))
 	}
 	panic("jts: bad kind")
 }
 func Geomgraph_NodeFactory_new() *Geomgraph_NodeFactory {
 	this := &Geomgraph_NodeFactory{}
-	this.jkind_ = 104
+	this.jkind_ = 107
 	this.Geomgraph_NodeFactory_init()
 	return this
 }
@@ -75,9 +77,11 @@ func (this *Geomgraph_NodeFactory) CreateNode_Coordinate_impl(coord *Geom_Coordi
 }
 func (this *Geomgraph_NodeFactory) CreateNode_Coordinate(a0 *Geom_Coordinate) *Geomgraph_Node {
 	switch this.jkind_ {
-	case 105:
+	case 108:
+		return (*OperationBuffer_BufferNodeFactory)(unsafe.Pointer(this)).CreateNode_Coordinate_impl(a0)
+	case 109:
 		return (*OperationOverlay_OverlayNodeFactory)(unsafe.Pointer(this)).CreateNode_Coordinate_impl(a0)
-	case 106:
+	case 110:
 		return (*OperationRelate_RelateNodeFactory)(unsafe.Pointer(this)).CreateNode_Coordinate_impl(a0)
 	}
 	return this.CreateNode_Coordinate_impl(a0)

@@ -2,8 +2,9 @@
 
 ## Purpose
 
-Package `internal/jts/jtsgen` is a Go translation of JTS core 1.20.0 (the
-`modules/core` Maven module, Java package `org.locationtech.jts`). It excludes
+Package `internal/jts/jtsgen` is a Go translation of JTS core (the
+`modules/core` Maven module, Java package `org.locationtech.jts`) at a commit of
+JTS's master branch, which `tools/setup.sh` names. It excludes
 `org.locationtech.jts.awt` (a Java2D bridge) and the XML-based readers in
 `io.gml2` and `io.kml`. The `geom` package exposes JTS operations to
 simplefeatures users on top of it.
@@ -11,12 +12,14 @@ simplefeatures users on top of it.
 Goals, in priority order:
 
 1. **Correctness.** For every input, the Go code produces the same result as
-   JTS 1.20.0 running on the JVM, bit for bit.
+   JTS at the ported commit running on the JVM, bit for bit.
 2. **Speed.**
 
-Readable or idiomatic Go is not a goal for the translated code. Neither is
-following JTS master between releases: a new JTS release is ported by running
-the translator against it.
+Readable or idiomatic Go is not a goal for the translated code.
+
+The port follows JTS's master branch rather than its releases, so that it has
+fixes that no release has yet. A later commit is ported by naming it in
+`tools/setup.sh` and running the translator against it.
 
 ## Components
 
@@ -40,8 +43,9 @@ effort goes.
 The oracle runs the same operations through JTS on the JVM and through the
 port, and requires identical output.
 
-`tools/setup.sh` puts JTS 1.20.0 sources, compiled JTS classes, and the JUnit
-jars needed to type-check the JTS tests in `tools/.cache` (not checked in).
+`tools/setup.sh` puts the JTS sources at the ported commit, compiled JTS
+classes, and the JUnit jars needed to type-check the JTS tests in `tools/.cache`
+(not checked in).
 
 All Go code builds with Go 1.19, the version `go.mod` declares.
 
@@ -307,9 +311,9 @@ them.
 
 ## Oracle
 
-The oracle compiles JTS 1.20.0 from the release tag with `javac`, since JTS core
-has no dependencies. A long-running driver process (`tools/oracle/Driver.java`)
-runs with:
+The oracle compiles JTS at the ported commit with `javac`, since JTS core
+doesn't have any dependencies. A long-running driver process
+(`tools/oracle/Driver.java`) runs with:
 
 ```
 -Duser.language=en -Duser.country=US

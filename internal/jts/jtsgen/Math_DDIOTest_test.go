@@ -36,19 +36,19 @@ func (this *Math_DDIOTest) Math_DDIOTest_init(name *java.String) {
 	this.TestCase.TestCase_init_String(name)
 }
 func (this *Math_DDIOTest) TestWriteStandardNotation() {
-	this.checkStandardNotation_double_String(float64(1.0), jlit_2510)
-	this.checkStandardNotation_double_String(float64(0.0), jlit_242)
-	this.checkStandardNotation_DD_String(Math_DD_valueOf_double(float64(1.0e12)).Subtract_DD(Math_DD_valueOf_double(float64(int32(1)))), jlit_2511)
-	this.checkStandardNotation_DD_String(Math_DD_valueOf_double(float64(1.0e14)).Subtract_DD(Math_DD_valueOf_double(float64(int32(1)))), jlit_2512)
-	this.checkStandardNotation_DD_String(Math_DD_valueOf_double(float64(1.0e16)).Subtract_DD(Math_DD_valueOf_double(float64(int32(1)))), jlit_2513)
+	this.checkStandardNotation_double_String(float64(1.0), jlit_2843)
+	this.checkStandardNotation_double_String(float64(0.0), jlit_255)
+	this.checkStandardNotation_DD_String(Math_DD_valueOf_double(float64(1.0e12)).Subtract_DD(Math_DD_valueOf_double(float64(int32(1)))), jlit_2844)
+	this.checkStandardNotation_DD_String(Math_DD_valueOf_double(float64(1.0e14)).Subtract_DD(Math_DD_valueOf_double(float64(int32(1)))), jlit_2845)
+	this.checkStandardNotation_DD_String(Math_DD_valueOf_double(float64(1.0e16)).Subtract_DD(Math_DD_valueOf_double(float64(int32(1)))), jlit_2846)
 	var num8Dec *Math_DD = Math_DD_valueOf_double(float64(int32(-379363639))).Divide_DD(Math_DD_valueOf_double(float64(int32(100000000))))
-	this.checkStandardNotation_DD_String(num8Dec, jlit_2514)
-	this.checkStandardNotation_DD_String(Math_DD_new_double_double(float64(-3.79363639), float64(8.039137357367426e-17)), jlit_2515)
-	this.checkStandardNotation_DD_String(Math_DD_valueOf_double(float64(int32(34))).Divide_DD(Math_DD_valueOf_double(float64(int32(1000)))), jlit_2516)
-	this.checkStandardNotation_double_String(float64(1050.0), jlit_2517)
-	this.checkStandardNotation_double_String(float64(0.34), jlit_2518)
-	this.checkStandardNotation_DD_String(Math_DD_valueOf_double(float64(int32(34))).Divide_DD(Math_DD_valueOf_double(float64(int32(100)))), jlit_2519)
-	this.checkStandardNotation_double_String(float64(int32(14)), jlit_2520)
+	this.checkStandardNotation_DD_String(num8Dec, jlit_2847)
+	this.checkStandardNotation_DD_String(Math_DD_new_double_double(float64(-3.79363639), float64(8.039137357367426e-17)), jlit_2848)
+	this.checkStandardNotation_DD_String(Math_DD_valueOf_double(float64(int32(34))).Divide_DD(Math_DD_valueOf_double(float64(int32(1000)))), jlit_2849)
+	this.checkStandardNotation_double_String(float64(1050.0), jlit_2850)
+	this.checkStandardNotation_double_String(float64(0.34), jlit_2851)
+	this.checkStandardNotation_DD_String(Math_DD_valueOf_double(float64(int32(34))).Divide_DD(Math_DD_valueOf_double(float64(int32(100)))), jlit_2852)
+	this.checkStandardNotation_double_String(float64(int32(14)), jlit_2853)
 }
 func (this *Math_DDIOTest) checkStandardNotation_double_String(x float64, expectedStr *java.String) {
 	this.checkStandardNotation_DD_String(Math_DD_valueOf_double(x), expectedStr)
@@ -58,11 +58,11 @@ func (this *Math_DDIOTest) checkStandardNotation_DD_String(x *Math_DD, expectedS
 	junit.TestCase_assertEquals_String_String(expectedStr, xStr)
 }
 func (this *Math_DDIOTest) TestWriteSciNotation() {
-	this.checkSciNotation_double_String(float64(0.0), jlit_230)
-	this.checkSciNotation_double_String(float64(1.05e10), jlit_2521)
-	this.checkSciNotation_double_String(float64(0.34), jlit_2522)
-	this.checkSciNotation_DD_String(Math_DD_valueOf_double(float64(int32(34))).Divide_DD(Math_DD_valueOf_double(float64(int32(100)))), jlit_2523)
-	this.checkSciNotation_double_String(float64(int32(14)), jlit_2524)
+	this.checkSciNotation_double_String(float64(0.0), jlit_243)
+	this.checkSciNotation_double_String(float64(1.05e10), jlit_2854)
+	this.checkSciNotation_double_String(float64(0.34), jlit_2855)
+	this.checkSciNotation_DD_String(Math_DD_valueOf_double(float64(int32(34))).Divide_DD(Math_DD_valueOf_double(float64(int32(100)))), jlit_2856)
+	this.checkSciNotation_double_String(float64(int32(14)), jlit_2857)
 }
 func (this *Math_DDIOTest) checkSciNotation_double_String(x float64, expectedStr *java.String) {
 	this.checkSciNotation_DD_String(Math_DD_valueOf_double(x), expectedStr)
@@ -72,37 +72,37 @@ func (this *Math_DDIOTest) checkSciNotation_DD_String(x *Math_DD, expectedStr *j
 	junit.TestCase_assertEquals_String_String(xStr, expectedStr)
 }
 func (this *Math_DDIOTest) TestParseInt() {
-	this.checkParse_String_double_double(jlit_168, float64(int32(0)), float64(1.0e-32))
-	this.checkParse_String_double_double(jlit_2525, float64(int32(0)), float64(1.0e-32))
-	this.checkParse_String_double_double(jlit_2526, float64(int32(0)), float64(1.0e-32))
-	this.checkParse_String_double_double(jlit_2038, float64(int32(1)), float64(1.0e-32))
-	this.checkParse_String_double_double(jlit_2527, float64(int32(100)), float64(1.0e-32))
-	this.checkParse_String_double_double(jlit_2528, float64(int32(100)), float64(1.0e-32))
-	this.checkParse_String_double_double(jlit_2529, float64(int32(-1)), float64(1.0e-32))
-	this.checkParse_String_double_double(jlit_2530, float64(int32(-1)), float64(1.0e-32))
-	this.checkParse_String_double_double(jlit_2531, float64(int32(-123)), float64(1.0e-32))
-	this.checkParse_String_double_double(jlit_2532, float64(int32(-123)), float64(1.0e-32))
+	this.checkParse_String_double_double(jlit_179, float64(int32(0)), float64(1.0e-32))
+	this.checkParse_String_double_double(jlit_2858, float64(int32(0)), float64(1.0e-32))
+	this.checkParse_String_double_double(jlit_2859, float64(int32(0)), float64(1.0e-32))
+	this.checkParse_String_double_double(jlit_2325, float64(int32(1)), float64(1.0e-32))
+	this.checkParse_String_double_double(jlit_2860, float64(int32(100)), float64(1.0e-32))
+	this.checkParse_String_double_double(jlit_2861, float64(int32(100)), float64(1.0e-32))
+	this.checkParse_String_double_double(jlit_2862, float64(int32(-1)), float64(1.0e-32))
+	this.checkParse_String_double_double(jlit_2863, float64(int32(-1)), float64(1.0e-32))
+	this.checkParse_String_double_double(jlit_2864, float64(int32(-123)), float64(1.0e-32))
+	this.checkParse_String_double_double(jlit_2865, float64(int32(-123)), float64(1.0e-32))
 }
 func (this *Math_DDIOTest) TestParseStandardNotation() {
-	this.checkParse_String_double_double(jlit_2533, float64(int32(1)), float64(1.0e-32))
-	this.checkParse_String_double_double(jlit_2510, float64(int32(1)), float64(1.0e-32))
-	this.checkParse_String_double_double(jlit_2534, float64(int32(1)), float64(1.0e-32))
-	this.checkParse_String_double_double(jlit_2535, float64(int32(1)), float64(1.0e-32))
-	this.checkParse_String_double_double(jlit_2536, float64(int32(-1)), float64(1.0e-32))
-	this.checkParse_String_double_double(jlit_2537, float64(int32(-1)), float64(1.0e-32))
-	this.checkParse_String_double_double(jlit_2538, float64(int32(-1)), float64(1.0e-32))
-	this.checkParse_String_double_double(jlit_2539, float64(int32(-123)), float64(1.0e-32))
-	this.checkParse_String_DD_double(jlit_2540, Math_DD_valueOf_double(float64(int32(14))).Divide_DD(Math_DD_valueOf_double(float64(int32(10)))), float64(1.0e-30))
-	this.checkParse_String_double_double(jlit_2541, float64(39.5), float64(1.0e-30))
-	this.checkParse_String_double_double(jlit_2542, float64(-39.5), float64(1.0e-30))
+	this.checkParse_String_double_double(jlit_2866, float64(int32(1)), float64(1.0e-32))
+	this.checkParse_String_double_double(jlit_2843, float64(int32(1)), float64(1.0e-32))
+	this.checkParse_String_double_double(jlit_2867, float64(int32(1)), float64(1.0e-32))
+	this.checkParse_String_double_double(jlit_2868, float64(int32(1)), float64(1.0e-32))
+	this.checkParse_String_double_double(jlit_2869, float64(int32(-1)), float64(1.0e-32))
+	this.checkParse_String_double_double(jlit_2870, float64(int32(-1)), float64(1.0e-32))
+	this.checkParse_String_double_double(jlit_2871, float64(int32(-1)), float64(1.0e-32))
+	this.checkParse_String_double_double(jlit_2872, float64(int32(-123)), float64(1.0e-32))
+	this.checkParse_String_DD_double(jlit_2873, Math_DD_valueOf_double(float64(int32(14))).Divide_DD(Math_DD_valueOf_double(float64(int32(10)))), float64(1.0e-30))
+	this.checkParse_String_double_double(jlit_2874, float64(39.5), float64(1.0e-30))
+	this.checkParse_String_double_double(jlit_2875, float64(-39.5), float64(1.0e-30))
 }
 func (this *Math_DDIOTest) TestParseSciNotation() {
-	this.checkParse_String_double_double(jlit_2543, float64(1.05e10), float64(1.0e-32))
-	this.checkParse_String_double_double(jlit_2544, float64(1.05e10), float64(1.0e-32))
-	this.checkParse_String_double_double(jlit_2545, float64(1.205e11), float64(1.0e-32))
-	this.checkParse_String_double_double(jlit_2546, float64(-1.05e10), float64(1.0e-32))
-	this.checkParse_String_DD_double(jlit_2547, Math_DD_valueOf_double(float64(105.0)).Divide_DD(Math_DD_valueOf_double(float64(100.0))).Divide_DD(Math_DD_valueOf_double(float64(1.0e10))), float64(1.0e-32))
-	this.checkParse_String_DD_double(jlit_2548, Math_DD_valueOf_double(float64(105.0)).Divide_DD(Math_DD_valueOf_double(float64(100.0))).Divide_DD(Math_DD_valueOf_double(float64(1.0e10))).Negate(), float64(1.0e-32))
+	this.checkParse_String_double_double(jlit_2876, float64(1.05e10), float64(1.0e-32))
+	this.checkParse_String_double_double(jlit_2877, float64(1.05e10), float64(1.0e-32))
+	this.checkParse_String_double_double(jlit_2878, float64(1.205e11), float64(1.0e-32))
+	this.checkParse_String_double_double(jlit_2879, float64(-1.05e10), float64(1.0e-32))
+	this.checkParse_String_DD_double(jlit_2880, Math_DD_valueOf_double(float64(105.0)).Divide_DD(Math_DD_valueOf_double(float64(100.0))).Divide_DD(Math_DD_valueOf_double(float64(1.0e10))), float64(1.0e-32))
+	this.checkParse_String_DD_double(jlit_2881, Math_DD_valueOf_double(float64(105.0)).Divide_DD(Math_DD_valueOf_double(float64(100.0))).Divide_DD(Math_DD_valueOf_double(float64(1.0e10))).Negate(), float64(1.0e-32))
 }
 func (this *Math_DDIOTest) checkParse_String_double_double(str *java.String, expectedVal float64, errBound float64) {
 	this.checkParse_String_DD_double(str, Math_DD_new_double(expectedVal), errBound)
@@ -117,12 +117,12 @@ func (this *Math_DDIOTest) checkParse_String_DD_double(str *java.String, expecte
 		}
 		return java.Math_abs_double((err / xddd))
 	}()
-	junit.TestCase_assertTrue_String_boolean(java.Concat(jlit_2549, str, jlit_2550, xdd.ToString(), jlit_2551, xdd.Dump(), jlit_2552, java.StrOfObject(java.Ref(expectedVal)), jlit_2553, java.StrOfDouble(err), jlit_2554, java.StrOfDouble(relErr)), (relErr <= relErrBound))
+	junit.TestCase_assertTrue_String_boolean(java.Concat(jlit_2882, str, jlit_2883, xdd.ToString(), jlit_2884, xdd.Dump(), jlit_2885, java.StrOfObject(java.Ref(expectedVal)), jlit_2886, java.StrOfDouble(err), jlit_2887, java.StrOfDouble(relErr)), (relErr <= relErrBound))
 }
 func (this *Math_DDIOTest) TestParseError() {
-	this.checkParseError_String(jlit_2555)
-	this.checkParseError_String(jlit_2556)
-	this.checkParseError_String(jlit_2557)
+	this.checkParseError_String(jlit_2888)
+	this.checkParseError_String(jlit_2889)
+	this.checkParseError_String(jlit_2890)
 }
 func (this *Math_DDIOTest) checkParseError_String(str *java.String) {
 	var foundParseError bool = false
@@ -174,7 +174,7 @@ func (this *Math_DDIOTest) TestWriteRepeatedSqr() {
 }
 func (this *Math_DDIOTest) writeRepeatedSqr_DD(xdd *Math_DD) {
 	if xdd.Ge_DD(Math_DD_valueOf_double(float64(int32(1)))) {
-		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_2558)))
+		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_2891)))
 	}
 	var count int32 = int32(0)
 	for xdd.DoubleValue() > float64(1.0e-300) {
@@ -212,7 +212,7 @@ func (this *Math_DDIOTest) writeAndReadSqrt_double(x float64) {
 }
 func TestMath_DDIOTest_testParseError(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Math_DDIOTest_new(jlit_2559)
+		tc := Math_DDIOTest_new(jlit_2892)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestParseError()
@@ -220,7 +220,7 @@ func TestMath_DDIOTest_testParseError(t *testing.T) {
 }
 func TestMath_DDIOTest_testParseInt(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Math_DDIOTest_new(jlit_2560)
+		tc := Math_DDIOTest_new(jlit_2893)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestParseInt()
@@ -228,7 +228,7 @@ func TestMath_DDIOTest_testParseInt(t *testing.T) {
 }
 func TestMath_DDIOTest_testParseSciNotation(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Math_DDIOTest_new(jlit_2561)
+		tc := Math_DDIOTest_new(jlit_2894)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestParseSciNotation()
@@ -236,7 +236,7 @@ func TestMath_DDIOTest_testParseSciNotation(t *testing.T) {
 }
 func TestMath_DDIOTest_testParseStandardNotation(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Math_DDIOTest_new(jlit_2562)
+		tc := Math_DDIOTest_new(jlit_2895)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestParseStandardNotation()
@@ -244,7 +244,7 @@ func TestMath_DDIOTest_testParseStandardNotation(t *testing.T) {
 }
 func TestMath_DDIOTest_testWriteRepeatedSqr(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Math_DDIOTest_new(jlit_2563)
+		tc := Math_DDIOTest_new(jlit_2896)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestWriteRepeatedSqr()
@@ -252,7 +252,7 @@ func TestMath_DDIOTest_testWriteRepeatedSqr(t *testing.T) {
 }
 func TestMath_DDIOTest_testWriteRepeatedSqrt(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Math_DDIOTest_new(jlit_2564)
+		tc := Math_DDIOTest_new(jlit_2897)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestWriteRepeatedSqrt()
@@ -260,7 +260,7 @@ func TestMath_DDIOTest_testWriteRepeatedSqrt(t *testing.T) {
 }
 func TestMath_DDIOTest_testWriteSciNotation(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Math_DDIOTest_new(jlit_2565)
+		tc := Math_DDIOTest_new(jlit_2898)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestWriteSciNotation()
@@ -268,7 +268,7 @@ func TestMath_DDIOTest_testWriteSciNotation(t *testing.T) {
 }
 func TestMath_DDIOTest_testWriteSquaresStress(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Math_DDIOTest_new(jlit_2566)
+		tc := Math_DDIOTest_new(jlit_2899)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestWriteSquaresStress()
@@ -276,7 +276,7 @@ func TestMath_DDIOTest_testWriteSquaresStress(t *testing.T) {
 }
 func TestMath_DDIOTest_testWriteStandardNotation(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Math_DDIOTest_new(jlit_2567)
+		tc := Math_DDIOTest_new(jlit_2900)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestWriteStandardNotation()

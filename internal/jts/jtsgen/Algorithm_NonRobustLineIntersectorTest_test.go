@@ -53,7 +53,7 @@ func (this *Algorithm_NonRobustLineIntersectorTest) TestGetIntersectionNum() {
 }
 func TestAlgorithm_NonRobustLineIntersectorTest_testGetIntersectionNum(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_NonRobustLineIntersectorTest_new(jlit_609)
+		tc := Algorithm_NonRobustLineIntersectorTest_new(jlit_644)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestGetIntersectionNum()
@@ -61,7 +61,7 @@ func TestAlgorithm_NonRobustLineIntersectorTest_testGetIntersectionNum(t *testin
 }
 func TestAlgorithm_NonRobustLineIntersectorTest_testNegativeZero(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_NonRobustLineIntersectorTest_new(jlit_610)
+		tc := Algorithm_NonRobustLineIntersectorTest_new(jlit_645)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestNegativeZero()

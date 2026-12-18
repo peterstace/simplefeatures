@@ -43,6 +43,9 @@ func Triangulate_VoronoiDiagramBuilder_isInstance(o any) bool {
 	})
 	return ok
 }
+
+const Triangulate_VoronoiDiagramBuilder_SHORT_SEG_TOLERANCE_FACTOR float64 = float64(1.0e-10)
+
 func Triangulate_VoronoiDiagramBuilder_new() *Triangulate_VoronoiDiagramBuilder {
 	this := &Triangulate_VoronoiDiagramBuilder{}
 	this.Triangulate_VoronoiDiagramBuilder_init()
@@ -77,6 +80,59 @@ func Triangulate_VoronoiDiagramBuilder_clipGeometryCollection(geom *Geom_Geometr
 		}
 	}
 	return (*Geom_Geometry)(unsafe.Pointer(geom.GetFactory().CreateGeometryCollection_GeometryArr(Geom_GeometryFactory_toGeometryArray(java.AnyTo[java.Collection](clipped)))))
+}
+func Triangulate_VoronoiDiagramBuilder_hasInvalidPolygonWithShortEdge(polys *Geom_Geometry, segmentLenTolerance float64) bool {
+	{
+		var i int32 = int32(0)
+		for ; i < polys.GetNumGeometries(); i++ {
+			var poly *Geom_Polygon = Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(polys.GetGeometryN_int(i))))
+			if Triangulate_VoronoiDiagramBuilder_hasShortSegment(poly, segmentLenTolerance) {
+				if !poly.IsValid() {
+					return true
+				}
+			}
+		}
+	}
+	return false
+}
+func Triangulate_VoronoiDiagramBuilder_hasShortSegment(poly *Geom_Polygon, segmentLenTolerance float64) bool {
+	var ring *Geom_LinearRing = poly.GetExteriorRing()
+	var prev *Geom_Coordinate = ring.GetCoordinateN_int(int32(0))
+	{
+		var i int32 = int32(1)
+		for ; i < ring.GetNumPoints_impl(); i++ {
+			var p *Geom_Coordinate = ring.GetCoordinateN_int(i)
+			if p.Distance_Coordinate(prev) < segmentLenTolerance {
+				return true
+			}
+			prev = p
+		}
+	}
+	return false
+}
+func Triangulate_VoronoiDiagramBuilder_snap(polys *Geom_Geometry, snapTolerance float64) *Geom_Geometry {
+	var snapMap *NodingSnap_SnappingPointIndex = NodingSnap_SnappingPointIndex_new(snapTolerance)
+	var polysSnap java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	{
+		var i int32 = int32(0)
+		for ; i < polys.GetNumGeometries(); i++ {
+			var polySnap *Geom_Polygon = Triangulate_VoronoiDiagramBuilder_snapPolygon(Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(polys.GetGeometryN_int(i)))), snapMap)
+			polysSnap.Add_Object(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(polySnap))))
+		}
+	}
+	var geomFact *Geom_GeometryFactory = polys.GetFactory()
+	return (*Geom_Geometry)(unsafe.Pointer(geomFact.CreateGeometryCollection_GeometryArr(Geom_GeometryFactory_toGeometryArray(java.AnyTo[java.Collection](polysSnap)))))
+}
+func Triangulate_VoronoiDiagramBuilder_snapPolygon(poly *Geom_Polygon, snapMap *NodingSnap_SnappingPointIndex) *Geom_Polygon {
+	var ptsSnap *Geom_CoordinateList = Geom_CoordinateList_new()
+	var pts []*Geom_Coordinate = poly.GetExteriorRing().GetCoordinates_impl()
+	for _, jv := range pts {
+		var pt *Geom_Coordinate = jv
+		var snapPt *Geom_Coordinate = snapMap.Snap_Coordinate(pt)
+		ptsSnap.Add_Coordinate_boolean(snapPt.Copy(), false)
+	}
+	var polySnap *Geom_Polygon = poly.GetFactory().CreatePolygon_CoordinateArr(ptsSnap.ToCoordinateArray())
+	return polySnap
 }
 func (this *Triangulate_VoronoiDiagramBuilder) SetSites_Geometry(geom *Geom_Geometry) {
 	this.siteCoords = java.AnyTo[java.Collection](java.Ref(Triangulate_DelaunayTriangulationBuilder_extractUniqueCoordinates(geom)))
@@ -115,5 +171,14 @@ func (this *Triangulate_VoronoiDiagramBuilder) GetSubdivision() *TriangulateQuad
 func (this *Triangulate_VoronoiDiagramBuilder) GetDiagram_GeometryFactory(geomFact *Geom_GeometryFactory) *Geom_Geometry {
 	this.create()
 	var polys *Geom_Geometry = this.subdiv.GetVoronoiDiagram_GeometryFactory(geomFact)
-	return Triangulate_VoronoiDiagramBuilder_clipGeometryCollection(polys, this.diagramEnv.Load())
+	var polysClean *Geom_Geometry = this.clean_Geometry(polys)
+	return Triangulate_VoronoiDiagramBuilder_clipGeometryCollection(polysClean, this.diagramEnv.Load())
+}
+func (this *Triangulate_VoronoiDiagramBuilder) clean_Geometry(polys *Geom_Geometry) *Geom_Geometry {
+	var segmentLenTolerance float64 = float64(float64(1.0e-10) * this.diagramEnv.Load().GetDiameter())
+	if Triangulate_VoronoiDiagramBuilder_hasInvalidPolygonWithShortEdge(polys, segmentLenTolerance) {
+		var polysSnap *Geom_Geometry = Triangulate_VoronoiDiagramBuilder_snap(polys, segmentLenTolerance)
+		return polysSnap
+	}
+	return polys
 }

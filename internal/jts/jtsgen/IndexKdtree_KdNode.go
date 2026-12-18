@@ -2,14 +2,20 @@
 
 package jtsgen
 
+import (
+	"github.com/peterstace/simplefeatures/internal/jts/java"
+	"unsafe"
+)
+
 // org.locationtech.jts.index.kdtree.KdNode
 type IndexKdtree_KdNode struct {
-	jhash_ int32
-	p      *Geom_Coordinate
-	data   any
-	left   *IndexKdtree_KdNode
-	right  *IndexKdtree_KdNode
-	count  int32
+	jhash_  int32
+	p       *Geom_Coordinate
+	data    any
+	left    *IndexKdtree_KdNode
+	right   *IndexKdtree_KdNode
+	count   int32
+	axisIsX bool
 }
 
 func (this *IndexKdtree_KdNode) JClass_IndexKdtree_KdNode() *IndexKdtree_KdNode { return this }
@@ -33,33 +39,25 @@ func IndexKdtree_KdNode_isInstance(o any) bool {
 	_, ok := o.(interface{ JClass_IndexKdtree_KdNode() *IndexKdtree_KdNode })
 	return ok
 }
-func IndexKdtree_KdNode_new_double_double_Object(_x float64, _y float64, data any) *IndexKdtree_KdNode {
+func IndexKdtree_KdNode_new_double_double_Object_boolean(x float64, y float64, data any, axisIsX bool) *IndexKdtree_KdNode {
 	this := &IndexKdtree_KdNode{}
-	this.IndexKdtree_KdNode_init_double_double_Object(_x, _y, data)
+	this.IndexKdtree_KdNode_init_double_double_Object_boolean(x, y, data, axisIsX)
 	return this
 }
-func (this *IndexKdtree_KdNode) IndexKdtree_KdNode_init_double_double_Object(_x float64, _y float64, data any) {
-	this.p = nil
-
-	this.p = Geom_Coordinate_new_double_double(_x, _y)
-	this.left = nil
-	this.right = nil
-	this.count = int32(1)
-	this.data = data
+func (this *IndexKdtree_KdNode) IndexKdtree_KdNode_init_double_double_Object_boolean(x float64, y float64, data any, axisIsX bool) {
+	this.IndexKdtree_KdNode_init_Coordinate_Object_boolean(Geom_Coordinate_new_double_double(x, y), data, axisIsX)
 }
-func IndexKdtree_KdNode_new_Coordinate_Object(p *Geom_Coordinate, data any) *IndexKdtree_KdNode {
+func IndexKdtree_KdNode_new_Coordinate_Object_boolean(p *Geom_Coordinate, data any, axisIsX bool) *IndexKdtree_KdNode {
 	this := &IndexKdtree_KdNode{}
-	this.IndexKdtree_KdNode_init_Coordinate_Object(p, data)
+	this.IndexKdtree_KdNode_init_Coordinate_Object_boolean(p, data, axisIsX)
 	return this
 }
-func (this *IndexKdtree_KdNode) IndexKdtree_KdNode_init_Coordinate_Object(p *Geom_Coordinate, data any) {
-	this.p = nil
+func (this *IndexKdtree_KdNode) IndexKdtree_KdNode_init_Coordinate_Object_boolean(p *Geom_Coordinate, data any, axisIsX bool) {
 
 	this.p = Geom_Coordinate_new_Coordinate(p)
-	this.left = nil
-	this.right = nil
-	this.count = int32(1)
 	this.data = data
+	this.axisIsX = axisIsX
+	this.count = int32(1)
 }
 func (this *IndexKdtree_KdNode) GetX() float64 {
 	return this.p.x
@@ -91,8 +89,24 @@ func (this *IndexKdtree_KdNode) Increment() {
 func (this *IndexKdtree_KdNode) GetCount() int32 {
 	return this.count
 }
+func (this *IndexKdtree_KdNode) IsAxisX() bool {
+	return this.axisIsX
+}
 func (this *IndexKdtree_KdNode) IsRepeated() bool {
 	return (this.count > int32(1))
+}
+func (this *IndexKdtree_KdNode) ToString() *java.String {
+	return java.String_format_String_ObjectArr(jlit_170, []any{Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(this.p))), this.data, any(int32(this.count)), func() any {
+		if this.left != nil {
+			return Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(this.left.p)))
+		}
+		return java.Ref(jlit_171)
+	}(), func() any {
+		if this.right != nil {
+			return Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(this.right.p)))
+		}
+		return java.Ref(jlit_171)
+	}()})
 }
 func (this *IndexKdtree_KdNode) SetLeft_KdNode(_left *IndexKdtree_KdNode) {
 	this.left = _left

@@ -47,11 +47,11 @@ func (this *Util_PriorityQueueTest) Util_PriorityQueueTest_init(name *java.Strin
 }
 func (this *Util_PriorityQueueTest) TestOrder1() {
 	var q *Util_PriorityQueue = Util_PriorityQueue_new()
-	q.Add_Comparable(java.Integer_new_int(int32(1)))
-	q.Add_Comparable(java.Integer_new_int(int32(10)))
-	q.Add_Comparable(java.Integer_new_int(int32(5)))
-	q.Add_Comparable(java.Integer_new_int(int32(8)))
-	q.Add_Comparable(java.Integer_new_int(int32(-1)))
+	q.Add_Comparable(java.Integer_valueOf_int(int32(1)))
+	q.Add_Comparable(java.Integer_valueOf_int(int32(10)))
+	q.Add_Comparable(java.Integer_valueOf_int(int32(5)))
+	q.Add_Comparable(java.Integer_valueOf_int(int32(8)))
+	q.Add_Comparable(java.Integer_valueOf_int(int32(-1)))
 	this.checkOrder_PriorityQueue(q)
 }
 func (this *Util_PriorityQueueTest) TestOrderRandom1() {
@@ -63,7 +63,7 @@ func (this *Util_PriorityQueueTest) addRandomItems_PriorityQueue_int(q *Util_Pri
 	{
 		var i int32 = int32(0)
 		for ; i < num; i++ {
-			q.Add_Comparable(java.Integer_new_int(java.F2I((float64(float64(num) * java.Math_random())))))
+			q.Add_Comparable(java.Integer_valueOf_int(java.F2I((float64(float64(num) * java.Math_random())))))
 		}
 	}
 }
@@ -80,7 +80,7 @@ func (this *Util_PriorityQueueTest) checkOrder_PriorityQueue(q *Util_PriorityQue
 }
 func TestUtil_PriorityQueueTest_testOrder1(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Util_PriorityQueueTest_new(jlit_4853)
+		tc := Util_PriorityQueueTest_new(jlit_5303)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestOrder1()
@@ -88,7 +88,7 @@ func TestUtil_PriorityQueueTest_testOrder1(t *testing.T) {
 }
 func TestUtil_PriorityQueueTest_testOrderRandom1(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Util_PriorityQueueTest_new(jlit_4854)
+		tc := Util_PriorityQueueTest_new(jlit_5304)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestOrderRandom1()

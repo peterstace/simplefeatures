@@ -65,22 +65,22 @@ func Util_Memory_totalString() *java.String {
 	return Util_Memory_format(Util_Memory_total())
 }
 func Util_Memory_usedTotalString() *java.String {
-	return java.Concat(jlit_435, Util_Memory_usedString(), jlit_436, Util_Memory_totalString())
+	return java.Concat(jlit_445, Util_Memory_usedString(), jlit_446, Util_Memory_totalString())
 }
 func Util_Memory_allString() *java.String {
-	return java.Concat(jlit_435, Util_Memory_usedString(), jlit_437, Util_Memory_freeString(), jlit_436, Util_Memory_totalString())
+	return java.Concat(jlit_445, Util_Memory_usedString(), jlit_447, Util_Memory_freeString(), jlit_446, Util_Memory_totalString())
 }
 func Util_Memory_format(mem int64) *java.String {
 	if float64(mem) < float64(2048.0) {
-		return java.Concat(java.StrOfLong(mem), jlit_438)
+		return java.Concat(java.StrOfLong(mem), jlit_448)
 	}
 	if float64(mem) < float64(2097152.0) {
-		return java.Concat(java.StrOfDouble(Util_Memory_round((float64(mem) / float64(1024.0)))), jlit_439)
+		return java.Concat(java.StrOfDouble(Util_Memory_round((float64(mem) / float64(1024.0)))), jlit_449)
 	}
 	if float64(mem) < float64(2.147483648e9) {
-		return java.Concat(java.StrOfDouble(Util_Memory_round((float64(mem) / float64(1048576.0)))), jlit_440)
+		return java.Concat(java.StrOfDouble(Util_Memory_round((float64(mem) / float64(1048576.0)))), jlit_450)
 	}
-	return java.Concat(java.StrOfDouble(Util_Memory_round((float64(mem) / float64(1.073741824e9)))), jlit_441)
+	return java.Concat(java.StrOfDouble(Util_Memory_round((float64(mem) / float64(1.073741824e9)))), jlit_451)
 }
 func Util_Memory_round(d float64) float64 {
 	return (java.Math_ceil(float64(d*float64(int32(100)))) / float64(int32(100)))

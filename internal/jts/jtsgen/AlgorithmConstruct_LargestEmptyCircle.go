@@ -52,24 +52,38 @@ func AlgorithmConstruct_LargestEmptyCircle_isInstance(o any) bool {
 	})
 	return ok
 }
-func AlgorithmConstruct_LargestEmptyCircle_new(obstacles *Geom_Geometry, boundary *Geom_Geometry, tolerance float64) *AlgorithmConstruct_LargestEmptyCircle {
+
+const AlgorithmConstruct_LargestEmptyCircle_AUTO_TOLERANCE_FRACTION float64 = float64(0.001)
+
+func AlgorithmConstruct_LargestEmptyCircle_new_Geometry_Geometry(obstacles *Geom_Geometry, boundary *Geom_Geometry) *AlgorithmConstruct_LargestEmptyCircle {
 	this := &AlgorithmConstruct_LargestEmptyCircle{}
-	this.AlgorithmConstruct_LargestEmptyCircle_init(obstacles, boundary, tolerance)
+	this.AlgorithmConstruct_LargestEmptyCircle_init_Geometry_Geometry(obstacles, boundary)
 	return this
 }
-func (this *AlgorithmConstruct_LargestEmptyCircle) AlgorithmConstruct_LargestEmptyCircle_init(obstacles *Geom_Geometry, boundary *Geom_Geometry, tolerance float64) {
+func (this *AlgorithmConstruct_LargestEmptyCircle) AlgorithmConstruct_LargestEmptyCircle_init_Geometry_Geometry(obstacles *Geom_Geometry, boundary *Geom_Geometry) {
+	this.centerCell = nil
+	this.centerPoint = nil
+	this.radiusPoint = nil
+	this.AlgorithmConstruct_LargestEmptyCircle_init_Geometry_Geometry_double(obstacles, boundary, float64(0.0))
+}
+func AlgorithmConstruct_LargestEmptyCircle_new_Geometry_Geometry_double(obstacles *Geom_Geometry, boundary *Geom_Geometry, tolerance float64) *AlgorithmConstruct_LargestEmptyCircle {
+	this := &AlgorithmConstruct_LargestEmptyCircle{}
+	this.AlgorithmConstruct_LargestEmptyCircle_init_Geometry_Geometry_double(obstacles, boundary, tolerance)
+	return this
+}
+func (this *AlgorithmConstruct_LargestEmptyCircle) AlgorithmConstruct_LargestEmptyCircle_init_Geometry_Geometry_double(obstacles *Geom_Geometry, boundary *Geom_Geometry, tolerance float64) {
 	this.centerCell = nil
 	this.centerPoint = nil
 	this.radiusPoint = nil
 
 	if (obstacles == nil) || obstacles.IsEmpty() {
-		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_21)))
+		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_24)))
 	}
 	if (boundary != nil) && (!(java.InstanceOf[Geom_Polygonal](Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(boundary)))))) {
-		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_22)))
+		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_25)))
 	}
-	if tolerance <= float64(int32(0)) {
-		panic(java.Ref(java.IllegalArgumentException_new_String(java.Concat(jlit_23, java.StrOfDouble(tolerance)))))
+	if tolerance < float64(int32(0)) {
+		panic(java.Ref(java.IllegalArgumentException_new_String(java.Concat(jlit_26, java.StrOfDouble(tolerance)))))
 	}
 	this.obstacles = obstacles
 	this.boundary = boundary
@@ -77,18 +91,24 @@ func (this *AlgorithmConstruct_LargestEmptyCircle) AlgorithmConstruct_LargestEmp
 	this.tolerance = tolerance
 	this.obstacleDistance = AlgorithmConstruct_IndexedDistanceToPoint_new(obstacles)
 }
+func AlgorithmConstruct_LargestEmptyCircle_getCenter_Geometry(obstacles *Geom_Geometry) *Geom_Point {
+	return AlgorithmConstruct_LargestEmptyCircle_getCenter_Geometry_Geometry_double(obstacles, nil, float64(0.0))
+}
 func AlgorithmConstruct_LargestEmptyCircle_getCenter_Geometry_double(obstacles *Geom_Geometry, tolerance float64) *Geom_Point {
 	return AlgorithmConstruct_LargestEmptyCircle_getCenter_Geometry_Geometry_double(obstacles, nil, tolerance)
 }
+func AlgorithmConstruct_LargestEmptyCircle_getCenter_Geometry_Geometry(obstacles *Geom_Geometry, boundary *Geom_Geometry) *Geom_Point {
+	return AlgorithmConstruct_LargestEmptyCircle_getCenter_Geometry_Geometry_double(obstacles, boundary, float64(0.0))
+}
 func AlgorithmConstruct_LargestEmptyCircle_getCenter_Geometry_Geometry_double(obstacles *Geom_Geometry, boundary *Geom_Geometry, tolerance float64) *Geom_Point {
-	var lec *AlgorithmConstruct_LargestEmptyCircle = AlgorithmConstruct_LargestEmptyCircle_new(obstacles, boundary, tolerance)
+	var lec *AlgorithmConstruct_LargestEmptyCircle = AlgorithmConstruct_LargestEmptyCircle_new_Geometry_Geometry_double(obstacles, boundary, tolerance)
 	return lec.GetCenter()
 }
 func AlgorithmConstruct_LargestEmptyCircle_getRadiusLine_Geometry_double(obstacles *Geom_Geometry, tolerance float64) *Geom_LineString {
 	return AlgorithmConstruct_LargestEmptyCircle_getRadiusLine_Geometry_Geometry_double(obstacles, nil, tolerance)
 }
 func AlgorithmConstruct_LargestEmptyCircle_getRadiusLine_Geometry_Geometry_double(obstacles *Geom_Geometry, boundary *Geom_Geometry, tolerance float64) *Geom_LineString {
-	var lec *AlgorithmConstruct_LargestEmptyCircle = AlgorithmConstruct_LargestEmptyCircle_new(obstacles, boundary, tolerance)
+	var lec *AlgorithmConstruct_LargestEmptyCircle = AlgorithmConstruct_LargestEmptyCircle_new_Geometry_Geometry_double(obstacles, boundary, tolerance)
 	return lec.GetRadiusLine()
 }
 func (this *AlgorithmConstruct_LargestEmptyCircle) GetCenter() *Geom_Point {
@@ -172,12 +192,18 @@ func (this *AlgorithmConstruct_LargestEmptyCircle) mayContainCircleCenter_Cell(c
 	if cell.IsFullyOutside() {
 		return false
 	}
+	var requiredTol float64 = func() float64 {
+		if this.tolerance > float64(int32(0)) {
+			return this.tolerance
+		}
+		return float64(this.farthestCell.GetDistance() * float64(0.001))
+	}()
 	if cell.IsOutside() {
-		var isOverlapSignificant bool = (cell.GetMaxDistance() > this.tolerance)
+		var isOverlapSignificant bool = (cell.GetMaxDistance() > requiredTol)
 		return isOverlapSignificant
 	}
 	var potentialIncrease float64 = (cell.GetMaxDistance() - this.farthestCell.GetDistance())
-	return (potentialIncrease > this.tolerance)
+	return (potentialIncrease > requiredTol)
 }
 func (this *AlgorithmConstruct_LargestEmptyCircle) createInitialGrid_Envelope_PriorityQueue(env *Geom_Envelope, cellQueue *java.PriorityQueue) {
 	var cellSize float64 = java.Math_max_double_double(env.GetWidth(), env.GetHeight())

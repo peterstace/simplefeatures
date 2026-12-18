@@ -41,13 +41,13 @@ func OperationOverlayng_ElevationModelTest_isInstance(o any) bool {
 	return ok
 }
 func OperationOverlayng_ElevationModelTest_isKind(p *Testjts_GeometryTestCase) bool {
-	return p != nil && p.jkind_ >= 254 && p.jkind_ <= 254
+	return p != nil && p.jkind_ >= 266 && p.jkind_ <= 266
 }
 func OperationOverlayng_ElevationModelTest_downcast(p *Testjts_GeometryTestCase) *OperationOverlayng_ElevationModelTest {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 254 || p.jkind_ > 254 {
+	if p.jkind_ < 266 || p.jkind_ > 266 {
 		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.overlayng.ElevationModelTest"))
 	}
 	return (*OperationOverlayng_ElevationModelTest)(unsafe.Pointer(p))
@@ -57,7 +57,7 @@ const OperationOverlayng_ElevationModelTest_TOLERANCE float64 = float64(1.0e-5)
 
 func OperationOverlayng_ElevationModelTest_new(name *java.String) *OperationOverlayng_ElevationModelTest {
 	this := &OperationOverlayng_ElevationModelTest{}
-	this.jkind_ = 254
+	this.jkind_ = 266
 	this.JSetSelf(this)
 	this.OperationOverlayng_ElevationModelTest_init(name)
 	return this
@@ -66,37 +66,37 @@ func (this *OperationOverlayng_ElevationModelTest) OperationOverlayng_ElevationM
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *OperationOverlayng_ElevationModelTest) TestBox() {
-	this.checkElevation_String_doubleArr(jlit_3328, []float64{float64(int32(0)), float64(int32(10)), float64(int32(50)), float64(int32(5)), float64(int32(10)), float64(int32(50)), float64(int32(10)), float64(int32(10)), float64(int32(60)), float64(int32(0)), float64(int32(5)), float64(int32(50)), float64(int32(5)), float64(int32(5)), float64(int32(50)), float64(int32(10)), float64(int32(5)), float64(int32(50)), float64(int32(0)), float64(int32(4)), float64(int32(40)), float64(int32(5)), float64(int32(4)), float64(int32(50)), float64(int32(10)), float64(int32(4)), float64(int32(50)), float64(int32(0)), float64(int32(0)), float64(int32(40)), float64(int32(5)), float64(int32(0)), float64(int32(50)), float64(int32(10)), float64(int32(0)), float64(int32(50))})
+	this.checkElevation_String_doubleArr(jlit_3711, []float64{float64(int32(0)), float64(int32(10)), float64(int32(50)), float64(int32(5)), float64(int32(10)), float64(int32(50)), float64(int32(10)), float64(int32(10)), float64(int32(60)), float64(int32(0)), float64(int32(5)), float64(int32(50)), float64(int32(5)), float64(int32(5)), float64(int32(50)), float64(int32(10)), float64(int32(5)), float64(int32(50)), float64(int32(0)), float64(int32(4)), float64(int32(40)), float64(int32(5)), float64(int32(4)), float64(int32(50)), float64(int32(10)), float64(int32(4)), float64(int32(50)), float64(int32(0)), float64(int32(0)), float64(int32(40)), float64(int32(5)), float64(int32(0)), float64(int32(50)), float64(int32(10)), float64(int32(0)), float64(int32(50))})
 }
 func (this *OperationOverlayng_ElevationModelTest) TestLine() {
-	this.checkElevation_String_doubleArr(jlit_3329, []float64{float64(int32(-1)), float64(int32(11)), float64(int32(5)), float64(int32(11)), float64(int32(11)), float64(int32(10)), float64(int32(0)), float64(int32(10)), float64(int32(5)), float64(int32(5)), float64(int32(10)), float64(int32(5)), float64(int32(10)), float64(int32(10)), float64(int32(10)), float64(int32(0)), float64(int32(5)), float64(int32(5)), float64(int32(5)), float64(int32(5)), float64(int32(5)), float64(int32(10)), float64(int32(5)), float64(int32(5)), float64(int32(0)), float64(int32(0)), float64(int32(0)), float64(int32(5)), float64(int32(0)), float64(int32(5)), float64(int32(10)), float64(int32(0)), float64(int32(5)), float64(int32(-1)), float64(int32(-1)), float64(int32(0)), float64(int32(5)), float64(int32(-1)), float64(int32(5)), float64(int32(11)), float64(int32(-1)), float64(int32(5))})
+	this.checkElevation_String_doubleArr(jlit_3712, []float64{float64(int32(-1)), float64(int32(11)), float64(int32(5)), float64(int32(11)), float64(int32(11)), float64(int32(10)), float64(int32(0)), float64(int32(10)), float64(int32(5)), float64(int32(5)), float64(int32(10)), float64(int32(5)), float64(int32(10)), float64(int32(10)), float64(int32(10)), float64(int32(0)), float64(int32(5)), float64(int32(5)), float64(int32(5)), float64(int32(5)), float64(int32(5)), float64(int32(10)), float64(int32(5)), float64(int32(5)), float64(int32(0)), float64(int32(0)), float64(int32(0)), float64(int32(5)), float64(int32(0)), float64(int32(5)), float64(int32(10)), float64(int32(0)), float64(int32(5)), float64(int32(-1)), float64(int32(-1)), float64(int32(0)), float64(int32(5)), float64(int32(-1)), float64(int32(5)), float64(int32(11)), float64(int32(-1)), float64(int32(5))})
 }
 func (this *OperationOverlayng_ElevationModelTest) TestPopulateZLine() {
-	this.checkElevationPopulateZ_String_String_String(jlit_3329, jlit_2361, jlit_3330)
+	this.checkElevationPopulateZ_String_String_String(jlit_3712, jlit_2693, jlit_3713)
 }
 func (this *OperationOverlayng_ElevationModelTest) TestPopulateZBox() {
-	this.checkElevationPopulateZ_String_String_String(jlit_3329, jlit_799, jlit_3331)
+	this.checkElevationPopulateZ_String_String_String(jlit_3712, jlit_834, jlit_3714)
 }
 func (this *OperationOverlayng_ElevationModelTest) TestMultiLine() {
-	this.checkElevation_String_doubleArr(jlit_3332, []float64{float64(int32(-1)), float64(int32(11)), float64(int32(4)), float64(int32(11)), float64(int32(11)), float64(int32(7)), float64(int32(0)), float64(int32(10)), float64(int32(4)), float64(int32(5)), float64(int32(10)), float64(int32(4)), float64(int32(10)), float64(int32(10)), float64(int32(7)), float64(int32(0)), float64(int32(5)), float64(int32(4)), float64(int32(5)), float64(int32(5)), float64(int32(4)), float64(int32(10)), float64(int32(5)), float64(int32(4)), float64(int32(0)), float64(int32(0)), float64(int32(1)), float64(int32(5)), float64(int32(0)), float64(int32(4)), float64(int32(10)), float64(int32(0)), float64(int32(4)), float64(int32(-1)), float64(int32(-1)), float64(int32(1)), float64(int32(5)), float64(int32(-1)), float64(int32(4)), float64(int32(11)), float64(int32(-1)), float64(int32(4))})
+	this.checkElevation_String_doubleArr(jlit_3715, []float64{float64(int32(-1)), float64(int32(11)), float64(int32(4)), float64(int32(11)), float64(int32(11)), float64(int32(7)), float64(int32(0)), float64(int32(10)), float64(int32(4)), float64(int32(5)), float64(int32(10)), float64(int32(4)), float64(int32(10)), float64(int32(10)), float64(int32(7)), float64(int32(0)), float64(int32(5)), float64(int32(4)), float64(int32(5)), float64(int32(5)), float64(int32(4)), float64(int32(10)), float64(int32(5)), float64(int32(4)), float64(int32(0)), float64(int32(0)), float64(int32(1)), float64(int32(5)), float64(int32(0)), float64(int32(4)), float64(int32(10)), float64(int32(0)), float64(int32(4)), float64(int32(-1)), float64(int32(-1)), float64(int32(1)), float64(int32(5)), float64(int32(-1)), float64(int32(4)), float64(int32(11)), float64(int32(-1)), float64(int32(4))})
 }
 func (this *OperationOverlayng_ElevationModelTest) TestTwoLines() {
-	this.checkElevation_String_String_doubleArr(jlit_3333, jlit_3334, []float64{float64(int32(-1)), float64(int32(11)), float64(int32(4)), float64(int32(11)), float64(int32(11)), float64(int32(7)), float64(int32(0)), float64(int32(10)), float64(int32(4)), float64(int32(5)), float64(int32(10)), float64(int32(4)), float64(int32(10)), float64(int32(10)), float64(int32(7)), float64(int32(0)), float64(int32(5)), float64(int32(4)), float64(int32(5)), float64(int32(5)), float64(int32(4)), float64(int32(10)), float64(int32(5)), float64(int32(4)), float64(int32(0)), float64(int32(0)), float64(int32(1)), float64(int32(5)), float64(int32(0)), float64(int32(4)), float64(int32(10)), float64(int32(0)), float64(int32(4)), float64(int32(-1)), float64(int32(-1)), float64(int32(1)), float64(int32(5)), float64(int32(-1)), float64(int32(4)), float64(int32(11)), float64(int32(-1)), float64(int32(4))})
+	this.checkElevation_String_String_doubleArr(jlit_3716, jlit_3717, []float64{float64(int32(-1)), float64(int32(11)), float64(int32(4)), float64(int32(11)), float64(int32(11)), float64(int32(7)), float64(int32(0)), float64(int32(10)), float64(int32(4)), float64(int32(5)), float64(int32(10)), float64(int32(4)), float64(int32(10)), float64(int32(10)), float64(int32(7)), float64(int32(0)), float64(int32(5)), float64(int32(4)), float64(int32(5)), float64(int32(5)), float64(int32(4)), float64(int32(10)), float64(int32(5)), float64(int32(4)), float64(int32(0)), float64(int32(0)), float64(int32(1)), float64(int32(5)), float64(int32(0)), float64(int32(4)), float64(int32(10)), float64(int32(0)), float64(int32(4)), float64(int32(-1)), float64(int32(-1)), float64(int32(1)), float64(int32(5)), float64(int32(-1)), float64(int32(4)), float64(int32(11)), float64(int32(-1)), float64(int32(4))})
 }
 func (this *OperationOverlayng_ElevationModelTest) TestLine2D() {
-	this.checkElevation_String_doubleArr(jlit_3335, []float64{float64(int32(5)), float64(int32(5)), math.Float64frombits(0x7ff8000000000000)})
+	this.checkElevation_String_doubleArr(jlit_3718, []float64{float64(int32(5)), float64(int32(5)), math.Float64frombits(0x7ff8000000000000)})
 }
 func (this *OperationOverlayng_ElevationModelTest) TestLineHorizontal() {
-	this.checkElevation_String_doubleArr(jlit_3336, []float64{float64(int32(0)), float64(int32(10)), float64(int32(0)), float64(int32(5)), float64(int32(10)), float64(int32(5)), float64(int32(10)), float64(int32(10)), float64(int32(10)), float64(int32(0)), float64(int32(5)), float64(int32(0)), float64(int32(5)), float64(int32(5)), float64(int32(5)), float64(int32(10)), float64(int32(5)), float64(int32(10)), float64(int32(0)), float64(int32(0)), float64(int32(0)), float64(int32(5)), float64(int32(0)), float64(int32(5)), float64(int32(10)), float64(int32(0)), float64(int32(10))})
+	this.checkElevation_String_doubleArr(jlit_3719, []float64{float64(int32(0)), float64(int32(10)), float64(int32(0)), float64(int32(5)), float64(int32(10)), float64(int32(5)), float64(int32(10)), float64(int32(10)), float64(int32(10)), float64(int32(0)), float64(int32(5)), float64(int32(0)), float64(int32(5)), float64(int32(5)), float64(int32(5)), float64(int32(10)), float64(int32(5)), float64(int32(10)), float64(int32(0)), float64(int32(0)), float64(int32(0)), float64(int32(5)), float64(int32(0)), float64(int32(5)), float64(int32(10)), float64(int32(0)), float64(int32(10))})
 }
 func (this *OperationOverlayng_ElevationModelTest) TestLineVertical() {
-	this.checkElevation_String_doubleArr(jlit_3337, []float64{float64(int32(0)), float64(int32(10)), float64(int32(10)), float64(int32(5)), float64(int32(10)), float64(int32(10)), float64(int32(10)), float64(int32(10)), float64(int32(10)), float64(int32(0)), float64(int32(5)), float64(int32(5)), float64(int32(5)), float64(int32(5)), float64(int32(5)), float64(int32(10)), float64(int32(5)), float64(int32(5)), float64(int32(0)), float64(int32(0)), float64(int32(0)), float64(int32(5)), float64(int32(0)), float64(int32(0)), float64(int32(10)), float64(int32(0)), float64(int32(0))})
+	this.checkElevation_String_doubleArr(jlit_3720, []float64{float64(int32(0)), float64(int32(10)), float64(int32(10)), float64(int32(5)), float64(int32(10)), float64(int32(10)), float64(int32(10)), float64(int32(10)), float64(int32(10)), float64(int32(0)), float64(int32(5)), float64(int32(5)), float64(int32(5)), float64(int32(5)), float64(int32(5)), float64(int32(10)), float64(int32(5)), float64(int32(5)), float64(int32(0)), float64(int32(0)), float64(int32(0)), float64(int32(5)), float64(int32(0)), float64(int32(0)), float64(int32(10)), float64(int32(0)), float64(int32(0))})
 }
 func (this *OperationOverlayng_ElevationModelTest) TestPoint() {
-	this.checkElevation_String_doubleArr(jlit_3338, []float64{float64(int32(0)), float64(int32(9)), float64(int32(5)), float64(int32(5)), float64(int32(9)), float64(int32(5)), float64(int32(9)), float64(int32(9)), float64(int32(5)), float64(int32(0)), float64(int32(5)), float64(int32(5)), float64(int32(5)), float64(int32(5)), float64(int32(5)), float64(int32(9)), float64(int32(5)), float64(int32(5)), float64(int32(0)), float64(int32(0)), float64(int32(5)), float64(int32(5)), float64(int32(0)), float64(int32(5)), float64(int32(9)), float64(int32(0)), float64(int32(5))})
+	this.checkElevation_String_doubleArr(jlit_3721, []float64{float64(int32(0)), float64(int32(9)), float64(int32(5)), float64(int32(5)), float64(int32(9)), float64(int32(5)), float64(int32(9)), float64(int32(9)), float64(int32(5)), float64(int32(0)), float64(int32(5)), float64(int32(5)), float64(int32(5)), float64(int32(5)), float64(int32(5)), float64(int32(9)), float64(int32(5)), float64(int32(5)), float64(int32(0)), float64(int32(0)), float64(int32(5)), float64(int32(5)), float64(int32(0)), float64(int32(5)), float64(int32(9)), float64(int32(0)), float64(int32(5))})
 }
 func (this *OperationOverlayng_ElevationModelTest) TestMultiPointSame() {
-	this.checkElevation_String_doubleArr(jlit_3339, []float64{float64(int32(0)), float64(int32(9)), float64(int32(7)), float64(int32(5)), float64(int32(9)), float64(int32(7)), float64(int32(9)), float64(int32(9)), float64(int32(7)), float64(int32(0)), float64(int32(5)), float64(int32(7)), float64(int32(5)), float64(int32(5)), float64(int32(7)), float64(int32(9)), float64(int32(5)), float64(int32(7)), float64(int32(0)), float64(int32(0)), float64(int32(7)), float64(int32(5)), float64(int32(0)), float64(int32(7)), float64(int32(9)), float64(int32(0)), float64(int32(7))})
+	this.checkElevation_String_doubleArr(jlit_3722, []float64{float64(int32(0)), float64(int32(9)), float64(int32(7)), float64(int32(5)), float64(int32(9)), float64(int32(7)), float64(int32(9)), float64(int32(9)), float64(int32(7)), float64(int32(0)), float64(int32(5)), float64(int32(7)), float64(int32(5)), float64(int32(5)), float64(int32(7)), float64(int32(9)), float64(int32(5)), float64(int32(7)), float64(int32(0)), float64(int32(0)), float64(int32(7)), float64(int32(5)), float64(int32(0)), float64(int32(7)), float64(int32(9)), float64(int32(0)), float64(int32(7))})
 }
 func (this *OperationOverlayng_ElevationModelTest) checkElevation_String_String_doubleArr(wkt1 *java.String, wkt2 *java.String, ords []float64) {
 	this.checkElevation_Geometry_Geometry_doubleArr(this.Read_String(wkt1), this.Read_String(wkt2), ords)
@@ -108,7 +108,7 @@ func (this *OperationOverlayng_ElevationModelTest) checkElevation_Geometry_Geome
 	var model *OperationOverlayng_ElevationModel = OperationOverlayng_ElevationModel_create(geom1, geom2)
 	var numPts int32 = (int32(len(ords)) / int32(3))
 	if (int32(3) * numPts) != int32(len(ords)) {
-		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_3340)))
+		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_3723)))
 	}
 	{
 		var i int32 = int32(0)
@@ -117,7 +117,7 @@ func (this *OperationOverlayng_ElevationModelTest) checkElevation_Geometry_Geome
 			var y float64 = ords[((int32(3) * i) + int32(1))]
 			var expectedZ float64 = ords[((int32(3) * i) + int32(2))]
 			var actualZ float64 = model.GetZ_double_double(x, y)
-			var msg *java.String = java.Concat(jlit_3341, java.StrOfDouble(x), jlit_39, java.StrOfDouble(y), jlit_3342)
+			var msg *java.String = java.Concat(jlit_3724, java.StrOfDouble(x), jlit_47, java.StrOfDouble(y), jlit_3725)
 			junit.TestCase_assertEquals_String_double_double_double(msg, expectedZ, actualZ, float64(1.0e-5))
 		}
 	}
@@ -132,7 +132,7 @@ func (this *OperationOverlayng_ElevationModelTest) checkElevationPopulateZ_Strin
 }
 func TestOperationOverlayng_ElevationModelTest_testBox(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_ElevationModelTest_new(jlit_528)
+		tc := OperationOverlayng_ElevationModelTest_new(jlit_542)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestBox()
@@ -140,7 +140,7 @@ func TestOperationOverlayng_ElevationModelTest_testBox(t *testing.T) {
 }
 func TestOperationOverlayng_ElevationModelTest_testLine(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_ElevationModelTest_new(jlit_1255)
+		tc := OperationOverlayng_ElevationModelTest_new(jlit_1494)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestLine()
@@ -148,7 +148,7 @@ func TestOperationOverlayng_ElevationModelTest_testLine(t *testing.T) {
 }
 func TestOperationOverlayng_ElevationModelTest_testLine2D(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_ElevationModelTest_new(jlit_3343)
+		tc := OperationOverlayng_ElevationModelTest_new(jlit_3726)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestLine2D()
@@ -156,7 +156,7 @@ func TestOperationOverlayng_ElevationModelTest_testLine2D(t *testing.T) {
 }
 func TestOperationOverlayng_ElevationModelTest_testLineHorizontal(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_ElevationModelTest_new(jlit_560)
+		tc := OperationOverlayng_ElevationModelTest_new(jlit_574)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestLineHorizontal()
@@ -164,7 +164,7 @@ func TestOperationOverlayng_ElevationModelTest_testLineHorizontal(t *testing.T) 
 }
 func TestOperationOverlayng_ElevationModelTest_testLineVertical(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_ElevationModelTest_new(jlit_563)
+		tc := OperationOverlayng_ElevationModelTest_new(jlit_577)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestLineVertical()
@@ -172,7 +172,7 @@ func TestOperationOverlayng_ElevationModelTest_testLineVertical(t *testing.T) {
 }
 func TestOperationOverlayng_ElevationModelTest_testMultiLine(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_ElevationModelTest_new(jlit_3049)
+		tc := OperationOverlayng_ElevationModelTest_new(jlit_3431)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMultiLine()
@@ -180,7 +180,7 @@ func TestOperationOverlayng_ElevationModelTest_testMultiLine(t *testing.T) {
 }
 func TestOperationOverlayng_ElevationModelTest_testMultiPointSame(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_ElevationModelTest_new(jlit_3344)
+		tc := OperationOverlayng_ElevationModelTest_new(jlit_3727)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMultiPointSame()
@@ -188,7 +188,7 @@ func TestOperationOverlayng_ElevationModelTest_testMultiPointSame(t *testing.T) 
 }
 func TestOperationOverlayng_ElevationModelTest_testPoint(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_ElevationModelTest_new(jlit_591)
+		tc := OperationOverlayng_ElevationModelTest_new(jlit_605)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPoint()
@@ -196,7 +196,7 @@ func TestOperationOverlayng_ElevationModelTest_testPoint(t *testing.T) {
 }
 func TestOperationOverlayng_ElevationModelTest_testPopulateZBox(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_ElevationModelTest_new(jlit_3345)
+		tc := OperationOverlayng_ElevationModelTest_new(jlit_3728)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPopulateZBox()
@@ -204,7 +204,7 @@ func TestOperationOverlayng_ElevationModelTest_testPopulateZBox(t *testing.T) {
 }
 func TestOperationOverlayng_ElevationModelTest_testPopulateZLine(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_ElevationModelTest_new(jlit_3346)
+		tc := OperationOverlayng_ElevationModelTest_new(jlit_3729)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPopulateZLine()
@@ -212,7 +212,7 @@ func TestOperationOverlayng_ElevationModelTest_testPopulateZLine(t *testing.T) {
 }
 func TestOperationOverlayng_ElevationModelTest_testTwoLines(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_ElevationModelTest_new(jlit_3347)
+		tc := OperationOverlayng_ElevationModelTest_new(jlit_3730)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestTwoLines()

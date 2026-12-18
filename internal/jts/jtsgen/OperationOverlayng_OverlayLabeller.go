@@ -92,15 +92,15 @@ func OperationOverlayng_OverlayLabeller_findLinearEdgesWithLocation(edges java.C
 func OperationOverlayng_OverlayLabeller_toString(nodeEdge *OperationOverlayng_OverlayEdge) *java.String {
 	var orig *Geom_Coordinate = nodeEdge.Orig()
 	var sb *java.StringBuilder = java.StringBuilder_new()
-	sb.Append_String(java.Concat(jlit_41, Io_WKTWriter_format_Coordinate(orig), jlit_42))
+	sb.Append_String(java.Concat(jlit_49, Io_WKTWriter_format_Coordinate(orig), jlit_50))
 	var e *OperationOverlayng_OverlayEdge = nodeEdge
 	for jfirst := true; jfirst || (unsafe.Pointer(e) != unsafe.Pointer(nodeEdge)); jfirst = false {
-		sb.Append_String(java.Concat(jlit_43, java.StrOfObject(Edgegraph_HalfEdge_toAny((*Edgegraph_HalfEdge)(unsafe.Pointer(e))))))
+		sb.Append_String(java.Concat(jlit_51, java.StrOfObject(Edgegraph_HalfEdge_toAny((*Edgegraph_HalfEdge)(unsafe.Pointer(e))))))
 		if e.IsResultLinked() {
-			sb.Append_String(jlit_321)
+			sb.Append_String(jlit_335)
 			sb.Append_Object(Edgegraph_HalfEdge_toAny((*Edgegraph_HalfEdge)(unsafe.Pointer(e.NextResult()))))
 		}
-		sb.Append_String(jlit_44)
+		sb.Append_String(jlit_52)
 		e = e.ONextOE()
 	}
 	return sb.ToString()
@@ -143,11 +143,11 @@ func (this *OperationOverlayng_OverlayLabeller) PropagateAreaLocations_OverlayEd
 			Util_Assert_isTrue_boolean(label.HasSides_int(geomIndex))
 			var locRight int32 = e.GetLocation_int_int(geomIndex, int32(2))
 			if locRight != currLoc {
-				panic(java.Ref(Geom_TopologyException_new_String_Coordinate(java.Concat(jlit_322, java.StrOfInt(int32(geomIndex))), e.GetCoordinate())))
+				panic(java.Ref(Geom_TopologyException_new_String_Coordinate(java.Concat(jlit_336, java.StrOfInt(int32(geomIndex))), e.GetCoordinate())))
 			}
 			var locLeft int32 = e.GetLocation_int_int(geomIndex, int32(1))
 			if locLeft == int32(-1) {
-				Util_Assert_shouldNeverReachHere_String(java.Concat(jlit_323, java.StrOfObject(Edgegraph_HalfEdge_toAny((*Edgegraph_HalfEdge)(unsafe.Pointer(e))))))
+				Util_Assert_shouldNeverReachHere_String(java.Concat(jlit_337, java.StrOfObject(Edgegraph_HalfEdge_toAny((*Edgegraph_HalfEdge)(unsafe.Pointer(e))))))
 			}
 			currLoc = locLeft
 		}

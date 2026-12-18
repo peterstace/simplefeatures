@@ -40,20 +40,20 @@ func Geomgraph_Edge_isInstance(o any) bool {
 	return ok
 }
 func Geomgraph_Edge_isKind(p *Geomgraph_GraphComponent) bool {
-	return p != nil && p.jkind_ >= 101 && p.jkind_ <= 101
+	return p != nil && p.jkind_ >= 104 && p.jkind_ <= 104
 }
 func Geomgraph_Edge_downcast(p *Geomgraph_GraphComponent) *Geomgraph_Edge {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 101 || p.jkind_ > 101 {
+	if p.jkind_ < 104 || p.jkind_ > 104 {
 		panic(java.ClassCastError(Geomgraph_GraphComponent_toAny(p), "org.locationtech.jts.geomgraph.Edge"))
 	}
 	return (*Geomgraph_Edge)(unsafe.Pointer(p))
 }
 func Geomgraph_Edge_new_CoordinateArr_Label(pts []*Geom_Coordinate, label *Geomgraph_Label) *Geomgraph_Edge {
 	this := &Geomgraph_Edge{}
-	this.jkind_ = 101
+	this.jkind_ = 104
 	this.Geomgraph_Edge_init_CoordinateArr_Label(pts, label)
 	return this
 }
@@ -68,7 +68,7 @@ func (this *Geomgraph_Edge) Geomgraph_Edge_init_CoordinateArr_Label(pts []*Geom_
 }
 func Geomgraph_Edge_new_CoordinateArr(pts []*Geom_Coordinate) *Geomgraph_Edge {
 	this := &Geomgraph_Edge{}
-	this.jkind_ = 101
+	this.jkind_ = 104
 	this.Geomgraph_Edge_init_CoordinateArr(pts)
 	return this
 }
@@ -253,41 +253,41 @@ func (this *Geomgraph_Edge) IsPointwiseEqual_Edge(e *Geomgraph_Edge) bool {
 }
 func (this *Geomgraph_Edge) ToString_impl() *java.String {
 	var builder *java.StringBuilder = java.StringBuilder_new()
-	builder.Append_String(java.Concat(jlit_130, this.name, jlit_131))
-	builder.Append_String(jlit_78)
+	builder.Append_String(java.Concat(jlit_138, this.name, jlit_139))
+	builder.Append_String(jlit_86)
 	{
 		var i int32 = int32(0)
 		for ; i < int32(len(this.pts)); i++ {
 			if i > int32(0) {
-				builder.Append_String(jlit_51)
+				builder.Append_String(jlit_59)
 			}
 			builder.Append_String(java.Concat(java.StrOfDouble(this.pts[i].x), jlit_2, java.StrOfDouble(this.pts[i].y)))
 		}
 	}
-	builder.Append_String(java.Concat(jlit_132, java.StrOfObject(java.Ref(this.label.Load())), jlit_2, java.StrOfInt(int32(this.depthDelta))))
+	builder.Append_String(java.Concat(jlit_140, java.StrOfObject(java.Ref(this.label.Load())), jlit_2, java.StrOfInt(int32(this.depthDelta))))
 	return builder.ToString()
 }
 func (this *Geomgraph_Edge) Print_PrintStream(out *java.PrintStream) {
-	out.Print_String(java.Concat(jlit_130, this.name, jlit_131))
-	out.Print_String(jlit_78)
+	out.Print_String(java.Concat(jlit_138, this.name, jlit_139))
+	out.Print_String(jlit_86)
 	{
 		var i int32 = int32(0)
 		for ; i < int32(len(this.pts)); i++ {
 			if i > int32(0) {
-				out.Print_String(jlit_51)
+				out.Print_String(jlit_59)
 			}
 			out.Print_String(java.Concat(java.StrOfDouble(this.pts[i].x), jlit_2, java.StrOfDouble(this.pts[i].y)))
 		}
 	}
-	out.Print_String(java.Concat(jlit_132, java.StrOfObject(java.Ref(this.label.Load())), jlit_2, java.StrOfInt(int32(this.depthDelta))))
+	out.Print_String(java.Concat(jlit_140, java.StrOfObject(java.Ref(this.label.Load())), jlit_2, java.StrOfInt(int32(this.depthDelta))))
 }
 func (this *Geomgraph_Edge) PrintReverse_PrintStream(out *java.PrintStream) {
-	out.Print_String(java.Concat(jlit_130, this.name, jlit_131))
+	out.Print_String(java.Concat(jlit_138, this.name, jlit_139))
 	{
 		var i int32 = (int32(len(this.pts)) - int32(1))
 		for ; i >= int32(0); i-- {
 			out.Print_String(java.Concat(java.StrOfObject(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(this.pts[i])))), jlit_2))
 		}
 	}
-	out.Println_String(jlit_0)
+	out.Println_String(jlit_141)
 }

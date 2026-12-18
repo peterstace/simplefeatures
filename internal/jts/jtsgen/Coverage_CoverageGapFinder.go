@@ -62,24 +62,21 @@ func (this *Coverage_CoverageGapFinder) FindGaps_double(gapWidth float64) *Geom_
 			for ; i < poly.GetNumInteriorRing(); i++ {
 				var hole *Geom_LinearRing = poly.GetInteriorRingN_int(i)
 				if this.isGap_LinearRing_double(hole, gapWidth) {
-					gapLines.Add_Object(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(this.copyLine_LinearRing(hole)))))
+					gapLines.Add_Object(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(this.toPolygon_LinearRing(hole)))))
 				}
 			}
 		}
 	}
 	return union.GetFactory().BuildGeometry_Collection(java.AnyTo[java.Collection](gapLines))
 }
-func (this *Coverage_CoverageGapFinder) copyLine_LinearRing(hole *Geom_LinearRing) *Geom_LineString {
-	var pts []*Geom_Coordinate = hole.GetCoordinates_impl()
-	return hole.GetFactory().CreateLineString_CoordinateArr(pts)
+func (this *Coverage_CoverageGapFinder) toPolygon_LinearRing(hole *Geom_LinearRing) *Geom_Polygon {
+	var pts []*Geom_Coordinate = Geom_CoordinateArrays_copyDeep_CoordinateArr(hole.GetCoordinates_impl())
+	return hole.GetFactory().CreatePolygon_CoordinateArr(pts)
 }
-func (this *Coverage_CoverageGapFinder) isGap_LinearRing_double(hole *Geom_LinearRing, gapWidth float64) bool {
+func (this *Coverage_CoverageGapFinder) isGap_LinearRing_double(hole *Geom_LinearRing, maxGapWidth float64) bool {
 	var holePoly *Geom_Geometry = (*Geom_Geometry)(unsafe.Pointer(hole.GetFactory().CreatePolygon_LinearRing(hole)))
-	if gapWidth <= float64(0.0) {
+	if maxGapWidth <= float64(0.0) {
 		return false
 	}
-	var tolerance float64 = (gapWidth / float64(int32(100)))
-	var line *Geom_LineString = AlgorithmConstruct_MaximumInscribedCircle_getRadiusLine(holePoly, tolerance)
-	var width float64 = float64(line.GetLength_impl() * float64(int32(2)))
-	return (width <= gapWidth)
+	return AlgorithmConstruct_MaximumInscribedCircle_isRadiusWithin(holePoly, float64(float64(0.5)*maxGapWidth))
 }

@@ -27,12 +27,12 @@ func Geom_Polygon_isInstance(o any) bool {
 	_, ok := o.(interface{ JClass_Geom_Polygon() *Geom_Polygon })
 	return ok
 }
-func Geom_Polygon_isKind(p *Geom_Geometry) bool { return p != nil && p.jkind_ >= 71 && p.jkind_ <= 71 }
+func Geom_Polygon_isKind(p *Geom_Geometry) bool { return p != nil && p.jkind_ >= 72 && p.jkind_ <= 72 }
 func Geom_Polygon_downcast(p *Geom_Geometry) *Geom_Polygon {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 71 || p.jkind_ > 71 {
+	if p.jkind_ < 72 || p.jkind_ > 72 {
 		panic(java.ClassCastError(Geom_Geometry_toAny(p), "org.locationtech.jts.geom.Polygon"))
 	}
 	return (*Geom_Polygon)(unsafe.Pointer(p))
@@ -42,7 +42,7 @@ const Geom_Polygon_serialVersionUID int64 = int64(-3494792200821764533)
 
 func Geom_Polygon_new_LinearRing_PrecisionModel_int(shell *Geom_LinearRing, precisionModel *Geom_PrecisionModel, SRID int32) *Geom_Polygon {
 	this := &Geom_Polygon{}
-	this.jkind_ = 71
+	this.jkind_ = 72
 	this.Geom_Polygon_init_LinearRing_PrecisionModel_int(shell, precisionModel, SRID)
 	return this
 }
@@ -52,7 +52,7 @@ func (this *Geom_Polygon) Geom_Polygon_init_LinearRing_PrecisionModel_int(shell 
 }
 func Geom_Polygon_new_LinearRing_LinearRingArr_PrecisionModel_int(shell *Geom_LinearRing, holes []*Geom_LinearRing, precisionModel *Geom_PrecisionModel, SRID int32) *Geom_Polygon {
 	this := &Geom_Polygon{}
-	this.jkind_ = 71
+	this.jkind_ = 72
 	this.Geom_Polygon_init_LinearRing_LinearRingArr_PrecisionModel_int(shell, holes, precisionModel, SRID)
 	return this
 }
@@ -62,7 +62,7 @@ func (this *Geom_Polygon) Geom_Polygon_init_LinearRing_LinearRingArr_PrecisionMo
 }
 func Geom_Polygon_new_LinearRing_LinearRingArr_GeometryFactory(shell *Geom_LinearRing, holes []*Geom_LinearRing, factory *Geom_GeometryFactory) *Geom_Polygon {
 	this := &Geom_Polygon{}
-	this.jkind_ = 71
+	this.jkind_ = 72
 	this.Geom_Polygon_init_LinearRing_LinearRingArr_GeometryFactory(shell, holes, factory)
 	return this
 }
@@ -76,10 +76,10 @@ func (this *Geom_Polygon) Geom_Polygon_init_LinearRing_LinearRingArr_GeometryFac
 		holes = []*Geom_LinearRing{}
 	}
 	if Geom_Geometry_hasNullElements(java.MapSlice(holes, func(x *Geom_LinearRing) any { return Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(x))) })) {
-		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_86)))
+		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_94)))
 	}
 	if shell.IsEmpty_impl() && Geom_Geometry_hasNonEmptyElements(java.SliceCast[*Geom_Geometry](holes)) {
-		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_87)))
+		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_95)))
 	}
 	this.shell = shell
 	this.holes = holes
@@ -188,7 +188,7 @@ func (this *Geom_Polygon) GetInteriorRingN_int(n int32) *Geom_LinearRing {
 	return this.holes[n]
 }
 func (this *Geom_Polygon) GetGeometryType_impl() *java.String {
-	return jlit_64
+	return jlit_72
 }
 func (this *Geom_Polygon) GetArea_impl() float64 {
 	var area float64 = float64(0.0)

@@ -50,60 +50,60 @@ func (this *OperationLinemerge_LineSequencerTest) OperationLinemerge_LineSequenc
 	this.TestCase.TestCase_init_String(name)
 }
 func (this *OperationLinemerge_LineSequencerTest) TestSimple() {
-	var wkt []*java.String = []*java.String{jlit_3248, jlit_3249, jlit_3250}
-	var result *java.String = jlit_3251
+	var wkt []*java.String = []*java.String{jlit_3631, jlit_3632, jlit_3633}
+	var result *java.String = jlit_3634
 	this.runLineSequencer_StringArr_String(wkt, result)
 }
 func (this *OperationLinemerge_LineSequencerTest) TestSimpleLoop() {
-	var wkt []*java.String = []*java.String{jlit_3248, jlit_3252}
-	var result *java.String = jlit_3253
+	var wkt []*java.String = []*java.String{jlit_3631, jlit_3635}
+	var result *java.String = jlit_3636
 	this.runLineSequencer_StringArr_String(wkt, result)
 }
 func (this *OperationLinemerge_LineSequencerTest) TestSimpleBigLoop() {
-	var wkt []*java.String = []*java.String{jlit_3248, jlit_3249, jlit_3254, jlit_3250}
-	var result *java.String = jlit_3255
+	var wkt []*java.String = []*java.String{jlit_3631, jlit_3632, jlit_3637, jlit_3633}
+	var result *java.String = jlit_3638
 	this.runLineSequencer_StringArr_String(wkt, result)
 }
 func (this *OperationLinemerge_LineSequencerTest) Test2SimpleLoops() {
-	var wkt []*java.String = []*java.String{jlit_3248, jlit_3252, jlit_3256, jlit_3257}
-	var result *java.String = jlit_3258
+	var wkt []*java.String = []*java.String{jlit_3631, jlit_3635, jlit_3639, jlit_3640}
+	var result *java.String = jlit_3641
 	this.runLineSequencer_StringArr_String(wkt, result)
 }
 func (this *OperationLinemerge_LineSequencerTest) TestWide8WithTail() {
-	var wkt []*java.String = []*java.String{jlit_3248, jlit_3259, jlit_3260, jlit_3261, jlit_3250, jlit_3262, jlit_3263, jlit_3264}
+	var wkt []*java.String = []*java.String{jlit_3631, jlit_3642, jlit_3643, jlit_3644, jlit_3633, jlit_3645, jlit_3646, jlit_3647}
 	var result *java.String = nil
 	this.runLineSequencer_StringArr_String(wkt, result)
 }
 func (this *OperationLinemerge_LineSequencerTest) TestSimpleLoopWithTail() {
-	var wkt []*java.String = []*java.String{jlit_3248, jlit_3261, jlit_3265}
-	var result *java.String = jlit_3266
+	var wkt []*java.String = []*java.String{jlit_3631, jlit_3644, jlit_3648}
+	var result *java.String = jlit_3649
 	this.runLineSequencer_StringArr_String(wkt, result)
 }
 func (this *OperationLinemerge_LineSequencerTest) TestLineWithRing() {
-	var wkt []*java.String = []*java.String{jlit_3248, jlit_3267, jlit_3268, jlit_3269}
-	var result *java.String = jlit_3270
+	var wkt []*java.String = []*java.String{jlit_3631, jlit_3650, jlit_3651, jlit_3652}
+	var result *java.String = jlit_3653
 	this.runLineSequencer_StringArr_String(wkt, result)
 }
 func (this *OperationLinemerge_LineSequencerTest) TestMultipleGraphsWithRing() {
-	var wkt []*java.String = []*java.String{jlit_3248, jlit_3267, jlit_3268, jlit_3269, jlit_3271, jlit_3272}
-	var result *java.String = jlit_3273
+	var wkt []*java.String = []*java.String{jlit_3631, jlit_3650, jlit_3651, jlit_3652, jlit_3654, jlit_3655}
+	var result *java.String = jlit_3656
 	this.runLineSequencer_StringArr_String(wkt, result)
 }
 func (this *OperationLinemerge_LineSequencerTest) TestMultipleGraphsWithMultipeRings() {
-	var wkt []*java.String = []*java.String{jlit_3248, jlit_3267, jlit_3274, jlit_3268, jlit_3269, jlit_3271, jlit_3272}
-	var result *java.String = jlit_3275
+	var wkt []*java.String = []*java.String{jlit_3631, jlit_3650, jlit_3657, jlit_3651, jlit_3652, jlit_3654, jlit_3655}
+	var result *java.String = jlit_3658
 	this.runLineSequencer_StringArr_String(wkt, result)
 }
 func (this *OperationLinemerge_LineSequencerTest) TestLineSequence() {
-	var wkt *java.String = jlit_3248
+	var wkt *java.String = jlit_3631
 	this.runIsSequenced_String_boolean(wkt, true)
 }
 func (this *OperationLinemerge_LineSequencerTest) TestSplitLineSequence() {
-	var wkt *java.String = jlit_3276
+	var wkt *java.String = jlit_3659
 	this.runIsSequenced_String_boolean(wkt, true)
 }
 func (this *OperationLinemerge_LineSequencerTest) TestBadLineSequence() {
-	var wkt *java.String = jlit_3277
+	var wkt *java.String = jlit_3660
 	this.runIsSequenced_String_boolean(wkt, false)
 }
 func (this *OperationLinemerge_LineSequencerTest) runLineSequencer_StringArr_String(inputWKT []*java.String, expectedWKT *java.String) {
@@ -119,8 +119,8 @@ func (this *OperationLinemerge_LineSequencerTest) runLineSequencer_StringArr_Str
 		var result *Geom_Geometry = sequencer.GetSequencedLineStrings()
 		var isOK bool = expected.EqualsNorm_Geometry(result)
 		if !isOK {
-			java.System_out.Println_String(java.Concat(jlit_3278, java.StrOfObject(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(expected))))))
-			java.System_out.Println_String(java.Concat(jlit_3279, java.StrOfObject(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(result))))))
+			java.System_out.Println_String(java.Concat(jlit_3661, java.StrOfObject(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(expected))))))
+			java.System_out.Println_String(java.Concat(jlit_3662, java.StrOfObject(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(result))))))
 		}
 		junit.TestCase_assertTrue_boolean(isOK)
 		var isSequenced bool = OperationLinemerge_LineSequencer_isSequenced(result)
@@ -160,7 +160,7 @@ func (this *OperationLinemerge_LineSequencerTest) FromWKT_StringArr(wkts []*java
 }
 func TestOperationLinemerge_LineSequencerTest_test2SimpleLoops(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationLinemerge_LineSequencerTest_new(jlit_3280)
+		tc := OperationLinemerge_LineSequencerTest_new(jlit_3663)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.Test2SimpleLoops()
@@ -168,7 +168,7 @@ func TestOperationLinemerge_LineSequencerTest_test2SimpleLoops(t *testing.T) {
 }
 func TestOperationLinemerge_LineSequencerTest_testBadLineSequence(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationLinemerge_LineSequencerTest_new(jlit_3281)
+		tc := OperationLinemerge_LineSequencerTest_new(jlit_3664)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestBadLineSequence()
@@ -176,7 +176,7 @@ func TestOperationLinemerge_LineSequencerTest_testBadLineSequence(t *testing.T) 
 }
 func TestOperationLinemerge_LineSequencerTest_testLineSequence(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationLinemerge_LineSequencerTest_new(jlit_3282)
+		tc := OperationLinemerge_LineSequencerTest_new(jlit_3665)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestLineSequence()
@@ -184,7 +184,7 @@ func TestOperationLinemerge_LineSequencerTest_testLineSequence(t *testing.T) {
 }
 func TestOperationLinemerge_LineSequencerTest_testLineWithRing(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationLinemerge_LineSequencerTest_new(jlit_3283)
+		tc := OperationLinemerge_LineSequencerTest_new(jlit_3666)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestLineWithRing()
@@ -192,7 +192,7 @@ func TestOperationLinemerge_LineSequencerTest_testLineWithRing(t *testing.T) {
 }
 func TestOperationLinemerge_LineSequencerTest_testMultipleGraphsWithMultipeRings(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationLinemerge_LineSequencerTest_new(jlit_3284)
+		tc := OperationLinemerge_LineSequencerTest_new(jlit_3667)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestMultipleGraphsWithMultipeRings()
@@ -200,7 +200,7 @@ func TestOperationLinemerge_LineSequencerTest_testMultipleGraphsWithMultipeRings
 }
 func TestOperationLinemerge_LineSequencerTest_testMultipleGraphsWithRing(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationLinemerge_LineSequencerTest_new(jlit_3285)
+		tc := OperationLinemerge_LineSequencerTest_new(jlit_3668)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestMultipleGraphsWithRing()
@@ -208,7 +208,7 @@ func TestOperationLinemerge_LineSequencerTest_testMultipleGraphsWithRing(t *test
 }
 func TestOperationLinemerge_LineSequencerTest_testSimple(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationLinemerge_LineSequencerTest_new(jlit_526)
+		tc := OperationLinemerge_LineSequencerTest_new(jlit_540)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestSimple()
@@ -216,7 +216,7 @@ func TestOperationLinemerge_LineSequencerTest_testSimple(t *testing.T) {
 }
 func TestOperationLinemerge_LineSequencerTest_testSimpleBigLoop(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationLinemerge_LineSequencerTest_new(jlit_3286)
+		tc := OperationLinemerge_LineSequencerTest_new(jlit_3669)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestSimpleBigLoop()
@@ -224,7 +224,7 @@ func TestOperationLinemerge_LineSequencerTest_testSimpleBigLoop(t *testing.T) {
 }
 func TestOperationLinemerge_LineSequencerTest_testSimpleLoop(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationLinemerge_LineSequencerTest_new(jlit_3287)
+		tc := OperationLinemerge_LineSequencerTest_new(jlit_3670)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestSimpleLoop()
@@ -232,7 +232,7 @@ func TestOperationLinemerge_LineSequencerTest_testSimpleLoop(t *testing.T) {
 }
 func TestOperationLinemerge_LineSequencerTest_testSimpleLoopWithTail(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationLinemerge_LineSequencerTest_new(jlit_3288)
+		tc := OperationLinemerge_LineSequencerTest_new(jlit_3671)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestSimpleLoopWithTail()
@@ -240,7 +240,7 @@ func TestOperationLinemerge_LineSequencerTest_testSimpleLoopWithTail(t *testing.
 }
 func TestOperationLinemerge_LineSequencerTest_testSplitLineSequence(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationLinemerge_LineSequencerTest_new(jlit_3289)
+		tc := OperationLinemerge_LineSequencerTest_new(jlit_3672)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestSplitLineSequence()
@@ -248,7 +248,7 @@ func TestOperationLinemerge_LineSequencerTest_testSplitLineSequence(t *testing.T
 }
 func TestOperationLinemerge_LineSequencerTest_testWide8WithTail(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationLinemerge_LineSequencerTest_new(jlit_3290)
+		tc := OperationLinemerge_LineSequencerTest_new(jlit_3673)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestWide8WithTail()

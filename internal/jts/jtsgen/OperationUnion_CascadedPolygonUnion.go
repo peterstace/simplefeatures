@@ -104,7 +104,7 @@ func OperationUnion_CascadedPolygonUnion_restrictToPolygons(g *Geom_Geometry) *G
 }
 func (this *OperationUnion_CascadedPolygonUnion) Union() *Geom_Geometry {
 	if this.inputPolys.Load() == nil {
-		panic(java.Ref(java.IllegalStateException_new_String(jlit_373)))
+		panic(java.Ref(java.IllegalStateException_new_String(jlit_384)))
 	}
 	if this.inputPolys.Load().IsEmpty() {
 		return nil
@@ -178,12 +178,12 @@ func (this *OperationUnion_CascadedPolygonUnion) unionSafe_Geometry_Geometry(g0 
 	}
 	this.countRemainder--
 	if Util_Debug_isDebugging() {
-		Util_Debug_println(java.Ref(java.Concat(jlit_374, java.StrOfInt(int32(this.countRemainder)), jlit_375, java.StrOfInt(int32(this.countInput)))))
-		Util_Debug_print_String(java.Concat(jlit_376, java.StrOfInt(int32(g0.GetNumPoints())), jlit_377, java.StrOfInt(int32(g1.GetNumPoints())), jlit_378))
+		Util_Debug_println(java.Ref(java.Concat(jlit_385, java.StrOfInt(int32(this.countRemainder)), jlit_386, java.StrOfInt(int32(this.countInput)))))
+		Util_Debug_print_String(java.Concat(jlit_387, java.StrOfInt(int32(g0.GetNumPoints())), jlit_388, java.StrOfInt(int32(g1.GetNumPoints())), jlit_389))
 	}
 	var union *Geom_Geometry = this.unionActual_Geometry_Geometry(g0, g1)
 	if Util_Debug_isDebugging() {
-		Util_Debug_println(java.Ref(java.Concat(jlit_379, java.StrOfInt(int32(union.GetNumPoints())))))
+		Util_Debug_println(java.Ref(java.Concat(jlit_390, java.StrOfInt(int32(union.GetNumPoints())))))
 	}
 	return union
 }

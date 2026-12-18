@@ -175,11 +175,11 @@ func (this *Geomgraph_Label) ToLine_int(geomIndex int32) {
 func (this *Geomgraph_Label) ToString() *java.String {
 	var buf *java.StringBuffer = java.StringBuffer_new()
 	if this.elt[int32(0)] != nil {
-		buf.Append_String(jlit_151)
+		buf.Append_String(jlit_160)
 		buf.Append_String(this.elt[int32(0)].ToString())
 	}
 	if this.elt[int32(1)] != nil {
-		buf.Append_String(jlit_152)
+		buf.Append_String(jlit_161)
 		buf.Append_String(this.elt[int32(1)].ToString())
 	}
 	return buf.ToString()

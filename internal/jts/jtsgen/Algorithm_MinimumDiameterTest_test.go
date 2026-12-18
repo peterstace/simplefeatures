@@ -52,22 +52,22 @@ func (this *Algorithm_MinimumDiameterTest) Algorithm_MinimumDiameterTest_init(na
 	this.TestCase.TestCase_init_String(name)
 }
 func (this *Algorithm_MinimumDiameterTest) TestMinimumDiameter1() {
-	this.doMinimumDiameterTest_boolean_String_Coordinate_Coordinate(true, jlit_597, Geom_Coordinate_new_double_double(float64(int32(0)), float64(int32(240))), Geom_Coordinate_new_double_double(float64(int32(0)), float64(int32(240))))
+	this.doMinimumDiameterTest_boolean_String_Coordinate_Coordinate(true, jlit_632, Geom_Coordinate_new_double_double(float64(int32(0)), float64(int32(240))), Geom_Coordinate_new_double_double(float64(int32(0)), float64(int32(240))))
 }
 func (this *Algorithm_MinimumDiameterTest) TestMinimumDiameter2() {
-	this.doMinimumDiameterTest_boolean_String_Coordinate_Coordinate(true, jlit_598, Geom_Coordinate_new_double_double(float64(int32(0)), float64(int32(240))), Geom_Coordinate_new_double_double(float64(int32(0)), float64(int32(240))))
+	this.doMinimumDiameterTest_boolean_String_Coordinate_Coordinate(true, jlit_633, Geom_Coordinate_new_double_double(float64(int32(0)), float64(int32(240))), Geom_Coordinate_new_double_double(float64(int32(0)), float64(int32(240))))
 }
 func (this *Algorithm_MinimumDiameterTest) TestMinimumDiameter3() {
-	this.doMinimumDiameterTest_boolean_String_Coordinate_Coordinate(true, jlit_599, Geom_Coordinate_new_double_double(float64(int32(220)), float64(int32(240))), Geom_Coordinate_new_double_double(float64(int32(0)), float64(int32(240))))
+	this.doMinimumDiameterTest_boolean_String_Coordinate_Coordinate(true, jlit_634, Geom_Coordinate_new_double_double(float64(int32(220)), float64(int32(240))), Geom_Coordinate_new_double_double(float64(int32(0)), float64(int32(240))))
 }
 func (this *Algorithm_MinimumDiameterTest) TestMinimumDiameter4() {
-	this.doMinimumDiameterTest_boolean_String_Coordinate_Coordinate(true, jlit_599, Geom_Coordinate_new_double_double(float64(int32(220)), float64(int32(240))), Geom_Coordinate_new_double_double(float64(int32(0)), float64(int32(240))))
+	this.doMinimumDiameterTest_boolean_String_Coordinate_Coordinate(true, jlit_634, Geom_Coordinate_new_double_double(float64(int32(220)), float64(int32(240))), Geom_Coordinate_new_double_double(float64(int32(0)), float64(int32(240))))
 }
 func (this *Algorithm_MinimumDiameterTest) TestMinimumDiameter5() {
-	this.doMinimumDiameterTest_boolean_String_Coordinate_Coordinate(true, jlit_600, Geom_Coordinate_new_double_double(float64(185.86206896551724), float64(79.65517241379311)), Geom_Coordinate_new_double_double(float64(int32(0)), float64(int32(0))))
+	this.doMinimumDiameterTest_boolean_String_Coordinate_Coordinate(true, jlit_635, Geom_Coordinate_new_double_double(float64(185.86206896551724), float64(79.65517241379311)), Geom_Coordinate_new_double_double(float64(int32(0)), float64(int32(0))))
 }
 func (this *Algorithm_MinimumDiameterTest) TestMinimumDiameter6() {
-	this.doMinimumDiameterTest_boolean_String_Coordinate_Coordinate(false, jlit_601, Geom_Coordinate_new_double_double(float64(64.46262341325811), float64(196.41184767277855)), Geom_Coordinate_new_double_double(float64(int32(95)), float64(int32(35))))
+	this.doMinimumDiameterTest_boolean_String_Coordinate_Coordinate(false, jlit_636, Geom_Coordinate_new_double_double(float64(64.46262341325811), float64(196.41184767277855)), Geom_Coordinate_new_double_double(float64(int32(95)), float64(int32(35))))
 }
 func (this *Algorithm_MinimumDiameterTest) doMinimumDiameterTest_boolean_String_Coordinate_Coordinate(convex bool, wkt *java.String, c0 *Geom_Coordinate, c1 *Geom_Coordinate) {
 	var minimumDiameter []*Geom_Coordinate = Algorithm_MinimumDiameter_new_Geometry_boolean(Io_WKTReader_new().Read_String(wkt), convex).GetDiameter().GetCoordinates_impl()
@@ -79,7 +79,7 @@ func (this *Algorithm_MinimumDiameterTest) doMinimumDiameterTest_boolean_String_
 }
 func TestAlgorithm_MinimumDiameterTest_testMinimumDiameter1(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_MinimumDiameterTest_new(jlit_602)
+		tc := Algorithm_MinimumDiameterTest_new(jlit_637)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestMinimumDiameter1()
@@ -87,7 +87,7 @@ func TestAlgorithm_MinimumDiameterTest_testMinimumDiameter1(t *testing.T) {
 }
 func TestAlgorithm_MinimumDiameterTest_testMinimumDiameter2(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_MinimumDiameterTest_new(jlit_603)
+		tc := Algorithm_MinimumDiameterTest_new(jlit_638)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestMinimumDiameter2()
@@ -95,7 +95,7 @@ func TestAlgorithm_MinimumDiameterTest_testMinimumDiameter2(t *testing.T) {
 }
 func TestAlgorithm_MinimumDiameterTest_testMinimumDiameter3(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_MinimumDiameterTest_new(jlit_604)
+		tc := Algorithm_MinimumDiameterTest_new(jlit_639)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestMinimumDiameter3()
@@ -103,7 +103,7 @@ func TestAlgorithm_MinimumDiameterTest_testMinimumDiameter3(t *testing.T) {
 }
 func TestAlgorithm_MinimumDiameterTest_testMinimumDiameter4(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_MinimumDiameterTest_new(jlit_605)
+		tc := Algorithm_MinimumDiameterTest_new(jlit_640)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestMinimumDiameter4()
@@ -111,7 +111,7 @@ func TestAlgorithm_MinimumDiameterTest_testMinimumDiameter4(t *testing.T) {
 }
 func TestAlgorithm_MinimumDiameterTest_testMinimumDiameter5(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_MinimumDiameterTest_new(jlit_606)
+		tc := Algorithm_MinimumDiameterTest_new(jlit_641)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestMinimumDiameter5()
@@ -119,7 +119,7 @@ func TestAlgorithm_MinimumDiameterTest_testMinimumDiameter5(t *testing.T) {
 }
 func TestAlgorithm_MinimumDiameterTest_testMinimumDiameter6(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_MinimumDiameterTest_new(jlit_607)
+		tc := Algorithm_MinimumDiameterTest_new(jlit_642)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestMinimumDiameter6()

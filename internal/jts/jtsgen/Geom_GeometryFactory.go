@@ -277,7 +277,7 @@ func (this *Geom_GeometryFactory) BuildGeometry_Collection(geomList java.Collect
 				}
 			}
 		}
-		Util_Assert_shouldNeverReachHere_String(java.Concat(jlit_69, java.ObjectImpl_GetClass(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(geom0)))).GetName()))
+		Util_Assert_shouldNeverReachHere_String(java.Concat(jlit_77, java.ObjectImpl_GetClass(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(geom0)))).GetName()))
 	}
 	return geom0
 }
@@ -307,7 +307,7 @@ func (this *Geom_GeometryFactory) CreateEmpty_int(dimension int32) *Geom_Geometr
 		case int32(2):
 			return (*Geom_Geometry)(unsafe.Pointer(this.CreatePolygon()))
 		default:
-			panic(java.Ref(java.IllegalArgumentException_new_String(java.Concat(jlit_70, java.StrOfInt(int32(dimension))))))
+			panic(java.Ref(java.IllegalArgumentException_new_String(java.Concat(jlit_78, java.StrOfInt(int32(dimension))))))
 		}
 	}
 	panic("unreachable")
@@ -356,20 +356,20 @@ func Geom_GeometryFactory_CoordSeqCloneOp_isInstance(o any) bool {
 	return ok
 }
 func Geom_GeometryFactory_CoordSeqCloneOp_isKind(p *GeomUtil_GeometryEditor_CoordinateSequenceOperation) bool {
-	return p != nil && p.jkind_ >= 46 && p.jkind_ <= 46
+	return p != nil && p.jkind_ >= 47 && p.jkind_ <= 47
 }
 func Geom_GeometryFactory_CoordSeqCloneOp_downcast(p *GeomUtil_GeometryEditor_CoordinateSequenceOperation) *Geom_GeometryFactory_CoordSeqCloneOp {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 46 || p.jkind_ > 46 {
+	if p.jkind_ < 47 || p.jkind_ > 47 {
 		panic(java.ClassCastError(GeomUtil_GeometryEditor_CoordinateSequenceOperation_toAny(p), "org.locationtech.jts.geom.GeometryFactory$CoordSeqCloneOp"))
 	}
 	return (*Geom_GeometryFactory_CoordSeqCloneOp)(unsafe.Pointer(p))
 }
 func Geom_GeometryFactory_CoordSeqCloneOp_new(coordinateSequenceFactory Geom_CoordinateSequenceFactory) *Geom_GeometryFactory_CoordSeqCloneOp {
 	this := &Geom_GeometryFactory_CoordSeqCloneOp{}
-	this.jkind_ = 46
+	this.jkind_ = 47
 	this.Geom_GeometryFactory_CoordSeqCloneOp_init(coordinateSequenceFactory)
 	return this
 }

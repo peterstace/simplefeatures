@@ -93,7 +93,7 @@ func (this *Geom_CoordinateTest) TestSetOrdinate() {
 }
 func (this *Geom_CoordinateTest) TestEquals() {
 	var c1 *Geom_Coordinate = Geom_Coordinate_new_double_double_double(float64(int32(1)), float64(int32(2)), float64(int32(3)))
-	var s *java.String = jlit_1372
+	var s *java.String = jlit_1624
 	junit.TestCase_assertTrue_boolean((!c1.Equals_Object(java.Ref(s))))
 	var c2 *Geom_Coordinate = Geom_Coordinate_new_double_double_double(float64(int32(1)), float64(int32(2)), float64(int32(3)))
 	junit.TestCase_assertTrue_boolean(c1.Equals2D_Coordinate(c2))
@@ -135,7 +135,7 @@ func (this *Geom_CoordinateTest) TestCompareTo() {
 	junit.TestCase_assertEquals_int_int(int32(0), highest.CompareTo_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(equalToHighest)))))
 }
 func (this *Geom_CoordinateTest) TestToString() {
-	var expectedResult *java.String = jlit_1373
+	var expectedResult *java.String = jlit_1625
 	var actualResult *java.String = Geom_Coordinate_new_double_double_double(float64(100.0), float64(200.0), float64(50.0)).ToString()
 	junit.TestCase_assertEquals_String_String(expectedResult, actualResult)
 }
@@ -212,7 +212,7 @@ func (this *Geom_CoordinateTest) checkZUnsupported_Coordinate(coord *Geom_Coordi
 	java.Try(func() int {
 		{
 			coord.SetZ_double(float64(0.0))
-			junit.TestCase_fail_String(java.Concat(java.ObjectImpl_GetClass(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(coord)))).GetSimpleName(), jlit_1374))
+			junit.TestCase_fail_String(java.Concat(java.ObjectImpl_GetClass(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(coord)))).GetSimpleName(), jlit_1626))
 		}
 		return 0
 	}, func(jex any) (int, bool) {
@@ -227,13 +227,13 @@ func (this *Geom_CoordinateTest) checkZUnsupported_Coordinate(coord *Geom_Coordi
 	}, nil)
 	junit.TestCase_assertTrue_boolean(java.Double_isNaN(coord.z))
 	coord.z = float64(0.0)
-	junit.TestCase_assertTrue_String_boolean(jlit_1375, java.Double_isNaN(coord.GetZ()))
+	junit.TestCase_assertTrue_String_boolean(jlit_1627, java.Double_isNaN(coord.GetZ()))
 }
 func (this *Geom_CoordinateTest) checkMUnsupported_Coordinate(coord *Geom_Coordinate) {
 	java.Try(func() int {
 		{
 			coord.SetM_double(float64(0.0))
-			junit.TestCase_fail_String(java.Concat(java.ObjectImpl_GetClass(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(coord)))).GetSimpleName(), jlit_1376))
+			junit.TestCase_fail_String(java.Concat(java.ObjectImpl_GetClass(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(coord)))).GetSimpleName(), jlit_1628))
 		}
 		return 0
 	}, func(jex any) (int, bool) {
@@ -250,7 +250,7 @@ func (this *Geom_CoordinateTest) checkMUnsupported_Coordinate(coord *Geom_Coordi
 }
 func TestGeom_CoordinateTest_testClone(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_CoordinateTest_new(jlit_1377)
+		tc := Geom_CoordinateTest_new(jlit_1599)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestClone()
@@ -258,7 +258,7 @@ func TestGeom_CoordinateTest_testClone(t *testing.T) {
 }
 func TestGeom_CoordinateTest_testCompareTo(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_CoordinateTest_new(jlit_1378)
+		tc := Geom_CoordinateTest_new(jlit_1629)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestCompareTo()
@@ -266,7 +266,7 @@ func TestGeom_CoordinateTest_testCompareTo(t *testing.T) {
 }
 func TestGeom_CoordinateTest_testConstructor2D(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_CoordinateTest_new(jlit_1379)
+		tc := Geom_CoordinateTest_new(jlit_1630)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestConstructor2D()
@@ -274,7 +274,7 @@ func TestGeom_CoordinateTest_testConstructor2D(t *testing.T) {
 }
 func TestGeom_CoordinateTest_testConstructor3D(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_CoordinateTest_new(jlit_1380)
+		tc := Geom_CoordinateTest_new(jlit_1631)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestConstructor3D()
@@ -282,7 +282,7 @@ func TestGeom_CoordinateTest_testConstructor3D(t *testing.T) {
 }
 func TestGeom_CoordinateTest_testCoordinateHash(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_CoordinateTest_new(jlit_1381)
+		tc := Geom_CoordinateTest_new(jlit_1632)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestCoordinateHash()
@@ -290,7 +290,7 @@ func TestGeom_CoordinateTest_testCoordinateHash(t *testing.T) {
 }
 func TestGeom_CoordinateTest_testCoordinateXY(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_CoordinateTest_new(jlit_1382)
+		tc := Geom_CoordinateTest_new(jlit_1633)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestCoordinateXY()
@@ -298,7 +298,7 @@ func TestGeom_CoordinateTest_testCoordinateXY(t *testing.T) {
 }
 func TestGeom_CoordinateTest_testCoordinateXYM(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_CoordinateTest_new(jlit_1383)
+		tc := Geom_CoordinateTest_new(jlit_1634)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestCoordinateXYM()
@@ -306,7 +306,7 @@ func TestGeom_CoordinateTest_testCoordinateXYM(t *testing.T) {
 }
 func TestGeom_CoordinateTest_testCoordinateXYZM(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_CoordinateTest_new(jlit_1384)
+		tc := Geom_CoordinateTest_new(jlit_1635)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestCoordinateXYZM()
@@ -314,7 +314,7 @@ func TestGeom_CoordinateTest_testCoordinateXYZM(t *testing.T) {
 }
 func TestGeom_CoordinateTest_testCopyConstructor3D(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_CoordinateTest_new(jlit_1385)
+		tc := Geom_CoordinateTest_new(jlit_1636)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestCopyConstructor3D()
@@ -322,7 +322,7 @@ func TestGeom_CoordinateTest_testCopyConstructor3D(t *testing.T) {
 }
 func TestGeom_CoordinateTest_testDefaultConstructor(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_CoordinateTest_new(jlit_1386)
+		tc := Geom_CoordinateTest_new(jlit_1637)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestDefaultConstructor()
@@ -330,7 +330,7 @@ func TestGeom_CoordinateTest_testDefaultConstructor(t *testing.T) {
 }
 func TestGeom_CoordinateTest_testDistance(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_CoordinateTest_new(jlit_1387)
+		tc := Geom_CoordinateTest_new(jlit_1638)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestDistance()
@@ -338,7 +338,7 @@ func TestGeom_CoordinateTest_testDistance(t *testing.T) {
 }
 func TestGeom_CoordinateTest_testDistance3D(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_CoordinateTest_new(jlit_1388)
+		tc := Geom_CoordinateTest_new(jlit_1639)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestDistance3D()
@@ -346,7 +346,7 @@ func TestGeom_CoordinateTest_testDistance3D(t *testing.T) {
 }
 func TestGeom_CoordinateTest_testEquals(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_CoordinateTest_new(jlit_1389)
+		tc := Geom_CoordinateTest_new(jlit_1640)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestEquals()
@@ -354,7 +354,7 @@ func TestGeom_CoordinateTest_testEquals(t *testing.T) {
 }
 func TestGeom_CoordinateTest_testEquals2D(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_CoordinateTest_new(jlit_1390)
+		tc := Geom_CoordinateTest_new(jlit_1641)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestEquals2D()
@@ -362,7 +362,7 @@ func TestGeom_CoordinateTest_testEquals2D(t *testing.T) {
 }
 func TestGeom_CoordinateTest_testEquals2DWithinTolerance(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_CoordinateTest_new(jlit_1391)
+		tc := Geom_CoordinateTest_new(jlit_1642)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestEquals2DWithinTolerance()
@@ -370,7 +370,7 @@ func TestGeom_CoordinateTest_testEquals2DWithinTolerance(t *testing.T) {
 }
 func TestGeom_CoordinateTest_testEquals3D(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_CoordinateTest_new(jlit_1392)
+		tc := Geom_CoordinateTest_new(jlit_1643)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestEquals3D()
@@ -378,7 +378,7 @@ func TestGeom_CoordinateTest_testEquals3D(t *testing.T) {
 }
 func TestGeom_CoordinateTest_testEqualsInZ(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_CoordinateTest_new(jlit_1393)
+		tc := Geom_CoordinateTest_new(jlit_1644)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestEqualsInZ()
@@ -386,7 +386,7 @@ func TestGeom_CoordinateTest_testEqualsInZ(t *testing.T) {
 }
 func TestGeom_CoordinateTest_testGetOrdinate(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_CoordinateTest_new(jlit_1394)
+		tc := Geom_CoordinateTest_new(jlit_1645)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestGetOrdinate()
@@ -394,7 +394,7 @@ func TestGeom_CoordinateTest_testGetOrdinate(t *testing.T) {
 }
 func TestGeom_CoordinateTest_testSetCoordinate(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_CoordinateTest_new(jlit_1395)
+		tc := Geom_CoordinateTest_new(jlit_1646)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestSetCoordinate()
@@ -402,7 +402,7 @@ func TestGeom_CoordinateTest_testSetCoordinate(t *testing.T) {
 }
 func TestGeom_CoordinateTest_testSetOrdinate(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_CoordinateTest_new(jlit_1396)
+		tc := Geom_CoordinateTest_new(jlit_1647)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestSetOrdinate()
@@ -410,7 +410,7 @@ func TestGeom_CoordinateTest_testSetOrdinate(t *testing.T) {
 }
 func TestGeom_CoordinateTest_testToString(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_CoordinateTest_new(jlit_1397)
+		tc := Geom_CoordinateTest_new(jlit_1648)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestToString()

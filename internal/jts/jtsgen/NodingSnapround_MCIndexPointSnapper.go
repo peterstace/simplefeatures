@@ -152,20 +152,20 @@ func NodingSnapround_MCIndexPointSnapper_HotPixelSnapAction_isInstance(o any) bo
 	return ok
 }
 func NodingSnapround_MCIndexPointSnapper_HotPixelSnapAction_isKind(p *IndexChain_MonotoneChainSelectAction) bool {
-	return p != nil && p.jkind_ >= 117 && p.jkind_ <= 117
+	return p != nil && p.jkind_ >= 121 && p.jkind_ <= 121
 }
 func NodingSnapround_MCIndexPointSnapper_HotPixelSnapAction_downcast(p *IndexChain_MonotoneChainSelectAction) *NodingSnapround_MCIndexPointSnapper_HotPixelSnapAction {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 117 || p.jkind_ > 117 {
+	if p.jkind_ < 121 || p.jkind_ > 121 {
 		panic(java.ClassCastError(IndexChain_MonotoneChainSelectAction_toAny(p), "org.locationtech.jts.noding.snapround.MCIndexPointSnapper$HotPixelSnapAction"))
 	}
 	return (*NodingSnapround_MCIndexPointSnapper_HotPixelSnapAction)(unsafe.Pointer(p))
 }
 func NodingSnapround_MCIndexPointSnapper_HotPixelSnapAction_new(hotPixel *NodingSnapround_HotPixel, parentEdge Noding_SegmentString, hotPixelVertexIndex int32) *NodingSnapround_MCIndexPointSnapper_HotPixelSnapAction {
 	this := &NodingSnapround_MCIndexPointSnapper_HotPixelSnapAction{}
-	this.jkind_ = 117
+	this.jkind_ = 121
 	this.NodingSnapround_MCIndexPointSnapper_HotPixelSnapAction_init(hotPixel, parentEdge, hotPixelVertexIndex)
 	return this
 }

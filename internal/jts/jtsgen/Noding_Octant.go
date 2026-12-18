@@ -41,7 +41,7 @@ func (this *Noding_Octant) Noding_Octant_init() {
 }
 func Noding_Octant_octant_double_double(dx float64, dy float64) int32 {
 	if (dx == float64(0.0)) && (dy == float64(0.0)) {
-		panic(java.Ref(java.IllegalArgumentException_new_String(java.Concat(jlit_255, java.StrOfDouble(dx), jlit_39, java.StrOfDouble(dy), jlit_96))))
+		panic(java.Ref(java.IllegalArgumentException_new_String(java.Concat(jlit_268, java.StrOfDouble(dx), jlit_47, java.StrOfDouble(dy), jlit_104))))
 	}
 	var adx float64 = java.Math_abs_double(dx)
 	var ady float64 = java.Math_abs_double(dy)
@@ -80,7 +80,7 @@ func Noding_Octant_octant_Coordinate_Coordinate(p0 *Geom_Coordinate, p1 *Geom_Co
 	var dx float64 = (p1.x - p0.x)
 	var dy float64 = (p1.y - p0.y)
 	if (dx == float64(0.0)) && (dy == float64(0.0)) {
-		panic(java.Ref(java.IllegalArgumentException_new_String(java.Concat(jlit_256, java.StrOfObject(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(p0))))))))
+		panic(java.Ref(java.IllegalArgumentException_new_String(java.Concat(jlit_269, java.StrOfObject(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(p0))))))))
 	}
 	return Noding_Octant_octant_double_double(dx, dy)
 }

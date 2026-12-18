@@ -34,13 +34,13 @@ func Densify_DensifierTest_isInstance(o any) bool {
 	return ok
 }
 func Densify_DensifierTest_isKind(p *Testjts_GeometryTestCase) bool {
-	return p != nil && p.jkind_ >= 217 && p.jkind_ <= 217
+	return p != nil && p.jkind_ >= 226 && p.jkind_ <= 226
 }
 func Densify_DensifierTest_downcast(p *Testjts_GeometryTestCase) *Densify_DensifierTest {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 217 || p.jkind_ > 217 {
+	if p.jkind_ < 226 || p.jkind_ > 226 {
 		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.densify.DensifierTest"))
 	}
 	return (*Densify_DensifierTest)(unsafe.Pointer(p))
@@ -50,7 +50,7 @@ const Densify_DensifierTest_TOLERANCE float64 = float64(1.0e-6)
 
 func Densify_DensifierTest_new(name *java.String) *Densify_DensifierTest {
 	this := &Densify_DensifierTest{}
-	this.jkind_ = 217
+	this.jkind_ = 226
 	this.JSetSelf(this)
 	this.Densify_DensifierTest_init(name)
 	return this
@@ -59,31 +59,34 @@ func (this *Densify_DensifierTest) Densify_DensifierTest_init(name *java.String)
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *Densify_DensifierTest) TestLine() {
-	this.checkDensify_String_double_String(jlit_1244, float64(int32(10)), jlit_1245)
+	this.checkDensify_String_double_String(jlit_1480, float64(int32(10)), jlit_1481)
 }
 func (this *Densify_DensifierTest) TestLineOfToleranceLength() {
-	this.checkDensify_String_double_String(jlit_477, float64(int32(10)), jlit_477)
+	this.checkDensify_String_double_String(jlit_488, float64(int32(10)), jlit_488)
 }
 func (this *Densify_DensifierTest) TestLineWithToleranceLengthSeg() {
-	this.checkDensify_String_double_String(jlit_1246, float64(int32(10)), jlit_1247)
+	this.checkDensify_String_double_String(jlit_1482, float64(int32(10)), jlit_1483)
 }
 func (this *Densify_DensifierTest) TestLineEmpty() {
-	this.checkDensify_String_double_String(jlit_1038, float64(int32(10)), jlit_1038)
+	this.checkDensify_String_double_String(jlit_896, float64(int32(10)), jlit_896)
 }
 func (this *Densify_DensifierTest) TestPointUnchanged() {
-	this.checkDensify_String_double_String(jlit_471, float64(int32(10)), jlit_471)
+	this.checkDensify_String_double_String(jlit_482, float64(int32(10)), jlit_482)
 }
 func (this *Densify_DensifierTest) TestPolygonEmpty() {
-	this.checkDensify_String_double_String(jlit_534, float64(int32(10)), jlit_534)
+	this.checkDensify_String_double_String(jlit_548, float64(int32(10)), jlit_548)
 }
 func (this *Densify_DensifierTest) TestBox() {
-	this.checkDensify_String_double_String(jlit_1248, float64(int32(10)), jlit_1249)
+	this.checkDensify_String_double_String(jlit_1484, float64(int32(10)), jlit_1485)
 }
 func (this *Densify_DensifierTest) TestBoxNoValidate() {
-	this.checkDensifyNoValidate_String_double_String(jlit_1248, float64(int32(10)), jlit_1249)
+	this.checkDensifyNoValidate_String_double_String(jlit_1484, float64(int32(10)), jlit_1485)
+}
+func (this *Densify_DensifierTest) TestInvalidPolygonFixed() {
+	this.checkDensify_String_double_String(jlit_1486, float64(int32(100)), jlit_1487)
 }
 func (this *Densify_DensifierTest) TestLineDensify3D() {
-	this.checkDensifyXYZ_String_double_String(jlit_1250, float64(int32(10)), jlit_1251)
+	this.checkDensifyXYZ_String_double_String(jlit_1488, float64(int32(10)), jlit_1489)
 }
 func (this *Densify_DensifierTest) TestDimension2d() {
 	var gf *Geom_GeometryFactory = Geom_GeometryFactory_new()
@@ -122,7 +125,7 @@ func (this *Densify_DensifierTest) checkDensifyNoValidate_String_double_String(w
 }
 func TestDensify_DensifierTest_testBox(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Densify_DensifierTest_new(jlit_528)
+		tc := Densify_DensifierTest_new(jlit_542)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestBox()
@@ -130,7 +133,7 @@ func TestDensify_DensifierTest_testBox(t *testing.T) {
 }
 func TestDensify_DensifierTest_testBoxNoValidate(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Densify_DensifierTest_new(jlit_1252)
+		tc := Densify_DensifierTest_new(jlit_1490)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestBoxNoValidate()
@@ -138,7 +141,7 @@ func TestDensify_DensifierTest_testBoxNoValidate(t *testing.T) {
 }
 func TestDensify_DensifierTest_testDimension2d(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Densify_DensifierTest_new(jlit_1253)
+		tc := Densify_DensifierTest_new(jlit_1491)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestDimension2d()
@@ -146,15 +149,23 @@ func TestDensify_DensifierTest_testDimension2d(t *testing.T) {
 }
 func TestDensify_DensifierTest_testDimension3d(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Densify_DensifierTest_new(jlit_1254)
+		tc := Densify_DensifierTest_new(jlit_1492)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestDimension3d()
 	})
 }
+func TestDensify_DensifierTest_testInvalidPolygonFixed(t *testing.T) {
+	junit.Run(t, func() {
+		tc := Densify_DensifierTest_new(jlit_1493)
+		tc.SetUp_impl()
+		defer tc.TearDown()
+		tc.TestInvalidPolygonFixed()
+	})
+}
 func TestDensify_DensifierTest_testLine(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Densify_DensifierTest_new(jlit_1255)
+		tc := Densify_DensifierTest_new(jlit_1494)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestLine()
@@ -162,7 +173,7 @@ func TestDensify_DensifierTest_testLine(t *testing.T) {
 }
 func TestDensify_DensifierTest_testLineDensify3D(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Densify_DensifierTest_new(jlit_1256)
+		tc := Densify_DensifierTest_new(jlit_1495)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestLineDensify3D()
@@ -170,7 +181,7 @@ func TestDensify_DensifierTest_testLineDensify3D(t *testing.T) {
 }
 func TestDensify_DensifierTest_testLineEmpty(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Densify_DensifierTest_new(jlit_1257)
+		tc := Densify_DensifierTest_new(jlit_1496)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestLineEmpty()
@@ -178,7 +189,7 @@ func TestDensify_DensifierTest_testLineEmpty(t *testing.T) {
 }
 func TestDensify_DensifierTest_testLineOfToleranceLength(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Densify_DensifierTest_new(jlit_1258)
+		tc := Densify_DensifierTest_new(jlit_1497)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestLineOfToleranceLength()
@@ -186,7 +197,7 @@ func TestDensify_DensifierTest_testLineOfToleranceLength(t *testing.T) {
 }
 func TestDensify_DensifierTest_testLineWithToleranceLengthSeg(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Densify_DensifierTest_new(jlit_1259)
+		tc := Densify_DensifierTest_new(jlit_1498)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestLineWithToleranceLengthSeg()
@@ -194,7 +205,7 @@ func TestDensify_DensifierTest_testLineWithToleranceLengthSeg(t *testing.T) {
 }
 func TestDensify_DensifierTest_testPointUnchanged(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Densify_DensifierTest_new(jlit_1260)
+		tc := Densify_DensifierTest_new(jlit_1499)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPointUnchanged()
@@ -202,7 +213,7 @@ func TestDensify_DensifierTest_testPointUnchanged(t *testing.T) {
 }
 func TestDensify_DensifierTest_testPolygonEmpty(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Densify_DensifierTest_new(jlit_1228)
+		tc := Densify_DensifierTest_new(jlit_1464)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonEmpty()

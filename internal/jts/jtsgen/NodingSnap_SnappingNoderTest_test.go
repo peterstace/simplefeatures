@@ -40,20 +40,20 @@ func NodingSnap_SnappingNoderTest_isInstance(o any) bool {
 	return ok
 }
 func NodingSnap_SnappingNoderTest_isKind(p *Testjts_GeometryTestCase) bool {
-	return p != nil && p.jkind_ >= 240 && p.jkind_ <= 240
+	return p != nil && p.jkind_ >= 252 && p.jkind_ <= 252
 }
 func NodingSnap_SnappingNoderTest_downcast(p *Testjts_GeometryTestCase) *NodingSnap_SnappingNoderTest {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 240 || p.jkind_ > 240 {
+	if p.jkind_ < 252 || p.jkind_ > 252 {
 		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.noding.snap.SnappingNoderTest"))
 	}
 	return (*NodingSnap_SnappingNoderTest)(unsafe.Pointer(p))
 }
 func NodingSnap_SnappingNoderTest_new(name *java.String) *NodingSnap_SnappingNoderTest {
 	this := &NodingSnap_SnappingNoderTest{}
-	this.jkind_ = 240
+	this.jkind_ = 252
 	this.JSetSelf(this)
 	this.NodingSnap_SnappingNoderTest_init(name)
 	return this
@@ -62,40 +62,40 @@ func (this *NodingSnap_SnappingNoderTest) NodingSnap_SnappingNoderTest_init(name
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *NodingSnap_SnappingNoderTest) TestOverlappingLinesWithNearVertex() {
-	var wkt1 *java.String = jlit_2606
-	var wkt2 *java.String = jlit_2607
-	var expected *java.String = jlit_2608
+	var wkt1 *java.String = jlit_2940
+	var wkt2 *java.String = jlit_2941
+	var expected *java.String = jlit_2942
 	this.CheckRounding_String_String_double_String(wkt1, wkt2, float64(int32(1)), expected)
 }
 func (this *NodingSnap_SnappingNoderTest) TestSnappedVertex() {
-	var wkt1 *java.String = jlit_2609
-	var wkt2 *java.String = jlit_2610
-	var expected *java.String = jlit_2611
+	var wkt1 *java.String = jlit_2943
+	var wkt2 *java.String = jlit_2944
+	var expected *java.String = jlit_2945
 	this.CheckRounding_String_String_double_String(wkt1, wkt2, float64(int32(1)), expected)
 }
 func (this *NodingSnap_SnappingNoderTest) TestSelfSnap() {
-	var wkt1 *java.String = jlit_2612
-	var expected *java.String = jlit_2613
+	var wkt1 *java.String = jlit_2946
+	var expected *java.String = jlit_2947
 	this.CheckRounding_String_String_double_String(wkt1, nil, float64(int32(1)), expected)
 }
 func (this *NodingSnap_SnappingNoderTest) TestLineCondensePoints() {
-	var wkt1 *java.String = jlit_2614
-	var expected *java.String = jlit_2615
+	var wkt1 *java.String = jlit_2948
+	var expected *java.String = jlit_2949
 	this.CheckRounding_String_String_double_String(wkt1, nil, float64(int32(1)), expected)
 }
 func (this *NodingSnap_SnappingNoderTest) TestLineDensePointsSelfSnap() {
-	var wkt1 *java.String = jlit_2616
-	var expected *java.String = jlit_2617
+	var wkt1 *java.String = jlit_2950
+	var expected *java.String = jlit_2951
 	this.CheckRounding_String_String_double_String(wkt1, nil, float64(int32(1)), expected)
 }
 func (this *NodingSnap_SnappingNoderTest) TestAlmostCoincidentEdge() {
-	var wkt1 *java.String = jlit_2618
-	var expected *java.String = jlit_2619
+	var wkt1 *java.String = jlit_2952
+	var expected *java.String = jlit_2953
 	this.CheckRounding_String_String_double_String(wkt1, nil, float64(int32(1)), expected)
 }
 func (this *NodingSnap_SnappingNoderTest) TestAlmostCoincidentLines() {
-	var wkt1 *java.String = jlit_2620
-	var expected *java.String = jlit_2621
+	var wkt1 *java.String = jlit_2954
+	var expected *java.String = jlit_2955
 	this.CheckRounding_String_String_double_String(wkt1, nil, float64(int32(1)), expected)
 }
 func (this *NodingSnap_SnappingNoderTest) CheckRounding_String_String_double_String(wkt1 *java.String, wkt2 *java.String, snapDist float64, expectedWKT *java.String) {
@@ -114,7 +114,7 @@ func (this *NodingSnap_SnappingNoderTest) CheckRounding_String_String_double_Str
 }
 func TestNodingSnap_SnappingNoderTest_testAlmostCoincidentEdge(t *testing.T) {
 	junit.Run(t, func() {
-		tc := NodingSnap_SnappingNoderTest_new(jlit_2622)
+		tc := NodingSnap_SnappingNoderTest_new(jlit_2956)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestAlmostCoincidentEdge()
@@ -122,7 +122,7 @@ func TestNodingSnap_SnappingNoderTest_testAlmostCoincidentEdge(t *testing.T) {
 }
 func TestNodingSnap_SnappingNoderTest_testAlmostCoincidentLines(t *testing.T) {
 	junit.Run(t, func() {
-		tc := NodingSnap_SnappingNoderTest_new(jlit_2623)
+		tc := NodingSnap_SnappingNoderTest_new(jlit_2957)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestAlmostCoincidentLines()
@@ -130,7 +130,7 @@ func TestNodingSnap_SnappingNoderTest_testAlmostCoincidentLines(t *testing.T) {
 }
 func TestNodingSnap_SnappingNoderTest_testLineCondensePoints(t *testing.T) {
 	junit.Run(t, func() {
-		tc := NodingSnap_SnappingNoderTest_new(jlit_2624)
+		tc := NodingSnap_SnappingNoderTest_new(jlit_2958)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestLineCondensePoints()
@@ -138,7 +138,7 @@ func TestNodingSnap_SnappingNoderTest_testLineCondensePoints(t *testing.T) {
 }
 func TestNodingSnap_SnappingNoderTest_testLineDensePointsSelfSnap(t *testing.T) {
 	junit.Run(t, func() {
-		tc := NodingSnap_SnappingNoderTest_new(jlit_2625)
+		tc := NodingSnap_SnappingNoderTest_new(jlit_2959)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestLineDensePointsSelfSnap()
@@ -146,7 +146,7 @@ func TestNodingSnap_SnappingNoderTest_testLineDensePointsSelfSnap(t *testing.T) 
 }
 func TestNodingSnap_SnappingNoderTest_testOverlappingLinesWithNearVertex(t *testing.T) {
 	junit.Run(t, func() {
-		tc := NodingSnap_SnappingNoderTest_new(jlit_2626)
+		tc := NodingSnap_SnappingNoderTest_new(jlit_2960)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestOverlappingLinesWithNearVertex()
@@ -154,7 +154,7 @@ func TestNodingSnap_SnappingNoderTest_testOverlappingLinesWithNearVertex(t *test
 }
 func TestNodingSnap_SnappingNoderTest_testSelfSnap(t *testing.T) {
 	junit.Run(t, func() {
-		tc := NodingSnap_SnappingNoderTest_new(jlit_2627)
+		tc := NodingSnap_SnappingNoderTest_new(jlit_2961)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestSelfSnap()
@@ -162,7 +162,7 @@ func TestNodingSnap_SnappingNoderTest_testSelfSnap(t *testing.T) {
 }
 func TestNodingSnap_SnappingNoderTest_testSnappedVertex(t *testing.T) {
 	junit.Run(t, func() {
-		tc := NodingSnap_SnappingNoderTest_new(jlit_2628)
+		tc := NodingSnap_SnappingNoderTest_new(jlit_2962)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestSnappedVertex()

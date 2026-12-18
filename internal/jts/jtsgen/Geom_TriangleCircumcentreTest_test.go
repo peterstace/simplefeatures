@@ -40,20 +40,20 @@ func Geom_TriangleCircumcentreTest_isInstance(o any) bool {
 	return ok
 }
 func Geom_TriangleCircumcentreTest_isKind(p *Testjts_GeometryTestCase) bool {
-	return p != nil && p.jkind_ >= 232 && p.jkind_ <= 232
+	return p != nil && p.jkind_ >= 244 && p.jkind_ <= 244
 }
 func Geom_TriangleCircumcentreTest_downcast(p *Testjts_GeometryTestCase) *Geom_TriangleCircumcentreTest {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 232 || p.jkind_ > 232 {
+	if p.jkind_ < 244 || p.jkind_ > 244 {
 		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.geom.TriangleCircumcentreTest"))
 	}
 	return (*Geom_TriangleCircumcentreTest)(unsafe.Pointer(p))
 }
 func Geom_TriangleCircumcentreTest_new(name *java.String) *Geom_TriangleCircumcentreTest {
 	this := &Geom_TriangleCircumcentreTest{}
-	this.jkind_ = 232
+	this.jkind_ = 244
 	this.JSetSelf(this)
 	this.Geom_TriangleCircumcentreTest_init(name)
 	return this
@@ -81,7 +81,7 @@ func (this *Geom_TriangleCircumcentreTest) TestSquareDiagonalDD() {
 func (this *Geom_TriangleCircumcentreTest) checkCCEqual_Coordinate_Coordinate(cc1 *Geom_Coordinate, cc2 *Geom_Coordinate) {
 	var isEqual bool = cc1.Equals2D_Coordinate(cc2)
 	if !isEqual {
-		java.System_out.Println_String(jlit_1722)
+		java.System_out.Println_String(jlit_2000)
 		java.System_out.Println_String(Io_WKTWriter_toPoint(cc1))
 		java.System_out.Println_String(Io_WKTWriter_toPoint(cc2))
 	}
@@ -89,7 +89,7 @@ func (this *Geom_TriangleCircumcentreTest) checkCCEqual_Coordinate_Coordinate(cc
 }
 func TestGeom_TriangleCircumcentreTest_testSquareDiagonalDD(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_TriangleCircumcentreTest_new(jlit_1723)
+		tc := Geom_TriangleCircumcentreTest_new(jlit_2001)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestSquareDiagonalDD()

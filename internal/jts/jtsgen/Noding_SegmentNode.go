@@ -85,8 +85,8 @@ func (this *Noding_SegmentNode) CompareTo_Object(obj any) int32 {
 }
 func (this *Noding_SegmentNode) Print_PrintStream(out *java.PrintStream) {
 	out.Print_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(this.coord))))
-	out.Print_String(java.Concat(jlit_143, java.StrOfInt(int32(this.segmentIndex))))
+	out.Print_String(java.Concat(jlit_152, java.StrOfInt(int32(this.segmentIndex))))
 }
 func (this *Noding_SegmentNode) ToString() *java.String {
-	return java.Concat(java.StrOfInt(int32(this.segmentIndex)), jlit_135, this.coord.ToString())
+	return java.Concat(java.StrOfInt(int32(this.segmentIndex)), jlit_144, this.coord.ToString())
 }

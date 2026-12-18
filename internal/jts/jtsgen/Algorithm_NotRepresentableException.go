@@ -41,5 +41,5 @@ func Algorithm_NotRepresentableException_new() *Algorithm_NotRepresentableExcept
 	return this
 }
 func (this *Algorithm_NotRepresentableException) Algorithm_NotRepresentableException_init() {
-	this.Exception.Exception_init_String(jlit_19)
+	this.Exception.Exception_init_String(jlit_20)
 }

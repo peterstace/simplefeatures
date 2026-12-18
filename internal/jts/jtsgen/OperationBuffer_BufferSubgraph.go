@@ -175,7 +175,7 @@ func (this *OperationBuffer_BufferSubgraph) computeNodeDepth_Node(n *Geomgraph_N
 		}
 	}
 	if startEdge == nil {
-		panic(java.Ref(Geom_TopologyException_new_String(java.Concat(jlit_263, java.StrOfObject(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(n.GetCoordinate_impl()))))))))
+		panic(java.Ref(Geom_TopologyException_new_String(java.Concat(jlit_276, java.StrOfObject(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(n.GetCoordinate_impl()))))))))
 	}
 	(Geomgraph_DirectedEdgeStar_downcast((*Geomgraph_EdgeEndStar)(unsafe.Pointer(n.GetEdges())))).ComputeDepths_DirectedEdge(startEdge)
 	{

@@ -36,10 +36,10 @@ func Io_OrdinateFormat_isInstance(o any) bool {
 	return ok
 }
 
-var Io_OrdinateFormat_DECIMAL_PATTERN *java.String = jlit_168
-var Io_OrdinateFormat_REP_POS_INF *java.String = jlit_169
-var Io_OrdinateFormat_REP_NEG_INF *java.String = jlit_170
-var Io_OrdinateFormat_REP_NAN *java.String = jlit_171
+var Io_OrdinateFormat_DECIMAL_PATTERN *java.String = jlit_179
+var Io_OrdinateFormat_REP_POS_INF *java.String = jlit_180
+var Io_OrdinateFormat_REP_NEG_INF *java.String = jlit_181
+var Io_OrdinateFormat_REP_NAN *java.String = jlit_182
 
 const Io_OrdinateFormat_MAX_FRACTION_DIGITS int32 = int32(325)
 
@@ -81,13 +81,13 @@ func Io_OrdinateFormat_createFormat(maximumFractionDigits int32) *java.DecimalFo
 			var ex *java.ClassCastException = java.ClassCastException_fromAny(jex)
 			_ = ex
 			{
-				panic(java.Ref(java.RuntimeException_new_String(jlit_172)))
+				panic(java.Ref(java.RuntimeException_new_String(jlit_183)))
 			}
 			return 0, true
 		}
 		return 0, false
 	}, nil)
-	format.ApplyPattern_String(jlit_168)
+	format.ApplyPattern_String(jlit_179)
 	format.SetMaximumFractionDigits_int(maximumFractionDigits)
 	return format
 }
@@ -95,14 +95,14 @@ func (this *Io_OrdinateFormat) Format_double(ord float64) *java.String {
 	this.jmon_.Lock()
 	defer this.jmon_.Unlock()
 	if java.Double_isNaN(ord) {
-		return jlit_171
+		return jlit_182
 	}
 	if java.Double_isInfinite(ord) {
 		return func() *java.String {
 			if ord > float64(int32(0)) {
-				return jlit_169
+				return jlit_180
 			}
-			return jlit_170
+			return jlit_181
 		}()
 	}
 	return this.format.Format_double(ord)

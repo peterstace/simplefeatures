@@ -55,7 +55,7 @@ func (this *Simplify_PolygonHullSimplifier) Simplify_PolygonHullSimplifier_init(
 	this.geomFactory = inputGeom.GetFactory()
 	this.isOuter = isOuter
 	if !(java.InstanceOf[Geom_Polygonal](Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(inputGeom))))) {
-		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_402)))
+		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_412)))
 	}
 }
 func Simplify_PolygonHullSimplifier_hull(geom *Geom_Geometry, isOuter bool, vertexNumFraction float64) *Geom_Geometry {
@@ -91,7 +91,7 @@ func (this *Simplify_PolygonHullSimplifier) GetResult() *Geom_Geometry {
 			return (*Geom_Geometry)(unsafe.Pointer(this.computePolygon_Polygon(Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(this.inputGeom))))))
 		}
 	}
-	panic(java.Ref(java.IllegalArgumentException_new_String(jlit_403)))
+	panic(java.Ref(java.IllegalArgumentException_new_String(jlit_413)))
 }
 func (this *Simplify_PolygonHullSimplifier) computeMultiPolygonAll_MultiPolygon(multiPoly *Geom_MultiPolygon) *Geom_Geometry {
 	var hullIndex *Simplify_RingHullIndex = Simplify_RingHullIndex_new()

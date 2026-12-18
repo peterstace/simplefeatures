@@ -109,20 +109,20 @@ func OperationPredicate_EnvelopeIntersectsVisitor_isInstance(o any) bool {
 	return ok
 }
 func OperationPredicate_EnvelopeIntersectsVisitor_isKind(p *GeomUtil_ShortCircuitedGeometryVisitor) bool {
-	return p != nil && p.jkind_ >= 56 && p.jkind_ <= 56
+	return p != nil && p.jkind_ >= 57 && p.jkind_ <= 57
 }
 func OperationPredicate_EnvelopeIntersectsVisitor_downcast(p *GeomUtil_ShortCircuitedGeometryVisitor) *OperationPredicate_EnvelopeIntersectsVisitor {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 56 || p.jkind_ > 56 {
+	if p.jkind_ < 57 || p.jkind_ > 57 {
 		panic(java.ClassCastError(GeomUtil_ShortCircuitedGeometryVisitor_toAny(p), "org.locationtech.jts.operation.predicate.EnvelopeIntersectsVisitor"))
 	}
 	return (*OperationPredicate_EnvelopeIntersectsVisitor)(unsafe.Pointer(p))
 }
 func OperationPredicate_EnvelopeIntersectsVisitor_new(rectEnv *Geom_Envelope) *OperationPredicate_EnvelopeIntersectsVisitor {
 	this := &OperationPredicate_EnvelopeIntersectsVisitor{}
-	this.jkind_ = 56
+	this.jkind_ = 57
 	this.OperationPredicate_EnvelopeIntersectsVisitor_init(rectEnv)
 	return this
 }
@@ -191,20 +191,20 @@ func OperationPredicate_GeometryContainsPointVisitor_isInstance(o any) bool {
 	return ok
 }
 func OperationPredicate_GeometryContainsPointVisitor_isKind(p *GeomUtil_ShortCircuitedGeometryVisitor) bool {
-	return p != nil && p.jkind_ >= 57 && p.jkind_ <= 57
+	return p != nil && p.jkind_ >= 58 && p.jkind_ <= 58
 }
 func OperationPredicate_GeometryContainsPointVisitor_downcast(p *GeomUtil_ShortCircuitedGeometryVisitor) *OperationPredicate_GeometryContainsPointVisitor {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 57 || p.jkind_ > 57 {
+	if p.jkind_ < 58 || p.jkind_ > 58 {
 		panic(java.ClassCastError(GeomUtil_ShortCircuitedGeometryVisitor_toAny(p), "org.locationtech.jts.operation.predicate.GeometryContainsPointVisitor"))
 	}
 	return (*OperationPredicate_GeometryContainsPointVisitor)(unsafe.Pointer(p))
 }
 func OperationPredicate_GeometryContainsPointVisitor_new(rectangle *Geom_Polygon) *OperationPredicate_GeometryContainsPointVisitor {
 	this := &OperationPredicate_GeometryContainsPointVisitor{}
-	this.jkind_ = 57
+	this.jkind_ = 58
 	this.OperationPredicate_GeometryContainsPointVisitor_init(rectangle)
 	return this
 }
@@ -279,20 +279,20 @@ func OperationPredicate_RectangleIntersectsSegmentVisitor_isInstance(o any) bool
 	return ok
 }
 func OperationPredicate_RectangleIntersectsSegmentVisitor_isKind(p *GeomUtil_ShortCircuitedGeometryVisitor) bool {
-	return p != nil && p.jkind_ >= 58 && p.jkind_ <= 58
+	return p != nil && p.jkind_ >= 59 && p.jkind_ <= 59
 }
 func OperationPredicate_RectangleIntersectsSegmentVisitor_downcast(p *GeomUtil_ShortCircuitedGeometryVisitor) *OperationPredicate_RectangleIntersectsSegmentVisitor {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 58 || p.jkind_ > 58 {
+	if p.jkind_ < 59 || p.jkind_ > 59 {
 		panic(java.ClassCastError(GeomUtil_ShortCircuitedGeometryVisitor_toAny(p), "org.locationtech.jts.operation.predicate.RectangleIntersectsSegmentVisitor"))
 	}
 	return (*OperationPredicate_RectangleIntersectsSegmentVisitor)(unsafe.Pointer(p))
 }
 func OperationPredicate_RectangleIntersectsSegmentVisitor_new(rectangle *Geom_Polygon) *OperationPredicate_RectangleIntersectsSegmentVisitor {
 	this := &OperationPredicate_RectangleIntersectsSegmentVisitor{}
-	this.jkind_ = 58
+	this.jkind_ = 59
 	this.OperationPredicate_RectangleIntersectsSegmentVisitor_init(rectangle)
 	return this
 }

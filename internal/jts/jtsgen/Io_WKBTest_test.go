@@ -48,46 +48,46 @@ func (this *Io_WKBTest) Io_WKBTest_init(name *java.String) {
 	this.TestCase.TestCase_init_String(name)
 }
 func (this *Io_WKBTest) TestFirst() {
-	this.runWKBTest_String(jlit_2153)
+	this.runWKBTest_String(jlit_2444)
 }
 func (this *Io_WKBTest) TestPointPCS() {
-	this.runWKBTestPackedCoordinate_String(jlit_2154)
+	this.runWKBTestPackedCoordinate_String(jlit_2445)
 }
 func (this *Io_WKBTest) TestPoint() {
-	this.runWKBTest_String(jlit_2154)
+	this.runWKBTest_String(jlit_2445)
 }
 func (this *Io_WKBTest) TestPointEmpty() {
-	this.runWKBTest_String(jlit_566)
+	this.runWKBTest_String(jlit_580)
 }
 func (this *Io_WKBTest) TestLineString() {
-	this.runWKBTest_String(jlit_1801)
+	this.runWKBTest_String(jlit_2081)
 }
 func (this *Io_WKBTest) TestPolygon() {
-	this.runWKBTest_String(jlit_1802)
+	this.runWKBTest_String(jlit_2082)
 }
 func (this *Io_WKBTest) TestPolygonWithHole() {
-	this.runWKBTest_String(jlit_1803)
+	this.runWKBTest_String(jlit_2083)
 }
 func (this *Io_WKBTest) TestMultiPoint() {
-	this.runWKBTest_String(jlit_2153)
+	this.runWKBTest_String(jlit_2444)
 }
 func (this *Io_WKBTest) TestMultiLineString() {
-	this.runWKBTest_String(jlit_1805)
+	this.runWKBTest_String(jlit_2085)
 }
 func (this *Io_WKBTest) TestMultiPolygon() {
-	this.runWKBTest_String(jlit_1806)
+	this.runWKBTest_String(jlit_2086)
 }
 func (this *Io_WKBTest) TestGeometryCollection() {
-	this.runWKBTest_String(jlit_1807)
+	this.runWKBTest_String(jlit_2087)
 }
 func (this *Io_WKBTest) TestNestedGeometryCollection() {
-	this.runWKBTest_String(jlit_1808)
+	this.runWKBTest_String(jlit_2088)
 }
 func (this *Io_WKBTest) TestLineStringEmpty() {
-	this.runWKBTest_String(jlit_1038)
+	this.runWKBTest_String(jlit_896)
 }
 func (this *Io_WKBTest) TestGeometryCollectionContainingEmptyGeometries() {
-	this.runWKBTest_String(jlit_2155)
+	this.runWKBTest_String(jlit_2446)
 }
 func (this *Io_WKBTest) TestBigPolygon() {
 	var shapeFactory *Util_GeometricShapeFactory = Util_GeometricShapeFactory_new_GeometryFactory(this.geomFactory)
@@ -98,22 +98,22 @@ func (this *Io_WKBTest) TestBigPolygon() {
 	this.runWKBTest_Geometry_int_boolean(geom, int32(2), false)
 }
 func (this *Io_WKBTest) TestPolygonEmpty() {
-	this.runWKBTest_String(jlit_534)
+	this.runWKBTest_String(jlit_548)
 }
 func (this *Io_WKBTest) TestMultiPointEmpty() {
-	this.runWKBTest_String(jlit_567)
+	this.runWKBTest_String(jlit_581)
 }
 func (this *Io_WKBTest) TestMultiLineStringEmpty() {
-	this.runWKBTest_String(jlit_1461)
+	this.runWKBTest_String(jlit_1706)
 }
 func (this *Io_WKBTest) TestMultiPolygonEmpty() {
-	this.runWKBTest_String(jlit_886)
+	this.runWKBTest_String(jlit_1052)
 }
 func (this *Io_WKBTest) TestGeometryCollectionEmpty() {
-	this.runWKBTest_String(jlit_1187)
+	this.runWKBTest_String(jlit_1412)
 }
 func (this *Io_WKBTest) TestWriteAndReadM() {
-	var wkt *java.String = jlit_2156
+	var wkt *java.String = jlit_2447
 	var wktReader *Io_WKTReader = Io_WKTReader_new()
 	var geometryBefore *Geom_Geometry = wktReader.Read_String(wkt)
 	var wkbWriter *Io_WKBWriter = Io_WKBWriter_new_int(int32(3))
@@ -127,7 +127,7 @@ func (this *Io_WKBTest) TestWriteAndReadM() {
 	junit.TestCase_assertEquals_Object_Object(any(float64(1.0)), any(float64(geometryAfter.GetCoordinates()[int32(0)].GetM())))
 }
 func (this *Io_WKBTest) TestWriteAndReadZ() {
-	var wkt *java.String = jlit_2157
+	var wkt *java.String = jlit_2448
 	var wktReader *Io_WKTReader = Io_WKTReader_new()
 	var geometryBefore *Geom_Geometry = wktReader.Read_String(wkt)
 	var wkbWriter *Io_WKBWriter = Io_WKBWriter_new_int(int32(3))
@@ -204,7 +204,7 @@ func (this *Io_WKBTest) RunGeometry_Geometry_int_int_boolean_int(g *Geom_Geometr
 }
 func TestIo_WKBTest_testBigPolygon(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKBTest_new(jlit_2158)
+		tc := Io_WKBTest_new(jlit_2449)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestBigPolygon()
@@ -212,7 +212,7 @@ func TestIo_WKBTest_testBigPolygon(t *testing.T) {
 }
 func TestIo_WKBTest_testFirst(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKBTest_new(jlit_2159)
+		tc := Io_WKBTest_new(jlit_2450)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestFirst()
@@ -220,7 +220,7 @@ func TestIo_WKBTest_testFirst(t *testing.T) {
 }
 func TestIo_WKBTest_testGeometryCollection(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKBTest_new(jlit_1429)
+		tc := Io_WKBTest_new(jlit_1680)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestGeometryCollection()
@@ -228,7 +228,7 @@ func TestIo_WKBTest_testGeometryCollection(t *testing.T) {
 }
 func TestIo_WKBTest_testGeometryCollectionContainingEmptyGeometries(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKBTest_new(jlit_2160)
+		tc := Io_WKBTest_new(jlit_2451)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestGeometryCollectionContainingEmptyGeometries()
@@ -236,7 +236,7 @@ func TestIo_WKBTest_testGeometryCollectionContainingEmptyGeometries(t *testing.T
 }
 func TestIo_WKBTest_testGeometryCollectionEmpty(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKBTest_new(jlit_2161)
+		tc := Io_WKBTest_new(jlit_2452)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestGeometryCollectionEmpty()
@@ -244,7 +244,7 @@ func TestIo_WKBTest_testGeometryCollectionEmpty(t *testing.T) {
 }
 func TestIo_WKBTest_testLineString(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKBTest_new(jlit_1448)
+		tc := Io_WKBTest_new(jlit_1699)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestLineString()
@@ -252,7 +252,7 @@ func TestIo_WKBTest_testLineString(t *testing.T) {
 }
 func TestIo_WKBTest_testLineStringEmpty(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKBTest_new(jlit_1899)
+		tc := Io_WKBTest_new(jlit_2179)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestLineStringEmpty()
@@ -260,7 +260,7 @@ func TestIo_WKBTest_testLineStringEmpty(t *testing.T) {
 }
 func TestIo_WKBTest_testMultiLineString(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKBTest_new(jlit_1813)
+		tc := Io_WKBTest_new(jlit_2093)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestMultiLineString()
@@ -268,7 +268,7 @@ func TestIo_WKBTest_testMultiLineString(t *testing.T) {
 }
 func TestIo_WKBTest_testMultiLineStringEmpty(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKBTest_new(jlit_2162)
+		tc := Io_WKBTest_new(jlit_2453)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestMultiLineStringEmpty()
@@ -276,7 +276,7 @@ func TestIo_WKBTest_testMultiLineStringEmpty(t *testing.T) {
 }
 func TestIo_WKBTest_testMultiPoint(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKBTest_new(jlit_501)
+		tc := Io_WKBTest_new(jlit_515)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestMultiPoint()
@@ -284,7 +284,7 @@ func TestIo_WKBTest_testMultiPoint(t *testing.T) {
 }
 func TestIo_WKBTest_testMultiPointEmpty(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKBTest_new(jlit_2163)
+		tc := Io_WKBTest_new(jlit_2454)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestMultiPointEmpty()
@@ -292,7 +292,7 @@ func TestIo_WKBTest_testMultiPointEmpty(t *testing.T) {
 }
 func TestIo_WKBTest_testMultiPolygon(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKBTest_new(jlit_1225)
+		tc := Io_WKBTest_new(jlit_1461)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestMultiPolygon()
@@ -300,7 +300,7 @@ func TestIo_WKBTest_testMultiPolygon(t *testing.T) {
 }
 func TestIo_WKBTest_testMultiPolygonEmpty(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKBTest_new(jlit_1922)
+		tc := Io_WKBTest_new(jlit_2202)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestMultiPolygonEmpty()
@@ -308,7 +308,7 @@ func TestIo_WKBTest_testMultiPolygonEmpty(t *testing.T) {
 }
 func TestIo_WKBTest_testNestedGeometryCollection(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKBTest_new(jlit_1814)
+		tc := Io_WKBTest_new(jlit_2094)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestNestedGeometryCollection()
@@ -316,7 +316,7 @@ func TestIo_WKBTest_testNestedGeometryCollection(t *testing.T) {
 }
 func TestIo_WKBTest_testPoint(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKBTest_new(jlit_591)
+		tc := Io_WKBTest_new(jlit_605)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestPoint()
@@ -324,7 +324,7 @@ func TestIo_WKBTest_testPoint(t *testing.T) {
 }
 func TestIo_WKBTest_testPointEmpty(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKBTest_new(jlit_1928)
+		tc := Io_WKBTest_new(jlit_2208)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestPointEmpty()
@@ -332,7 +332,7 @@ func TestIo_WKBTest_testPointEmpty(t *testing.T) {
 }
 func TestIo_WKBTest_testPointPCS(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKBTest_new(jlit_2164)
+		tc := Io_WKBTest_new(jlit_2455)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestPointPCS()
@@ -340,7 +340,7 @@ func TestIo_WKBTest_testPointPCS(t *testing.T) {
 }
 func TestIo_WKBTest_testPolygon(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKBTest_new(jlit_684)
+		tc := Io_WKBTest_new(jlit_719)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestPolygon()
@@ -348,7 +348,7 @@ func TestIo_WKBTest_testPolygon(t *testing.T) {
 }
 func TestIo_WKBTest_testPolygonEmpty(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKBTest_new(jlit_1228)
+		tc := Io_WKBTest_new(jlit_1464)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestPolygonEmpty()
@@ -356,7 +356,7 @@ func TestIo_WKBTest_testPolygonEmpty(t *testing.T) {
 }
 func TestIo_WKBTest_testPolygonWithHole(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKBTest_new(jlit_1815)
+		tc := Io_WKBTest_new(jlit_2095)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestPolygonWithHole()
@@ -364,7 +364,7 @@ func TestIo_WKBTest_testPolygonWithHole(t *testing.T) {
 }
 func TestIo_WKBTest_testWriteAndReadM(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKBTest_new(jlit_2165)
+		tc := Io_WKBTest_new(jlit_2456)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestWriteAndReadM()
@@ -372,7 +372,7 @@ func TestIo_WKBTest_testWriteAndReadM(t *testing.T) {
 }
 func TestIo_WKBTest_testWriteAndReadZ(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKBTest_new(jlit_2166)
+		tc := Io_WKBTest_new(jlit_2457)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestWriteAndReadZ()

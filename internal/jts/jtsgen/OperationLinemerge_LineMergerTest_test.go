@@ -55,12 +55,12 @@ func OperationLinemerge_LineMergerTest_doTest(inputWKT []*java.String, expectedO
 	OperationLinemerge_LineMergerTest_compare(OperationLinemerge_LineMergerTest_toGeometries(expectedOutputWKT), lineMerger.GetMergedLineStrings(), compareDirections)
 }
 func OperationLinemerge_LineMergerTest_compare(expectedGeometries java.Collection, actualGeometries java.Collection, compareDirections bool) {
-	junit.TestCase_assertEquals_String_int_int(java.Concat(jlit_3229, java.StrOfObject(actualGeometries)), expectedGeometries.Size(), actualGeometries.Size())
+	junit.TestCase_assertEquals_String_int_int(java.Concat(jlit_3612, java.StrOfObject(actualGeometries)), expectedGeometries.Size(), actualGeometries.Size())
 	{
 		var i java.Iterator = expectedGeometries.Iterator()
 		for i.HasNext() {
 			var expectedGeometry *Geom_Geometry = Geom_Geometry_fromAny(i.Next())
-			junit.TestCase_assertTrue_String_boolean(java.Concat(jlit_3230, java.StrOfObject(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(expectedGeometry)))), jlit_39, java.StrOfObject(actualGeometries)), OperationLinemerge_LineMergerTest_contains(actualGeometries, expectedGeometry, compareDirections))
+			junit.TestCase_assertTrue_String_boolean(java.Concat(jlit_3613, java.StrOfObject(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(expectedGeometry)))), jlit_47, java.StrOfObject(actualGeometries)), OperationLinemerge_LineMergerTest_contains(actualGeometries, expectedGeometry, compareDirections))
 		}
 	}
 }
@@ -107,29 +107,29 @@ func OperationLinemerge_LineMergerTest_toGeometries(inputWKT []*java.String) jav
 	return java.AnyTo[java.Collection](java.Ref(geometries))
 }
 func (this *OperationLinemerge_LineMergerTest) Test1() {
-	this.doTest_StringArr_StringArr([]*java.String{jlit_3231, jlit_3232, jlit_3233}, []*java.String{jlit_3234})
+	this.doTest_StringArr_StringArr([]*java.String{jlit_3614, jlit_3615, jlit_3616}, []*java.String{jlit_3617})
 }
 func (this *OperationLinemerge_LineMergerTest) Test2() {
-	this.doTest_StringArr_StringArr([]*java.String{jlit_3235, jlit_3236, jlit_3237, jlit_3238, jlit_3239, jlit_3240, jlit_3241}, []*java.String{jlit_3242, jlit_3243, jlit_3244})
+	this.doTest_StringArr_StringArr([]*java.String{jlit_3618, jlit_3619, jlit_3620, jlit_3621, jlit_3622, jlit_3623, jlit_3624}, []*java.String{jlit_3625, jlit_3626, jlit_3627})
 }
 func (this *OperationLinemerge_LineMergerTest) Test3() {
-	this.doTest_StringArr_StringArr([]*java.String{jlit_1321, jlit_3245}, []*java.String{jlit_1321, jlit_3245})
+	this.doTest_StringArr_StringArr([]*java.String{jlit_1563, jlit_3628}, []*java.String{jlit_1563, jlit_3628})
 }
 func (this *OperationLinemerge_LineMergerTest) Test4() {
-	this.doTest_StringArr_StringArr([]*java.String{jlit_1038, jlit_1038}, []*java.String{})
+	this.doTest_StringArr_StringArr([]*java.String{jlit_896, jlit_896}, []*java.String{})
 }
 func (this *OperationLinemerge_LineMergerTest) Test5() {
 	this.doTest_StringArr_StringArr([]*java.String{}, []*java.String{})
 }
 func (this *OperationLinemerge_LineMergerTest) TestSingleUniquePoint() {
-	this.doTest_StringArr_StringArr([]*java.String{jlit_3246, jlit_1038}, []*java.String{})
+	this.doTest_StringArr_StringArr([]*java.String{jlit_3629, jlit_896}, []*java.String{})
 }
 func (this *OperationLinemerge_LineMergerTest) doTest_StringArr_StringArr(inputWKT []*java.String, expectedOutputWKT []*java.String) {
 	OperationLinemerge_LineMergerTest_doTest(inputWKT, expectedOutputWKT, true)
 }
 func TestOperationLinemerge_LineMergerTest_test1(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationLinemerge_LineMergerTest_new(jlit_1961)
+		tc := OperationLinemerge_LineMergerTest_new(jlit_2244)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.Test1()
@@ -137,7 +137,7 @@ func TestOperationLinemerge_LineMergerTest_test1(t *testing.T) {
 }
 func TestOperationLinemerge_LineMergerTest_test2(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationLinemerge_LineMergerTest_new(jlit_1963)
+		tc := OperationLinemerge_LineMergerTest_new(jlit_2246)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.Test2()
@@ -145,7 +145,7 @@ func TestOperationLinemerge_LineMergerTest_test2(t *testing.T) {
 }
 func TestOperationLinemerge_LineMergerTest_test3(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationLinemerge_LineMergerTest_new(jlit_2892)
+		tc := OperationLinemerge_LineMergerTest_new(jlit_3245)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.Test3()
@@ -153,7 +153,7 @@ func TestOperationLinemerge_LineMergerTest_test3(t *testing.T) {
 }
 func TestOperationLinemerge_LineMergerTest_test4(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationLinemerge_LineMergerTest_new(jlit_2903)
+		tc := OperationLinemerge_LineMergerTest_new(jlit_3256)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.Test4()
@@ -161,7 +161,7 @@ func TestOperationLinemerge_LineMergerTest_test4(t *testing.T) {
 }
 func TestOperationLinemerge_LineMergerTest_test5(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationLinemerge_LineMergerTest_new(jlit_2904)
+		tc := OperationLinemerge_LineMergerTest_new(jlit_3257)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.Test5()
@@ -169,7 +169,7 @@ func TestOperationLinemerge_LineMergerTest_test5(t *testing.T) {
 }
 func TestOperationLinemerge_LineMergerTest_testSingleUniquePoint(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationLinemerge_LineMergerTest_new(jlit_3247)
+		tc := OperationLinemerge_LineMergerTest_new(jlit_3630)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestSingleUniquePoint()

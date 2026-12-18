@@ -40,20 +40,20 @@ func AlgorithmHull_ConcaveHullOfPolygonsTest_isInstance(o any) bool {
 	return ok
 }
 func AlgorithmHull_ConcaveHullOfPolygonsTest_isKind(p *Testjts_GeometryTestCase) bool {
-	return p != nil && p.jkind_ >= 187 && p.jkind_ <= 187
+	return p != nil && p.jkind_ >= 194 && p.jkind_ <= 194
 }
 func AlgorithmHull_ConcaveHullOfPolygonsTest_downcast(p *Testjts_GeometryTestCase) *AlgorithmHull_ConcaveHullOfPolygonsTest {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 187 || p.jkind_ > 187 {
+	if p.jkind_ < 194 || p.jkind_ > 194 {
 		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.algorithm.hull.ConcaveHullOfPolygonsTest"))
 	}
 	return (*AlgorithmHull_ConcaveHullOfPolygonsTest)(unsafe.Pointer(p))
 }
 func AlgorithmHull_ConcaveHullOfPolygonsTest_new(name *java.String) *AlgorithmHull_ConcaveHullOfPolygonsTest {
 	this := &AlgorithmHull_ConcaveHullOfPolygonsTest{}
-	this.jkind_ = 187
+	this.jkind_ = 194
 	this.JSetSelf(this)
 	this.AlgorithmHull_ConcaveHullOfPolygonsTest_init(name)
 	return this
@@ -62,46 +62,52 @@ func (this *AlgorithmHull_ConcaveHullOfPolygonsTest) AlgorithmHull_ConcaveHullOf
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *AlgorithmHull_ConcaveHullOfPolygonsTest) TestEmpty() {
-	var wkt *java.String = jlit_886
-	this.checkHullTight_String_double_String(wkt, float64(int32(1000)), jlit_534)
+	var wkt *java.String = jlit_1052
+	this.checkHullTight_String_double_String(wkt, float64(int32(1000)), jlit_548)
 }
 func (this *AlgorithmHull_ConcaveHullOfPolygonsTest) TestPolygon() {
-	var wkt *java.String = jlit_887
-	this.checkHullTight_String_double_String(wkt, float64(int32(1000)), jlit_887)
-	this.checkHull_String_double_String(wkt, float64(int32(1000)), jlit_888)
+	var wkt *java.String = jlit_1053
+	this.checkHullTight_String_double_String(wkt, float64(int32(1000)), jlit_1053)
+	this.checkHull_String_double_String(wkt, float64(int32(1000)), jlit_1054)
 }
 func (this *AlgorithmHull_ConcaveHullOfPolygonsTest) TestSimple() {
-	var wkt *java.String = jlit_889
-	this.checkHullTight_String_double_String(wkt, float64(int32(1000)), jlit_890)
-	this.checkHull_String_double_String(wkt, float64(int32(1000)), jlit_891)
+	var wkt *java.String = jlit_1055
+	this.checkHullTight_String_double_String(wkt, float64(int32(1000)), jlit_1056)
+	this.checkHull_String_double_String(wkt, float64(int32(1000)), jlit_1057)
 }
 func (this *AlgorithmHull_ConcaveHullOfPolygonsTest) TestSimpleNeck() {
-	var wkt *java.String = jlit_892
+	var wkt *java.String = jlit_1058
 	this.checkHullTight_String_double_String(wkt, float64(int32(0)), wkt)
-	this.checkHullTight_String_double_String(wkt, float64(int32(2)), jlit_893)
-	this.checkHullTight_String_double_String(wkt, float64(int32(6)), jlit_894)
+	this.checkHullTight_String_double_String(wkt, float64(int32(2)), jlit_1059)
+	this.checkHullTight_String_double_String(wkt, float64(int32(6)), jlit_1060)
 }
 func (this *AlgorithmHull_ConcaveHullOfPolygonsTest) TestPoly3Concave1() {
-	this.checkHullTight_String_double_String(jlit_895, float64(int32(100)), jlit_896)
+	this.checkHullTight_String_double_String(jlit_1061, float64(int32(100)), jlit_1062)
 }
 func (this *AlgorithmHull_ConcaveHullOfPolygonsTest) TestPoly3Concave3() {
-	var wkt *java.String = jlit_897
+	var wkt *java.String = jlit_1063
 	this.checkHullTight_String_double_String(wkt, float64(int32(0)), wkt)
-	this.checkHullTight_String_double_String(wkt, float64(int32(2)), jlit_898)
-	this.checkHullTight_String_double_String(wkt, float64(int32(4)), jlit_899)
-	this.checkHullTight_String_double_String(wkt, float64(int32(100)), jlit_900)
+	this.checkHullTight_String_double_String(wkt, float64(int32(2)), jlit_1064)
+	this.checkHullTight_String_double_String(wkt, float64(int32(4)), jlit_1065)
+	this.checkHullTight_String_double_String(wkt, float64(int32(100)), jlit_1066)
 	this.checkHullByLenRatio_String_double_String(wkt, float64(int32(0)), wkt)
-	this.checkHullByLenRatio_String_double_String(wkt, float64(0.2), jlit_901)
-	this.checkHullByLenRatio_String_double_String(wkt, float64(0.5), jlit_902)
-	this.checkHullByLenRatio_String_double_String(wkt, float64(int32(1)), jlit_903)
+	this.checkHullByLenRatio_String_double_String(wkt, float64(0.2), jlit_1067)
+	this.checkHullByLenRatio_String_double_String(wkt, float64(0.5), jlit_1068)
+	this.checkHullByLenRatio_String_double_String(wkt, float64(int32(1)), jlit_1069)
 }
-func (this *AlgorithmHull_ConcaveHullOfPolygonsTest) TestPoly3WithHole() {
-	var wkt *java.String = jlit_904
+func (this *AlgorithmHull_ConcaveHullOfPolygonsTest) TestPoly3WithHullHole() {
+	var wkt *java.String = jlit_1070
 	this.checkHullWithHoles_String_double_String(wkt, float64(0.9), wkt)
-	this.checkHullWithHoles_String_double_String(wkt, float64(int32(1)), jlit_905)
-	this.checkHullWithHoles_String_double_String(wkt, float64(2.5), jlit_906)
-	this.checkHullWithHoles_String_double_String(wkt, float64(int32(4)), jlit_907)
-	this.checkHullWithHoles_String_double_String(wkt, float64(int32(9)), jlit_908)
+	this.checkHullWithHoles_String_double_String(wkt, float64(int32(1)), jlit_1071)
+	this.checkHullWithHoles_String_double_String(wkt, float64(2.5), jlit_1072)
+	this.checkHullWithHoles_String_double_String(wkt, float64(int32(4)), jlit_1073)
+	this.checkHullWithHoles_String_double_String(wkt, float64(int32(9)), jlit_1074)
+}
+func (this *AlgorithmHull_ConcaveHullOfPolygonsTest) TestPolygonHole() {
+	this.checkHullByLenRatio_String_double_String(jlit_1075, float64(0.9), jlit_1076)
+}
+func (this *AlgorithmHull_ConcaveHullOfPolygonsTest) TestPolygonNestedPoly() {
+	this.checkHullByLenRatio_String_double_String(jlit_1077, float64(0.9), jlit_1078)
 }
 func (this *AlgorithmHull_ConcaveHullOfPolygonsTest) checkHull_String_double_String(wkt *java.String, maxLen float64, wktExpected *java.String) {
 	var geom *Geom_Geometry = this.Read_String(wkt)
@@ -129,7 +135,7 @@ func (this *AlgorithmHull_ConcaveHullOfPolygonsTest) checkHullWithHoles_String_d
 }
 func TestAlgorithmHull_ConcaveHullOfPolygonsTest_testEmpty(t *testing.T) {
 	junit.Run(t, func() {
-		tc := AlgorithmHull_ConcaveHullOfPolygonsTest_new(jlit_557)
+		tc := AlgorithmHull_ConcaveHullOfPolygonsTest_new(jlit_571)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestEmpty()
@@ -137,7 +143,7 @@ func TestAlgorithmHull_ConcaveHullOfPolygonsTest_testEmpty(t *testing.T) {
 }
 func TestAlgorithmHull_ConcaveHullOfPolygonsTest_testPoly3Concave1(t *testing.T) {
 	junit.Run(t, func() {
-		tc := AlgorithmHull_ConcaveHullOfPolygonsTest_new(jlit_909)
+		tc := AlgorithmHull_ConcaveHullOfPolygonsTest_new(jlit_1079)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPoly3Concave1()
@@ -145,31 +151,47 @@ func TestAlgorithmHull_ConcaveHullOfPolygonsTest_testPoly3Concave1(t *testing.T)
 }
 func TestAlgorithmHull_ConcaveHullOfPolygonsTest_testPoly3Concave3(t *testing.T) {
 	junit.Run(t, func() {
-		tc := AlgorithmHull_ConcaveHullOfPolygonsTest_new(jlit_910)
+		tc := AlgorithmHull_ConcaveHullOfPolygonsTest_new(jlit_1080)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPoly3Concave3()
 	})
 }
-func TestAlgorithmHull_ConcaveHullOfPolygonsTest_testPoly3WithHole(t *testing.T) {
+func TestAlgorithmHull_ConcaveHullOfPolygonsTest_testPoly3WithHullHole(t *testing.T) {
 	junit.Run(t, func() {
-		tc := AlgorithmHull_ConcaveHullOfPolygonsTest_new(jlit_911)
+		tc := AlgorithmHull_ConcaveHullOfPolygonsTest_new(jlit_1081)
 		tc.SetUp_impl()
 		defer tc.TearDown()
-		tc.TestPoly3WithHole()
+		tc.TestPoly3WithHullHole()
 	})
 }
 func TestAlgorithmHull_ConcaveHullOfPolygonsTest_testPolygon(t *testing.T) {
 	junit.Run(t, func() {
-		tc := AlgorithmHull_ConcaveHullOfPolygonsTest_new(jlit_684)
+		tc := AlgorithmHull_ConcaveHullOfPolygonsTest_new(jlit_719)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygon()
 	})
 }
+func TestAlgorithmHull_ConcaveHullOfPolygonsTest_testPolygonHole(t *testing.T) {
+	junit.Run(t, func() {
+		tc := AlgorithmHull_ConcaveHullOfPolygonsTest_new(jlit_1082)
+		tc.SetUp_impl()
+		defer tc.TearDown()
+		tc.TestPolygonHole()
+	})
+}
+func TestAlgorithmHull_ConcaveHullOfPolygonsTest_testPolygonNestedPoly(t *testing.T) {
+	junit.Run(t, func() {
+		tc := AlgorithmHull_ConcaveHullOfPolygonsTest_new(jlit_1083)
+		tc.SetUp_impl()
+		defer tc.TearDown()
+		tc.TestPolygonNestedPoly()
+	})
+}
 func TestAlgorithmHull_ConcaveHullOfPolygonsTest_testSimple(t *testing.T) {
 	junit.Run(t, func() {
-		tc := AlgorithmHull_ConcaveHullOfPolygonsTest_new(jlit_526)
+		tc := AlgorithmHull_ConcaveHullOfPolygonsTest_new(jlit_540)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestSimple()
@@ -177,7 +199,7 @@ func TestAlgorithmHull_ConcaveHullOfPolygonsTest_testSimple(t *testing.T) {
 }
 func TestAlgorithmHull_ConcaveHullOfPolygonsTest_testSimpleNeck(t *testing.T) {
 	junit.Run(t, func() {
-		tc := AlgorithmHull_ConcaveHullOfPolygonsTest_new(jlit_912)
+		tc := AlgorithmHull_ConcaveHullOfPolygonsTest_new(jlit_1084)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestSimpleNeck()

@@ -108,7 +108,7 @@ func Algorithm_NonRobustCGAlgorithms_isCCW(ring []*Geom_Coordinate) bool {
 	var prev *Geom_Coordinate = ring[iPrev]
 	var next *Geom_Coordinate = ring[iNext]
 	if (prev.Equals_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(hip)))) || next.Equals_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(hip))))) || prev.Equals_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(next)))) {
-		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_608)))
+		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_643)))
 	}
 	var prev2x float64 = (prev.x - hip.x)
 	var prev2y float64 = (prev.y - hip.y)

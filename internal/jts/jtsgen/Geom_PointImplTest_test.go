@@ -50,41 +50,41 @@ func Geom_PointImplTest_suite() junit.Test {
 	panic(java.Unsupported("runtime junit.TestSuite_new_Class"))
 }
 func (this *Geom_PointImplTest) TestEquals1() {
-	var p1 *Geom_Point = Geom_Point_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1690))))
-	var p2 *Geom_Point = Geom_Point_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1690))))
+	var p1 *Geom_Point = Geom_Point_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1968))))
+	var p2 *Geom_Point = Geom_Point_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1968))))
 	junit.TestCase_assertTrue_boolean(p1.Equals_Geometry((*Geom_Geometry)(unsafe.Pointer(p2))))
 }
 func (this *Geom_PointImplTest) TestEquals2() {
-	var p1 *Geom_Point = Geom_Point_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1691))))
-	var p2 *Geom_Point = Geom_Point_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1691))))
+	var p1 *Geom_Point = Geom_Point_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1969))))
+	var p2 *Geom_Point = Geom_Point_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1969))))
 	junit.TestCase_assertTrue_boolean(p1.Equals_Geometry((*Geom_Geometry)(unsafe.Pointer(p2))))
 }
 func (this *Geom_PointImplTest) TestEquals3() {
-	var p1 *Geom_Point = Geom_Point_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1692))))
-	var p2 *Geom_Point = Geom_Point_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1690))))
+	var p1 *Geom_Point = Geom_Point_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1970))))
+	var p2 *Geom_Point = Geom_Point_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1968))))
 	junit.TestCase_assertTrue_boolean((!p1.Equals_Geometry((*Geom_Geometry)(unsafe.Pointer(p2)))))
 }
 func (this *Geom_PointImplTest) TestEquals4() {
-	var p1 *Geom_Point = Geom_Point_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1693))))
-	var p2 *Geom_Point = Geom_Point_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1694))))
+	var p1 *Geom_Point = Geom_Point_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1971))))
+	var p2 *Geom_Point = Geom_Point_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1972))))
 	junit.TestCase_assertTrue_boolean(p1.Equals_Geometry((*Geom_Geometry)(unsafe.Pointer(p2))))
 }
 func (this *Geom_PointImplTest) TestEquals5() {
-	var p1 *Geom_Point = Geom_Point_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1693))))
-	var p2 *Geom_Point = Geom_Point_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1695))))
+	var p1 *Geom_Point = Geom_Point_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1971))))
+	var p2 *Geom_Point = Geom_Point_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1973))))
 	junit.TestCase_assertTrue_boolean((!p1.Equals_Geometry((*Geom_Geometry)(unsafe.Pointer(p2)))))
 }
 func (this *Geom_PointImplTest) TestEquals6() {
-	var p1 *Geom_Point = Geom_Point_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1696))))
-	var p2 *Geom_Point = Geom_Point_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1697))))
+	var p1 *Geom_Point = Geom_Point_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1974))))
+	var p2 *Geom_Point = Geom_Point_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1975))))
 	junit.TestCase_assertTrue_boolean((!p1.Equals_Geometry((*Geom_Geometry)(unsafe.Pointer(p2)))))
 }
 func (this *Geom_PointImplTest) TestNegRounding1() {
-	var pLo *Geom_Point = Geom_Point_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1698))))
-	var pHi *Geom_Point = Geom_Point_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1699))))
-	var p1 *Geom_Point = Geom_Point_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1700))))
-	var p2 *Geom_Point = Geom_Point_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1701))))
-	var p3 *Geom_Point = Geom_Point_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1702))))
+	var pLo *Geom_Point = Geom_Point_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1976))))
+	var pHi *Geom_Point = Geom_Point_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1977))))
+	var p1 *Geom_Point = Geom_Point_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1978))))
+	var p2 *Geom_Point = Geom_Point_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1979))))
+	var p3 *Geom_Point = Geom_Point_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1980))))
 	junit.TestCase_assertTrue_boolean((!p1.Equals_Geometry((*Geom_Geometry)(unsafe.Pointer(p2)))))
 	junit.TestCase_assertTrue_boolean(p3.Equals_Geometry((*Geom_Geometry)(unsafe.Pointer(p2))))
 	junit.TestCase_assertTrue_boolean(p1.Equals_Geometry((*Geom_Geometry)(unsafe.Pointer(pLo))))
@@ -92,14 +92,14 @@ func (this *Geom_PointImplTest) TestNegRounding1() {
 	junit.TestCase_assertTrue_boolean(p3.Equals_Geometry((*Geom_Geometry)(unsafe.Pointer(pHi))))
 }
 func (this *Geom_PointImplTest) TestIsSimple() {
-	var p1 *Geom_Point = Geom_Point_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1696))))
+	var p1 *Geom_Point = Geom_Point_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_1974))))
 	junit.TestCase_assertTrue_boolean(p1.IsSimple_impl())
-	var p2 *Geom_Point = Geom_Point_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_566))))
+	var p2 *Geom_Point = Geom_Point_downcast((*Geom_Geometry)(unsafe.Pointer(this.reader.Read_String(jlit_580))))
 	junit.TestCase_assertTrue_boolean(p2.IsSimple_impl())
 }
 func TestGeom_PointImplTest_testEquals1(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_PointImplTest_new(jlit_1485)
+		tc := Geom_PointImplTest_new(jlit_1738)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestEquals1()
@@ -107,7 +107,7 @@ func TestGeom_PointImplTest_testEquals1(t *testing.T) {
 }
 func TestGeom_PointImplTest_testEquals2(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_PointImplTest_new(jlit_1409)
+		tc := Geom_PointImplTest_new(jlit_1660)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestEquals2()
@@ -115,7 +115,7 @@ func TestGeom_PointImplTest_testEquals2(t *testing.T) {
 }
 func TestGeom_PointImplTest_testEquals3(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_PointImplTest_new(jlit_1592)
+		tc := Geom_PointImplTest_new(jlit_1871)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestEquals3()
@@ -123,7 +123,7 @@ func TestGeom_PointImplTest_testEquals3(t *testing.T) {
 }
 func TestGeom_PointImplTest_testEquals4(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_PointImplTest_new(jlit_1593)
+		tc := Geom_PointImplTest_new(jlit_1872)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestEquals4()
@@ -131,7 +131,7 @@ func TestGeom_PointImplTest_testEquals4(t *testing.T) {
 }
 func TestGeom_PointImplTest_testEquals5(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_PointImplTest_new(jlit_1594)
+		tc := Geom_PointImplTest_new(jlit_1873)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestEquals5()
@@ -139,7 +139,7 @@ func TestGeom_PointImplTest_testEquals5(t *testing.T) {
 }
 func TestGeom_PointImplTest_testEquals6(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_PointImplTest_new(jlit_1595)
+		tc := Geom_PointImplTest_new(jlit_1874)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestEquals6()
@@ -147,7 +147,7 @@ func TestGeom_PointImplTest_testEquals6(t *testing.T) {
 }
 func TestGeom_PointImplTest_testIsSimple(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_PointImplTest_new(jlit_1603)
+		tc := Geom_PointImplTest_new(jlit_1882)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestIsSimple()
@@ -155,7 +155,7 @@ func TestGeom_PointImplTest_testIsSimple(t *testing.T) {
 }
 func TestGeom_PointImplTest_testNegRounding1(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_PointImplTest_new(jlit_1703)
+		tc := Geom_PointImplTest_new(jlit_1981)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestNegRounding1()

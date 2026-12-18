@@ -64,7 +64,7 @@ func Simplify_SameStructureTester_isSameStructure(g1 *Geom_Geometry, g2 *Geom_Ge
 			}
 		}
 	}
-	Util_Assert_shouldNeverReachHere_String(java.Concat(jlit_114, java.ObjectImpl_GetClass(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(g1)))).GetName()))
+	Util_Assert_shouldNeverReachHere_String(java.Concat(jlit_122, java.ObjectImpl_GetClass(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(g1)))).GetName()))
 	return false
 }
 func Simplify_SameStructureTester_isSameStructureCollection(g1 *Geom_GeometryCollection, g2 *Geom_GeometryCollection) bool {

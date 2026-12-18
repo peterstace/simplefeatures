@@ -5,6 +5,7 @@ package jtsgen
 import (
 	"github.com/peterstace/simplefeatures/internal/jts/java"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
+	"math"
 	"testing"
 )
 
@@ -35,6 +36,22 @@ func Math_DDBasicTest_new(name *java.String) *Math_DDBasicTest {
 func (this *Math_DDBasicTest) Math_DDBasicTest_init(name *java.String) {
 	this.TestCase.TestCase_init_String(name)
 }
+func (this *Math_DDBasicTest) TestEqualsHashCodeContract() {
+	var a *Math_DD = Math_DD_new_double_double(float64(1.5), float64(1.0e-20))
+	var b *Math_DD = Math_DD_new_double_double(float64(1.5), float64(1.0e-20))
+	junit.TestCase_assertTrue_boolean(a.Equals_Object(java.Ref(b)))
+	junit.TestCase_assertEquals_int_int(a.HashCode(), b.HashCode())
+	var set java.Set = java.AnyTo[java.Set](java.Ref(java.HashSet_new()))
+	set.Add_Object(java.Ref(a))
+	set.Add_Object(java.Ref(b))
+	junit.TestCase_assertEquals_int_int(int32(1), set.Size())
+}
+func (this *Math_DDBasicTest) TestEqualsHashCodeSignedZero() {
+	var posZero *Math_DD = Math_DD_new_double_double(float64(0.0), float64(0.0))
+	var negZero *Math_DD = Math_DD_new_double_double(math.Copysign(0, -1), float64(0.0))
+	junit.TestCase_assertTrue_boolean(posZero.Equals_Object(java.Ref(negZero)))
+	junit.TestCase_assertEquals_int_int(posZero.HashCode(), negZero.HashCode())
+}
 func (this *Math_DDBasicTest) TestNaN() {
 	junit.TestCase_assertTrue_boolean(Math_DD_valueOf_double(float64(int32(1))).Divide_DD(Math_DD_valueOf_double(float64(int32(0)))).IsNaN())
 	junit.TestCase_assertTrue_boolean(Math_DD_valueOf_double(float64(int32(1))).Multiply_DD(Math_DD_NaN).IsNaN())
@@ -61,7 +78,7 @@ func (this *Math_DDBasicTest) TestSqrt() {
 func (this *Math_DDBasicTest) checkSqrt_DD_double(x *Math_DD, errBound float64) {
 	var sqrt *Math_DD = x.Sqrt()
 	var x2 *Math_DD = sqrt.Multiply_DD(sqrt)
-	this.checkErrorBound_String_DD_DD_double(jlit_2487, x, x2, errBound)
+	this.checkErrorBound_String_DD_DD_double(jlit_2819, x, x2, errBound)
 }
 func (this *Math_DDBasicTest) TestTrunc() {
 	this.checkTrunc_DD_DD(Math_DD_valueOf_double(float64(1.0e16)).Subtract_DD(Math_DD_valueOf_double(float64(int32(1)))), Math_DD_valueOf_double(float64(1.0e16)).Subtract_DD(Math_DD_valueOf_double(float64(int32(1)))))
@@ -72,7 +89,7 @@ func (this *Math_DDBasicTest) TestTrunc() {
 }
 func (this *Math_DDBasicTest) checkTrunc_DD_DD(x *Math_DD, expected *Math_DD) {
 	var trunc *Math_DD = x.Trunc()
-	var isEqual bool = trunc.Equals_DD(expected)
+	var isEqual bool = trunc.Equals_Object(java.Ref(expected))
 	junit.TestCase_assertTrue_boolean(isEqual)
 }
 func (this *Math_DDBasicTest) TestPow() {
@@ -99,11 +116,11 @@ func (this *Math_DDBasicTest) TestDeterminantRobust() {
 }
 func (this *Math_DDBasicTest) checkDeterminant_double_double_double_double_double_double(x1 float64, y1 float64, x2 float64, y2 float64, expected float64, errBound float64) {
 	var det *Math_DD = Math_DD_determinant_double_double_double_double(x1, y1, x2, y2)
-	this.checkErrorBound_String_DD_DD_double(jlit_2488, det, Math_DD_valueOf_double(expected), errBound)
+	this.checkErrorBound_String_DD_DD_double(jlit_2820, det, Math_DD_valueOf_double(expected), errBound)
 }
 func (this *Math_DDBasicTest) checkDeterminantDD_double_double_double_double_double_double(x1 float64, y1 float64, x2 float64, y2 float64, expected float64, errBound float64) {
 	var det *Math_DD = Math_DD_determinant_DD_DD_DD_DD(Math_DD_valueOf_double(x1), Math_DD_valueOf_double(y1), Math_DD_valueOf_double(x2), Math_DD_valueOf_double(y2))
-	this.checkErrorBound_String_DD_DD_double(jlit_2488, det, Math_DD_valueOf_double(expected), errBound)
+	this.checkErrorBound_String_DD_DD_double(jlit_2820, det, Math_DD_valueOf_double(expected), errBound)
 }
 func (this *Math_DDBasicTest) TestBinom() {
 	this.CheckBinomialSquare_double_double(float64(100.0), float64(1.0))
@@ -121,15 +138,15 @@ func (this *Math_DDBasicTest) TestBinom() {
 func (this *Math_DDBasicTest) checkAddMult2_DD(dd *Math_DD) {
 	var sum *Math_DD = dd.Add_DD(dd)
 	var prod *Math_DD = dd.Multiply_DD(Math_DD_new_double(float64(2.0)))
-	this.checkErrorBound_String_DD_DD_double(jlit_2489, sum, prod, float64(0.0))
+	this.checkErrorBound_String_DD_DD_double(jlit_2821, sum, prod, float64(0.0))
 }
 func (this *Math_DDBasicTest) checkMultiplyDivide_DD_DD_double(a *Math_DD, b *Math_DD, errBound float64) {
 	var a2 *Math_DD = a.Multiply_DD(b).Divide_DD(b)
-	this.checkErrorBound_String_DD_DD_double(jlit_2490, a, a2, errBound)
+	this.checkErrorBound_String_DD_DD_double(jlit_2822, a, a2, errBound)
 }
 func (this *Math_DDBasicTest) checkDivideMultiply_DD_DD_double(a *Math_DD, b *Math_DD, errBound float64) {
 	var a2 *Math_DD = a.Divide_DD(b).Multiply_DD(b)
-	this.checkErrorBound_String_DD_DD_double(jlit_2491, a, a2, errBound)
+	this.checkErrorBound_String_DD_DD_double(jlit_2823, a, a2, errBound)
 }
 func (this *Math_DDBasicTest) delta_DD_DD(x *Math_DD, y *Math_DD) *Math_DD {
 	return x.Subtract_DD(y).Abs()
@@ -138,7 +155,7 @@ func (this *Math_DDBasicTest) checkErrorBound_String_DD_DD_double(tag *java.Stri
 	var err *Math_DD = x.Subtract_DD(y).Abs()
 	var isWithinEps bool = (err.DoubleValue() <= errBound)
 	if !isWithinEps {
-		java.System_out.Println_String(java.Concat(jlit_2492, tag, jlit_2493, java.StrOfObject(java.Ref(x)), jlit_2494, java.StrOfObject(java.Ref(y)), jlit_2495, java.StrOfObject(java.Ref(err))))
+		java.System_out.Println_String(java.Concat(jlit_2824, tag, jlit_2825, java.StrOfObject(java.Ref(x)), jlit_2826, java.StrOfObject(java.Ref(y)), jlit_2827, java.StrOfObject(java.Ref(err))))
 	}
 	junit.TestCase_assertTrue_boolean(isWithinEps)
 }
@@ -154,7 +171,7 @@ func (this *Math_DDBasicTest) CheckBinomialSquare_double_double(a float64, b flo
 	var diff *Math_DD = abSq.Subtract_DD(a2dd)
 	var delta *Math_DD = diff.Subtract_DD(sum)
 	this.PrintBinomialSquareDouble_double_double(a, b)
-	var isSame bool = diff.Equals_DD(sum)
+	var isSame bool = diff.Equals_Object(java.Ref(sum))
 	junit.TestCase_assertTrue_boolean(isSame)
 	var isDeltaZero bool = delta.IsZero()
 	junit.TestCase_assertTrue_boolean(isDeltaZero)
@@ -188,7 +205,7 @@ func (this *Math_DDBasicTest) CheckBinomial2_double_double(a float64, b float64)
 	var b2dd *Math_DD = bdd.Multiply_DD(bdd)
 	var diff *Math_DD = abProd.Subtract_DD(a2dd).Negate()
 	var delta *Math_DD = diff.Subtract_DD(b2dd)
-	var isSame bool = diff.Equals_DD(b2dd)
+	var isSame bool = diff.Equals_Object(java.Ref(b2dd))
 	junit.TestCase_assertTrue_boolean(isSame)
 	var isDeltaZero bool = delta.IsZero()
 	junit.TestCase_assertTrue_boolean(isDeltaZero)
@@ -206,7 +223,7 @@ func (this *Math_DDBasicTest) checkPow_double_int_double(x float64, exp int32, e
 	var err float64 = pow.Subtract_DD(pow2).DoubleValue()
 	var isOK bool = (err < errBound)
 	if !isOK {
-		java.System_out.Println_String(java.Concat(jlit_2496, java.StrOfObject(java.Ref(pow2))))
+		java.System_out.Println_String(java.Concat(jlit_2828, java.StrOfObject(java.Ref(pow2))))
 	}
 	junit.TestCase_assertTrue_boolean((err <= errBound))
 }
@@ -229,7 +246,7 @@ func (this *Math_DDBasicTest) slowPow_DD_int(x *Math_DD, exp int32) *Math_DD {
 }
 func TestMath_DDBasicTest_testAddMult2(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Math_DDBasicTest_new(jlit_2497)
+		tc := Math_DDBasicTest_new(jlit_2829)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestAddMult2()
@@ -237,7 +254,7 @@ func TestMath_DDBasicTest_testAddMult2(t *testing.T) {
 }
 func TestMath_DDBasicTest_testBinom(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Math_DDBasicTest_new(jlit_2498)
+		tc := Math_DDBasicTest_new(jlit_2830)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestBinom()
@@ -245,7 +262,7 @@ func TestMath_DDBasicTest_testBinom(t *testing.T) {
 }
 func TestMath_DDBasicTest_testBinomial2(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Math_DDBasicTest_new(jlit_2499)
+		tc := Math_DDBasicTest_new(jlit_2831)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestBinomial2()
@@ -253,7 +270,7 @@ func TestMath_DDBasicTest_testBinomial2(t *testing.T) {
 }
 func TestMath_DDBasicTest_testDeterminant(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Math_DDBasicTest_new(jlit_2500)
+		tc := Math_DDBasicTest_new(jlit_2832)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestDeterminant()
@@ -261,7 +278,7 @@ func TestMath_DDBasicTest_testDeterminant(t *testing.T) {
 }
 func TestMath_DDBasicTest_testDeterminantRobust(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Math_DDBasicTest_new(jlit_2501)
+		tc := Math_DDBasicTest_new(jlit_2833)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestDeterminantRobust()
@@ -269,15 +286,31 @@ func TestMath_DDBasicTest_testDeterminantRobust(t *testing.T) {
 }
 func TestMath_DDBasicTest_testDivideMultiply(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Math_DDBasicTest_new(jlit_2502)
+		tc := Math_DDBasicTest_new(jlit_2834)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestDivideMultiply()
 	})
 }
+func TestMath_DDBasicTest_testEqualsHashCodeContract(t *testing.T) {
+	junit.Run(t, func() {
+		tc := Math_DDBasicTest_new(jlit_2242)
+		tc.SetUp()
+		defer tc.TearDown()
+		tc.TestEqualsHashCodeContract()
+	})
+}
+func TestMath_DDBasicTest_testEqualsHashCodeSignedZero(t *testing.T) {
+	junit.Run(t, func() {
+		tc := Math_DDBasicTest_new(jlit_2835)
+		tc.SetUp()
+		defer tc.TearDown()
+		tc.TestEqualsHashCodeSignedZero()
+	})
+}
 func TestMath_DDBasicTest_testMultiplyDivide(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Math_DDBasicTest_new(jlit_2503)
+		tc := Math_DDBasicTest_new(jlit_2836)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestMultiplyDivide()
@@ -285,7 +318,7 @@ func TestMath_DDBasicTest_testMultiplyDivide(t *testing.T) {
 }
 func TestMath_DDBasicTest_testNaN(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Math_DDBasicTest_new(jlit_2065)
+		tc := Math_DDBasicTest_new(jlit_2352)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestNaN()
@@ -293,7 +326,7 @@ func TestMath_DDBasicTest_testNaN(t *testing.T) {
 }
 func TestMath_DDBasicTest_testPow(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Math_DDBasicTest_new(jlit_2504)
+		tc := Math_DDBasicTest_new(jlit_2837)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestPow()
@@ -301,7 +334,7 @@ func TestMath_DDBasicTest_testPow(t *testing.T) {
 }
 func TestMath_DDBasicTest_testReciprocal(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Math_DDBasicTest_new(jlit_2505)
+		tc := Math_DDBasicTest_new(jlit_2838)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestReciprocal()
@@ -309,7 +342,7 @@ func TestMath_DDBasicTest_testReciprocal(t *testing.T) {
 }
 func TestMath_DDBasicTest_testSqrt(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Math_DDBasicTest_new(jlit_2506)
+		tc := Math_DDBasicTest_new(jlit_2839)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestSqrt()
@@ -317,7 +350,7 @@ func TestMath_DDBasicTest_testSqrt(t *testing.T) {
 }
 func TestMath_DDBasicTest_testTrunc(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Math_DDBasicTest_new(jlit_2507)
+		tc := Math_DDBasicTest_new(jlit_2840)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestTrunc()

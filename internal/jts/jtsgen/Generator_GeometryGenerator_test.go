@@ -117,7 +117,7 @@ func (this *Generator_GeometryGenerator) GetDimensions() int32 {
 }
 func (this *Generator_GeometryGenerator) SetDimensions_int_impl(dimensions int32) {
 	this.dimensions = dimensions
-	panic(java.Ref(java.RuntimeException_new_String(jlit_1307)))
+	panic(java.Ref(java.RuntimeException_new_String(jlit_1549)))
 }
 func (this *Generator_GeometryGenerator) GetGeometryFactory() *Geom_GeometryFactory {
 	return this.geometryFactory

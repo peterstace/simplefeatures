@@ -165,37 +165,64 @@ func (this *OperationBuffer_SubgraphDepthLocater_DepthSegment) IsUpward() bool {
 	return (this.upwardSeg.p0.y <= this.upwardSeg.p1.y)
 }
 func (this *OperationBuffer_SubgraphDepthLocater_DepthSegment) CompareTo_Object(obj any) int32 {
-	var other *OperationBuffer_SubgraphDepthLocater_DepthSegment = OperationBuffer_SubgraphDepthLocater_DepthSegment_fromAny(obj)
-	if (((this.upwardSeg.MinX() >= other.upwardSeg.MaxX()) || (this.upwardSeg.MaxX() <= other.upwardSeg.MinX())) || (this.upwardSeg.MinY() >= other.upwardSeg.MaxY())) || (this.upwardSeg.MaxY() <= other.upwardSeg.MinY()) {
-		return this.upwardSeg.CompareTo_Object(Geom_LineSegment_toAny((*Geom_LineSegment)(unsafe.Pointer(other.upwardSeg))))
+	var otherSeg *Geom_LineSegment = (OperationBuffer_SubgraphDepthLocater_DepthSegment_fromAny(obj)).upwardSeg
+	if this.upwardSeg.MinX() > otherSeg.MaxX() {
+		return int32(1)
 	}
-	var orientIndex int32 = this.upwardSeg.OrientationIndex_LineSegment(other.upwardSeg)
-	if orientIndex != int32(0) {
-		return orientIndex
+	if this.upwardSeg.MaxX() < otherSeg.MinX() {
+		return int32(-1)
 	}
-	orientIndex = (int32(-1) * other.upwardSeg.OrientationIndex_LineSegment(this.upwardSeg))
-	if orientIndex != int32(0) {
-		return orientIndex
+	if this.upwardSeg.MinY() > otherSeg.MaxY() {
+		return int32(1)
+	}
+	if this.upwardSeg.MaxY() < otherSeg.MinY() {
+		return int32(-1)
+	}
+	var comp00 int32 = this.comparePointInYExtent_Coordinate_LineSegment(this.upwardSeg.p0, otherSeg)
+	if comp00 != int32(0) {
+		return comp00
+	}
+	var comp01 int32 = this.comparePointInYExtent_Coordinate_LineSegment(this.upwardSeg.p1, otherSeg)
+	if comp01 != int32(0) {
+		return comp01
+	}
+	var comp10 int32 = (-(this.comparePointInYExtent_Coordinate_LineSegment(otherSeg.p0, this.upwardSeg)))
+	if comp10 != int32(0) {
+		return comp10
+	}
+	var comp11 int32 = (-(this.comparePointInYExtent_Coordinate_LineSegment(otherSeg.p1, this.upwardSeg)))
+	if comp11 != int32(0) {
+		return comp11
+	}
+	if this.upwardSeg.MaxY() > otherSeg.MaxY() {
+		return int32(1)
+	}
+	if this.upwardSeg.MaxY() < otherSeg.MaxY() {
+		return int32(-1)
+	}
+	if this.upwardSeg.IsHorizontal() && otherSeg.IsHorizontal() {
+		if this.upwardSeg.MinX() < otherSeg.MinX() {
+			return int32(-1)
+		}
+		if this.upwardSeg.MinX() > otherSeg.MinX() {
+			return int32(1)
+		}
 	}
 	return int32(0)
 }
-func (this *OperationBuffer_SubgraphDepthLocater_DepthSegment) OLDcompareTo_Object(obj any) int32 {
-	var other *OperationBuffer_SubgraphDepthLocater_DepthSegment = OperationBuffer_SubgraphDepthLocater_DepthSegment_fromAny(obj)
-	if this.upwardSeg.MinX() > other.upwardSeg.MaxX() {
-		return int32(1)
+func (this *OperationBuffer_SubgraphDepthLocater_DepthSegment) comparePointInYExtent_Coordinate_LineSegment(p *Geom_Coordinate, seg *Geom_LineSegment) int32 {
+	if (p.y >= seg.MinY()) && (p.y <= seg.MaxY()) {
+		var orient int32 = seg.OrientationIndex_Coordinate(p)
+		{
+			switch orient {
+			case int32(1):
+				return int32(-1)
+			case int32(-1):
+				return int32(1)
+			}
+		}
 	}
-	if this.upwardSeg.MaxX() < other.upwardSeg.MinX() {
-		return int32(-1)
-	}
-	var orientIndex int32 = this.upwardSeg.OrientationIndex_LineSegment(other.upwardSeg)
-	if orientIndex != int32(0) {
-		return orientIndex
-	}
-	orientIndex = (int32(-1) * other.upwardSeg.OrientationIndex_LineSegment(this.upwardSeg))
-	if orientIndex != int32(0) {
-		return orientIndex
-	}
-	return this.upwardSeg.CompareTo_Object(Geom_LineSegment_toAny((*Geom_LineSegment)(unsafe.Pointer(other.upwardSeg))))
+	return int32(0)
 }
 func (this *OperationBuffer_SubgraphDepthLocater_DepthSegment) ToString() *java.String {
 	return this.upwardSeg.ToString()

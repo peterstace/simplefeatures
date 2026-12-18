@@ -120,7 +120,7 @@ func (this *OperationOverlayng_OverlayMixedPoints) GetResult() *Geom_Geometry {
 			return this.computeDifference_CoordinateArr(coords)
 		}
 	}
-	Util_Assert_shouldNeverReachHere_String(jlit_324)
+	Util_Assert_shouldNeverReachHere_String(jlit_338)
 	return nil
 }
 func (this *OperationOverlayng_OverlayMixedPoints) createLocator_Geometry(geomNonPoint *Geom_Geometry) AlgorithmLocate_PointOnGeometryLocator {

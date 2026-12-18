@@ -9,7 +9,6 @@ import (
 // org.locationtech.jts.operation.distance.FacetSequence
 type OperationDistance_FacetSequence struct {
 	jhash_ int32
-	geom   *Geom_Geometry
 	pts    Geom_CoordinateSequence
 	start  int32
 	end    int32
@@ -40,26 +39,12 @@ func OperationDistance_FacetSequence_isInstance(o any) bool {
 	})
 	return ok
 }
-func OperationDistance_FacetSequence_new_Geometry_CoordinateSequence_int_int(geom *Geom_Geometry, pts Geom_CoordinateSequence, start int32, end int32) *OperationDistance_FacetSequence {
-	this := &OperationDistance_FacetSequence{}
-	this.OperationDistance_FacetSequence_init_Geometry_CoordinateSequence_int_int(geom, pts, start, end)
-	return this
-}
-func (this *OperationDistance_FacetSequence) OperationDistance_FacetSequence_init_Geometry_CoordinateSequence_int_int(geom *Geom_Geometry, pts Geom_CoordinateSequence, start int32, end int32) {
-	this.geom = nil
-
-	this.geom = geom
-	this.pts = pts
-	this.start = start
-	this.end = end
-}
 func OperationDistance_FacetSequence_new_CoordinateSequence_int_int(pts Geom_CoordinateSequence, start int32, end int32) *OperationDistance_FacetSequence {
 	this := &OperationDistance_FacetSequence{}
 	this.OperationDistance_FacetSequence_init_CoordinateSequence_int_int(pts, start, end)
 	return this
 }
 func (this *OperationDistance_FacetSequence) OperationDistance_FacetSequence_init_CoordinateSequence_int_int(pts Geom_CoordinateSequence, start int32, end int32) {
-	this.geom = nil
 
 	this.pts = pts
 	this.start = start
@@ -71,11 +56,16 @@ func OperationDistance_FacetSequence_new_CoordinateSequence_int(pts Geom_Coordin
 	return this
 }
 func (this *OperationDistance_FacetSequence) OperationDistance_FacetSequence_init_CoordinateSequence_int(pts Geom_CoordinateSequence, start int32) {
-	this.geom = nil
 
 	this.pts = pts
 	this.start = start
 	this.end = (start + int32(1))
+}
+func OperationDistance_FacetSequence_normalize(pts Geom_CoordinateSequence, index int32) int32 {
+	if (index >= (pts.Size() - int32(1))) && Geom_CoordinateSequences_isRing(pts) {
+		index = int32(0)
+	}
+	return index
 }
 func (this *OperationDistance_FacetSequence) GetEnvelope() *Geom_Envelope {
 	var env *Geom_Envelope = Geom_Envelope_new()
@@ -107,46 +97,84 @@ func (this *OperationDistance_FacetSequence) Distance_FacetSequence(facetSeq *Op
 	} else {
 		if isPoint {
 			var pt *Geom_Coordinate = this.pts.GetCoordinate_int(this.start)
-			distance = this.computeDistancePointLine_Coordinate_FacetSequence_GeometryLocationArr(pt, facetSeq, nil)
+			distance = this.computeDistancePointLine_Coordinate_FacetSequence_CoordinateArr(pt, facetSeq, nil)
 		} else {
 			if isPointOther {
 				var seqPt *Geom_Coordinate = facetSeq.pts.GetCoordinate_int(facetSeq.start)
-				distance = this.computeDistancePointLine_Coordinate_FacetSequence_GeometryLocationArr(seqPt, this, nil)
+				distance = this.computeDistancePointLine_Coordinate_FacetSequence_CoordinateArr(seqPt, this, nil)
 			} else {
-				distance = this.computeDistanceLineLine_FacetSequence_GeometryLocationArr(facetSeq, nil)
+				distance = this.computeDistanceLineLine_FacetSequence_CoordinateArr(facetSeq, nil)
 			}
 		}
 	}
 	return distance
 }
-func (this *OperationDistance_FacetSequence) NearestLocations_FacetSequence(facetSeq *OperationDistance_FacetSequence) []*OperationDistance_GeometryLocation {
+func (this *OperationDistance_FacetSequence) NearestLocations_FacetSequence(facetSeq *OperationDistance_FacetSequence) []*Geom_Coordinate {
 	var isPoint bool = this.IsPoint()
 	var isPointOther bool = facetSeq.IsPoint()
-	var locs []*OperationDistance_GeometryLocation = make([]*OperationDistance_GeometryLocation, int32(2))
+	var locs []*Geom_Coordinate = make([]*Geom_Coordinate, int32(2))
 	if isPoint && isPointOther {
 		var pt *Geom_Coordinate = this.pts.GetCoordinate_int(this.start)
 		var seqPt *Geom_Coordinate = facetSeq.pts.GetCoordinate_int(facetSeq.start)
-		locs[int32(0)] = OperationDistance_GeometryLocation_new_Geometry_int_Coordinate(this.geom, this.start, Geom_Coordinate_new_Coordinate(pt))
-		locs[int32(1)] = OperationDistance_GeometryLocation_new_Geometry_int_Coordinate(facetSeq.geom, facetSeq.start, Geom_Coordinate_new_Coordinate(seqPt))
+		locs[int32(0)] = pt.Copy()
+		locs[int32(1)] = seqPt.Copy()
 	} else {
 		if isPoint {
 			var pt *Geom_Coordinate = this.pts.GetCoordinate_int(this.start)
-			this.computeDistancePointLine_Coordinate_FacetSequence_GeometryLocationArr(pt, facetSeq, locs)
+			this.computeDistancePointLine_Coordinate_FacetSequence_CoordinateArr(pt, facetSeq, locs)
 		} else {
 			if isPointOther {
 				var seqPt *Geom_Coordinate = facetSeq.pts.GetCoordinate_int(facetSeq.start)
-				this.computeDistancePointLine_Coordinate_FacetSequence_GeometryLocationArr(seqPt, this, locs)
-				var tmp *OperationDistance_GeometryLocation = locs[int32(0)]
+				this.computeDistancePointLine_Coordinate_FacetSequence_CoordinateArr(seqPt, this, locs)
+				var tmp *Geom_Coordinate = locs[int32(0)]
 				locs[int32(0)] = locs[int32(1)]
 				locs[int32(1)] = tmp
 			} else {
-				this.computeDistanceLineLine_FacetSequence_GeometryLocationArr(facetSeq, locs)
+				this.computeDistanceLineLine_FacetSequence_CoordinateArr(facetSeq, locs)
 			}
 		}
 	}
 	return locs
 }
-func (this *OperationDistance_FacetSequence) computeDistanceLineLine_FacetSequence_GeometryLocationArr(facetSeq *OperationDistance_FacetSequence, locs []*OperationDistance_GeometryLocation) float64 {
+func (this *OperationDistance_FacetSequence) NearestLocation_Coordinate(p *Geom_Coordinate) *OperationDistance_CoordinateSequenceLocation {
+	if this.IsPoint() {
+		return OperationDistance_CoordinateSequenceLocation_new(this.pts, int32(0), this.pts.GetCoordinate_int(int32(0)))
+	}
+	return this.nearestLocationOnLine_Coordinate(p)
+}
+func (this *OperationDistance_FacetSequence) nearestLocationOnLine_Coordinate(pt *Geom_Coordinate) *OperationDistance_CoordinateSequenceLocation {
+	var minDistance float64 = float64(1.7976931348623157e308)
+	var index int32 = int32(-1)
+	var nearestPt *Geom_Coordinate = nil
+	{
+		var i int32 = this.start
+		for ; i < (this.end - int32(1)); i++ {
+			var q0 *Geom_Coordinate = this.pts.GetCoordinate_int(i)
+			var q1 *Geom_Coordinate = this.pts.GetCoordinate_int((i + int32(1)))
+			var dist float64 = Algorithm_Distance_pointToSegment(pt, q0, q1)
+			if dist < minDistance {
+				minDistance = dist
+				nearestPt = this.nearestPoint_Coordinate_Coordinate_Coordinate(pt, q0, q1)
+				index = i
+				if (dist == float64(0.0)) && pt.Equals2D_Coordinate(q1) {
+					if index < (this.pts.Size() - int32(1)) {
+						index++
+					}
+					index = OperationDistance_FacetSequence_normalize(this.pts, index)
+				}
+				if minDistance <= float64(0.0) {
+					break
+				}
+			}
+		}
+	}
+	return OperationDistance_CoordinateSequenceLocation_new(this.pts, index, nearestPt)
+}
+func (this *OperationDistance_FacetSequence) nearestPoint_Coordinate_Coordinate_Coordinate(pt *Geom_Coordinate, q0 *Geom_Coordinate, q1 *Geom_Coordinate) *Geom_Coordinate {
+	var seg *Geom_LineSegment = Geom_LineSegment_new_Coordinate_Coordinate(q0, q1)
+	return seg.ClosestPoint_Coordinate(pt)
+}
+func (this *OperationDistance_FacetSequence) computeDistanceLineLine_FacetSequence_CoordinateArr(facetSeq *OperationDistance_FacetSequence, locs []*Geom_Coordinate) float64 {
 	var minDistance float64 = float64(1.7976931348623157e308)
 	{
 		var i int32 = this.start
@@ -162,7 +190,7 @@ func (this *OperationDistance_FacetSequence) computeDistanceLineLine_FacetSequen
 					if dist < minDistance {
 						minDistance = dist
 						if locs != nil {
-							this.updateNearestLocationsLineLine_int_Coordinate_Coordinate_FacetSequence_int_Coordinate_Coordinate_GeometryLocationArr(i, p0, p1, facetSeq, j, q0, q1, locs)
+							this.updateNearestLocationsLineLine_int_Coordinate_Coordinate_FacetSequence_int_Coordinate_Coordinate_CoordinateArr(i, p0, p1, facetSeq, j, q0, q1, locs)
 						}
 						if minDistance <= float64(0.0) {
 							return minDistance
@@ -174,14 +202,14 @@ func (this *OperationDistance_FacetSequence) computeDistanceLineLine_FacetSequen
 	}
 	return minDistance
 }
-func (this *OperationDistance_FacetSequence) updateNearestLocationsLineLine_int_Coordinate_Coordinate_FacetSequence_int_Coordinate_Coordinate_GeometryLocationArr(i int32, p0 *Geom_Coordinate, p1 *Geom_Coordinate, facetSeq *OperationDistance_FacetSequence, j int32, q0 *Geom_Coordinate, q1 *Geom_Coordinate, locs []*OperationDistance_GeometryLocation) {
+func (this *OperationDistance_FacetSequence) updateNearestLocationsLineLine_int_Coordinate_Coordinate_FacetSequence_int_Coordinate_Coordinate_CoordinateArr(i int32, p0 *Geom_Coordinate, p1 *Geom_Coordinate, facetSeq *OperationDistance_FacetSequence, j int32, q0 *Geom_Coordinate, q1 *Geom_Coordinate, locs []*Geom_Coordinate) {
 	var seg0 *Geom_LineSegment = Geom_LineSegment_new_Coordinate_Coordinate(p0, p1)
 	var seg1 *Geom_LineSegment = Geom_LineSegment_new_Coordinate_Coordinate(q0, q1)
 	var closestPt []*Geom_Coordinate = seg0.ClosestPoints_LineSegment(seg1)
-	locs[int32(0)] = OperationDistance_GeometryLocation_new_Geometry_int_Coordinate(this.geom, i, Geom_Coordinate_new_Coordinate(closestPt[int32(0)]))
-	locs[int32(1)] = OperationDistance_GeometryLocation_new_Geometry_int_Coordinate(facetSeq.geom, j, Geom_Coordinate_new_Coordinate(closestPt[int32(1)]))
+	locs[int32(0)] = closestPt[int32(0)].Copy()
+	locs[int32(1)] = closestPt[int32(1)].Copy()
 }
-func (this *OperationDistance_FacetSequence) computeDistancePointLine_Coordinate_FacetSequence_GeometryLocationArr(pt *Geom_Coordinate, facetSeq *OperationDistance_FacetSequence, locs []*OperationDistance_GeometryLocation) float64 {
+func (this *OperationDistance_FacetSequence) computeDistancePointLine_Coordinate_FacetSequence_CoordinateArr(pt *Geom_Coordinate, facetSeq *OperationDistance_FacetSequence, locs []*Geom_Coordinate) float64 {
 	var minDistance float64 = float64(1.7976931348623157e308)
 	{
 		var i int32 = facetSeq.start
@@ -192,7 +220,7 @@ func (this *OperationDistance_FacetSequence) computeDistancePointLine_Coordinate
 			if dist < minDistance {
 				minDistance = dist
 				if locs != nil {
-					this.updateNearestLocationsPointLine_Coordinate_FacetSequence_int_Coordinate_Coordinate_GeometryLocationArr(pt, facetSeq, i, q0, q1, locs)
+					this.updateNearestLocationsPointLine_Coordinate_FacetSequence_int_Coordinate_Coordinate_CoordinateArr(pt, facetSeq, i, q0, q1, locs)
 				}
 				if minDistance <= float64(0.0) {
 					return minDistance
@@ -202,26 +230,26 @@ func (this *OperationDistance_FacetSequence) computeDistancePointLine_Coordinate
 	}
 	return minDistance
 }
-func (this *OperationDistance_FacetSequence) updateNearestLocationsPointLine_Coordinate_FacetSequence_int_Coordinate_Coordinate_GeometryLocationArr(pt *Geom_Coordinate, facetSeq *OperationDistance_FacetSequence, i int32, q0 *Geom_Coordinate, q1 *Geom_Coordinate, locs []*OperationDistance_GeometryLocation) {
-	locs[int32(0)] = OperationDistance_GeometryLocation_new_Geometry_int_Coordinate(this.geom, this.start, Geom_Coordinate_new_Coordinate(pt))
+func (this *OperationDistance_FacetSequence) updateNearestLocationsPointLine_Coordinate_FacetSequence_int_Coordinate_Coordinate_CoordinateArr(pt *Geom_Coordinate, facetSeq *OperationDistance_FacetSequence, i int32, q0 *Geom_Coordinate, q1 *Geom_Coordinate, locs []*Geom_Coordinate) {
+	locs[int32(0)] = pt.Copy()
 	var seg *Geom_LineSegment = Geom_LineSegment_new_Coordinate_Coordinate(q0, q1)
 	var segClosestPoint *Geom_Coordinate = seg.ClosestPoint_Coordinate(pt)
-	locs[int32(1)] = OperationDistance_GeometryLocation_new_Geometry_int_Coordinate(facetSeq.geom, i, Geom_Coordinate_new_Coordinate(segClosestPoint))
+	locs[int32(1)] = segClosestPoint.Copy()
 }
 func (this *OperationDistance_FacetSequence) ToString() *java.String {
 	var buf *java.StringBuffer = java.StringBuffer_new()
-	buf.Append_String(jlit_220)
+	buf.Append_String(jlit_233)
 	var p *Geom_Coordinate = Geom_Coordinate_new()
 	{
 		var i int32 = this.start
 		for ; i < this.end; i++ {
 			if i > this.start {
-				buf.Append_String(jlit_39)
+				buf.Append_String(jlit_47)
 			}
 			this.pts.GetCoordinate_int_Coordinate(i, p)
 			buf.Append_String(java.Concat(java.StrOfDouble(p.x), jlit_2, java.StrOfDouble(p.y)))
 		}
 	}
-	buf.Append_String(jlit_96)
+	buf.Append_String(jlit_104)
 	return buf.ToString()
 }

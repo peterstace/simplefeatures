@@ -246,7 +246,7 @@ func Algorithm_CGAlgorithms_length(pts Geom_CoordinateSequence) float64 {
 			var y1 float64 = p.y
 			var dx float64 = (x1 - x0)
 			var dy float64 = (y1 - y0)
-			len_ = (len_ + java.Math_hypot(dx, dy))
+			len_ = (len_ + Math_MathUtil_hypot(dx, dy))
 			x0 = x1
 			y0 = y1
 		}

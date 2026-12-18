@@ -107,18 +107,22 @@ func OperationBuffer_BufferCurveSetBuilder_hasPointOnBuffer(inputRing []*Geom_Co
 	}
 	return false
 }
-func OperationBuffer_BufferCurveSetBuilder_isErodedCompletely(ring *Geom_LinearRing, bufferDistance float64) bool {
-	var ringCoord []*Geom_Coordinate = ring.GetCoordinates_impl()
+func OperationBuffer_BufferCurveSetBuilder_isRingFullyEroded_LinearRing_boolean_double(ring *Geom_LinearRing, isHole bool, bufferDistance float64) bool {
+	return OperationBuffer_BufferCurveSetBuilder_isRingFullyEroded_CoordinateArr_Envelope_boolean_double(ring.GetCoordinates_impl(), ring.GetEnvelopeInternal(), isHole, bufferDistance)
+}
+func OperationBuffer_BufferCurveSetBuilder_isRingFullyEroded_CoordinateArr_Envelope_boolean_double(ringCoord []*Geom_Coordinate, ringEnv *Geom_Envelope, isHole bool, bufferDistance float64) bool {
 	if int32(len(ringCoord)) < int32(4) {
-		return (bufferDistance < float64(int32(0)))
+		return true
 	}
 	if int32(len(ringCoord)) == int32(4) {
 		return OperationBuffer_BufferCurveSetBuilder_isTriangleErodedCompletely(ringCoord, bufferDistance)
 	}
-	var env *Geom_Envelope = ring.GetEnvelopeInternal()
-	var envMinDimension float64 = java.Math_min_double_double(env.GetHeight(), env.GetWidth())
-	if (bufferDistance < float64(0.0)) && (float64(float64(int32(2))*java.Math_abs_double(bufferDistance)) > envMinDimension) {
-		return true
+	var isErodable bool = ((isHole && (bufferDistance > float64(int32(0)))) || ((!isHole) && (bufferDistance < float64(int32(0)))))
+	if isErodable {
+		var envMinDimension float64 = java.Math_min_double_double(ringEnv.GetHeight(), ringEnv.GetWidth())
+		if float64(float64(int32(2))*java.Math_abs_double(bufferDistance)) > envMinDimension {
+			return true
+		}
 	}
 	return false
 }
@@ -208,8 +212,11 @@ func (this *OperationBuffer_BufferCurveSetBuilder) addLineString_LineString(line
 		return
 	}
 	var coord []*Geom_Coordinate = OperationBuffer_BufferCurveSetBuilder_clean(line.GetCoordinates_impl())
+	if int32(len(coord)) == int32(0) {
+		return
+	}
 	if Geom_CoordinateArrays_isRing(coord) && (!this.curveBuilder.GetBufferParameters().IsSingleSided()) {
-		this.addRingBothSides_CoordinateArr_double(coord, this.distance)
+		this.addLinearRingSides_CoordinateArr_double(coord, this.distance)
 	} else {
 		var curve []*Geom_Coordinate = this.curveBuilder.GetLineCurve_CoordinateArr_double(coord, this.distance)
 		this.addCurve_CoordinateArr_int_int(curve, int32(2), int32(0))
@@ -223,31 +230,33 @@ func (this *OperationBuffer_BufferCurveSetBuilder) addPolygon_Polygon(p *Geom_Po
 		offsetSide = int32(2)
 	}
 	var shell *Geom_LinearRing = p.GetExteriorRing()
-	var shellCoord []*Geom_Coordinate = OperationBuffer_BufferCurveSetBuilder_clean(shell.GetCoordinates_impl())
-	if (this.distance < float64(0.0)) && OperationBuffer_BufferCurveSetBuilder_isErodedCompletely(shell, this.distance) {
+	if (this.distance < float64(0.0)) && OperationBuffer_BufferCurveSetBuilder_isRingFullyEroded_LinearRing_boolean_double(shell, false, this.distance) {
 		return
 	}
-	if (this.distance <= float64(0.0)) && (int32(len(shellCoord)) < int32(3)) {
+	var shellCoords []*Geom_Coordinate = OperationBuffer_BufferCurveSetBuilder_clean(shell.GetCoordinates_impl())
+	if int32(len(shellCoords)) == int32(0) {
 		return
 	}
-	this.addRingSide_CoordinateArr_double_int_int_int(shellCoord, offsetDistance, offsetSide, int32(2), int32(0))
+	if (this.distance <= float64(0.0)) && (int32(len(shellCoords)) < int32(3)) {
+		return
+	}
+	this.addPolygonRingSide_CoordinateArr_double_int_int_int(shellCoords, offsetDistance, offsetSide, int32(2), int32(0))
 	{
 		var i int32 = int32(0)
 		for ; i < p.GetNumInteriorRing(); i++ {
 			var hole *Geom_LinearRing = p.GetInteriorRingN_int(i)
-			var holeCoord []*Geom_Coordinate = OperationBuffer_BufferCurveSetBuilder_clean(hole.GetCoordinates_impl())
-			if (this.distance > float64(0.0)) && OperationBuffer_BufferCurveSetBuilder_isErodedCompletely(hole, (-(this.distance))) {
+			if (this.distance > float64(0.0)) && OperationBuffer_BufferCurveSetBuilder_isRingFullyEroded_LinearRing_boolean_double(hole, true, this.distance) {
 				continue
 			}
-			this.addRingSide_CoordinateArr_double_int_int_int(holeCoord, offsetDistance, Geom_Position_opposite(offsetSide), int32(0), int32(2))
+			var holeCoords []*Geom_Coordinate = OperationBuffer_BufferCurveSetBuilder_clean(hole.GetCoordinates_impl())
+			if int32(len(holeCoords)) == int32(0) {
+				continue
+			}
+			this.addPolygonRingSide_CoordinateArr_double_int_int_int(holeCoords, offsetDistance, Geom_Position_opposite(offsetSide), int32(0), int32(2))
 		}
 	}
 }
-func (this *OperationBuffer_BufferCurveSetBuilder) addRingBothSides_CoordinateArr_double(coord []*Geom_Coordinate, distance float64) {
-	this.addRingSide_CoordinateArr_double_int_int_int(coord, distance, int32(1), int32(2), int32(0))
-	this.addRingSide_CoordinateArr_double_int_int_int(coord, distance, int32(2), int32(0), int32(2))
-}
-func (this *OperationBuffer_BufferCurveSetBuilder) addRingSide_CoordinateArr_double_int_int_int(coord []*Geom_Coordinate, offsetDistance float64, side int32, cwLeftLoc int32, cwRightLoc int32) {
+func (this *OperationBuffer_BufferCurveSetBuilder) addPolygonRingSide_CoordinateArr_double_int_int_int(coord []*Geom_Coordinate, offsetDistance float64, side int32, cwLeftLoc int32, cwRightLoc int32) {
 	if (offsetDistance == float64(0.0)) && (int32(len(coord)) < int32(3)) {
 		return
 	}
@@ -259,6 +268,21 @@ func (this *OperationBuffer_BufferCurveSetBuilder) addRingSide_CoordinateArr_dou
 		rightLoc = cwLeftLoc
 		side = Geom_Position_opposite(side)
 	}
+	this.addRingSide_CoordinateArr_double_int_int_int(coord, offsetDistance, side, leftLoc, rightLoc)
+}
+func (this *OperationBuffer_BufferCurveSetBuilder) addLinearRingSides_CoordinateArr_double(coord []*Geom_Coordinate, distance float64) {
+	var isHoleComputed bool = (!OperationBuffer_BufferCurveSetBuilder_isRingFullyEroded_CoordinateArr_Envelope_boolean_double(coord, Geom_CoordinateArrays_envelope(coord), true, distance))
+	var isCCW bool = this.isRingCCW_CoordinateArr(coord)
+	var isShellLeft bool = (!isCCW)
+	if isShellLeft || isHoleComputed {
+		this.addRingSide_CoordinateArr_double_int_int_int(coord, distance, int32(1), int32(2), int32(0))
+	}
+	var isShellRight bool = isCCW
+	if isShellRight || isHoleComputed {
+		this.addRingSide_CoordinateArr_double_int_int_int(coord, distance, int32(2), int32(0), int32(2))
+	}
+}
+func (this *OperationBuffer_BufferCurveSetBuilder) addRingSide_CoordinateArr_double_int_int_int(coord []*Geom_Coordinate, offsetDistance float64, side int32, leftLoc int32, rightLoc int32) {
 	var curve []*Geom_Coordinate = this.curveBuilder.GetRingCurve_CoordinateArr_int_double(coord, side, offsetDistance)
 	if OperationBuffer_BufferCurveSetBuilder_isRingCurveInverted(coord, offsetDistance, curve) {
 		return

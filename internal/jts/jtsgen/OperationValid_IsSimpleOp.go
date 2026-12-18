@@ -76,40 +76,16 @@ func OperationValid_IsSimpleOp_extractSegmentStrings(geom *Geom_Geometry) java.L
 		var i int32 = int32(0)
 		for ; i < geom.GetNumGeometries(); i++ {
 			var line *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(geom.GetGeometryN_int(i))))
-			var trimPts []*Geom_Coordinate = OperationValid_IsSimpleOp_trimRepeatedPoints(line.GetCoordinates_impl())
-			if trimPts != nil {
-				var ss Noding_SegmentString = java.AnyTo[Noding_SegmentString](Noding_BasicSegmentString_toAny((*Noding_BasicSegmentString)(unsafe.Pointer(Noding_BasicSegmentString_new(trimPts, nil)))))
-				segStrings.Add_Object(ss)
+			var pts []*Geom_Coordinate = line.GetCoordinates_impl()
+			if int32(len(pts)) > int32(2) {
+				pts = Geom_CoordinateArrays_removeRepeatedPoints(pts)
+			}
+			if int32(len(pts)) >= int32(2) {
+				segStrings.Add_Object(Noding_BasicSegmentString_toAny((*Noding_BasicSegmentString)(unsafe.Pointer(Noding_BasicSegmentString_new(pts, nil)))))
 			}
 		}
 	}
 	return segStrings
-}
-func OperationValid_IsSimpleOp_trimRepeatedPoints(pts []*Geom_Coordinate) []*Geom_Coordinate {
-	if int32(len(pts)) <= int32(2) {
-		return pts
-	}
-	var len_ int32 = int32(len(pts))
-	var hasRepeatedStart bool = pts[int32(0)].Equals2D_Coordinate(pts[int32(1)])
-	var hasRepeatedEnd bool = pts[(len_ - int32(1))].Equals2D_Coordinate(pts[(len_ - int32(2))])
-	if (!hasRepeatedStart) && (!hasRepeatedEnd) {
-		return pts
-	}
-	var startIndex int32 = int32(0)
-	var startPt *Geom_Coordinate = pts[int32(0)]
-	for (startIndex < (len_ - int32(1))) && startPt.Equals2D_Coordinate(pts[(startIndex+int32(1))]) {
-		startIndex++
-	}
-	var endIndex int32 = (len_ - int32(1))
-	var endPt *Geom_Coordinate = pts[endIndex]
-	for (endIndex > int32(0)) && endPt.Equals2D_Coordinate(pts[(endIndex-int32(1))]) {
-		endIndex--
-	}
-	if (endIndex - startIndex) < int32(1) {
-		return nil
-	}
-	var trimPts []*Geom_Coordinate = Geom_CoordinateArrays_extract(pts, startIndex, endIndex)
-	return trimPts
 }
 func (this *OperationValid_IsSimpleOp) SetFindAllLocations_boolean(isFindAll bool) {
 	this.isFindAllLocations = isFindAll
@@ -170,6 +146,9 @@ func (this *OperationValid_IsSimpleOp) isSimpleMultiPoint_MultiPoint(mp *Geom_Mu
 		var i int32 = int32(0)
 		for ; i < mp.GetNumGeometries_impl(); i++ {
 			var pt *Geom_Point = Geom_Point_downcast((*Geom_Geometry)(unsafe.Pointer(mp.GetGeometryN_int_impl(i))))
+			if pt.IsEmpty_impl() {
+				continue
+			}
 			var p *Geom_Coordinate = pt.GetCoordinate_impl()
 			if points.Contains_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(p)))) {
 				this.nonSimplePts.Add_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(p))))

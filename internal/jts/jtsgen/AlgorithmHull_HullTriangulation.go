@@ -100,7 +100,7 @@ func AlgorithmHull_HullTriangulation_findBorderTri(triList java.List) *Algorithm
 			return tri
 		}
 	}
-	Util_Assert_shouldNeverReachHere_String(jlit_32)
+	Util_Assert_shouldNeverReachHere_String(jlit_36)
 	return nil
 }
 func AlgorithmHull_HullTriangulation_nextBorderTri(triStart *AlgorithmHull_HullTri) *AlgorithmHull_HullTri {
@@ -109,7 +109,7 @@ func AlgorithmHull_HullTriangulation_nextBorderTri(triStart *AlgorithmHull_HullT
 	for jfirst := true; jfirst || (!tri.IsBoundary_int(index)); jfirst = false {
 		var adjTri *AlgorithmHull_HullTri = AlgorithmHull_HullTri_downcast((*TriangulateTri_Tri)(unsafe.Pointer(tri.GetAdjacent_int(index))))
 		if unsafe.Pointer(adjTri) == unsafe.Pointer(tri) {
-			panic(java.Ref(java.IllegalStateException_new_String(jlit_33)))
+			panic(java.Ref(java.IllegalStateException_new_String(jlit_37)))
 		}
 		index = TriangulateTri_Tri_next(adjTri.GetIndex_Tri((*TriangulateTri_Tri)(unsafe.Pointer(tri))))
 		tri = adjTri

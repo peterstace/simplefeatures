@@ -113,7 +113,7 @@ func (this *Math_Vector2D) Negate() *Math_Vector2D {
 	return Math_Vector2D_create_double_double((-(this.x)), (-(this.y)))
 }
 func (this *Math_Vector2D) Length() float64 {
-	return java.Math_hypot(this.x, this.y)
+	return Math_MathUtil_hypot(this.x, this.y)
 }
 func (this *Math_Vector2D) LengthSquared() float64 {
 	return (float64(this.x*this.x) + float64(this.y*this.y))
@@ -134,7 +134,7 @@ func (this *Math_Vector2D) WeightedSum_Vector2D_double(v *Math_Vector2D, frac fl
 func (this *Math_Vector2D) Distance_Vector2D(v *Math_Vector2D) float64 {
 	var delx float64 = (v.x - this.x)
 	var dely float64 = (v.y - this.y)
-	return java.Math_hypot(delx, dely)
+	return Math_MathUtil_hypot(delx, dely)
 }
 func (this *Math_Vector2D) Dot_Vector2D(v *Math_Vector2D) float64 {
 	return (float64(this.x*v.x) + float64(this.y*v.y))
@@ -195,7 +195,7 @@ func (this *Math_Vector2D) Clone() any {
 	return java.Ref(Math_Vector2D_new_Vector2D(this))
 }
 func (this *Math_Vector2D) ToString() *java.String {
-	return java.Concat(jlit_157, java.StrOfDouble(this.x), jlit_39, java.StrOfDouble(this.y), jlit_58)
+	return java.Concat(jlit_166, java.StrOfDouble(this.x), jlit_47, java.StrOfDouble(this.y), jlit_66)
 }
 func (this *Math_Vector2D) Equals_Object(o any) bool {
 	if !(Math_Vector2D_isInstance(o)) {

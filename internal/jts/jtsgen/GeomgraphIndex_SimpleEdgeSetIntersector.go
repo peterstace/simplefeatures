@@ -40,20 +40,20 @@ func GeomgraphIndex_SimpleEdgeSetIntersector_isInstance(o any) bool {
 	return ok
 }
 func GeomgraphIndex_SimpleEdgeSetIntersector_isKind(p *GeomgraphIndex_EdgeSetIntersector) bool {
-	return p != nil && p.jkind_ >= 88 && p.jkind_ <= 88
+	return p != nil && p.jkind_ >= 89 && p.jkind_ <= 89
 }
 func GeomgraphIndex_SimpleEdgeSetIntersector_downcast(p *GeomgraphIndex_EdgeSetIntersector) *GeomgraphIndex_SimpleEdgeSetIntersector {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 88 || p.jkind_ > 88 {
+	if p.jkind_ < 89 || p.jkind_ > 89 {
 		panic(java.ClassCastError(GeomgraphIndex_EdgeSetIntersector_toAny(p), "org.locationtech.jts.geomgraph.index.SimpleEdgeSetIntersector"))
 	}
 	return (*GeomgraphIndex_SimpleEdgeSetIntersector)(unsafe.Pointer(p))
 }
 func GeomgraphIndex_SimpleEdgeSetIntersector_new() *GeomgraphIndex_SimpleEdgeSetIntersector {
 	this := &GeomgraphIndex_SimpleEdgeSetIntersector{}
-	this.jkind_ = 88
+	this.jkind_ = 89
 	this.GeomgraphIndex_SimpleEdgeSetIntersector_init()
 	return this
 }

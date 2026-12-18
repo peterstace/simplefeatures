@@ -66,7 +66,7 @@ func Noding_SegmentPointComparator_compare(octant int32, p0 *Geom_Coordinate, p1
 			return Noding_SegmentPointComparator_compareValue(xSign, (-(ySign)))
 		}
 	}
-	Util_Assert_shouldNeverReachHere_String(jlit_260)
+	Util_Assert_shouldNeverReachHere_String(jlit_273)
 	return int32(0)
 }
 func Noding_SegmentPointComparator_relativeSign(x0 float64, x1 float64) int32 {

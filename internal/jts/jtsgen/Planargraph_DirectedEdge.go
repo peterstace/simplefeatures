@@ -48,20 +48,20 @@ func Planargraph_DirectedEdge_isInstance(o any) bool {
 	return ok
 }
 func Planargraph_DirectedEdge_isKind(p *Planargraph_GraphComponent) bool {
-	return p != nil && p.jkind_ >= 166 && p.jkind_ <= 168
+	return p != nil && p.jkind_ >= 170 && p.jkind_ <= 172
 }
 func Planargraph_DirectedEdge_downcast(p *Planargraph_GraphComponent) *Planargraph_DirectedEdge {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 166 || p.jkind_ > 168 {
+	if p.jkind_ < 170 || p.jkind_ > 172 {
 		panic(java.ClassCastError(Planargraph_GraphComponent_toAny(p), "org.locationtech.jts.planargraph.DirectedEdge"))
 	}
 	return (*Planargraph_DirectedEdge)(unsafe.Pointer(p))
 }
 func Planargraph_DirectedEdge_new(from *Planargraph_Node, to *Planargraph_Node, directionPt *Geom_Coordinate, edgeDirection bool) *Planargraph_DirectedEdge {
 	this := &Planargraph_DirectedEdge{}
-	this.jkind_ = 166
+	this.jkind_ = 170
 	this.Planargraph_DirectedEdge_init(from, to, directionPt, edgeDirection)
 	return this
 }
@@ -73,9 +73,9 @@ func (this *Planargraph_DirectedEdge) Planargraph_DirectedEdge_init(from *Planar
 	this.edgeDirection = edgeDirection
 	this.p0 = from.GetCoordinate()
 	this.p1 = directionPt
+	this.quadrant = Geom_Quadrant_quadrant_Coordinate_Coordinate(this.p0, this.p1)
 	var dx float64 = (this.p1.x - this.p0.x)
 	var dy float64 = (this.p1.y - this.p0.y)
-	this.quadrant = Geom_Quadrant_quadrant_double_double(dx, dy)
 	this.angle = java.Math_atan2(dy, dx)
 }
 func Planargraph_DirectedEdge_toEdges(dirEdges java.Collection) java.List {
@@ -145,5 +145,5 @@ func (this *Planargraph_DirectedEdge) Print_PrintStream(out *java.PrintStream) {
 	var className *java.String = java.ObjectImpl_GetClass(Planargraph_GraphComponent_toAny((*Planargraph_GraphComponent)(unsafe.Pointer(this)))).GetName()
 	var lastDotPos int32 = className.LastIndexOf_int(int32(uint16(46)))
 	var name *java.String = className.Substring_int((lastDotPos + int32(1)))
-	out.Print_String(java.Concat(jlit_134, name, jlit_131, java.StrOfObject(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(this.p0)))), jlit_13, java.StrOfObject(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(this.p1)))), jlit_2, java.StrOfInt(int32(this.quadrant)), jlit_135, java.StrOfDouble(this.angle)))
+	out.Print_String(java.Concat(jlit_143, name, jlit_139, java.StrOfObject(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(this.p0)))), jlit_13, java.StrOfObject(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(this.p1)))), jlit_2, java.StrOfInt(int32(this.quadrant)), jlit_144, java.StrOfDouble(this.angle)))
 }

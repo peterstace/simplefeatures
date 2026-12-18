@@ -42,13 +42,13 @@ func TriangulateQuadedge_Vertex_isInstance(o any) bool {
 	return ok
 }
 func TriangulateQuadedge_Vertex_isKind(p *TriangulateQuadedge_Vertex) bool {
-	return p != nil && p.jkind_ >= 310 && p.jkind_ <= 311
+	return p != nil && p.jkind_ >= 325 && p.jkind_ <= 326
 }
 func TriangulateQuadedge_Vertex_downcast(p *TriangulateQuadedge_Vertex) *TriangulateQuadedge_Vertex {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 310 || p.jkind_ > 311 {
+	if p.jkind_ < 325 || p.jkind_ > 326 {
 		panic(java.ClassCastError(TriangulateQuadedge_Vertex_toAny(p), "org.locationtech.jts.triangulate.quadedge.Vertex"))
 	}
 	return (*TriangulateQuadedge_Vertex)(unsafe.Pointer(p))
@@ -59,9 +59,9 @@ func TriangulateQuadedge_Vertex_toAny(p *TriangulateQuadedge_Vertex) any {
 		return nil
 	}
 	switch p.jkind_ {
-	case 310:
+	case 325:
 		return (*TriangulateQuadedge_Vertex)(unsafe.Pointer(p))
-	case 311:
+	case 326:
 		return (*Triangulate_ConstraintVertex)(unsafe.Pointer(p))
 	}
 	panic("jts: bad kind")
@@ -77,7 +77,7 @@ const TriangulateQuadedge_Vertex_DESTINATION int32 = int32(6)
 
 func TriangulateQuadedge_Vertex_new_double_double(_x float64, _y float64) *TriangulateQuadedge_Vertex {
 	this := &TriangulateQuadedge_Vertex{}
-	this.jkind_ = 310
+	this.jkind_ = 325
 	this.TriangulateQuadedge_Vertex_init_double_double(_x, _y)
 	return this
 }
@@ -87,7 +87,7 @@ func (this *TriangulateQuadedge_Vertex) TriangulateQuadedge_Vertex_init_double_d
 }
 func TriangulateQuadedge_Vertex_new_double_double_double(_x float64, _y float64, _z float64) *TriangulateQuadedge_Vertex {
 	this := &TriangulateQuadedge_Vertex{}
-	this.jkind_ = 310
+	this.jkind_ = 325
 	this.TriangulateQuadedge_Vertex_init_double_double_double(_x, _y, _z)
 	return this
 }
@@ -97,7 +97,7 @@ func (this *TriangulateQuadedge_Vertex) TriangulateQuadedge_Vertex_init_double_d
 }
 func TriangulateQuadedge_Vertex_new_Coordinate(_p *Geom_Coordinate) *TriangulateQuadedge_Vertex {
 	this := &TriangulateQuadedge_Vertex{}
-	this.jkind_ = 310
+	this.jkind_ = 325
 	this.TriangulateQuadedge_Vertex_init_Coordinate(_p)
 	return this
 }
@@ -143,7 +143,7 @@ func (this *TriangulateQuadedge_Vertex) GetCoordinate() *Geom_Coordinate {
 	return this.p
 }
 func (this *TriangulateQuadedge_Vertex) ToString() *java.String {
-	return java.Concat(jlit_418, java.StrOfDouble(this.p.x), jlit_2, java.StrOfDouble(this.p.y), jlit_40)
+	return java.Concat(jlit_428, java.StrOfDouble(this.p.x), jlit_2, java.StrOfDouble(this.p.y), jlit_48)
 }
 func (this *TriangulateQuadedge_Vertex) Equals_Vertex(_x *TriangulateQuadedge_Vertex) bool {
 	if (this.p.x == _x.GetX()) && (this.p.y == _x.GetY()) {
@@ -202,7 +202,7 @@ func (this *TriangulateQuadedge_Vertex) Sub_Vertex(v *TriangulateQuadedge_Vertex
 	return (TriangulateQuadedge_Vertex_new_double_double((this.p.x - v.GetX()), (this.p.y - v.GetY())))
 }
 func (this *TriangulateQuadedge_Vertex) Magn() float64 {
-	return (java.Math_hypot(this.p.x, this.p.y))
+	return (Math_MathUtil_hypot(this.p.x, this.p.y))
 }
 func (this *TriangulateQuadedge_Vertex) Cross() *TriangulateQuadedge_Vertex {
 	return (TriangulateQuadedge_Vertex_new_double_double(this.p.y, (-(this.p.x))))

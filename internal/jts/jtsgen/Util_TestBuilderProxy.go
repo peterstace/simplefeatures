@@ -33,7 +33,7 @@ func Util_TestBuilderProxy_isInstance(o any) bool {
 	return ok
 }
 
-var Util_TestBuilderProxy_CLASS_FUNCTIONS_UTIL *java.String = jlit_445
+var Util_TestBuilderProxy_CLASS_FUNCTIONS_UTIL *java.String = jlit_455
 var Util_TestBuilderProxy_tbClass *java.Class
 var Util_TestBuilderProxy_methodShowIndicator *java.Method
 var Util_TestBuilderProxy_methodShowIndicatorLine *java.Method

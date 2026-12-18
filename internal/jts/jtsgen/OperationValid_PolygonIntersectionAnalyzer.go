@@ -162,7 +162,7 @@ func (this *OperationValid_PolygonIntersectionAnalyzer) addDoubleTouch_SegmentSt
 func (this *OperationValid_PolygonIntersectionAnalyzer) addSelfTouch_SegmentString_Coordinate_Coordinate_Coordinate_Coordinate_Coordinate(ss Noding_SegmentString, intPt *Geom_Coordinate, e00 *Geom_Coordinate, e01 *Geom_Coordinate, e10 *Geom_Coordinate, e11 *Geom_Coordinate) {
 	var polyRing *OperationValid_PolygonRing = OperationValid_PolygonRing_fromAny(ss.GetData())
 	if polyRing == nil {
-		panic(java.Ref(java.IllegalStateException_new_String(jlit_381)))
+		panic(java.Ref(java.IllegalStateException_new_String(jlit_392)))
 	}
 	polyRing.AddSelfTouch_Coordinate_Coordinate_Coordinate_Coordinate_Coordinate(intPt, e00, e01, e10, e11)
 }

@@ -26,13 +26,13 @@ func Geom_MultiPolygon_isInstance(o any) bool {
 	return ok
 }
 func Geom_MultiPolygon_isKind(p *Geom_Geometry) bool {
-	return p != nil && p.jkind_ >= 67 && p.jkind_ <= 67
+	return p != nil && p.jkind_ >= 68 && p.jkind_ <= 68
 }
 func Geom_MultiPolygon_downcast(p *Geom_Geometry) *Geom_MultiPolygon {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 67 || p.jkind_ > 67 {
+	if p.jkind_ < 68 || p.jkind_ > 68 {
 		panic(java.ClassCastError(Geom_Geometry_toAny(p), "org.locationtech.jts.geom.MultiPolygon"))
 	}
 	return (*Geom_MultiPolygon)(unsafe.Pointer(p))
@@ -42,7 +42,7 @@ const Geom_MultiPolygon_serialVersionUID int64 = int64(-551033529766975875)
 
 func Geom_MultiPolygon_new_PolygonArr_PrecisionModel_int(polygons []*Geom_Polygon, precisionModel *Geom_PrecisionModel, SRID int32) *Geom_MultiPolygon {
 	this := &Geom_MultiPolygon{}
-	this.jkind_ = 67
+	this.jkind_ = 68
 	this.Geom_MultiPolygon_init_PolygonArr_PrecisionModel_int(polygons, precisionModel, SRID)
 	return this
 }
@@ -51,7 +51,7 @@ func (this *Geom_MultiPolygon) Geom_MultiPolygon_init_PolygonArr_PrecisionModel_
 }
 func Geom_MultiPolygon_new_PolygonArr_GeometryFactory(polygons []*Geom_Polygon, factory *Geom_GeometryFactory) *Geom_MultiPolygon {
 	this := &Geom_MultiPolygon{}
-	this.jkind_ = 67
+	this.jkind_ = 68
 	this.Geom_MultiPolygon_init_PolygonArr_GeometryFactory(polygons, factory)
 	return this
 }
@@ -68,7 +68,7 @@ func (this *Geom_MultiPolygon) GetBoundaryDimension_impl() int32 {
 	return int32(1)
 }
 func (this *Geom_MultiPolygon) GetGeometryType_impl() *java.String {
-	return jlit_65
+	return jlit_73
 }
 func (this *Geom_MultiPolygon) GetBoundary_impl() *Geom_Geometry {
 	if this.IsEmpty_impl() {

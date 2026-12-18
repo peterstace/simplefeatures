@@ -153,7 +153,7 @@ func (this *NodingSnapround_HotPixelTest) checkIntersects_boolean_double_double_
 }
 func TestNodingSnapround_HotPixelTest_testAbove(t *testing.T) {
 	junit.Run(t, func() {
-		tc := NodingSnapround_HotPixelTest_new(jlit_2629)
+		tc := NodingSnapround_HotPixelTest_new(jlit_2963)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestAbove()
@@ -161,7 +161,7 @@ func TestNodingSnapround_HotPixelTest_testAbove(t *testing.T) {
 }
 func TestNodingSnapround_HotPixelTest_testBelow(t *testing.T) {
 	junit.Run(t, func() {
-		tc := NodingSnapround_HotPixelTest_new(jlit_2630)
+		tc := NodingSnapround_HotPixelTest_new(jlit_2964)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestBelow()
@@ -169,7 +169,7 @@ func TestNodingSnapround_HotPixelTest_testBelow(t *testing.T) {
 }
 func TestNodingSnapround_HotPixelTest_testBottomSideCrossRight(t *testing.T) {
 	junit.Run(t, func() {
-		tc := NodingSnapround_HotPixelTest_new(jlit_2631)
+		tc := NodingSnapround_HotPixelTest_new(jlit_2965)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestBottomSideCrossRight()
@@ -177,7 +177,7 @@ func TestNodingSnapround_HotPixelTest_testBottomSideCrossRight(t *testing.T) {
 }
 func TestNodingSnapround_HotPixelTest_testBottomSideCrossTop(t *testing.T) {
 	junit.Run(t, func() {
-		tc := NodingSnapround_HotPixelTest_new(jlit_2632)
+		tc := NodingSnapround_HotPixelTest_new(jlit_2966)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestBottomSideCrossTop()
@@ -185,7 +185,7 @@ func TestNodingSnapround_HotPixelTest_testBottomSideCrossTop(t *testing.T) {
 }
 func TestNodingSnapround_HotPixelTest_testBottomSideHorizontalOverlap(t *testing.T) {
 	junit.Run(t, func() {
-		tc := NodingSnapround_HotPixelTest_new(jlit_2633)
+		tc := NodingSnapround_HotPixelTest_new(jlit_2967)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestBottomSideHorizontalOverlap()
@@ -193,7 +193,7 @@ func TestNodingSnapround_HotPixelTest_testBottomSideHorizontalOverlap(t *testing
 }
 func TestNodingSnapround_HotPixelTest_testBottomSideHorizontalOverlapLeft(t *testing.T) {
 	junit.Run(t, func() {
-		tc := NodingSnapround_HotPixelTest_new(jlit_2634)
+		tc := NodingSnapround_HotPixelTest_new(jlit_2968)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestBottomSideHorizontalOverlapLeft()
@@ -201,7 +201,7 @@ func TestNodingSnapround_HotPixelTest_testBottomSideHorizontalOverlapLeft(t *tes
 }
 func TestNodingSnapround_HotPixelTest_testBottomSideHorizontalOverlapRight(t *testing.T) {
 	junit.Run(t, func() {
-		tc := NodingSnapround_HotPixelTest_new(jlit_2635)
+		tc := NodingSnapround_HotPixelTest_new(jlit_2969)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestBottomSideHorizontalOverlapRight()
@@ -209,7 +209,7 @@ func TestNodingSnapround_HotPixelTest_testBottomSideHorizontalOverlapRight(t *te
 }
 func TestNodingSnapround_HotPixelTest_testBottomSideHorizontalTouchLeft(t *testing.T) {
 	junit.Run(t, func() {
-		tc := NodingSnapround_HotPixelTest_new(jlit_2636)
+		tc := NodingSnapround_HotPixelTest_new(jlit_2970)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestBottomSideHorizontalTouchLeft()
@@ -217,7 +217,7 @@ func TestNodingSnapround_HotPixelTest_testBottomSideHorizontalTouchLeft(t *testi
 }
 func TestNodingSnapround_HotPixelTest_testBottomSideHorizontalTouchRight(t *testing.T) {
 	junit.Run(t, func() {
-		tc := NodingSnapround_HotPixelTest_new(jlit_2637)
+		tc := NodingSnapround_HotPixelTest_new(jlit_2971)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestBottomSideHorizontalTouchRight()
@@ -225,7 +225,7 @@ func TestNodingSnapround_HotPixelTest_testBottomSideHorizontalTouchRight(t *test
 }
 func TestNodingSnapround_HotPixelTest_testCornerLLEndInside(t *testing.T) {
 	junit.Run(t, func() {
-		tc := NodingSnapround_HotPixelTest_new(jlit_2638)
+		tc := NodingSnapround_HotPixelTest_new(jlit_2972)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestCornerLLEndInside()
@@ -233,7 +233,7 @@ func TestNodingSnapround_HotPixelTest_testCornerLLEndInside(t *testing.T) {
 }
 func TestNodingSnapround_HotPixelTest_testCornerLLTangent(t *testing.T) {
 	junit.Run(t, func() {
-		tc := NodingSnapround_HotPixelTest_new(jlit_2639)
+		tc := NodingSnapround_HotPixelTest_new(jlit_2973)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestCornerLLTangent()
@@ -241,7 +241,7 @@ func TestNodingSnapround_HotPixelTest_testCornerLLTangent(t *testing.T) {
 }
 func TestNodingSnapround_HotPixelTest_testCornerLLTangentNoTouch(t *testing.T) {
 	junit.Run(t, func() {
-		tc := NodingSnapround_HotPixelTest_new(jlit_2640)
+		tc := NodingSnapround_HotPixelTest_new(jlit_2974)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestCornerLLTangentNoTouch()
@@ -249,7 +249,7 @@ func TestNodingSnapround_HotPixelTest_testCornerLLTangentNoTouch(t *testing.T) {
 }
 func TestNodingSnapround_HotPixelTest_testCornerLRStartInside(t *testing.T) {
 	junit.Run(t, func() {
-		tc := NodingSnapround_HotPixelTest_new(jlit_2641)
+		tc := NodingSnapround_HotPixelTest_new(jlit_2975)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestCornerLRStartInside()
@@ -257,7 +257,7 @@ func TestNodingSnapround_HotPixelTest_testCornerLRStartInside(t *testing.T) {
 }
 func TestNodingSnapround_HotPixelTest_testCornerLRTangent(t *testing.T) {
 	junit.Run(t, func() {
-		tc := NodingSnapround_HotPixelTest_new(jlit_2642)
+		tc := NodingSnapround_HotPixelTest_new(jlit_2976)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestCornerLRTangent()
@@ -265,7 +265,7 @@ func TestNodingSnapround_HotPixelTest_testCornerLRTangent(t *testing.T) {
 }
 func TestNodingSnapround_HotPixelTest_testCornerULEndInside(t *testing.T) {
 	junit.Run(t, func() {
-		tc := NodingSnapround_HotPixelTest_new(jlit_2643)
+		tc := NodingSnapround_HotPixelTest_new(jlit_2977)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestCornerULEndInside()
@@ -273,7 +273,7 @@ func TestNodingSnapround_HotPixelTest_testCornerULEndInside(t *testing.T) {
 }
 func TestNodingSnapround_HotPixelTest_testCornerULTangent(t *testing.T) {
 	junit.Run(t, func() {
-		tc := NodingSnapround_HotPixelTest_new(jlit_2644)
+		tc := NodingSnapround_HotPixelTest_new(jlit_2978)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestCornerULTangent()
@@ -281,7 +281,7 @@ func TestNodingSnapround_HotPixelTest_testCornerULTangent(t *testing.T) {
 }
 func TestNodingSnapround_HotPixelTest_testCornerULTouchEnd(t *testing.T) {
 	junit.Run(t, func() {
-		tc := NodingSnapround_HotPixelTest_new(jlit_2645)
+		tc := NodingSnapround_HotPixelTest_new(jlit_2979)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestCornerULTouchEnd()
@@ -289,7 +289,7 @@ func TestNodingSnapround_HotPixelTest_testCornerULTouchEnd(t *testing.T) {
 }
 func TestNodingSnapround_HotPixelTest_testCornerURStartInside(t *testing.T) {
 	junit.Run(t, func() {
-		tc := NodingSnapround_HotPixelTest_new(jlit_2646)
+		tc := NodingSnapround_HotPixelTest_new(jlit_2980)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestCornerURStartInside()
@@ -297,7 +297,7 @@ func TestNodingSnapround_HotPixelTest_testCornerURStartInside(t *testing.T) {
 }
 func TestNodingSnapround_HotPixelTest_testCornerURTangent(t *testing.T) {
 	junit.Run(t, func() {
-		tc := NodingSnapround_HotPixelTest_new(jlit_2647)
+		tc := NodingSnapround_HotPixelTest_new(jlit_2981)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestCornerURTangent()
@@ -305,7 +305,7 @@ func TestNodingSnapround_HotPixelTest_testCornerURTangent(t *testing.T) {
 }
 func TestNodingSnapround_HotPixelTest_testDiagonalDown(t *testing.T) {
 	junit.Run(t, func() {
-		tc := NodingSnapround_HotPixelTest_new(jlit_2648)
+		tc := NodingSnapround_HotPixelTest_new(jlit_2982)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestDiagonalDown()
@@ -313,7 +313,7 @@ func TestNodingSnapround_HotPixelTest_testDiagonalDown(t *testing.T) {
 }
 func TestNodingSnapround_HotPixelTest_testDiagonalUp(t *testing.T) {
 	junit.Run(t, func() {
-		tc := NodingSnapround_HotPixelTest_new(jlit_2649)
+		tc := NodingSnapround_HotPixelTest_new(jlit_2983)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestDiagonalUp()
@@ -321,7 +321,7 @@ func TestNodingSnapround_HotPixelTest_testDiagonalUp(t *testing.T) {
 }
 func TestNodingSnapround_HotPixelTest_testLeftSideCrossBottom(t *testing.T) {
 	junit.Run(t, func() {
-		tc := NodingSnapround_HotPixelTest_new(jlit_2650)
+		tc := NodingSnapround_HotPixelTest_new(jlit_2984)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestLeftSideCrossBottom()
@@ -329,7 +329,7 @@ func TestNodingSnapround_HotPixelTest_testLeftSideCrossBottom(t *testing.T) {
 }
 func TestNodingSnapround_HotPixelTest_testLeftSideCrossRight(t *testing.T) {
 	junit.Run(t, func() {
-		tc := NodingSnapround_HotPixelTest_new(jlit_2651)
+		tc := NodingSnapround_HotPixelTest_new(jlit_2985)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestLeftSideCrossRight()
@@ -337,7 +337,7 @@ func TestNodingSnapround_HotPixelTest_testLeftSideCrossRight(t *testing.T) {
 }
 func TestNodingSnapround_HotPixelTest_testLeftSideCrossTop(t *testing.T) {
 	junit.Run(t, func() {
-		tc := NodingSnapround_HotPixelTest_new(jlit_2652)
+		tc := NodingSnapround_HotPixelTest_new(jlit_2986)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestLeftSideCrossTop()
@@ -345,7 +345,7 @@ func TestNodingSnapround_HotPixelTest_testLeftSideCrossTop(t *testing.T) {
 }
 func TestNodingSnapround_HotPixelTest_testLeftSideVerticalOverlap(t *testing.T) {
 	junit.Run(t, func() {
-		tc := NodingSnapround_HotPixelTest_new(jlit_2653)
+		tc := NodingSnapround_HotPixelTest_new(jlit_2987)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestLeftSideVerticalOverlap()
@@ -353,7 +353,7 @@ func TestNodingSnapround_HotPixelTest_testLeftSideVerticalOverlap(t *testing.T) 
 }
 func TestNodingSnapround_HotPixelTest_testLeftSideVerticalTouchAbove(t *testing.T) {
 	junit.Run(t, func() {
-		tc := NodingSnapround_HotPixelTest_new(jlit_2654)
+		tc := NodingSnapround_HotPixelTest_new(jlit_2988)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestLeftSideVerticalTouchAbove()
@@ -361,7 +361,7 @@ func TestNodingSnapround_HotPixelTest_testLeftSideVerticalTouchAbove(t *testing.
 }
 func TestNodingSnapround_HotPixelTest_testLeftSideVerticalTouchBelow(t *testing.T) {
 	junit.Run(t, func() {
-		tc := NodingSnapround_HotPixelTest_new(jlit_2655)
+		tc := NodingSnapround_HotPixelTest_new(jlit_2989)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestLeftSideVerticalTouchBelow()
@@ -369,7 +369,7 @@ func TestNodingSnapround_HotPixelTest_testLeftSideVerticalTouchBelow(t *testing.
 }
 func TestNodingSnapround_HotPixelTest_testRightSideVerticalOverlap(t *testing.T) {
 	junit.Run(t, func() {
-		tc := NodingSnapround_HotPixelTest_new(jlit_2656)
+		tc := NodingSnapround_HotPixelTest_new(jlit_2990)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestRightSideVerticalOverlap()
@@ -377,7 +377,7 @@ func TestNodingSnapround_HotPixelTest_testRightSideVerticalOverlap(t *testing.T)
 }
 func TestNodingSnapround_HotPixelTest_testRightSideVerticalTouchAbove(t *testing.T) {
 	junit.Run(t, func() {
-		tc := NodingSnapround_HotPixelTest_new(jlit_2657)
+		tc := NodingSnapround_HotPixelTest_new(jlit_2991)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestRightSideVerticalTouchAbove()
@@ -385,7 +385,7 @@ func TestNodingSnapround_HotPixelTest_testRightSideVerticalTouchAbove(t *testing
 }
 func TestNodingSnapround_HotPixelTest_testRightSideVerticalTouchBelow(t *testing.T) {
 	junit.Run(t, func() {
-		tc := NodingSnapround_HotPixelTest_new(jlit_2658)
+		tc := NodingSnapround_HotPixelTest_new(jlit_2992)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestRightSideVerticalTouchBelow()
@@ -393,7 +393,7 @@ func TestNodingSnapround_HotPixelTest_testRightSideVerticalTouchBelow(t *testing
 }
 func TestNodingSnapround_HotPixelTest_testTopSideHorizontalOverlap(t *testing.T) {
 	junit.Run(t, func() {
-		tc := NodingSnapround_HotPixelTest_new(jlit_2659)
+		tc := NodingSnapround_HotPixelTest_new(jlit_2993)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestTopSideHorizontalOverlap()
@@ -401,7 +401,7 @@ func TestNodingSnapround_HotPixelTest_testTopSideHorizontalOverlap(t *testing.T)
 }
 func TestNodingSnapround_HotPixelTest_testTopSideHorizontalTouchLeft(t *testing.T) {
 	junit.Run(t, func() {
-		tc := NodingSnapround_HotPixelTest_new(jlit_2660)
+		tc := NodingSnapround_HotPixelTest_new(jlit_2994)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestTopSideHorizontalTouchLeft()
@@ -409,7 +409,7 @@ func TestNodingSnapround_HotPixelTest_testTopSideHorizontalTouchLeft(t *testing.
 }
 func TestNodingSnapround_HotPixelTest_testTopSideHorizontalTouchRight(t *testing.T) {
 	junit.Run(t, func() {
-		tc := NodingSnapround_HotPixelTest_new(jlit_2661)
+		tc := NodingSnapround_HotPixelTest_new(jlit_2995)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestTopSideHorizontalTouchRight()

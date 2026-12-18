@@ -62,7 +62,7 @@ func Math_Matrix_swapRows_doubleArr_int_int(m []float64, i int32, j int32) {
 func Math_Matrix_solve(a [][]float64, b []float64) []float64 {
 	var n int32 = int32(len(b))
 	if (int32(len(a)) != n) || (int32(len(a[int32(0)])) != n) {
-		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_244)))
+		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_257)))
 	}
 	{
 		var i int32 = int32(0)

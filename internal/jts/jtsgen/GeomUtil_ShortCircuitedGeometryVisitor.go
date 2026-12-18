@@ -36,13 +36,13 @@ func GeomUtil_ShortCircuitedGeometryVisitor_isInstance(o any) bool {
 	return ok
 }
 func GeomUtil_ShortCircuitedGeometryVisitor_isKind(p *GeomUtil_ShortCircuitedGeometryVisitor) bool {
-	return p != nil && p.jkind_ >= 55 && p.jkind_ <= 58
+	return p != nil && p.jkind_ >= 56 && p.jkind_ <= 59
 }
 func GeomUtil_ShortCircuitedGeometryVisitor_downcast(p *GeomUtil_ShortCircuitedGeometryVisitor) *GeomUtil_ShortCircuitedGeometryVisitor {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 55 || p.jkind_ > 58 {
+	if p.jkind_ < 56 || p.jkind_ > 59 {
 		panic(java.ClassCastError(GeomUtil_ShortCircuitedGeometryVisitor_toAny(p), "org.locationtech.jts.geom.util.ShortCircuitedGeometryVisitor"))
 	}
 	return (*GeomUtil_ShortCircuitedGeometryVisitor)(unsafe.Pointer(p))
@@ -55,11 +55,11 @@ func GeomUtil_ShortCircuitedGeometryVisitor_toAny(p *GeomUtil_ShortCircuitedGeom
 		return nil
 	}
 	switch p.jkind_ {
-	case 56:
-		return (*OperationPredicate_EnvelopeIntersectsVisitor)(unsafe.Pointer(p))
 	case 57:
-		return (*OperationPredicate_GeometryContainsPointVisitor)(unsafe.Pointer(p))
+		return (*OperationPredicate_EnvelopeIntersectsVisitor)(unsafe.Pointer(p))
 	case 58:
+		return (*OperationPredicate_GeometryContainsPointVisitor)(unsafe.Pointer(p))
+	case 59:
 		return (*OperationPredicate_RectangleIntersectsSegmentVisitor)(unsafe.Pointer(p))
 	}
 	panic("jts: bad kind")
@@ -87,24 +87,24 @@ func (this *GeomUtil_ShortCircuitedGeometryVisitor) ApplyTo_Geometry(geom *Geom_
 }
 func (this *GeomUtil_ShortCircuitedGeometryVisitor) IsDone() bool {
 	switch this.jkind_ {
-	case 56:
-		return (*OperationPredicate_EnvelopeIntersectsVisitor)(unsafe.Pointer(this)).IsDone_impl()
 	case 57:
-		return (*OperationPredicate_GeometryContainsPointVisitor)(unsafe.Pointer(this)).IsDone_impl()
+		return (*OperationPredicate_EnvelopeIntersectsVisitor)(unsafe.Pointer(this)).IsDone_impl()
 	case 58:
+		return (*OperationPredicate_GeometryContainsPointVisitor)(unsafe.Pointer(this)).IsDone_impl()
+	case 59:
 		return (*OperationPredicate_RectangleIntersectsSegmentVisitor)(unsafe.Pointer(this)).IsDone_impl()
 	}
 	panic(java.AbstractMethodError("org.locationtech.jts.geom.util.ShortCircuitedGeometryVisitor.IsDone"))
 }
 func (this *GeomUtil_ShortCircuitedGeometryVisitor) Visit_Geometry(a0 *Geom_Geometry) {
 	switch this.jkind_ {
-	case 56:
+	case 57:
 		(*OperationPredicate_EnvelopeIntersectsVisitor)(unsafe.Pointer(this)).Visit_Geometry_impl(a0)
 		return
-	case 57:
+	case 58:
 		(*OperationPredicate_GeometryContainsPointVisitor)(unsafe.Pointer(this)).Visit_Geometry_impl(a0)
 		return
-	case 58:
+	case 59:
 		(*OperationPredicate_RectangleIntersectsSegmentVisitor)(unsafe.Pointer(this)).Visit_Geometry_impl(a0)
 		return
 	}

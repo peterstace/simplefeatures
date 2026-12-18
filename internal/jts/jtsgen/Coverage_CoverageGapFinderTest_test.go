@@ -40,20 +40,20 @@ func Coverage_CoverageGapFinderTest_isInstance(o any) bool {
 	return ok
 }
 func Coverage_CoverageGapFinderTest_isKind(p *Testjts_GeometryTestCase) bool {
-	return p != nil && p.jkind_ >= 210 && p.jkind_ <= 210
+	return p != nil && p.jkind_ >= 219 && p.jkind_ <= 219
 }
 func Coverage_CoverageGapFinderTest_downcast(p *Testjts_GeometryTestCase) *Coverage_CoverageGapFinderTest {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 210 || p.jkind_ > 210 {
+	if p.jkind_ < 219 || p.jkind_ > 219 {
 		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.coverage.CoverageGapFinderTest"))
 	}
 	return (*Coverage_CoverageGapFinderTest)(unsafe.Pointer(p))
 }
 func Coverage_CoverageGapFinderTest_new(name *java.String) *Coverage_CoverageGapFinderTest {
 	this := &Coverage_CoverageGapFinderTest{}
-	this.jkind_ = 210
+	this.jkind_ = 219
 	this.JSetSelf(this)
 	this.Coverage_CoverageGapFinderTest_init(name)
 	return this
@@ -72,7 +72,7 @@ func Coverage_CoverageGapFinderTest_toArray(geom *Geom_Geometry) []*Geom_Geometr
 	return geoms
 }
 func (this *Coverage_CoverageGapFinderTest) TestThreePolygonGap() {
-	this.checkGaps_String_double_String(jlit_978, float64(int32(1)), jlit_979)
+	this.checkGaps_String_double_String(jlit_1207, float64(int32(1)), jlit_1208)
 }
 func (this *Coverage_CoverageGapFinderTest) checkGaps_String_double_String(wktCoverage *java.String, gapWidth float64, wktExpected *java.String) {
 	var covGeom *Geom_Geometry = this.Read_String(wktCoverage)
@@ -83,7 +83,7 @@ func (this *Coverage_CoverageGapFinderTest) checkGaps_String_double_String(wktCo
 }
 func TestCoverage_CoverageGapFinderTest_testThreePolygonGap(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Coverage_CoverageGapFinderTest_new(jlit_980)
+		tc := Coverage_CoverageGapFinderTest_new(jlit_1209)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestThreePolygonGap()

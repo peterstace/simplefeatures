@@ -77,7 +77,7 @@ func (this *Math_Vector3DTest) TestNormlize() {
 func (this *Math_Vector3DTest) AssertEquals_Vector3D_Vector3D(expected *Math_Vector3D, actual *Math_Vector3D) {
 	var isEqual bool = expected.Equals_Object(java.Ref(actual))
 	if !isEqual {
-		java.System_out.Println_String(java.Concat(jlit_208, java.StrOfObject(java.Ref(expected)), jlit_2572, java.StrOfObject(java.Ref(actual))))
+		java.System_out.Println_String(java.Concat(jlit_221, java.StrOfObject(java.Ref(expected)), jlit_2905, java.StrOfObject(java.Ref(actual))))
 	}
 	junit.TestCase_assertTrue_boolean(isEqual)
 }
@@ -88,7 +88,7 @@ func (this *Math_Vector3DTest) AssertEquals_Vector3D_Vector3D_double(expected *M
 }
 func TestMath_Vector3DTest_testAdd(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Math_Vector3DTest_new(jlit_2573)
+		tc := Math_Vector3DTest_new(jlit_2906)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestAdd()
@@ -96,7 +96,7 @@ func TestMath_Vector3DTest_testAdd(t *testing.T) {
 }
 func TestMath_Vector3DTest_testDivide(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Math_Vector3DTest_new(jlit_2574)
+		tc := Math_Vector3DTest_new(jlit_2907)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestDivide()
@@ -104,7 +104,7 @@ func TestMath_Vector3DTest_testDivide(t *testing.T) {
 }
 func TestMath_Vector3DTest_testDot(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Math_Vector3DTest_new(jlit_2575)
+		tc := Math_Vector3DTest_new(jlit_2908)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestDot()
@@ -112,7 +112,7 @@ func TestMath_Vector3DTest_testDot(t *testing.T) {
 }
 func TestMath_Vector3DTest_testDotABCD(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Math_Vector3DTest_new(jlit_2576)
+		tc := Math_Vector3DTest_new(jlit_2909)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestDotABCD()
@@ -120,7 +120,7 @@ func TestMath_Vector3DTest_testDotABCD(t *testing.T) {
 }
 func TestMath_Vector3DTest_testLength(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Math_Vector3DTest_new(jlit_1324)
+		tc := Math_Vector3DTest_new(jlit_1566)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestLength()
@@ -128,7 +128,7 @@ func TestMath_Vector3DTest_testLength(t *testing.T) {
 }
 func TestMath_Vector3DTest_testNormlize(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Math_Vector3DTest_new(jlit_2577)
+		tc := Math_Vector3DTest_new(jlit_2910)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestNormlize()
@@ -136,7 +136,7 @@ func TestMath_Vector3DTest_testNormlize(t *testing.T) {
 }
 func TestMath_Vector3DTest_testSubtract(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Math_Vector3DTest_new(jlit_2578)
+		tc := Math_Vector3DTest_new(jlit_2911)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestSubtract()

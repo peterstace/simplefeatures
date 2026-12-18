@@ -85,10 +85,16 @@ func (this *OperationBuffer_BufferInputLineSimplifier) deleteShallowConcavities(
 		}
 		return int32(1)
 	}()
+	var end int32 = func() int32 {
+		if this.isRing {
+			return int32(len(this.inputLine))
+		}
+		return (int32(len(this.inputLine)) - int32(1))
+	}()
 	var midIndex int32 = this.nextIndex_int(index)
 	var lastIndex int32 = this.nextIndex_int(midIndex)
 	var isChanged bool = false
-	for lastIndex < int32(len(this.inputLine)) {
+	for lastIndex < end {
 		var isMiddleVertexDeleted bool = false
 		if this.isDeletable_int_int_int_double(index, midIndex, lastIndex, this.distanceTol) {
 			this.isDeleted[midIndex] = true

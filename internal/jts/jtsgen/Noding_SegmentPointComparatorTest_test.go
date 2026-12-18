@@ -55,7 +55,7 @@ func (this *Noding_SegmentPointComparatorTest) checkNodePosition_int_double_doub
 }
 func TestNoding_SegmentPointComparatorTest_testOctant0(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Noding_SegmentPointComparatorTest_new(jlit_2602)
+		tc := Noding_SegmentPointComparatorTest_new(jlit_2936)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestOctant0()

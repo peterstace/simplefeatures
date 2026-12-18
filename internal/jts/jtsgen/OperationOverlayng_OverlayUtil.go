@@ -162,7 +162,7 @@ func OperationOverlayng_OverlayUtil_createEmptyResult(dim int32, geomFact *Geom_
 		case int32(-1):
 			result = (*Geom_Geometry)(unsafe.Pointer(geomFact.CreateGeometryCollection()))
 		default:
-			Util_Assert_shouldNeverReachHere_String(jlit_326)
+			Util_Assert_shouldNeverReachHere_String(jlit_340)
 		}
 	}
 	return result
@@ -214,9 +214,9 @@ func OperationOverlayng_OverlayUtil_toLines(graph *OperationOverlayng_OverlayGra
 func OperationOverlayng_OverlayUtil_labelForResult(edge *OperationOverlayng_OverlayEdge) *java.String {
 	return java.Concat(edge.GetLabel().ToString_boolean(edge.IsForward()), (func() *java.String {
 		if edge.IsInResultArea() {
-			return jlit_327
+			return jlit_341
 		}
-		return jlit_0
+		return jlit_141
 	}()))
 }
 func OperationOverlayng_OverlayUtil_round_Point_PrecisionModel(pt *Geom_Point, pm *Geom_PrecisionModel) *Geom_Coordinate {

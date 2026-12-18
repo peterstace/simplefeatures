@@ -43,13 +43,13 @@ func Algorithm_MinimumBoundingCircleTest_isInstance(o any) bool {
 	return ok
 }
 func Algorithm_MinimumBoundingCircleTest_isKind(p *Testjts_GeometryTestCase) bool {
-	return p != nil && p.jkind_ >= 203 && p.jkind_ <= 203
+	return p != nil && p.jkind_ >= 210 && p.jkind_ <= 210
 }
 func Algorithm_MinimumBoundingCircleTest_downcast(p *Testjts_GeometryTestCase) *Algorithm_MinimumBoundingCircleTest {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 203 || p.jkind_ > 203 {
+	if p.jkind_ < 210 || p.jkind_ > 210 {
 		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.algorithm.MinimumBoundingCircleTest"))
 	}
 	return (*Algorithm_MinimumBoundingCircleTest)(unsafe.Pointer(p))
@@ -59,7 +59,7 @@ const Algorithm_MinimumBoundingCircleTest_TOLERANCE float64 = float64(1.0e-5)
 
 func Algorithm_MinimumBoundingCircleTest_new(name *java.String) *Algorithm_MinimumBoundingCircleTest {
 	this := &Algorithm_MinimumBoundingCircleTest{}
-	this.jkind_ = 203
+	this.jkind_ = 210
 	this.JSetSelf(this)
 	this.Algorithm_MinimumBoundingCircleTest_init(name)
 	return this
@@ -71,36 +71,36 @@ func (this *Algorithm_MinimumBoundingCircleTest) Algorithm_MinimumBoundingCircle
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *Algorithm_MinimumBoundingCircleTest) TestEmptyPoint() {
-	this.doMinimumBoundingCircleTest_String_String(jlit_566, jlit_567)
+	this.doMinimumBoundingCircleTest_String_String(jlit_580, jlit_581)
 }
 func (this *Algorithm_MinimumBoundingCircleTest) TestPoint() {
-	this.doMinimumBoundingCircleTest_String_String_Coordinate_double(jlit_568, jlit_568, Geom_Coordinate_new_double_double(float64(int32(10)), float64(int32(10))), float64(int32(0)))
+	this.doMinimumBoundingCircleTest_String_String_Coordinate_double(jlit_582, jlit_582, Geom_Coordinate_new_double_double(float64(int32(10)), float64(int32(10))), float64(int32(0)))
 }
 func (this *Algorithm_MinimumBoundingCircleTest) TestPoints2() {
-	this.doMinimumBoundingCircleTest_String_String_Coordinate_double(jlit_569, jlit_569, Geom_Coordinate_new_double_double(float64(int32(15)), float64(int32(15))), float64(7.0710678118654755))
+	this.doMinimumBoundingCircleTest_String_String_Coordinate_double(jlit_583, jlit_583, Geom_Coordinate_new_double_double(float64(int32(15)), float64(int32(15))), float64(7.0710678118654755))
 }
 func (this *Algorithm_MinimumBoundingCircleTest) TestPointsInLine() {
-	this.doMinimumBoundingCircleTest_String_String_Coordinate_double(jlit_570, jlit_571, Geom_Coordinate_new_double_double(float64(int32(20)), float64(int32(20))), float64(14.142135623730951))
+	this.doMinimumBoundingCircleTest_String_String_Coordinate_double(jlit_584, jlit_585, Geom_Coordinate_new_double_double(float64(int32(20)), float64(int32(20))), float64(14.142135623730951))
 }
 func (this *Algorithm_MinimumBoundingCircleTest) TestPoints3() {
-	this.doMinimumBoundingCircleTest_String_String_Coordinate_double(jlit_572, jlit_572, Geom_Coordinate_new_double_double(float64(int32(15)), float64(int32(15))), float64(7.0710678118654755))
+	this.doMinimumBoundingCircleTest_String_String_Coordinate_double(jlit_586, jlit_586, Geom_Coordinate_new_double_double(float64(int32(15)), float64(int32(15))), float64(7.0710678118654755))
 }
 func (this *Algorithm_MinimumBoundingCircleTest) TestObtuseTriangle() {
-	this.doMinimumBoundingCircleTest_String_String_Coordinate_double(jlit_573, jlit_574, Geom_Coordinate_new_double_double(float64(int32(150)), float64(int32(100))), float64(int32(50)))
+	this.doMinimumBoundingCircleTest_String_String_Coordinate_double(jlit_587, jlit_588, Geom_Coordinate_new_double_double(float64(int32(150)), float64(int32(100))), float64(int32(50)))
 }
 func (this *Algorithm_MinimumBoundingCircleTest) TestTriangleWithMiddlePoint() {
-	this.doMinimumBoundingCircleTest_String_String_Coordinate_double(jlit_575, jlit_572, Geom_Coordinate_new_double_double(float64(int32(15)), float64(int32(15))), float64(7.0710678118654755))
+	this.doMinimumBoundingCircleTest_String_String_Coordinate_double(jlit_589, jlit_586, Geom_Coordinate_new_double_double(float64(int32(15)), float64(int32(15))), float64(7.0710678118654755))
 }
 func (this *Algorithm_MinimumBoundingCircleTest) TestQuadrilateral() {
-	this.doMinimumBoundingCircleTest_String_String_Coordinate_double(jlit_576, jlit_577, Geom_Coordinate_new_double_double(float64(26284.84180271327), float64(65267.114509082545)), float64(247.4360455914027))
+	this.doMinimumBoundingCircleTest_String_String_Coordinate_double(jlit_590, jlit_591, Geom_Coordinate_new_double_double(float64(26284.84180271327), float64(65267.114509082545)), float64(247.4360455914027))
 }
 func (this *Algorithm_MinimumBoundingCircleTest) TestMaxDiameterLine() {
-	this.doMaxDiameterTest_String_String(jlit_578, jlit_578)
+	this.doMaxDiameterTest_String_String(jlit_592, jlit_592)
 }
 func (this *Algorithm_MinimumBoundingCircleTest) TestMaxDiameterPolygon() {
-	this.doMaxDiameterTest_String_String(jlit_579, jlit_580)
-	this.doMaxDiameterTest_String_String(jlit_581, jlit_582)
-	this.doMaxDiameterTest_String_String(jlit_583, jlit_584)
+	this.doMaxDiameterTest_String_String(jlit_593, jlit_594)
+	this.doMaxDiameterTest_String_String(jlit_595, jlit_596)
+	this.doMaxDiameterTest_String_String(jlit_597, jlit_598)
 }
 func (this *Algorithm_MinimumBoundingCircleTest) doMaxDiameterTest_String_String(wkt *java.String, expectedWKT *java.String) {
 	var mbc *Algorithm_MinimumBoundingCircle = Algorithm_MinimumBoundingCircle_new(this.Read_String(wkt))
@@ -123,7 +123,7 @@ func (this *Algorithm_MinimumBoundingCircleTest) doMinimumBoundingCircleTest_Str
 		isEqual = true
 	}
 	if !isEqual {
-		java.System_out.Println_String(java.Concat(jlit_585, java.StrOfObject(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(actual)))), jlit_586, java.StrOfObject(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(expected))))))
+		java.System_out.Println_String(java.Concat(jlit_599, java.StrOfObject(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(actual)))), jlit_600, java.StrOfObject(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(expected))))))
 	}
 	junit.TestCase_assertTrue_boolean(isEqual)
 	if expectedCentre != nil {
@@ -135,7 +135,7 @@ func (this *Algorithm_MinimumBoundingCircleTest) doMinimumBoundingCircleTest_Str
 }
 func TestAlgorithm_MinimumBoundingCircleTest_testEmptyPoint(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_MinimumBoundingCircleTest_new(jlit_587)
+		tc := Algorithm_MinimumBoundingCircleTest_new(jlit_601)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestEmptyPoint()
@@ -143,7 +143,7 @@ func TestAlgorithm_MinimumBoundingCircleTest_testEmptyPoint(t *testing.T) {
 }
 func TestAlgorithm_MinimumBoundingCircleTest_testMaxDiameterLine(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_MinimumBoundingCircleTest_new(jlit_588)
+		tc := Algorithm_MinimumBoundingCircleTest_new(jlit_602)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMaxDiameterLine()
@@ -151,7 +151,7 @@ func TestAlgorithm_MinimumBoundingCircleTest_testMaxDiameterLine(t *testing.T) {
 }
 func TestAlgorithm_MinimumBoundingCircleTest_testMaxDiameterPolygon(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_MinimumBoundingCircleTest_new(jlit_589)
+		tc := Algorithm_MinimumBoundingCircleTest_new(jlit_603)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMaxDiameterPolygon()
@@ -159,7 +159,7 @@ func TestAlgorithm_MinimumBoundingCircleTest_testMaxDiameterPolygon(t *testing.T
 }
 func TestAlgorithm_MinimumBoundingCircleTest_testObtuseTriangle(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_MinimumBoundingCircleTest_new(jlit_590)
+		tc := Algorithm_MinimumBoundingCircleTest_new(jlit_604)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestObtuseTriangle()
@@ -167,7 +167,7 @@ func TestAlgorithm_MinimumBoundingCircleTest_testObtuseTriangle(t *testing.T) {
 }
 func TestAlgorithm_MinimumBoundingCircleTest_testPoint(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_MinimumBoundingCircleTest_new(jlit_591)
+		tc := Algorithm_MinimumBoundingCircleTest_new(jlit_605)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPoint()
@@ -175,7 +175,7 @@ func TestAlgorithm_MinimumBoundingCircleTest_testPoint(t *testing.T) {
 }
 func TestAlgorithm_MinimumBoundingCircleTest_testPoints2(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_MinimumBoundingCircleTest_new(jlit_592)
+		tc := Algorithm_MinimumBoundingCircleTest_new(jlit_606)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPoints2()
@@ -183,7 +183,7 @@ func TestAlgorithm_MinimumBoundingCircleTest_testPoints2(t *testing.T) {
 }
 func TestAlgorithm_MinimumBoundingCircleTest_testPoints3(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_MinimumBoundingCircleTest_new(jlit_593)
+		tc := Algorithm_MinimumBoundingCircleTest_new(jlit_607)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPoints3()
@@ -191,7 +191,7 @@ func TestAlgorithm_MinimumBoundingCircleTest_testPoints3(t *testing.T) {
 }
 func TestAlgorithm_MinimumBoundingCircleTest_testPointsInLine(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_MinimumBoundingCircleTest_new(jlit_594)
+		tc := Algorithm_MinimumBoundingCircleTest_new(jlit_608)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPointsInLine()
@@ -199,7 +199,7 @@ func TestAlgorithm_MinimumBoundingCircleTest_testPointsInLine(t *testing.T) {
 }
 func TestAlgorithm_MinimumBoundingCircleTest_testQuadrilateral(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_MinimumBoundingCircleTest_new(jlit_595)
+		tc := Algorithm_MinimumBoundingCircleTest_new(jlit_609)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestQuadrilateral()
@@ -207,7 +207,7 @@ func TestAlgorithm_MinimumBoundingCircleTest_testQuadrilateral(t *testing.T) {
 }
 func TestAlgorithm_MinimumBoundingCircleTest_testTriangleWithMiddlePoint(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_MinimumBoundingCircleTest_new(jlit_596)
+		tc := Algorithm_MinimumBoundingCircleTest_new(jlit_610)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestTriangleWithMiddlePoint()

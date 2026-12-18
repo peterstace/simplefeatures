@@ -44,28 +44,28 @@ func (this *Geom_IsRectangleTest) Geom_IsRectangleTest_init(name *java.String) {
 	this.TestCase.TestCase_init_String(name)
 }
 func (this *Geom_IsRectangleTest) TestValidRectangle() {
-	junit.TestCase_assertTrue_boolean(this.IsRectangle_String(jlit_1550))
+	junit.TestCase_assertTrue_boolean(this.IsRectangle_String(jlit_1806))
 }
 func (this *Geom_IsRectangleTest) TestValidRectangle2() {
-	junit.TestCase_assertTrue_boolean(this.IsRectangle_String(jlit_1551))
+	junit.TestCase_assertTrue_boolean(this.IsRectangle_String(jlit_1807))
 }
 func (this *Geom_IsRectangleTest) TestRectangleWithHole() {
-	junit.TestCase_assertTrue_boolean((!this.IsRectangle_String(jlit_1552)))
+	junit.TestCase_assertTrue_boolean((!this.IsRectangle_String(jlit_1808)))
 }
 func (this *Geom_IsRectangleTest) TestNotRectilinear() {
-	junit.TestCase_assertTrue_boolean((!this.IsRectangle_String(jlit_1553)))
+	junit.TestCase_assertTrue_boolean((!this.IsRectangle_String(jlit_1809)))
 }
 func (this *Geom_IsRectangleTest) TestTooManyPoints() {
-	junit.TestCase_assertTrue_boolean((!this.IsRectangle_String(jlit_1554)))
+	junit.TestCase_assertTrue_boolean((!this.IsRectangle_String(jlit_1810)))
 }
 func (this *Geom_IsRectangleTest) TestTooFewPoints() {
-	junit.TestCase_assertTrue_boolean((!this.IsRectangle_String(jlit_1555)))
+	junit.TestCase_assertTrue_boolean((!this.IsRectangle_String(jlit_1811)))
 }
 func (this *Geom_IsRectangleTest) TestRectangularLinestring() {
-	junit.TestCase_assertTrue_boolean((!this.IsRectangle_String(jlit_1556)))
+	junit.TestCase_assertTrue_boolean((!this.IsRectangle_String(jlit_1812)))
 }
 func (this *Geom_IsRectangleTest) TestPointsInWrongOrder() {
-	junit.TestCase_assertTrue_boolean((!this.IsRectangle_String(jlit_1557)))
+	junit.TestCase_assertTrue_boolean((!this.IsRectangle_String(jlit_1813)))
 }
 func (this *Geom_IsRectangleTest) IsRectangle_String(wkt *java.String) bool {
 	var a *Geom_Geometry = this.rdr.Read_String(wkt)
@@ -73,7 +73,7 @@ func (this *Geom_IsRectangleTest) IsRectangle_String(wkt *java.String) bool {
 }
 func TestGeom_IsRectangleTest_testNotRectilinear(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_IsRectangleTest_new(jlit_1558)
+		tc := Geom_IsRectangleTest_new(jlit_1814)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestNotRectilinear()
@@ -81,7 +81,7 @@ func TestGeom_IsRectangleTest_testNotRectilinear(t *testing.T) {
 }
 func TestGeom_IsRectangleTest_testPointsInWrongOrder(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_IsRectangleTest_new(jlit_1559)
+		tc := Geom_IsRectangleTest_new(jlit_1815)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestPointsInWrongOrder()
@@ -89,7 +89,7 @@ func TestGeom_IsRectangleTest_testPointsInWrongOrder(t *testing.T) {
 }
 func TestGeom_IsRectangleTest_testRectangleWithHole(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_IsRectangleTest_new(jlit_1560)
+		tc := Geom_IsRectangleTest_new(jlit_1816)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestRectangleWithHole()
@@ -97,7 +97,7 @@ func TestGeom_IsRectangleTest_testRectangleWithHole(t *testing.T) {
 }
 func TestGeom_IsRectangleTest_testRectangularLinestring(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_IsRectangleTest_new(jlit_1561)
+		tc := Geom_IsRectangleTest_new(jlit_1817)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestRectangularLinestring()
@@ -105,7 +105,7 @@ func TestGeom_IsRectangleTest_testRectangularLinestring(t *testing.T) {
 }
 func TestGeom_IsRectangleTest_testTooFewPoints(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_IsRectangleTest_new(jlit_662)
+		tc := Geom_IsRectangleTest_new(jlit_697)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestTooFewPoints()
@@ -113,7 +113,7 @@ func TestGeom_IsRectangleTest_testTooFewPoints(t *testing.T) {
 }
 func TestGeom_IsRectangleTest_testTooManyPoints(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_IsRectangleTest_new(jlit_1562)
+		tc := Geom_IsRectangleTest_new(jlit_1818)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestTooManyPoints()
@@ -121,7 +121,7 @@ func TestGeom_IsRectangleTest_testTooManyPoints(t *testing.T) {
 }
 func TestGeom_IsRectangleTest_testValidRectangle(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_IsRectangleTest_new(jlit_1563)
+		tc := Geom_IsRectangleTest_new(jlit_1819)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestValidRectangle()
@@ -129,7 +129,7 @@ func TestGeom_IsRectangleTest_testValidRectangle(t *testing.T) {
 }
 func TestGeom_IsRectangleTest_testValidRectangle2(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_IsRectangleTest_new(jlit_1564)
+		tc := Geom_IsRectangleTest_new(jlit_1820)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestValidRectangle2()

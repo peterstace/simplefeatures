@@ -55,11 +55,11 @@ func Util_Assert_equals_Object_Object(expectedValue any, actualValue any) {
 }
 func Util_Assert_equals_Object_Object_String(expectedValue any, actualValue any, message *java.String) {
 	if !java.Object_Equals_Object(actualValue, expectedValue) {
-		panic(java.Ref(Util_AssertionFailedException_new_String(java.Concat(jlit_208, java.StrOfObject(expectedValue), jlit_424, java.StrOfObject(actualValue), (func() *java.String {
+		panic(java.Ref(Util_AssertionFailedException_new_String(java.Concat(jlit_221, java.StrOfObject(expectedValue), jlit_434, java.StrOfObject(actualValue), (func() *java.String {
 			if message != nil {
-				return java.Concat(jlit_131, message)
+				return java.Concat(jlit_139, message)
 			}
-			return jlit_0
+			return jlit_141
 		}())))))
 	}
 }
@@ -67,10 +67,10 @@ func Util_Assert_shouldNeverReachHere() {
 	Util_Assert_shouldNeverReachHere_String(nil)
 }
 func Util_Assert_shouldNeverReachHere_String(message *java.String) {
-	panic(java.Ref(Util_AssertionFailedException_new_String(java.Concat(jlit_425, (func() *java.String {
+	panic(java.Ref(Util_AssertionFailedException_new_String(java.Concat(jlit_435, (func() *java.String {
 		if message != nil {
-			return java.Concat(jlit_131, message)
+			return java.Concat(jlit_139, message)
 		}
-		return jlit_0
+		return jlit_141
 	}())))))
 }

@@ -40,20 +40,20 @@ func Geom_GeometryOverlayTest_isInstance(o any) bool {
 	return ok
 }
 func Geom_GeometryOverlayTest_isKind(p *Testjts_GeometryTestCase) bool {
-	return p != nil && p.jkind_ >= 228 && p.jkind_ <= 228
+	return p != nil && p.jkind_ >= 239 && p.jkind_ <= 239
 }
 func Geom_GeometryOverlayTest_downcast(p *Testjts_GeometryTestCase) *Geom_GeometryOverlayTest {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 228 || p.jkind_ > 228 {
+	if p.jkind_ < 239 || p.jkind_ > 239 {
 		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.geom.GeometryOverlayTest"))
 	}
 	return (*Geom_GeometryOverlayTest)(unsafe.Pointer(p))
 }
 func Geom_GeometryOverlayTest_new(name *java.String) *Geom_GeometryOverlayTest {
 	this := &Geom_GeometryOverlayTest{}
-	this.jkind_ = 228
+	this.jkind_ = 239
 	this.JSetSelf(this)
 	this.Geom_GeometryOverlayTest_init(name)
 	return this
@@ -64,19 +64,19 @@ func (this *Geom_GeometryOverlayTest) Geom_GeometryOverlayTest_init(name *java.S
 func (this *Geom_GeometryOverlayTest) TestOverlayNGFixed() {
 	Geom_GeometryOverlay_setOverlayImpl(Geom_GeometryOverlay_OVERLAY_PROPERTY_VALUE_NG)
 	var pmFixed *Geom_PrecisionModel = Geom_PrecisionModel_new_double(float64(int32(1)))
-	var expected *Geom_Geometry = this.Read_String(jlit_1506)
+	var expected *Geom_Geometry = this.Read_String(jlit_1759)
 	this.checkIntersectionPM_PrecisionModel_Geometry(pmFixed, expected)
 }
 func (this *Geom_GeometryOverlayTest) TestOverlayNGFloat() {
 	Geom_GeometryOverlay_setOverlayImpl(Geom_GeometryOverlay_OVERLAY_PROPERTY_VALUE_NG)
 	var pmFloat *Geom_PrecisionModel = Geom_PrecisionModel_new()
-	var expected *Geom_Geometry = this.Read_String(jlit_1507)
+	var expected *Geom_Geometry = this.Read_String(jlit_1760)
 	this.checkIntersectionPM_PrecisionModel_Geometry(pmFloat, expected)
 }
 func (this *Geom_GeometryOverlayTest) checkIntersectionPM_PrecisionModel_Geometry(pmFixed *Geom_PrecisionModel, expected *Geom_Geometry) {
 	var geomFactFixed *Geom_GeometryFactory = Geom_GeometryFactory_new_PrecisionModel(pmFixed)
-	var a *Geom_Geometry = Testjts_GeometryTestCase_read_GeometryFactory_String(geomFactFixed, jlit_1508)
-	var b *Geom_Geometry = Testjts_GeometryTestCase_read_GeometryFactory_String(geomFactFixed, jlit_1509)
+	var a *Geom_Geometry = Testjts_GeometryTestCase_read_GeometryFactory_String(geomFactFixed, jlit_1761)
+	var b *Geom_Geometry = Testjts_GeometryTestCase_read_GeometryFactory_String(geomFactFixed, jlit_1762)
 	var actual *Geom_Geometry = a.Intersection_Geometry(b)
 	this.CheckEqual_Geometry_Geometry(expected, actual)
 }
@@ -92,7 +92,7 @@ func (this *Geom_GeometryOverlayTest) checkIntersectionFails() {
 	java.Try(func() int {
 		{
 			this.tryIntersection()
-			junit.TestCase_fail_String(jlit_1510)
+			junit.TestCase_fail_String(jlit_1763)
 		}
 		return 0
 	}, func(jex any) (int, bool) {
@@ -117,7 +117,7 @@ func (this *Geom_GeometryOverlayTest) checkIntersectionSucceeds() {
 			var ex *Geom_TopologyException = Geom_TopologyException_fromAny(jex)
 			_ = ex
 			{
-				junit.TestCase_fail_String(jlit_1511)
+				junit.TestCase_fail_String(jlit_1764)
 			}
 			return 0, true
 		}
@@ -125,14 +125,14 @@ func (this *Geom_GeometryOverlayTest) checkIntersectionSucceeds() {
 	}, nil)
 }
 func (this *Geom_GeometryOverlayTest) tryIntersection() {
-	var a *Geom_Geometry = this.Read_String(jlit_1512)
-	var b *Geom_Geometry = this.Read_String(jlit_1513)
+	var a *Geom_Geometry = this.Read_String(jlit_1765)
+	var b *Geom_Geometry = this.Read_String(jlit_1766)
 	var result *Geom_Geometry = a.Intersection_Geometry(b)
 	_ = result
 }
 func TestGeom_GeometryOverlayTest_testOverlayNG(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_GeometryOverlayTest_new(jlit_1514)
+		tc := Geom_GeometryOverlayTest_new(jlit_1767)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestOverlayNG()
@@ -140,7 +140,7 @@ func TestGeom_GeometryOverlayTest_testOverlayNG(t *testing.T) {
 }
 func TestGeom_GeometryOverlayTest_testOverlayNGFixed(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_GeometryOverlayTest_new(jlit_1515)
+		tc := Geom_GeometryOverlayTest_new(jlit_1768)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestOverlayNGFixed()
@@ -148,7 +148,7 @@ func TestGeom_GeometryOverlayTest_testOverlayNGFixed(t *testing.T) {
 }
 func TestGeom_GeometryOverlayTest_testOverlayNGFloat(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_GeometryOverlayTest_new(jlit_1516)
+		tc := Geom_GeometryOverlayTest_new(jlit_1769)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestOverlayNGFloat()
@@ -156,7 +156,7 @@ func TestGeom_GeometryOverlayTest_testOverlayNGFloat(t *testing.T) {
 }
 func TestGeom_GeometryOverlayTest_testOverlayOld(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_GeometryOverlayTest_new(jlit_1517)
+		tc := Geom_GeometryOverlayTest_new(jlit_1770)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestOverlayOld()

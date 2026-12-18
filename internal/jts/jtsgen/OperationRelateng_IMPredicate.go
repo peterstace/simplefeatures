@@ -36,13 +36,13 @@ func OperationRelateng_IMPredicate_isInstance(o any) bool {
 	return ok
 }
 func OperationRelateng_IMPredicate_isKind(p *OperationRelateng_BasicPredicate) bool {
-	return p != nil && p.jkind_ >= 149 && p.jkind_ <= 159
+	return p != nil && p.jkind_ >= 153 && p.jkind_ <= 163
 }
 func OperationRelateng_IMPredicate_downcast(p *OperationRelateng_BasicPredicate) *OperationRelateng_IMPredicate {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 149 || p.jkind_ > 159 {
+	if p.jkind_ < 153 || p.jkind_ > 163 {
 		panic(java.ClassCastError(OperationRelateng_BasicPredicate_toAny(p), "org.locationtech.jts.operation.relateng.IMPredicate"))
 	}
 	return (*OperationRelateng_IMPredicate)(unsafe.Pointer(p))
@@ -100,54 +100,54 @@ func (this *OperationRelateng_IMPredicate) Finish_impl() {
 	this.SetValue_boolean(this.ValueIM())
 }
 func (this *OperationRelateng_IMPredicate) ToString_impl() *java.String {
-	return java.Concat(this.Name(), jlit_131, java.StrOfObject(java.Ref(this.intMatrix)))
+	return java.Concat(this.Name(), jlit_139, java.StrOfObject(java.Ref(this.intMatrix)))
 }
 func (this *OperationRelateng_IMPredicate) IsDetermined() bool {
 	switch this.jkind_ {
-	case 150:
-		return (*OperationRelateng_IMPatternMatcher)(unsafe.Pointer(this)).IsDetermined_impl()
-	case 151:
-		return (*OperationRelateng_RelateMatrixPredicate)(unsafe.Pointer(this)).IsDetermined_impl()
-	case 152:
-		return (*OperationRelateng_RelatePredicate_10)(unsafe.Pointer(this)).IsDetermined_impl()
-	case 153:
-		return (*OperationRelateng_RelatePredicate_3)(unsafe.Pointer(this)).IsDetermined_impl()
 	case 154:
-		return (*OperationRelateng_RelatePredicate_4)(unsafe.Pointer(this)).IsDetermined_impl()
+		return (*OperationRelateng_IMPatternMatcher)(unsafe.Pointer(this)).IsDetermined_impl()
 	case 155:
-		return (*OperationRelateng_RelatePredicate_5)(unsafe.Pointer(this)).IsDetermined_impl()
+		return (*OperationRelateng_RelateMatrixPredicate)(unsafe.Pointer(this)).IsDetermined_impl()
 	case 156:
-		return (*OperationRelateng_RelatePredicate_6)(unsafe.Pointer(this)).IsDetermined_impl()
+		return (*OperationRelateng_RelatePredicate_10)(unsafe.Pointer(this)).IsDetermined_impl()
 	case 157:
-		return (*OperationRelateng_RelatePredicate_7)(unsafe.Pointer(this)).IsDetermined_impl()
+		return (*OperationRelateng_RelatePredicate_3)(unsafe.Pointer(this)).IsDetermined_impl()
 	case 158:
-		return (*OperationRelateng_RelatePredicate_8)(unsafe.Pointer(this)).IsDetermined_impl()
+		return (*OperationRelateng_RelatePredicate_4)(unsafe.Pointer(this)).IsDetermined_impl()
 	case 159:
+		return (*OperationRelateng_RelatePredicate_5)(unsafe.Pointer(this)).IsDetermined_impl()
+	case 160:
+		return (*OperationRelateng_RelatePredicate_6)(unsafe.Pointer(this)).IsDetermined_impl()
+	case 161:
+		return (*OperationRelateng_RelatePredicate_7)(unsafe.Pointer(this)).IsDetermined_impl()
+	case 162:
+		return (*OperationRelateng_RelatePredicate_8)(unsafe.Pointer(this)).IsDetermined_impl()
+	case 163:
 		return (*OperationRelateng_RelatePredicate_9)(unsafe.Pointer(this)).IsDetermined_impl()
 	}
 	panic(java.AbstractMethodError("org.locationtech.jts.operation.relateng.IMPredicate.IsDetermined"))
 }
 func (this *OperationRelateng_IMPredicate) ValueIM() bool {
 	switch this.jkind_ {
-	case 150:
-		return (*OperationRelateng_IMPatternMatcher)(unsafe.Pointer(this)).ValueIM_impl()
-	case 151:
-		return (*OperationRelateng_RelateMatrixPredicate)(unsafe.Pointer(this)).ValueIM_impl()
-	case 152:
-		return (*OperationRelateng_RelatePredicate_10)(unsafe.Pointer(this)).ValueIM_impl()
-	case 153:
-		return (*OperationRelateng_RelatePredicate_3)(unsafe.Pointer(this)).ValueIM_impl()
 	case 154:
-		return (*OperationRelateng_RelatePredicate_4)(unsafe.Pointer(this)).ValueIM_impl()
+		return (*OperationRelateng_IMPatternMatcher)(unsafe.Pointer(this)).ValueIM_impl()
 	case 155:
-		return (*OperationRelateng_RelatePredicate_5)(unsafe.Pointer(this)).ValueIM_impl()
+		return (*OperationRelateng_RelateMatrixPredicate)(unsafe.Pointer(this)).ValueIM_impl()
 	case 156:
-		return (*OperationRelateng_RelatePredicate_6)(unsafe.Pointer(this)).ValueIM_impl()
+		return (*OperationRelateng_RelatePredicate_10)(unsafe.Pointer(this)).ValueIM_impl()
 	case 157:
-		return (*OperationRelateng_RelatePredicate_7)(unsafe.Pointer(this)).ValueIM_impl()
+		return (*OperationRelateng_RelatePredicate_3)(unsafe.Pointer(this)).ValueIM_impl()
 	case 158:
-		return (*OperationRelateng_RelatePredicate_8)(unsafe.Pointer(this)).ValueIM_impl()
+		return (*OperationRelateng_RelatePredicate_4)(unsafe.Pointer(this)).ValueIM_impl()
 	case 159:
+		return (*OperationRelateng_RelatePredicate_5)(unsafe.Pointer(this)).ValueIM_impl()
+	case 160:
+		return (*OperationRelateng_RelatePredicate_6)(unsafe.Pointer(this)).ValueIM_impl()
+	case 161:
+		return (*OperationRelateng_RelatePredicate_7)(unsafe.Pointer(this)).ValueIM_impl()
+	case 162:
+		return (*OperationRelateng_RelatePredicate_8)(unsafe.Pointer(this)).ValueIM_impl()
+	case 163:
 		return (*OperationRelateng_RelatePredicate_9)(unsafe.Pointer(this)).ValueIM_impl()
 	}
 	panic(java.AbstractMethodError("org.locationtech.jts.operation.relateng.IMPredicate.ValueIM"))

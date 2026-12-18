@@ -167,11 +167,11 @@ func (this *IndexStrtree_STRtreeTest) TestVerticalSlices() {
 }
 func (this *IndexStrtree_STRtreeTest) TestRemove() {
 	var tree *IndexStrtree_STRtree = IndexStrtree_STRtree_new()
-	tree.Insert_Envelope_Object(Geom_Envelope_new_double_double_double_double(float64(int32(0)), float64(int32(10)), float64(int32(0)), float64(int32(10))), java.Ref(jlit_2038))
-	tree.Insert_Envelope_Object(Geom_Envelope_new_double_double_double_double(float64(int32(5)), float64(int32(15)), float64(int32(5)), float64(int32(15))), java.Ref(jlit_2039))
-	tree.Insert_Envelope_Object(Geom_Envelope_new_double_double_double_double(float64(int32(10)), float64(int32(20)), float64(int32(10)), float64(int32(20))), java.Ref(jlit_2040))
-	tree.Insert_Envelope_Object(Geom_Envelope_new_double_double_double_double(float64(int32(15)), float64(int32(25)), float64(int32(15)), float64(int32(25))), java.Ref(jlit_2041))
-	tree.Remove_Envelope_Object(Geom_Envelope_new_double_double_double_double(float64(int32(10)), float64(int32(20)), float64(int32(10)), float64(int32(20))), java.Ref(jlit_2041))
+	tree.Insert_Envelope_Object(Geom_Envelope_new_double_double_double_double(float64(int32(0)), float64(int32(10)), float64(int32(0)), float64(int32(10))), java.Ref(jlit_2325))
+	tree.Insert_Envelope_Object(Geom_Envelope_new_double_double_double_double(float64(int32(5)), float64(int32(15)), float64(int32(5)), float64(int32(15))), java.Ref(jlit_2326))
+	tree.Insert_Envelope_Object(Geom_Envelope_new_double_double_double_double(float64(int32(10)), float64(int32(20)), float64(int32(10)), float64(int32(20))), java.Ref(jlit_2327))
+	tree.Insert_Envelope_Object(Geom_Envelope_new_double_double_double_double(float64(int32(15)), float64(int32(25)), float64(int32(15)), float64(int32(25))), java.Ref(jlit_2328))
+	tree.Remove_Envelope_Object(Geom_Envelope_new_double_double_double_double(float64(int32(10)), float64(int32(20)), float64(int32(10)), float64(int32(20))), java.Ref(jlit_2328))
 	junit.TestCase_assertEquals_int_int(int32(3), tree.Size_impl())
 }
 func (this *IndexStrtree_STRtreeTest) doTestCreateParentsFromVerticalSlice_int_int_int_int(childCount int32, nodeCapacity int32, expectedChildrenPerParentBoundable int32, expectedChildrenOfLastParent int32) {
@@ -211,7 +211,7 @@ func (this *IndexStrtree_STRtreeTest) itemWrappers_int(size int32) java.List {
 }
 func TestIndexStrtree_STRtreeTest_testCreateParentsFromVerticalSlice(t *testing.T) {
 	junit.Run(t, func() {
-		tc := IndexStrtree_STRtreeTest_new(jlit_2042)
+		tc := IndexStrtree_STRtreeTest_new(jlit_2329)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestCreateParentsFromVerticalSlice()
@@ -219,7 +219,7 @@ func TestIndexStrtree_STRtreeTest_testCreateParentsFromVerticalSlice(t *testing.
 }
 func TestIndexStrtree_STRtreeTest_testDisallowedInserts(t *testing.T) {
 	junit.Run(t, func() {
-		tc := IndexStrtree_STRtreeTest_new(jlit_1970)
+		tc := IndexStrtree_STRtreeTest_new(jlit_2253)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestDisallowedInserts()
@@ -227,7 +227,7 @@ func TestIndexStrtree_STRtreeTest_testDisallowedInserts(t *testing.T) {
 }
 func TestIndexStrtree_STRtreeTest_testEmptyTreeUsingItemVisitorQuery(t *testing.T) {
 	junit.Run(t, func() {
-		tc := IndexStrtree_STRtreeTest_new(jlit_1971)
+		tc := IndexStrtree_STRtreeTest_new(jlit_2254)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestEmptyTreeUsingItemVisitorQuery()
@@ -235,7 +235,7 @@ func TestIndexStrtree_STRtreeTest_testEmptyTreeUsingItemVisitorQuery(t *testing.
 }
 func TestIndexStrtree_STRtreeTest_testEmptyTreeUsingListQuery(t *testing.T) {
 	junit.Run(t, func() {
-		tc := IndexStrtree_STRtreeTest_new(jlit_1972)
+		tc := IndexStrtree_STRtreeTest_new(jlit_2255)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestEmptyTreeUsingListQuery()
@@ -243,7 +243,7 @@ func TestIndexStrtree_STRtreeTest_testEmptyTreeUsingListQuery(t *testing.T) {
 }
 func TestIndexStrtree_STRtreeTest_testQuery(t *testing.T) {
 	junit.Run(t, func() {
-		tc := IndexStrtree_STRtreeTest_new(jlit_1973)
+		tc := IndexStrtree_STRtreeTest_new(jlit_2256)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestQuery()
@@ -251,7 +251,7 @@ func TestIndexStrtree_STRtreeTest_testQuery(t *testing.T) {
 }
 func TestIndexStrtree_STRtreeTest_testRemove(t *testing.T) {
 	junit.Run(t, func() {
-		tc := IndexStrtree_STRtreeTest_new(jlit_2043)
+		tc := IndexStrtree_STRtreeTest_new(jlit_2330)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestRemove()
@@ -259,7 +259,7 @@ func TestIndexStrtree_STRtreeTest_testRemove(t *testing.T) {
 }
 func TestIndexStrtree_STRtreeTest_testSerialization(t *testing.T) {
 	junit.Run(t, func() {
-		tc := IndexStrtree_STRtreeTest_new(jlit_2009)
+		tc := IndexStrtree_STRtreeTest_new(jlit_2296)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestSerialization()
@@ -267,7 +267,7 @@ func TestIndexStrtree_STRtreeTest_testSerialization(t *testing.T) {
 }
 func TestIndexStrtree_STRtreeTest_testSpatialIndex(t *testing.T) {
 	junit.Run(t, func() {
-		tc := IndexStrtree_STRtreeTest_new(jlit_1979)
+		tc := IndexStrtree_STRtreeTest_new(jlit_2262)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestSpatialIndex()
@@ -275,7 +275,7 @@ func TestIndexStrtree_STRtreeTest_testSpatialIndex(t *testing.T) {
 }
 func TestIndexStrtree_STRtreeTest_testSpatialIndexConstructorUsingLeafNodes(t *testing.T) {
 	junit.Run(t, func() {
-		tc := IndexStrtree_STRtreeTest_new(jlit_2044)
+		tc := IndexStrtree_STRtreeTest_new(jlit_2331)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestSpatialIndexConstructorUsingLeafNodes()
@@ -283,7 +283,7 @@ func TestIndexStrtree_STRtreeTest_testSpatialIndexConstructorUsingLeafNodes(t *t
 }
 func TestIndexStrtree_STRtreeTest_testSpatialIndexConstructorUsingRoot(t *testing.T) {
 	junit.Run(t, func() {
-		tc := IndexStrtree_STRtreeTest_new(jlit_2045)
+		tc := IndexStrtree_STRtreeTest_new(jlit_2332)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestSpatialIndexConstructorUsingRoot()
@@ -291,7 +291,7 @@ func TestIndexStrtree_STRtreeTest_testSpatialIndexConstructorUsingRoot(t *testin
 }
 func TestIndexStrtree_STRtreeTest_testVerticalSlices(t *testing.T) {
 	junit.Run(t, func() {
-		tc := IndexStrtree_STRtreeTest_new(jlit_2046)
+		tc := IndexStrtree_STRtreeTest_new(jlit_2333)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestVerticalSlices()
@@ -339,6 +339,6 @@ func (this *IndexStrtree_STRtreeTest_1) IndexStrtree_STRtreeTest_1_init() {
 
 }
 func (this *IndexStrtree_STRtreeTest_1) VisitItem_Object(item any) {
-	junit.TestCase_assertTrue_String_boolean(jlit_425, true)
+	junit.TestCase_assertTrue_String_boolean(jlit_435, true)
 }
 func (this *IndexStrtree_STRtreeTest_1) JIface_Index_ItemVisitor() {}

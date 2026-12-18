@@ -52,47 +52,47 @@ func (this *NodingSnapround_SnapRoundingTest) NodingSnapround_SnapRoundingTest_i
 	this.TestCase.TestCase_init_String(name)
 }
 func (this *NodingSnapround_SnapRoundingTest) TestPolyWithCloseNode() {
-	var polyWithCloseNode []*java.String = []*java.String{jlit_2713}
+	var polyWithCloseNode []*java.String = []*java.String{jlit_3047}
 	this.CheckRounding_StringArr(polyWithCloseNode)
 }
 func (this *NodingSnapround_SnapRoundingTest) TestPolyWithCloseNodeFrac() {
-	var polyWithCloseNode []*java.String = []*java.String{jlit_2714}
+	var polyWithCloseNode []*java.String = []*java.String{jlit_3048}
 	this.CheckRounding_StringArr(polyWithCloseNode)
 }
 func (this *NodingSnapround_SnapRoundingTest) TestLineStringLongShort() {
-	var geoms []*java.String = []*java.String{jlit_879, jlit_2715}
+	var geoms []*java.String = []*java.String{jlit_915, jlit_3049}
 	this.CheckRounding_StringArr(geoms)
 }
 func (this *NodingSnapround_SnapRoundingTest) TestBadLines1() {
-	var badLines1 []*java.String = []*java.String{jlit_2716}
+	var badLines1 []*java.String = []*java.String{jlit_3050}
 	this.CheckRounding_StringArr(badLines1)
 }
 func (this *NodingSnapround_SnapRoundingTest) TestBadLines2() {
-	var badLines2 []*java.String = []*java.String{jlit_2717}
+	var badLines2 []*java.String = []*java.String{jlit_3051}
 	this.CheckRounding_StringArr(badLines2)
 }
 func (this *NodingSnapround_SnapRoundingTest) TestCollapse1() {
-	var collapse1 []*java.String = []*java.String{jlit_2718}
+	var collapse1 []*java.String = []*java.String{jlit_3052}
 	this.CheckRounding_StringArr(collapse1)
 }
 func (this *NodingSnapround_SnapRoundingTest) TestCollapse2() {
-	var collapse2 []*java.String = []*java.String{jlit_2719}
+	var collapse2 []*java.String = []*java.String{jlit_3053}
 	this.CheckRounding_StringArr(collapse2)
 }
 func (this *NodingSnapround_SnapRoundingTest) TestLineWithManySelfSnaps() {
-	var line []*java.String = []*java.String{jlit_2720}
+	var line []*java.String = []*java.String{jlit_3054}
 	this.CheckRounding_StringArr(line)
 }
 func (this *NodingSnapround_SnapRoundingTest) TestBadNoding1() {
-	var badNoding1 []*java.String = []*java.String{jlit_2721}
+	var badNoding1 []*java.String = []*java.String{jlit_3055}
 	this.CheckRounding_StringArr(badNoding1)
 }
 func (this *NodingSnapround_SnapRoundingTest) TestBadNoding1Extract() {
-	var badNoding1Extract []*java.String = []*java.String{jlit_2722, jlit_2723, jlit_2724}
+	var badNoding1Extract []*java.String = []*java.String{jlit_3056, jlit_3057, jlit_3058}
 	this.CheckRounding_StringArr(badNoding1Extract)
 }
 func (this *NodingSnapround_SnapRoundingTest) TestBadNoding1ExtractShift() {
-	var badNoding1ExtractShift []*java.String = []*java.String{jlit_2725, jlit_2726, jlit_2727}
+	var badNoding1ExtractShift []*java.String = []*java.String{jlit_3059, jlit_3060, jlit_3061}
 	this.CheckRounding_StringArr(badNoding1ExtractShift)
 }
 func (this *NodingSnapround_SnapRoundingTest) CheckRounding_StringArr(wkt []*java.String) {
@@ -182,7 +182,7 @@ func (this *NodingSnapround_SnapRoundingTest) isSnapped_Coordinate_Coordinate_Co
 }
 func TestNodingSnapround_SnapRoundingTest_testBadLines1(t *testing.T) {
 	junit.Run(t, func() {
-		tc := NodingSnapround_SnapRoundingTest_new(jlit_2728)
+		tc := NodingSnapround_SnapRoundingTest_new(jlit_3062)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestBadLines1()
@@ -190,7 +190,7 @@ func TestNodingSnapround_SnapRoundingTest_testBadLines1(t *testing.T) {
 }
 func TestNodingSnapround_SnapRoundingTest_testBadLines2(t *testing.T) {
 	junit.Run(t, func() {
-		tc := NodingSnapround_SnapRoundingTest_new(jlit_2729)
+		tc := NodingSnapround_SnapRoundingTest_new(jlit_3063)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestBadLines2()
@@ -198,7 +198,7 @@ func TestNodingSnapround_SnapRoundingTest_testBadLines2(t *testing.T) {
 }
 func TestNodingSnapround_SnapRoundingTest_testBadNoding1(t *testing.T) {
 	junit.Run(t, func() {
-		tc := NodingSnapround_SnapRoundingTest_new(jlit_2730)
+		tc := NodingSnapround_SnapRoundingTest_new(jlit_3064)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestBadNoding1()
@@ -206,7 +206,7 @@ func TestNodingSnapround_SnapRoundingTest_testBadNoding1(t *testing.T) {
 }
 func TestNodingSnapround_SnapRoundingTest_testBadNoding1Extract(t *testing.T) {
 	junit.Run(t, func() {
-		tc := NodingSnapround_SnapRoundingTest_new(jlit_2731)
+		tc := NodingSnapround_SnapRoundingTest_new(jlit_3065)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestBadNoding1Extract()
@@ -214,7 +214,7 @@ func TestNodingSnapround_SnapRoundingTest_testBadNoding1Extract(t *testing.T) {
 }
 func TestNodingSnapround_SnapRoundingTest_testBadNoding1ExtractShift(t *testing.T) {
 	junit.Run(t, func() {
-		tc := NodingSnapround_SnapRoundingTest_new(jlit_2732)
+		tc := NodingSnapround_SnapRoundingTest_new(jlit_3066)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestBadNoding1ExtractShift()
@@ -222,7 +222,7 @@ func TestNodingSnapround_SnapRoundingTest_testBadNoding1ExtractShift(t *testing.
 }
 func TestNodingSnapround_SnapRoundingTest_testCollapse1(t *testing.T) {
 	junit.Run(t, func() {
-		tc := NodingSnapround_SnapRoundingTest_new(jlit_2733)
+		tc := NodingSnapround_SnapRoundingTest_new(jlit_3067)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestCollapse1()
@@ -230,7 +230,7 @@ func TestNodingSnapround_SnapRoundingTest_testCollapse1(t *testing.T) {
 }
 func TestNodingSnapround_SnapRoundingTest_testCollapse2(t *testing.T) {
 	junit.Run(t, func() {
-		tc := NodingSnapround_SnapRoundingTest_new(jlit_2734)
+		tc := NodingSnapround_SnapRoundingTest_new(jlit_3068)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestCollapse2()
@@ -238,7 +238,7 @@ func TestNodingSnapround_SnapRoundingTest_testCollapse2(t *testing.T) {
 }
 func TestNodingSnapround_SnapRoundingTest_testLineStringLongShort(t *testing.T) {
 	junit.Run(t, func() {
-		tc := NodingSnapround_SnapRoundingTest_new(jlit_2735)
+		tc := NodingSnapround_SnapRoundingTest_new(jlit_3069)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestLineStringLongShort()
@@ -246,7 +246,7 @@ func TestNodingSnapround_SnapRoundingTest_testLineStringLongShort(t *testing.T) 
 }
 func TestNodingSnapround_SnapRoundingTest_testLineWithManySelfSnaps(t *testing.T) {
 	junit.Run(t, func() {
-		tc := NodingSnapround_SnapRoundingTest_new(jlit_2736)
+		tc := NodingSnapround_SnapRoundingTest_new(jlit_3070)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestLineWithManySelfSnaps()
@@ -254,7 +254,7 @@ func TestNodingSnapround_SnapRoundingTest_testLineWithManySelfSnaps(t *testing.T
 }
 func TestNodingSnapround_SnapRoundingTest_testPolyWithCloseNode(t *testing.T) {
 	junit.Run(t, func() {
-		tc := NodingSnapround_SnapRoundingTest_new(jlit_2737)
+		tc := NodingSnapround_SnapRoundingTest_new(jlit_3071)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestPolyWithCloseNode()
@@ -262,7 +262,7 @@ func TestNodingSnapround_SnapRoundingTest_testPolyWithCloseNode(t *testing.T) {
 }
 func TestNodingSnapround_SnapRoundingTest_testPolyWithCloseNodeFrac(t *testing.T) {
 	junit.Run(t, func() {
-		tc := NodingSnapround_SnapRoundingTest_new(jlit_2738)
+		tc := NodingSnapround_SnapRoundingTest_new(jlit_3072)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestPolyWithCloseNodeFrac()

@@ -9,15 +9,14 @@ import (
 
 // org.locationtech.jts.math.DD
 type Math_DD struct {
-	jhash_ int32
-	hi     float64
-	lo     float64
+	hi float64
+	lo float64
 }
 
 func (this *Math_DD) JClass_Math_DD() *Math_DD { return this }
 func (this *Math_DD) JClassName() string       { return "org.locationtech.jts.math.DD" }
-func (this *Math_DD) JIdentityHash() *int32    { return &this.jhash_ }
-func (this *Math_DD) JShallowCopy() any        { c := new(Math_DD); *c = *this; c.jhash_ = 0; return c }
+func (this *Math_DD) JComparableSelf() string  { return "org.locationtech.jts.math.DD" }
+func (this *Math_DD) JShallowCopy() any        { c := new(Math_DD); *c = *this; return c }
 func Math_DD_fromAny(o any) *Math_DD {
 	if o == nil {
 		return nil
@@ -48,8 +47,8 @@ const Math_DD_MAX_PRINT_DIGITS int32 = int32(32)
 
 var Math_DD_TEN *Math_DD = java.StaticInit(func() *Math_DD { return Math_DD_valueOf_double(float64(10.0)) })
 var Math_DD_ONE *Math_DD = java.StaticInit(func() *Math_DD { return Math_DD_valueOf_double(float64(1.0)) })
-var Math_DD_SCI_NOT_EXPONENT_CHAR *java.String = jlit_229
-var Math_DD_SCI_NOT_ZERO *java.String = jlit_230
+var Math_DD_SCI_NOT_EXPONENT_CHAR *java.String = jlit_242
+var Math_DD_SCI_NOT_ZERO *java.String = jlit_243
 
 func Math_DD_new() *Math_DD {
 	this := &Math_DD{}
@@ -203,7 +202,7 @@ func Math_DD_parse(str *java.String) *Math_DD {
 					var ex *java.NumberFormatException = java.NumberFormatException_fromAny(jex)
 					_ = ex
 					{
-						panic(java.Ref(java.NumberFormatException_new_String(java.Concat(jlit_231, expStr, jlit_232, str))))
+						panic(java.Ref(java.NumberFormatException_new_String(java.Concat(jlit_244, expStr, jlit_245, str))))
 					}
 					return 0, true
 				}
@@ -211,7 +210,7 @@ func Math_DD_parse(str *java.String) *Math_DD {
 			}, nil)
 			break
 		}
-		panic(java.Ref(java.NumberFormatException_new_String(java.Concat(jlit_233, java.StrOfChar(ch), jlit_234, java.StrOfInt(int32(i)), jlit_232, str))))
+		panic(java.Ref(java.NumberFormatException_new_String(java.Concat(jlit_246, java.StrOfChar(ch), jlit_247, java.StrOfInt(int32(i)), jlit_245, str))))
 	}
 	var val2 *Math_DD = val
 	if !hasDecimalChar {
@@ -635,8 +634,18 @@ func (this *Math_DD) IsPositive() bool {
 func (this *Math_DD) IsNaN() bool {
 	return java.Double_isNaN(this.hi)
 }
-func (this *Math_DD) Equals_DD(y *Math_DD) bool {
-	return ((this.hi == y.hi) && (this.lo == y.lo))
+func (this *Math_DD) Equals_Object(o any) bool {
+	if java.Same(java.Ref(this), o) {
+		return true
+	}
+	if (o == nil) || (java.ObjectImpl_GetClass(java.Ref(this)) != java.Object_GetClass(o)) {
+		return false
+	}
+	var dd *Math_DD = Math_DD_fromAny(o)
+	return ((this.hi == dd.hi) && (this.lo == dd.lo))
+}
+func (this *Math_DD) HashCode() int32 {
+	return java.Objects_hash([]any{any(float64((this.hi + float64(0.0)))), any(float64((this.lo + float64(0.0))))})
 }
 func (this *Math_DD) Gt_DD(y *Math_DD) bool {
 	return ((this.hi > y.hi) || ((this.hi == y.hi) && (this.lo > y.lo)))
@@ -650,8 +659,9 @@ func (this *Math_DD) Lt_DD(y *Math_DD) bool {
 func (this *Math_DD) Le_DD(y *Math_DD) bool {
 	return ((this.hi < y.hi) || ((this.hi == y.hi) && (this.lo <= y.lo)))
 }
-func (this *Math_DD) CompareTo_Object(o any) int32 {
-	var other *Math_DD = Math_DD_fromAny(o)
+func (this *Math_DD) CompareTo_Object(jp_other any) int32 {
+	var other *Math_DD = Math_DD_fromAny(jp_other)
+	_ = other
 	if this.hi < other.hi {
 		return int32(-1)
 	}
@@ -667,7 +677,7 @@ func (this *Math_DD) CompareTo_Object(o any) int32 {
 	return int32(0)
 }
 func (this *Math_DD) Dump() *java.String {
-	return java.Concat(jlit_235, java.StrOfDouble(this.hi), jlit_39, java.StrOfDouble(this.lo), jlit_236)
+	return java.Concat(jlit_248, java.StrOfDouble(this.hi), jlit_47, java.StrOfDouble(this.lo), jlit_249)
 }
 func (this *Math_DD) ToString() *java.String {
 	var mag int32 = Math_DD_magnitude(this.hi)
@@ -686,26 +696,26 @@ func (this *Math_DD) ToStandardNotation() *java.String {
 	var decimalPointPos int32 = (magnitude[int32(0)] + int32(1))
 	var num *java.String = sigDigits
 	if int32(sigDigits.CharAt_int(int32(0))) == int32(uint16(46)) {
-		num = java.Concat(jlit_168, sigDigits)
+		num = java.Concat(jlit_179, sigDigits)
 	} else {
 		if decimalPointPos < int32(0) {
-			num = java.Concat(jlit_237, Math_DD_stringOfChar(uint16(48), (-(decimalPointPos))), sigDigits)
+			num = java.Concat(jlit_250, Math_DD_stringOfChar(uint16(48), (-(decimalPointPos))), sigDigits)
 		} else {
 			if sigDigits.IndexOf_int(int32(uint16(46))) == int32(-1) {
 				var numZeroes int32 = (decimalPointPos - sigDigits.Length())
 				var zeroes *java.String = Math_DD_stringOfChar(uint16(48), numZeroes)
-				num = java.Concat(sigDigits, zeroes, jlit_238)
+				num = java.Concat(sigDigits, zeroes, jlit_251)
 			}
 		}
 	}
 	if this.IsNegative() {
-		return java.Concat(jlit_239, num)
+		return java.Concat(jlit_252, num)
 	}
 	return num
 }
 func (this *Math_DD) ToSciNotation() *java.String {
 	if this.IsZero() {
-		return jlit_230
+		return jlit_243
 	}
 	var specialStr *java.String = this.getSpecialNumberString()
 	if specialStr != nil {
@@ -713,17 +723,17 @@ func (this *Math_DD) ToSciNotation() *java.String {
 	}
 	var magnitude []int32 = make([]int32, int32(1))
 	var digits *java.String = this.extractSignificantDigits_boolean_intArr(false, magnitude)
-	var expStr *java.String = java.Concat(jlit_229, java.StrOfInt(int32(magnitude[int32(0)])))
+	var expStr *java.String = java.Concat(jlit_242, java.StrOfInt(int32(magnitude[int32(0)])))
 	if int32(digits.CharAt_int(int32(0))) == int32(uint16(48)) {
-		panic(java.Ref(java.IllegalStateException_new_String(java.Concat(jlit_240, digits))))
+		panic(java.Ref(java.IllegalStateException_new_String(java.Concat(jlit_253, digits))))
 	}
-	var trailingDigits *java.String = jlit_0
+	var trailingDigits *java.String = jlit_141
 	if digits.Length() > int32(1) {
 		trailingDigits = digits.Substring_int(int32(1))
 	}
-	var digitsWithDecimal *java.String = java.Concat(java.StrOfChar(digits.CharAt_int(int32(0))), jlit_241, trailingDigits)
+	var digitsWithDecimal *java.String = java.Concat(java.StrOfChar(digits.CharAt_int(int32(0))), jlit_254, trailingDigits)
 	if this.IsNegative() {
-		return java.Concat(jlit_239, digitsWithDecimal, expStr)
+		return java.Concat(jlit_252, digitsWithDecimal, expStr)
 	}
 	return java.Concat(digitsWithDecimal, expStr)
 }
@@ -784,10 +794,10 @@ func (this *Math_DD) extractSignificantDigits_boolean_intArr(insertDecimalPoint 
 }
 func (this *Math_DD) getSpecialNumberString() *java.String {
 	if this.IsZero() {
-		return jlit_242
+		return jlit_255
 	}
 	if this.IsNaN() {
-		return jlit_243
+		return jlit_256
 	}
 	return nil
 }

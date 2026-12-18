@@ -32,7 +32,7 @@ func Util_StringUtil_isInstance(o any) bool {
 	return ok
 }
 
-var Util_StringUtil_NEWLINE *java.String = java.StaticInit(func() *java.String { return java.System_getProperty_String(jlit_444) })
+var Util_StringUtil_NEWLINE *java.String = java.StaticInit(func() *java.String { return java.System_getProperty_String(jlit_454) })
 
 func Util_StringUtil_new() *Util_StringUtil {
 	this := &Util_StringUtil{}
@@ -45,7 +45,7 @@ func (this *Util_StringUtil) Util_StringUtil_init() {
 func Util_StringUtil_split(s *java.String, separator *java.String) []*java.String {
 	var separatorlen int32 = separator.Length()
 	var tokenList *java.ArrayList = java.ArrayList_new()
-	var tmpString *java.String = java.Concat(jlit_0, s)
+	var tmpString *java.String = java.Concat(jlit_141, s)
 	var pos int32 = tmpString.IndexOf_String(separator)
 	for pos >= int32(0) {
 		var token *java.String = tmpString.Substring_int_int(int32(0), pos)
@@ -74,7 +74,7 @@ func Util_StringUtil_getStackTrace_Throwable(t_ *java.Throwable) *java.String {
 func Util_StringUtil_getStackTrace_Throwable_int(t_ *java.Throwable, depth int32) *java.String {
 	var jret *java.String
 	_ = jret
-	var stackTrace *java.String = jlit_0
+	var stackTrace *java.String = jlit_141
 	var stringReader *java.StringReader = java.StringReader_new(Util_StringUtil_getStackTrace_Throwable(t_))
 	var lineNumberReader *java.LineNumberReader = java.LineNumberReader_new_Reader((*java.Reader)(unsafe.Pointer(stringReader)))
 	{

@@ -40,20 +40,20 @@ func Coverage_TPVWSimplifierTest_isInstance(o any) bool {
 	return ok
 }
 func Coverage_TPVWSimplifierTest_isKind(p *Testjts_GeometryTestCase) bool {
-	return p != nil && p.jkind_ >= 216 && p.jkind_ <= 216
+	return p != nil && p.jkind_ >= 225 && p.jkind_ <= 225
 }
 func Coverage_TPVWSimplifierTest_downcast(p *Testjts_GeometryTestCase) *Coverage_TPVWSimplifierTest {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 216 || p.jkind_ > 216 {
+	if p.jkind_ < 225 || p.jkind_ > 225 {
 		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.coverage.TPVWSimplifierTest"))
 	}
 	return (*Coverage_TPVWSimplifierTest)(unsafe.Pointer(p))
 }
 func Coverage_TPVWSimplifierTest_new(name *java.String) *Coverage_TPVWSimplifierTest {
 	this := &Coverage_TPVWSimplifierTest{}
-	this.jkind_ = 216
+	this.jkind_ = 225
 	this.JSetSelf(this)
 	this.Coverage_TPVWSimplifierTest_init(name)
 	return this
@@ -73,19 +73,19 @@ func Coverage_TPVWSimplifierTest_createResult(edges []*Coverage_TPVWSimplifier_E
 	return geomFactory.CreateMultiLineString_LineStringArr(result)
 }
 func (this *Coverage_TPVWSimplifierTest) TestSimpleNoop() {
-	this.checkNoop_String_double(jlit_1231, float64(int32(2)))
+	this.checkNoop_String_double(jlit_1467, float64(int32(2)))
 }
 func (this *Coverage_TPVWSimplifierTest) TestSimple() {
-	this.checkSimplify_String_double_String(jlit_1232, float64(int32(2)), jlit_1231)
+	this.checkSimplify_String_double_String(jlit_1468, float64(int32(2)), jlit_1467)
 }
 func (this *Coverage_TPVWSimplifierTest) TestFreeRing() {
-	this.checkSimplify_String_intArr_double_String(jlit_1233, []int32{int32(2)}, float64(int32(2)), jlit_1234)
+	this.checkSimplify_String_intArr_double_String(jlit_1469, []int32{int32(2)}, float64(int32(2)), jlit_1470)
 }
 func (this *Coverage_TPVWSimplifierTest) TestNoFreeRing() {
-	this.checkSimplify_String_intArr_double_String(jlit_1235, []int32{}, float64(int32(2)), jlit_1236)
+	this.checkSimplify_String_intArr_double_String(jlit_1471, []int32{}, float64(int32(2)), jlit_1472)
 }
 func (this *Coverage_TPVWSimplifierTest) TestConstraint() {
-	this.checkSimplify_String_intArr_String_double_String(jlit_1237, []int32{}, jlit_1238, float64(int32(1)), jlit_1239)
+	this.checkSimplify_String_intArr_String_double_String(jlit_1473, []int32{}, jlit_1474, float64(int32(1)), jlit_1475)
 }
 func (this *Coverage_TPVWSimplifierTest) checkNoop_String_double(wkt *java.String, tolerance float64) {
 	this.checkSimplify_String_intArr_String_double_String(wkt, nil, nil, tolerance, wkt)
@@ -142,7 +142,7 @@ func (this *Coverage_TPVWSimplifierTest) hasIndex_intArr_int(freeRings []int32, 
 }
 func TestCoverage_TPVWSimplifierTest_testConstraint(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Coverage_TPVWSimplifierTest_new(jlit_1240)
+		tc := Coverage_TPVWSimplifierTest_new(jlit_1476)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestConstraint()
@@ -150,7 +150,7 @@ func TestCoverage_TPVWSimplifierTest_testConstraint(t *testing.T) {
 }
 func TestCoverage_TPVWSimplifierTest_testFreeRing(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Coverage_TPVWSimplifierTest_new(jlit_1241)
+		tc := Coverage_TPVWSimplifierTest_new(jlit_1477)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestFreeRing()
@@ -158,7 +158,7 @@ func TestCoverage_TPVWSimplifierTest_testFreeRing(t *testing.T) {
 }
 func TestCoverage_TPVWSimplifierTest_testNoFreeRing(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Coverage_TPVWSimplifierTest_new(jlit_1242)
+		tc := Coverage_TPVWSimplifierTest_new(jlit_1478)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestNoFreeRing()
@@ -166,7 +166,7 @@ func TestCoverage_TPVWSimplifierTest_testNoFreeRing(t *testing.T) {
 }
 func TestCoverage_TPVWSimplifierTest_testSimple(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Coverage_TPVWSimplifierTest_new(jlit_526)
+		tc := Coverage_TPVWSimplifierTest_new(jlit_540)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestSimple()
@@ -174,7 +174,7 @@ func TestCoverage_TPVWSimplifierTest_testSimple(t *testing.T) {
 }
 func TestCoverage_TPVWSimplifierTest_testSimpleNoop(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Coverage_TPVWSimplifierTest_new(jlit_1243)
+		tc := Coverage_TPVWSimplifierTest_new(jlit_1479)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestSimpleNoop()

@@ -42,20 +42,20 @@ func Io_WKTWriterStaticFnTest_isInstance(o any) bool {
 	return ok
 }
 func Io_WKTWriterStaticFnTest_isKind(p *Testjts_GeometryTestCase) bool {
-	return p != nil && p.jkind_ >= 238 && p.jkind_ <= 238
+	return p != nil && p.jkind_ >= 250 && p.jkind_ <= 250
 }
 func Io_WKTWriterStaticFnTest_downcast(p *Testjts_GeometryTestCase) *Io_WKTWriterStaticFnTest {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 238 || p.jkind_ > 238 {
+	if p.jkind_ < 250 || p.jkind_ > 250 {
 		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.io.WKTWriterStaticFnTest"))
 	}
 	return (*Io_WKTWriterStaticFnTest)(unsafe.Pointer(p))
 }
 func Io_WKTWriterStaticFnTest_new(name *java.String) *Io_WKTWriterStaticFnTest {
 	this := &Io_WKTWriterStaticFnTest{}
-	this.jkind_ = 238
+	this.jkind_ = 250
 	this.JSetSelf(this)
 	this.Io_WKTWriterStaticFnTest_init(name)
 	return this
@@ -144,17 +144,17 @@ func (this *Io_WKTWriterStaticFnTest) TestStaticToLineStringFromTwoCoords() {
 func (this *Io_WKTWriterStaticFnTest) TestPointNoSciNot() {
 	var coord *Geom_Coordinate = Geom_Coordinate_new_double_double(float64(int32(123456789)), float64(int32(987654321)))
 	var wkt *java.String = Io_WKTWriter_toPoint(coord)
-	junit.TestCase_assertEquals_String_String(jlit_2328, wkt)
+	junit.TestCase_assertEquals_String_String(jlit_2660, wkt)
 }
 func (this *Io_WKTWriterStaticFnTest) TestLineStringNoSciNot() {
 	var coord *Geom_Coordinate = Geom_Coordinate_new_double_double(float64(int32(123456789)), float64(int32(987654321)))
 	var coord2 *Geom_Coordinate = Geom_Coordinate_new_double_double(float64(int32(100000000)), float64(int32(900000000)))
 	var wkt *java.String = Io_WKTWriter_toLineString_Coordinate_Coordinate(coord, coord2)
-	junit.TestCase_assertEquals_String_String(jlit_2329, wkt)
+	junit.TestCase_assertEquals_String_String(jlit_2661, wkt)
 }
 func TestIo_WKTWriterStaticFnTest_testLineStringNoSciNot(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKTWriterStaticFnTest_new(jlit_2330)
+		tc := Io_WKTWriterStaticFnTest_new(jlit_2662)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestLineStringNoSciNot()
@@ -162,7 +162,7 @@ func TestIo_WKTWriterStaticFnTest_testLineStringNoSciNot(t *testing.T) {
 }
 func TestIo_WKTWriterStaticFnTest_testPointNoSciNot(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKTWriterStaticFnTest_new(jlit_2331)
+		tc := Io_WKTWriterStaticFnTest_new(jlit_2663)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPointNoSciNot()
@@ -170,7 +170,7 @@ func TestIo_WKTWriterStaticFnTest_testPointNoSciNot(t *testing.T) {
 }
 func TestIo_WKTWriterStaticFnTest_testStaticToLineStringFromCoordinateArray(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKTWriterStaticFnTest_new(jlit_2332)
+		tc := Io_WKTWriterStaticFnTest_new(jlit_2664)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestStaticToLineStringFromCoordinateArray()
@@ -178,7 +178,7 @@ func TestIo_WKTWriterStaticFnTest_testStaticToLineStringFromCoordinateArray(t *t
 }
 func TestIo_WKTWriterStaticFnTest_testStaticToLineStringFromSequence(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKTWriterStaticFnTest_new(jlit_2333)
+		tc := Io_WKTWriterStaticFnTest_new(jlit_2665)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestStaticToLineStringFromSequence()
@@ -186,7 +186,7 @@ func TestIo_WKTWriterStaticFnTest_testStaticToLineStringFromSequence(t *testing.
 }
 func TestIo_WKTWriterStaticFnTest_testStaticToLineStringFromTwoCoords(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKTWriterStaticFnTest_new(jlit_2334)
+		tc := Io_WKTWriterStaticFnTest_new(jlit_2666)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestStaticToLineStringFromTwoCoords()
@@ -194,7 +194,7 @@ func TestIo_WKTWriterStaticFnTest_testStaticToLineStringFromTwoCoords(t *testing
 }
 func TestIo_WKTWriterStaticFnTest_testStaticToPoint(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKTWriterStaticFnTest_new(jlit_2335)
+		tc := Io_WKTWriterStaticFnTest_new(jlit_2667)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestStaticToPoint()

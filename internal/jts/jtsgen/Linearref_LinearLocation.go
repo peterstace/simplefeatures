@@ -9,7 +9,6 @@ import (
 
 // org.locationtech.jts.linearref.LinearLocation
 type Linearref_LinearLocation struct {
-	jhash_          int32
 	componentIndex  int32
 	segmentIndex    int32
 	segmentFraction float64
@@ -21,11 +20,9 @@ func (this *Linearref_LinearLocation) JClass_Linearref_LinearLocation() *Linearr
 func (this *Linearref_LinearLocation) JClassName() string {
 	return "org.locationtech.jts.linearref.LinearLocation"
 }
-func (this *Linearref_LinearLocation) JIdentityHash() *int32 { return &this.jhash_ }
 func (this *Linearref_LinearLocation) JShallowCopy() any {
 	c := new(Linearref_LinearLocation)
 	*c = *this
-	c.jhash_ = 0
 	return c
 }
 func Linearref_LinearLocation_fromAny(o any) *Linearref_LinearLocation {
@@ -277,13 +274,19 @@ func (this *Linearref_LinearLocation) CompareTo_Object(o any) int32 {
 	if this.segmentIndex > other.segmentIndex {
 		return int32(1)
 	}
-	if this.segmentFraction < other.segmentFraction {
-		return int32(-1)
+	return java.Double_compare(this.segmentFraction, other.segmentFraction)
+}
+func (this *Linearref_LinearLocation) Equals_Object(o any) bool {
+	if java.Same(java.Ref(this), o) {
+		return true
 	}
-	if this.segmentFraction > other.segmentFraction {
-		return int32(1)
+	if (o == nil) || (java.ObjectImpl_GetClass(java.Ref(this)) != java.Object_GetClass(o)) {
+		return false
 	}
-	return int32(0)
+	return (this.CompareTo_Object(o) == int32(0))
+}
+func (this *Linearref_LinearLocation) HashCode() int32 {
+	return java.Objects_hash([]any{any(int32(this.componentIndex)), any(int32(this.segmentIndex)), any(float64(this.segmentFraction))})
 }
 func (this *Linearref_LinearLocation) CompareLocationValues_int_int_double(componentIndex1 int32, segmentIndex1 int32, segmentFraction1 float64) int32 {
 	if this.componentIndex < componentIndex1 {
@@ -341,5 +344,5 @@ func (this *Linearref_LinearLocation) Copy() *Linearref_LinearLocation {
 	return Linearref_LinearLocation_new_int_int_double(this.componentIndex, this.segmentIndex, this.segmentFraction)
 }
 func (this *Linearref_LinearLocation) ToString() *java.String {
-	return java.Concat(jlit_226, java.StrOfInt(int32(this.componentIndex)), jlit_39, java.StrOfInt(int32(this.segmentIndex)), jlit_39, java.StrOfDouble(this.segmentFraction), jlit_58)
+	return java.Concat(jlit_239, java.StrOfInt(int32(this.componentIndex)), jlit_47, java.StrOfInt(int32(this.segmentIndex)), jlit_47, java.StrOfDouble(this.segmentFraction), jlit_66)
 }

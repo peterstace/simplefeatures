@@ -41,20 +41,20 @@ func Algorithm_LocatePointInRingTest_isInstance(o any) bool {
 	return ok
 }
 func Algorithm_LocatePointInRingTest_isKind(p *Testjts_GeometryTestCase) bool {
-	return p != nil && p.jkind_ >= 194 && p.jkind_ <= 194
+	return p != nil && p.jkind_ >= 201 && p.jkind_ <= 201
 }
 func Algorithm_LocatePointInRingTest_downcast(p *Testjts_GeometryTestCase) *Algorithm_LocatePointInRingTest {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 194 || p.jkind_ > 194 {
+	if p.jkind_ < 201 || p.jkind_ > 201 {
 		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.algorithm.LocatePointInRingTest"))
 	}
 	return (*Algorithm_LocatePointInRingTest)(unsafe.Pointer(p))
 }
 func Algorithm_LocatePointInRingTest_new(name *java.String) *Algorithm_LocatePointInRingTest {
 	this := &Algorithm_LocatePointInRingTest{}
-	this.jkind_ = 194
+	this.jkind_ = 201
 	this.JSetSelf(this)
 	this.Algorithm_LocatePointInRingTest_init(name)
 	return this
@@ -69,7 +69,7 @@ func (this *Algorithm_LocatePointInRingTest) RunPtInRing_int_Coordinate_String_i
 }
 func TestAlgorithm_LocatePointInRingTest_testBox(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_LocatePointInRingTest_new(jlit_528)
+		tc := Algorithm_LocatePointInRingTest_new(jlit_542)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestBox()
@@ -77,7 +77,7 @@ func TestAlgorithm_LocatePointInRingTest_testBox(t *testing.T) {
 }
 func TestAlgorithm_LocatePointInRingTest_testComb(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_LocatePointInRingTest_new(jlit_529)
+		tc := Algorithm_LocatePointInRingTest_new(jlit_543)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestComb()
@@ -85,7 +85,7 @@ func TestAlgorithm_LocatePointInRingTest_testComb(t *testing.T) {
 }
 func TestAlgorithm_LocatePointInRingTest_testComplexRing(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_LocatePointInRingTest_new(jlit_530)
+		tc := Algorithm_LocatePointInRingTest_new(jlit_544)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestComplexRing()
@@ -93,7 +93,7 @@ func TestAlgorithm_LocatePointInRingTest_testComplexRing(t *testing.T) {
 }
 func TestAlgorithm_LocatePointInRingTest_testRepeatedPts(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_LocatePointInRingTest_new(jlit_531)
+		tc := Algorithm_LocatePointInRingTest_new(jlit_545)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestRepeatedPts()
@@ -101,7 +101,7 @@ func TestAlgorithm_LocatePointInRingTest_testRepeatedPts(t *testing.T) {
 }
 func TestAlgorithm_LocatePointInRingTest_testRobustStressTriangles(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_LocatePointInRingTest_new(jlit_532)
+		tc := Algorithm_LocatePointInRingTest_new(jlit_546)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestRobustStressTriangles()
@@ -109,7 +109,7 @@ func TestAlgorithm_LocatePointInRingTest_testRobustStressTriangles(t *testing.T)
 }
 func TestAlgorithm_LocatePointInRingTest_testRobustTriangle(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_LocatePointInRingTest_new(jlit_533)
+		tc := Algorithm_LocatePointInRingTest_new(jlit_547)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestRobustTriangle()

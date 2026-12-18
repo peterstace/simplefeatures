@@ -74,7 +74,7 @@ func (this *GeomImpl_BasicCoordinateSequenceTest) TestLengthWithXYM() {
 }
 func TestGeomImpl_BasicCoordinateSequenceTest_testClone(t *testing.T) {
 	junit.Run(t, func() {
-		tc := GeomImpl_BasicCoordinateSequenceTest_new(jlit_1377)
+		tc := GeomImpl_BasicCoordinateSequenceTest_new(jlit_1599)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestClone()
@@ -82,7 +82,7 @@ func TestGeomImpl_BasicCoordinateSequenceTest_testClone(t *testing.T) {
 }
 func TestGeomImpl_BasicCoordinateSequenceTest_testCloneDimension2(t *testing.T) {
 	junit.Run(t, func() {
-		tc := GeomImpl_BasicCoordinateSequenceTest_new(jlit_1749)
+		tc := GeomImpl_BasicCoordinateSequenceTest_new(jlit_2029)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestCloneDimension2()
@@ -90,7 +90,7 @@ func TestGeomImpl_BasicCoordinateSequenceTest_testCloneDimension2(t *testing.T) 
 }
 func TestGeomImpl_BasicCoordinateSequenceTest_testLengthWithXYM(t *testing.T) {
 	junit.Run(t, func() {
-		tc := GeomImpl_BasicCoordinateSequenceTest_new(jlit_1750)
+		tc := GeomImpl_BasicCoordinateSequenceTest_new(jlit_2030)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestLengthWithXYM()

@@ -40,23 +40,23 @@ func OperationRelateng_RelateNGGCTest_isInstance(o any) bool {
 	return ok
 }
 func OperationRelateng_RelateNGGCTest_isKind(p *Testjts_GeometryTestCase) bool {
-	return p != nil && p.jkind_ >= 285 && p.jkind_ <= 285
+	return p != nil && p.jkind_ >= 297 && p.jkind_ <= 297
 }
 func OperationRelateng_RelateNGGCTest_downcast(p *Testjts_GeometryTestCase) *OperationRelateng_RelateNGGCTest {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 285 || p.jkind_ > 285 {
+	if p.jkind_ < 297 || p.jkind_ > 297 {
 		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.relateng.RelateNGGCTest"))
 	}
 	return (*OperationRelateng_RelateNGGCTest)(unsafe.Pointer(p))
 }
 
-var OperationRelateng_RelateNGGCTest_wktAdjacentPolys *java.String = jlit_4047
+var OperationRelateng_RelateNGGCTest_wktAdjacentPolys *java.String = jlit_4431
 
 func OperationRelateng_RelateNGGCTest_new(name *java.String) *OperationRelateng_RelateNGGCTest {
 	this := &OperationRelateng_RelateNGGCTest{}
-	this.jkind_ = 285
+	this.jkind_ = 297
 	this.JSetSelf(this)
 	this.OperationRelateng_RelateNGGCTest_init(name)
 	return this
@@ -65,24 +65,24 @@ func (this *OperationRelateng_RelateNGGCTest) OperationRelateng_RelateNGGCTest_i
 	this.OperationRelateng_RelateNGTestCase.OperationRelateng_RelateNGTestCase_init(name)
 }
 func (this *OperationRelateng_RelateNGGCTest) TestDimensionWithEmpty() {
-	var a *java.String = jlit_1952
-	var b *java.String = jlit_4048
+	var a *java.String = jlit_2232
+	var b *java.String = jlit_4432
 	this.CheckCoversCoveredBy_String_String_boolean(a, b, true)
 	this.CheckEquals_String_String_boolean(a, b, true)
 }
 func (this *OperationRelateng_RelateNGGCTest) TestMP_GLP_GEOS1027() {
-	var a *java.String = jlit_4049
-	var b *java.String = jlit_4050
-	this.CheckRelate_String_String_String(a, b, jlit_4051)
+	var a *java.String = jlit_4433
+	var b *java.String = jlit_4434
+	this.CheckRelate_String_String_String(a, b, jlit_4435)
 	this.CheckIntersectsDisjoint_String_String_boolean(a, b, true)
 	this.CheckContainsWithin_String_String_boolean(a, b, true)
 	this.CheckCrosses_String_String_boolean(a, b, false)
 	this.CheckEquals_String_String_boolean(a, b, false)
 }
 func (this *OperationRelateng_RelateNGGCTest) TestGPL_A() {
-	var a *java.String = jlit_4052
-	var b *java.String = jlit_4053
-	this.CheckRelate_String_String_String(a, b, jlit_4054)
+	var a *java.String = jlit_4436
+	var b *java.String = jlit_4437
+	this.CheckRelate_String_String_String(a, b, jlit_4438)
 	this.CheckIntersectsDisjoint_String_String_boolean(a, b, true)
 	this.CheckContainsWithin_String_String_boolean(a, b, false)
 	this.CheckCrosses_String_String_boolean(a, b, false)
@@ -90,9 +90,9 @@ func (this *OperationRelateng_RelateNGGCTest) TestGPL_A() {
 	this.CheckEquals_String_String_boolean(a, b, false)
 }
 func (this *OperationRelateng_RelateNGGCTest) TestP_GPL() {
-	var a *java.String = jlit_1475
-	var b *java.String = jlit_4055
-	this.CheckRelate_String_String_String(a, b, jlit_4056)
+	var a *java.String = jlit_1728
+	var b *java.String = jlit_4439
+	this.CheckRelate_String_String_String(a, b, jlit_4440)
 	this.CheckIntersectsDisjoint_String_String_boolean(a, b, true)
 	this.CheckContainsWithin_String_String_boolean(a, b, false)
 	this.CheckCrosses_String_String_boolean(a, b, false)
@@ -100,148 +100,156 @@ func (this *OperationRelateng_RelateNGGCTest) TestP_GPL() {
 	this.CheckEquals_String_String_boolean(a, b, false)
 }
 func (this *OperationRelateng_RelateNGGCTest) TestLineInOverlappingPolygonsTouchingInteriorEdge() {
-	var a *java.String = jlit_4057
-	var b *java.String = jlit_4058
-	this.CheckRelate_String_String_String(a, b, jlit_4059)
+	var a *java.String = jlit_4441
+	var b *java.String = jlit_4442
+	this.CheckRelate_String_String_String(a, b, jlit_4443)
 	this.CheckContainsWithin_String_String_boolean(b, a, true)
 }
 func (this *OperationRelateng_RelateNGGCTest) TestLineInOverlappingPolygonsCrossingInteriorEdgeAtVertex() {
-	var a *java.String = jlit_4060
-	var b *java.String = jlit_4061
-	this.CheckRelate_String_String_String(a, b, jlit_4059)
+	var a *java.String = jlit_4444
+	var b *java.String = jlit_4445
+	this.CheckRelate_String_String_String(a, b, jlit_4443)
 	this.CheckContainsWithin_String_String_boolean(b, a, true)
 }
 func (this *OperationRelateng_RelateNGGCTest) TestLineInOverlappingPolygonsCrossingInteriorEdgeProper() {
-	var a *java.String = jlit_4062
-	var b *java.String = jlit_4061
-	this.CheckRelate_String_String_String(a, b, jlit_4059)
+	var a *java.String = jlit_4446
+	var b *java.String = jlit_4445
+	this.CheckRelate_String_String_String(a, b, jlit_4443)
 	this.CheckContainsWithin_String_String_boolean(b, a, true)
 }
 func (this *OperationRelateng_RelateNGGCTest) TestPolygonInOverlappingPolygonsTouchingBoundaries() {
-	var a *java.String = jlit_4063
-	var b *java.String = jlit_4064
-	this.CheckRelate_String_String_String(a, b, jlit_4065)
+	var a *java.String = jlit_4447
+	var b *java.String = jlit_4448
+	this.CheckRelate_String_String_String(a, b, jlit_4449)
 	this.CheckContainsWithin_String_String_boolean(a, b, true)
 }
 func (this *OperationRelateng_RelateNGGCTest) TestLineInOverlappingPolygonsBoundaries() {
-	var a *java.String = jlit_4066
-	var b *java.String = jlit_4067
-	this.CheckRelate_String_String_String(a, b, jlit_4068)
+	var a *java.String = jlit_4450
+	var b *java.String = jlit_4451
+	this.CheckRelate_String_String_String(a, b, jlit_4452)
 	this.CheckContainsWithin_String_String_boolean(a, b, false)
 	this.CheckCoversCoveredBy_String_String_boolean(a, b, false)
 	this.CheckCoversCoveredBy_String_String_boolean(b, a, true)
 }
 func (this *OperationRelateng_RelateNGGCTest) TestLineCoversOverlappingPolygonsBoundaries() {
-	var a *java.String = jlit_4066
-	var b *java.String = jlit_4067
-	this.CheckRelate_String_String_String(a, b, jlit_4068)
+	var a *java.String = jlit_4450
+	var b *java.String = jlit_4451
+	this.CheckRelate_String_String_String(a, b, jlit_4452)
 	this.CheckContainsWithin_String_String_boolean(b, a, false)
 	this.CheckCoversCoveredBy_String_String_boolean(b, a, true)
 }
 func (this *OperationRelateng_RelateNGGCTest) TestAdjacentPolygonsContainedInAdjacentPolygons() {
-	var a *java.String = jlit_4069
-	var b *java.String = jlit_4070
-	this.CheckRelate_String_String_String(a, b, jlit_4071)
+	var a *java.String = jlit_4453
+	var b *java.String = jlit_4454
+	this.CheckRelate_String_String_String(a, b, jlit_4455)
 	this.CheckContainsWithin_String_String_boolean(b, a, true)
 	this.CheckCoversCoveredBy_String_String_boolean(b, a, true)
 }
 func (this *OperationRelateng_RelateNGGCTest) TestGCMultiPolygonIntersectsPolygon() {
-	var a *java.String = jlit_4072
-	var b *java.String = jlit_4001
-	this.CheckRelate_String_String_String(a, b, jlit_334)
+	var a *java.String = jlit_4456
+	var b *java.String = jlit_4385
+	this.CheckRelate_String_String_String(a, b, jlit_348)
 	this.CheckIntersectsDisjoint_String_String_boolean(a, b, true)
 	this.CheckCoversCoveredBy_String_String_boolean(b, a, false)
 }
 func (this *OperationRelateng_RelateNGGCTest) TestPolygonContainsGCMultiPolygonElement() {
-	var a *java.String = jlit_4073
-	var b *java.String = jlit_4074
-	this.CheckRelate_String_String_String(a, b, jlit_4075)
+	var a *java.String = jlit_4457
+	var b *java.String = jlit_4458
+	this.CheckRelate_String_String_String(a, b, jlit_4459)
 	this.CheckIntersectsDisjoint_String_String_boolean(a, b, true)
 	this.CheckCoversCoveredBy_String_String_boolean(b, a, false)
 }
 func (this *OperationRelateng_RelateNGGCTest) TestPolygonOverlappingGCPolygon() {
-	var a *java.String = jlit_4076
-	var b *java.String = jlit_4077
-	this.CheckRelate_String_String_String(b, a, jlit_334)
-	this.CheckRelate_String_String_String(a, b, jlit_334)
+	var a *java.String = jlit_4460
+	var b *java.String = jlit_4461
+	this.CheckRelate_String_String_String(b, a, jlit_348)
+	this.CheckRelate_String_String_String(a, b, jlit_348)
 	this.CheckIntersectsDisjoint_String_String_boolean(a, b, true)
 	this.CheckCoversCoveredBy_String_String_boolean(a, b, false)
 }
 func (this *OperationRelateng_RelateNGGCTest) TestAdjPolygonsCoverPolygonWithEndpointInside() {
-	var a *java.String = jlit_4047
-	var b *java.String = jlit_1018
-	this.CheckRelate_String_String_String(b, a, jlit_4071)
-	this.CheckRelate_String_String_String(a, b, jlit_4078)
+	var a *java.String = jlit_4431
+	var b *java.String = jlit_1245
+	this.CheckRelate_String_String_String(b, a, jlit_4455)
+	this.CheckRelate_String_String_String(a, b, jlit_4462)
 	this.CheckIntersectsDisjoint_String_String_boolean(a, b, true)
 	this.CheckCoversCoveredBy_String_String_boolean(a, b, true)
 }
 func (this *OperationRelateng_RelateNGGCTest) TestAdjPolygonsCoverPointAtNode() {
-	var a *java.String = jlit_4047
-	var b *java.String = jlit_3411
-	this.CheckRelate_String_String_String(b, a, jlit_3991)
-	this.CheckRelate_String_String_String(a, b, jlit_4079)
+	var a *java.String = jlit_4431
+	var b *java.String = jlit_898
+	this.CheckRelate_String_String_String(b, a, jlit_4375)
+	this.CheckRelate_String_String_String(a, b, jlit_4463)
 	this.CheckIntersectsDisjoint_String_String_boolean(a, b, true)
 	this.CheckCoversCoveredBy_String_String_boolean(a, b, true)
 }
 func (this *OperationRelateng_RelateNGGCTest) TestAdjPolygonsCoverPointOnEdge() {
-	var a *java.String = jlit_4047
-	var b *java.String = jlit_4080
-	this.CheckRelate_String_String_String(b, a, jlit_3991)
-	this.CheckRelate_String_String_String(a, b, jlit_4079)
+	var a *java.String = jlit_4431
+	var b *java.String = jlit_4464
+	this.CheckRelate_String_String_String(b, a, jlit_4375)
+	this.CheckRelate_String_String_String(a, b, jlit_4463)
 	this.CheckIntersectsDisjoint_String_String_boolean(a, b, true)
 	this.CheckCoversCoveredBy_String_String_boolean(a, b, true)
 }
 func (this *OperationRelateng_RelateNGGCTest) TestAdjPolygonsContainingPolygonTouchingInteriorEndpoint() {
-	var a *java.String = jlit_4047
-	var b *java.String = jlit_4081
-	this.CheckRelate_String_String_String(a, b, jlit_4078)
+	var a *java.String = jlit_4431
+	var b *java.String = jlit_4465
+	this.CheckRelate_String_String_String(a, b, jlit_4462)
 	this.CheckIntersectsDisjoint_String_String_boolean(a, b, true)
 	this.CheckCoversCoveredBy_String_String_boolean(a, b, true)
 }
 func (this *OperationRelateng_RelateNGGCTest) TestAdjPolygonsOverlappedByPolygonWithHole() {
-	var a *java.String = jlit_4047
-	var b *java.String = jlit_4082
-	this.CheckRelate_String_String_String(a, b, jlit_4083)
+	var a *java.String = jlit_4431
+	var b *java.String = jlit_4466
+	this.CheckRelate_String_String_String(a, b, jlit_4467)
 	this.CheckIntersectsDisjoint_String_String_boolean(a, b, true)
 	this.CheckCoversCoveredBy_String_String_boolean(a, b, false)
 }
 func (this *OperationRelateng_RelateNGGCTest) TestAdjPolygonsContainingLine() {
-	var a *java.String = jlit_4047
-	var b *java.String = jlit_4084
-	this.CheckRelate_String_String_String(a, b, jlit_4085)
+	var a *java.String = jlit_4431
+	var b *java.String = jlit_4468
+	this.CheckRelate_String_String_String(a, b, jlit_4469)
 	this.CheckIntersectsDisjoint_String_String_boolean(a, b, true)
 	this.CheckCoversCoveredBy_String_String_boolean(a, b, true)
 }
 func (this *OperationRelateng_RelateNGGCTest) TestAdjPolygonsContainingLineAndPoint() {
-	var a *java.String = jlit_4047
-	var b *java.String = jlit_4086
-	this.CheckRelate_String_String_String(a, b, jlit_4085)
+	var a *java.String = jlit_4431
+	var b *java.String = jlit_4470
+	this.CheckRelate_String_String_String(a, b, jlit_4469)
 	this.CheckIntersectsDisjoint_String_String_boolean(a, b, true)
 	this.CheckCoversCoveredBy_String_String_boolean(a, b, true)
 }
 func (this *OperationRelateng_RelateNGGCTest) TestEmptyMultiPointElements() {
-	var a *java.String = jlit_1018
-	var b *java.String = jlit_4087
+	var a *java.String = jlit_1245
+	var b *java.String = jlit_4471
 	this.CheckIntersectsDisjoint_String_String_boolean(a, b, true)
 }
 func (this *OperationRelateng_RelateNGGCTest) TestPolygonContainingPointsInBoundary() {
-	var a *java.String = jlit_4088
-	var b *java.String = jlit_4089
+	var a *java.String = jlit_4472
+	var b *java.String = jlit_4473
 	this.CheckEquals_String_String_boolean(a, b, true)
 }
 func (this *OperationRelateng_RelateNGGCTest) TestPolygonContainingLineInBoundary() {
-	var a *java.String = jlit_4088
-	var b *java.String = jlit_4090
+	var a *java.String = jlit_4472
+	var b *java.String = jlit_4474
 	this.CheckEquals_String_String_boolean(a, b, true)
+	this.CheckContainsWithin_String_String_boolean(a, b, true)
+	this.CheckCoversCoveredBy_String_String_boolean(a, b, true)
+	this.CheckContainsWithin_String_String_boolean(b, a, true)
+	this.CheckCoversCoveredBy_String_String_boolean(b, a, true)
 }
 func (this *OperationRelateng_RelateNGGCTest) TestPolygonContainingLineInBoundaryAndInterior() {
-	var a *java.String = jlit_4088
-	var b *java.String = jlit_4091
+	var a *java.String = jlit_4472
+	var b *java.String = jlit_4475
 	this.CheckEquals_String_String_boolean(a, b, true)
+	this.CheckContainsWithin_String_String_boolean(a, b, true)
+	this.CheckCoversCoveredBy_String_String_boolean(a, b, true)
+	this.CheckContainsWithin_String_String_boolean(b, a, true)
+	this.CheckCoversCoveredBy_String_String_boolean(b, a, true)
 }
 func TestOperationRelateng_RelateNGGCTest_testAdjPolygonsContainingLine(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationRelateng_RelateNGGCTest_new(jlit_4092)
+		tc := OperationRelateng_RelateNGGCTest_new(jlit_4476)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestAdjPolygonsContainingLine()
@@ -249,7 +257,7 @@ func TestOperationRelateng_RelateNGGCTest_testAdjPolygonsContainingLine(t *testi
 }
 func TestOperationRelateng_RelateNGGCTest_testAdjPolygonsContainingLineAndPoint(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationRelateng_RelateNGGCTest_new(jlit_4093)
+		tc := OperationRelateng_RelateNGGCTest_new(jlit_4477)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestAdjPolygonsContainingLineAndPoint()
@@ -257,7 +265,7 @@ func TestOperationRelateng_RelateNGGCTest_testAdjPolygonsContainingLineAndPoint(
 }
 func TestOperationRelateng_RelateNGGCTest_testAdjPolygonsContainingPolygonTouchingInteriorEndpoint(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationRelateng_RelateNGGCTest_new(jlit_4094)
+		tc := OperationRelateng_RelateNGGCTest_new(jlit_4478)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestAdjPolygonsContainingPolygonTouchingInteriorEndpoint()
@@ -265,7 +273,7 @@ func TestOperationRelateng_RelateNGGCTest_testAdjPolygonsContainingPolygonTouchi
 }
 func TestOperationRelateng_RelateNGGCTest_testAdjPolygonsCoverPointAtNode(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationRelateng_RelateNGGCTest_new(jlit_4095)
+		tc := OperationRelateng_RelateNGGCTest_new(jlit_4479)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestAdjPolygonsCoverPointAtNode()
@@ -273,7 +281,7 @@ func TestOperationRelateng_RelateNGGCTest_testAdjPolygonsCoverPointAtNode(t *tes
 }
 func TestOperationRelateng_RelateNGGCTest_testAdjPolygonsCoverPointOnEdge(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationRelateng_RelateNGGCTest_new(jlit_4096)
+		tc := OperationRelateng_RelateNGGCTest_new(jlit_4480)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestAdjPolygonsCoverPointOnEdge()
@@ -281,7 +289,7 @@ func TestOperationRelateng_RelateNGGCTest_testAdjPolygonsCoverPointOnEdge(t *tes
 }
 func TestOperationRelateng_RelateNGGCTest_testAdjPolygonsCoverPolygonWithEndpointInside(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationRelateng_RelateNGGCTest_new(jlit_4097)
+		tc := OperationRelateng_RelateNGGCTest_new(jlit_4481)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestAdjPolygonsCoverPolygonWithEndpointInside()
@@ -289,7 +297,7 @@ func TestOperationRelateng_RelateNGGCTest_testAdjPolygonsCoverPolygonWithEndpoin
 }
 func TestOperationRelateng_RelateNGGCTest_testAdjPolygonsOverlappedByPolygonWithHole(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationRelateng_RelateNGGCTest_new(jlit_4098)
+		tc := OperationRelateng_RelateNGGCTest_new(jlit_4482)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestAdjPolygonsOverlappedByPolygonWithHole()
@@ -297,7 +305,7 @@ func TestOperationRelateng_RelateNGGCTest_testAdjPolygonsOverlappedByPolygonWith
 }
 func TestOperationRelateng_RelateNGGCTest_testAdjacentPolygonsContainedInAdjacentPolygons(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationRelateng_RelateNGGCTest_new(jlit_4099)
+		tc := OperationRelateng_RelateNGGCTest_new(jlit_4483)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestAdjacentPolygonsContainedInAdjacentPolygons()
@@ -305,7 +313,7 @@ func TestOperationRelateng_RelateNGGCTest_testAdjacentPolygonsContainedInAdjacen
 }
 func TestOperationRelateng_RelateNGGCTest_testDimensionWithEmpty(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationRelateng_RelateNGGCTest_new(jlit_4100)
+		tc := OperationRelateng_RelateNGGCTest_new(jlit_4484)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestDimensionWithEmpty()
@@ -313,7 +321,7 @@ func TestOperationRelateng_RelateNGGCTest_testDimensionWithEmpty(t *testing.T) {
 }
 func TestOperationRelateng_RelateNGGCTest_testEmptyMultiPointElements(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationRelateng_RelateNGGCTest_new(jlit_4101)
+		tc := OperationRelateng_RelateNGGCTest_new(jlit_4485)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestEmptyMultiPointElements()
@@ -321,7 +329,7 @@ func TestOperationRelateng_RelateNGGCTest_testEmptyMultiPointElements(t *testing
 }
 func TestOperationRelateng_RelateNGGCTest_testGCMultiPolygonIntersectsPolygon(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationRelateng_RelateNGGCTest_new(jlit_4102)
+		tc := OperationRelateng_RelateNGGCTest_new(jlit_4486)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestGCMultiPolygonIntersectsPolygon()
@@ -329,7 +337,7 @@ func TestOperationRelateng_RelateNGGCTest_testGCMultiPolygonIntersectsPolygon(t 
 }
 func TestOperationRelateng_RelateNGGCTest_testGPL_A(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationRelateng_RelateNGGCTest_new(jlit_4103)
+		tc := OperationRelateng_RelateNGGCTest_new(jlit_4487)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestGPL_A()
@@ -337,7 +345,7 @@ func TestOperationRelateng_RelateNGGCTest_testGPL_A(t *testing.T) {
 }
 func TestOperationRelateng_RelateNGGCTest_testLineCoversOverlappingPolygonsBoundaries(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationRelateng_RelateNGGCTest_new(jlit_4104)
+		tc := OperationRelateng_RelateNGGCTest_new(jlit_4488)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestLineCoversOverlappingPolygonsBoundaries()
@@ -345,7 +353,7 @@ func TestOperationRelateng_RelateNGGCTest_testLineCoversOverlappingPolygonsBound
 }
 func TestOperationRelateng_RelateNGGCTest_testLineInOverlappingPolygonsBoundaries(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationRelateng_RelateNGGCTest_new(jlit_4105)
+		tc := OperationRelateng_RelateNGGCTest_new(jlit_4489)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestLineInOverlappingPolygonsBoundaries()
@@ -353,7 +361,7 @@ func TestOperationRelateng_RelateNGGCTest_testLineInOverlappingPolygonsBoundarie
 }
 func TestOperationRelateng_RelateNGGCTest_testLineInOverlappingPolygonsCrossingInteriorEdgeAtVertex(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationRelateng_RelateNGGCTest_new(jlit_4106)
+		tc := OperationRelateng_RelateNGGCTest_new(jlit_4490)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestLineInOverlappingPolygonsCrossingInteriorEdgeAtVertex()
@@ -361,7 +369,7 @@ func TestOperationRelateng_RelateNGGCTest_testLineInOverlappingPolygonsCrossingI
 }
 func TestOperationRelateng_RelateNGGCTest_testLineInOverlappingPolygonsCrossingInteriorEdgeProper(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationRelateng_RelateNGGCTest_new(jlit_4107)
+		tc := OperationRelateng_RelateNGGCTest_new(jlit_4491)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestLineInOverlappingPolygonsCrossingInteriorEdgeProper()
@@ -369,7 +377,7 @@ func TestOperationRelateng_RelateNGGCTest_testLineInOverlappingPolygonsCrossingI
 }
 func TestOperationRelateng_RelateNGGCTest_testLineInOverlappingPolygonsTouchingInteriorEdge(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationRelateng_RelateNGGCTest_new(jlit_4108)
+		tc := OperationRelateng_RelateNGGCTest_new(jlit_4492)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestLineInOverlappingPolygonsTouchingInteriorEdge()
@@ -377,7 +385,7 @@ func TestOperationRelateng_RelateNGGCTest_testLineInOverlappingPolygonsTouchingI
 }
 func TestOperationRelateng_RelateNGGCTest_testMP_GLP_GEOS1027(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationRelateng_RelateNGGCTest_new(jlit_4109)
+		tc := OperationRelateng_RelateNGGCTest_new(jlit_4493)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMP_GLP_GEOS1027()
@@ -385,7 +393,7 @@ func TestOperationRelateng_RelateNGGCTest_testMP_GLP_GEOS1027(t *testing.T) {
 }
 func TestOperationRelateng_RelateNGGCTest_testP_GPL(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationRelateng_RelateNGGCTest_new(jlit_4110)
+		tc := OperationRelateng_RelateNGGCTest_new(jlit_4494)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestP_GPL()
@@ -393,7 +401,7 @@ func TestOperationRelateng_RelateNGGCTest_testP_GPL(t *testing.T) {
 }
 func TestOperationRelateng_RelateNGGCTest_testPolygonContainingLineInBoundary(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationRelateng_RelateNGGCTest_new(jlit_4111)
+		tc := OperationRelateng_RelateNGGCTest_new(jlit_4495)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonContainingLineInBoundary()
@@ -401,7 +409,7 @@ func TestOperationRelateng_RelateNGGCTest_testPolygonContainingLineInBoundary(t 
 }
 func TestOperationRelateng_RelateNGGCTest_testPolygonContainingLineInBoundaryAndInterior(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationRelateng_RelateNGGCTest_new(jlit_4112)
+		tc := OperationRelateng_RelateNGGCTest_new(jlit_4496)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonContainingLineInBoundaryAndInterior()
@@ -409,7 +417,7 @@ func TestOperationRelateng_RelateNGGCTest_testPolygonContainingLineInBoundaryAnd
 }
 func TestOperationRelateng_RelateNGGCTest_testPolygonContainingPointsInBoundary(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationRelateng_RelateNGGCTest_new(jlit_4113)
+		tc := OperationRelateng_RelateNGGCTest_new(jlit_4497)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonContainingPointsInBoundary()
@@ -417,7 +425,7 @@ func TestOperationRelateng_RelateNGGCTest_testPolygonContainingPointsInBoundary(
 }
 func TestOperationRelateng_RelateNGGCTest_testPolygonContainsGCMultiPolygonElement(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationRelateng_RelateNGGCTest_new(jlit_4114)
+		tc := OperationRelateng_RelateNGGCTest_new(jlit_4498)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonContainsGCMultiPolygonElement()
@@ -425,7 +433,7 @@ func TestOperationRelateng_RelateNGGCTest_testPolygonContainsGCMultiPolygonEleme
 }
 func TestOperationRelateng_RelateNGGCTest_testPolygonInOverlappingPolygonsTouchingBoundaries(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationRelateng_RelateNGGCTest_new(jlit_4115)
+		tc := OperationRelateng_RelateNGGCTest_new(jlit_4499)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonInOverlappingPolygonsTouchingBoundaries()
@@ -433,7 +441,7 @@ func TestOperationRelateng_RelateNGGCTest_testPolygonInOverlappingPolygonsTouchi
 }
 func TestOperationRelateng_RelateNGGCTest_testPolygonOverlappingGCPolygon(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationRelateng_RelateNGGCTest_new(jlit_4116)
+		tc := OperationRelateng_RelateNGGCTest_new(jlit_4500)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonOverlappingGCPolygon()

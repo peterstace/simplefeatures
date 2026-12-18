@@ -10,10 +10,11 @@ import (
 
 // org.locationtech.jts.operation.relateng.RelateNG
 type OperationRelateng_RelateNG struct {
-	jhash_           int32
-	boundaryNodeRule Algorithm_BoundaryNodeRule
-	geomA            *OperationRelateng_RelateGeometry
-	edgeMutualInt    atomic.Pointer[Noding_MCIndexSegmentSetMutualIntersector]
+	jhash_                 int32
+	boundaryNodeRule       Algorithm_BoundaryNodeRule
+	geomA                  *OperationRelateng_RelateGeometry
+	edgesMutualIntersector atomic.Pointer[Noding_MCIndexSegmentSetMutualIntersector]
+	edgesAllIntersector    atomic.Pointer[OperationRelateng_EdgeSetIntersector]
 }
 
 func (this *OperationRelateng_RelateNG) JClass_OperationRelateng_RelateNG() *OperationRelateng_RelateNG {
@@ -98,9 +99,6 @@ func (this *OperationRelateng_RelateNG) Evaluate_Geometry_TopologyPredicate(b *G
 		return false
 	}
 	var geomB *OperationRelateng_RelateGeometry = OperationRelateng_RelateGeometry_new_Geometry_BoundaryNodeRule(b, this.boundaryNodeRule)
-	if this.geomA.IsEmpty() && geomB.IsEmpty() {
-		return this.finishValue_TopologyPredicate(predicate)
-	}
 	var dimA int32 = this.geomA.GetDimensionReal()
 	var dimB int32 = geomB.GetDimensionReal()
 	predicate.Init_int_int(dimA, dimB)
@@ -220,7 +218,8 @@ func (this *OperationRelateng_RelateNG) computeLineEnds_RelateGeometry_boolean_R
 	if !geom.HasDimension_int(int32(1)) {
 		return false
 	}
-	var hasExteriorIntersection bool = false
+	var hasInteriorExteriorIntersection bool = false
+	var hasBoundaryExteriorIntersection bool = false
 	var geomi java.Iterator = java.AnyTo[java.Iterator](java.Ref(Geom_GeometryCollectionIterator_new(geom.GetGeometry())))
 	for geomi.HasNext() {
 		var elem *Geom_Geometry = Geom_Geometry_fromAny(geomi.Next())
@@ -228,18 +227,32 @@ func (this *OperationRelateng_RelateNG) computeLineEnds_RelateGeometry_boolean_R
 			continue
 		}
 		if Geom_LineString_isKind((*Geom_Geometry)(unsafe.Pointer(elem))) {
-			if hasExteriorIntersection && elem.GetEnvelopeInternal().Disjoint_Envelope(geomTarget.GetEnvelope()) {
+			if (hasInteriorExteriorIntersection && hasBoundaryExteriorIntersection) && elem.GetEnvelopeInternal().Disjoint_Envelope(geomTarget.GetEnvelope()) {
 				continue
 			}
 			var line *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(elem)))
 			var e0 *Geom_Coordinate = line.GetCoordinateN_int(int32(0))
-			hasExteriorIntersection = java.BoolOr(hasExteriorIntersection, this.computeLineEnd_RelateGeometry_boolean_Coordinate_RelateGeometry_TopologyComputer(geom, isA, e0, geomTarget, topoComputer))
+			var loc0 int32 = this.computeLineEnd_RelateGeometry_boolean_Coordinate_RelateGeometry_TopologyComputer(geom, isA, e0, geomTarget, topoComputer)
+			if loc0 == int32(0) {
+				hasInteriorExteriorIntersection = true
+			} else {
+				if loc0 == int32(1) {
+					hasBoundaryExteriorIntersection = true
+				}
+			}
 			if topoComputer.IsResultKnown() {
 				return true
 			}
 			if !line.IsClosed() {
 				var e1 *Geom_Coordinate = line.GetCoordinateN_int((line.GetNumPoints_impl() - int32(1)))
-				hasExteriorIntersection = java.BoolOr(hasExteriorIntersection, this.computeLineEnd_RelateGeometry_boolean_Coordinate_RelateGeometry_TopologyComputer(geom, isA, e1, geomTarget, topoComputer))
+				var loc1 int32 = this.computeLineEnd_RelateGeometry_boolean_Coordinate_RelateGeometry_TopologyComputer(geom, isA, e1, geomTarget, topoComputer)
+				if loc1 == int32(0) {
+					hasInteriorExteriorIntersection = true
+				} else {
+					if loc1 == int32(1) {
+						hasBoundaryExteriorIntersection = true
+					}
+				}
 				if topoComputer.IsResultKnown() {
 					return true
 				}
@@ -248,18 +261,21 @@ func (this *OperationRelateng_RelateNG) computeLineEnds_RelateGeometry_boolean_R
 	}
 	return false
 }
-func (this *OperationRelateng_RelateNG) computeLineEnd_RelateGeometry_boolean_Coordinate_RelateGeometry_TopologyComputer(geom *OperationRelateng_RelateGeometry, isA bool, pt *Geom_Coordinate, geomTarget *OperationRelateng_RelateGeometry, topoComputer *OperationRelateng_TopologyComputer) bool {
+func (this *OperationRelateng_RelateNG) computeLineEnd_RelateGeometry_boolean_Coordinate_RelateGeometry_TopologyComputer(geom *OperationRelateng_RelateGeometry, isA bool, pt *Geom_Coordinate, geomTarget *OperationRelateng_RelateGeometry, topoComputer *OperationRelateng_TopologyComputer) int32 {
 	var locDimLineEnd int32 = geom.LocateLineEndWithDim_Coordinate(pt)
 	var dimLineEnd int32 = OperationRelateng_DimensionLocation_dimension_int_int(locDimLineEnd, topoComputer.GetDimension_boolean(isA))
 	if dimLineEnd != int32(1) {
-		return false
+		return int32(-1)
 	}
 	var locLineEnd int32 = OperationRelateng_DimensionLocation_location(locDimLineEnd)
 	var locDimTarget int32 = geomTarget.LocateWithDim_Coordinate(pt)
 	var locTarget int32 = OperationRelateng_DimensionLocation_location(locDimTarget)
 	var dimTarget int32 = OperationRelateng_DimensionLocation_dimension_int_int(locDimTarget, topoComputer.GetDimension_boolean((!isA)))
 	topoComputer.AddLineEndOnGeometry_boolean_int_int_int_Coordinate(isA, locLineEnd, locTarget, dimTarget, pt)
-	return (locTarget == int32(2))
+	if locTarget == int32(2) {
+		return locLineEnd
+	}
+	return int32(-1)
 }
 func (this *OperationRelateng_RelateNG) computeAreaVertex_RelateGeometry_boolean_RelateGeometry_TopologyComputer(geom *OperationRelateng_RelateGeometry, isA bool, geomTarget *OperationRelateng_RelateGeometry, topoComputer *OperationRelateng_TopologyComputer) bool {
 	if !geom.HasDimension_int(int32(2)) {
@@ -287,6 +303,10 @@ func (this *OperationRelateng_RelateNG) computeAreaVertex_RelateGeometry_boolean
 			{
 				var j int32 = int32(0)
 				for ; j < poly.GetNumInteriorRing(); j++ {
+					var hole *Geom_LinearRing = poly.GetInteriorRingN_int(j)
+					if hole.IsEmpty_impl() {
+						continue
+					}
 					hasExteriorIntersection = java.BoolOr(hasExteriorIntersection, this.computeAreaVertex_RelateGeometry_boolean_LinearRing_RelateGeometry_TopologyComputer(geom, isA, poly.GetInteriorRingN_int(j), geomTarget, topoComputer))
 					if topoComputer.IsResultKnown() {
 						return true
@@ -324,12 +344,7 @@ func (this *OperationRelateng_RelateNG) computeAtEdges_RelateGeometry_TopologyCo
 	topoComputer.EvaluateNodes()
 }
 func (this *OperationRelateng_RelateNG) computeEdgesAll_List_Envelope_EdgeSegmentIntersector(edgesB java.List, envInt *Geom_Envelope, intersector *OperationRelateng_EdgeSegmentIntersector) {
-	var edgesA java.List = this.geomA.ExtractSegmentStrings_boolean_Envelope(true, envInt)
-	var edgeInt *OperationRelateng_EdgeSetIntersector = OperationRelateng_EdgeSetIntersector_new(edgesA, edgesB, envInt)
-	edgeInt.Process_EdgeSegmentIntersector(intersector)
-}
-func (this *OperationRelateng_RelateNG) computeEdgesMutual_List_Envelope_EdgeSegmentIntersector(edgesB java.List, envInt *Geom_Envelope, intersector *OperationRelateng_EdgeSegmentIntersector) {
-	if this.edgeMutualInt.Load() == nil {
+	if this.edgesAllIntersector.Load() == nil {
 		var envExtract *Geom_Envelope = func() *Geom_Envelope {
 			if this.geomA.IsPrepared() {
 				return nil
@@ -337,7 +352,20 @@ func (this *OperationRelateng_RelateNG) computeEdgesMutual_List_Envelope_EdgeSeg
 			return envInt
 		}()
 		var edgesA java.List = this.geomA.ExtractSegmentStrings_boolean_Envelope(true, envExtract)
-		this.edgeMutualInt.Store(Noding_MCIndexSegmentSetMutualIntersector_new_Collection_Envelope(java.AnyTo[java.Collection](edgesA), envExtract))
+		this.edgesAllIntersector.Store(OperationRelateng_EdgeSetIntersector_new(edgesA))
 	}
-	this.edgeMutualInt.Load().Process_Collection_SegmentIntersector(java.AnyTo[java.Collection](edgesB), java.AnyTo[Noding_SegmentIntersector](java.Ref(intersector)))
+	this.edgesAllIntersector.Load().Process_List_Envelope_EdgeSegmentIntersector(edgesB, envInt, intersector)
+}
+func (this *OperationRelateng_RelateNG) computeEdgesMutual_List_Envelope_EdgeSegmentIntersector(edgesB java.List, envInt *Geom_Envelope, intersector *OperationRelateng_EdgeSegmentIntersector) {
+	if this.edgesMutualIntersector.Load() == nil {
+		var envExtract *Geom_Envelope = func() *Geom_Envelope {
+			if this.geomA.IsPrepared() {
+				return nil
+			}
+			return envInt
+		}()
+		var edgesA java.List = this.geomA.ExtractSegmentStrings_boolean_Envelope(true, envExtract)
+		this.edgesMutualIntersector.Store(Noding_MCIndexSegmentSetMutualIntersector_new_Collection_Envelope(java.AnyTo[java.Collection](edgesA), envExtract))
+	}
+	this.edgesMutualIntersector.Load().Process_Collection_SegmentIntersector(java.AnyTo[java.Collection](edgesB), java.AnyTo[Noding_SegmentIntersector](java.Ref(intersector)))
 }

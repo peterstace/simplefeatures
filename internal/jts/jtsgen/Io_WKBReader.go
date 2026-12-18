@@ -40,10 +40,12 @@ func Io_WKBReader_isInstance(o any) bool {
 	return ok
 }
 
-var Io_WKBReader_INVALID_GEOM_TYPE_MSG *java.String = jlit_173
-var Io_WKBReader_FIELD_NUMCOORDS *java.String = jlit_174
-var Io_WKBReader_FIELD_NUMRINGS *java.String = jlit_175
-var Io_WKBReader_FIELD_NUMELEMS *java.String = jlit_176
+var Io_WKBReader_MAX_DEPTH_PROPERTY_NAME *java.String = jlit_184
+var Io_WKBReader_MAX_DEPTH int32 = java.StaticInit(func() int32 { return (java.Integer_getInteger_String_int(jlit_184, int32(1000))).(int32) })
+var Io_WKBReader_INVALID_GEOM_TYPE_MSG *java.String = jlit_185
+var Io_WKBReader_FIELD_NUMCOORDS *java.String = jlit_186
+var Io_WKBReader_FIELD_NUMRINGS *java.String = jlit_187
+var Io_WKBReader_FIELD_NUMELEMS *java.String = jlit_188
 
 func Io_WKBReader_new() *Io_WKBReader {
 	this := &Io_WKBReader{}
@@ -78,7 +80,7 @@ func Io_WKBReader_hexToBytes(hex *java.String) []int8 {
 		for ; i < (hex.Length() / int32(2)); i++ {
 			var i2 int32 = (int32(2) * i)
 			if (i2 + int32(1)) > hex.Length() {
-				panic(java.Ref(java.IllegalArgumentException_new_String(jlit_177)))
+				panic(java.Ref(java.IllegalArgumentException_new_String(jlit_189)))
 			}
 			var nib1 int32 = Io_WKBReader_hexToInt(hex.CharAt_int(i2))
 			var nib0 int32 = Io_WKBReader_hexToInt(hex.CharAt_int((i2 + int32(1))))
@@ -91,7 +93,7 @@ func Io_WKBReader_hexToBytes(hex *java.String) []int8 {
 func Io_WKBReader_hexToInt(hex uint16) int32 {
 	var nib int32 = java.Character_digit_char_int(hex, int32(16))
 	if nib < int32(0) {
-		panic(java.Ref(java.IllegalArgumentException_new_String(java.Concat(jlit_178, java.StrOfChar(hex), jlit_179))))
+		panic(java.Ref(java.IllegalArgumentException_new_String(java.Concat(jlit_190, java.StrOfChar(hex), jlit_191))))
 	}
 	return nib
 }
@@ -108,7 +110,7 @@ func (this *Io_WKBReader) Read_byteArr(bytes []int8) *Geom_Geometry {
 		if java.IOException_isInstance(jex) {
 			var ex *java.IOException = java.IOException_fromAny(jex)
 			{
-				panic(java.Ref(java.RuntimeException_new_String(java.Concat(jlit_180, ex.GetMessage()))))
+				panic(java.Ref(java.RuntimeException_new_String(java.Concat(jlit_192, ex.GetMessage()))))
 			}
 			return 0, true
 		}
@@ -126,16 +128,19 @@ func (this *Io_WKBReader) Read_InStream(is Io_InStream) *Geom_Geometry {
 func (this *Io_WKBReader) read_InStream_int(is Io_InStream, maxCoordNum int32) *Geom_Geometry {
 	this.maxNumFieldValue = maxCoordNum
 	this.dis.SetInStream_InStream(is)
-	return this.readGeometry_int(int32(0))
+	return this.readGeometry_int_int(int32(0), int32(0))
 }
 func (this *Io_WKBReader) readNumField_String(fieldName *java.String) int32 {
 	var num int32 = this.dis.ReadInt()
 	if (num < int32(0)) || (num > this.maxNumFieldValue) {
-		panic(java.Ref(Io_ParseException_new_String(java.Concat(fieldName, jlit_181))))
+		panic(java.Ref(Io_ParseException_new_String(java.Concat(fieldName, jlit_193))))
 	}
 	return num
 }
-func (this *Io_WKBReader) readGeometry_int(SRID int32) *Geom_Geometry {
+func (this *Io_WKBReader) readGeometry_int_int(SRID int32, nestingDepth int32) *Geom_Geometry {
+	if nestingDepth > Io_WKBReader_MAX_DEPTH {
+		panic(java.Ref(Io_ParseException_new_String(java.Concat(jlit_194, java.StrOfInt(int32(Io_WKBReader_MAX_DEPTH))))))
+	}
 	var byteOrderWKB int8 = this.dis.ReadByte()
 	if int32(byteOrderWKB) == int32(1) {
 		this.dis.SetOrder_int(int32(2))
@@ -144,7 +149,7 @@ func (this *Io_WKBReader) readGeometry_int(SRID int32) *Geom_Geometry {
 			this.dis.SetOrder_int(int32(1))
 		} else {
 			if this.isStrict {
-				panic(java.Ref(Io_ParseException_new_String(java.Concat(jlit_182, java.StrOfInt(int32(byteOrderWKB))))))
+				panic(java.Ref(Io_ParseException_new_String(java.Concat(jlit_195, java.StrOfInt(int32(byteOrderWKB))))))
 			}
 		}
 	}
@@ -187,15 +192,15 @@ func (this *Io_WKBReader) readGeometry_int(SRID int32) *Geom_Geometry {
 		case int32(3):
 			geom = (*Geom_Geometry)(unsafe.Pointer(this.readPolygon_EnumSet(ordinateFlags)))
 		case int32(4):
-			geom = (*Geom_Geometry)(unsafe.Pointer(this.readMultiPoint_int(SRID)))
+			geom = (*Geom_Geometry)(unsafe.Pointer(this.readMultiPoint_int_int(SRID, nestingDepth)))
 		case int32(5):
-			geom = (*Geom_Geometry)(unsafe.Pointer(this.readMultiLineString_int(SRID)))
+			geom = (*Geom_Geometry)(unsafe.Pointer(this.readMultiLineString_int_int(SRID, nestingDepth)))
 		case int32(6):
-			geom = (*Geom_Geometry)(unsafe.Pointer(this.readMultiPolygon_int(SRID)))
+			geom = (*Geom_Geometry)(unsafe.Pointer(this.readMultiPolygon_int_int(SRID, nestingDepth)))
 		case int32(7):
-			geom = (*Geom_Geometry)(unsafe.Pointer(this.readGeometryCollection_int(SRID)))
+			geom = (*Geom_Geometry)(unsafe.Pointer(this.readGeometryCollection_int_int(SRID, nestingDepth)))
 		default:
-			panic(java.Ref(Io_ParseException_new_String(java.Concat(jlit_183, java.StrOfInt(int32(geometryType))))))
+			panic(java.Ref(Io_ParseException_new_String(java.Concat(jlit_196, java.StrOfInt(int32(geometryType))))))
 		}
 	}
 	this.setSRID_Geometry_int(geom, SRID)
@@ -215,17 +220,17 @@ func (this *Io_WKBReader) readPoint_EnumSet(ordinateFlags *java.EnumSet) *Geom_P
 	return this.factory.CreatePoint_CoordinateSequence(pts)
 }
 func (this *Io_WKBReader) readLineString_EnumSet(ordinateFlags *java.EnumSet) *Geom_LineString {
-	var size int32 = this.readNumField_String(jlit_174)
+	var size int32 = this.readNumField_String(jlit_186)
 	var pts Geom_CoordinateSequence = this.readCoordinateSequenceLineString_int_EnumSet(size, ordinateFlags)
 	return this.factory.CreateLineString_CoordinateSequence(pts)
 }
 func (this *Io_WKBReader) readLinearRing_EnumSet(ordinateFlags *java.EnumSet) *Geom_LinearRing {
-	var size int32 = this.readNumField_String(jlit_174)
+	var size int32 = this.readNumField_String(jlit_186)
 	var pts Geom_CoordinateSequence = this.readCoordinateSequenceRing_int_EnumSet(size, ordinateFlags)
 	return this.factory.CreateLinearRing_CoordinateSequence(pts)
 }
 func (this *Io_WKBReader) readPolygon_EnumSet(ordinateFlags *java.EnumSet) *Geom_Polygon {
-	var numRings int32 = this.readNumField_String(jlit_175)
+	var numRings int32 = this.readNumField_String(jlit_187)
 	var holes []*Geom_LinearRing = nil
 	if numRings > int32(1) {
 		holes = make([]*Geom_LinearRing, (numRings - int32(1)))
@@ -242,58 +247,58 @@ func (this *Io_WKBReader) readPolygon_EnumSet(ordinateFlags *java.EnumSet) *Geom
 	}
 	return this.factory.CreatePolygon_LinearRing_LinearRingArr(shell, holes)
 }
-func (this *Io_WKBReader) readMultiPoint_int(SRID int32) *Geom_MultiPoint {
-	var numGeom int32 = this.readNumField_String(jlit_176)
+func (this *Io_WKBReader) readMultiPoint_int_int(SRID int32, nestingDepth int32) *Geom_MultiPoint {
+	var numGeom int32 = this.readNumField_String(jlit_188)
 	var geoms []*Geom_Point = make([]*Geom_Point, numGeom)
 	{
 		var i int32 = int32(0)
 		for ; i < numGeom; i++ {
-			var g *Geom_Geometry = this.readGeometry_int(SRID)
+			var g *Geom_Geometry = this.readGeometry_int_int(SRID, (nestingDepth + int32(1)))
 			if !(Geom_Point_isKind((*Geom_Geometry)(unsafe.Pointer(g)))) {
-				panic(java.Ref(Io_ParseException_new_String(jlit_184)))
+				panic(java.Ref(Io_ParseException_new_String(jlit_197)))
 			}
 			geoms[i] = Geom_Point_downcast((*Geom_Geometry)(unsafe.Pointer(g)))
 		}
 	}
 	return this.factory.CreateMultiPoint_PointArr(geoms)
 }
-func (this *Io_WKBReader) readMultiLineString_int(SRID int32) *Geom_MultiLineString {
-	var numGeom int32 = this.readNumField_String(jlit_176)
+func (this *Io_WKBReader) readMultiLineString_int_int(SRID int32, nestingDepth int32) *Geom_MultiLineString {
+	var numGeom int32 = this.readNumField_String(jlit_188)
 	var geoms []*Geom_LineString = make([]*Geom_LineString, numGeom)
 	{
 		var i int32 = int32(0)
 		for ; i < numGeom; i++ {
-			var g *Geom_Geometry = this.readGeometry_int(SRID)
+			var g *Geom_Geometry = this.readGeometry_int_int(SRID, (nestingDepth + int32(1)))
 			if !(Geom_LineString_isKind((*Geom_Geometry)(unsafe.Pointer(g)))) {
-				panic(java.Ref(Io_ParseException_new_String(jlit_185)))
+				panic(java.Ref(Io_ParseException_new_String(jlit_198)))
 			}
 			geoms[i] = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(g)))
 		}
 	}
 	return this.factory.CreateMultiLineString_LineStringArr(geoms)
 }
-func (this *Io_WKBReader) readMultiPolygon_int(SRID int32) *Geom_MultiPolygon {
-	var numGeom int32 = this.readNumField_String(jlit_176)
+func (this *Io_WKBReader) readMultiPolygon_int_int(SRID int32, nestingDepth int32) *Geom_MultiPolygon {
+	var numGeom int32 = this.readNumField_String(jlit_188)
 	var geoms []*Geom_Polygon = make([]*Geom_Polygon, numGeom)
 	{
 		var i int32 = int32(0)
 		for ; i < numGeom; i++ {
-			var g *Geom_Geometry = this.readGeometry_int(SRID)
+			var g *Geom_Geometry = this.readGeometry_int_int(SRID, (nestingDepth + int32(1)))
 			if !(Geom_Polygon_isKind((*Geom_Geometry)(unsafe.Pointer(g)))) {
-				panic(java.Ref(Io_ParseException_new_String(jlit_186)))
+				panic(java.Ref(Io_ParseException_new_String(jlit_199)))
 			}
 			geoms[i] = Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(g)))
 		}
 	}
 	return this.factory.CreateMultiPolygon_PolygonArr(geoms)
 }
-func (this *Io_WKBReader) readGeometryCollection_int(SRID int32) *Geom_GeometryCollection {
-	var numGeom int32 = this.readNumField_String(jlit_176)
+func (this *Io_WKBReader) readGeometryCollection_int_int(SRID int32, nestingDepth int32) *Geom_GeometryCollection {
+	var numGeom int32 = this.readNumField_String(jlit_188)
 	var geoms []*Geom_Geometry = make([]*Geom_Geometry, numGeom)
 	{
 		var i int32 = int32(0)
 		for ; i < numGeom; i++ {
-			geoms[i] = this.readGeometry_int(SRID)
+			geoms[i] = this.readGeometry_int_int(SRID, (nestingDepth + int32(1)))
 		}
 	}
 	return this.factory.CreateGeometryCollection_GeometryArr(geoms)

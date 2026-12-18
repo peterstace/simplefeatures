@@ -37,9 +37,9 @@ func OperationRelateng_IntersectionMatrixPattern_isInstance(o any) bool {
 	return ok
 }
 
-var OperationRelateng_IntersectionMatrixPattern_ADJACENT *java.String = jlit_343
-var OperationRelateng_IntersectionMatrixPattern_CONTAINS_PROPERLY *java.String = jlit_103
-var OperationRelateng_IntersectionMatrixPattern_INTERIOR_INTERSECTS *java.String = jlit_344
+var OperationRelateng_IntersectionMatrixPattern_ADJACENT *java.String = jlit_39
+var OperationRelateng_IntersectionMatrixPattern_CONTAINS_PROPERLY *java.String = jlit_111
+var OperationRelateng_IntersectionMatrixPattern_INTERIOR_INTERSECTS *java.String = jlit_356
 
 func OperationRelateng_IntersectionMatrixPattern_new() *OperationRelateng_IntersectionMatrixPattern {
 	this := &OperationRelateng_IntersectionMatrixPattern{}

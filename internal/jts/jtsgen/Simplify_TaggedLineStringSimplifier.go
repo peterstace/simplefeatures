@@ -43,17 +43,17 @@ func Simplify_TaggedLineStringSimplifier_isInstance(o any) bool {
 	})
 	return ok
 }
-func Simplify_TaggedLineStringSimplifier_new(inputIndex *Simplify_LineSegmentIndex, outputIndex *Simplify_LineSegmentIndex, crossChecker *Simplify_ComponentJumpChecker) *Simplify_TaggedLineStringSimplifier {
+func Simplify_TaggedLineStringSimplifier_new(inputIndex *Simplify_LineSegmentIndex, outputIndex *Simplify_LineSegmentIndex, jumpChecker *Simplify_ComponentJumpChecker) *Simplify_TaggedLineStringSimplifier {
 	this := &Simplify_TaggedLineStringSimplifier{}
-	this.Simplify_TaggedLineStringSimplifier_init(inputIndex, outputIndex, crossChecker)
+	this.Simplify_TaggedLineStringSimplifier_init(inputIndex, outputIndex, jumpChecker)
 	return this
 }
-func (this *Simplify_TaggedLineStringSimplifier) Simplify_TaggedLineStringSimplifier_init(inputIndex *Simplify_LineSegmentIndex, outputIndex *Simplify_LineSegmentIndex, crossChecker *Simplify_ComponentJumpChecker) {
+func (this *Simplify_TaggedLineStringSimplifier) Simplify_TaggedLineStringSimplifier_init(inputIndex *Simplify_LineSegmentIndex, outputIndex *Simplify_LineSegmentIndex, jumpChecker *Simplify_ComponentJumpChecker) {
 	this.li = (*Algorithm_LineIntersector)(unsafe.Pointer(Algorithm_RobustLineIntersector_new()))
 
 	this.inputIndex = inputIndex
 	this.outputIndex = outputIndex
-	this.jumpChecker = crossChecker
+	this.jumpChecker = jumpChecker
 }
 func Simplify_TaggedLineStringSimplifier_isInLineSection(line *Simplify_TaggedLineString, excludeStart int32, excludeEnd int32, seg *Simplify_TaggedLineSegment) bool {
 	if unsafe.Pointer(seg.GetParent()) != unsafe.Pointer(line.GetParent()) {

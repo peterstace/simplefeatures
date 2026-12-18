@@ -41,13 +41,13 @@ func Geomgraph_DirectedEdgeStar_isInstance(o any) bool {
 	return ok
 }
 func Geomgraph_DirectedEdgeStar_isKind(p *Geomgraph_EdgeEndStar) bool {
-	return p != nil && p.jkind_ >= 95 && p.jkind_ <= 95
+	return p != nil && p.jkind_ >= 96 && p.jkind_ <= 96
 }
 func Geomgraph_DirectedEdgeStar_downcast(p *Geomgraph_EdgeEndStar) *Geomgraph_DirectedEdgeStar {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 95 || p.jkind_ > 95 {
+	if p.jkind_ < 96 || p.jkind_ > 96 {
 		panic(java.ClassCastError(Geomgraph_EdgeEndStar_toAny(p), "org.locationtech.jts.geomgraph.DirectedEdgeStar"))
 	}
 	return (*Geomgraph_DirectedEdgeStar)(unsafe.Pointer(p))
@@ -58,7 +58,7 @@ const Geomgraph_DirectedEdgeStar_LINKING_TO_OUTGOING int32 = int32(2)
 
 func Geomgraph_DirectedEdgeStar_new() *Geomgraph_DirectedEdgeStar {
 	this := &Geomgraph_DirectedEdgeStar{}
-	this.jkind_ = 95
+	this.jkind_ = 96
 	this.Geomgraph_DirectedEdgeStar_init()
 	return this
 }
@@ -128,7 +128,7 @@ func (this *Geomgraph_DirectedEdgeStar) GetRightmostEdge() *Geomgraph_DirectedEd
 			}
 		}
 	}
-	Util_Assert_shouldNeverReachHere_String(jlit_122)
+	Util_Assert_shouldNeverReachHere_String(jlit_130)
 	return nil
 }
 func (this *Geomgraph_DirectedEdgeStar) ComputeLabelling_GeometryGraphArr_impl(geom []*Geomgraph_GeometryGraph) {
@@ -225,9 +225,9 @@ func (this *Geomgraph_DirectedEdgeStar) LinkResultDirectedEdges() {
 	}
 	if state == int32(2) {
 		if firstOut == nil {
-			panic(java.Ref(Geom_TopologyException_new_String_Coordinate(jlit_123, this.GetCoordinate())))
+			panic(java.Ref(Geom_TopologyException_new_String_Coordinate(jlit_131, this.GetCoordinate())))
 		}
-		Util_Assert_isTrue_boolean_String(firstOut.IsInResult(), jlit_124)
+		Util_Assert_isTrue_boolean_String(firstOut.IsInResult(), jlit_132)
 		incoming.SetNext_DirectedEdge(firstOut)
 	}
 }
@@ -262,8 +262,8 @@ func (this *Geomgraph_DirectedEdgeStar) LinkMinimalDirectedEdges_EdgeRing(er *Ge
 		}
 	}
 	if state == int32(2) {
-		Util_Assert_isTrue_boolean_String((firstOut != nil), jlit_125)
-		Util_Assert_isTrue_boolean_String((unsafe.Pointer(firstOut.GetEdgeRing()) == unsafe.Pointer(er)), jlit_124)
+		Util_Assert_isTrue_boolean_String((firstOut != nil), jlit_133)
+		Util_Assert_isTrue_boolean_String((unsafe.Pointer(firstOut.GetEdgeRing()) == unsafe.Pointer(er)), jlit_132)
 		incoming.SetNextMin_DirectedEdge(firstOut)
 	}
 }
@@ -335,7 +335,7 @@ func (this *Geomgraph_DirectedEdgeStar) ComputeDepths_DirectedEdge(de *Geomgraph
 	var nextDepth int32 = this.computeDepths_int_int_int((edgeIndex + int32(1)), this.edgeList.Load().Size(), startDepth)
 	var lastDepth int32 = this.computeDepths_int_int_int(int32(0), edgeIndex, nextDepth)
 	if lastDepth != targetLastDepth {
-		panic(java.Ref(Geom_TopologyException_new_String(java.Concat(jlit_126, java.StrOfObject(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(de.GetCoordinate()))))))))
+		panic(java.Ref(Geom_TopologyException_new_String(java.Concat(jlit_134, java.StrOfObject(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(de.GetCoordinate()))))))))
 	}
 }
 func (this *Geomgraph_DirectedEdgeStar) computeDepths_int_int_int(startIndex int32, endIndex int32, startDepth int32) int32 {
@@ -351,15 +351,15 @@ func (this *Geomgraph_DirectedEdgeStar) computeDepths_int_int_int(startIndex int
 	return currDepth
 }
 func (this *Geomgraph_DirectedEdgeStar) Print_PrintStream_impl(out *java.PrintStream) {
-	out.Println_String(java.Concat(jlit_127, java.StrOfObject(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(this.GetCoordinate()))))))
+	out.Println_String(java.Concat(jlit_135, java.StrOfObject(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(this.GetCoordinate()))))))
 	{
 		var it java.Iterator = this.Iterator()
 		for it.HasNext() {
 			var de *Geomgraph_DirectedEdge = Geomgraph_DirectedEdge_fromAny(it.Next())
-			out.Print_String(jlit_128)
+			out.Print_String(jlit_136)
 			de.Print_PrintStream_impl(out)
 			out.Println()
-			out.Print_String(jlit_129)
+			out.Print_String(jlit_137)
 			de.GetSym().Print_PrintStream_impl(out)
 			out.Println()
 		}

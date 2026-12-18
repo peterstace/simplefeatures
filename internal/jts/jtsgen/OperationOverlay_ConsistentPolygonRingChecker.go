@@ -124,7 +124,7 @@ func (this *OperationOverlay_ConsistentPolygonRingChecker) testLinkResultDirecte
 	}
 	if state == int32(2) {
 		if firstOut == nil {
-			panic(java.Ref(Geom_TopologyException_new_String_Coordinate(jlit_123, deStar.GetCoordinate())))
+			panic(java.Ref(Geom_TopologyException_new_String_Coordinate(jlit_131, deStar.GetCoordinate())))
 		}
 	}
 }

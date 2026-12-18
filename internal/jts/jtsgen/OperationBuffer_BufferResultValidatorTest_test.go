@@ -48,7 +48,7 @@ func (this *OperationBuffer_BufferResultValidatorTest) OperationBuffer_BufferRes
 	this.TestCase.TestCase_init_String(name)
 }
 func (this *OperationBuffer_BufferResultValidatorTest) TestRandomLineString_envDistanceFailure() {
-	var wkt *java.String = jlit_2798
+	var wkt *java.String = jlit_3136
 	this.RunTest_String_double(wkt, float64(1.0))
 }
 func (this *OperationBuffer_BufferResultValidatorTest) RunTest_String_double(wkt *java.String, dist float64) {
@@ -63,7 +63,7 @@ func (this *OperationBuffer_BufferResultValidatorTest) RunTest_String_double(wkt
 }
 func TestOperationBuffer_BufferResultValidatorTest_testRandomLineString_envDistanceFailure(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_BufferResultValidatorTest_new(jlit_2799)
+		tc := OperationBuffer_BufferResultValidatorTest_new(jlit_3137)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestRandomLineString_envDistanceFailure()

@@ -51,71 +51,90 @@ func (this *Io_WKTReadWriteTest) Io_WKTReadWriteTest_init(name *java.String) {
 	this.writer.SetOutputOrdinates_EnumSet(Io_Ordinate_createXY())
 }
 func (this *Io_WKTReadWriteTest) TestReadNaN() {
-	var pt *java.String = jlit_568
+	this.checkReadWrite_String(jlit_2479)
+	var pt *java.String = jlit_582
 	_ = pt
-	junit.TestCase_assertEquals_String_String(jlit_568, this.writer.Write_Geometry(this.reader.Read_String(jlit_2185)))
-	junit.TestCase_assertEquals_String_String(jlit_568, this.writer.Write_Geometry(this.reader.Read_String(jlit_2186)))
-	junit.TestCase_assertEquals_String_String(jlit_568, this.writer.Write_Geometry(this.reader.Read_String(jlit_2187)))
+	junit.TestCase_assertEquals_String_String(jlit_582, this.readWrite_String(jlit_2480))
+	junit.TestCase_assertEquals_String_String(jlit_582, this.readWrite_String(jlit_2481))
+	junit.TestCase_assertEquals_String_String(jlit_582, this.readWrite_String(jlit_2482))
+}
+func (this *Io_WKTReadWriteTest) TestReadInf() {
+	this.checkReadWrite_String(jlit_2483)
 }
 func (this *Io_WKTReadWriteTest) TestReadPoint() {
-	junit.TestCase_assertEquals_String_String(jlit_568, this.writer.Write_Geometry(this.reader.Read_String(jlit_568)))
-	junit.TestCase_assertEquals_String_String(jlit_566, this.writer.Write_Geometry(this.reader.Read_String(jlit_566)))
+	this.checkReadWrite_String(jlit_582)
+	this.checkReadWrite_String(jlit_580)
 }
 func (this *Io_WKTReadWriteTest) TestReadLineString() {
-	junit.TestCase_assertEquals_String_String(jlit_2188, this.writer.Write_Geometry(this.reader.Read_String(jlit_2188)))
-	junit.TestCase_assertEquals_String_String(jlit_1038, this.writer.Write_Geometry(this.reader.Read_String(jlit_1038)))
+	this.checkReadWrite_String(jlit_2484)
+	this.checkReadWrite_String(jlit_896)
 }
 func (this *Io_WKTReadWriteTest) TestReadLinearRing() {
-	java.Try(func() int {
+	this.checkReadWrite_String(jlit_2485)
+	this.checkReadWrite_String(jlit_1714)
+}
+func (this *Io_WKTReadWriteTest) TestReadPolygon() {
+	this.checkReadWrite_String(jlit_2486)
+	this.checkReadWrite_String(jlit_548)
+}
+func (this *Io_WKTReadWriteTest) TestReadMultiPoint() {
+	this.checkReadWrite_String(jlit_583)
+	this.checkReadWrite_String(jlit_581)
+	this.checkReadWrite_String(jlit_2111)
+}
+func (this *Io_WKTReadWriteTest) TestReadMultiLineString() {
+	this.checkReadWrite_String(jlit_2487)
+	this.checkReadWrite_String(jlit_1706)
+	this.checkReadWrite_String(jlit_2131)
+}
+func (this *Io_WKTReadWriteTest) TestReadMultiPolygon() {
+	this.checkReadWrite_String(jlit_1886)
+	this.checkReadWrite_String(jlit_1052)
+	this.checkReadWrite_String(jlit_2149)
+}
+func (this *Io_WKTReadWriteTest) TestReadGeometryCollection() {
+	this.checkReadWrite_String(jlit_1668)
+	this.checkReadWrite_String(jlit_2488)
+	this.checkReadWrite_String(jlit_2489)
+	this.checkReadWrite_String(jlit_1412)
+}
+func (this *Io_WKTReadWriteTest) TestReadGeometryCollectionEmptyWithElements() {
+	this.checkReadWrite_String(jlit_2490)
+	this.checkReadWrite_String(jlit_2491)
+}
+func (this *Io_WKTReadWriteTest) checkReadWrite_String(wkt *java.String) {
+	var wktResult *java.String = this.readWrite_String(wkt)
+	junit.TestCase_assertEquals_String_String(wkt, wktResult)
+}
+func (this *Io_WKTReadWriteTest) readWrite_String(wkt *java.String) *java.String {
+	var jret *java.String
+	_ = jret
+	var wktResult *java.String = nil
+	if jf := java.Try(func() int {
 		{
-			this.reader.Read_String(jlit_2189)
+			jret = this.writer.Write_Geometry(this.reader.Read_String(wkt))
+			return 1
 		}
 		return 0
 	}, func(jex any) (int, bool) {
-		if java.IllegalArgumentException_isInstance(jex) {
-			var e *java.IllegalArgumentException = java.IllegalArgumentException_fromAny(jex)
+		if Io_ParseException_isInstance(jex) {
+			var ex *Io_ParseException = Io_ParseException_fromAny(jex)
 			{
-				junit.TestCase_assertTrue_boolean(e.GetMessage().Contains_CharSequence(java.Ref(jlit_2190)))
+				junit.TestCase_fail_String(ex.GetMessage())
 			}
 			return 0, true
 		}
 		return 0, false
-	}, nil)
-	junit.TestCase_assertEquals_String_String(jlit_2191, this.writer.Write_Geometry(this.reader.Read_String(jlit_2191)))
-	junit.TestCase_assertEquals_String_String(jlit_1460, this.writer.Write_Geometry(this.reader.Read_String(jlit_1460)))
-}
-func (this *Io_WKTReadWriteTest) TestReadPolygon() {
-	junit.TestCase_assertEquals_String_String(jlit_2192, this.writer.Write_Geometry(this.reader.Read_String(jlit_2192)))
-	junit.TestCase_assertEquals_String_String(jlit_534, this.writer.Write_Geometry(this.reader.Read_String(jlit_534)))
-}
-func (this *Io_WKTReadWriteTest) TestReadMultiPoint() {
-	junit.TestCase_assertEquals_String_String(jlit_569, this.writer.Write_Geometry(this.reader.Read_String(jlit_569)))
-	junit.TestCase_assertEquals_String_String(jlit_567, this.writer.Write_Geometry(this.reader.Read_String(jlit_567)))
-	junit.TestCase_assertEquals_String_String(jlit_1830, this.writer.Write_Geometry(this.reader.Read_String(jlit_1830)))
-}
-func (this *Io_WKTReadWriteTest) TestReadMultiLineString() {
-	junit.TestCase_assertEquals_String_String(jlit_2193, this.writer.Write_Geometry(this.reader.Read_String(jlit_2193)))
-	junit.TestCase_assertEquals_String_String(jlit_1461, this.writer.Write_Geometry(this.reader.Read_String(jlit_1461)))
-	junit.TestCase_assertEquals_String_String(jlit_1850, this.writer.Write_Geometry(this.reader.Read_String(jlit_1850)))
-}
-func (this *Io_WKTReadWriteTest) TestReadMultiPolygon() {
-	junit.TestCase_assertEquals_String_String(jlit_1607, this.writer.Write_Geometry(this.reader.Read_String(jlit_1607)))
-	junit.TestCase_assertEquals_String_String(jlit_886, this.writer.Write_Geometry(this.reader.Read_String(jlit_886)))
-	junit.TestCase_assertEquals_String_String(jlit_1868, this.writer.Write_Geometry(this.reader.Read_String(jlit_1868)))
-}
-func (this *Io_WKTReadWriteTest) TestReadGeometryCollection() {
-	junit.TestCase_assertEquals_String_String(jlit_1417, this.writer.Write_Geometry(this.reader.Read_String(jlit_1417)))
-	junit.TestCase_assertEquals_String_String(jlit_2194, this.writer.Write_Geometry(this.reader.Read_String(jlit_2194)))
-	junit.TestCase_assertEquals_String_String(jlit_2195, this.writer.Write_Geometry(this.reader.Read_String(jlit_2195)))
-	junit.TestCase_assertEquals_String_String(jlit_1187, this.writer.Write_Geometry(this.reader.Read_String(jlit_1187)))
-}
-func (this *Io_WKTReadWriteTest) TestReadGeometryCollectionEmptyWithElements() {
-	junit.TestCase_assertEquals_String_String(jlit_2196, this.writer.Write_Geometry(this.reader.Read_String(jlit_2197)))
-	junit.TestCase_assertEquals_String_String(jlit_2198, this.writer.Write_Geometry(this.reader.Read_String(jlit_2199)))
+	}, nil); jf != 0 {
+		if jf == 1 {
+			return jret
+		}
+	}
+	return wktResult
 }
 func TestIo_WKTReadWriteTest_testReadGeometryCollection(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKTReadWriteTest_new(jlit_2200)
+		tc := Io_WKTReadWriteTest_new(jlit_2492)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestReadGeometryCollection()
@@ -123,15 +142,23 @@ func TestIo_WKTReadWriteTest_testReadGeometryCollection(t *testing.T) {
 }
 func TestIo_WKTReadWriteTest_testReadGeometryCollectionEmptyWithElements(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKTReadWriteTest_new(jlit_2201)
+		tc := Io_WKTReadWriteTest_new(jlit_2493)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestReadGeometryCollectionEmptyWithElements()
 	})
 }
+func TestIo_WKTReadWriteTest_testReadInf(t *testing.T) {
+	junit.Run(t, func() {
+		tc := Io_WKTReadWriteTest_new(jlit_2494)
+		tc.SetUp()
+		defer tc.TearDown()
+		tc.TestReadInf()
+	})
+}
 func TestIo_WKTReadWriteTest_testReadLineString(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKTReadWriteTest_new(jlit_2202)
+		tc := Io_WKTReadWriteTest_new(jlit_2495)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestReadLineString()
@@ -139,7 +166,7 @@ func TestIo_WKTReadWriteTest_testReadLineString(t *testing.T) {
 }
 func TestIo_WKTReadWriteTest_testReadLinearRing(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKTReadWriteTest_new(jlit_2203)
+		tc := Io_WKTReadWriteTest_new(jlit_2496)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestReadLinearRing()
@@ -147,7 +174,7 @@ func TestIo_WKTReadWriteTest_testReadLinearRing(t *testing.T) {
 }
 func TestIo_WKTReadWriteTest_testReadMultiLineString(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKTReadWriteTest_new(jlit_2204)
+		tc := Io_WKTReadWriteTest_new(jlit_2497)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestReadMultiLineString()
@@ -155,7 +182,7 @@ func TestIo_WKTReadWriteTest_testReadMultiLineString(t *testing.T) {
 }
 func TestIo_WKTReadWriteTest_testReadMultiPoint(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKTReadWriteTest_new(jlit_2205)
+		tc := Io_WKTReadWriteTest_new(jlit_2498)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestReadMultiPoint()
@@ -163,7 +190,7 @@ func TestIo_WKTReadWriteTest_testReadMultiPoint(t *testing.T) {
 }
 func TestIo_WKTReadWriteTest_testReadMultiPolygon(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKTReadWriteTest_new(jlit_2206)
+		tc := Io_WKTReadWriteTest_new(jlit_2499)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestReadMultiPolygon()
@@ -171,7 +198,7 @@ func TestIo_WKTReadWriteTest_testReadMultiPolygon(t *testing.T) {
 }
 func TestIo_WKTReadWriteTest_testReadNaN(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKTReadWriteTest_new(jlit_2207)
+		tc := Io_WKTReadWriteTest_new(jlit_2500)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestReadNaN()
@@ -179,7 +206,7 @@ func TestIo_WKTReadWriteTest_testReadNaN(t *testing.T) {
 }
 func TestIo_WKTReadWriteTest_testReadPoint(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKTReadWriteTest_new(jlit_2208)
+		tc := Io_WKTReadWriteTest_new(jlit_2501)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestReadPoint()
@@ -187,7 +214,7 @@ func TestIo_WKTReadWriteTest_testReadPoint(t *testing.T) {
 }
 func TestIo_WKTReadWriteTest_testReadPolygon(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKTReadWriteTest_new(jlit_2209)
+		tc := Io_WKTReadWriteTest_new(jlit_2502)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestReadPolygon()

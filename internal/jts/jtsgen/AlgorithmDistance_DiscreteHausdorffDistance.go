@@ -61,9 +61,40 @@ func AlgorithmDistance_DiscreteHausdorffDistance_distance_Geometry_Geometry_doub
 	dist.SetDensifyFraction_double(densifyFrac)
 	return dist.Distance()
 }
+func AlgorithmDistance_DiscreteHausdorffDistance_distanceLine_Geometry_Geometry(g0 *Geom_Geometry, g1 *Geom_Geometry) *Geom_LineString {
+	var dist *AlgorithmDistance_DiscreteHausdorffDistance = AlgorithmDistance_DiscreteHausdorffDistance_new(g0, g1)
+	dist.Distance()
+	return g0.GetFactory().CreateLineString_CoordinateArr(dist.GetCoordinates())
+}
+func AlgorithmDistance_DiscreteHausdorffDistance_distanceLine_Geometry_Geometry_double(g0 *Geom_Geometry, g1 *Geom_Geometry, densifyFrac float64) *Geom_LineString {
+	var dist *AlgorithmDistance_DiscreteHausdorffDistance = AlgorithmDistance_DiscreteHausdorffDistance_new(g0, g1)
+	dist.SetDensifyFraction_double(densifyFrac)
+	dist.Distance()
+	return g0.GetFactory().CreateLineString_CoordinateArr(dist.GetCoordinates())
+}
+func AlgorithmDistance_DiscreteHausdorffDistance_orientedDistance_Geometry_Geometry(g0 *Geom_Geometry, g1 *Geom_Geometry) float64 {
+	var dist *AlgorithmDistance_DiscreteHausdorffDistance = AlgorithmDistance_DiscreteHausdorffDistance_new(g0, g1)
+	return dist.OrientedDistance()
+}
+func AlgorithmDistance_DiscreteHausdorffDistance_orientedDistance_Geometry_Geometry_double(g0 *Geom_Geometry, g1 *Geom_Geometry, densifyFrac float64) float64 {
+	var dist *AlgorithmDistance_DiscreteHausdorffDistance = AlgorithmDistance_DiscreteHausdorffDistance_new(g0, g1)
+	dist.SetDensifyFraction_double(densifyFrac)
+	return dist.OrientedDistance()
+}
+func AlgorithmDistance_DiscreteHausdorffDistance_orientedDistanceLine_Geometry_Geometry(g0 *Geom_Geometry, g1 *Geom_Geometry) *Geom_LineString {
+	var dist *AlgorithmDistance_DiscreteHausdorffDistance = AlgorithmDistance_DiscreteHausdorffDistance_new(g0, g1)
+	dist.OrientedDistance()
+	return g0.GetFactory().CreateLineString_CoordinateArr(dist.GetCoordinates())
+}
+func AlgorithmDistance_DiscreteHausdorffDistance_orientedDistanceLine_Geometry_Geometry_double(g0 *Geom_Geometry, g1 *Geom_Geometry, densifyFrac float64) *Geom_LineString {
+	var dist *AlgorithmDistance_DiscreteHausdorffDistance = AlgorithmDistance_DiscreteHausdorffDistance_new(g0, g1)
+	dist.SetDensifyFraction_double(densifyFrac)
+	dist.OrientedDistance()
+	return g0.GetFactory().CreateLineString_CoordinateArr(dist.GetCoordinates())
+}
 func (this *AlgorithmDistance_DiscreteHausdorffDistance) SetDensifyFraction_double(densifyFrac float64) {
 	if (densifyFrac > float64(1.0)) || (densifyFrac <= float64(0.0)) {
-		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_28)))
+		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_32)))
 	}
 	this.densifyFrac = densifyFrac
 }

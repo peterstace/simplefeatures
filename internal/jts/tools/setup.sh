@@ -1,12 +1,14 @@
 #!/usr/bin/env bash
 #
-# Populates tools/.cache with JTS sources at the ported release, the JUnit jars
+# Populates tools/.cache with JTS sources at the ported commit, the JUnit jars
 # needed to type-check the JTS tests, and compiled JTS core classes for the
 # oracle.
 
 set -euo pipefail
 
-JTS_VERSION=1.20.0
+# The ported commit, from the master branch of
+# https://github.com/locationtech/jts.
+JTS_COMMIT=2bedbab61d007fbeb0d61696fdc8cf50bf05edeb
 JUNIT_VERSION=4.13.1
 JUNIT_SHA1=cdd00374f1fee76b11e2a9d127405aa3f6be5b6a
 HAMCREST_VERSION=1.3
@@ -25,13 +27,17 @@ fetch_jar() {
 	fi
 }
 
-src="$cache/jts-$JTS_VERSION"
-if [[ ! -d "$src" ]]; then
+# Everything built from JTS is discarded when the cache holds another commit.
+src="$cache/jts"
+classes="$cache/jts-classes"
+if [[ "$(cat "$cache/jts-commit" 2>/dev/null)" != "$JTS_COMMIT" ]]; then
+	rm -rf "$src" "$classes" "$cache/oracle-classes" "$cache/jts-commit"
 	tmp="$(mktemp -d)"
-	curl -fsSL "https://github.com/locationtech/jts/archive/refs/tags/$JTS_VERSION.tar.gz" |
+	curl -fsSL "https://github.com/locationtech/jts/archive/$JTS_COMMIT.tar.gz" |
 		tar -xz -C "$tmp"
-	mv "$tmp/jts-$JTS_VERSION" "$src"
+	mv "$tmp/jts-$JTS_COMMIT" "$src"
 	rmdir "$tmp"
+	echo "$JTS_COMMIT" >"$cache/jts-commit"
 fi
 
 fetch_jar "https://repo1.maven.org/maven2/junit/junit/$JUNIT_VERSION/junit-$JUNIT_VERSION.jar" \
@@ -39,7 +45,6 @@ fetch_jar "https://repo1.maven.org/maven2/junit/junit/$JUNIT_VERSION/junit-$JUNI
 fetch_jar "https://repo1.maven.org/maven2/org/hamcrest/hamcrest-core/$HAMCREST_VERSION/hamcrest-core-$HAMCREST_VERSION.jar" \
 	"$HAMCREST_SHA1" "$cache/hamcrest-core.jar"
 
-classes="$cache/jts-classes"
 if [[ ! -d "$classes" ]]; then
 	find "$src/modules/core/src/main/java" -name '*.java' >"$cache/jts-sources.txt"
 	javac --release 8 -nowarn -encoding UTF-8 -d "$classes.tmp" @"$cache/jts-sources.txt" 2>&1 |

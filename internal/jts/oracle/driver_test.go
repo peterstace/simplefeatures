@@ -11,8 +11,8 @@ import (
 	"testing"
 )
 
-// driver is the JVM side of the oracle: tools/oracle/Driver.java running
-// JTS 1.20.0.
+// driver is the JVM side of the oracle: tools/oracle/Driver.java running the
+// JTS commit that tools/setup.sh fetches.
 type driver struct {
 	cmd *exec.Cmd
 	in  io.WriteCloser
@@ -23,8 +23,8 @@ type driver struct {
 const cacheDir = "../tools/.cache"
 
 // startDriver compiles (if needed) and starts the Java driver. It runs
-// tools/setup.sh first if the JTS cache is missing, and fails the test if Java
-// (JDK 21) is not installed.
+// tools/setup.sh first, which fetches and compiles JTS unless the cache already
+// holds the ported commit, and fails the test if Java (JDK 21) is not installed.
 func startDriver(t *testing.T) *driver {
 	t.Helper()
 	for _, tool := range []string{"java", "javac"} {
@@ -32,12 +32,10 @@ func startDriver(t *testing.T) *driver {
 			t.Fatalf("%s not found: the oracle tests need JDK 21", tool)
 		}
 	}
-	jtsClasses := filepath.Join(cacheDir, "jts-classes")
-	if _, err := os.Stat(jtsClasses); err != nil {
-		if out, err := exec.Command("../tools/setup.sh").CombinedOutput(); err != nil {
-			t.Fatalf("running setup.sh: %v\n%s", err, out)
-		}
+	if out, err := exec.Command("../tools/setup.sh").CombinedOutput(); err != nil {
+		t.Fatalf("running setup.sh: %v\n%s", err, out)
 	}
+	jtsClasses := filepath.Join(cacheDir, "jts-classes")
 	classes := filepath.Join(cacheDir, "oracle-classes")
 	src := "../tools/oracle/Driver.java"
 	if stale(filepath.Join(classes, "Driver.class"), src) {

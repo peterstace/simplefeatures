@@ -40,20 +40,20 @@ func Algorithm_PointLocationOn4DLineTest_isInstance(o any) bool {
 	return ok
 }
 func Algorithm_PointLocationOn4DLineTest_isKind(p *Testjts_GeometryTestCase) bool {
-	return p != nil && p.jkind_ >= 205 && p.jkind_ <= 205
+	return p != nil && p.jkind_ >= 213 && p.jkind_ <= 213
 }
 func Algorithm_PointLocationOn4DLineTest_downcast(p *Testjts_GeometryTestCase) *Algorithm_PointLocationOn4DLineTest {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 205 || p.jkind_ > 205 {
+	if p.jkind_ < 213 || p.jkind_ > 213 {
 		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.algorithm.PointLocationOn4DLineTest"))
 	}
 	return (*Algorithm_PointLocationOn4DLineTest)(unsafe.Pointer(p))
 }
 func Algorithm_PointLocationOn4DLineTest_new(name *java.String) *Algorithm_PointLocationOn4DLineTest {
 	this := &Algorithm_PointLocationOn4DLineTest{}
-	this.jkind_ = 205
+	this.jkind_ = 213
 	this.JSetSelf(this)
 	this.Algorithm_PointLocationOn4DLineTest_init(name)
 	return this
@@ -62,14 +62,14 @@ func (this *Algorithm_PointLocationOn4DLineTest) Algorithm_PointLocationOn4DLine
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *Algorithm_PointLocationOn4DLineTest) TestOnVertex() {
-	this.CheckOnLine_double_double_String_boolean(float64(int32(20)), float64(int32(20)), jlit_664, true)
+	this.CheckOnLine_double_double_String_boolean(float64(int32(20)), float64(int32(20)), jlit_699, true)
 }
 func (this *Algorithm_PointLocationOn4DLineTest) TestOnSegment() {
-	this.CheckOnLine_double_double_String_boolean(float64(int32(10)), float64(int32(10)), jlit_665, true)
-	this.CheckOnLine_double_double_String_boolean(float64(int32(10)), float64(int32(30)), jlit_665, true)
+	this.CheckOnLine_double_double_String_boolean(float64(int32(10)), float64(int32(10)), jlit_700, true)
+	this.CheckOnLine_double_double_String_boolean(float64(int32(10)), float64(int32(30)), jlit_700, true)
 }
 func (this *Algorithm_PointLocationOn4DLineTest) TestNotOnLine() {
-	this.CheckOnLine_double_double_String_boolean(float64(int32(0)), float64(int32(100)), jlit_666, false)
+	this.CheckOnLine_double_double_String_boolean(float64(int32(0)), float64(int32(100)), jlit_701, false)
 }
 func (this *Algorithm_PointLocationOn4DLineTest) CheckOnLine_double_double_String_boolean(x float64, y float64, wktLine *java.String, expected bool) {
 	var line *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.Read_String(wktLine))))
@@ -78,7 +78,7 @@ func (this *Algorithm_PointLocationOn4DLineTest) CheckOnLine_double_double_Strin
 }
 func TestAlgorithm_PointLocationOn4DLineTest_testNotOnLine(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_PointLocationOn4DLineTest_new(jlit_667)
+		tc := Algorithm_PointLocationOn4DLineTest_new(jlit_702)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestNotOnLine()
@@ -86,7 +86,7 @@ func TestAlgorithm_PointLocationOn4DLineTest_testNotOnLine(t *testing.T) {
 }
 func TestAlgorithm_PointLocationOn4DLineTest_testOnSegment(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_PointLocationOn4DLineTest_new(jlit_668)
+		tc := Algorithm_PointLocationOn4DLineTest_new(jlit_703)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestOnSegment()
@@ -94,7 +94,7 @@ func TestAlgorithm_PointLocationOn4DLineTest_testOnSegment(t *testing.T) {
 }
 func TestAlgorithm_PointLocationOn4DLineTest_testOnVertex(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_PointLocationOn4DLineTest_new(jlit_669)
+		tc := Algorithm_PointLocationOn4DLineTest_new(jlit_704)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestOnVertex()

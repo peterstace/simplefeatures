@@ -90,7 +90,7 @@ func (this *GeomUtil_GeometryEditor) editInternal_Geometry_GeometryEditorOperati
 	if Geom_LineString_isKind((*Geom_Geometry)(unsafe.Pointer(geometry))) {
 		return operation.Edit_Geometry_GeometryFactory(geometry, this.factory.Load())
 	}
-	Util_Assert_shouldNeverReachHere_String(java.Concat(jlit_114, java.ObjectImpl_GetClass(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(geometry)))).GetName()))
+	Util_Assert_shouldNeverReachHere_String(java.Concat(jlit_122, java.ObjectImpl_GetClass(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(geometry)))).GetName()))
 	return nil
 }
 func (this *GeomUtil_GeometryEditor) editPolygon_Polygon_GeometryEditorOperation(polygon *Geom_Polygon, operation GeomUtil_GeometryEditor_GeometryEditorOperation) *Geom_Polygon {
@@ -99,6 +99,9 @@ func (this *GeomUtil_GeometryEditor) editPolygon_Polygon_GeometryEditorOperation
 		newPolygon = this.factory.Load().CreatePolygon()
 	}
 	if newPolygon.IsEmpty_impl() {
+		if unsafe.Pointer(newPolygon) == unsafe.Pointer(polygon) {
+			newPolygon = this.factory.Load().CreatePolygon()
+		}
 		return newPolygon
 	}
 	var shell *Geom_LinearRing = Geom_LinearRing_downcast((*Geom_Geometry)(unsafe.Pointer(this.Edit_Geometry_GeometryEditorOperation((*Geom_Geometry)(unsafe.Pointer(newPolygon.GetExteriorRing())), operation))))
@@ -312,13 +315,13 @@ func GeomUtil_GeometryEditor_CoordinateSequenceOperation_isInstance(o any) bool 
 	return ok
 }
 func GeomUtil_GeometryEditor_CoordinateSequenceOperation_isKind(p *GeomUtil_GeometryEditor_CoordinateSequenceOperation) bool {
-	return p != nil && p.jkind_ >= 45 && p.jkind_ <= 46
+	return p != nil && p.jkind_ >= 45 && p.jkind_ <= 47
 }
 func GeomUtil_GeometryEditor_CoordinateSequenceOperation_downcast(p *GeomUtil_GeometryEditor_CoordinateSequenceOperation) *GeomUtil_GeometryEditor_CoordinateSequenceOperation {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 45 || p.jkind_ > 46 {
+	if p.jkind_ < 45 || p.jkind_ > 47 {
 		panic(java.ClassCastError(GeomUtil_GeometryEditor_CoordinateSequenceOperation_toAny(p), "org.locationtech.jts.geom.util.GeometryEditor$CoordinateSequenceOperation"))
 	}
 	return (*GeomUtil_GeometryEditor_CoordinateSequenceOperation)(unsafe.Pointer(p))
@@ -332,6 +335,8 @@ func GeomUtil_GeometryEditor_CoordinateSequenceOperation_toAny(p *GeomUtil_Geome
 	}
 	switch p.jkind_ {
 	case 46:
+		return (*GeomUtil_GeometryEditorTest_CoordSeqCloneOp)(unsafe.Pointer(p))
+	case 47:
 		return (*Geom_GeometryFactory_CoordSeqCloneOp)(unsafe.Pointer(p))
 	}
 	panic("jts: bad kind")
@@ -354,6 +359,8 @@ func (this *GeomUtil_GeometryEditor_CoordinateSequenceOperation) Edit_Geometry_G
 func (this *GeomUtil_GeometryEditor_CoordinateSequenceOperation) Edit_CoordinateSequence_Geometry(a0 Geom_CoordinateSequence, a1 *Geom_Geometry) Geom_CoordinateSequence {
 	switch this.jkind_ {
 	case 46:
+		return (*GeomUtil_GeometryEditorTest_CoordSeqCloneOp)(unsafe.Pointer(this)).Edit_CoordinateSequence_Geometry_impl(a0, a1)
+	case 47:
 		return (*Geom_GeometryFactory_CoordSeqCloneOp)(unsafe.Pointer(this)).Edit_CoordinateSequence_Geometry_impl(a0, a1)
 	}
 	panic(java.AbstractMethodError("org.locationtech.jts.geom.util.GeometryEditor$CoordinateSequenceOperation.Edit_CoordinateSequence_Geometry"))

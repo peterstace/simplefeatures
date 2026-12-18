@@ -39,20 +39,20 @@ func OperationRelate_EdgeEndBundleStar_isInstance(o any) bool {
 	return ok
 }
 func OperationRelate_EdgeEndBundleStar_isKind(p *Geomgraph_EdgeEndStar) bool {
-	return p != nil && p.jkind_ >= 96 && p.jkind_ <= 96
+	return p != nil && p.jkind_ >= 97 && p.jkind_ <= 97
 }
 func OperationRelate_EdgeEndBundleStar_downcast(p *Geomgraph_EdgeEndStar) *OperationRelate_EdgeEndBundleStar {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 96 || p.jkind_ > 96 {
+	if p.jkind_ < 97 || p.jkind_ > 97 {
 		panic(java.ClassCastError(Geomgraph_EdgeEndStar_toAny(p), "org.locationtech.jts.operation.relate.EdgeEndBundleStar"))
 	}
 	return (*OperationRelate_EdgeEndBundleStar)(unsafe.Pointer(p))
 }
 func OperationRelate_EdgeEndBundleStar_new() *OperationRelate_EdgeEndBundleStar {
 	this := &OperationRelate_EdgeEndBundleStar{}
-	this.jkind_ = 96
+	this.jkind_ = 97
 	this.OperationRelate_EdgeEndBundleStar_init()
 	return this
 }

@@ -193,7 +193,7 @@ func (this *Geom_Envelope) GetDiameter() float64 {
 	}
 	var w float64 = this.GetWidth()
 	var h float64 = this.GetHeight()
-	return java.Math_hypot(w, h)
+	return Math_MathUtil_hypot(w, h)
 }
 func (this *Geom_Envelope) GetMinX() float64 {
 	return this.minx
@@ -462,7 +462,7 @@ func (this *Geom_Envelope) Distance_Envelope(env *Geom_Envelope) float64 {
 	if dy == float64(0.0) {
 		return dx
 	}
-	return java.Math_hypot(dx, dy)
+	return Math_MathUtil_hypot(dx, dy)
 }
 func (this *Geom_Envelope) Equals_Object(other any) bool {
 	if !(Geom_Envelope_isInstance(other)) {
@@ -475,7 +475,7 @@ func (this *Geom_Envelope) Equals_Object(other any) bool {
 	return ((((this.maxx == otherEnvelope.GetMaxX()) && (this.maxy == otherEnvelope.GetMaxY())) && (this.minx == otherEnvelope.GetMinX())) && (this.miny == otherEnvelope.GetMinY()))
 }
 func (this *Geom_Envelope) ToString() *java.String {
-	return java.Concat(jlit_56, java.StrOfDouble(this.minx), jlit_57, java.StrOfDouble(this.maxx), jlit_39, java.StrOfDouble(this.miny), jlit_57, java.StrOfDouble(this.maxy), jlit_58)
+	return java.Concat(jlit_64, java.StrOfDouble(this.minx), jlit_65, java.StrOfDouble(this.maxx), jlit_47, java.StrOfDouble(this.miny), jlit_65, java.StrOfDouble(this.maxy), jlit_66)
 }
 func (this *Geom_Envelope) CompareTo_Object(o any) int32 {
 	var env *Geom_Envelope = Geom_Envelope_fromAny(o)

@@ -41,20 +41,20 @@ func Algorithm_RobustLineIntersectorZTest_isInstance(o any) bool {
 	return ok
 }
 func Algorithm_RobustLineIntersectorZTest_isKind(p *Testjts_GeometryTestCase) bool {
-	return p != nil && p.jkind_ >= 209 && p.jkind_ <= 209
+	return p != nil && p.jkind_ >= 217 && p.jkind_ <= 217
 }
 func Algorithm_RobustLineIntersectorZTest_downcast(p *Testjts_GeometryTestCase) *Algorithm_RobustLineIntersectorZTest {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 209 || p.jkind_ > 209 {
+	if p.jkind_ < 217 || p.jkind_ > 217 {
 		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.algorithm.RobustLineIntersectorZTest"))
 	}
 	return (*Algorithm_RobustLineIntersectorZTest)(unsafe.Pointer(p))
 }
 func Algorithm_RobustLineIntersectorZTest_new(name *java.String) *Algorithm_RobustLineIntersectorZTest {
 	this := &Algorithm_RobustLineIntersectorZTest{}
-	this.jkind_ = 209
+	this.jkind_ = 217
 	this.JSetSelf(this)
 	this.Algorithm_RobustLineIntersectorZTest_init(name)
 	return this
@@ -169,7 +169,7 @@ func (this *Algorithm_RobustLineIntersectorZTest) checkIntersectionDir_LineSegme
 }
 func TestAlgorithm_RobustLineIntersectorZTest_testCollinearContained(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_RobustLineIntersectorZTest_new(jlit_765)
+		tc := Algorithm_RobustLineIntersectorZTest_new(jlit_800)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestCollinearContained()
@@ -177,7 +177,7 @@ func TestAlgorithm_RobustLineIntersectorZTest_testCollinearContained(t *testing.
 }
 func TestAlgorithm_RobustLineIntersectorZTest_testCollinearContained3D2D(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_RobustLineIntersectorZTest_new(jlit_766)
+		tc := Algorithm_RobustLineIntersectorZTest_new(jlit_801)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestCollinearContained3D2D()
@@ -185,7 +185,7 @@ func TestAlgorithm_RobustLineIntersectorZTest_testCollinearContained3D2D(t *test
 }
 func TestAlgorithm_RobustLineIntersectorZTest_testCollinearContainedXY(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_RobustLineIntersectorZTest_new(jlit_767)
+		tc := Algorithm_RobustLineIntersectorZTest_new(jlit_802)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestCollinearContainedXY()
@@ -193,7 +193,7 @@ func TestAlgorithm_RobustLineIntersectorZTest_testCollinearContainedXY(t *testin
 }
 func TestAlgorithm_RobustLineIntersectorZTest_testCollinearEndpoint(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_RobustLineIntersectorZTest_new(jlit_768)
+		tc := Algorithm_RobustLineIntersectorZTest_new(jlit_803)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestCollinearEndpoint()
@@ -201,7 +201,7 @@ func TestAlgorithm_RobustLineIntersectorZTest_testCollinearEndpoint(t *testing.T
 }
 func TestAlgorithm_RobustLineIntersectorZTest_testCollinearEndpoint3D2D(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_RobustLineIntersectorZTest_new(jlit_769)
+		tc := Algorithm_RobustLineIntersectorZTest_new(jlit_804)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestCollinearEndpoint3D2D()
@@ -209,7 +209,7 @@ func TestAlgorithm_RobustLineIntersectorZTest_testCollinearEndpoint3D2D(t *testi
 }
 func TestAlgorithm_RobustLineIntersectorZTest_testCollinearEqual(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_RobustLineIntersectorZTest_new(jlit_770)
+		tc := Algorithm_RobustLineIntersectorZTest_new(jlit_805)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestCollinearEqual()
@@ -217,7 +217,7 @@ func TestAlgorithm_RobustLineIntersectorZTest_testCollinearEqual(t *testing.T) {
 }
 func TestAlgorithm_RobustLineIntersectorZTest_testCollinearEqual3D2D(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_RobustLineIntersectorZTest_new(jlit_771)
+		tc := Algorithm_RobustLineIntersectorZTest_new(jlit_806)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestCollinearEqual3D2D()
@@ -225,7 +225,7 @@ func TestAlgorithm_RobustLineIntersectorZTest_testCollinearEqual3D2D(t *testing.
 }
 func TestAlgorithm_RobustLineIntersectorZTest_testEndpoint(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_RobustLineIntersectorZTest_new(jlit_772)
+		tc := Algorithm_RobustLineIntersectorZTest_new(jlit_807)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestEndpoint()
@@ -233,7 +233,7 @@ func TestAlgorithm_RobustLineIntersectorZTest_testEndpoint(t *testing.T) {
 }
 func TestAlgorithm_RobustLineIntersectorZTest_testEndpoint2D(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_RobustLineIntersectorZTest_new(jlit_773)
+		tc := Algorithm_RobustLineIntersectorZTest_new(jlit_808)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestEndpoint2D()
@@ -241,7 +241,7 @@ func TestAlgorithm_RobustLineIntersectorZTest_testEndpoint2D(t *testing.T) {
 }
 func TestAlgorithm_RobustLineIntersectorZTest_testEndpoint2D3D(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_RobustLineIntersectorZTest_new(jlit_774)
+		tc := Algorithm_RobustLineIntersectorZTest_new(jlit_809)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestEndpoint2D3D()
@@ -249,7 +249,7 @@ func TestAlgorithm_RobustLineIntersectorZTest_testEndpoint2D3D(t *testing.T) {
 }
 func TestAlgorithm_RobustLineIntersectorZTest_testInterior(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_RobustLineIntersectorZTest_new(jlit_775)
+		tc := Algorithm_RobustLineIntersectorZTest_new(jlit_810)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestInterior()
@@ -257,7 +257,7 @@ func TestAlgorithm_RobustLineIntersectorZTest_testInterior(t *testing.T) {
 }
 func TestAlgorithm_RobustLineIntersectorZTest_testInterior2D(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_RobustLineIntersectorZTest_new(jlit_776)
+		tc := Algorithm_RobustLineIntersectorZTest_new(jlit_811)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestInterior2D()
@@ -265,7 +265,7 @@ func TestAlgorithm_RobustLineIntersectorZTest_testInterior2D(t *testing.T) {
 }
 func TestAlgorithm_RobustLineIntersectorZTest_testInterior2D3D(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_RobustLineIntersectorZTest_new(jlit_777)
+		tc := Algorithm_RobustLineIntersectorZTest_new(jlit_812)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestInterior2D3D()
@@ -273,7 +273,7 @@ func TestAlgorithm_RobustLineIntersectorZTest_testInterior2D3D(t *testing.T) {
 }
 func TestAlgorithm_RobustLineIntersectorZTest_testInterior2D3DPart(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_RobustLineIntersectorZTest_new(jlit_778)
+		tc := Algorithm_RobustLineIntersectorZTest_new(jlit_813)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestInterior2D3DPart()
@@ -281,7 +281,7 @@ func TestAlgorithm_RobustLineIntersectorZTest_testInterior2D3DPart(t *testing.T)
 }
 func TestAlgorithm_RobustLineIntersectorZTest_testInterior3D2D(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_RobustLineIntersectorZTest_new(jlit_779)
+		tc := Algorithm_RobustLineIntersectorZTest_new(jlit_814)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestInterior3D2D()
@@ -289,7 +289,7 @@ func TestAlgorithm_RobustLineIntersectorZTest_testInterior3D2D(t *testing.T) {
 }
 func TestAlgorithm_RobustLineIntersectorZTest_testInteriorEndpoint(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_RobustLineIntersectorZTest_new(jlit_780)
+		tc := Algorithm_RobustLineIntersectorZTest_new(jlit_815)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestInteriorEndpoint()
@@ -297,7 +297,7 @@ func TestAlgorithm_RobustLineIntersectorZTest_testInteriorEndpoint(t *testing.T)
 }
 func TestAlgorithm_RobustLineIntersectorZTest_testInteriorEndpoint2D3D(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_RobustLineIntersectorZTest_new(jlit_781)
+		tc := Algorithm_RobustLineIntersectorZTest_new(jlit_816)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestInteriorEndpoint2D3D()
@@ -305,7 +305,7 @@ func TestAlgorithm_RobustLineIntersectorZTest_testInteriorEndpoint2D3D(t *testin
 }
 func TestAlgorithm_RobustLineIntersectorZTest_testInteriorEndpoint3D2D(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_RobustLineIntersectorZTest_new(jlit_782)
+		tc := Algorithm_RobustLineIntersectorZTest_new(jlit_817)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestInteriorEndpoint3D2D()
@@ -313,7 +313,7 @@ func TestAlgorithm_RobustLineIntersectorZTest_testInteriorEndpoint3D2D(t *testin
 }
 func TestAlgorithm_RobustLineIntersectorZTest_testInteriorXY(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_RobustLineIntersectorZTest_new(jlit_783)
+		tc := Algorithm_RobustLineIntersectorZTest_new(jlit_818)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestInteriorXY()

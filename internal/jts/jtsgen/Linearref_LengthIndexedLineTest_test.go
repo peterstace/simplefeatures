@@ -40,20 +40,20 @@ func Linearref_LengthIndexedLineTest_isInstance(o any) bool {
 	return ok
 }
 func Linearref_LengthIndexedLineTest_isKind(p *Linearref_AbstractIndexedLineTest) bool {
-	return p != nil && p.jkind_ >= 134 && p.jkind_ <= 134
+	return p != nil && p.jkind_ >= 138 && p.jkind_ <= 138
 }
 func Linearref_LengthIndexedLineTest_downcast(p *Linearref_AbstractIndexedLineTest) *Linearref_LengthIndexedLineTest {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 134 || p.jkind_ > 134 {
+	if p.jkind_ < 138 || p.jkind_ > 138 {
 		panic(java.ClassCastError(Linearref_AbstractIndexedLineTest_toAny(p), "org.locationtech.jts.linearref.LengthIndexedLineTest"))
 	}
 	return (*Linearref_LengthIndexedLineTest)(unsafe.Pointer(p))
 }
 func Linearref_LengthIndexedLineTest_new(name *java.String) *Linearref_LengthIndexedLineTest {
 	this := &Linearref_LengthIndexedLineTest{}
-	this.jkind_ = 134
+	this.jkind_ = 138
 	this.JSetSelf(this)
 	this.Linearref_LengthIndexedLineTest_init(name)
 	return this
@@ -62,47 +62,47 @@ func (this *Linearref_LengthIndexedLineTest) Linearref_LengthIndexedLineTest_ini
 	this.Linearref_AbstractIndexedLineTest.Linearref_AbstractIndexedLineTest_init(name)
 }
 func (this *Linearref_LengthIndexedLineTest) TestExtractLineBothIndicesAtEndpointXXX() {
-	this.checkExtractLine_String_double_double_String(jlit_2392, float64(int32(-10)), float64(int32(10)), jlit_2393)
+	this.checkExtractLine_String_double_double_String(jlit_2724, float64(int32(-10)), float64(int32(10)), jlit_2725)
 }
 func (this *Linearref_LengthIndexedLineTest) TestExtractLineBeyondRange() {
-	this.checkExtractLine_String_double_double_String(jlit_1402, float64(int32(-100)), float64(int32(100)), jlit_1402)
+	this.checkExtractLine_String_double_double_String(jlit_1653, float64(int32(-100)), float64(int32(100)), jlit_1653)
 }
 func (this *Linearref_LengthIndexedLineTest) TestExtractLineReverse() {
-	this.checkExtractLine_String_double_double_String(jlit_477, float64(int32(9)), float64(int32(1)), jlit_2394)
+	this.checkExtractLine_String_double_double_String(jlit_488, float64(int32(9)), float64(int32(1)), jlit_2726)
 }
 func (this *Linearref_LengthIndexedLineTest) TestExtractLineReverseMulti() {
-	this.checkExtractLine_String_double_double_String(jlit_2392, float64(int32(19)), float64(int32(1)), jlit_2395)
+	this.checkExtractLine_String_double_double_String(jlit_2724, float64(int32(19)), float64(int32(1)), jlit_2727)
 }
 func (this *Linearref_LengthIndexedLineTest) TestExtractLineNegative() {
-	this.checkExtractLine_String_double_double_String(jlit_477, float64(int32(-9)), float64(int32(-1)), jlit_2396)
+	this.checkExtractLine_String_double_double_String(jlit_488, float64(int32(-9)), float64(int32(-1)), jlit_2728)
 }
 func (this *Linearref_LengthIndexedLineTest) TestExtractLineNegativeReverse() {
-	this.checkExtractLine_String_double_double_String(jlit_477, float64(int32(-1)), float64(int32(-9)), jlit_2394)
+	this.checkExtractLine_String_double_double_String(jlit_488, float64(int32(-1)), float64(int32(-9)), jlit_2726)
 }
 func (this *Linearref_LengthIndexedLineTest) TestExtractLineIndexAtEndpoint() {
-	this.checkExtractLine_String_double_double_String(jlit_2392, float64(int32(10)), float64(int32(-1)), jlit_2397)
+	this.checkExtractLine_String_double_double_String(jlit_2724, float64(int32(10)), float64(int32(-1)), jlit_2729)
 }
 func (this *Linearref_LengthIndexedLineTest) TestExtractLineIndexAtEndpointWithZeroLenComponents() {
-	this.checkExtractLine_String_double_double_String(jlit_2398, float64(int32(10)), float64(int32(-1)), jlit_2397)
-	this.checkExtractLine_String_double_double_String(jlit_2398, float64(int32(5)), float64(int32(10)), jlit_2399)
-	this.checkExtractLine_String_double_double_String(jlit_2400, float64(int32(10)), float64(int32(10)), jlit_2393)
-	this.checkExtractLine_String_double_double_String(jlit_2401, float64(int32(10)), float64(int32(-10)), jlit_2393)
+	this.checkExtractLine_String_double_double_String(jlit_2730, float64(int32(10)), float64(int32(-1)), jlit_2729)
+	this.checkExtractLine_String_double_double_String(jlit_2730, float64(int32(5)), float64(int32(10)), jlit_2731)
+	this.checkExtractLine_String_double_double_String(jlit_2732, float64(int32(10)), float64(int32(10)), jlit_2725)
+	this.checkExtractLine_String_double_double_String(jlit_2733, float64(int32(10)), float64(int32(-10)), jlit_2725)
 }
 func (this *Linearref_LengthIndexedLineTest) TestExtractLineBothIndicesAtEndpoint() {
-	this.checkExtractLine_String_double_double_String(jlit_2392, float64(int32(10)), float64(int32(10)), jlit_2393)
+	this.checkExtractLine_String_double_double_String(jlit_2724, float64(int32(10)), float64(int32(10)), jlit_2725)
 }
 func (this *Linearref_LengthIndexedLineTest) TestExtractLineBothIndicesAtEndpointNegative() {
-	this.checkExtractLine_String_double_double_String(jlit_2392, float64(int32(-10)), float64(int32(10)), jlit_2393)
+	this.checkExtractLine_String_double_double_String(jlit_2724, float64(int32(-10)), float64(int32(10)), jlit_2725)
 }
 func (this *Linearref_LengthIndexedLineTest) TestProjectExtractPoint() {
-	var linearGeom *Geom_Geometry = this.Read_String(jlit_2402)
+	var linearGeom *Geom_Geometry = this.Read_String(jlit_2734)
 	var indexedLine *Linearref_LengthIndexedLine = Linearref_LengthIndexedLine_new(linearGeom)
 	var index float64 = indexedLine.Project_Coordinate(Geom_Coordinate_new_double_double(float64(int32(1)), float64(int32(0))))
 	var pt *Geom_Coordinate = indexedLine.ExtractPoint_double(index)
 	junit.TestCase_assertTrue_boolean(pt.Equals_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(Geom_Coordinate_new_double_double(float64(int32(0)), float64(int32(0))))))))
 }
 func (this *Linearref_LengthIndexedLineTest) TestExtractPointBeyondRange() {
-	var linearGeom *Geom_Geometry = this.Read_String(jlit_1402)
+	var linearGeom *Geom_Geometry = this.Read_String(jlit_1653)
 	var indexedLine *Linearref_LengthIndexedLine = Linearref_LengthIndexedLine_new(linearGeom)
 	var pt *Geom_Coordinate = indexedLine.ExtractPoint_double(float64(int32(100)))
 	junit.TestCase_assertTrue_boolean(pt.Equals_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(Geom_Coordinate_new_double_double(float64(int32(10)), float64(int32(10))))))))
@@ -110,33 +110,33 @@ func (this *Linearref_LengthIndexedLineTest) TestExtractPointBeyondRange() {
 	junit.TestCase_assertTrue_boolean(pt2.Equals_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(Geom_Coordinate_new_double_double(float64(int32(0)), float64(int32(0))))))))
 }
 func (this *Linearref_LengthIndexedLineTest) TestProjectPointWithDuplicateCoords() {
-	var linearGeom *Geom_Geometry = this.Read_String(jlit_2403)
+	var linearGeom *Geom_Geometry = this.Read_String(jlit_2735)
 	var indexedLine *Linearref_LengthIndexedLine = Linearref_LengthIndexedLine_new(linearGeom)
 	var projIndex float64 = indexedLine.Project_Coordinate(Geom_Coordinate_new_double_double(float64(int32(10)), float64(int32(1))))
 	junit.TestCase_assertTrue_boolean((projIndex == float64(10.0)))
 }
 func (this *Linearref_LengthIndexedLineTest) TestOffsetStartPointRepeatedPoint_impl() {
-	this.RunOffsetTest_String_String_double_String(jlit_2363, jlit_1475, float64(1.0), jlit_2375)
-	this.RunOffsetTest_String_String_double_String(jlit_2363, jlit_1475, float64(-1.0), jlit_2376)
-	this.RunOffsetTest_String_String_double_String(jlit_2363, jlit_2377, float64(5.0), jlit_2378)
-	this.RunOffsetTest_String_String_double_String(jlit_2363, jlit_2377, float64(-5.0), jlit_2379)
+	this.RunOffsetTest_String_String_double_String(jlit_2695, jlit_1728, float64(1.0), jlit_2707)
+	this.RunOffsetTest_String_String_double_String(jlit_2695, jlit_1728, float64(-1.0), jlit_2708)
+	this.RunOffsetTest_String_String_double_String(jlit_2695, jlit_2709, float64(5.0), jlit_2710)
+	this.RunOffsetTest_String_String_double_String(jlit_2695, jlit_2709, float64(-5.0), jlit_2711)
 }
 func (this *Linearref_LengthIndexedLineTest) TestComputeZ() {
-	var linearGeom *Geom_Geometry = this.Read_String(jlit_2404)
+	var linearGeom *Geom_Geometry = this.Read_String(jlit_2736)
 	var indexedLine *Linearref_LengthIndexedLine = Linearref_LengthIndexedLine_new(linearGeom)
 	var projIndex float64 = indexedLine.Project_Coordinate(Geom_Coordinate_new_double_double(float64(int32(5)), float64(int32(5))))
 	var projPt *Geom_Coordinate = indexedLine.ExtractPoint_double(projIndex)
 	junit.TestCase_assertTrue_boolean(projPt.Equals3D_Coordinate(Geom_Coordinate_new_double_double_double(float64(int32(5)), float64(int32(5)), float64(int32(5)))))
 }
 func (this *Linearref_LengthIndexedLineTest) TestComputeZNaN() {
-	var linearGeom *Geom_Geometry = this.Read_String(jlit_2405)
+	var linearGeom *Geom_Geometry = this.Read_String(jlit_2737)
 	var indexedLine *Linearref_LengthIndexedLine = Linearref_LengthIndexedLine_new(linearGeom)
 	var projIndex float64 = indexedLine.Project_Coordinate(Geom_Coordinate_new_double_double(float64(int32(5)), float64(int32(5))))
 	var projPt *Geom_Coordinate = indexedLine.ExtractPoint_double(projIndex)
 	junit.TestCase_assertTrue_boolean(java.Double_isNaN(projPt.GetZ()))
 }
 func (this *Linearref_LengthIndexedLineTest) TestExtractLineIndexAtEndpointOfTouchingLines() {
-	this.RunIndicesOfThenExtract_String_String(jlit_2406, jlit_2407)
+	this.RunIndicesOfThenExtract_String_String(jlit_2738, jlit_2739)
 }
 func (this *Linearref_LengthIndexedLineTest) checkExtractLine_String_double_double_String(wkt *java.String, start float64, end float64, expected *java.String) {
 	var linearGeom *Geom_Geometry = this.Read_String(wkt)
@@ -183,7 +183,7 @@ func (this *Linearref_LengthIndexedLineTest) ExtractOffsetAt_Geometry_Coordinate
 }
 func TestLinearref_LengthIndexedLineTest_testComputeZ(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Linearref_LengthIndexedLineTest_new(jlit_2408)
+		tc := Linearref_LengthIndexedLineTest_new(jlit_2740)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestComputeZ()
@@ -191,7 +191,7 @@ func TestLinearref_LengthIndexedLineTest_testComputeZ(t *testing.T) {
 }
 func TestLinearref_LengthIndexedLineTest_testComputeZNaN(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Linearref_LengthIndexedLineTest_new(jlit_2409)
+		tc := Linearref_LengthIndexedLineTest_new(jlit_2741)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestComputeZNaN()
@@ -199,7 +199,7 @@ func TestLinearref_LengthIndexedLineTest_testComputeZNaN(t *testing.T) {
 }
 func TestLinearref_LengthIndexedLineTest_testExtractLineBeyondRange(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Linearref_LengthIndexedLineTest_new(jlit_2410)
+		tc := Linearref_LengthIndexedLineTest_new(jlit_2742)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestExtractLineBeyondRange()
@@ -207,7 +207,7 @@ func TestLinearref_LengthIndexedLineTest_testExtractLineBeyondRange(t *testing.T
 }
 func TestLinearref_LengthIndexedLineTest_testExtractLineBothIndicesAtEndpoint(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Linearref_LengthIndexedLineTest_new(jlit_2411)
+		tc := Linearref_LengthIndexedLineTest_new(jlit_2743)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestExtractLineBothIndicesAtEndpoint()
@@ -215,7 +215,7 @@ func TestLinearref_LengthIndexedLineTest_testExtractLineBothIndicesAtEndpoint(t 
 }
 func TestLinearref_LengthIndexedLineTest_testExtractLineBothIndicesAtEndpointNegative(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Linearref_LengthIndexedLineTest_new(jlit_2412)
+		tc := Linearref_LengthIndexedLineTest_new(jlit_2744)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestExtractLineBothIndicesAtEndpointNegative()
@@ -223,7 +223,7 @@ func TestLinearref_LengthIndexedLineTest_testExtractLineBothIndicesAtEndpointNeg
 }
 func TestLinearref_LengthIndexedLineTest_testExtractLineBothIndicesAtEndpointXXX(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Linearref_LengthIndexedLineTest_new(jlit_2413)
+		tc := Linearref_LengthIndexedLineTest_new(jlit_2745)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestExtractLineBothIndicesAtEndpointXXX()
@@ -231,7 +231,7 @@ func TestLinearref_LengthIndexedLineTest_testExtractLineBothIndicesAtEndpointXXX
 }
 func TestLinearref_LengthIndexedLineTest_testExtractLineIndexAtEndpoint(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Linearref_LengthIndexedLineTest_new(jlit_2414)
+		tc := Linearref_LengthIndexedLineTest_new(jlit_2746)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestExtractLineIndexAtEndpoint()
@@ -239,7 +239,7 @@ func TestLinearref_LengthIndexedLineTest_testExtractLineIndexAtEndpoint(t *testi
 }
 func TestLinearref_LengthIndexedLineTest_testExtractLineIndexAtEndpointOfTouchingLines(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Linearref_LengthIndexedLineTest_new(jlit_2415)
+		tc := Linearref_LengthIndexedLineTest_new(jlit_2747)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestExtractLineIndexAtEndpointOfTouchingLines()
@@ -247,7 +247,7 @@ func TestLinearref_LengthIndexedLineTest_testExtractLineIndexAtEndpointOfTouchin
 }
 func TestLinearref_LengthIndexedLineTest_testExtractLineIndexAtEndpointWithZeroLenComponents(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Linearref_LengthIndexedLineTest_new(jlit_2416)
+		tc := Linearref_LengthIndexedLineTest_new(jlit_2748)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestExtractLineIndexAtEndpointWithZeroLenComponents()
@@ -255,7 +255,7 @@ func TestLinearref_LengthIndexedLineTest_testExtractLineIndexAtEndpointWithZeroL
 }
 func TestLinearref_LengthIndexedLineTest_testExtractLineNegative(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Linearref_LengthIndexedLineTest_new(jlit_2417)
+		tc := Linearref_LengthIndexedLineTest_new(jlit_2749)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestExtractLineNegative()
@@ -263,7 +263,7 @@ func TestLinearref_LengthIndexedLineTest_testExtractLineNegative(t *testing.T) {
 }
 func TestLinearref_LengthIndexedLineTest_testExtractLineNegativeReverse(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Linearref_LengthIndexedLineTest_new(jlit_2418)
+		tc := Linearref_LengthIndexedLineTest_new(jlit_2750)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestExtractLineNegativeReverse()
@@ -271,7 +271,7 @@ func TestLinearref_LengthIndexedLineTest_testExtractLineNegativeReverse(t *testi
 }
 func TestLinearref_LengthIndexedLineTest_testExtractLineReverse(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Linearref_LengthIndexedLineTest_new(jlit_2419)
+		tc := Linearref_LengthIndexedLineTest_new(jlit_2751)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestExtractLineReverse()
@@ -279,7 +279,7 @@ func TestLinearref_LengthIndexedLineTest_testExtractLineReverse(t *testing.T) {
 }
 func TestLinearref_LengthIndexedLineTest_testExtractLineReverseMulti(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Linearref_LengthIndexedLineTest_new(jlit_2420)
+		tc := Linearref_LengthIndexedLineTest_new(jlit_2752)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestExtractLineReverseMulti()
@@ -287,7 +287,7 @@ func TestLinearref_LengthIndexedLineTest_testExtractLineReverseMulti(t *testing.
 }
 func TestLinearref_LengthIndexedLineTest_testExtractPointBeyondRange(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Linearref_LengthIndexedLineTest_new(jlit_2421)
+		tc := Linearref_LengthIndexedLineTest_new(jlit_2753)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestExtractPointBeyondRange()
@@ -295,7 +295,7 @@ func TestLinearref_LengthIndexedLineTest_testExtractPointBeyondRange(t *testing.
 }
 func TestLinearref_LengthIndexedLineTest_testFirst(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Linearref_LengthIndexedLineTest_new(jlit_2159)
+		tc := Linearref_LengthIndexedLineTest_new(jlit_2450)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestFirst()
@@ -303,7 +303,7 @@ func TestLinearref_LengthIndexedLineTest_testFirst(t *testing.T) {
 }
 func TestLinearref_LengthIndexedLineTest_testIndexOfAfterBeyondEndRibbon(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Linearref_LengthIndexedLineTest_new(jlit_2422)
+		tc := Linearref_LengthIndexedLineTest_new(jlit_2754)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestIndexOfAfterBeyondEndRibbon()
@@ -311,7 +311,7 @@ func TestLinearref_LengthIndexedLineTest_testIndexOfAfterBeyondEndRibbon(t *test
 }
 func TestLinearref_LengthIndexedLineTest_testIndexOfAfterRibbon(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Linearref_LengthIndexedLineTest_new(jlit_2423)
+		tc := Linearref_LengthIndexedLineTest_new(jlit_2755)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestIndexOfAfterRibbon()
@@ -319,7 +319,7 @@ func TestLinearref_LengthIndexedLineTest_testIndexOfAfterRibbon(t *testing.T) {
 }
 func TestLinearref_LengthIndexedLineTest_testIndexOfAfterSquare(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Linearref_LengthIndexedLineTest_new(jlit_2424)
+		tc := Linearref_LengthIndexedLineTest_new(jlit_2756)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestIndexOfAfterSquare()
@@ -327,7 +327,7 @@ func TestLinearref_LengthIndexedLineTest_testIndexOfAfterSquare(t *testing.T) {
 }
 func TestLinearref_LengthIndexedLineTest_testLoopWithEndingSubLine(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Linearref_LengthIndexedLineTest_new(jlit_2425)
+		tc := Linearref_LengthIndexedLineTest_new(jlit_2757)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestLoopWithEndingSubLine()
@@ -335,7 +335,7 @@ func TestLinearref_LengthIndexedLineTest_testLoopWithEndingSubLine(t *testing.T)
 }
 func TestLinearref_LengthIndexedLineTest_testLoopWithIdenticalSubLine(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Linearref_LengthIndexedLineTest_new(jlit_2426)
+		tc := Linearref_LengthIndexedLineTest_new(jlit_2758)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestLoopWithIdenticalSubLine()
@@ -343,7 +343,7 @@ func TestLinearref_LengthIndexedLineTest_testLoopWithIdenticalSubLine(t *testing
 }
 func TestLinearref_LengthIndexedLineTest_testLoopWithStartSubLine(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Linearref_LengthIndexedLineTest_new(jlit_2427)
+		tc := Linearref_LengthIndexedLineTest_new(jlit_2759)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestLoopWithStartSubLine()
@@ -351,7 +351,7 @@ func TestLinearref_LengthIndexedLineTest_testLoopWithStartSubLine(t *testing.T) 
 }
 func TestLinearref_LengthIndexedLineTest_testML(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Linearref_LengthIndexedLineTest_new(jlit_2428)
+		tc := Linearref_LengthIndexedLineTest_new(jlit_2760)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestML()
@@ -359,7 +359,7 @@ func TestLinearref_LengthIndexedLineTest_testML(t *testing.T) {
 }
 func TestLinearref_LengthIndexedLineTest_testOffsetEndPoint(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Linearref_LengthIndexedLineTest_new(jlit_2429)
+		tc := Linearref_LengthIndexedLineTest_new(jlit_2761)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestOffsetEndPoint()
@@ -367,7 +367,7 @@ func TestLinearref_LengthIndexedLineTest_testOffsetEndPoint(t *testing.T) {
 }
 func TestLinearref_LengthIndexedLineTest_testOffsetStartPoint(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Linearref_LengthIndexedLineTest_new(jlit_2430)
+		tc := Linearref_LengthIndexedLineTest_new(jlit_2762)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestOffsetStartPoint()
@@ -375,7 +375,7 @@ func TestLinearref_LengthIndexedLineTest_testOffsetStartPoint(t *testing.T) {
 }
 func TestLinearref_LengthIndexedLineTest_testOffsetStartPointRepeatedPoint(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Linearref_LengthIndexedLineTest_new(jlit_2431)
+		tc := Linearref_LengthIndexedLineTest_new(jlit_2763)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestOffsetStartPointRepeatedPoint_impl()
@@ -383,7 +383,7 @@ func TestLinearref_LengthIndexedLineTest_testOffsetStartPointRepeatedPoint(t *te
 }
 func TestLinearref_LengthIndexedLineTest_testPartOfSegmentContainingDuplicateCoords(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Linearref_LengthIndexedLineTest_new(jlit_2432)
+		tc := Linearref_LengthIndexedLineTest_new(jlit_2764)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestPartOfSegmentContainingDuplicateCoords()
@@ -391,7 +391,7 @@ func TestLinearref_LengthIndexedLineTest_testPartOfSegmentContainingDuplicateCoo
 }
 func TestLinearref_LengthIndexedLineTest_testPartOfSegmentContainingVertex(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Linearref_LengthIndexedLineTest_new(jlit_2433)
+		tc := Linearref_LengthIndexedLineTest_new(jlit_2765)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestPartOfSegmentContainingVertex()
@@ -399,7 +399,7 @@ func TestLinearref_LengthIndexedLineTest_testPartOfSegmentContainingVertex(t *te
 }
 func TestLinearref_LengthIndexedLineTest_testPartOfSegmentNoVertex(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Linearref_LengthIndexedLineTest_new(jlit_2434)
+		tc := Linearref_LengthIndexedLineTest_new(jlit_2766)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestPartOfSegmentNoVertex()
@@ -407,7 +407,7 @@ func TestLinearref_LengthIndexedLineTest_testPartOfSegmentNoVertex(t *testing.T)
 }
 func TestLinearref_LengthIndexedLineTest_testProjectExtractPoint(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Linearref_LengthIndexedLineTest_new(jlit_2435)
+		tc := Linearref_LengthIndexedLineTest_new(jlit_2767)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestProjectExtractPoint()
@@ -415,7 +415,7 @@ func TestLinearref_LengthIndexedLineTest_testProjectExtractPoint(t *testing.T) {
 }
 func TestLinearref_LengthIndexedLineTest_testProjectPointWithDuplicateCoords(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Linearref_LengthIndexedLineTest_new(jlit_2436)
+		tc := Linearref_LengthIndexedLineTest_new(jlit_2768)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestProjectPointWithDuplicateCoords()
@@ -423,7 +423,7 @@ func TestLinearref_LengthIndexedLineTest_testProjectPointWithDuplicateCoords(t *
 }
 func TestLinearref_LengthIndexedLineTest_testZeroLenSubLineAtMidVertex(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Linearref_LengthIndexedLineTest_new(jlit_2437)
+		tc := Linearref_LengthIndexedLineTest_new(jlit_2769)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestZeroLenSubLineAtMidVertex()
@@ -431,7 +431,7 @@ func TestLinearref_LengthIndexedLineTest_testZeroLenSubLineAtMidVertex(t *testin
 }
 func TestLinearref_LengthIndexedLineTest_testZeroLenSubLineAtStart(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Linearref_LengthIndexedLineTest_new(jlit_2438)
+		tc := Linearref_LengthIndexedLineTest_new(jlit_2770)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestZeroLenSubLineAtStart()

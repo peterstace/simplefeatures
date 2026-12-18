@@ -182,7 +182,7 @@ func (this *OperationOverlayng_EdgeNodingBuilder) addGeometryCollection_Geometry
 		for ; i < gc.GetNumGeometries_impl(); i++ {
 			var g *Geom_Geometry = gc.GetGeometryN_int_impl(i)
 			if g.GetDimension() != expectedDim {
-				panic(java.Ref(java.IllegalArgumentException_new_String(jlit_307)))
+				panic(java.Ref(java.IllegalArgumentException_new_String(jlit_321)))
 			}
 			this.add_Geometry_int(g, geomIndex)
 		}

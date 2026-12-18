@@ -60,7 +60,7 @@ func (this *NodingSnapround_HotPixel) NodingSnapround_HotPixel_init(pt *Geom_Coo
 	this.originalPt = pt
 	this.scaleFactor = scaleFactor
 	if scaleFactor <= float64(int32(0)) {
-		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_261)))
+		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_274)))
 	}
 	if scaleFactor != float64(1.0) {
 		this.hpx = this.scaleRound_double(pt.GetX())
@@ -224,5 +224,5 @@ func (this *NodingSnapround_HotPixel) intersectsPixelClosure_Coordinate_Coordina
 	return false
 }
 func (this *NodingSnapround_HotPixel) ToString() *java.String {
-	return java.Concat(jlit_262, Io_WKTWriter_format_Coordinate(this.originalPt), jlit_40)
+	return java.Concat(jlit_275, Io_WKTWriter_format_Coordinate(this.originalPt), jlit_48)
 }

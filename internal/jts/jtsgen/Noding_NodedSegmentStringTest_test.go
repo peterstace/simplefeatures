@@ -40,20 +40,20 @@ func Noding_NodedSegmentStringTest_isInstance(o any) bool {
 	return ok
 }
 func Noding_NodedSegmentStringTest_isKind(p *Testjts_GeometryTestCase) bool {
-	return p != nil && p.jkind_ >= 243 && p.jkind_ <= 243
+	return p != nil && p.jkind_ >= 255 && p.jkind_ <= 255
 }
 func Noding_NodedSegmentStringTest_downcast(p *Testjts_GeometryTestCase) *Noding_NodedSegmentStringTest {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 243 || p.jkind_ > 243 {
+	if p.jkind_ < 255 || p.jkind_ > 255 {
 		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.noding.NodedSegmentStringTest"))
 	}
 	return (*Noding_NodedSegmentStringTest)(unsafe.Pointer(p))
 }
 func Noding_NodedSegmentStringTest_new(name *java.String) *Noding_NodedSegmentStringTest {
 	this := &Noding_NodedSegmentStringTest{}
-	this.jkind_ = 243
+	this.jkind_ = 255
 	this.JSetSelf(this)
 	this.Noding_NodedSegmentStringTest_init(name)
 	return this
@@ -62,7 +62,7 @@ func (this *Noding_NodedSegmentStringTest) Noding_NodedSegmentStringTest_init(na
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *Noding_NodedSegmentStringTest) TestSegmentNodeOrderingForSnappedNodes() {
-	this.checkNoding_String_String_intArr_String(jlit_2593, jlit_2594, []int32{int32(0), int32(0), int32(1), int32(1)}, jlit_2595)
+	this.checkNoding_String_String_intArr_String(jlit_2926, jlit_2927, []int32{int32(0), int32(0), int32(1), int32(1)}, jlit_2928)
 }
 func (this *Noding_NodedSegmentStringTest) checkNoding_String_String_intArr_String(wktLine *java.String, wktNodes *java.String, segmentIndex []int32, wktExpected *java.String) {
 	var line *Geom_Geometry = this.Read_String(wktLine)
@@ -82,7 +82,7 @@ func (this *Noding_NodedSegmentStringTest) checkNoding_String_String_intArr_Stri
 }
 func TestNoding_NodedSegmentStringTest_testSegmentNodeOrderingForSnappedNodes(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Noding_NodedSegmentStringTest_new(jlit_2596)
+		tc := Noding_NodedSegmentStringTest_new(jlit_2929)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestSegmentNodeOrderingForSnappedNodes()

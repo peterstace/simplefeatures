@@ -34,7 +34,7 @@ func Jts_JTSVersion_isInstance(o any) bool {
 var Jts_JTSVersion_CURRENT_VERSION *Jts_JTSVersion = java.StaticInit(func() *Jts_JTSVersion { return Jts_JTSVersion_new() })
 
 const Jts_JTSVersion_MAJOR int32 = int32(1)
-const Jts_JTSVersion_MINOR int32 = int32(20)
+const Jts_JTSVersion_MINOR int32 = int32(21)
 const Jts_JTSVersion_PATCH int32 = int32(0)
 
 var Jts_JTSVersion_RELEASE_INFO *java.String = jlit_0
@@ -54,7 +54,7 @@ func (this *Jts_JTSVersion) GetMajor() int32 {
 	return int32(1)
 }
 func (this *Jts_JTSVersion) GetMinor() int32 {
-	return int32(20)
+	return int32(21)
 }
 func (this *Jts_JTSVersion) GetPatch() int32 {
 	return int32(0)

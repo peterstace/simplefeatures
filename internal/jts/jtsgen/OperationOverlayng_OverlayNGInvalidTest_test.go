@@ -40,20 +40,20 @@ func OperationOverlayng_OverlayNGInvalidTest_isInstance(o any) bool {
 	return ok
 }
 func OperationOverlayng_OverlayNGInvalidTest_isKind(p *Testjts_GeometryTestCase) bool {
-	return p != nil && p.jkind_ >= 267 && p.jkind_ <= 267
+	return p != nil && p.jkind_ >= 279 && p.jkind_ <= 279
 }
 func OperationOverlayng_OverlayNGInvalidTest_downcast(p *Testjts_GeometryTestCase) *OperationOverlayng_OverlayNGInvalidTest {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 267 || p.jkind_ > 267 {
+	if p.jkind_ < 279 || p.jkind_ > 279 {
 		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.overlayng.OverlayNGInvalidTest"))
 	}
 	return (*OperationOverlayng_OverlayNGInvalidTest)(unsafe.Pointer(p))
 }
 func OperationOverlayng_OverlayNGInvalidTest_new(name *java.String) *OperationOverlayng_OverlayNGInvalidTest {
 	this := &OperationOverlayng_OverlayNGInvalidTest{}
-	this.jkind_ = 267
+	this.jkind_ = 279
 	this.JSetSelf(this)
 	this.OperationOverlayng_OverlayNGInvalidTest_init(name)
 	return this
@@ -62,20 +62,20 @@ func (this *OperationOverlayng_OverlayNGInvalidTest) OperationOverlayng_OverlayN
 	this.OperationOverlayng_OverlayNGTestCase.OperationOverlayng_OverlayNGTestCase_init(name)
 }
 func (this *OperationOverlayng_OverlayNGInvalidTest) TestPolygonFlatIntersection() {
-	this.CheckIntersection_String_String_String(jlit_3427, jlit_3428, jlit_3429)
+	this.CheckIntersection_String_String_String(jlit_3808, jlit_3809, jlit_3810)
 }
 func (this *OperationOverlayng_OverlayNGInvalidTest) TestPolygonAdjacentElementIntersection() {
-	this.CheckIntersection_String_String_String(jlit_3430, jlit_3431, jlit_3432)
+	this.CheckIntersection_String_String_String(jlit_3811, jlit_3812, jlit_3813)
 }
 func (this *OperationOverlayng_OverlayNGInvalidTest) TestPolygonInvertedIntersection() {
-	this.CheckIntersection_String_String_String(jlit_3433, jlit_3434, jlit_3435)
+	this.CheckIntersection_String_String_String(jlit_3814, jlit_3815, jlit_3816)
 }
 func (this *OperationOverlayng_OverlayNGInvalidTest) TestPolygonExvertedIntersection() {
-	this.CheckIntersection_String_String_String(jlit_3436, jlit_3434, jlit_3437)
+	this.CheckIntersection_String_String_String(jlit_3817, jlit_3815, jlit_3818)
 }
 func TestOperationOverlayng_OverlayNGInvalidTest_testPolygonAdjacentElementIntersection(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_OverlayNGInvalidTest_new(jlit_3438)
+		tc := OperationOverlayng_OverlayNGInvalidTest_new(jlit_3819)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonAdjacentElementIntersection()
@@ -83,7 +83,7 @@ func TestOperationOverlayng_OverlayNGInvalidTest_testPolygonAdjacentElementInter
 }
 func TestOperationOverlayng_OverlayNGInvalidTest_testPolygonExvertedIntersection(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_OverlayNGInvalidTest_new(jlit_3439)
+		tc := OperationOverlayng_OverlayNGInvalidTest_new(jlit_3820)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonExvertedIntersection()
@@ -91,7 +91,7 @@ func TestOperationOverlayng_OverlayNGInvalidTest_testPolygonExvertedIntersection
 }
 func TestOperationOverlayng_OverlayNGInvalidTest_testPolygonFlatIntersection(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_OverlayNGInvalidTest_new(jlit_3440)
+		tc := OperationOverlayng_OverlayNGInvalidTest_new(jlit_3821)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonFlatIntersection()
@@ -99,7 +99,7 @@ func TestOperationOverlayng_OverlayNGInvalidTest_testPolygonFlatIntersection(t *
 }
 func TestOperationOverlayng_OverlayNGInvalidTest_testPolygonInvertedIntersection(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_OverlayNGInvalidTest_new(jlit_3441)
+		tc := OperationOverlayng_OverlayNGInvalidTest_new(jlit_3822)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonInvertedIntersection()

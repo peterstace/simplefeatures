@@ -30,9 +30,9 @@ func Util_Debug_isInstance(o any) bool {
 	return ok
 }
 
-var Util_Debug_DEBUG_PROPERTY_NAME *java.String = jlit_426
-var Util_Debug_DEBUG_PROPERTY_VALUE_ON *java.String = jlit_427
-var Util_Debug_DEBUG_PROPERTY_VALUE_TRUE *java.String = jlit_428
+var Util_Debug_DEBUG_PROPERTY_NAME *java.String = jlit_436
+var Util_Debug_DEBUG_PROPERTY_VALUE_ON *java.String = jlit_437
+var Util_Debug_DEBUG_PROPERTY_VALUE_TRUE *java.String = jlit_438
 var Util_Debug_debugOn bool = false
 
 func init() {
@@ -51,7 +51,7 @@ var Util_Debug_stopwatch *Util_Stopwatch = java.StaticInit(func() *Util_Stopwatc
 var Util_Debug_lastTimePrinted int64
 var Util_Debug_debug *Util_Debug = java.StaticInit(func() *Util_Debug { return Util_Debug_new() })
 var Util_Debug_fact *Geom_GeometryFactory = java.StaticInit(func() *Geom_GeometryFactory { return Geom_GeometryFactory_new() })
-var Util_Debug_DEBUG_LINE_TAG *java.String = jlit_429
+var Util_Debug_DEBUG_LINE_TAG *java.String = jlit_439
 
 func Util_Debug_new() *Util_Debug {
 	this := &Util_Debug{}
@@ -66,7 +66,7 @@ func (this *Util_Debug) Util_Debug_init() {
 	this.printArgs = make([]*java.Class, int32(1))
 	java.Try(func() int {
 		{
-			this.printArgs[int32(0)] = java.Class_forName_String(jlit_430)
+			this.printArgs[int32(0)] = java.Class_forName_String(jlit_440)
 		}
 		return 0
 	}, func(jex any) (int, bool) {
@@ -81,11 +81,11 @@ func (this *Util_Debug) Util_Debug_init() {
 	}, nil)
 }
 func Util_Debug_main(args []*java.String) {
-	java.System_out.Println_String(java.Concat(jlit_431, (func() *java.String {
+	java.System_out.Println_String(java.Concat(jlit_441, (func() *java.String {
 		if Util_Debug_debugOn {
-			return jlit_432
+			return jlit_442
 		}
-		return jlit_433
+		return jlit_443
 	}())))
 }
 func Util_Debug_isDebugging() bool {
@@ -138,7 +138,7 @@ func Util_Debug_printTime(tag *java.String) {
 	}
 	var time int64 = Util_Debug_stopwatch.GetTime()
 	var elapsedTime int64 = (time - Util_Debug_lastTimePrinted)
-	Util_Debug_debug.instancePrint_String(java.Concat(Util_Debug_formatField(Util_Stopwatch_getTimeString(time), int32(10)), jlit_120, Util_Debug_formatField(Util_Stopwatch_getTimeString(elapsedTime), int32(10)), jlit_304, tag))
+	Util_Debug_debug.instancePrint_String(java.Concat(Util_Debug_formatField(Util_Stopwatch_getTimeString(time), int32(10)), jlit_128, Util_Debug_formatField(Util_Stopwatch_getTimeString(elapsedTime), int32(10)), jlit_318, tag))
 	Util_Debug_debug.Println()
 	Util_Debug_lastTimePrinted = time
 }
@@ -237,7 +237,7 @@ func (this *Util_Debug) instanceAddWatch_Object(obj any) {
 	this.watchObj = obj
 }
 func (this *Util_Debug) instancePrint_String(str *java.String) {
-	this.out.Print_String(jlit_429)
+	this.out.Print_String(jlit_439)
 	this.out.Print_String(str)
 }
 

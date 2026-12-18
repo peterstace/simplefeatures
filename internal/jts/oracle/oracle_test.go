@@ -12,7 +12,7 @@ import (
 	"testing"
 )
 
-const testXMLDir = cacheDir + "/jts-1.20.0/modules/tests/src/test/resources/testxml"
+const testXMLDir = cacheDir + "/jts/modules/tests/src/test/resources/testxml"
 
 type xmlRun struct {
 	PM *struct {

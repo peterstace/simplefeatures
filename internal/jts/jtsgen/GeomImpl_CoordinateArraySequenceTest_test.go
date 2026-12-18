@@ -67,33 +67,33 @@ func (this *GeomImpl_CoordinateArraySequenceTest) GetCSFactory_impl() Geom_Coord
 func (this *GeomImpl_CoordinateArraySequenceTest) TestFactoryLimits() {
 	var factory *GeomImpl_CoordinateArraySequenceFactory = GeomImpl_CoordinateArraySequenceFactory_fromAny(this.GetCSFactory_impl())
 	var sequence Geom_CoordinateSequence = factory.Create_int_int(int32(10), int32(4))
-	junit.TestCase_assertEquals_String_int_int(jlit_1751, int32(3), sequence.GetDimension())
-	junit.TestCase_assertEquals_String_int_int(jlit_1752, int32(0), sequence.GetMeasures())
+	junit.TestCase_assertEquals_String_int_int(jlit_2031, int32(3), sequence.GetDimension())
+	junit.TestCase_assertEquals_String_int_int(jlit_2032, int32(0), sequence.GetMeasures())
 	junit.TestCase_assertTrue_boolean(sequence.HasZ())
 	junit.TestCase_assertTrue_boolean((!sequence.HasM()))
 	sequence = factory.Create_int_int_int(int32(10), int32(4), int32(0))
-	junit.TestCase_assertEquals_String_int_int(jlit_1751, int32(3), sequence.GetDimension())
-	junit.TestCase_assertEquals_String_int_int(jlit_1753, int32(0), sequence.GetMeasures())
+	junit.TestCase_assertEquals_String_int_int(jlit_2031, int32(3), sequence.GetDimension())
+	junit.TestCase_assertEquals_String_int_int(jlit_2033, int32(0), sequence.GetMeasures())
 	junit.TestCase_assertTrue_boolean(sequence.HasZ())
 	junit.TestCase_assertTrue_boolean((!sequence.HasM()))
 	sequence = factory.Create_int_int_int(int32(10), int32(4), int32(2))
-	junit.TestCase_assertEquals_String_int_int(jlit_1751, int32(3), sequence.GetDimension())
-	junit.TestCase_assertEquals_String_int_int(jlit_1754, int32(1), sequence.GetMeasures())
+	junit.TestCase_assertEquals_String_int_int(jlit_2031, int32(3), sequence.GetDimension())
+	junit.TestCase_assertEquals_String_int_int(jlit_2034, int32(1), sequence.GetMeasures())
 	junit.TestCase_assertTrue_boolean((!sequence.HasZ()))
 	junit.TestCase_assertTrue_boolean(sequence.HasM())
 	sequence = factory.Create_int_int_int(int32(10), int32(5), int32(1))
-	junit.TestCase_assertEquals_String_int_int(jlit_1751, int32(4), sequence.GetDimension())
-	junit.TestCase_assertEquals_String_int_int(jlit_1755, int32(1), sequence.GetMeasures())
+	junit.TestCase_assertEquals_String_int_int(jlit_2031, int32(4), sequence.GetDimension())
+	junit.TestCase_assertEquals_String_int_int(jlit_2035, int32(1), sequence.GetMeasures())
 	junit.TestCase_assertTrue_boolean(sequence.HasZ())
 	junit.TestCase_assertTrue_boolean(sequence.HasM())
 	sequence = factory.Create_int_int(int32(10), int32(1))
-	junit.TestCase_assertEquals_String_int_int(jlit_1756, int32(2), sequence.GetDimension())
-	junit.TestCase_assertEquals_String_int_int(jlit_1752, int32(0), sequence.GetMeasures())
+	junit.TestCase_assertEquals_String_int_int(jlit_2036, int32(2), sequence.GetDimension())
+	junit.TestCase_assertEquals_String_int_int(jlit_2032, int32(0), sequence.GetMeasures())
 	junit.TestCase_assertTrue_boolean((!sequence.HasZ()))
 	junit.TestCase_assertTrue_boolean((!sequence.HasM()))
 	sequence = factory.Create_int_int_int(int32(10), int32(2), int32(1))
-	junit.TestCase_assertEquals_String_int_int(jlit_1751, int32(3), sequence.GetDimension())
-	junit.TestCase_assertEquals_String_int_int(jlit_1755, int32(1), sequence.GetMeasures())
+	junit.TestCase_assertEquals_String_int_int(jlit_2031, int32(3), sequence.GetDimension())
+	junit.TestCase_assertEquals_String_int_int(jlit_2035, int32(1), sequence.GetMeasures())
 	junit.TestCase_assertTrue_boolean((!sequence.HasZ()))
 	junit.TestCase_assertTrue_boolean(sequence.HasM())
 }
@@ -104,9 +104,9 @@ func (this *GeomImpl_CoordinateArraySequenceTest) TestDimensionAndMeasure() {
 	var coord *Geom_Coordinate
 	var array []*Geom_Coordinate
 	this.initProgression_CoordinateSequence(seq)
-	junit.TestCase_assertEquals_String_int_int(jlit_1757, int32(2), seq.GetDimension())
-	junit.TestCase_assertTrue_String_boolean(jlit_201, (!seq.HasZ()))
-	junit.TestCase_assertTrue_String_boolean(jlit_200, (!seq.HasM()))
+	junit.TestCase_assertEquals_String_int_int(jlit_2037, int32(2), seq.GetDimension())
+	junit.TestCase_assertTrue_String_boolean(jlit_214, (!seq.HasZ()))
+	junit.TestCase_assertTrue_String_boolean(jlit_213, (!seq.HasM()))
 	coord = seq.GetCoordinate_int(int32(4))
 	junit.TestCase_assertTrue_boolean(Geom_CoordinateXY_isKind((*Geom_Coordinate)(unsafe.Pointer(coord))))
 	junit.TestCase_assertEquals_Object_Object(any(float64(4.0)), any(float64(coord.GetX())))
@@ -120,9 +120,9 @@ func (this *GeomImpl_CoordinateArraySequenceTest) TestDimensionAndMeasure() {
 	junit.TestCase_assertTrue_boolean(this.IsEqual_CoordinateSequence_CoordinateArr(copy_, array))
 	seq = factory.Create_int_int(int32(5), int32(3))
 	this.initProgression_CoordinateSequence(seq)
-	junit.TestCase_assertEquals_String_int_int(jlit_1758, int32(3), seq.GetDimension())
-	junit.TestCase_assertTrue_String_boolean(jlit_201, seq.HasZ())
-	junit.TestCase_assertTrue_String_boolean(jlit_200, (!seq.HasM()))
+	junit.TestCase_assertEquals_String_int_int(jlit_2038, int32(3), seq.GetDimension())
+	junit.TestCase_assertTrue_String_boolean(jlit_214, seq.HasZ())
+	junit.TestCase_assertTrue_String_boolean(jlit_213, (!seq.HasM()))
 	coord = seq.GetCoordinate_int(int32(4))
 	junit.TestCase_assertTrue_boolean((java.ObjectImpl_GetClass(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(coord)))) == java.ClassOf("org.locationtech.jts.geom.Coordinate")))
 	junit.TestCase_assertEquals_Object_Object(any(float64(4.0)), any(float64(coord.GetX())))
@@ -137,9 +137,9 @@ func (this *GeomImpl_CoordinateArraySequenceTest) TestDimensionAndMeasure() {
 	junit.TestCase_assertTrue_boolean(this.IsEqual_CoordinateSequence_CoordinateArr(copy_, array))
 	seq = factory.Create_int_int_int(int32(5), int32(3), int32(1))
 	this.initProgression_CoordinateSequence(seq)
-	junit.TestCase_assertEquals_String_int_int(jlit_1759, int32(3), seq.GetDimension())
-	junit.TestCase_assertTrue_String_boolean(jlit_201, (!seq.HasZ()))
-	junit.TestCase_assertTrue_String_boolean(jlit_200, seq.HasM())
+	junit.TestCase_assertEquals_String_int_int(jlit_2039, int32(3), seq.GetDimension())
+	junit.TestCase_assertTrue_String_boolean(jlit_214, (!seq.HasZ()))
+	junit.TestCase_assertTrue_String_boolean(jlit_213, seq.HasM())
 	coord = seq.GetCoordinate_int(int32(4))
 	junit.TestCase_assertTrue_boolean(Geom_CoordinateXYM_isKind((*Geom_Coordinate)(unsafe.Pointer(coord))))
 	junit.TestCase_assertEquals_Object_Object(any(float64(4.0)), any(float64(coord.GetX())))
@@ -154,9 +154,9 @@ func (this *GeomImpl_CoordinateArraySequenceTest) TestDimensionAndMeasure() {
 	junit.TestCase_assertTrue_boolean(this.IsEqual_CoordinateSequence_CoordinateArr(copy_, array))
 	seq = factory.Create_int_int_int(int32(5), int32(4), int32(1))
 	this.initProgression_CoordinateSequence(seq)
-	junit.TestCase_assertEquals_String_int_int(jlit_1760, int32(4), seq.GetDimension())
-	junit.TestCase_assertTrue_String_boolean(jlit_201, seq.HasZ())
-	junit.TestCase_assertTrue_String_boolean(jlit_200, seq.HasM())
+	junit.TestCase_assertEquals_String_int_int(jlit_2040, int32(4), seq.GetDimension())
+	junit.TestCase_assertTrue_String_boolean(jlit_214, seq.HasZ())
+	junit.TestCase_assertTrue_String_boolean(jlit_213, seq.HasM())
 	coord = seq.GetCoordinate_int(int32(4))
 	junit.TestCase_assertTrue_boolean(Geom_CoordinateXYZM_isKind((*Geom_Coordinate)(unsafe.Pointer(coord))))
 	junit.TestCase_assertEquals_Object_Object(any(float64(4.0)), any(float64(coord.GetX())))
@@ -203,7 +203,7 @@ func (this *GeomImpl_CoordinateArraySequenceTest) initProgression_CoordinateSequ
 }
 func TestGeomImpl_CoordinateArraySequenceTest_test2DZOrdinate(t *testing.T) {
 	junit.Run(t, func() {
-		tc := GeomImpl_CoordinateArraySequenceTest_new(jlit_1761)
+		tc := GeomImpl_CoordinateArraySequenceTest_new(jlit_2041)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.Test2DZOrdinate()
@@ -211,7 +211,7 @@ func TestGeomImpl_CoordinateArraySequenceTest_test2DZOrdinate(t *testing.T) {
 }
 func TestGeomImpl_CoordinateArraySequenceTest_testCreateByInit(t *testing.T) {
 	junit.Run(t, func() {
-		tc := GeomImpl_CoordinateArraySequenceTest_new(jlit_1762)
+		tc := GeomImpl_CoordinateArraySequenceTest_new(jlit_2042)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestCreateByInit()
@@ -219,7 +219,7 @@ func TestGeomImpl_CoordinateArraySequenceTest_testCreateByInit(t *testing.T) {
 }
 func TestGeomImpl_CoordinateArraySequenceTest_testCreateByInitAndCopy(t *testing.T) {
 	junit.Run(t, func() {
-		tc := GeomImpl_CoordinateArraySequenceTest_new(jlit_1763)
+		tc := GeomImpl_CoordinateArraySequenceTest_new(jlit_2043)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestCreateByInitAndCopy()
@@ -227,7 +227,7 @@ func TestGeomImpl_CoordinateArraySequenceTest_testCreateByInitAndCopy(t *testing
 }
 func TestGeomImpl_CoordinateArraySequenceTest_testCreateBySizeAndModify(t *testing.T) {
 	junit.Run(t, func() {
-		tc := GeomImpl_CoordinateArraySequenceTest_new(jlit_1764)
+		tc := GeomImpl_CoordinateArraySequenceTest_new(jlit_2044)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestCreateBySizeAndModify()
@@ -235,7 +235,7 @@ func TestGeomImpl_CoordinateArraySequenceTest_testCreateBySizeAndModify(t *testi
 }
 func TestGeomImpl_CoordinateArraySequenceTest_testDimensionAndMeasure(t *testing.T) {
 	junit.Run(t, func() {
-		tc := GeomImpl_CoordinateArraySequenceTest_new(jlit_1765)
+		tc := GeomImpl_CoordinateArraySequenceTest_new(jlit_2045)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestDimensionAndMeasure()
@@ -243,7 +243,7 @@ func TestGeomImpl_CoordinateArraySequenceTest_testDimensionAndMeasure(t *testing
 }
 func TestGeomImpl_CoordinateArraySequenceTest_testFactoryLimits(t *testing.T) {
 	junit.Run(t, func() {
-		tc := GeomImpl_CoordinateArraySequenceTest_new(jlit_1766)
+		tc := GeomImpl_CoordinateArraySequenceTest_new(jlit_2046)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestFactoryLimits()
@@ -251,7 +251,7 @@ func TestGeomImpl_CoordinateArraySequenceTest_testFactoryLimits(t *testing.T) {
 }
 func TestGeomImpl_CoordinateArraySequenceTest_testMixedCoordinates(t *testing.T) {
 	junit.Run(t, func() {
-		tc := GeomImpl_CoordinateArraySequenceTest_new(jlit_1767)
+		tc := GeomImpl_CoordinateArraySequenceTest_new(jlit_2047)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestMixedCoordinates()
@@ -259,7 +259,7 @@ func TestGeomImpl_CoordinateArraySequenceTest_testMixedCoordinates(t *testing.T)
 }
 func TestGeomImpl_CoordinateArraySequenceTest_testSerializable(t *testing.T) {
 	junit.Run(t, func() {
-		tc := GeomImpl_CoordinateArraySequenceTest_new(jlit_1768)
+		tc := GeomImpl_CoordinateArraySequenceTest_new(jlit_2048)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestSerializable()
@@ -267,7 +267,7 @@ func TestGeomImpl_CoordinateArraySequenceTest_testSerializable(t *testing.T) {
 }
 func TestGeomImpl_CoordinateArraySequenceTest_testZeroLength(t *testing.T) {
 	junit.Run(t, func() {
-		tc := GeomImpl_CoordinateArraySequenceTest_new(jlit_1769)
+		tc := GeomImpl_CoordinateArraySequenceTest_new(jlit_2049)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestZeroLength()

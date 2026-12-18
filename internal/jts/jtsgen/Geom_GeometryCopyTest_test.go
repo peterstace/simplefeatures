@@ -34,20 +34,20 @@ func Geom_GeometryCopyTest_isInstance(o any) bool {
 	return ok
 }
 func Geom_GeometryCopyTest_isKind(p *Testjts_GeometryTestCase) bool {
-	return p != nil && p.jkind_ >= 226 && p.jkind_ <= 226
+	return p != nil && p.jkind_ >= 236 && p.jkind_ <= 236
 }
 func Geom_GeometryCopyTest_downcast(p *Testjts_GeometryTestCase) *Geom_GeometryCopyTest {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 226 || p.jkind_ > 226 {
+	if p.jkind_ < 236 || p.jkind_ > 236 {
 		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.geom.GeometryCopyTest"))
 	}
 	return (*Geom_GeometryCopyTest)(unsafe.Pointer(p))
 }
 func Geom_GeometryCopyTest_new(name *java.String) *Geom_GeometryCopyTest {
 	this := &Geom_GeometryCopyTest{}
-	this.jkind_ = 226
+	this.jkind_ = 236
 	this.JSetSelf(this)
 	this.Geom_GeometryCopyTest_init(name)
 	return this
@@ -68,7 +68,7 @@ func (this *Geom_GeometryCopyTest) TestCopy() {
 func (this *Geom_GeometryCopyTest) checkCopy_Geometry(g *Geom_Geometry) {
 	var SRID int32 = int32(123)
 	g.SetSRID_int(SRID)
-	var DATA any = java.Integer_new_int(int32(999))
+	var DATA any = java.Integer_valueOf_int(int32(999))
 	g.SetUserData_Object(DATA)
 	var copy_ *Geom_Geometry = g.Copy()
 	junit.TestCase_assertEquals_int_int(g.GetSRID(), copy_.GetSRID())
@@ -77,7 +77,7 @@ func (this *Geom_GeometryCopyTest) checkCopy_Geometry(g *Geom_Geometry) {
 }
 func TestGeom_GeometryCopyTest_testCopy(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_GeometryCopyTest_new(jlit_1366)
+		tc := Geom_GeometryCopyTest_new(jlit_1618)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestCopy()

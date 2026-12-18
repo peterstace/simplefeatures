@@ -57,7 +57,7 @@ func Simplify_TopologyPreservingSimplifier_simplify(geom *Geom_Geometry, distanc
 }
 func (this *Simplify_TopologyPreservingSimplifier) SetDistanceTolerance_double(distanceTolerance float64) {
 	if distanceTolerance < float64(0.0) {
-		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_401)))
+		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_30)))
 	}
 	this.lineSimplifier.SetDistanceTolerance_double(distanceTolerance)
 }
@@ -105,20 +105,20 @@ func Simplify_TopologyPreservingSimplifier_LineStringTransformer_isInstance(o an
 	return ok
 }
 func Simplify_TopologyPreservingSimplifier_LineStringTransformer_isKind(p *GeomUtil_GeometryTransformer) bool {
-	return p != nil && p.jkind_ >= 53 && p.jkind_ <= 53
+	return p != nil && p.jkind_ >= 54 && p.jkind_ <= 54
 }
 func Simplify_TopologyPreservingSimplifier_LineStringTransformer_downcast(p *GeomUtil_GeometryTransformer) *Simplify_TopologyPreservingSimplifier_LineStringTransformer {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 53 || p.jkind_ > 53 {
+	if p.jkind_ < 54 || p.jkind_ > 54 {
 		panic(java.ClassCastError(GeomUtil_GeometryTransformer_toAny(p), "org.locationtech.jts.simplify.TopologyPreservingSimplifier$LineStringTransformer"))
 	}
 	return (*Simplify_TopologyPreservingSimplifier_LineStringTransformer)(unsafe.Pointer(p))
 }
 func Simplify_TopologyPreservingSimplifier_LineStringTransformer_new(linestringMap java.Map) *Simplify_TopologyPreservingSimplifier_LineStringTransformer {
 	this := &Simplify_TopologyPreservingSimplifier_LineStringTransformer{}
-	this.jkind_ = 53
+	this.jkind_ = 54
 	this.Simplify_TopologyPreservingSimplifier_LineStringTransformer_init(linestringMap)
 	return this
 }

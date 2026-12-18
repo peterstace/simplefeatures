@@ -53,7 +53,7 @@ func (this *OperationOverlayng_MaximalEdgeRing) OperationOverlayng_MaximalEdgeRi
 	this.attachEdges_OverlayEdge(e)
 }
 func OperationOverlayng_MaximalEdgeRing_linkResultAreaMaxRingAtNode(nodeEdge *OperationOverlayng_OverlayEdge) {
-	Util_Assert_isTrue_boolean_String(nodeEdge.IsInResultArea(), jlit_308)
+	Util_Assert_isTrue_boolean_String(nodeEdge.IsInResultArea(), jlit_322)
 	var endOut *OperationOverlayng_OverlayEdge = nodeEdge.ONextOE()
 	var currOut *OperationOverlayng_OverlayEdge = endOut
 	var state int32 = int32(1)
@@ -83,7 +83,7 @@ func OperationOverlayng_MaximalEdgeRing_linkResultAreaMaxRingAtNode(nodeEdge *Op
 		currOut = currOut.ONextOE()
 	}
 	if state == int32(2) {
-		panic(java.Ref(Geom_TopologyException_new_String_Coordinate(jlit_309, nodeEdge.GetCoordinate())))
+		panic(java.Ref(Geom_TopologyException_new_String_Coordinate(jlit_323, nodeEdge.GetCoordinate())))
 	}
 }
 func OperationOverlayng_MaximalEdgeRing_linkMinRingEdgesAtNode(nodeEdge *OperationOverlayng_OverlayEdge, maxRing *OperationOverlayng_MaximalEdgeRing) {
@@ -102,7 +102,7 @@ func OperationOverlayng_MaximalEdgeRing_linkMinRingEdgesAtNode(nodeEdge *Operati
 		currOut = currOut.ONextOE()
 	}
 	if currMaxRingOut != nil {
-		panic(java.Ref(Geom_TopologyException_new_String_Coordinate(jlit_310, nodeEdge.GetCoordinate())))
+		panic(java.Ref(Geom_TopologyException_new_String_Coordinate(jlit_324, nodeEdge.GetCoordinate())))
 	}
 }
 func OperationOverlayng_MaximalEdgeRing_isAlreadyLinked(edge *OperationOverlayng_OverlayEdge, maxRing *OperationOverlayng_MaximalEdgeRing) bool {
@@ -127,13 +127,13 @@ func (this *OperationOverlayng_MaximalEdgeRing) attachEdges_OverlayEdge(startEdg
 	var edge *OperationOverlayng_OverlayEdge = startEdge
 	for jfirst := true; jfirst || (unsafe.Pointer(edge) != unsafe.Pointer(startEdge)); jfirst = false {
 		if edge == nil {
-			panic(java.Ref(Geom_TopologyException_new_String(jlit_311)))
+			panic(java.Ref(Geom_TopologyException_new_String(jlit_325)))
 		}
 		if unsafe.Pointer(edge.GetEdgeRingMax()) == unsafe.Pointer(this) {
-			panic(java.Ref(Geom_TopologyException_new_String_Coordinate(java.Concat(jlit_312, java.StrOfObject(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(edge.GetCoordinate()))))), edge.GetCoordinate())))
+			panic(java.Ref(Geom_TopologyException_new_String_Coordinate(java.Concat(jlit_326, java.StrOfObject(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(edge.GetCoordinate()))))), edge.GetCoordinate())))
 		}
 		if edge.NextResultMax() == nil {
-			panic(java.Ref(Geom_TopologyException_new_String_Coordinate(jlit_313, edge.Dest())))
+			panic(java.Ref(Geom_TopologyException_new_String_Coordinate(jlit_327, edge.Dest())))
 		}
 		edge.SetEdgeRingMax_MaximalEdgeRing(this)
 		edge = edge.NextResultMax()

@@ -40,13 +40,13 @@ func Triangulate_VoronoiTest_isInstance(o any) bool {
 	return ok
 }
 func Triangulate_VoronoiTest_isKind(p *Testjts_GeometryTestCase) bool {
-	return p != nil && p.jkind_ >= 308 && p.jkind_ <= 308
+	return p != nil && p.jkind_ >= 323 && p.jkind_ <= 323
 }
 func Triangulate_VoronoiTest_downcast(p *Testjts_GeometryTestCase) *Triangulate_VoronoiTest {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 308 || p.jkind_ > 308 {
+	if p.jkind_ < 323 || p.jkind_ > 323 {
 		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.triangulate.VoronoiTest"))
 	}
 	return (*Triangulate_VoronoiTest)(unsafe.Pointer(p))
@@ -56,7 +56,7 @@ const Triangulate_VoronoiTest_COMPARISON_TOLERANCE float64 = float64(1.0e-7)
 
 func Triangulate_VoronoiTest_new(name *java.String) *Triangulate_VoronoiTest {
 	this := &Triangulate_VoronoiTest{}
-	this.jkind_ = 308
+	this.jkind_ = 323
 	this.JSetSelf(this)
 	this.Triangulate_VoronoiTest_init(name)
 	return this
@@ -64,28 +64,43 @@ func Triangulate_VoronoiTest_new(name *java.String) *Triangulate_VoronoiTest {
 func (this *Triangulate_VoronoiTest) Triangulate_VoronoiTest_init(name *java.String) {
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
-func (this *Triangulate_VoronoiTest) TestSimple() {
-	var wkt *java.String = jlit_4777
-	var expected *java.String = jlit_4778
-	this.RunVoronoi_String_boolean_String(wkt, true, expected)
-}
-func (this *Triangulate_VoronoiTest) TestSitesWithPointsOnSquareGrid() {
-	var wkt *java.String = jlit_4779
-	this.runVoronoi_String(wkt)
-}
-func (this *Triangulate_VoronoiTest) TestFrameDisableForceConvex() {
-	var wkt *java.String = jlit_4780
-	this.runVoronoi_String(wkt)
-}
-func (this *Triangulate_VoronoiTest) runVoronoi_String(sitesWKT *java.String) {
-	this.RunVoronoi_String_boolean_String(sitesWKT, true, nil)
-}
-func (this *Triangulate_VoronoiTest) RunVoronoi_String_boolean_String(sitesWKT *java.String, computePolys bool, expectedWKT *java.String) {
-	var sites *Geom_Geometry = this.Read_String(sitesWKT)
+func Triangulate_VoronoiTest_computeVoronoi(sites *Geom_Geometry) *Geom_Geometry {
 	var builder *Triangulate_VoronoiDiagramBuilder = Triangulate_VoronoiDiagramBuilder_new()
 	builder.SetSites_Geometry(sites)
 	var result *Geom_Geometry = builder.GetDiagram_GeometryFactory(sites.GetFactory())
-	junit.TestCase_assertTrue_String_boolean(jlit_4781, result.IsValid())
+	return result
+}
+func (this *Triangulate_VoronoiTest) TestSimple() {
+	var wkt *java.String = jlit_5221
+	var expected *java.String = jlit_5222
+	this.CheckVoronoi_String_String(wkt, expected)
+}
+func (this *Triangulate_VoronoiTest) TestSitesWithPointsOnSquareGrid() {
+	var wkt *java.String = jlit_5223
+	this.CheckVoronoiValid_String(wkt)
+}
+func (this *Triangulate_VoronoiTest) TestFrameDisableForceConvex() {
+	var wkt *java.String = jlit_5224
+	this.CheckVoronoiValid_String(wkt)
+}
+func (this *Triangulate_VoronoiTest) TestCocircularSitesGEOS1040() {
+	this.CheckVoronoiValid_String(jlit_5225)
+}
+func (this *Triangulate_VoronoiTest) TestCocircularSitesGEOS955() {
+	this.CheckVoronoiValid_String(jlit_5226)
+}
+func (this *Triangulate_VoronoiTest) TestCircles() {
+	this.CheckVoronoiValid_Geometry(this.createCircularPoints_int(int32(10)))
+	this.CheckVoronoiValid_Geometry(this.createCircularPoints_int(int32(20)))
+	this.CheckVoronoiValid_Geometry(this.createCircularPoints_int(int32(100)))
+}
+func (this *Triangulate_VoronoiTest) checkVoronoi_String(sitesWKT *java.String) {
+	this.CheckVoronoi_String_String(sitesWKT, nil)
+}
+func (this *Triangulate_VoronoiTest) CheckVoronoi_String_String(wktSites *java.String, expectedWKT *java.String) {
+	var sites *Geom_Geometry = this.Read_String(wktSites)
+	var result *Geom_Geometry = Triangulate_VoronoiTest_computeVoronoi(sites)
+	junit.TestCase_assertTrue_String_boolean(jlit_5227, result.IsValid())
 	if expectedWKT == nil {
 		return
 	}
@@ -94,9 +109,86 @@ func (this *Triangulate_VoronoiTest) RunVoronoi_String_boolean_String(sitesWKT *
 	expected.Normalize()
 	this.CheckEqual_Geometry_Geometry_double(expected, result, float64(1.0e-7))
 }
+func (this *Triangulate_VoronoiTest) CheckVoronoiValid_String(wktSites *java.String) {
+	var sites *Geom_Geometry = this.Read_String(wktSites)
+	this.CheckVoronoiValid_Geometry(sites)
+}
+func (this *Triangulate_VoronoiTest) CheckVoronoiValid_Geometry(sites *Geom_Geometry) {
+	var result *Geom_Geometry = nil
+	java.Try(func() int {
+		{
+			result = Triangulate_VoronoiTest_computeVoronoi(sites)
+		}
+		return 0
+	}, func(jex any) (int, bool) {
+		if Geom_TopologyException_isInstance(jex) {
+			var e *Geom_TopologyException = Geom_TopologyException_fromAny(jex)
+			_ = e
+			{
+				junit.TestCase_fail_String(jlit_5228)
+			}
+			return 0, true
+		}
+		return 0, false
+	}, nil)
+	junit.TestCase_assertTrue_boolean(Triangulate_VoronoiChecker_isValid(result))
+}
+func (this *Triangulate_VoronoiTest) createCircularPoints_int(nPts int32) *Geom_Geometry {
+	var radius float64 = float64(int32(100))
+	var angFrac float64 = (float64(6.283185307179586) / float64(nPts))
+	var pts []*Geom_Coordinate = make([]*Geom_Coordinate, nPts)
+	{
+		var i int32 = int32(0)
+		for ; i < nPts; i++ {
+			var ang float64 = float64(float64(i) * angFrac)
+			var x float64 = (radius + float64(radius*java.Math_cos(ang)))
+			var y float64 = (radius + float64(radius*java.Math_sin(ang)))
+			pts[i] = Geom_Coordinate_new_double_double(x, y)
+		}
+	}
+	return (*Geom_Geometry)(unsafe.Pointer(this.GetGeometryFactory().CreateMultiPointFromCoords_CoordinateArr(pts)))
+}
+func (this *Triangulate_VoronoiTest) createRandomCircularPoints_int(nPts int32) *Geom_Geometry {
+	var radius float64 = float64(int32(100))
+	var pts []*Geom_Coordinate = make([]*Geom_Coordinate, nPts)
+	{
+		var i int32 = int32(0)
+		for ; i < nPts; i++ {
+			var ang float64 = float64(float64(6.283185307179586) * java.Math_random())
+			var x float64 = (radius + float64(radius*java.Math_cos(ang)))
+			var y float64 = (radius + float64(radius*java.Math_sin(ang)))
+			pts[i] = Geom_Coordinate_new_double_double(x, y)
+		}
+	}
+	return (*Geom_Geometry)(unsafe.Pointer(this.GetGeometryFactory().CreateMultiPointFromCoords_CoordinateArr(pts)))
+}
+func TestTriangulate_VoronoiTest_testCircles(t *testing.T) {
+	junit.Run(t, func() {
+		tc := Triangulate_VoronoiTest_new(jlit_5229)
+		tc.SetUp_impl()
+		defer tc.TearDown()
+		tc.TestCircles()
+	})
+}
+func TestTriangulate_VoronoiTest_testCocircularSitesGEOS1040(t *testing.T) {
+	junit.Run(t, func() {
+		tc := Triangulate_VoronoiTest_new(jlit_5230)
+		tc.SetUp_impl()
+		defer tc.TearDown()
+		tc.TestCocircularSitesGEOS1040()
+	})
+}
+func TestTriangulate_VoronoiTest_testCocircularSitesGEOS955(t *testing.T) {
+	junit.Run(t, func() {
+		tc := Triangulate_VoronoiTest_new(jlit_5231)
+		tc.SetUp_impl()
+		defer tc.TearDown()
+		tc.TestCocircularSitesGEOS955()
+	})
+}
 func TestTriangulate_VoronoiTest_testFrameDisableForceConvex(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Triangulate_VoronoiTest_new(jlit_4782)
+		tc := Triangulate_VoronoiTest_new(jlit_5232)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestFrameDisableForceConvex()
@@ -104,7 +196,7 @@ func TestTriangulate_VoronoiTest_testFrameDisableForceConvex(t *testing.T) {
 }
 func TestTriangulate_VoronoiTest_testSimple(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Triangulate_VoronoiTest_new(jlit_526)
+		tc := Triangulate_VoronoiTest_new(jlit_540)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestSimple()
@@ -112,7 +204,7 @@ func TestTriangulate_VoronoiTest_testSimple(t *testing.T) {
 }
 func TestTriangulate_VoronoiTest_testSitesWithPointsOnSquareGrid(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Triangulate_VoronoiTest_new(jlit_4783)
+		tc := Triangulate_VoronoiTest_new(jlit_5233)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestSitesWithPointsOnSquareGrid()

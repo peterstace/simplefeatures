@@ -86,14 +86,14 @@ func Geom_Triangle_perpendicularBisector(a *Geom_Coordinate, b *Geom_Coordinate)
 	return Algorithm_HCoordinate_new_HCoordinate_HCoordinate(l1, l2)
 }
 func Geom_Triangle_circumradius(a *Geom_Coordinate, b *Geom_Coordinate, c *Geom_Coordinate) float64 {
-	var A float64 = a.Distance_Coordinate(b)
-	var B float64 = b.Distance_Coordinate(c)
-	var C float64 = c.Distance_Coordinate(a)
+	var lenAB float64 = a.Distance_Coordinate(b)
+	var lenBC float64 = b.Distance_Coordinate(c)
+	var lenCA float64 = c.Distance_Coordinate(a)
 	var area float64 = Geom_Triangle_area(a, b, c)
 	if area == float64(0.0) {
 		return math.Inf(1)
 	}
-	return ((float64(float64(A*B) * C)) / (float64(float64(int32(4)) * area)))
+	return ((float64(float64(lenAB*lenBC) * lenCA)) / (float64(float64(int32(4)) * area)))
 }
 func Geom_Triangle_circumcentre(a *Geom_Coordinate, b *Geom_Coordinate, c *Geom_Coordinate) *Geom_Coordinate {
 	var cx float64 = c.x
@@ -127,12 +127,12 @@ func Geom_Triangle_det(m00 float64, m01 float64, m10 float64, m11 float64) float
 	return (float64(m00*m11) - float64(m01*m10))
 }
 func Geom_Triangle_inCentre(a *Geom_Coordinate, b *Geom_Coordinate, c *Geom_Coordinate) *Geom_Coordinate {
-	var len0 float64 = b.Distance_Coordinate(c)
-	var len1 float64 = a.Distance_Coordinate(c)
-	var len2 float64 = a.Distance_Coordinate(b)
-	var circum float64 = ((len0 + len1) + len2)
-	var inCentreX float64 = (((float64(len0*a.x) + float64(len1*b.x)) + float64(len2*c.x)) / circum)
-	var inCentreY float64 = (((float64(len0*a.y) + float64(len1*b.y)) + float64(len2*c.y)) / circum)
+	var lenAB float64 = a.Distance_Coordinate(b)
+	var lenBC float64 = b.Distance_Coordinate(c)
+	var lenCA float64 = c.Distance_Coordinate(a)
+	var circum float64 = ((lenBC + lenCA) + lenAB)
+	var inCentreX float64 = (((float64(lenBC*a.x) + float64(lenCA*b.x)) + float64(lenAB*c.x)) / circum)
+	var inCentreY float64 = (((float64(lenBC*a.y) + float64(lenCA*b.y)) + float64(lenAB*c.y)) / circum)
 	return Geom_Coordinate_new_double_double(inCentreX, inCentreY)
 }
 func Geom_Triangle_centroid(a *Geom_Coordinate, b *Geom_Coordinate, c *Geom_Coordinate) *Geom_Coordinate {
@@ -157,9 +157,9 @@ func Geom_Triangle_longestSideLength(a *Geom_Coordinate, b *Geom_Coordinate, c *
 	return maxLen
 }
 func Geom_Triangle_angleBisector(a *Geom_Coordinate, b *Geom_Coordinate, c *Geom_Coordinate) *Geom_Coordinate {
-	var len0 float64 = b.Distance_Coordinate(a)
-	var len2 float64 = b.Distance_Coordinate(c)
-	var frac float64 = (len0 / (len0 + len2))
+	var lenBA float64 = b.Distance_Coordinate(a)
+	var lenBC float64 = b.Distance_Coordinate(c)
+	var frac float64 = (lenBA / (lenBA + lenBC))
 	var dx float64 = (c.x - a.x)
 	var dy float64 = (c.y - a.y)
 	var splitPt *Geom_Coordinate = Geom_Coordinate_new_double_double((a.x + float64(frac*dx)), (a.y + float64(frac*dy)))
@@ -235,7 +235,7 @@ func (this *Geom_Triangle) Area3D() float64 {
 }
 func (this *Geom_Triangle) InterpolateZ_Coordinate(p *Geom_Coordinate) float64 {
 	if p == nil {
-		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_100)))
+		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_108)))
 	}
 	return Geom_Triangle_interpolateZ(p, this.p0, this.p1, this.p2)
 }

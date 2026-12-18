@@ -73,6 +73,19 @@ func (this *Geom_IntersectionMatrix) Geom_IntersectionMatrix_init_IntersectionMa
 	this.matrix[int32(2)][int32(1)] = other.matrix[int32(2)][int32(1)]
 	this.matrix[int32(2)][int32(2)] = other.matrix[int32(2)][int32(2)]
 }
+func Geom_IntersectionMatrix_transpose(im *java.String) *java.String {
+	var trans []uint16 = make([]uint16, int32(9))
+	trans[int32(0)] = im.CharAt_int(int32(0))
+	trans[int32(1)] = im.CharAt_int(int32(3))
+	trans[int32(2)] = im.CharAt_int(int32(6))
+	trans[int32(3)] = im.CharAt_int(int32(1))
+	trans[int32(4)] = im.CharAt_int(int32(4))
+	trans[int32(5)] = im.CharAt_int(int32(7))
+	trans[int32(6)] = im.CharAt_int(int32(2))
+	trans[int32(7)] = im.CharAt_int(int32(5))
+	trans[int32(8)] = im.CharAt_int(int32(8))
+	return java.String_new_charArr(trans)
+}
 func Geom_IntersectionMatrix_isTrue(actualDimensionValue int32) bool {
 	if (actualDimensionValue >= int32(0)) || (actualDimensionValue == int32(-2)) {
 		return true
@@ -224,7 +237,7 @@ func (this *Geom_IntersectionMatrix) IsOverlaps_int_int(dimensionOfGeometryA int
 }
 func (this *Geom_IntersectionMatrix) Matches_String(pattern *java.String) bool {
 	if pattern.Length() != int32(9) {
-		panic(java.Ref(java.IllegalArgumentException_new_String(java.Concat(jlit_75, pattern))))
+		panic(java.Ref(java.IllegalArgumentException_new_String(java.Concat(jlit_83, pattern))))
 	}
 	{
 		var ai int32 = int32(0)
@@ -254,7 +267,7 @@ func (this *Geom_IntersectionMatrix) Transpose() *Geom_IntersectionMatrix {
 	return this
 }
 func (this *Geom_IntersectionMatrix) ToString() *java.String {
-	var builder *java.StringBuilder = java.StringBuilder_new_String(jlit_76)
+	var builder *java.StringBuilder = java.StringBuilder_new_String(jlit_84)
 	{
 		var ai int32 = int32(0)
 		for ; ai < int32(3); ai++ {

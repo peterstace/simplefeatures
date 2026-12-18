@@ -126,7 +126,7 @@ func (this *GeomPrep_BasicPreparedGeometry) ContainsProperly_Geometry_impl(g *Ge
 	if !this.baseGeom.GetEnvelopeInternal().Contains_Envelope(g.GetEnvelopeInternal()) {
 		return false
 	}
-	return this.baseGeom.Relate_Geometry_String(g, jlit_103)
+	return this.baseGeom.Relate_Geometry_String(g, jlit_111)
 }
 func (this *GeomPrep_BasicPreparedGeometry) CoveredBy_Geometry(g *Geom_Geometry) bool {
 	return this.baseGeom.CoveredBy_Geometry(g)

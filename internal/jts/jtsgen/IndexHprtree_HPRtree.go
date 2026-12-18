@@ -118,7 +118,7 @@ func (this *IndexHprtree_HPRtree) Size() int32 {
 }
 func (this *IndexHprtree_HPRtree) Insert_Envelope_Object(itemEnv *Geom_Envelope, item any) {
 	if this.isBuilt.Load() {
-		panic(java.Ref(java.IllegalStateException_new_String(jlit_158)))
+		panic(java.Ref(java.IllegalStateException_new_String(jlit_167)))
 	}
 	this.numItems++
 	this.itemsToLoad.Add_Object(java.Ref(IndexHprtree_Item_new(itemEnv, item)))

@@ -43,20 +43,20 @@ func Algorithm_ConvexHullTest_isInstance(o any) bool {
 	return ok
 }
 func Algorithm_ConvexHullTest_isKind(p *Testjts_GeometryTestCase) bool {
-	return p != nil && p.jkind_ >= 198 && p.jkind_ <= 198
+	return p != nil && p.jkind_ >= 205 && p.jkind_ <= 205
 }
 func Algorithm_ConvexHullTest_downcast(p *Testjts_GeometryTestCase) *Algorithm_ConvexHullTest {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 198 || p.jkind_ > 198 {
+	if p.jkind_ < 205 || p.jkind_ > 205 {
 		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.algorithm.ConvexHullTest"))
 	}
 	return (*Algorithm_ConvexHullTest)(unsafe.Pointer(p))
 }
 func Algorithm_ConvexHullTest_new(name *java.String) *Algorithm_ConvexHullTest {
 	this := &Algorithm_ConvexHullTest{}
-	this.jkind_ = 198
+	this.jkind_ = 205
 	this.JSetSelf(this)
 	this.Algorithm_ConvexHullTest_init(name)
 	return this
@@ -81,7 +81,7 @@ func (this *Algorithm_ConvexHullTest) TestManyIdenticalPoints() {
 	pts[int32(99)] = Geom_Coordinate_new_double_double(float64(int32(1)), float64(int32(1)))
 	var ch *Algorithm_ConvexHull = Algorithm_ConvexHull_new_CoordinateArr_GeometryFactory(pts, this.geometryFactory)
 	var actualGeometry *Geom_Geometry = ch.GetConvexHull()
-	var expectedGeometry *Geom_Geometry = this.reader.Read_String(jlit_470)
+	var expectedGeometry *Geom_Geometry = this.reader.Read_String(jlit_481)
 	junit.TestCase_assertTrue_boolean(expectedGeometry.EqualsExact_Geometry(actualGeometry))
 }
 func (this *Algorithm_ConvexHullTest) TestAllIdenticalPoints() {
@@ -94,44 +94,52 @@ func (this *Algorithm_ConvexHullTest) TestAllIdenticalPoints() {
 	}
 	var ch *Algorithm_ConvexHull = Algorithm_ConvexHull_new_CoordinateArr_GeometryFactory(pts, this.geometryFactory)
 	var actualGeometry *Geom_Geometry = ch.GetConvexHull()
-	var expectedGeometry *Geom_Geometry = this.reader.Read_String(jlit_471)
+	var expectedGeometry *Geom_Geometry = this.reader.Read_String(jlit_482)
 	junit.TestCase_assertTrue_boolean(expectedGeometry.EqualsExact_Geometry(actualGeometry))
 }
 func (this *Algorithm_ConvexHullTest) TestLineCollinear() {
-	this.checkConvexHull_String_String(jlit_472, jlit_473)
-}
-func (this *Algorithm_ConvexHullTest) TestLineCollinear2() {
-	this.checkConvexHull_String_String(jlit_474, jlit_475)
-}
-func (this *Algorithm_ConvexHullTest) TestMultiCollinearEqual12() {
-	this.checkConvexHull_String_String(jlit_476, jlit_477)
-}
-func (this *Algorithm_ConvexHullTest) TestMultiPointCollinearEqual23() {
-	this.checkConvexHull_String_String(jlit_478, jlit_477)
-}
-func (this *Algorithm_ConvexHullTest) TestMultiPointCollinearEqualNone() {
-	this.checkConvexHull_String_String(jlit_479, jlit_477)
-}
-func (this *Algorithm_ConvexHullTest) TestMultiPoint() {
-	this.checkConvexHull_String_String(jlit_480, jlit_481)
-}
-func (this *Algorithm_ConvexHullTest) TestMultiPointLinear() {
-	this.checkConvexHull_String_String(jlit_482, jlit_477)
-}
-func (this *Algorithm_ConvexHullTest) TestCollinearPoints() {
 	this.checkConvexHull_String_String(jlit_483, jlit_484)
 }
+func (this *Algorithm_ConvexHullTest) TestLineCollinear2() {
+	this.checkConvexHull_String_String(jlit_485, jlit_486)
+}
+func (this *Algorithm_ConvexHullTest) TestMultiCollinearEqual12() {
+	this.checkConvexHull_String_String(jlit_487, jlit_488)
+}
+func (this *Algorithm_ConvexHullTest) TestMultiPointCollinearEqual23() {
+	this.checkConvexHull_String_String(jlit_489, jlit_488)
+}
+func (this *Algorithm_ConvexHullTest) TestMultiPointCollinearEqualNone() {
+	this.checkConvexHull_String_String(jlit_490, jlit_488)
+}
+func (this *Algorithm_ConvexHullTest) TestMultiPoint() {
+	this.checkConvexHull_String_String(jlit_491, jlit_492)
+}
+func (this *Algorithm_ConvexHullTest) TestMultiPointLinear() {
+	this.checkConvexHull_String_String(jlit_493, jlit_488)
+}
+func (this *Algorithm_ConvexHullTest) TestCollinearPoints() {
+	this.checkConvexHull_String_String(jlit_494, jlit_495)
+}
 func (this *Algorithm_ConvexHullTest) TestGEOS_850() {
-	this.checkConvexHull_String_String_double(jlit_485, jlit_486, float64(1.0e-12))
+	this.checkConvexHull_String_String_double(jlit_496, jlit_497, float64(1.0e-12))
 }
 func (this *Algorithm_ConvexHullTest) TestCollinearPointsTinyX() {
-	this.checkConvexHull_String_String(jlit_487, jlit_484)
+	this.checkConvexHull_String_String(jlit_498, jlit_495)
 }
 func (this *Algorithm_ConvexHullTest) TestCollinearPointsLessTinyX() {
-	this.checkConvexHull_String_String(jlit_488, jlit_484)
+	this.checkConvexHull_String_String(jlit_499, jlit_495)
 }
 func (this *Algorithm_ConvexHullTest) TestGEOSSortFailure() {
-	this.checkConvexHull_String_String(jlit_489, jlit_490)
+	this.checkConvexHull_String_String(jlit_500, jlit_501)
+}
+func (this *Algorithm_ConvexHullTest) TestInputUnmodified() {
+	var line *java.String = jlit_502
+	var geom *Geom_Geometry = this.Read_String(line)
+	var geomCopy *Geom_Geometry = geom.Copy()
+	geom.ConvexHull()
+	var isUnmodified bool = geomCopy.EqualsExact_Geometry(geom)
+	junit.TestCase_assertTrue_String_boolean(jlit_503, isUnmodified)
 }
 func (this *Algorithm_ConvexHullTest) checkConvexHull_String_String(wkt *java.String, wktExpected *java.String) {
 	var geom *Geom_Geometry = this.Read_String(wkt)
@@ -160,7 +168,7 @@ func (this *Algorithm_ConvexHullTest) TestToArray() {
 }
 func TestAlgorithm_ConvexHullTest_testAllIdenticalPoints(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_ConvexHullTest_new(jlit_491)
+		tc := Algorithm_ConvexHullTest_new(jlit_504)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestAllIdenticalPoints()
@@ -168,7 +176,7 @@ func TestAlgorithm_ConvexHullTest_testAllIdenticalPoints(t *testing.T) {
 }
 func TestAlgorithm_ConvexHullTest_testCollinearPoints(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_ConvexHullTest_new(jlit_492)
+		tc := Algorithm_ConvexHullTest_new(jlit_505)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestCollinearPoints()
@@ -176,7 +184,7 @@ func TestAlgorithm_ConvexHullTest_testCollinearPoints(t *testing.T) {
 }
 func TestAlgorithm_ConvexHullTest_testCollinearPointsLessTinyX(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_ConvexHullTest_new(jlit_493)
+		tc := Algorithm_ConvexHullTest_new(jlit_506)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestCollinearPointsLessTinyX()
@@ -184,7 +192,7 @@ func TestAlgorithm_ConvexHullTest_testCollinearPointsLessTinyX(t *testing.T) {
 }
 func TestAlgorithm_ConvexHullTest_testCollinearPointsTinyX(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_ConvexHullTest_new(jlit_494)
+		tc := Algorithm_ConvexHullTest_new(jlit_507)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestCollinearPointsTinyX()
@@ -192,7 +200,7 @@ func TestAlgorithm_ConvexHullTest_testCollinearPointsTinyX(t *testing.T) {
 }
 func TestAlgorithm_ConvexHullTest_testGEOSSortFailure(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_ConvexHullTest_new(jlit_495)
+		tc := Algorithm_ConvexHullTest_new(jlit_508)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestGEOSSortFailure()
@@ -200,15 +208,23 @@ func TestAlgorithm_ConvexHullTest_testGEOSSortFailure(t *testing.T) {
 }
 func TestAlgorithm_ConvexHullTest_testGEOS_850(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_ConvexHullTest_new(jlit_496)
+		tc := Algorithm_ConvexHullTest_new(jlit_509)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestGEOS_850()
 	})
 }
+func TestAlgorithm_ConvexHullTest_testInputUnmodified(t *testing.T) {
+	junit.Run(t, func() {
+		tc := Algorithm_ConvexHullTest_new(jlit_510)
+		tc.SetUp_impl()
+		defer tc.TearDown()
+		tc.TestInputUnmodified()
+	})
+}
 func TestAlgorithm_ConvexHullTest_testLineCollinear(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_ConvexHullTest_new(jlit_497)
+		tc := Algorithm_ConvexHullTest_new(jlit_511)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestLineCollinear()
@@ -216,7 +232,7 @@ func TestAlgorithm_ConvexHullTest_testLineCollinear(t *testing.T) {
 }
 func TestAlgorithm_ConvexHullTest_testLineCollinear2(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_ConvexHullTest_new(jlit_498)
+		tc := Algorithm_ConvexHullTest_new(jlit_512)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestLineCollinear2()
@@ -224,7 +240,7 @@ func TestAlgorithm_ConvexHullTest_testLineCollinear2(t *testing.T) {
 }
 func TestAlgorithm_ConvexHullTest_testManyIdenticalPoints(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_ConvexHullTest_new(jlit_499)
+		tc := Algorithm_ConvexHullTest_new(jlit_513)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestManyIdenticalPoints()
@@ -232,7 +248,7 @@ func TestAlgorithm_ConvexHullTest_testManyIdenticalPoints(t *testing.T) {
 }
 func TestAlgorithm_ConvexHullTest_testMultiCollinearEqual12(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_ConvexHullTest_new(jlit_500)
+		tc := Algorithm_ConvexHullTest_new(jlit_514)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMultiCollinearEqual12()
@@ -240,7 +256,7 @@ func TestAlgorithm_ConvexHullTest_testMultiCollinearEqual12(t *testing.T) {
 }
 func TestAlgorithm_ConvexHullTest_testMultiPoint(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_ConvexHullTest_new(jlit_501)
+		tc := Algorithm_ConvexHullTest_new(jlit_515)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMultiPoint()
@@ -248,7 +264,7 @@ func TestAlgorithm_ConvexHullTest_testMultiPoint(t *testing.T) {
 }
 func TestAlgorithm_ConvexHullTest_testMultiPointCollinearEqual23(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_ConvexHullTest_new(jlit_502)
+		tc := Algorithm_ConvexHullTest_new(jlit_516)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMultiPointCollinearEqual23()
@@ -256,7 +272,7 @@ func TestAlgorithm_ConvexHullTest_testMultiPointCollinearEqual23(t *testing.T) {
 }
 func TestAlgorithm_ConvexHullTest_testMultiPointCollinearEqualNone(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_ConvexHullTest_new(jlit_503)
+		tc := Algorithm_ConvexHullTest_new(jlit_517)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMultiPointCollinearEqualNone()
@@ -264,7 +280,7 @@ func TestAlgorithm_ConvexHullTest_testMultiPointCollinearEqualNone(t *testing.T)
 }
 func TestAlgorithm_ConvexHullTest_testMultiPointLinear(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_ConvexHullTest_new(jlit_504)
+		tc := Algorithm_ConvexHullTest_new(jlit_518)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMultiPointLinear()
@@ -272,7 +288,7 @@ func TestAlgorithm_ConvexHullTest_testMultiPointLinear(t *testing.T) {
 }
 func TestAlgorithm_ConvexHullTest_testToArray(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_ConvexHullTest_new(jlit_505)
+		tc := Algorithm_ConvexHullTest_new(jlit_519)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestToArray()

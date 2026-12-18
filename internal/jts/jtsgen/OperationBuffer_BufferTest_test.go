@@ -5,6 +5,7 @@ package jtsgen
 import (
 	"github.com/peterstace/simplefeatures/internal/jts/java"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
+	"math"
 	"testing"
 	"unsafe"
 )
@@ -40,20 +41,20 @@ func OperationBuffer_BufferTest_isInstance(o any) bool {
 	return ok
 }
 func OperationBuffer_BufferTest_isKind(p *Testjts_GeometryTestCase) bool {
-	return p != nil && p.jkind_ >= 246 && p.jkind_ <= 246
+	return p != nil && p.jkind_ >= 258 && p.jkind_ <= 258
 }
 func OperationBuffer_BufferTest_downcast(p *Testjts_GeometryTestCase) *OperationBuffer_BufferTest {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 246 || p.jkind_ > 246 {
+	if p.jkind_ < 258 || p.jkind_ > 258 {
 		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.buffer.BufferTest"))
 	}
 	return (*OperationBuffer_BufferTest)(unsafe.Pointer(p))
 }
 func OperationBuffer_BufferTest_new(name *java.String) *OperationBuffer_BufferTest {
 	this := &OperationBuffer_BufferTest{}
-	this.jkind_ = 246
+	this.jkind_ = 258
 	this.JSetSelf(this)
 	this.OperationBuffer_BufferTest_init(name)
 	return this
@@ -61,17 +62,32 @@ func OperationBuffer_BufferTest_new(name *java.String) *OperationBuffer_BufferTe
 func (this *OperationBuffer_BufferTest) OperationBuffer_BufferTest_init(name *java.String) {
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
+func OperationBuffer_BufferTest_infCoords(size int32) []*Geom_Coordinate {
+	var coords []*Geom_Coordinate = make([]*Geom_Coordinate, size)
+	{
+		var i int32 = int32(0)
+		for ; i < size; i++ {
+			coords[i] = Geom_Coordinate_new_double_double(math.Inf(1), math.Inf(1))
+		}
+	}
+	return coords
+}
 func OperationBuffer_BufferTest_bufParamRoundMitre(mitreLimit float64) *OperationBuffer_BufferParameters {
 	var param *OperationBuffer_BufferParameters = OperationBuffer_BufferParameters_new()
 	param.SetJoinStyle_int(int32(2))
 	param.SetMitreLimit_double(mitreLimit)
 	return param
 }
+func OperationBuffer_BufferTest_bufParamEndCapFlat() *OperationBuffer_BufferParameters {
+	var param *OperationBuffer_BufferParameters = OperationBuffer_BufferParameters_new()
+	param.SetEndCapStyle_int(int32(2))
+	return param
+}
 func (this *OperationBuffer_BufferTest) TestFirst() {
 	this.TestMultiLineString_separateBuffers_floatingSingle()
 }
 func (this *OperationBuffer_BufferTest) TestPointBufferSegmentCount() {
-	var g *Geom_Geometry = this.Read_String(jlit_2800)
+	var g *Geom_Geometry = this.Read_String(jlit_3138)
 	this.checkPointBufferSegmentCount_Geometry_double_int(g, float64(int32(80)), int32(53))
 	this.checkPointBufferSegmentCount_Geometry_double_int(g, float64(int32(80)), int32(129))
 }
@@ -81,267 +97,267 @@ func (this *OperationBuffer_BufferTest) checkPointBufferSegmentCount_Geometry_do
 	junit.TestCase_assertEquals_int_int(segsExpected, buf.GetNumPoints())
 }
 func (this *OperationBuffer_BufferTest) TestMultiLineString_depthFailure() {
-	OperationBuffer_BufferValidator_new_double_String(float64(int32(15)), jlit_2801).SetEmptyBufferExpected_boolean(false).Test()
+	OperationBuffer_BufferValidator_new_double_String(float64(int32(15)), jlit_3139).SetEmptyBufferExpected_boolean(false).Test()
 }
 func (this *OperationBuffer_BufferTest) TestMultiLineString_separateBuffers_floating() {
-	OperationBuffer_BufferValidator_new_double_String(float64(0.01), jlit_2802).SetBufferHolesExpected_boolean(false).SetEmptyBufferExpected_boolean(false).Test()
+	OperationBuffer_BufferValidator_new_double_String(float64(0.01), jlit_3140).SetBufferHolesExpected_boolean(false).SetEmptyBufferExpected_boolean(false).Test()
 }
 func (this *OperationBuffer_BufferTest) TestMultiLineString2_buffersTouchToMakeHole_floating() {
-	OperationBuffer_BufferValidator_new_double_String(float64(0.037), jlit_2802).SetBufferHolesExpected_boolean(true).SetEmptyBufferExpected_boolean(false).Test()
+	OperationBuffer_BufferValidator_new_double_String(float64(0.037), jlit_3140).SetBufferHolesExpected_boolean(true).SetEmptyBufferExpected_boolean(false).Test()
 }
 func (this *OperationBuffer_BufferTest) TestMultiLineString3_holeVanishes_floating() {
-	OperationBuffer_BufferValidator_new_double_String(float64(0.16), jlit_2802).SetBufferHolesExpected_boolean(false).SetEmptyBufferExpected_boolean(false).Test()
+	OperationBuffer_BufferValidator_new_double_String(float64(0.16), jlit_3140).SetBufferHolesExpected_boolean(false).SetEmptyBufferExpected_boolean(false).Test()
 }
 func (this *OperationBuffer_BufferTest) TestMultiLineString4_reallyBigDistance_floating() {
-	OperationBuffer_BufferValidator_new_double_String(float64(1.0e10), jlit_2802).SetBufferHolesExpected_boolean(false).SetEmptyBufferExpected_boolean(false).Test()
+	OperationBuffer_BufferValidator_new_double_String(float64(1.0e10), jlit_3140).SetBufferHolesExpected_boolean(false).SetEmptyBufferExpected_boolean(false).Test()
 }
 func (this *OperationBuffer_BufferTest) TestMultiLineString_separateBuffers_floatingSingle() {
-	var bv *OperationBuffer_BufferValidator = OperationBuffer_BufferValidator_new_double_String_boolean(float64(0.01), jlit_2802, false)
+	var bv *OperationBuffer_BufferValidator = OperationBuffer_BufferValidator_new_double_String_boolean(float64(0.01), jlit_3140, false)
 	bv.SetBufferHolesExpected_boolean(false)
 	bv.SetEmptyBufferExpected_boolean(true)
 	bv.SetPrecisionModel_PrecisionModel(Geom_PrecisionModel_new_Type(Geom_PrecisionModel_FLOATING_SINGLE))
 	bv.Test()
 }
 func (this *OperationBuffer_BufferTest) TestMultiLineString2_buffersTouchToMakeHole_floatingSingle() {
-	OperationBuffer_BufferValidator_new_double_String_boolean(float64(0.037), jlit_2802, false).SetBufferHolesExpected_boolean(false).SetEmptyBufferExpected_boolean(true).SetPrecisionModel_PrecisionModel(Geom_PrecisionModel_new_Type(Geom_PrecisionModel_FLOATING_SINGLE)).Test()
+	OperationBuffer_BufferValidator_new_double_String_boolean(float64(0.037), jlit_3140, false).SetBufferHolesExpected_boolean(false).SetEmptyBufferExpected_boolean(true).SetPrecisionModel_PrecisionModel(Geom_PrecisionModel_new_Type(Geom_PrecisionModel_FLOATING_SINGLE)).Test()
 }
 func (this *OperationBuffer_BufferTest) TestMultiLineString3_holeVanishes_floatingSingle() {
-	OperationBuffer_BufferValidator_new_double_String_boolean(float64(0.16), jlit_2802, false).SetBufferHolesExpected_boolean(false).SetEmptyBufferExpected_boolean(true).SetPrecisionModel_PrecisionModel(Geom_PrecisionModel_new_Type(Geom_PrecisionModel_FLOATING_SINGLE)).Test()
+	OperationBuffer_BufferValidator_new_double_String_boolean(float64(0.16), jlit_3140, false).SetBufferHolesExpected_boolean(false).SetEmptyBufferExpected_boolean(true).SetPrecisionModel_PrecisionModel(Geom_PrecisionModel_new_Type(Geom_PrecisionModel_FLOATING_SINGLE)).Test()
 }
 func (this *OperationBuffer_BufferTest) TestMultiLineString4_reallyBigDistance_floatingSingle() {
-	OperationBuffer_BufferValidator_new_double_String(float64(1.0e10), jlit_2802).SetBufferHolesExpected_boolean(false).SetEmptyBufferExpected_boolean(false).SetPrecisionModel_PrecisionModel(Geom_PrecisionModel_new_Type(Geom_PrecisionModel_FLOATING_SINGLE)).Test()
+	OperationBuffer_BufferValidator_new_double_String(float64(1.0e10), jlit_3140).SetBufferHolesExpected_boolean(false).SetEmptyBufferExpected_boolean(false).SetPrecisionModel_PrecisionModel(Geom_PrecisionModel_new_Type(Geom_PrecisionModel_FLOATING_SINGLE)).Test()
 }
 func (this *OperationBuffer_BufferTest) TestPolygon_MultipleHoles() {
-	OperationBuffer_BufferValidator_new_double_String(float64(10.0), jlit_2803).SetBufferHolesExpected_boolean(true).SetEmptyBufferExpected_boolean(false).SetPrecisionModel_PrecisionModel(Geom_PrecisionModel_new_Type(Geom_PrecisionModel_FLOATING)).Test()
+	OperationBuffer_BufferValidator_new_double_String(float64(10.0), jlit_3141).SetBufferHolesExpected_boolean(true).SetEmptyBufferExpected_boolean(false).SetPrecisionModel_PrecisionModel(Geom_PrecisionModel_new_Type(Geom_PrecisionModel_FLOATING)).Test()
 }
 func (this *OperationBuffer_BufferTest) Test1() {
-	OperationBuffer_BufferValidator_new_double_String(float64(int32(0)), jlit_787).SetEmptyBufferExpected_boolean(true).Test()
+	OperationBuffer_BufferValidator_new_double_String(float64(int32(0)), jlit_822).SetEmptyBufferExpected_boolean(true).Test()
 }
 func (this *OperationBuffer_BufferTest) Test2() {
-	OperationBuffer_BufferValidator_new_double_String(float64(int32(0)), jlit_2804).SetEmptyBufferExpected_boolean(true).Test()
+	OperationBuffer_BufferValidator_new_double_String(float64(int32(0)), jlit_3142).SetEmptyBufferExpected_boolean(true).Test()
 }
 func (this *OperationBuffer_BufferTest) Test1a() {
-	OperationBuffer_BufferValidator_new_double_String(float64(int32(-1)), jlit_787).SetEmptyBufferExpected_boolean(true).Test()
+	OperationBuffer_BufferValidator_new_double_String(float64(int32(-1)), jlit_822).SetEmptyBufferExpected_boolean(true).Test()
 }
 func (this *OperationBuffer_BufferTest) Test2a() {
-	OperationBuffer_BufferValidator_new_double_String(float64(int32(-1)), jlit_2804).SetEmptyBufferExpected_boolean(true).Test()
+	OperationBuffer_BufferValidator_new_double_String(float64(int32(-1)), jlit_3142).SetEmptyBufferExpected_boolean(true).Test()
 }
 func (this *OperationBuffer_BufferTest) Test3() {
-	OperationBuffer_BufferValidator_new_double_String(float64(int32(10)), jlit_2805).Test()
+	OperationBuffer_BufferValidator_new_double_String(float64(int32(10)), jlit_3143).Test()
 }
 func (this *OperationBuffer_BufferTest) Test4() {
-	OperationBuffer_BufferValidator_new_double_String(float64(int32(50)), jlit_2806).Test()
+	OperationBuffer_BufferValidator_new_double_String(float64(int32(50)), jlit_3144).Test()
 }
 func (this *OperationBuffer_BufferTest) Test5() {
-	OperationBuffer_BufferValidator_new_double_String(float64(int32(0)), jlit_2807).Test()
+	OperationBuffer_BufferValidator_new_double_String(float64(int32(0)), jlit_3145).Test()
 }
 func (this *OperationBuffer_BufferTest) Test6() {
-	OperationBuffer_BufferValidator_new_double_String(float64(int32(10)), jlit_2808).Test()
+	OperationBuffer_BufferValidator_new_double_String(float64(int32(10)), jlit_3146).Test()
 }
 func (this *OperationBuffer_BufferTest) Test7() {
-	OperationBuffer_BufferValidator_new_double_String(float64(int32(10)), jlit_2809).Test()
+	OperationBuffer_BufferValidator_new_double_String(float64(int32(10)), jlit_3147).Test()
 }
 func (this *OperationBuffer_BufferTest) Test8() {
-	OperationBuffer_BufferValidator_new_double_String(float64(int32(200)), jlit_2809).Test()
+	OperationBuffer_BufferValidator_new_double_String(float64(int32(200)), jlit_3147).Test()
 }
 func (this *OperationBuffer_BufferTest) Test9() {
-	OperationBuffer_BufferValidator_new_double_String(float64(int32(-10)), jlit_2810).Test()
+	OperationBuffer_BufferValidator_new_double_String(float64(int32(-10)), jlit_3148).Test()
 }
 func (this *OperationBuffer_BufferTest) Test10() {
-	OperationBuffer_BufferValidator_new_double_String(float64(int32(10)), jlit_2811).Test()
+	OperationBuffer_BufferValidator_new_double_String(float64(int32(10)), jlit_3149).Test()
 }
 func (this *OperationBuffer_BufferTest) Test11() {
-	OperationBuffer_BufferValidator_new_double_String(float64(int32(5)), jlit_2812).Test()
+	OperationBuffer_BufferValidator_new_double_String(float64(int32(5)), jlit_3150).Test()
 }
 func (this *OperationBuffer_BufferTest) Test12() {
-	OperationBuffer_BufferValidator_new_double_String(float64(int32(-17)), jlit_2813).Test()
+	OperationBuffer_BufferValidator_new_double_String(float64(int32(-17)), jlit_3151).Test()
 }
 func (this *OperationBuffer_BufferTest) Test13() {
-	OperationBuffer_BufferValidator_new_double_String(float64(int32(-17)), jlit_2814).Test()
+	OperationBuffer_BufferValidator_new_double_String(float64(int32(-17)), jlit_3152).Test()
 }
 func (this *OperationBuffer_BufferTest) Test14() {
-	OperationBuffer_BufferValidator_new_double_String(float64(int32(-14)), jlit_2814).Test()
+	OperationBuffer_BufferValidator_new_double_String(float64(int32(-14)), jlit_3152).Test()
 }
 func (this *OperationBuffer_BufferTest) Test15() {
-	OperationBuffer_BufferValidator_new_double_String(float64(int32(26)), jlit_2815).Test()
+	OperationBuffer_BufferValidator_new_double_String(float64(int32(26)), jlit_3153).Test()
 }
 func (this *OperationBuffer_BufferTest) Test16() {
-	OperationBuffer_BufferValidator_new_double_String(float64(int32(-7)), jlit_2812).Test()
+	OperationBuffer_BufferValidator_new_double_String(float64(int32(-7)), jlit_3150).Test()
 }
 func (this *OperationBuffer_BufferTest) Test17() {
-	OperationBuffer_BufferValidator_new_double_String(float64(int32(-183)), jlit_2816).Test()
+	OperationBuffer_BufferValidator_new_double_String(float64(int32(-183)), jlit_3154).Test()
 }
 func (this *OperationBuffer_BufferTest) Test18() {
-	OperationBuffer_BufferValidator_new_double_String(float64(int32(20)), jlit_2817).Test()
+	OperationBuffer_BufferValidator_new_double_String(float64(int32(20)), jlit_3155).Test()
 }
 func (this *OperationBuffer_BufferTest) Test19() {
-	OperationBuffer_BufferValidator_new_double_String(float64(int32(21)), jlit_2818).Test()
+	OperationBuffer_BufferValidator_new_double_String(float64(int32(21)), jlit_3156).Test()
 }
 func (this *OperationBuffer_BufferTest) Test20() {
-	OperationBuffer_BufferValidator_new_double_String(float64(int32(1000)), jlit_2819).Test()
+	OperationBuffer_BufferValidator_new_double_String(float64(int32(1000)), jlit_3157).Test()
 }
 func (this *OperationBuffer_BufferTest) Test21() {
-	OperationBuffer_BufferValidator_new_double_String(float64(int32(18)), jlit_2820).Test()
+	OperationBuffer_BufferValidator_new_double_String(float64(int32(18)), jlit_3158).Test()
 }
 func (this *OperationBuffer_BufferTest) Test22() {
-	OperationBuffer_BufferValidator_new_double_String(float64(int32(15)), jlit_2821).Test()
+	OperationBuffer_BufferValidator_new_double_String(float64(int32(15)), jlit_3159).Test()
 }
 func (this *OperationBuffer_BufferTest) Test23() {
-	OperationBuffer_BufferValidator_new_double_String(float64(int32(25)), jlit_2822).Test()
+	OperationBuffer_BufferValidator_new_double_String(float64(int32(25)), jlit_3160).Test()
 }
 func (this *OperationBuffer_BufferTest) Test24() {
-	OperationBuffer_BufferValidator_new_double_String(float64(int32(160)), jlit_2823).Test()
+	OperationBuffer_BufferValidator_new_double_String(float64(int32(160)), jlit_3161).Test()
 }
 func (this *OperationBuffer_BufferTest) Test25() {
-	OperationBuffer_BufferValidator_new_double_String(float64(int32(-3)), jlit_2824).Test()
+	OperationBuffer_BufferValidator_new_double_String(float64(int32(-3)), jlit_3162).Test()
 }
 func (this *OperationBuffer_BufferTest) Test26() {
-	OperationBuffer_BufferValidator_new_double_String(float64(int32(6)), jlit_2825).Test()
+	OperationBuffer_BufferValidator_new_double_String(float64(int32(6)), jlit_3163).Test()
 }
 func (this *OperationBuffer_BufferTest) Test27() {
-	OperationBuffer_BufferValidator_new_double_String(float64(int32(-30)), jlit_2826).Test()
+	OperationBuffer_BufferValidator_new_double_String(float64(int32(-30)), jlit_3164).Test()
 }
 func (this *OperationBuffer_BufferTest) Test28() {
-	OperationBuffer_BufferValidator_new_double_String(float64(int32(30)), jlit_2827).Test()
+	OperationBuffer_BufferValidator_new_double_String(float64(int32(30)), jlit_3165).Test()
 }
 func (this *OperationBuffer_BufferTest) Test29() {
-	OperationBuffer_BufferValidator_new_double_String(float64(int32(26)), jlit_2828).Test()
+	OperationBuffer_BufferValidator_new_double_String(float64(int32(26)), jlit_3166).Test()
 }
 func (this *OperationBuffer_BufferTest) Test30() {
-	OperationBuffer_BufferValidator_new_double_String(float64(int32(260)), jlit_2829).Test()
+	OperationBuffer_BufferValidator_new_double_String(float64(int32(260)), jlit_3167).Test()
 }
 func (this *OperationBuffer_BufferTest) Test31() {
-	OperationBuffer_BufferValidator_new_double_String(float64(0.1), jlit_2830).Test()
+	OperationBuffer_BufferValidator_new_double_String(float64(0.1), jlit_3168).Test()
 }
 func (this *OperationBuffer_BufferTest) Test32() {
-	OperationBuffer_BufferValidator_new_double_String(float64(int32(30)), jlit_2831).Test()
+	OperationBuffer_BufferValidator_new_double_String(float64(int32(30)), jlit_3169).Test()
 }
 func (this *OperationBuffer_BufferTest) Test33() {
 }
 func (this *OperationBuffer_BufferTest) Test34() {
-	OperationBuffer_BufferValidator_new_double_String(float64(int32(1)), jlit_2832).Test()
+	OperationBuffer_BufferValidator_new_double_String(float64(int32(1)), jlit_3170).Test()
 }
 func (this *OperationBuffer_BufferTest) Test35() {
-	OperationBuffer_BufferValidator_new_double_String(float64(int32(20)), jlit_2833).Test()
+	OperationBuffer_BufferValidator_new_double_String(float64(int32(20)), jlit_3171).Test()
 }
 func (this *OperationBuffer_BufferTest) Test36() {
-	OperationBuffer_BufferValidator_new_double_String(float64(int32(20)), jlit_2834).Test()
+	OperationBuffer_BufferValidator_new_double_String(float64(int32(20)), jlit_3172).Test()
 }
 func (this *OperationBuffer_BufferTest) Test37() {
-	OperationBuffer_BufferValidator_new_double_String(float64(int32(300)), jlit_2835).Test()
+	OperationBuffer_BufferValidator_new_double_String(float64(int32(300)), jlit_3173).Test()
 }
 func (this *OperationBuffer_BufferTest) Test38() {
-	OperationBuffer_BufferValidator_new_double_String(float64(int32(300)), jlit_2836).Test()
+	OperationBuffer_BufferValidator_new_double_String(float64(int32(300)), jlit_3174).Test()
 }
 func (this *OperationBuffer_BufferTest) Test39() {
-	OperationBuffer_BufferValidator_new_double_String(float64(int32(30)), jlit_2837).Test()
+	OperationBuffer_BufferValidator_new_double_String(float64(int32(30)), jlit_3175).Test()
 }
 func (this *OperationBuffer_BufferTest) TestFloatingPrecision1() {
-	OperationBuffer_BufferValidator_new_double_String(float64(int32(100)), jlit_2838).Test()
+	OperationBuffer_BufferValidator_new_double_String(float64(int32(100)), jlit_3176).Test()
 }
 func (this *OperationBuffer_BufferTest) TestFloatingPrecision2() {
-	OperationBuffer_BufferValidator_new_double_String(float64(int32(100)), jlit_2839).Test()
+	OperationBuffer_BufferValidator_new_double_String(float64(int32(100)), jlit_3177).Test()
 }
 func (this *OperationBuffer_BufferTest) TestFloatingPrecision3() {
-	OperationBuffer_BufferValidator_new_double_String(float64(int32(100)), jlit_2840).Test()
+	OperationBuffer_BufferValidator_new_double_String(float64(int32(100)), jlit_3178).Test()
 }
 func (this *OperationBuffer_BufferTest) TestFloatingPrecision4() {
-	OperationBuffer_BufferValidator_new_double_String(float64(int32(100)), jlit_2841).Test()
+	OperationBuffer_BufferValidator_new_double_String(float64(int32(100)), jlit_3179).Test()
 }
 func (this *OperationBuffer_BufferTest) TestFloatingPrecision5() {
-	OperationBuffer_BufferValidator_new_double_String(float64(int32(100)), jlit_2842).Test()
+	OperationBuffer_BufferValidator_new_double_String(float64(int32(100)), jlit_3180).Test()
 }
 func (this *OperationBuffer_BufferTest) TestFloatingPrecision6() {
-	OperationBuffer_BufferValidator_new_double_String(float64(int32(100)), jlit_2843).Test()
+	OperationBuffer_BufferValidator_new_double_String(float64(int32(100)), jlit_3181).Test()
 }
 func (this *OperationBuffer_BufferTest) TestFloatingPrecision7() {
-	OperationBuffer_BufferValidator_new_double_String(float64(int32(100)), jlit_2844).Test()
+	OperationBuffer_BufferValidator_new_double_String(float64(int32(100)), jlit_3182).Test()
 }
 func (this *OperationBuffer_BufferTest) TestFloatingPrecision8() {
-	OperationBuffer_BufferValidator_new_double_String(float64(int32(100)), jlit_2845).Test()
+	OperationBuffer_BufferValidator_new_double_String(float64(int32(100)), jlit_3183).Test()
 }
 func (this *OperationBuffer_BufferTest) TestFloatingPrecision9() {
-	OperationBuffer_BufferValidator_new_double_String(float64(int32(100)), jlit_2846).Test()
+	OperationBuffer_BufferValidator_new_double_String(float64(int32(100)), jlit_3184).Test()
 }
 func (this *OperationBuffer_BufferTest) TestFloatingPrecision10() {
-	OperationBuffer_BufferValidator_new_double_String(float64(int32(100)), jlit_2847).Test()
+	OperationBuffer_BufferValidator_new_double_String(float64(int32(100)), jlit_3185).Test()
 }
 func (this *OperationBuffer_BufferTest) TestFloatingPrecision11() {
-	OperationBuffer_BufferValidator_new_double_String(float64(int32(100)), jlit_2848).Test()
+	OperationBuffer_BufferValidator_new_double_String(float64(int32(100)), jlit_3186).Test()
 }
 func (this *OperationBuffer_BufferTest) TestFloatingPrecision12() {
-	OperationBuffer_BufferValidator_new_double_String(float64(int32(100)), jlit_2849).Test()
+	OperationBuffer_BufferValidator_new_double_String(float64(int32(100)), jlit_3187).Test()
 }
 func (this *OperationBuffer_BufferTest) TestFloatingPrecision13() {
-	OperationBuffer_BufferValidator_new_double_String(float64(int32(100)), jlit_2850).Test()
+	OperationBuffer_BufferValidator_new_double_String(float64(int32(100)), jlit_3188).Test()
 }
 func (this *OperationBuffer_BufferTest) TestFloatingPrecision14() {
-	OperationBuffer_BufferValidator_new_double_String(float64(int32(100)), jlit_2851).Test()
+	OperationBuffer_BufferValidator_new_double_String(float64(int32(100)), jlit_3189).Test()
 }
 func (this *OperationBuffer_BufferTest) TestQuickPolygonUnion() {
-	var a *Geom_Geometry = this.Read_String(jlit_2778)
-	var b *Geom_Geometry = this.Read_String(jlit_2852)
+	var a *Geom_Geometry = this.Read_String(jlit_3116)
+	var b *Geom_Geometry = this.Read_String(jlit_3190)
 	var polygons []*Geom_Geometry = []*Geom_Geometry{a, b}
 	var polygonCollection *Geom_GeometryCollection = Geom_GeometryFactory_new().CreateGeometryCollection_GeometryArr(polygons)
 	var union *Geom_Geometry = polygonCollection.Buffer_double(float64(int32(0)))
-	junit.TestCase_assertEquals_String_String(jlit_2853, union.ToString())
+	junit.TestCase_assertEquals_String_String(jlit_3191, union.ToString())
 }
 func (this *OperationBuffer_BufferTest) TestBowtiePolygonLargestAreaRetained() {
-	var a *Geom_Geometry = this.Read_String(jlit_645)
+	var a *Geom_Geometry = this.Read_String(jlit_680)
 	var result *Geom_Geometry = a.Buffer_double(float64(int32(0)))
-	var expected *Geom_Geometry = this.Read_String(jlit_2854)
+	var expected *Geom_Geometry = this.Read_String(jlit_3192)
 	this.CheckEqual_Geometry_Geometry(expected, result)
 }
 func (this *OperationBuffer_BufferTest) TestBowtiePolygonHoleLargestAreaRetained() {
-	var a *Geom_Geometry = this.Read_String(jlit_2855)
+	var a *Geom_Geometry = this.Read_String(jlit_3193)
 	var result *Geom_Geometry = a.Buffer_double(float64(int32(0)))
-	var expected *Geom_Geometry = this.Read_String(jlit_2856)
+	var expected *Geom_Geometry = this.Read_String(jlit_3194)
 	this.CheckEqual_Geometry_Geometry(expected, result)
 }
 func (this *OperationBuffer_BufferTest) TestPolygon4NegBufferEmpty() {
-	var wkt *java.String = jlit_2857
-	this.checkBufferEmpty_String_double_boolean(wkt, float64(int32(-9)), false)
-	this.checkBufferEmpty_String_double_boolean(wkt, float64(int32(-10)), true)
-	this.checkBufferEmpty_String_double_boolean(wkt, float64(int32(-15)), true)
-	this.checkBufferEmpty_String_double_boolean(wkt, float64(int32(-18)), true)
+	var wkt *java.String = jlit_3195
+	this.checkBufferPolygonEmpty_String_double_boolean(wkt, float64(int32(-9)), false)
+	this.checkBufferPolygonEmpty_String_double_boolean(wkt, float64(int32(-10)), true)
+	this.checkBufferPolygonEmpty_String_double_boolean(wkt, float64(int32(-15)), true)
+	this.checkBufferPolygonEmpty_String_double_boolean(wkt, float64(int32(-18)), true)
 }
 func (this *OperationBuffer_BufferTest) TestPolygon5NegBufferEmpty() {
-	var wkt *java.String = jlit_2858
-	this.checkBufferEmpty_String_double_boolean(wkt, float64(int32(-8)), false)
-	this.checkBufferEmpty_String_double_boolean(wkt, float64(-8.6), true)
-	this.checkBufferEmpty_String_double_boolean(wkt, float64(-9.6), true)
-	this.checkBufferEmpty_String_double_boolean(wkt, float64(int32(-11)), true)
+	var wkt *java.String = jlit_3196
+	this.checkBufferPolygonEmpty_String_double_boolean(wkt, float64(int32(-8)), false)
+	this.checkBufferPolygonEmpty_String_double_boolean(wkt, float64(-8.6), true)
+	this.checkBufferPolygonEmpty_String_double_boolean(wkt, float64(-9.6), true)
+	this.checkBufferPolygonEmpty_String_double_boolean(wkt, float64(int32(-11)), true)
 }
 func (this *OperationBuffer_BufferTest) TestPolygonHole5BufferNoHole() {
-	var wkt *java.String = jlit_2859
+	var wkt *java.String = jlit_3197
 	this.checkBufferHasHole_String_double_boolean(wkt, float64(int32(8)), true)
 	this.checkBufferHasHole_String_double_boolean(wkt, float64(8.6), false)
 	this.checkBufferHasHole_String_double_boolean(wkt, float64(9.6), false)
 	this.checkBufferHasHole_String_double_boolean(wkt, float64(int32(11)), false)
 }
 func (this *OperationBuffer_BufferTest) TestMultiPolygonElementRemoved() {
-	var wkt *java.String = jlit_2860
+	var wkt *java.String = jlit_3198
 	this.checkBufferNumGeometries_String_double_int(wkt, float64(int32(-9)), int32(2))
 	this.checkBufferNumGeometries_String_double_int(wkt, float64(int32(-10)), int32(1))
 	this.checkBufferNumGeometries_String_double_int(wkt, float64(int32(-15)), int32(1))
 	this.checkBufferNumGeometries_String_double_int(wkt, float64(int32(-18)), int32(1))
 }
 func (this *OperationBuffer_BufferTest) TestLineClosedNoHole() {
-	var wkt *java.String = jlit_2861
+	var wkt *java.String = jlit_3199
 	this.checkBufferHasHole_String_double_boolean(wkt, float64(int32(70)), false)
 }
 func (this *OperationBuffer_BufferTest) TestSmallPolygonNegativeBuffer_1() {
-	var wkt *java.String = jlit_2862
-	this.checkBuffer_String_double_String(wkt, float64(-3.8), jlit_2863)
-	this.checkBuffer_String_double_String(wkt, float64(int32(-7)), jlit_2864)
+	var wkt *java.String = jlit_3200
+	this.checkBuffer_String_double_String(wkt, float64(-3.8), jlit_3201)
+	this.checkBuffer_String_double_String(wkt, float64(int32(-7)), jlit_3202)
 }
 func (this *OperationBuffer_BufferTest) TestSmallPolygonNegativeBuffer_2() {
-	var wkt *java.String = jlit_2865
-	this.checkBuffer_String_double_String(wkt, float64(int32(-5)), jlit_2866)
-	this.checkBuffer_String_double_String(wkt, float64(int32(-30)), jlit_2867)
+	var wkt *java.String = jlit_3203
+	this.checkBuffer_String_double_String(wkt, float64(int32(-5)), jlit_3204)
+	this.checkBuffer_String_double_String(wkt, float64(int32(-30)), jlit_3205)
 }
 func (this *OperationBuffer_BufferTest) TestDefaultBuffer() {
-	var g *Geom_Geometry = this.Read_String(jlit_471).Buffer_double(float64(1.0))
+	var g *Geom_Geometry = this.Read_String(jlit_482).Buffer_double(float64(1.0))
 	var b *Geom_Geometry = g.GetBoundary()
 	var coords []*Geom_Coordinate = b.GetCoordinates()
 	junit.TestCase_assertEquals_int_int(int32(33), int32(len(coords)))
@@ -355,10 +371,63 @@ func (this *OperationBuffer_BufferTest) TestDefaultBuffer() {
 	junit.TestCase_assertEquals_Object_Object(any(float64(coords[int32(24)].y)), any(float64(1.0)))
 }
 func (this *OperationBuffer_BufferTest) TestRingStartSimplified() {
-	this.checkBuffer_String_double_BufferParameters_String(jlit_2868, float64(int32(20)), OperationBuffer_BufferTest_bufParamRoundMitre(float64(int32(5))), jlit_2869)
+	this.checkBuffer_String_double_BufferParameters_String(jlit_3206, float64(int32(20)), OperationBuffer_BufferTest_bufParamRoundMitre(float64(int32(5))), jlit_3207)
 }
 func (this *OperationBuffer_BufferTest) TestRingEndSimplified() {
-	this.checkBuffer_String_double_BufferParameters_String(jlit_2870, float64(int32(20)), OperationBuffer_BufferTest_bufParamRoundMitre(float64(int32(5))), jlit_2869)
+	this.checkBuffer_String_double_BufferParameters_String(jlit_3208, float64(int32(20)), OperationBuffer_BufferTest_bufParamRoundMitre(float64(int32(5))), jlit_3207)
+}
+func (this *OperationBuffer_BufferTest) TestPolygonQS_1KeepHoles() {
+	var wkt *java.String = jlit_3209
+	var geom *Geom_Polygon = Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(this.Read_String(wkt))))
+	var buf *Geom_Polygon = Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(geom.Buffer_double_int(float64(1.0e-5), int32(1)))))
+	junit.TestCase_assertEquals_int_int(geom.GetNumInteriorRing(), buf.GetNumInteriorRing())
+}
+func (this *OperationBuffer_BufferTest) TestRingHoleEroded() {
+	var wkt *java.String = jlit_3210
+	this.checkBuffer_String_double_String(wkt, float64(int32(100)), jlit_3211)
+	this.checkBuffer_String_double_String(wkt, float64(int32(10)), jlit_3212)
+	this.checkBuffer_String_double_String(wkt, float64(int32(2)), jlit_3213)
+}
+func (this *OperationBuffer_BufferTest) TestRingCCW() {
+	var wkt *java.String = jlit_3214
+	this.checkBuffer_String_double_String(wkt, float64(int32(1)), jlit_3215)
+}
+func (this *OperationBuffer_BufferTest) TestElementErodedEx() {
+	var wkt *java.String = jlit_3216
+	this.checkBuffer_String_double_String(wkt, float64(int32(-1)), jlit_3217)
+}
+func (this *OperationBuffer_BufferTest) TestBufferByZeroKeepsAllElements() {
+	var wkt *java.String = jlit_3218
+	this.checkBuffer_String_double_String(wkt, float64(int32(0)), jlit_3218)
+}
+func (this *OperationBuffer_BufferTest) TestArtifactsRemovedFromLineBuffer() {
+	var wkt *java.String = jlit_3219
+	this.checkBufferNumGeometries_String_double_int(wkt, float64(int32(100)), int32(1))
+}
+func (this *OperationBuffer_BufferTest) TestArtifactsRemovedFromLineBufferFlatEnd() {
+	var wkt *java.String = jlit_3220
+	var geom *Geom_Geometry = this.Read_String(wkt)
+	var buf *Geom_Geometry = OperationBuffer_BufferOp_bufferOp_Geometry_double_BufferParameters(geom, float64(int32(50)), OperationBuffer_BufferTest_bufParamEndCapFlat())
+	junit.TestCase_assertEquals_int_int(int32(1), buf.GetNumGeometries())
+}
+func (this *OperationBuffer_BufferTest) TestInvalidCoordPoint() {
+	var geom *Geom_Geometry = this.Read_String(jlit_2479)
+	this.checkBufferPolygonEmpty_Geometry_double_boolean(geom, float64(int32(1)), true)
+}
+func (this *OperationBuffer_BufferTest) TestInvalidCoordsLine() {
+	var geom *Geom_Geometry = this.Read_String(jlit_3221)
+	this.checkBufferPolygonEmpty_Geometry_double_boolean(geom, float64(int32(1)), true)
+}
+func (this *OperationBuffer_BufferTest) TestInvalidCoordShell() {
+	var geom *Geom_Geometry = (*Geom_Geometry)(unsafe.Pointer(Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(this.Read_String(jlit_3222))))))
+	this.checkBufferPolygonEmpty_Geometry_double_boolean(geom, float64(int32(1)), true)
+}
+func (this *OperationBuffer_BufferTest) TestInvalidCoordHole() {
+	var poly *Geom_Polygon = Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(this.Read_String(jlit_970))))
+	var polyInfHole *Geom_Polygon = Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(this.Read_String(jlit_3223))))
+	var bufferOrig *Geom_Geometry = poly.Buffer_double(float64(int32(1)))
+	var bufferInf *Geom_Geometry = polyInfHole.Buffer_double(float64(int32(1)))
+	this.CheckEqual_Geometry_Geometry(bufferOrig, bufferInf)
 }
 func (this *OperationBuffer_BufferTest) checkBuffer_String_double_BufferParameters_String(wkt *java.String, dist float64, param *OperationBuffer_BufferParameters, wktExpected *java.String) {
 	var geom *Geom_Geometry = this.Read_String(wkt)
@@ -372,9 +441,13 @@ func (this *OperationBuffer_BufferTest) checkBuffer_String_double_String(wkt *ja
 	var expected *Geom_Geometry = this.Read_String(wktExpected)
 	this.CheckEqual_Geometry_Geometry_double(expected, result, float64(0.01))
 }
-func (this *OperationBuffer_BufferTest) checkBufferEmpty_String_double_boolean(wkt *java.String, dist float64, isEmptyExpected bool) {
+func (this *OperationBuffer_BufferTest) checkBufferPolygonEmpty_String_double_boolean(wkt *java.String, dist float64, isEmptyExpected bool) {
 	var a *Geom_Geometry = this.Read_String(wkt)
-	var result *Geom_Geometry = a.Buffer_double(dist)
+	this.checkBufferPolygonEmpty_Geometry_double_boolean(a, dist, isEmptyExpected)
+}
+func (this *OperationBuffer_BufferTest) checkBufferPolygonEmpty_Geometry_double_boolean(geom *Geom_Geometry, dist float64, isEmptyExpected bool) {
+	var result *Geom_Geometry = geom.Buffer_double(dist)
+	junit.TestCase_assertTrue_boolean(Geom_Polygon_isKind((*Geom_Geometry)(unsafe.Pointer(result))))
 	junit.TestCase_assertTrue_boolean((isEmptyExpected == result.IsEmpty()))
 }
 func (this *OperationBuffer_BufferTest) checkBufferHasHole_String_double_boolean(wkt *java.String, dist float64, isHoleExpected bool) {
@@ -385,7 +458,7 @@ func (this *OperationBuffer_BufferTest) checkBufferHasHole_String_double_boolean
 func (this *OperationBuffer_BufferTest) checkBufferNumGeometries_String_double_int(wkt *java.String, dist float64, numExpected int32) {
 	var a *Geom_Geometry = this.Read_String(wkt)
 	var result *Geom_Geometry = a.Buffer_double(dist)
-	junit.TestCase_assertTrue_boolean((numExpected == result.GetNumGeometries()))
+	junit.TestCase_assertEquals_int_int(numExpected, result.GetNumGeometries())
 }
 func (this *OperationBuffer_BufferTest) hasHole_Geometry(geom *Geom_Geometry) bool {
 	{
@@ -401,7 +474,7 @@ func (this *OperationBuffer_BufferTest) hasHole_Geometry(geom *Geom_Geometry) bo
 }
 func TestOperationBuffer_BufferTest_test1(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_BufferTest_new(jlit_1961)
+		tc := OperationBuffer_BufferTest_new(jlit_2244)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.Test1()
@@ -409,7 +482,7 @@ func TestOperationBuffer_BufferTest_test1(t *testing.T) {
 }
 func TestOperationBuffer_BufferTest_test10(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_BufferTest_new(jlit_1962)
+		tc := OperationBuffer_BufferTest_new(jlit_2245)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.Test10()
@@ -417,7 +490,7 @@ func TestOperationBuffer_BufferTest_test10(t *testing.T) {
 }
 func TestOperationBuffer_BufferTest_test11(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_BufferTest_new(jlit_2871)
+		tc := OperationBuffer_BufferTest_new(jlit_3224)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.Test11()
@@ -425,7 +498,7 @@ func TestOperationBuffer_BufferTest_test11(t *testing.T) {
 }
 func TestOperationBuffer_BufferTest_test12(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_BufferTest_new(jlit_2872)
+		tc := OperationBuffer_BufferTest_new(jlit_3225)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.Test12()
@@ -433,7 +506,7 @@ func TestOperationBuffer_BufferTest_test12(t *testing.T) {
 }
 func TestOperationBuffer_BufferTest_test13(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_BufferTest_new(jlit_2873)
+		tc := OperationBuffer_BufferTest_new(jlit_3226)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.Test13()
@@ -441,7 +514,7 @@ func TestOperationBuffer_BufferTest_test13(t *testing.T) {
 }
 func TestOperationBuffer_BufferTest_test14(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_BufferTest_new(jlit_2874)
+		tc := OperationBuffer_BufferTest_new(jlit_3227)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.Test14()
@@ -449,7 +522,7 @@ func TestOperationBuffer_BufferTest_test14(t *testing.T) {
 }
 func TestOperationBuffer_BufferTest_test15(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_BufferTest_new(jlit_2875)
+		tc := OperationBuffer_BufferTest_new(jlit_3228)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.Test15()
@@ -457,7 +530,7 @@ func TestOperationBuffer_BufferTest_test15(t *testing.T) {
 }
 func TestOperationBuffer_BufferTest_test16(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_BufferTest_new(jlit_2876)
+		tc := OperationBuffer_BufferTest_new(jlit_3229)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.Test16()
@@ -465,7 +538,7 @@ func TestOperationBuffer_BufferTest_test16(t *testing.T) {
 }
 func TestOperationBuffer_BufferTest_test17(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_BufferTest_new(jlit_2877)
+		tc := OperationBuffer_BufferTest_new(jlit_3230)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.Test17()
@@ -473,7 +546,7 @@ func TestOperationBuffer_BufferTest_test17(t *testing.T) {
 }
 func TestOperationBuffer_BufferTest_test18(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_BufferTest_new(jlit_2878)
+		tc := OperationBuffer_BufferTest_new(jlit_3231)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.Test18()
@@ -481,7 +554,7 @@ func TestOperationBuffer_BufferTest_test18(t *testing.T) {
 }
 func TestOperationBuffer_BufferTest_test19(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_BufferTest_new(jlit_2879)
+		tc := OperationBuffer_BufferTest_new(jlit_3232)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.Test19()
@@ -489,7 +562,7 @@ func TestOperationBuffer_BufferTest_test19(t *testing.T) {
 }
 func TestOperationBuffer_BufferTest_test1a(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_BufferTest_new(jlit_2880)
+		tc := OperationBuffer_BufferTest_new(jlit_3233)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.Test1a()
@@ -497,7 +570,7 @@ func TestOperationBuffer_BufferTest_test1a(t *testing.T) {
 }
 func TestOperationBuffer_BufferTest_test2(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_BufferTest_new(jlit_1963)
+		tc := OperationBuffer_BufferTest_new(jlit_2246)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.Test2()
@@ -505,7 +578,7 @@ func TestOperationBuffer_BufferTest_test2(t *testing.T) {
 }
 func TestOperationBuffer_BufferTest_test20(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_BufferTest_new(jlit_2881)
+		tc := OperationBuffer_BufferTest_new(jlit_3234)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.Test20()
@@ -513,7 +586,7 @@ func TestOperationBuffer_BufferTest_test20(t *testing.T) {
 }
 func TestOperationBuffer_BufferTest_test21(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_BufferTest_new(jlit_2882)
+		tc := OperationBuffer_BufferTest_new(jlit_3235)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.Test21()
@@ -521,7 +594,7 @@ func TestOperationBuffer_BufferTest_test21(t *testing.T) {
 }
 func TestOperationBuffer_BufferTest_test22(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_BufferTest_new(jlit_2883)
+		tc := OperationBuffer_BufferTest_new(jlit_3236)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.Test22()
@@ -529,7 +602,7 @@ func TestOperationBuffer_BufferTest_test22(t *testing.T) {
 }
 func TestOperationBuffer_BufferTest_test23(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_BufferTest_new(jlit_2884)
+		tc := OperationBuffer_BufferTest_new(jlit_3237)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.Test23()
@@ -537,7 +610,7 @@ func TestOperationBuffer_BufferTest_test23(t *testing.T) {
 }
 func TestOperationBuffer_BufferTest_test24(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_BufferTest_new(jlit_2885)
+		tc := OperationBuffer_BufferTest_new(jlit_3238)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.Test24()
@@ -545,7 +618,7 @@ func TestOperationBuffer_BufferTest_test24(t *testing.T) {
 }
 func TestOperationBuffer_BufferTest_test25(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_BufferTest_new(jlit_2886)
+		tc := OperationBuffer_BufferTest_new(jlit_3239)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.Test25()
@@ -553,7 +626,7 @@ func TestOperationBuffer_BufferTest_test25(t *testing.T) {
 }
 func TestOperationBuffer_BufferTest_test26(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_BufferTest_new(jlit_2887)
+		tc := OperationBuffer_BufferTest_new(jlit_3240)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.Test26()
@@ -561,7 +634,7 @@ func TestOperationBuffer_BufferTest_test26(t *testing.T) {
 }
 func TestOperationBuffer_BufferTest_test27(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_BufferTest_new(jlit_2888)
+		tc := OperationBuffer_BufferTest_new(jlit_3241)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.Test27()
@@ -569,7 +642,7 @@ func TestOperationBuffer_BufferTest_test27(t *testing.T) {
 }
 func TestOperationBuffer_BufferTest_test28(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_BufferTest_new(jlit_2889)
+		tc := OperationBuffer_BufferTest_new(jlit_3242)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.Test28()
@@ -577,7 +650,7 @@ func TestOperationBuffer_BufferTest_test28(t *testing.T) {
 }
 func TestOperationBuffer_BufferTest_test29(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_BufferTest_new(jlit_2890)
+		tc := OperationBuffer_BufferTest_new(jlit_3243)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.Test29()
@@ -585,7 +658,7 @@ func TestOperationBuffer_BufferTest_test29(t *testing.T) {
 }
 func TestOperationBuffer_BufferTest_test2a(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_BufferTest_new(jlit_2891)
+		tc := OperationBuffer_BufferTest_new(jlit_3244)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.Test2a()
@@ -593,7 +666,7 @@ func TestOperationBuffer_BufferTest_test2a(t *testing.T) {
 }
 func TestOperationBuffer_BufferTest_test3(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_BufferTest_new(jlit_2892)
+		tc := OperationBuffer_BufferTest_new(jlit_3245)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.Test3()
@@ -601,7 +674,7 @@ func TestOperationBuffer_BufferTest_test3(t *testing.T) {
 }
 func TestOperationBuffer_BufferTest_test30(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_BufferTest_new(jlit_2893)
+		tc := OperationBuffer_BufferTest_new(jlit_3246)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.Test30()
@@ -609,7 +682,7 @@ func TestOperationBuffer_BufferTest_test30(t *testing.T) {
 }
 func TestOperationBuffer_BufferTest_test31(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_BufferTest_new(jlit_2894)
+		tc := OperationBuffer_BufferTest_new(jlit_3247)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.Test31()
@@ -617,7 +690,7 @@ func TestOperationBuffer_BufferTest_test31(t *testing.T) {
 }
 func TestOperationBuffer_BufferTest_test32(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_BufferTest_new(jlit_2895)
+		tc := OperationBuffer_BufferTest_new(jlit_3248)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.Test32()
@@ -625,7 +698,7 @@ func TestOperationBuffer_BufferTest_test32(t *testing.T) {
 }
 func TestOperationBuffer_BufferTest_test33(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_BufferTest_new(jlit_2896)
+		tc := OperationBuffer_BufferTest_new(jlit_3249)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.Test33()
@@ -633,7 +706,7 @@ func TestOperationBuffer_BufferTest_test33(t *testing.T) {
 }
 func TestOperationBuffer_BufferTest_test34(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_BufferTest_new(jlit_2897)
+		tc := OperationBuffer_BufferTest_new(jlit_3250)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.Test34()
@@ -641,7 +714,7 @@ func TestOperationBuffer_BufferTest_test34(t *testing.T) {
 }
 func TestOperationBuffer_BufferTest_test35(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_BufferTest_new(jlit_2898)
+		tc := OperationBuffer_BufferTest_new(jlit_3251)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.Test35()
@@ -649,7 +722,7 @@ func TestOperationBuffer_BufferTest_test35(t *testing.T) {
 }
 func TestOperationBuffer_BufferTest_test36(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_BufferTest_new(jlit_2899)
+		tc := OperationBuffer_BufferTest_new(jlit_3252)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.Test36()
@@ -657,7 +730,7 @@ func TestOperationBuffer_BufferTest_test36(t *testing.T) {
 }
 func TestOperationBuffer_BufferTest_test37(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_BufferTest_new(jlit_2900)
+		tc := OperationBuffer_BufferTest_new(jlit_3253)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.Test37()
@@ -665,7 +738,7 @@ func TestOperationBuffer_BufferTest_test37(t *testing.T) {
 }
 func TestOperationBuffer_BufferTest_test38(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_BufferTest_new(jlit_2901)
+		tc := OperationBuffer_BufferTest_new(jlit_3254)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.Test38()
@@ -673,7 +746,7 @@ func TestOperationBuffer_BufferTest_test38(t *testing.T) {
 }
 func TestOperationBuffer_BufferTest_test39(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_BufferTest_new(jlit_2902)
+		tc := OperationBuffer_BufferTest_new(jlit_3255)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.Test39()
@@ -681,7 +754,7 @@ func TestOperationBuffer_BufferTest_test39(t *testing.T) {
 }
 func TestOperationBuffer_BufferTest_test4(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_BufferTest_new(jlit_2903)
+		tc := OperationBuffer_BufferTest_new(jlit_3256)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.Test4()
@@ -689,7 +762,7 @@ func TestOperationBuffer_BufferTest_test4(t *testing.T) {
 }
 func TestOperationBuffer_BufferTest_test5(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_BufferTest_new(jlit_2904)
+		tc := OperationBuffer_BufferTest_new(jlit_3257)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.Test5()
@@ -697,7 +770,7 @@ func TestOperationBuffer_BufferTest_test5(t *testing.T) {
 }
 func TestOperationBuffer_BufferTest_test6(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_BufferTest_new(jlit_1964)
+		tc := OperationBuffer_BufferTest_new(jlit_2247)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.Test6()
@@ -705,7 +778,7 @@ func TestOperationBuffer_BufferTest_test6(t *testing.T) {
 }
 func TestOperationBuffer_BufferTest_test7(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_BufferTest_new(jlit_2905)
+		tc := OperationBuffer_BufferTest_new(jlit_3258)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.Test7()
@@ -713,7 +786,7 @@ func TestOperationBuffer_BufferTest_test7(t *testing.T) {
 }
 func TestOperationBuffer_BufferTest_test8(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_BufferTest_new(jlit_2906)
+		tc := OperationBuffer_BufferTest_new(jlit_3259)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.Test8()
@@ -721,15 +794,31 @@ func TestOperationBuffer_BufferTest_test8(t *testing.T) {
 }
 func TestOperationBuffer_BufferTest_test9(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_BufferTest_new(jlit_2907)
+		tc := OperationBuffer_BufferTest_new(jlit_3260)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.Test9()
 	})
 }
+func TestOperationBuffer_BufferTest_testArtifactsRemovedFromLineBuffer(t *testing.T) {
+	junit.Run(t, func() {
+		tc := OperationBuffer_BufferTest_new(jlit_3261)
+		tc.SetUp_impl()
+		defer tc.TearDown()
+		tc.TestArtifactsRemovedFromLineBuffer()
+	})
+}
+func TestOperationBuffer_BufferTest_testArtifactsRemovedFromLineBufferFlatEnd(t *testing.T) {
+	junit.Run(t, func() {
+		tc := OperationBuffer_BufferTest_new(jlit_3262)
+		tc.SetUp_impl()
+		defer tc.TearDown()
+		tc.TestArtifactsRemovedFromLineBufferFlatEnd()
+	})
+}
 func TestOperationBuffer_BufferTest_testBowtiePolygonHoleLargestAreaRetained(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_BufferTest_new(jlit_2908)
+		tc := OperationBuffer_BufferTest_new(jlit_3263)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestBowtiePolygonHoleLargestAreaRetained()
@@ -737,23 +826,39 @@ func TestOperationBuffer_BufferTest_testBowtiePolygonHoleLargestAreaRetained(t *
 }
 func TestOperationBuffer_BufferTest_testBowtiePolygonLargestAreaRetained(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_BufferTest_new(jlit_2909)
+		tc := OperationBuffer_BufferTest_new(jlit_3264)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestBowtiePolygonLargestAreaRetained()
 	})
 }
+func TestOperationBuffer_BufferTest_testBufferByZeroKeepsAllElements(t *testing.T) {
+	junit.Run(t, func() {
+		tc := OperationBuffer_BufferTest_new(jlit_3265)
+		tc.SetUp_impl()
+		defer tc.TearDown()
+		tc.TestBufferByZeroKeepsAllElements()
+	})
+}
 func TestOperationBuffer_BufferTest_testDefaultBuffer(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_BufferTest_new(jlit_2910)
+		tc := OperationBuffer_BufferTest_new(jlit_3266)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestDefaultBuffer()
 	})
 }
+func TestOperationBuffer_BufferTest_testElementErodedEx(t *testing.T) {
+	junit.Run(t, func() {
+		tc := OperationBuffer_BufferTest_new(jlit_3267)
+		tc.SetUp_impl()
+		defer tc.TearDown()
+		tc.TestElementErodedEx()
+	})
+}
 func TestOperationBuffer_BufferTest_testFirst(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_BufferTest_new(jlit_2159)
+		tc := OperationBuffer_BufferTest_new(jlit_2450)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestFirst()
@@ -761,7 +866,7 @@ func TestOperationBuffer_BufferTest_testFirst(t *testing.T) {
 }
 func TestOperationBuffer_BufferTest_testFloatingPrecision1(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_BufferTest_new(jlit_2911)
+		tc := OperationBuffer_BufferTest_new(jlit_3268)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestFloatingPrecision1()
@@ -769,7 +874,7 @@ func TestOperationBuffer_BufferTest_testFloatingPrecision1(t *testing.T) {
 }
 func TestOperationBuffer_BufferTest_testFloatingPrecision10(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_BufferTest_new(jlit_2912)
+		tc := OperationBuffer_BufferTest_new(jlit_3269)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestFloatingPrecision10()
@@ -777,7 +882,7 @@ func TestOperationBuffer_BufferTest_testFloatingPrecision10(t *testing.T) {
 }
 func TestOperationBuffer_BufferTest_testFloatingPrecision11(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_BufferTest_new(jlit_2913)
+		tc := OperationBuffer_BufferTest_new(jlit_3270)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestFloatingPrecision11()
@@ -785,7 +890,7 @@ func TestOperationBuffer_BufferTest_testFloatingPrecision11(t *testing.T) {
 }
 func TestOperationBuffer_BufferTest_testFloatingPrecision12(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_BufferTest_new(jlit_2914)
+		tc := OperationBuffer_BufferTest_new(jlit_3271)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestFloatingPrecision12()
@@ -793,7 +898,7 @@ func TestOperationBuffer_BufferTest_testFloatingPrecision12(t *testing.T) {
 }
 func TestOperationBuffer_BufferTest_testFloatingPrecision13(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_BufferTest_new(jlit_2915)
+		tc := OperationBuffer_BufferTest_new(jlit_3272)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestFloatingPrecision13()
@@ -801,7 +906,7 @@ func TestOperationBuffer_BufferTest_testFloatingPrecision13(t *testing.T) {
 }
 func TestOperationBuffer_BufferTest_testFloatingPrecision14(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_BufferTest_new(jlit_2916)
+		tc := OperationBuffer_BufferTest_new(jlit_3273)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestFloatingPrecision14()
@@ -809,7 +914,7 @@ func TestOperationBuffer_BufferTest_testFloatingPrecision14(t *testing.T) {
 }
 func TestOperationBuffer_BufferTest_testFloatingPrecision2(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_BufferTest_new(jlit_2917)
+		tc := OperationBuffer_BufferTest_new(jlit_3274)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestFloatingPrecision2()
@@ -817,7 +922,7 @@ func TestOperationBuffer_BufferTest_testFloatingPrecision2(t *testing.T) {
 }
 func TestOperationBuffer_BufferTest_testFloatingPrecision3(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_BufferTest_new(jlit_2918)
+		tc := OperationBuffer_BufferTest_new(jlit_3275)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestFloatingPrecision3()
@@ -825,7 +930,7 @@ func TestOperationBuffer_BufferTest_testFloatingPrecision3(t *testing.T) {
 }
 func TestOperationBuffer_BufferTest_testFloatingPrecision4(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_BufferTest_new(jlit_2919)
+		tc := OperationBuffer_BufferTest_new(jlit_3276)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestFloatingPrecision4()
@@ -833,7 +938,7 @@ func TestOperationBuffer_BufferTest_testFloatingPrecision4(t *testing.T) {
 }
 func TestOperationBuffer_BufferTest_testFloatingPrecision5(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_BufferTest_new(jlit_2920)
+		tc := OperationBuffer_BufferTest_new(jlit_3277)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestFloatingPrecision5()
@@ -841,7 +946,7 @@ func TestOperationBuffer_BufferTest_testFloatingPrecision5(t *testing.T) {
 }
 func TestOperationBuffer_BufferTest_testFloatingPrecision6(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_BufferTest_new(jlit_2921)
+		tc := OperationBuffer_BufferTest_new(jlit_3278)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestFloatingPrecision6()
@@ -849,7 +954,7 @@ func TestOperationBuffer_BufferTest_testFloatingPrecision6(t *testing.T) {
 }
 func TestOperationBuffer_BufferTest_testFloatingPrecision7(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_BufferTest_new(jlit_2922)
+		tc := OperationBuffer_BufferTest_new(jlit_3279)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestFloatingPrecision7()
@@ -857,7 +962,7 @@ func TestOperationBuffer_BufferTest_testFloatingPrecision7(t *testing.T) {
 }
 func TestOperationBuffer_BufferTest_testFloatingPrecision8(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_BufferTest_new(jlit_2923)
+		tc := OperationBuffer_BufferTest_new(jlit_3280)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestFloatingPrecision8()
@@ -865,15 +970,47 @@ func TestOperationBuffer_BufferTest_testFloatingPrecision8(t *testing.T) {
 }
 func TestOperationBuffer_BufferTest_testFloatingPrecision9(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_BufferTest_new(jlit_2924)
+		tc := OperationBuffer_BufferTest_new(jlit_3281)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestFloatingPrecision9()
 	})
 }
+func TestOperationBuffer_BufferTest_testInvalidCoordHole(t *testing.T) {
+	junit.Run(t, func() {
+		tc := OperationBuffer_BufferTest_new(jlit_3282)
+		tc.SetUp_impl()
+		defer tc.TearDown()
+		tc.TestInvalidCoordHole()
+	})
+}
+func TestOperationBuffer_BufferTest_testInvalidCoordPoint(t *testing.T) {
+	junit.Run(t, func() {
+		tc := OperationBuffer_BufferTest_new(jlit_3283)
+		tc.SetUp_impl()
+		defer tc.TearDown()
+		tc.TestInvalidCoordPoint()
+	})
+}
+func TestOperationBuffer_BufferTest_testInvalidCoordShell(t *testing.T) {
+	junit.Run(t, func() {
+		tc := OperationBuffer_BufferTest_new(jlit_3284)
+		tc.SetUp_impl()
+		defer tc.TearDown()
+		tc.TestInvalidCoordShell()
+	})
+}
+func TestOperationBuffer_BufferTest_testInvalidCoordsLine(t *testing.T) {
+	junit.Run(t, func() {
+		tc := OperationBuffer_BufferTest_new(jlit_3285)
+		tc.SetUp_impl()
+		defer tc.TearDown()
+		tc.TestInvalidCoordsLine()
+	})
+}
 func TestOperationBuffer_BufferTest_testLineClosedNoHole(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_BufferTest_new(jlit_2925)
+		tc := OperationBuffer_BufferTest_new(jlit_3286)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestLineClosedNoHole()
@@ -881,7 +1018,7 @@ func TestOperationBuffer_BufferTest_testLineClosedNoHole(t *testing.T) {
 }
 func TestOperationBuffer_BufferTest_testMultiLineString2_buffersTouchToMakeHole_floating(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_BufferTest_new(jlit_2926)
+		tc := OperationBuffer_BufferTest_new(jlit_3287)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMultiLineString2_buffersTouchToMakeHole_floating()
@@ -889,7 +1026,7 @@ func TestOperationBuffer_BufferTest_testMultiLineString2_buffersTouchToMakeHole_
 }
 func TestOperationBuffer_BufferTest_testMultiLineString2_buffersTouchToMakeHole_floatingSingle(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_BufferTest_new(jlit_2927)
+		tc := OperationBuffer_BufferTest_new(jlit_3288)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMultiLineString2_buffersTouchToMakeHole_floatingSingle()
@@ -897,7 +1034,7 @@ func TestOperationBuffer_BufferTest_testMultiLineString2_buffersTouchToMakeHole_
 }
 func TestOperationBuffer_BufferTest_testMultiLineString3_holeVanishes_floating(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_BufferTest_new(jlit_2928)
+		tc := OperationBuffer_BufferTest_new(jlit_3289)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMultiLineString3_holeVanishes_floating()
@@ -905,7 +1042,7 @@ func TestOperationBuffer_BufferTest_testMultiLineString3_holeVanishes_floating(t
 }
 func TestOperationBuffer_BufferTest_testMultiLineString3_holeVanishes_floatingSingle(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_BufferTest_new(jlit_2929)
+		tc := OperationBuffer_BufferTest_new(jlit_3290)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMultiLineString3_holeVanishes_floatingSingle()
@@ -913,7 +1050,7 @@ func TestOperationBuffer_BufferTest_testMultiLineString3_holeVanishes_floatingSi
 }
 func TestOperationBuffer_BufferTest_testMultiLineString4_reallyBigDistance_floating(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_BufferTest_new(jlit_2930)
+		tc := OperationBuffer_BufferTest_new(jlit_3291)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMultiLineString4_reallyBigDistance_floating()
@@ -921,7 +1058,7 @@ func TestOperationBuffer_BufferTest_testMultiLineString4_reallyBigDistance_float
 }
 func TestOperationBuffer_BufferTest_testMultiLineString4_reallyBigDistance_floatingSingle(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_BufferTest_new(jlit_2931)
+		tc := OperationBuffer_BufferTest_new(jlit_3292)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMultiLineString4_reallyBigDistance_floatingSingle()
@@ -929,7 +1066,7 @@ func TestOperationBuffer_BufferTest_testMultiLineString4_reallyBigDistance_float
 }
 func TestOperationBuffer_BufferTest_testMultiLineString_depthFailure(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_BufferTest_new(jlit_2932)
+		tc := OperationBuffer_BufferTest_new(jlit_3293)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMultiLineString_depthFailure()
@@ -937,7 +1074,7 @@ func TestOperationBuffer_BufferTest_testMultiLineString_depthFailure(t *testing.
 }
 func TestOperationBuffer_BufferTest_testMultiLineString_separateBuffers_floating(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_BufferTest_new(jlit_2933)
+		tc := OperationBuffer_BufferTest_new(jlit_3294)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMultiLineString_separateBuffers_floating()
@@ -945,7 +1082,7 @@ func TestOperationBuffer_BufferTest_testMultiLineString_separateBuffers_floating
 }
 func TestOperationBuffer_BufferTest_testMultiLineString_separateBuffers_floatingSingle(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_BufferTest_new(jlit_2934)
+		tc := OperationBuffer_BufferTest_new(jlit_3295)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMultiLineString_separateBuffers_floatingSingle()
@@ -953,7 +1090,7 @@ func TestOperationBuffer_BufferTest_testMultiLineString_separateBuffers_floating
 }
 func TestOperationBuffer_BufferTest_testMultiPolygonElementRemoved(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_BufferTest_new(jlit_2935)
+		tc := OperationBuffer_BufferTest_new(jlit_3296)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestMultiPolygonElementRemoved()
@@ -961,7 +1098,7 @@ func TestOperationBuffer_BufferTest_testMultiPolygonElementRemoved(t *testing.T)
 }
 func TestOperationBuffer_BufferTest_testPointBufferSegmentCount(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_BufferTest_new(jlit_2936)
+		tc := OperationBuffer_BufferTest_new(jlit_3297)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPointBufferSegmentCount()
@@ -969,7 +1106,7 @@ func TestOperationBuffer_BufferTest_testPointBufferSegmentCount(t *testing.T) {
 }
 func TestOperationBuffer_BufferTest_testPolygon4NegBufferEmpty(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_BufferTest_new(jlit_2937)
+		tc := OperationBuffer_BufferTest_new(jlit_3298)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygon4NegBufferEmpty()
@@ -977,7 +1114,7 @@ func TestOperationBuffer_BufferTest_testPolygon4NegBufferEmpty(t *testing.T) {
 }
 func TestOperationBuffer_BufferTest_testPolygon5NegBufferEmpty(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_BufferTest_new(jlit_2938)
+		tc := OperationBuffer_BufferTest_new(jlit_3299)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygon5NegBufferEmpty()
@@ -985,15 +1122,23 @@ func TestOperationBuffer_BufferTest_testPolygon5NegBufferEmpty(t *testing.T) {
 }
 func TestOperationBuffer_BufferTest_testPolygonHole5BufferNoHole(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_BufferTest_new(jlit_2939)
+		tc := OperationBuffer_BufferTest_new(jlit_3300)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonHole5BufferNoHole()
 	})
 }
+func TestOperationBuffer_BufferTest_testPolygonQS_1KeepHoles(t *testing.T) {
+	junit.Run(t, func() {
+		tc := OperationBuffer_BufferTest_new(jlit_3301)
+		tc.SetUp_impl()
+		defer tc.TearDown()
+		tc.TestPolygonQS_1KeepHoles()
+	})
+}
 func TestOperationBuffer_BufferTest_testPolygon_MultipleHoles(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_BufferTest_new(jlit_2940)
+		tc := OperationBuffer_BufferTest_new(jlit_3302)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygon_MultipleHoles()
@@ -1001,23 +1146,39 @@ func TestOperationBuffer_BufferTest_testPolygon_MultipleHoles(t *testing.T) {
 }
 func TestOperationBuffer_BufferTest_testQuickPolygonUnion(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_BufferTest_new(jlit_2941)
+		tc := OperationBuffer_BufferTest_new(jlit_3303)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestQuickPolygonUnion()
 	})
 }
+func TestOperationBuffer_BufferTest_testRingCCW(t *testing.T) {
+	junit.Run(t, func() {
+		tc := OperationBuffer_BufferTest_new(jlit_3304)
+		tc.SetUp_impl()
+		defer tc.TearDown()
+		tc.TestRingCCW()
+	})
+}
 func TestOperationBuffer_BufferTest_testRingEndSimplified(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_BufferTest_new(jlit_2942)
+		tc := OperationBuffer_BufferTest_new(jlit_3305)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestRingEndSimplified()
 	})
 }
+func TestOperationBuffer_BufferTest_testRingHoleEroded(t *testing.T) {
+	junit.Run(t, func() {
+		tc := OperationBuffer_BufferTest_new(jlit_3306)
+		tc.SetUp_impl()
+		defer tc.TearDown()
+		tc.TestRingHoleEroded()
+	})
+}
 func TestOperationBuffer_BufferTest_testRingStartSimplified(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_BufferTest_new(jlit_2943)
+		tc := OperationBuffer_BufferTest_new(jlit_3307)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestRingStartSimplified()
@@ -1025,7 +1186,7 @@ func TestOperationBuffer_BufferTest_testRingStartSimplified(t *testing.T) {
 }
 func TestOperationBuffer_BufferTest_testSmallPolygonNegativeBuffer_1(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_BufferTest_new(jlit_2944)
+		tc := OperationBuffer_BufferTest_new(jlit_3308)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestSmallPolygonNegativeBuffer_1()
@@ -1033,7 +1194,7 @@ func TestOperationBuffer_BufferTest_testSmallPolygonNegativeBuffer_1(t *testing.
 }
 func TestOperationBuffer_BufferTest_testSmallPolygonNegativeBuffer_2(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationBuffer_BufferTest_new(jlit_2945)
+		tc := OperationBuffer_BufferTest_new(jlit_3309)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestSmallPolygonNegativeBuffer_2()

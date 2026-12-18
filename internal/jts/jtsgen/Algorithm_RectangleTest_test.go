@@ -40,13 +40,13 @@ func Algorithm_RectangleTest_isInstance(o any) bool {
 	return ok
 }
 func Algorithm_RectangleTest_isKind(p *Testjts_GeometryTestCase) bool {
-	return p != nil && p.jkind_ >= 208 && p.jkind_ <= 208
+	return p != nil && p.jkind_ >= 216 && p.jkind_ <= 216
 }
 func Algorithm_RectangleTest_downcast(p *Testjts_GeometryTestCase) *Algorithm_RectangleTest {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 208 || p.jkind_ > 208 {
+	if p.jkind_ < 216 || p.jkind_ > 216 {
 		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.algorithm.RectangleTest"))
 	}
 	return (*Algorithm_RectangleTest)(unsafe.Pointer(p))
@@ -56,7 +56,7 @@ const Algorithm_RectangleTest_TOL float64 = float64(1.0e-10)
 
 func Algorithm_RectangleTest_new(name *java.String) *Algorithm_RectangleTest {
 	this := &Algorithm_RectangleTest{}
-	this.jkind_ = 208
+	this.jkind_ = 216
 	this.JSetSelf(this)
 	this.Algorithm_RectangleTest_init(name)
 	return this
@@ -65,13 +65,13 @@ func (this *Algorithm_RectangleTest) Algorithm_RectangleTest_init(name *java.Str
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *Algorithm_RectangleTest) TestOrthogonal() {
-	this.checkRectangle_String_String(jlit_703, jlit_704)
+	this.checkRectangle_String_String(jlit_738, jlit_739)
 }
 func (this *Algorithm_RectangleTest) Test45() {
-	this.checkRectangle_String_String(jlit_705, jlit_706)
+	this.checkRectangle_String_String(jlit_740, jlit_741)
 }
 func (this *Algorithm_RectangleTest) TestCoincidentBaseSides() {
-	this.checkRectangle_String_String(jlit_707, jlit_708)
+	this.checkRectangle_String_String(jlit_742, jlit_743)
 }
 func (this *Algorithm_RectangleTest) checkRectangle_String_String(wkt *java.String, wktExpected *java.String) {
 	var line *Geom_LineString = Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(this.Read_String(wkt))))
@@ -86,7 +86,7 @@ func (this *Algorithm_RectangleTest) checkRectangle_String_String(wkt *java.Stri
 }
 func TestAlgorithm_RectangleTest_test45(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_RectangleTest_new(jlit_709)
+		tc := Algorithm_RectangleTest_new(jlit_744)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.Test45()
@@ -94,7 +94,7 @@ func TestAlgorithm_RectangleTest_test45(t *testing.T) {
 }
 func TestAlgorithm_RectangleTest_testCoincidentBaseSides(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_RectangleTest_new(jlit_710)
+		tc := Algorithm_RectangleTest_new(jlit_745)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestCoincidentBaseSides()
@@ -102,7 +102,7 @@ func TestAlgorithm_RectangleTest_testCoincidentBaseSides(t *testing.T) {
 }
 func TestAlgorithm_RectangleTest_testOrthogonal(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Algorithm_RectangleTest_new(jlit_711)
+		tc := Algorithm_RectangleTest_new(jlit_746)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestOrthogonal()

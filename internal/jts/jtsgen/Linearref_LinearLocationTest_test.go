@@ -5,6 +5,7 @@ package jtsgen
 import (
 	"github.com/peterstace/simplefeatures/internal/jts/java"
 	"github.com/peterstace/simplefeatures/internal/jts/junit"
+	"math"
 	"testing"
 	"unsafe"
 )
@@ -48,20 +49,45 @@ func (this *Linearref_LinearLocationTest) Linearref_LinearLocationTest_init(name
 	this.reader = Io_WKTReader_new()
 	this.TestCase.TestCase_init_String(name)
 }
+func (this *Linearref_LinearLocationTest) TestEqualsValuesConsistentWithCompareTo() {
+	var loc *Linearref_LinearLocation = Linearref_LinearLocation_new_int_int_double(int32(1), int32(2), float64(0.5))
+	var locSame *Linearref_LinearLocation = Linearref_LinearLocation_new_int_int_double(int32(1), int32(2), float64(0.5))
+	junit.TestCase_assertTrue_boolean((loc.CompareTo_Object(java.Ref(locSame)) == int32(0)))
+	junit.TestCase_assertEquals_Object_Object(java.Ref(loc), java.Ref(locSame))
+}
+func (this *Linearref_LinearLocationTest) TestEqualsHashCodeContract() {
+	var loc *Linearref_LinearLocation = Linearref_LinearLocation_new_int_int_double(int32(1), int32(2), float64(0.5))
+	var locSame *Linearref_LinearLocation = Linearref_LinearLocation_new_int_int_double(int32(1), int32(2), float64(0.5))
+	junit.TestCase_assertEquals_int_int(loc.HashCode(), locSame.HashCode())
+	var set java.Set = java.AnyTo[java.Set](java.Ref(java.HashSet_new()))
+	set.Add_Object(java.Ref(loc))
+	set.Add_Object(java.Ref(locSame))
+	junit.TestCase_assertEquals_int_int(int32(1), set.Size())
+}
+func (this *Linearref_LinearLocationTest) TestEqualsHashCodeConsistentWithNaN() {
+	var zero *Linearref_LinearLocation = Linearref_LinearLocation_new_int_int_double(int32(0), int32(0), float64(0.0))
+	var nan *Linearref_LinearLocation = Linearref_LinearLocation_new_int_int_double(int32(0), int32(0), math.Float64frombits(0x7ff8000000000000))
+	var half *Linearref_LinearLocation = Linearref_LinearLocation_new_int_int_double(int32(0), int32(0), float64(0.5))
+	junit.TestCase_assertFalse_boolean(zero.Equals_Object(java.Ref(nan)))
+	junit.TestCase_assertFalse_boolean(nan.Equals_Object(java.Ref(half)))
+	junit.TestCase_assertFalse_boolean(zero.Equals_Object(java.Ref(half)))
+	junit.TestCase_assertEquals_Object_Object(java.Ref(nan), java.Ref(Linearref_LinearLocation_new_int_int_double(int32(0), int32(0), math.Float64frombits(0x7ff8000000000000))))
+	junit.TestCase_assertEquals_int_int(nan.HashCode(), Linearref_LinearLocation_new_int_int_double(int32(0), int32(0), math.Float64frombits(0x7ff8000000000000)).HashCode())
+}
 func (this *Linearref_LinearLocationTest) TestZeroLengthLineString() {
-	var line *Geom_Geometry = this.reader.Read_String(jlit_2393)
+	var line *Geom_Geometry = this.reader.Read_String(jlit_2725)
 	var indexedLine *Linearref_LocationIndexedLine = Linearref_LocationIndexedLine_new(line)
 	var loc0 *Linearref_LinearLocation = indexedLine.IndexOf_Coordinate(Geom_Coordinate_new_double_double(float64(int32(11)), float64(int32(0))))
 	junit.TestCase_assertTrue_boolean((loc0.CompareTo_Object(java.Ref(Linearref_LinearLocation_new_int_double(int32(1), float64(0.0)))) == int32(0)))
 }
 func (this *Linearref_LinearLocationTest) TestRepeatedCoordsLineString() {
-	var line *Geom_Geometry = this.reader.Read_String(jlit_2470)
+	var line *Geom_Geometry = this.reader.Read_String(jlit_2802)
 	var indexedLine *Linearref_LocationIndexedLine = Linearref_LocationIndexedLine_new(line)
 	var loc0 *Linearref_LinearLocation = indexedLine.IndexOf_Coordinate(Geom_Coordinate_new_double_double(float64(int32(11)), float64(int32(0))))
 	junit.TestCase_assertTrue_boolean((loc0.CompareTo_Object(java.Ref(Linearref_LinearLocation_new_int_double(int32(1), float64(0.1)))) == int32(0)))
 }
 func (this *Linearref_LinearLocationTest) TestEndLocation() {
-	var line *Geom_Geometry = this.reader.Read_String(jlit_2471)
+	var line *Geom_Geometry = this.reader.Read_String(jlit_2803)
 	var loc0 *Linearref_LinearLocation = Linearref_LinearLocation_getEndLocation(line)
 	junit.TestCase_assertTrue_boolean((float64(int32(0)) == loc0.GetSegmentFraction()))
 	junit.TestCase_assertTrue_boolean((int32(1) == loc0.GetSegmentIndex()))
@@ -73,7 +99,7 @@ func (this *Linearref_LinearLocationTest) TestEndLocation() {
 	junit.TestCase_assertTrue_boolean((normLoc.GetSegmentFraction() == endLoc.GetSegmentFraction()))
 }
 func (this *Linearref_LinearLocationTest) TestIsEndPoint() {
-	var line *Geom_Geometry = this.reader.Read_String(jlit_2471)
+	var line *Geom_Geometry = this.reader.Read_String(jlit_2803)
 	junit.TestCase_assertTrue_boolean((!(Linearref_LinearLocation_new_int_double(int32(0), float64(int32(0)))).IsEndpoint_Geometry(line)))
 	junit.TestCase_assertTrue_boolean((!(Linearref_LinearLocation_new_int_double(int32(0), float64(0.5))).IsEndpoint_Geometry(line)))
 	junit.TestCase_assertTrue_boolean((!(Linearref_LinearLocation_new_int_double(int32(0), float64(0.9999))).IsEndpoint_Geometry(line)))
@@ -90,7 +116,7 @@ func (this *Linearref_LinearLocationTest) TestIsEndPoint() {
 	junit.TestCase_assertTrue_boolean(locLow.IsEndpoint_Geometry(line))
 }
 func (this *Linearref_LinearLocationTest) TestEndPointLowest() {
-	var line *Geom_Geometry = this.reader.Read_String(jlit_2472)
+	var line *Geom_Geometry = this.reader.Read_String(jlit_2804)
 	junit.TestCase_assertTrue_boolean((Linearref_LinearLocation_new_int_double(int32(1), float64(1.0))).IsEndpoint_Geometry(line))
 	junit.TestCase_assertTrue_boolean((Linearref_LinearLocation_new_int_double(int32(2), float64(0.0))).IsEndpoint_Geometry(line))
 	junit.TestCase_assertTrue_boolean((Linearref_LinearLocation_new_int_double(int32(2), float64(0.5))).IsEndpoint_Geometry(line))
@@ -105,7 +131,7 @@ func (this *Linearref_LinearLocationTest) TestEndPointLowest() {
 	junit.TestCase_assertEquals_Object_Object(any(float64(1.0)), any(float64(locLow.GetSegmentFraction())))
 }
 func (this *Linearref_LinearLocationTest) TestSameSegmentLineString() {
-	var line *Geom_Geometry = this.reader.Read_String(jlit_2473)
+	var line *Geom_Geometry = this.reader.Read_String(jlit_2805)
 	var indexedLine *Linearref_LocationIndexedLine = Linearref_LocationIndexedLine_new(line)
 	var loc0 *Linearref_LinearLocation = indexedLine.IndexOf_Coordinate(Geom_Coordinate_new_double_double(float64(int32(0)), float64(int32(0))))
 	var loc0_5 *Linearref_LinearLocation = indexedLine.IndexOf_Coordinate(Geom_Coordinate_new_double_double(float64(int32(5)), float64(int32(0))))
@@ -134,7 +160,7 @@ func (this *Linearref_LinearLocationTest) TestSameSegmentLineString() {
 	junit.TestCase_assertTrue_boolean(loc3.IsOnSameSegment_LinearLocation(loc3))
 }
 func (this *Linearref_LinearLocationTest) TestSameSegmentMultiLineString() {
-	var line *Geom_Geometry = this.reader.Read_String(jlit_2474)
+	var line *Geom_Geometry = this.reader.Read_String(jlit_2806)
 	var indexedLine *Linearref_LocationIndexedLine = Linearref_LocationIndexedLine_new(line)
 	var loc0 *Linearref_LinearLocation = indexedLine.IndexOf_Coordinate(Geom_Coordinate_new_double_double(float64(int32(0)), float64(int32(0))))
 	var loc0_5 *Linearref_LinearLocation = indexedLine.IndexOf_Coordinate(Geom_Coordinate_new_double_double(float64(int32(5)), float64(int32(0))))
@@ -166,7 +192,7 @@ func (this *Linearref_LinearLocationTest) TestSameSegmentMultiLineString() {
 	junit.TestCase_assertTrue_boolean(loc3.IsOnSameSegment_LinearLocation(loc3))
 }
 func (this *Linearref_LinearLocationTest) TestGetSegmentMultiLineString() {
-	var line *Geom_Geometry = this.reader.Read_String(jlit_2474)
+	var line *Geom_Geometry = this.reader.Read_String(jlit_2806)
 	var indexedLine *Linearref_LocationIndexedLine = Linearref_LocationIndexedLine_new(line)
 	var loc0 *Linearref_LinearLocation = indexedLine.IndexOf_Coordinate(Geom_Coordinate_new_double_double(float64(int32(0)), float64(int32(0))))
 	var loc0_5 *Linearref_LinearLocation = indexedLine.IndexOf_Coordinate(Geom_Coordinate_new_double_double(float64(int32(5)), float64(int32(0))))
@@ -188,7 +214,7 @@ func (this *Linearref_LinearLocationTest) TestGetSegmentMultiLineString() {
 }
 func TestLinearref_LinearLocationTest_testEndLocation(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Linearref_LinearLocationTest_new(jlit_2475)
+		tc := Linearref_LinearLocationTest_new(jlit_2807)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestEndLocation()
@@ -196,15 +222,39 @@ func TestLinearref_LinearLocationTest_testEndLocation(t *testing.T) {
 }
 func TestLinearref_LinearLocationTest_testEndPointLowest(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Linearref_LinearLocationTest_new(jlit_2476)
+		tc := Linearref_LinearLocationTest_new(jlit_2808)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestEndPointLowest()
 	})
 }
+func TestLinearref_LinearLocationTest_testEqualsHashCodeConsistentWithNaN(t *testing.T) {
+	junit.Run(t, func() {
+		tc := Linearref_LinearLocationTest_new(jlit_2241)
+		tc.SetUp()
+		defer tc.TearDown()
+		tc.TestEqualsHashCodeConsistentWithNaN()
+	})
+}
+func TestLinearref_LinearLocationTest_testEqualsHashCodeContract(t *testing.T) {
+	junit.Run(t, func() {
+		tc := Linearref_LinearLocationTest_new(jlit_2242)
+		tc.SetUp()
+		defer tc.TearDown()
+		tc.TestEqualsHashCodeContract()
+	})
+}
+func TestLinearref_LinearLocationTest_testEqualsValuesConsistentWithCompareTo(t *testing.T) {
+	junit.Run(t, func() {
+		tc := Linearref_LinearLocationTest_new(jlit_2243)
+		tc.SetUp()
+		defer tc.TearDown()
+		tc.TestEqualsValuesConsistentWithCompareTo()
+	})
+}
 func TestLinearref_LinearLocationTest_testGetSegmentMultiLineString(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Linearref_LinearLocationTest_new(jlit_2477)
+		tc := Linearref_LinearLocationTest_new(jlit_2809)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestGetSegmentMultiLineString()
@@ -212,7 +262,7 @@ func TestLinearref_LinearLocationTest_testGetSegmentMultiLineString(t *testing.T
 }
 func TestLinearref_LinearLocationTest_testIsEndPoint(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Linearref_LinearLocationTest_new(jlit_2478)
+		tc := Linearref_LinearLocationTest_new(jlit_2810)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestIsEndPoint()
@@ -220,7 +270,7 @@ func TestLinearref_LinearLocationTest_testIsEndPoint(t *testing.T) {
 }
 func TestLinearref_LinearLocationTest_testRepeatedCoordsLineString(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Linearref_LinearLocationTest_new(jlit_2479)
+		tc := Linearref_LinearLocationTest_new(jlit_2811)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestRepeatedCoordsLineString()
@@ -228,7 +278,7 @@ func TestLinearref_LinearLocationTest_testRepeatedCoordsLineString(t *testing.T)
 }
 func TestLinearref_LinearLocationTest_testSameSegmentLineString(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Linearref_LinearLocationTest_new(jlit_2480)
+		tc := Linearref_LinearLocationTest_new(jlit_2812)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestSameSegmentLineString()
@@ -236,7 +286,7 @@ func TestLinearref_LinearLocationTest_testSameSegmentLineString(t *testing.T) {
 }
 func TestLinearref_LinearLocationTest_testSameSegmentMultiLineString(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Linearref_LinearLocationTest_new(jlit_2481)
+		tc := Linearref_LinearLocationTest_new(jlit_2813)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestSameSegmentMultiLineString()
@@ -244,7 +294,7 @@ func TestLinearref_LinearLocationTest_testSameSegmentMultiLineString(t *testing.
 }
 func TestLinearref_LinearLocationTest_testZeroLengthLineString(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Linearref_LinearLocationTest_new(jlit_2482)
+		tc := Linearref_LinearLocationTest_new(jlit_2814)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestZeroLengthLineString()

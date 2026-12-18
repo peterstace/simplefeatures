@@ -100,7 +100,7 @@ func AlgorithmDistance_DiscreteFrechetDistance_computeFrechet(coords0 []*Geom_Co
 	var distance float64 = distances.Get_int_int((int32(len(coords0)) - int32(1)), (int32(len(coords1)) - int32(1)))
 	var index []int32 = java.AnyTo[[]int32](distanceToPair.Get_Object(any(float64(distance))))
 	if index == nil {
-		panic(java.Ref(java.IllegalStateException_new_String(jlit_27)))
+		panic(java.Ref(java.IllegalStateException_new_String(jlit_31)))
 	}
 	result.Initialize_Coordinate_Coordinate_double(coords0[index[int32(0)]], coords1[index[int32(1)]], distance)
 	return result

@@ -69,23 +69,23 @@ func (this *Io_WKTWriterTest) TestProperties() {
 }
 func (this *Io_WKTWriterTest) TestWritePoint() {
 	var point *Geom_Point = this.geometryFactory.CreatePoint_Coordinate(Geom_Coordinate_new_double_double(float64(int32(10)), float64(int32(10))))
-	junit.TestCase_assertEquals_String_String(jlit_568, this.writer.Write_Geometry((*Geom_Geometry)(unsafe.Pointer(point))).ToString())
+	junit.TestCase_assertEquals_String_String(jlit_582, this.writer.Write_Geometry((*Geom_Geometry)(unsafe.Pointer(point))).ToString())
 }
 func (this *Io_WKTWriterTest) TestWriteLineString() {
 	var coordinates []*Geom_Coordinate = []*Geom_Coordinate{Geom_Coordinate_new_double_double_double(float64(int32(10)), float64(int32(10)), float64(int32(0))), Geom_Coordinate_new_double_double_double(float64(int32(20)), float64(int32(20)), float64(int32(0))), Geom_Coordinate_new_double_double_double(float64(int32(30)), float64(int32(40)), float64(int32(0)))}
 	var lineString *Geom_LineString = this.geometryFactory.CreateLineString_CoordinateArr(coordinates)
-	junit.TestCase_assertEquals_String_String(jlit_2188, this.writer.Write_Geometry((*Geom_Geometry)(unsafe.Pointer(lineString))).ToString())
+	junit.TestCase_assertEquals_String_String(jlit_2484, this.writer.Write_Geometry((*Geom_Geometry)(unsafe.Pointer(lineString))).ToString())
 }
 func (this *Io_WKTWriterTest) TestWritePolygon() {
 	var coordinates []*Geom_Coordinate = []*Geom_Coordinate{Geom_Coordinate_new_double_double_double(float64(int32(10)), float64(int32(10)), float64(int32(0))), Geom_Coordinate_new_double_double_double(float64(int32(10)), float64(int32(20)), float64(int32(0))), Geom_Coordinate_new_double_double_double(float64(int32(20)), float64(int32(20)), float64(int32(0))), Geom_Coordinate_new_double_double_double(float64(int32(20)), float64(int32(15)), float64(int32(0))), Geom_Coordinate_new_double_double_double(float64(int32(10)), float64(int32(10)), float64(int32(0)))}
 	var linearRing *Geom_LinearRing = this.geometryFactory.CreateLinearRing_CoordinateArr(coordinates)
 	var polygon *Geom_Polygon = this.geometryFactory.CreatePolygon_LinearRing_LinearRingArr(linearRing, []*Geom_LinearRing{})
-	junit.TestCase_assertEquals_String_String(jlit_2192, this.writer.Write_Geometry((*Geom_Geometry)(unsafe.Pointer(polygon))).ToString())
+	junit.TestCase_assertEquals_String_String(jlit_2486, this.writer.Write_Geometry((*Geom_Geometry)(unsafe.Pointer(polygon))).ToString())
 }
 func (this *Io_WKTWriterTest) TestWriteMultiPoint() {
 	var points []*Geom_Point = []*Geom_Point{this.geometryFactory.CreatePoint_Coordinate(Geom_Coordinate_new_double_double_double(float64(int32(10)), float64(int32(10)), float64(int32(0)))), this.geometryFactory.CreatePoint_Coordinate(Geom_Coordinate_new_double_double_double(float64(int32(20)), float64(int32(20)), float64(int32(0))))}
 	var multiPoint *Geom_MultiPoint = this.geometryFactory.CreateMultiPoint_PointArr(points)
-	junit.TestCase_assertEquals_String_String(jlit_569, this.writer.Write_Geometry((*Geom_Geometry)(unsafe.Pointer(multiPoint))).ToString())
+	junit.TestCase_assertEquals_String_String(jlit_583, this.writer.Write_Geometry((*Geom_Geometry)(unsafe.Pointer(multiPoint))).ToString())
 }
 func (this *Io_WKTWriterTest) TestWriteMultiLineString() {
 	var coordinates1 []*Geom_Coordinate = []*Geom_Coordinate{Geom_Coordinate_new_double_double_double(float64(int32(10)), float64(int32(10)), float64(int32(0))), Geom_Coordinate_new_double_double_double(float64(int32(20)), float64(int32(20)), float64(int32(0)))}
@@ -94,7 +94,7 @@ func (this *Io_WKTWriterTest) TestWriteMultiLineString() {
 	var lineString2 *Geom_LineString = this.geometryFactory.CreateLineString_CoordinateArr(coordinates2)
 	var lineStrings []*Geom_LineString = []*Geom_LineString{lineString1, lineString2}
 	var multiLineString *Geom_MultiLineString = this.geometryFactory.CreateMultiLineString_LineStringArr(lineStrings)
-	junit.TestCase_assertEquals_String_String(jlit_2193, this.writer.Write_Geometry((*Geom_Geometry)(unsafe.Pointer(multiLineString))).ToString())
+	junit.TestCase_assertEquals_String_String(jlit_2487, this.writer.Write_Geometry((*Geom_Geometry)(unsafe.Pointer(multiLineString))).ToString())
 }
 func (this *Io_WKTWriterTest) TestWriteMultiPolygon() {
 	var coordinates1 []*Geom_Coordinate = []*Geom_Coordinate{Geom_Coordinate_new_double_double_double(float64(int32(10)), float64(int32(10)), float64(int32(0))), Geom_Coordinate_new_double_double_double(float64(int32(10)), float64(int32(20)), float64(int32(0))), Geom_Coordinate_new_double_double_double(float64(int32(20)), float64(int32(20)), float64(int32(0))), Geom_Coordinate_new_double_double_double(float64(int32(20)), float64(int32(15)), float64(int32(0))), Geom_Coordinate_new_double_double_double(float64(int32(10)), float64(int32(10)), float64(int32(0)))}
@@ -105,7 +105,7 @@ func (this *Io_WKTWriterTest) TestWriteMultiPolygon() {
 	var polygon2 *Geom_Polygon = this.geometryFactory.CreatePolygon_LinearRing_LinearRingArr(linearRing2, []*Geom_LinearRing{})
 	var polygons []*Geom_Polygon = []*Geom_Polygon{polygon1, polygon2}
 	var multiPolygon *Geom_MultiPolygon = this.geometryFactory.CreateMultiPolygon_PolygonArr(polygons)
-	junit.TestCase_assertEquals_String_String(jlit_1607, this.writer.Write_Geometry((*Geom_Geometry)(unsafe.Pointer(multiPolygon))).ToString())
+	junit.TestCase_assertEquals_String_String(jlit_1886, this.writer.Write_Geometry((*Geom_Geometry)(unsafe.Pointer(multiPolygon))).ToString())
 }
 func (this *Io_WKTWriterTest) TestWriteGeometryCollection() {
 	var point1 *Geom_Point = this.geometryFactory.CreatePoint_Coordinate(Geom_Coordinate_new_double_double(float64(int32(10)), float64(int32(10))))
@@ -114,42 +114,42 @@ func (this *Io_WKTWriterTest) TestWriteGeometryCollection() {
 	var lineString1 *Geom_LineString = this.geometryFactory.CreateLineString_CoordinateArr(coordinates)
 	var geometries []*Geom_Geometry = []*Geom_Geometry{(*Geom_Geometry)(unsafe.Pointer(point1)), (*Geom_Geometry)(unsafe.Pointer(point2)), (*Geom_Geometry)(unsafe.Pointer(lineString1))}
 	var geometryCollection *Geom_GeometryCollection = this.geometryFactory.CreateGeometryCollection_GeometryArr(geometries)
-	junit.TestCase_assertEquals_String_String(jlit_1417, this.writer.Write_Geometry((*Geom_Geometry)(unsafe.Pointer(geometryCollection))).ToString())
+	junit.TestCase_assertEquals_String_String(jlit_1668, this.writer.Write_Geometry((*Geom_Geometry)(unsafe.Pointer(geometryCollection))).ToString())
 }
 func (this *Io_WKTWriterTest) TestWriteLargeNumbers1() {
 	var precisionModel *Geom_PrecisionModel = Geom_PrecisionModel_new_double(float64(1.0e9))
 	var geometryFactory *Geom_GeometryFactory = Geom_GeometryFactory_new_PrecisionModel_int(precisionModel, int32(0))
 	var point1 *Geom_Point = geometryFactory.CreatePoint_Coordinate(Geom_Coordinate_new_double_double(float64(1.2345678901234568e17), float64(1.0e10)))
-	junit.TestCase_assertEquals_String_String(jlit_2336, point1.ToText())
+	junit.TestCase_assertEquals_String_String(jlit_2668, point1.ToText())
 }
 func (this *Io_WKTWriterTest) TestWriteLargeNumbers2() {
 	var precisionModel *Geom_PrecisionModel = Geom_PrecisionModel_new_double(float64(1.0e9))
 	var geometryFactory *Geom_GeometryFactory = Geom_GeometryFactory_new_PrecisionModel_int(precisionModel, int32(0))
 	var point1 *Geom_Point = geometryFactory.CreatePoint_Coordinate(Geom_Coordinate_new_double_double(float64(1234.0), float64(1.0e10)))
-	junit.TestCase_assertEquals_String_String(jlit_2337, point1.ToText())
+	junit.TestCase_assertEquals_String_String(jlit_2669, point1.ToText())
 }
 func (this *Io_WKTWriterTest) TestWriteLargeNumbers3() {
 	var precisionModel *Geom_PrecisionModel = Geom_PrecisionModel_new_double(float64(1.0e9))
 	var geometryFactory *Geom_GeometryFactory = Geom_GeometryFactory_new_PrecisionModel_int(precisionModel, int32(0))
 	var point1 *Geom_Point = geometryFactory.CreatePoint_Coordinate(Geom_Coordinate_new_double_double(float64(1.2345678901234569e32), float64(1.0e10)))
-	junit.TestCase_assertEquals_String_String(jlit_2338, point1.ToText())
+	junit.TestCase_assertEquals_String_String(jlit_2670, point1.ToText())
 }
 func (this *Io_WKTWriterTest) TestWrite3D() {
 	var geometryFactory *Geom_GeometryFactory = Geom_GeometryFactory_new()
 	var point *Geom_Point = geometryFactory.CreatePoint_Coordinate(Geom_Coordinate_new_double_double_double(float64(int32(1)), float64(int32(1)), float64(int32(1))))
 	var wkt *java.String = this.writer3D.Write_Geometry((*Geom_Geometry)(unsafe.Pointer(point)))
-	junit.TestCase_assertEquals_String_String(jlit_2339, wkt)
+	junit.TestCase_assertEquals_String_String(jlit_2671, wkt)
 	wkt = this.writer2DM.Write_Geometry((*Geom_Geometry)(unsafe.Pointer(point)))
-	junit.TestCase_assertEquals_String_String(jlit_536, wkt)
+	junit.TestCase_assertEquals_String_String(jlit_550, wkt)
 }
 func (this *Io_WKTWriterTest) TestWrite3D_withNaN() {
 	var geometryFactory *Geom_GeometryFactory = Geom_GeometryFactory_new()
 	var coordinates []*Geom_Coordinate = []*Geom_Coordinate{Geom_Coordinate_new_double_double(float64(int32(1)), float64(int32(1))), Geom_Coordinate_new_double_double_double(float64(int32(2)), float64(int32(2)), float64(int32(2)))}
 	var line *Geom_LineString = geometryFactory.CreateLineString_CoordinateArr(coordinates)
 	var wkt *java.String = this.writer3D.Write_Geometry((*Geom_Geometry)(unsafe.Pointer(line)))
-	junit.TestCase_assertEquals_String_String(jlit_2340, wkt)
+	junit.TestCase_assertEquals_String_String(jlit_2672, wkt)
 	wkt = this.writer2DM.Write_Geometry((*Geom_Geometry)(unsafe.Pointer(line)))
-	junit.TestCase_assertEquals_String_String(jlit_864, wkt)
+	junit.TestCase_assertEquals_String_String(jlit_1028, wkt)
 }
 func (this *Io_WKTWriterTest) TestWktLineStringZM() {
 	var lineZM *Geom_LineString = Geom_GeometryFactory_new().CreateLineString_CoordinateArr([]*Geom_Coordinate{(*Geom_Coordinate)(unsafe.Pointer(Geom_CoordinateXYZM_new_double_double_double_double(float64(int32(1)), float64(int32(2)), float64(int32(3)), float64(int32(4))))), (*Geom_Coordinate)(unsafe.Pointer(Geom_CoordinateXYZM_new_double_double_double_double(float64(int32(5)), float64(int32(6)), float64(int32(7)), float64(int32(8)))))})
@@ -167,7 +167,7 @@ func (this *Io_WKTWriterTest) TestWktLineStringZM() {
 }
 func TestIo_WKTWriterTest_testProperties(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKTWriterTest_new(jlit_2341)
+		tc := Io_WKTWriterTest_new(jlit_2673)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestProperties()
@@ -175,7 +175,7 @@ func TestIo_WKTWriterTest_testProperties(t *testing.T) {
 }
 func TestIo_WKTWriterTest_testWktLineStringZM(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKTWriterTest_new(jlit_2342)
+		tc := Io_WKTWriterTest_new(jlit_2674)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestWktLineStringZM()
@@ -183,7 +183,7 @@ func TestIo_WKTWriterTest_testWktLineStringZM(t *testing.T) {
 }
 func TestIo_WKTWriterTest_testWrite3D(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKTWriterTest_new(jlit_2343)
+		tc := Io_WKTWriterTest_new(jlit_2675)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestWrite3D()
@@ -191,7 +191,7 @@ func TestIo_WKTWriterTest_testWrite3D(t *testing.T) {
 }
 func TestIo_WKTWriterTest_testWrite3D_withNaN(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKTWriterTest_new(jlit_2344)
+		tc := Io_WKTWriterTest_new(jlit_2676)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestWrite3D_withNaN()
@@ -199,7 +199,7 @@ func TestIo_WKTWriterTest_testWrite3D_withNaN(t *testing.T) {
 }
 func TestIo_WKTWriterTest_testWriteGeometryCollection(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKTWriterTest_new(jlit_2345)
+		tc := Io_WKTWriterTest_new(jlit_2677)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestWriteGeometryCollection()
@@ -207,7 +207,7 @@ func TestIo_WKTWriterTest_testWriteGeometryCollection(t *testing.T) {
 }
 func TestIo_WKTWriterTest_testWriteLargeNumbers1(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKTWriterTest_new(jlit_2346)
+		tc := Io_WKTWriterTest_new(jlit_2678)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestWriteLargeNumbers1()
@@ -215,7 +215,7 @@ func TestIo_WKTWriterTest_testWriteLargeNumbers1(t *testing.T) {
 }
 func TestIo_WKTWriterTest_testWriteLargeNumbers2(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKTWriterTest_new(jlit_2347)
+		tc := Io_WKTWriterTest_new(jlit_2679)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestWriteLargeNumbers2()
@@ -223,7 +223,7 @@ func TestIo_WKTWriterTest_testWriteLargeNumbers2(t *testing.T) {
 }
 func TestIo_WKTWriterTest_testWriteLargeNumbers3(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKTWriterTest_new(jlit_2348)
+		tc := Io_WKTWriterTest_new(jlit_2680)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestWriteLargeNumbers3()
@@ -231,7 +231,7 @@ func TestIo_WKTWriterTest_testWriteLargeNumbers3(t *testing.T) {
 }
 func TestIo_WKTWriterTest_testWriteLineString(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKTWriterTest_new(jlit_2349)
+		tc := Io_WKTWriterTest_new(jlit_2681)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestWriteLineString()
@@ -239,7 +239,7 @@ func TestIo_WKTWriterTest_testWriteLineString(t *testing.T) {
 }
 func TestIo_WKTWriterTest_testWriteMultiLineString(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKTWriterTest_new(jlit_2350)
+		tc := Io_WKTWriterTest_new(jlit_2682)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestWriteMultiLineString()
@@ -247,7 +247,7 @@ func TestIo_WKTWriterTest_testWriteMultiLineString(t *testing.T) {
 }
 func TestIo_WKTWriterTest_testWriteMultiPoint(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKTWriterTest_new(jlit_2351)
+		tc := Io_WKTWriterTest_new(jlit_2683)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestWriteMultiPoint()
@@ -255,7 +255,7 @@ func TestIo_WKTWriterTest_testWriteMultiPoint(t *testing.T) {
 }
 func TestIo_WKTWriterTest_testWriteMultiPolygon(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKTWriterTest_new(jlit_2352)
+		tc := Io_WKTWriterTest_new(jlit_2684)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestWriteMultiPolygon()
@@ -263,7 +263,7 @@ func TestIo_WKTWriterTest_testWriteMultiPolygon(t *testing.T) {
 }
 func TestIo_WKTWriterTest_testWritePoint(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKTWriterTest_new(jlit_2353)
+		tc := Io_WKTWriterTest_new(jlit_2685)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestWritePoint()
@@ -271,7 +271,7 @@ func TestIo_WKTWriterTest_testWritePoint(t *testing.T) {
 }
 func TestIo_WKTWriterTest_testWritePolygon(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Io_WKTWriterTest_new(jlit_2354)
+		tc := Io_WKTWriterTest_new(jlit_2686)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestWritePolygon()

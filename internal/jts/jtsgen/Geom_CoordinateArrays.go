@@ -166,6 +166,14 @@ func Geom_CoordinateArrays_ptNotInList(testPts []*Geom_Coordinate, pts []*Geom_C
 	}
 	return nil
 }
+func Geom_CoordinateArrays_orient(pts []*Geom_Coordinate, orientCW bool) []*Geom_Coordinate {
+	var isFlipped bool = (orientCW == Algorithm_Orientation_isCCW_CoordinateArr(pts))
+	if isFlipped {
+		pts = java.AnyTo[[]*Geom_Coordinate](java.CloneSlice(pts))
+		Geom_CoordinateArrays_reverse(pts)
+	}
+	return pts
+}
 func Geom_CoordinateArrays_compare(pts1 []*Geom_Coordinate, pts2 []*Geom_Coordinate) int32 {
 	var i int32 = int32(0)
 	for (i < int32(len(pts1))) && (i < int32(len(pts2))) {
@@ -258,12 +266,12 @@ func Geom_CoordinateArrays_removeRepeatedPoints(coord []*Geom_Coordinate) []*Geo
 }
 func Geom_CoordinateArrays_hasRepeatedOrInvalidPoints(coord []*Geom_Coordinate) bool {
 	{
-		var i int32 = int32(1)
+		var i int32 = int32(0)
 		for ; i < int32(len(coord)); i++ {
 			if !coord[i].IsValid() {
 				return true
 			}
-			if coord[(i - int32(1))].Equals_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(coord[i])))) {
+			if (i > int32(0)) && coord[(i-int32(1))].Equals_Object(Geom_Coordinate_toAny((*Geom_Coordinate)(unsafe.Pointer(coord[i])))) {
 				return true
 			}
 		}

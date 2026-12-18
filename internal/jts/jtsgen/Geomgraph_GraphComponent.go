@@ -41,13 +41,13 @@ func Geomgraph_GraphComponent_isInstance(o any) bool {
 	return ok
 }
 func Geomgraph_GraphComponent_isKind(p *Geomgraph_GraphComponent) bool {
-	return p != nil && p.jkind_ >= 100 && p.jkind_ <= 103
+	return p != nil && p.jkind_ >= 103 && p.jkind_ <= 106
 }
 func Geomgraph_GraphComponent_downcast(p *Geomgraph_GraphComponent) *Geomgraph_GraphComponent {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 100 || p.jkind_ > 103 {
+	if p.jkind_ < 103 || p.jkind_ > 106 {
 		panic(java.ClassCastError(Geomgraph_GraphComponent_toAny(p), "org.locationtech.jts.geomgraph.GraphComponent"))
 	}
 	return (*Geomgraph_GraphComponent)(unsafe.Pointer(p))
@@ -58,11 +58,11 @@ func Geomgraph_GraphComponent_toAny(p *Geomgraph_GraphComponent) any {
 		return nil
 	}
 	switch p.jkind_ {
-	case 101:
+	case 104:
 		return (*Geomgraph_Edge)(unsafe.Pointer(p))
-	case 102:
+	case 105:
 		return (*Geomgraph_Node)(unsafe.Pointer(p))
-	case 103:
+	case 106:
 		return (*OperationRelate_RelateNode)(unsafe.Pointer(p))
 	}
 	panic("jts: bad kind")
@@ -111,18 +111,18 @@ func (this *Geomgraph_GraphComponent) SetVisited_boolean(isVisited bool) {
 	this.isVisited = isVisited
 }
 func (this *Geomgraph_GraphComponent) UpdateIM_IntersectionMatrix(im *Geom_IntersectionMatrix) {
-	Util_Assert_isTrue_boolean_String((this.label.Load().GetGeometryCount() >= int32(2)), jlit_150)
+	Util_Assert_isTrue_boolean_String((this.label.Load().GetGeometryCount() >= int32(2)), jlit_159)
 	this.ComputeIM_IntersectionMatrix(im)
 }
 func (this *Geomgraph_GraphComponent) ComputeIM_IntersectionMatrix(a0 *Geom_IntersectionMatrix) {
 	switch this.jkind_ {
-	case 101:
+	case 104:
 		(*Geomgraph_Edge)(unsafe.Pointer(this)).ComputeIM_IntersectionMatrix_impl(a0)
 		return
-	case 102:
+	case 105:
 		(*Geomgraph_Node)(unsafe.Pointer(this)).ComputeIM_IntersectionMatrix_impl(a0)
 		return
-	case 103:
+	case 106:
 		(*OperationRelate_RelateNode)(unsafe.Pointer(this)).ComputeIM_IntersectionMatrix_impl(a0)
 		return
 	}
@@ -130,41 +130,41 @@ func (this *Geomgraph_GraphComponent) ComputeIM_IntersectionMatrix(a0 *Geom_Inte
 }
 func (this *Geomgraph_GraphComponent) Equals_Object(a0 any) bool {
 	switch this.jkind_ {
-	case 101:
+	case 104:
 		return (*Geomgraph_Edge)(unsafe.Pointer(this)).Equals_Object_impl(a0)
 	}
 	return this.Equals_Object_impl(a0)
 }
 func (this *Geomgraph_GraphComponent) GetCoordinate() *Geom_Coordinate {
 	switch this.jkind_ {
-	case 101:
+	case 104:
 		return (*Geomgraph_Edge)(unsafe.Pointer(this)).GetCoordinate_impl()
-	case 102, 103:
+	case 105, 106:
 		return (*Geomgraph_Node)(unsafe.Pointer(this)).GetCoordinate_impl()
 	}
 	panic(java.AbstractMethodError("org.locationtech.jts.geomgraph.GraphComponent.GetCoordinate"))
 }
 func (this *Geomgraph_GraphComponent) HashCode() int32 {
 	switch this.jkind_ {
-	case 101:
+	case 104:
 		return (*Geomgraph_Edge)(unsafe.Pointer(this)).HashCode_impl()
 	}
 	return this.HashCode_impl()
 }
 func (this *Geomgraph_GraphComponent) IsIsolated() bool {
 	switch this.jkind_ {
-	case 101:
+	case 104:
 		return (*Geomgraph_Edge)(unsafe.Pointer(this)).IsIsolated_impl()
-	case 102, 103:
+	case 105, 106:
 		return (*Geomgraph_Node)(unsafe.Pointer(this)).IsIsolated_impl()
 	}
 	panic(java.AbstractMethodError("org.locationtech.jts.geomgraph.GraphComponent.IsIsolated"))
 }
 func (this *Geomgraph_GraphComponent) ToString() *java.String {
 	switch this.jkind_ {
-	case 101:
+	case 104:
 		return (*Geomgraph_Edge)(unsafe.Pointer(this)).ToString_impl()
-	case 102, 103:
+	case 105, 106:
 		return (*Geomgraph_Node)(unsafe.Pointer(this)).ToString_impl()
 	}
 	return this.ToString_impl()

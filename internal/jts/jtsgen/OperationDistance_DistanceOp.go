@@ -90,7 +90,7 @@ func OperationDistance_DistanceOp_closestPoints(g0 *Geom_Geometry, g1 *Geom_Geom
 }
 func (this *OperationDistance_DistanceOp) Distance() float64 {
 	if (this.geom[int32(0)] == nil) || (this.geom[int32(1)] == nil) {
-		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_287)))
+		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_301)))
 	}
 	if this.geom[int32(0)].IsEmpty() || this.geom[int32(1)].IsEmpty() {
 		return float64(0.0)

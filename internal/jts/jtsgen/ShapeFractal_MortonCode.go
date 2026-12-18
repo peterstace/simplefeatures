@@ -66,7 +66,7 @@ func ShapeFractal_MortonCode_level(numPoints int32) int32 {
 }
 func ShapeFractal_MortonCode_checkLevel(level int32) {
 	if level > int32(16) {
-		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_399)))
+		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_410)))
 	}
 }
 func ShapeFractal_MortonCode_encode(x int32, y int32) int32 {

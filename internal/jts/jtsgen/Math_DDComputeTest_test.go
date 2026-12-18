@@ -92,7 +92,7 @@ func (this *Math_DDComputeTest) arctan_DD(x *Math_DD) *Math_DD {
 }
 func TestMath_DDComputeTest_testEByTaylorSeries(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Math_DDComputeTest_new(jlit_2508)
+		tc := Math_DDComputeTest_new(jlit_2841)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestEByTaylorSeries()
@@ -100,7 +100,7 @@ func TestMath_DDComputeTest_testEByTaylorSeries(t *testing.T) {
 }
 func TestMath_DDComputeTest_testPiByMachin(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Math_DDComputeTest_new(jlit_2509)
+		tc := Math_DDComputeTest_new(jlit_2842)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestPiByMachin()

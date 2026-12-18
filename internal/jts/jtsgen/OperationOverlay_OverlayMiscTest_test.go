@@ -40,20 +40,20 @@ func OperationOverlay_OverlayMiscTest_isInstance(o any) bool {
 	return ok
 }
 func OperationOverlay_OverlayMiscTest_isKind(p *Testjts_GeometryTestCase) bool {
-	return p != nil && p.jkind_ >= 252 && p.jkind_ <= 252
+	return p != nil && p.jkind_ >= 264 && p.jkind_ <= 264
 }
 func OperationOverlay_OverlayMiscTest_downcast(p *Testjts_GeometryTestCase) *OperationOverlay_OverlayMiscTest {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 252 || p.jkind_ > 252 {
+	if p.jkind_ < 264 || p.jkind_ > 264 {
 		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.overlay.OverlayMiscTest"))
 	}
 	return (*OperationOverlay_OverlayMiscTest)(unsafe.Pointer(p))
 }
 func OperationOverlay_OverlayMiscTest_new(name *java.String) *OperationOverlay_OverlayMiscTest {
 	this := &OperationOverlay_OverlayMiscTest{}
-	this.jkind_ = 252
+	this.jkind_ = 264
 	this.JSetSelf(this)
 	this.OperationOverlay_OverlayMiscTest_init(name)
 	return this
@@ -62,8 +62,8 @@ func (this *OperationOverlay_OverlayMiscTest) OperationOverlay_OverlayMiscTest_i
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
 func (this *OperationOverlay_OverlayMiscTest) TestNoding() {
-	var a *Geom_Geometry = this.Read_String(jlit_3294)
-	var b *Geom_Geometry = this.Read_String(jlit_3295)
+	var a *Geom_Geometry = this.Read_String(jlit_3677)
+	var b *Geom_Geometry = this.Read_String(jlit_3678)
 	var lineStrings java.List = java.Arrays_asList(java.ArrRef([]any{Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(a))), Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(b)))}))
 	var nodedLineStrings *Geom_Geometry = (*Geom_Geometry)(unsafe.Pointer(Geom_LineString_fromAny(lineStrings.Get_int(int32(0)))))
 	{
@@ -72,17 +72,17 @@ func (this *OperationOverlay_OverlayMiscTest) TestNoding() {
 			nodedLineStrings = nodedLineStrings.Union_Geometry((*Geom_Geometry)(unsafe.Pointer(Geom_LineString_fromAny(lineStrings.Get_int(i)))))
 		}
 	}
-	junit.TestCase_assertEquals_String_String(jlit_3296, nodedLineStrings.ToString())
+	junit.TestCase_assertEquals_String_String(jlit_3679, nodedLineStrings.ToString())
 }
 func (this *OperationOverlay_OverlayMiscTest) TestNoOutgoingDirEdgeFoundException() {
-	var a *Geom_Geometry = Io_WKTReader_new().Read_String(jlit_3297)
-	var b *Geom_Geometry = Io_WKTReader_new().Read_String(jlit_3298)
+	var a *Geom_Geometry = Io_WKTReader_new().Read_String(jlit_3680)
+	var b *Geom_Geometry = Io_WKTReader_new().Read_String(jlit_3681)
 	a.Difference_Geometry(b)
 	b.Difference_Geometry(a)
 }
 func TestOperationOverlay_OverlayMiscTest_testNoOutgoingDirEdgeFoundException(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlay_OverlayMiscTest_new(jlit_3299)
+		tc := OperationOverlay_OverlayMiscTest_new(jlit_3682)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestNoOutgoingDirEdgeFoundException()
@@ -90,7 +90,7 @@ func TestOperationOverlay_OverlayMiscTest_testNoOutgoingDirEdgeFoundException(t 
 }
 func TestOperationOverlay_OverlayMiscTest_testNoding(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlay_OverlayMiscTest_new(jlit_3300)
+		tc := OperationOverlay_OverlayMiscTest_new(jlit_3683)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestNoding()

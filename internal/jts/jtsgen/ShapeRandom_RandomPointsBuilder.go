@@ -12,6 +12,7 @@ type ShapeRandom_RandomPointsBuilder struct {
 	Shape_GeometricShapeBuilder
 	maskPoly      *Geom_Geometry
 	extentLocator AlgorithmLocate_PointOnGeometryLocator
+	random        *java.Random
 }
 
 func (this *ShapeRandom_RandomPointsBuilder) JClass_ShapeRandom_RandomPointsBuilder() *ShapeRandom_RandomPointsBuilder {
@@ -41,40 +42,45 @@ func ShapeRandom_RandomPointsBuilder_isInstance(o any) bool {
 	return ok
 }
 func ShapeRandom_RandomPointsBuilder_isKind(p *Shape_GeometricShapeBuilder) bool {
-	return p != nil && p.jkind_ >= 181 && p.jkind_ <= 181
+	return p != nil && p.jkind_ >= 185 && p.jkind_ <= 185
 }
 func ShapeRandom_RandomPointsBuilder_downcast(p *Shape_GeometricShapeBuilder) *ShapeRandom_RandomPointsBuilder {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 181 || p.jkind_ > 181 {
+	if p.jkind_ < 185 || p.jkind_ > 185 {
 		panic(java.ClassCastError(Shape_GeometricShapeBuilder_toAny(p), "org.locationtech.jts.shape.random.RandomPointsBuilder"))
 	}
 	return (*ShapeRandom_RandomPointsBuilder)(unsafe.Pointer(p))
 }
 func ShapeRandom_RandomPointsBuilder_new() *ShapeRandom_RandomPointsBuilder {
 	this := &ShapeRandom_RandomPointsBuilder{}
-	this.jkind_ = 181
+	this.jkind_ = 185
 	this.ShapeRandom_RandomPointsBuilder_init()
 	return this
 }
 func (this *ShapeRandom_RandomPointsBuilder) ShapeRandom_RandomPointsBuilder_init() {
 	this.maskPoly = nil
+	this.random = java.Random_new()
 	this.Shape_GeometricShapeBuilder.Shape_GeometricShapeBuilder_init(Geom_GeometryFactory_new())
 }
 func ShapeRandom_RandomPointsBuilder_new_GeometryFactory(geomFact *Geom_GeometryFactory) *ShapeRandom_RandomPointsBuilder {
 	this := &ShapeRandom_RandomPointsBuilder{}
-	this.jkind_ = 181
+	this.jkind_ = 185
 	this.ShapeRandom_RandomPointsBuilder_init_GeometryFactory(geomFact)
 	return this
 }
 func (this *ShapeRandom_RandomPointsBuilder) ShapeRandom_RandomPointsBuilder_init_GeometryFactory(geomFact *Geom_GeometryFactory) {
 	this.maskPoly = nil
+	this.random = java.Random_new()
 	this.Shape_GeometricShapeBuilder.Shape_GeometricShapeBuilder_init(geomFact)
+}
+func (this *ShapeRandom_RandomPointsBuilder) SetRandom_Random(random *java.Random) {
+	this.random = random
 }
 func (this *ShapeRandom_RandomPointsBuilder) SetExtent_Geometry(mask *Geom_Geometry) {
 	if !(java.InstanceOf[Geom_Polygonal](Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(mask))))) {
-		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_400)))
+		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_411)))
 	}
 	this.maskPoly = mask
 	this.SetExtent_Envelope(mask.GetEnvelopeInternal())
@@ -104,7 +110,7 @@ func (this *ShapeRandom_RandomPointsBuilder) CreateCoord_double_double_impl(x fl
 	return pt
 }
 func (this *ShapeRandom_RandomPointsBuilder) CreateRandomCoord_Envelope(env *Geom_Envelope) *Geom_Coordinate {
-	var x float64 = (env.GetMinX() + float64(env.GetWidth()*java.Math_random()))
-	var y float64 = (env.GetMinY() + float64(env.GetHeight()*java.Math_random()))
+	var x float64 = (env.GetMinX() + float64(env.GetWidth()*this.random.NextDouble()))
+	var y float64 = (env.GetMinY() + float64(env.GetHeight()*this.random.NextDouble()))
 	return this.CreateCoord_double_double_impl(x, y)
 }

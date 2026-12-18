@@ -49,17 +49,17 @@ func (this *GeomUtil_GeometryExtracterTest) GeomUtil_GeometryExtracterTest_init(
 	this.TestCase.TestCase_init_String(name)
 }
 func (this *GeomUtil_GeometryExtracterTest) TestExtract() {
-	var gc *Geom_Geometry = GeomUtil_GeometryExtracterTest_reader.Read_String(jlit_1823)
-	var lineStringsAndLinearRings java.List = GeomUtil_GeometryExtracter_extract_Geometry_String(gc, jlit_61)
+	var gc *Geom_Geometry = GeomUtil_GeometryExtracterTest_reader.Read_String(jlit_2104)
+	var lineStringsAndLinearRings java.List = GeomUtil_GeometryExtracter_extract_Geometry_String(gc, jlit_69)
 	junit.TestCase_assertEquals_int_int(int32(3), lineStringsAndLinearRings.Size())
-	var linearRings java.List = GeomUtil_GeometryExtracter_extract_Geometry_String(gc, jlit_62)
+	var linearRings java.List = GeomUtil_GeometryExtracter_extract_Geometry_String(gc, jlit_70)
 	junit.TestCase_assertEquals_int_int(int32(1), linearRings.Size())
-	var points java.List = GeomUtil_GeometryExtracter_extract_Geometry_String(gc, jlit_59)
+	var points java.List = GeomUtil_GeometryExtracter_extract_Geometry_String(gc, jlit_67)
 	junit.TestCase_assertEquals_int_int(int32(2), points.Size())
 }
 func TestGeomUtil_GeometryExtracterTest_testExtract(t *testing.T) {
 	junit.Run(t, func() {
-		tc := GeomUtil_GeometryExtracterTest_new(jlit_1824)
+		tc := GeomUtil_GeometryExtracterTest_new(jlit_2105)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestExtract()

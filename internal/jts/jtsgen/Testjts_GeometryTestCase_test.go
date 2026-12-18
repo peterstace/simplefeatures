@@ -36,13 +36,13 @@ func Testjts_GeometryTestCase_isInstance(o any) bool {
 	return ok
 }
 func Testjts_GeometryTestCase_isKind(p *Testjts_GeometryTestCase) bool {
-	return p != nil && p.jkind_ >= 183 && p.jkind_ <= 309
+	return p != nil && p.jkind_ >= 187 && p.jkind_ <= 324
 }
 func Testjts_GeometryTestCase_downcast(p *Testjts_GeometryTestCase) *Testjts_GeometryTestCase {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 183 || p.jkind_ > 309 {
+	if p.jkind_ < 187 || p.jkind_ > 324 {
 		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "test.jts.GeometryTestCase"))
 	}
 	return (*Testjts_GeometryTestCase)(unsafe.Pointer(p))
@@ -53,258 +53,281 @@ func Testjts_GeometryTestCase_toAny(p *Testjts_GeometryTestCase) any {
 		return nil
 	}
 	switch p.jkind_ {
-	case 184:
-		return (*AlgorithmConstruct_LargestEmptyCircleTest)(unsafe.Pointer(p))
-	case 185:
-		return (*AlgorithmConstruct_MaximumInscribedCircleTest)(unsafe.Pointer(p))
-	case 186:
-		return (*AlgorithmDistance_DiscreteFrechetDistanceTest)(unsafe.Pointer(p))
-	case 187:
-		return (*AlgorithmHull_ConcaveHullOfPolygonsTest)(unsafe.Pointer(p))
 	case 188:
-		return (*AlgorithmHull_ConcaveHullTest)(unsafe.Pointer(p))
+		return (*AlgorithmConstruct_LargestEmptyCircleTest)(unsafe.Pointer(p))
 	case 189:
-		return (*AlgorithmMatch_FrechetSimilarityMeasureTest)(unsafe.Pointer(p))
+		return (*AlgorithmConstruct_MaxInscribedCircleRadiusWithinTest)(unsafe.Pointer(p))
 	case 190:
-		return (*AlgorithmMatch_HausdorffSimilarityMeasureTest)(unsafe.Pointer(p))
+		return (*AlgorithmConstruct_MaximumInscribedCircleTest)(unsafe.Pointer(p))
+	case 191:
+		return (*AlgorithmDistance_DirectedHausdorffDistanceTest)(unsafe.Pointer(p))
 	case 192:
-		return (*AlgorithmLocate_IndexedPointInAreaLocatorTest)(unsafe.Pointer(p))
+		return (*AlgorithmDistance_DiscreteFrechetDistanceTest)(unsafe.Pointer(p))
 	case 193:
-		return (*AlgorithmLocate_SimplePointInAreaLocatorTest)(unsafe.Pointer(p))
+		return (*AlgorithmDistance_DiscreteHausdorffDistanceTest)(unsafe.Pointer(p))
 	case 194:
-		return (*Algorithm_LocatePointInRingTest)(unsafe.Pointer(p))
+		return (*AlgorithmHull_ConcaveHullOfPolygonsTest)(unsafe.Pointer(p))
 	case 195:
-		return (*Algorithm_PointInRingTest)(unsafe.Pointer(p))
+		return (*AlgorithmHull_ConcaveHullTest)(unsafe.Pointer(p))
 	case 196:
-		return (*Algorithm_RayCrossingCounterTest)(unsafe.Pointer(p))
+		return (*AlgorithmMatch_FrechetSimilarityMeasureTest)(unsafe.Pointer(p))
 	case 197:
-		return (*Algorithm_AreaTest)(unsafe.Pointer(p))
-	case 198:
-		return (*Algorithm_ConvexHullTest)(unsafe.Pointer(p))
+		return (*AlgorithmMatch_HausdorffSimilarityMeasureTest)(unsafe.Pointer(p))
 	case 199:
-		return (*Algorithm_DistanceTest)(unsafe.Pointer(p))
+		return (*AlgorithmLocate_IndexedPointInAreaLocatorTest)(unsafe.Pointer(p))
 	case 200:
-		return (*Algorithm_InteriorPointTest)(unsafe.Pointer(p))
+		return (*AlgorithmLocate_SimplePointInAreaLocatorTest)(unsafe.Pointer(p))
 	case 201:
-		return (*Algorithm_LengthTest)(unsafe.Pointer(p))
+		return (*Algorithm_LocatePointInRingTest)(unsafe.Pointer(p))
 	case 202:
-		return (*Algorithm_MinimumAreaRectanglelTest)(unsafe.Pointer(p))
+		return (*Algorithm_PointInRingTest)(unsafe.Pointer(p))
 	case 203:
-		return (*Algorithm_MinimumBoundingCircleTest)(unsafe.Pointer(p))
+		return (*Algorithm_RayCrossingCounterTest)(unsafe.Pointer(p))
 	case 204:
-		return (*Algorithm_OrientationIsCCWTest)(unsafe.Pointer(p))
+		return (*Algorithm_AreaTest)(unsafe.Pointer(p))
 	case 205:
-		return (*Algorithm_PointLocationOn4DLineTest)(unsafe.Pointer(p))
+		return (*Algorithm_ConvexHullTest)(unsafe.Pointer(p))
 	case 206:
-		return (*Algorithm_PointLocationTest)(unsafe.Pointer(p))
+		return (*Algorithm_DistanceTest)(unsafe.Pointer(p))
 	case 207:
-		return (*Algorithm_PolygonNodeTopologyTest)(unsafe.Pointer(p))
+		return (*Algorithm_InteriorPointTest)(unsafe.Pointer(p))
 	case 208:
-		return (*Algorithm_RectangleTest)(unsafe.Pointer(p))
+		return (*Algorithm_LengthTest)(unsafe.Pointer(p))
 	case 209:
-		return (*Algorithm_RobustLineIntersectorZTest)(unsafe.Pointer(p))
+		return (*Algorithm_MinimumAreaRectanglelTest)(unsafe.Pointer(p))
 	case 210:
-		return (*Coverage_CoverageGapFinderTest)(unsafe.Pointer(p))
+		return (*Algorithm_MinimumBoundingCircleTest)(unsafe.Pointer(p))
 	case 211:
-		return (*Coverage_CoveragePolygonValidatorTest)(unsafe.Pointer(p))
+		return (*Algorithm_MinimumBoundingTriangleTest)(unsafe.Pointer(p))
 	case 212:
-		return (*Coverage_CoverageRingEdgesTest)(unsafe.Pointer(p))
+		return (*Algorithm_OrientationIsCCWTest)(unsafe.Pointer(p))
 	case 213:
-		return (*Coverage_CoverageSimplifierTest)(unsafe.Pointer(p))
+		return (*Algorithm_PointLocationOn4DLineTest)(unsafe.Pointer(p))
 	case 214:
-		return (*Coverage_CoverageUnionTest)(unsafe.Pointer(p))
+		return (*Algorithm_PointLocationTest)(unsafe.Pointer(p))
 	case 215:
-		return (*Coverage_CoverageValidatorTest)(unsafe.Pointer(p))
+		return (*Algorithm_PolygonNodeTopologyTest)(unsafe.Pointer(p))
 	case 216:
-		return (*Coverage_TPVWSimplifierTest)(unsafe.Pointer(p))
+		return (*Algorithm_RectangleTest)(unsafe.Pointer(p))
 	case 217:
-		return (*Densify_DensifierTest)(unsafe.Pointer(p))
+		return (*Algorithm_RobustLineIntersectorZTest)(unsafe.Pointer(p))
 	case 218:
-		return (*GeomPrep_PreparedGeometryTest)(unsafe.Pointer(p))
+		return (*Coverage_CoverageCleanerTest)(unsafe.Pointer(p))
 	case 219:
-		return (*GeomUtil_GeometryFixerTest)(unsafe.Pointer(p))
+		return (*Coverage_CoverageGapFinderTest)(unsafe.Pointer(p))
 	case 220:
-		return (*GeomUtil_GeometryMapperTest)(unsafe.Pointer(p))
+		return (*Coverage_CoveragePolygonValidatorTest)(unsafe.Pointer(p))
 	case 221:
-		return (*Geom_CoordinateArraysTest)(unsafe.Pointer(p))
+		return (*Coverage_CoverageRingEdgesTest)(unsafe.Pointer(p))
 	case 222:
-		return (*Geom_GeometryCollectionImplTest)(unsafe.Pointer(p))
+		return (*Coverage_CoverageSimplifierTest)(unsafe.Pointer(p))
 	case 223:
-		return (*Geom_GeometryCollectionIteratorTest)(unsafe.Pointer(p))
+		return (*Coverage_CoverageUnionTest)(unsafe.Pointer(p))
 	case 224:
-		return (*Geom_GeometryCompareToTest)(unsafe.Pointer(p))
+		return (*Coverage_CoverageValidatorTest)(unsafe.Pointer(p))
 	case 225:
-		return (*Geom_GeometryCoordinateTest)(unsafe.Pointer(p))
+		return (*Coverage_TPVWSimplifierTest)(unsafe.Pointer(p))
 	case 226:
-		return (*Geom_GeometryCopyTest)(unsafe.Pointer(p))
+		return (*Densify_DensifierTest)(unsafe.Pointer(p))
 	case 227:
-		return (*Geom_GeometryOpGCUnsupportedTest)(unsafe.Pointer(p))
+		return (*GeomPrep_PreparedGeometryTest)(unsafe.Pointer(p))
 	case 228:
-		return (*Geom_GeometryOverlayTest)(unsafe.Pointer(p))
+		return (*GeomUtil_GeometryEditorTest)(unsafe.Pointer(p))
 	case 229:
-		return (*Geom_GeometryReverseTest)(unsafe.Pointer(p))
+		return (*GeomUtil_GeometryFixerTest)(unsafe.Pointer(p))
 	case 230:
-		return (*Geom_GeometryXYZMTest)(unsafe.Pointer(p))
+		return (*GeomUtil_GeometryMapperTest)(unsafe.Pointer(p))
 	case 231:
-		return (*Geom_LineStringImplTest)(unsafe.Pointer(p))
+		return (*Geom_CoordinateArraysTest)(unsafe.Pointer(p))
 	case 232:
-		return (*Geom_TriangleCircumcentreTest)(unsafe.Pointer(p))
+		return (*Geom_GeometryCollectionImplTest)(unsafe.Pointer(p))
 	case 233:
-		return (*Geom_TriangleTest)(unsafe.Pointer(p))
+		return (*Geom_GeometryCollectionIteratorTest)(unsafe.Pointer(p))
 	case 234:
-		return (*IndexStrtree_STRtreeNearestNeighbourTest)(unsafe.Pointer(p))
+		return (*Geom_GeometryCompareToTest)(unsafe.Pointer(p))
 	case 235:
-		return (*Io_WKBWriterTest)(unsafe.Pointer(p))
+		return (*Geom_GeometryCoordinateTest)(unsafe.Pointer(p))
 	case 236:
-		return (*Io_WKTReaderFixStructureTest)(unsafe.Pointer(p))
+		return (*Geom_GeometryCopyTest)(unsafe.Pointer(p))
 	case 237:
-		return (*Io_WKTReaderTest)(unsafe.Pointer(p))
+		return (*Geom_GeometryFactoryTest)(unsafe.Pointer(p))
 	case 238:
-		return (*Io_WKTWriterStaticFnTest)(unsafe.Pointer(p))
+		return (*Geom_GeometryOpGCUnsupportedTest)(unsafe.Pointer(p))
 	case 239:
-		return (*Linearref_LengthLocationMapTest)(unsafe.Pointer(p))
+		return (*Geom_GeometryOverlayTest)(unsafe.Pointer(p))
 	case 240:
-		return (*NodingSnap_SnappingNoderTest)(unsafe.Pointer(p))
+		return (*Geom_GeometryReverseTest)(unsafe.Pointer(p))
 	case 241:
-		return (*NodingSnapround_SnapRoundingNoderTest)(unsafe.Pointer(p))
+		return (*Geom_GeometryXYZMTest)(unsafe.Pointer(p))
 	case 242:
-		return (*Noding_FastNodingValidatorTest)(unsafe.Pointer(p))
+		return (*Geom_LineSegmentTest)(unsafe.Pointer(p))
 	case 243:
-		return (*Noding_NodedSegmentStringTest)(unsafe.Pointer(p))
+		return (*Geom_LineStringImplTest)(unsafe.Pointer(p))
 	case 244:
-		return (*Noding_SegmentStringTest)(unsafe.Pointer(p))
+		return (*Geom_TriangleCircumcentreTest)(unsafe.Pointer(p))
 	case 245:
-		return (*OperationBuffer_BufferParameterTest)(unsafe.Pointer(p))
+		return (*Geom_TriangleTest)(unsafe.Pointer(p))
 	case 246:
-		return (*OperationBuffer_BufferTest)(unsafe.Pointer(p))
+		return (*IndexStrtree_STRtreeNearestNeighbourTest)(unsafe.Pointer(p))
 	case 247:
-		return (*OperationBuffer_OffsetCurveTest)(unsafe.Pointer(p))
+		return (*Io_WKBWriterTest)(unsafe.Pointer(p))
 	case 248:
-		return (*OperationBuffer_VariableBufferTest)(unsafe.Pointer(p))
+		return (*Io_WKTReaderFixStructureTest)(unsafe.Pointer(p))
+	case 249:
+		return (*Io_WKTReaderTest)(unsafe.Pointer(p))
 	case 250:
-		return (*OperationDistance_DistanceTest)(unsafe.Pointer(p))
+		return (*Io_WKTWriterStaticFnTest)(unsafe.Pointer(p))
 	case 251:
-		return (*OperationDistance_IndexedFacetDistanceTest)(unsafe.Pointer(p))
+		return (*Linearref_LengthLocationMapTest)(unsafe.Pointer(p))
 	case 252:
-		return (*OperationOverlay_OverlayMiscTest)(unsafe.Pointer(p))
+		return (*NodingSnap_SnappingNoderTest)(unsafe.Pointer(p))
 	case 253:
-		return (*OperationOverlayng_CoverageUnionTest)(unsafe.Pointer(p))
+		return (*NodingSnapround_SnapRoundingNoderTest)(unsafe.Pointer(p))
 	case 254:
-		return (*OperationOverlayng_ElevationModelTest)(unsafe.Pointer(p))
+		return (*Noding_FastNodingValidatorTest)(unsafe.Pointer(p))
 	case 255:
-		return (*OperationOverlayng_LineLimiterTest)(unsafe.Pointer(p))
+		return (*Noding_NodedSegmentStringTest)(unsafe.Pointer(p))
 	case 256:
-		return (*OperationOverlayng_OverlayGraphTest)(unsafe.Pointer(p))
+		return (*Noding_SegmentStringTest)(unsafe.Pointer(p))
 	case 257:
-		return (*OperationOverlayng_OverlayNGFloatingNoderTest)(unsafe.Pointer(p))
+		return (*OperationBuffer_BufferParameterTest)(unsafe.Pointer(p))
 	case 258:
-		return (*OperationOverlayng_OverlayNGMixedPointsTest)(unsafe.Pointer(p))
+		return (*OperationBuffer_BufferTest)(unsafe.Pointer(p))
 	case 259:
-		return (*OperationOverlayng_OverlayNGPointsTest)(unsafe.Pointer(p))
+		return (*OperationBuffer_OffsetCurveTest)(unsafe.Pointer(p))
 	case 260:
-		return (*OperationOverlayng_OverlayNGRobustTest)(unsafe.Pointer(p))
-	case 261:
-		return (*OperationOverlayng_OverlayNGSnappingNoderTest)(unsafe.Pointer(p))
+		return (*OperationBuffer_VariableBufferTest)(unsafe.Pointer(p))
 	case 262:
-		return (*OperationOverlayng_OverlayNGSnappingTestOne)(unsafe.Pointer(p))
+		return (*OperationDistance_DistanceTest)(unsafe.Pointer(p))
 	case 263:
-		return (*OperationOverlayng_OverlayNGStrictModeTest)(unsafe.Pointer(p))
+		return (*OperationDistance_IndexedFacetDistanceTest)(unsafe.Pointer(p))
 	case 264:
-		return (*OperationOverlayng_OverlayNGTestCase)(unsafe.Pointer(p))
+		return (*OperationOverlay_OverlayMiscTest)(unsafe.Pointer(p))
 	case 265:
-		return (*OperationOverlayng_OverlayNGEmptyDisjointTest)(unsafe.Pointer(p))
+		return (*OperationOverlayng_CoverageUnionTest)(unsafe.Pointer(p))
 	case 266:
-		return (*OperationOverlayng_OverlayNGGeometryCollectionTest)(unsafe.Pointer(p))
+		return (*OperationOverlayng_ElevationModelTest)(unsafe.Pointer(p))
 	case 267:
-		return (*OperationOverlayng_OverlayNGInvalidTest)(unsafe.Pointer(p))
+		return (*OperationOverlayng_LineLimiterTest)(unsafe.Pointer(p))
 	case 268:
-		return (*OperationOverlayng_OverlayNGTest)(unsafe.Pointer(p))
+		return (*OperationOverlayng_OverlayGraphTest)(unsafe.Pointer(p))
 	case 269:
-		return (*OperationOverlayng_OverlayNGTestOne)(unsafe.Pointer(p))
+		return (*OperationOverlayng_OverlayNGFloatingNoderTest)(unsafe.Pointer(p))
 	case 270:
-		return (*OperationOverlayng_OverlayNGZTest)(unsafe.Pointer(p))
+		return (*OperationOverlayng_OverlayNGMixedPointsTest)(unsafe.Pointer(p))
 	case 271:
-		return (*OperationOverlayng_PrecisionReducerTest)(unsafe.Pointer(p))
+		return (*OperationOverlayng_OverlayNGPointsTest)(unsafe.Pointer(p))
 	case 272:
-		return (*OperationOverlayng_PrecisionUtilTest)(unsafe.Pointer(p))
+		return (*OperationOverlayng_OverlayNGRobustTest)(unsafe.Pointer(p))
 	case 273:
-		return (*OperationOverlayng_RingClipperTest)(unsafe.Pointer(p))
+		return (*OperationOverlayng_OverlayNGSnappingNoderTest)(unsafe.Pointer(p))
 	case 274:
-		return (*OperationOverlayng_UnaryUnionNGTest)(unsafe.Pointer(p))
+		return (*OperationOverlayng_OverlayNGSnappingTestOne)(unsafe.Pointer(p))
 	case 275:
-		return (*OperationPolygonize_PolygonizerTest)(unsafe.Pointer(p))
+		return (*OperationOverlayng_OverlayNGStrictModeTest)(unsafe.Pointer(p))
 	case 276:
-		return (*OperationPredicate_RectangleIntersectsTest)(unsafe.Pointer(p))
+		return (*OperationOverlayng_OverlayNGTestCase)(unsafe.Pointer(p))
 	case 277:
-		return (*OperationRelate_ContainsTest)(unsafe.Pointer(p))
+		return (*OperationOverlayng_OverlayNGEmptyDisjointTest)(unsafe.Pointer(p))
 	case 278:
-		return (*OperationRelate_RelateTest)(unsafe.Pointer(p))
+		return (*OperationOverlayng_OverlayNGGeometryCollectionTest)(unsafe.Pointer(p))
 	case 279:
-		return (*OperationRelateng_AdjacentEdgeLocatorTest)(unsafe.Pointer(p))
+		return (*OperationOverlayng_OverlayNGInvalidTest)(unsafe.Pointer(p))
 	case 280:
-		return (*OperationRelateng_LinearBoundaryTest)(unsafe.Pointer(p))
+		return (*OperationOverlayng_OverlayNGTest)(unsafe.Pointer(p))
 	case 281:
-		return (*OperationRelateng_PolygonNodeConverterTest)(unsafe.Pointer(p))
+		return (*OperationOverlayng_OverlayNGTestOne)(unsafe.Pointer(p))
 	case 282:
-		return (*OperationRelateng_RelateGeometryTest)(unsafe.Pointer(p))
+		return (*OperationOverlayng_OverlayNGZTest)(unsafe.Pointer(p))
 	case 283:
-		return (*OperationRelateng_RelateNGBoundaryNodeRuleTest)(unsafe.Pointer(p))
+		return (*OperationOverlayng_PrecisionReducerTest)(unsafe.Pointer(p))
+	case 284:
+		return (*OperationOverlayng_PrecisionUtilTest)(unsafe.Pointer(p))
 	case 285:
-		return (*OperationRelateng_RelateNGGCTest)(unsafe.Pointer(p))
+		return (*OperationOverlayng_RingClipperTest)(unsafe.Pointer(p))
 	case 286:
-		return (*OperationRelateng_RelateNGRobustnessTest)(unsafe.Pointer(p))
+		return (*OperationOverlayng_UnaryUnionNGTest)(unsafe.Pointer(p))
 	case 287:
-		return (*OperationRelateng_RelateNGTest)(unsafe.Pointer(p))
+		return (*OperationPolygonize_PolygonizerTest)(unsafe.Pointer(p))
 	case 288:
-		return (*OperationRelateng_RelatePointLocatorTest)(unsafe.Pointer(p))
+		return (*OperationPredicate_RectangleIntersectsTest)(unsafe.Pointer(p))
 	case 289:
-		return (*OperationUnion_OverlapUnionTest)(unsafe.Pointer(p))
+		return (*OperationRelate_ContainsTest)(unsafe.Pointer(p))
 	case 290:
-		return (*OperationUnion_UnaryUnionTest)(unsafe.Pointer(p))
+		return (*OperationRelate_RelateTest)(unsafe.Pointer(p))
 	case 291:
-		return (*OperationValid_IsSimpleTest)(unsafe.Pointer(p))
+		return (*OperationRelateng_AdjacentEdgeLocatorTest)(unsafe.Pointer(p))
 	case 292:
-		return (*OperationValid_IsValidTest)(unsafe.Pointer(p))
+		return (*OperationRelateng_LinearBoundaryTest)(unsafe.Pointer(p))
 	case 293:
-		return (*OperationValid_ValidSelfTouchingRingTest)(unsafe.Pointer(p))
+		return (*OperationRelateng_PolygonNodeConverterTest)(unsafe.Pointer(p))
 	case 294:
-		return (*Operation_BoundaryTest)(unsafe.Pointer(p))
+		return (*OperationRelateng_RelateGeometryTest)(unsafe.Pointer(p))
 	case 295:
-		return (*Precision_CommonBitsOpTest)(unsafe.Pointer(p))
-	case 296:
-		return (*Precision_GeometryPrecisionReducerPointwiseTest)(unsafe.Pointer(p))
+		return (*OperationRelateng_RelateNGBoundaryNodeRuleTest)(unsafe.Pointer(p))
 	case 297:
-		return (*Precision_GeometryPrecisionReducerTest)(unsafe.Pointer(p))
+		return (*OperationRelateng_RelateNGGCTest)(unsafe.Pointer(p))
 	case 298:
-		return (*Shape_CubicBezierCurveTest)(unsafe.Pointer(p))
+		return (*OperationRelateng_RelateNGRobustnessTest)(unsafe.Pointer(p))
 	case 299:
-		return (*Simplify_DouglasPeuckerSimplifierTest)(unsafe.Pointer(p))
+		return (*OperationRelateng_RelateNGTest)(unsafe.Pointer(p))
 	case 300:
-		return (*Simplify_PolygonHullSimplifierTest)(unsafe.Pointer(p))
+		return (*OperationRelateng_RelatePointLocatorTest)(unsafe.Pointer(p))
 	case 301:
-		return (*Simplify_TopologyPreservingSimplifierTest)(unsafe.Pointer(p))
+		return (*OperationUnion_OverlapUnionTest)(unsafe.Pointer(p))
 	case 302:
-		return (*TriangulatePolygon_ConstrainedDelaunayTriangulatorTest)(unsafe.Pointer(p))
+		return (*OperationUnion_UnaryUnionTest)(unsafe.Pointer(p))
 	case 303:
-		return (*TriangulatePolygon_PolygonHoleJoinerTest)(unsafe.Pointer(p))
+		return (*OperationValid_IsSimpleTest)(unsafe.Pointer(p))
 	case 304:
-		return (*TriangulatePolygon_PolygonTriangulatorTest)(unsafe.Pointer(p))
+		return (*OperationValid_IsValidTest)(unsafe.Pointer(p))
 	case 305:
-		return (*TriangulateTri_TriTest)(unsafe.Pointer(p))
+		return (*OperationValid_ValidSelfTouchingRingTest)(unsafe.Pointer(p))
 	case 306:
-		return (*Triangulate_DelaunayTest)(unsafe.Pointer(p))
+		return (*Operation_BoundaryTest)(unsafe.Pointer(p))
 	case 307:
-		return (*Triangulate_VoronoiDiagramBuilderTest)(unsafe.Pointer(p))
+		return (*Precision_CommonBitsOpTest)(unsafe.Pointer(p))
 	case 308:
-		return (*Triangulate_VoronoiTest)(unsafe.Pointer(p))
+		return (*Precision_GeometryPrecisionReducerPointwiseTest)(unsafe.Pointer(p))
 	case 309:
+		return (*Precision_GeometryPrecisionReducerTest)(unsafe.Pointer(p))
+	case 310:
+		return (*ShapeRandom_RandomPointsBuilderTest)(unsafe.Pointer(p))
+	case 311:
+		return (*ShapeRandom_RandomPointsInGridBuilderTest)(unsafe.Pointer(p))
+	case 312:
+		return (*Shape_CubicBezierCurveTest)(unsafe.Pointer(p))
+	case 313:
+		return (*Simplify_DouglasPeuckerSimplifierTest)(unsafe.Pointer(p))
+	case 314:
+		return (*Simplify_PolygonHullSimplifierTest)(unsafe.Pointer(p))
+	case 315:
+		return (*Simplify_TopologyPreservingSimplifierTest)(unsafe.Pointer(p))
+	case 316:
+		return (*Simplify_VWSimplifierTest)(unsafe.Pointer(p))
+	case 317:
+		return (*TriangulatePolygon_ConstrainedDelaunayTriangulatorTest)(unsafe.Pointer(p))
+	case 318:
+		return (*TriangulatePolygon_PolygonHoleJoinerTest)(unsafe.Pointer(p))
+	case 319:
+		return (*TriangulatePolygon_PolygonTriangulatorTest)(unsafe.Pointer(p))
+	case 320:
+		return (*TriangulateTri_TriTest)(unsafe.Pointer(p))
+	case 321:
+		return (*Triangulate_DelaunayTest)(unsafe.Pointer(p))
+	case 322:
+		return (*Triangulate_VoronoiDiagramBuilderTest)(unsafe.Pointer(p))
+	case 323:
+		return (*Triangulate_VoronoiTest)(unsafe.Pointer(p))
+	case 324:
 		return (*Util_UniqueCoordinateArrayFilterTest)(unsafe.Pointer(p))
 	}
 	panic("jts: bad kind")
 }
 
-var Testjts_GeometryTestCase_CHECK_EQUAL_FAIL *java.String = jlit_4857
-var Testjts_GeometryTestCase_CHECK_EQUAL_FAIL_MSG *java.String = jlit_4858
+var Testjts_GeometryTestCase_CHECK_EQUAL_FAIL *java.String = jlit_5307
+var Testjts_GeometryTestCase_CHECK_EQUAL_FAIL_MSG *java.String = jlit_5308
+var Testjts_GeometryTestCase_CHECK_NO_AlIAS_FAIL *java.String = jlit_5309
 
 func (this *Testjts_GeometryTestCase) Testjts_GeometryTestCase_init_String(name *java.String) {
 	this.writerZ = Io_WKTWriter_new_int(int32(3))
@@ -431,10 +454,10 @@ func Testjts_GeometryTestCase_isEqual_CoordinateSequence_CoordinateSequence_int_
 		return false
 	}
 	if seq1.GetDimension() < dimension {
-		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_4859)))
+		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_5310)))
 	}
 	if seq2.GetDimension() < dimension {
-		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_4860)))
+		panic(java.Ref(java.IllegalArgumentException_new_String(jlit_5311)))
 	}
 	{
 		var i int32 = int32(0)
@@ -470,7 +493,7 @@ func (this *Testjts_GeometryTestCase) CheckValid_Geometry(geom *Geom_Geometry) {
 	junit.TestCase_assertTrue_boolean(geom.IsValid())
 }
 func (this *Testjts_GeometryTestCase) CheckEqual_Geometry_Geometry(expected *Geom_Geometry, actual *Geom_Geometry) {
-	this.CheckEqual_String_Geometry_Geometry(jlit_0, expected, actual)
+	this.CheckEqual_String_Geometry_Geometry(jlit_141, expected, actual)
 }
 func (this *Testjts_GeometryTestCase) CheckEqual_String_Geometry_Geometry(msg *java.String, expected *Geom_Geometry, actual *Geom_Geometry) {
 	var actualNorm *Geom_Geometry = func() *Geom_Geometry {
@@ -492,14 +515,21 @@ func (this *Testjts_GeometryTestCase) CheckEqual_String_Geometry_Geometry(msg *j
 		equal = actualNorm.EqualsExact_Geometry(expectedNorm)
 	}
 	if !equal {
-		java.System_out.Format_String_ObjectArr(jlit_4858, []any{java.Ref(msg), Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(expectedNorm))), Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(actualNorm)))})
+		java.System_out.Format_String_ObjectArr(jlit_5308, []any{java.Ref(msg), Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(expectedNorm))), Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(actualNorm)))})
 	}
 	junit.TestCase_assertTrue_boolean(equal)
 }
 func (this *Testjts_GeometryTestCase) CheckEqualExact_Geometry_Geometry(expected *Geom_Geometry, actual *Geom_Geometry) {
 	var equal bool = actual.EqualsExact_Geometry(expected)
 	if !equal {
-		java.System_out.Format_String_ObjectArr(jlit_4857, []any{Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(expected))), Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(actual)))})
+		java.System_out.Format_String_ObjectArr(jlit_5307, []any{Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(expected))), Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(actual)))})
+	}
+	junit.TestCase_assertTrue_boolean(equal)
+}
+func (this *Testjts_GeometryTestCase) CheckEqualExact_Geometry_Geometry_double(expected *Geom_Geometry, actual *Geom_Geometry, tolerance float64) {
+	var equal bool = actual.EqualsExact_Geometry_double(expected, tolerance)
+	if !equal {
+		java.System_out.Format_String_ObjectArr(jlit_5307, []any{Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(expected))), Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(actual)))})
 	}
 	junit.TestCase_assertTrue_boolean(equal)
 }
@@ -508,20 +538,29 @@ func (this *Testjts_GeometryTestCase) CheckEqual_Geometry_Geometry_double(expect
 	var expectedNorm *Geom_Geometry = expected.Norm()
 	var equal bool = actualNorm.EqualsExact_Geometry_double(expectedNorm, tolerance)
 	if !equal {
-		java.System_out.Format_String_ObjectArr(jlit_4857, []any{Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(expectedNorm))), Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(actualNorm)))})
+		java.System_out.Format_String_ObjectArr(jlit_5307, []any{Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(expectedNorm))), Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(actualNorm)))})
 	}
 	junit.TestCase_assertTrue_boolean(equal)
 }
 func (this *Testjts_GeometryTestCase) CheckEqualXYZ_Geometry_Geometry(expected *Geom_Geometry, actual *Geom_Geometry) {
 	var actualNorm *Geom_Geometry = actual.Norm()
 	var expectedNorm *Geom_Geometry = expected.Norm()
-	var equal bool = this.equalsExactXYZ_Geometry_Geometry(actualNorm, expectedNorm)
+	var equal bool = this.equalsExactMultipleDimension_Geometry_Geometry_int(actualNorm, expectedNorm, int32(3))
 	if !equal {
-		java.System_out.Format_String_ObjectArr(jlit_4857, []any{java.Ref(this.writerZ.Write_Geometry(expectedNorm)), java.Ref(this.writerZ.Write_Geometry(actualNorm))})
+		java.System_out.Format_String_ObjectArr(jlit_5307, []any{java.Ref(this.writerZ.Write_Geometry(expectedNorm)), java.Ref(this.writerZ.Write_Geometry(actualNorm))})
 	}
 	junit.TestCase_assertTrue_boolean(equal)
 }
-func (this *Testjts_GeometryTestCase) equalsExactXYZ_Geometry_Geometry(a *Geom_Geometry, b *Geom_Geometry) bool {
+func (this *Testjts_GeometryTestCase) CheckEqualXYZM_Geometry_Geometry(expected *Geom_Geometry, actual *Geom_Geometry) {
+	var actualNorm *Geom_Geometry = actual.Norm()
+	var expectedNorm *Geom_Geometry = expected.Norm()
+	var equal bool = this.equalsExactMultipleDimension_Geometry_Geometry_int(actualNorm, expectedNorm, int32(4))
+	if !equal {
+		java.System_out.Format_String_ObjectArr(jlit_5307, []any{java.Ref(this.writerZ.Write_Geometry(expectedNorm)), java.Ref(this.writerZ.Write_Geometry(actualNorm))})
+	}
+	junit.TestCase_assertTrue_boolean(equal)
+}
+func (this *Testjts_GeometryTestCase) equalsExactMultipleDimension_Geometry_Geometry_int(a *Geom_Geometry, b *Geom_Geometry, dimension int32) bool {
 	if java.ObjectImpl_GetClass(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(a)))) != java.ObjectImpl_GetClass(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(b)))) {
 		return false
 	}
@@ -529,19 +568,19 @@ func (this *Testjts_GeometryTestCase) equalsExactXYZ_Geometry_Geometry(a *Geom_G
 		return false
 	}
 	if Geom_Point_isKind((*Geom_Geometry)(unsafe.Pointer(a))) {
-		return Testjts_GeometryTestCase_isEqualDim((Geom_Point_downcast((*Geom_Geometry)(unsafe.Pointer(a)))).GetCoordinateSequence(), (Geom_Point_downcast((*Geom_Geometry)(unsafe.Pointer(b)))).GetCoordinateSequence(), int32(3))
+		return Testjts_GeometryTestCase_isEqualDim((Geom_Point_downcast((*Geom_Geometry)(unsafe.Pointer(a)))).GetCoordinateSequence(), (Geom_Point_downcast((*Geom_Geometry)(unsafe.Pointer(b)))).GetCoordinateSequence(), dimension)
 	} else {
 		if Geom_LineString_isKind((*Geom_Geometry)(unsafe.Pointer(a))) {
-			return Testjts_GeometryTestCase_isEqualDim((Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(a)))).GetCoordinateSequence(), (Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(b)))).GetCoordinateSequence(), int32(3))
+			return Testjts_GeometryTestCase_isEqualDim((Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(a)))).GetCoordinateSequence(), (Geom_LineString_downcast((*Geom_Geometry)(unsafe.Pointer(b)))).GetCoordinateSequence(), dimension)
 		} else {
 			if Geom_Polygon_isKind((*Geom_Geometry)(unsafe.Pointer(a))) {
-				return this.equalsExactXYZPolygon_Polygon_Polygon(Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(a))), Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(b))))
+				return this.equalsExactMultipleDimensionPolygon_Polygon_Polygon_int(Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(a))), Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(b))), dimension)
 			} else {
 				if Geom_GeometryCollection_isKind((*Geom_Geometry)(unsafe.Pointer(a))) {
 					{
 						var i int32 = int32(0)
 						for ; i < a.GetNumGeometries(); i++ {
-							if !this.equalsExactXYZ_Geometry_Geometry(a.GetGeometryN_int(i), b.GetGeometryN_int(i)) {
+							if !this.equalsExactMultipleDimension_Geometry_Geometry_int(a.GetGeometryN_int(i), b.GetGeometryN_int(i), dimension) {
 								return false
 							}
 						}
@@ -553,10 +592,10 @@ func (this *Testjts_GeometryTestCase) equalsExactXYZ_Geometry_Geometry(a *Geom_G
 	}
 	return false
 }
-func (this *Testjts_GeometryTestCase) equalsExactXYZPolygon_Polygon_Polygon(a *Geom_Polygon, b *Geom_Polygon) bool {
+func (this *Testjts_GeometryTestCase) equalsExactMultipleDimensionPolygon_Polygon_Polygon_int(a *Geom_Polygon, b *Geom_Polygon, dimension int32) bool {
 	var aShell *Geom_LinearRing = a.GetExteriorRing()
 	var bShell *Geom_LinearRing = b.GetExteriorRing()
-	if !Testjts_GeometryTestCase_isEqualDim(aShell.GetCoordinateSequence(), bShell.GetCoordinateSequence(), int32(3)) {
+	if !Testjts_GeometryTestCase_isEqualDim(aShell.GetCoordinateSequence(), bShell.GetCoordinateSequence(), dimension) {
 		return false
 	}
 	if a.GetNumInteriorRing() != b.GetNumInteriorRing() {
@@ -567,7 +606,7 @@ func (this *Testjts_GeometryTestCase) equalsExactXYZPolygon_Polygon_Polygon(a *G
 		for ; i < a.GetNumInteriorRing(); i++ {
 			var aHole *Geom_LinearRing = a.GetInteriorRingN_int(i)
 			var bHole *Geom_LinearRing = b.GetInteriorRingN_int(i)
-			if !Testjts_GeometryTestCase_isEqualDim(aHole.GetCoordinateSequence(), bHole.GetCoordinateSequence(), int32(3)) {
+			if !Testjts_GeometryTestCase_isEqualDim(aHole.GetCoordinateSequence(), bHole.GetCoordinateSequence(), dimension) {
 				return false
 			}
 		}
@@ -575,11 +614,11 @@ func (this *Testjts_GeometryTestCase) equalsExactXYZPolygon_Polygon_Polygon(a *G
 	return true
 }
 func (this *Testjts_GeometryTestCase) CheckEqual_GeometryArr_GeometryArr(expected []*Geom_Geometry, actual []*Geom_Geometry) {
-	junit.TestCase_assertEquals_String_int_int(jlit_4861, int32(len(expected)), int32(len(actual)))
+	junit.TestCase_assertEquals_String_int_int(jlit_5312, int32(len(expected)), int32(len(actual)))
 	{
 		var i int32 = int32(0)
 		for ; i < int32(len(expected)); i++ {
-			this.CheckEqual_String_Geometry_Geometry(java.Concat(jlit_4862, java.StrOfInt(int32(i))), expected[i], actual[i])
+			this.CheckEqual_String_Geometry_Geometry(java.Concat(jlit_5313, java.StrOfInt(int32(i))), expected[i], actual[i])
 		}
 	}
 }
@@ -590,25 +629,49 @@ func (this *Testjts_GeometryTestCase) ToGeometryCollection_Collection(geoms java
 	return this.geomFactory.CreateGeometryCollection_GeometryArr(Geom_GeometryFactory_toGeometryArray(geoms))
 }
 func (this *Testjts_GeometryTestCase) CheckEqualXY_Coordinate_Coordinate(expected *Geom_Coordinate, actual *Geom_Coordinate) {
-	junit.TestCase_assertEquals_String_Object_Object(jlit_4863, any(float64(expected.GetX())), any(float64(actual.GetX())))
-	junit.TestCase_assertEquals_String_Object_Object(jlit_4864, any(float64(expected.GetY())), any(float64(actual.GetY())))
+	junit.TestCase_assertEquals_String_Object_Object(jlit_5314, any(float64(expected.GetX())), any(float64(actual.GetX())))
+	junit.TestCase_assertEquals_String_Object_Object(jlit_5315, any(float64(expected.GetY())), any(float64(actual.GetY())))
 }
 func (this *Testjts_GeometryTestCase) CheckEqualXYZ_Coordinate_Coordinate(expected *Geom_Coordinate, actual *Geom_Coordinate) {
-	junit.TestCase_assertEquals_String_Object_Object(jlit_4863, any(float64(expected.GetX())), any(float64(actual.GetX())))
-	junit.TestCase_assertEquals_String_Object_Object(jlit_4864, any(float64(expected.GetY())), any(float64(actual.GetY())))
-	junit.TestCase_assertEquals_String_Object_Object(jlit_4865, any(float64(expected.GetZ())), any(float64(actual.GetZ())))
+	junit.TestCase_assertEquals_String_Object_Object(jlit_5314, any(float64(expected.GetX())), any(float64(actual.GetX())))
+	junit.TestCase_assertEquals_String_Object_Object(jlit_5315, any(float64(expected.GetY())), any(float64(actual.GetY())))
+	junit.TestCase_assertEquals_String_Object_Object(jlit_5316, any(float64(expected.GetZ())), any(float64(actual.GetZ())))
 }
 func (this *Testjts_GeometryTestCase) CheckEqualXY_String_Coordinate_Coordinate(message *java.String, expected *Geom_Coordinate, actual *Geom_Coordinate) {
-	junit.TestCase_assertEquals_String_Object_Object(java.Concat(message, jlit_4866), any(float64(expected.GetX())), any(float64(actual.GetX())))
-	junit.TestCase_assertEquals_String_Object_Object(java.Concat(message, jlit_4867), any(float64(expected.GetY())), any(float64(actual.GetY())))
+	junit.TestCase_assertEquals_String_Object_Object(java.Concat(message, jlit_5317), any(float64(expected.GetX())), any(float64(actual.GetX())))
+	junit.TestCase_assertEquals_String_Object_Object(java.Concat(message, jlit_5318), any(float64(expected.GetY())), any(float64(actual.GetY())))
 }
 func (this *Testjts_GeometryTestCase) CheckEqualXY_Coordinate_Coordinate_double(expected *Geom_Coordinate, actual *Geom_Coordinate, tolerance float64) {
-	junit.TestCase_assertEquals_String_double_double_double(jlit_4863, expected.GetX(), actual.GetX(), tolerance)
-	junit.TestCase_assertEquals_String_double_double_double(jlit_4864, expected.GetY(), actual.GetY(), tolerance)
+	junit.TestCase_assertEquals_String_double_double_double(jlit_5314, expected.GetX(), actual.GetX(), tolerance)
+	junit.TestCase_assertEquals_String_double_double_double(jlit_5315, expected.GetY(), actual.GetY(), tolerance)
 }
 func (this *Testjts_GeometryTestCase) CheckEqualXY_String_Coordinate_Coordinate_double(message *java.String, expected *Geom_Coordinate, actual *Geom_Coordinate, tolerance float64) {
-	junit.TestCase_assertEquals_String_double_double_double(java.Concat(message, jlit_4866), expected.GetX(), actual.GetX(), tolerance)
-	junit.TestCase_assertEquals_String_double_double_double(java.Concat(message, jlit_4867), expected.GetY(), actual.GetY(), tolerance)
+	junit.TestCase_assertEquals_String_double_double_double(java.Concat(message, jlit_5317), expected.GetX(), actual.GetX(), tolerance)
+	junit.TestCase_assertEquals_String_double_double_double(java.Concat(message, jlit_5318), expected.GetY(), actual.GetY(), tolerance)
+}
+func (this *Testjts_GeometryTestCase) CheckEqual_LineSegment_LineSegment_double(expected *Geom_LineSegment, actual *Geom_LineSegment, tolerance float64) {
+	var equal bool
+	if (actual == nil) || (expected == nil) {
+		equal = ((actual == nil) && (expected == nil))
+	} else {
+		equal = this.isEqual_LineSegment_LineSegment_double(actual, expected, tolerance)
+	}
+	if !equal {
+		java.System_out.Format_String_ObjectArr(jlit_5308, []any{Geom_LineSegment_toAny((*Geom_LineSegment)(unsafe.Pointer(expected))), Geom_LineSegment_toAny((*Geom_LineSegment)(unsafe.Pointer(actual)))})
+	}
+	junit.TestCase_assertTrue_boolean(equal)
+}
+func (this *Testjts_GeometryTestCase) isEqual_LineSegment_LineSegment_double(actual *Geom_LineSegment, expected *Geom_LineSegment, tolerance float64) bool {
+	return (expected.GetCoordinate_int(int32(0)).Equals2D_Coordinate_double(actual.GetCoordinate_int(int32(0)), tolerance) && expected.GetCoordinate_int(int32(1)).Equals2D_Coordinate_double(actual.GetCoordinate_int(int32(1)), tolerance))
+}
+func (this *Testjts_GeometryTestCase) CheckNoAlias_Geometry_Geometry(geom *Geom_Geometry, geom2 *Geom_Geometry) {
+	var geom2Copy *Geom_Geometry = geom2.Copy()
+	geom.Apply_CoordinateFilter(java.AnyTo[Geom_CoordinateFilter](java.Ref(Testjts_GeometryTestCase_1_new(this))))
+	var equal bool = geom2.EqualsExact_Geometry(geom2Copy)
+	if !equal {
+		java.System_out.Println_String(jlit_5309)
+		junit.TestCase_fail()
+	}
 }
 func (this *Testjts_GeometryTestCase) Read_String(wkt *java.String) *Geom_Geometry {
 	return Testjts_WKTorBReader_read(wkt, this.geomFactory)
@@ -640,7 +703,7 @@ func (this *Testjts_GeometryTestCase) ReadArray_StringArr(wkt []*java.String) []
 }
 func (this *Testjts_GeometryTestCase) SetUp() {
 	switch this.jkind_ {
-	case 238:
+	case 250:
 		(*Io_WKTWriterStaticFnTest)(unsafe.Pointer(this)).SetUp_impl()
 		return
 	}
@@ -649,3 +712,46 @@ func (this *Testjts_GeometryTestCase) SetUp() {
 func (this *Testjts_GeometryTestCase) SetUp_impl() {
 	this.TestCase.SetUp()
 }
+
+// test.jts.GeometryTestCase$1
+type Testjts_GeometryTestCase_1 struct {
+	jhash_ int32
+	outer_ *Testjts_GeometryTestCase
+}
+
+func (this *Testjts_GeometryTestCase_1) JClass_Testjts_GeometryTestCase_1() *Testjts_GeometryTestCase_1 {
+	return this
+}
+func (this *Testjts_GeometryTestCase_1) JClassName() string    { return "test.jts.GeometryTestCase$1" }
+func (this *Testjts_GeometryTestCase_1) JIdentityHash() *int32 { return &this.jhash_ }
+func (this *Testjts_GeometryTestCase_1) JShallowCopy() any {
+	c := new(Testjts_GeometryTestCase_1)
+	*c = *this
+	c.jhash_ = 0
+	return c
+}
+func Testjts_GeometryTestCase_1_fromAny(o any) *Testjts_GeometryTestCase_1 {
+	if o == nil {
+		return nil
+	}
+	return o.(*Testjts_GeometryTestCase_1)
+}
+func Testjts_GeometryTestCase_1_isInstance(o any) bool {
+	_, ok := o.(interface {
+		JClass_Testjts_GeometryTestCase_1() *Testjts_GeometryTestCase_1
+	})
+	return ok
+}
+func Testjts_GeometryTestCase_1_new(outer_ *Testjts_GeometryTestCase) *Testjts_GeometryTestCase_1 {
+	this := &Testjts_GeometryTestCase_1{}
+	this.outer_ = outer_
+	this.Testjts_GeometryTestCase_1_init()
+	return this
+}
+func (this *Testjts_GeometryTestCase_1) Testjts_GeometryTestCase_1_init() {
+
+}
+func (this *Testjts_GeometryTestCase_1) Filter_Coordinate(coord *Geom_Coordinate) {
+	coord.x = (coord.x + float64(int32(1)))
+}
+func (this *Testjts_GeometryTestCase_1) JIface_Geom_CoordinateFilter() {}

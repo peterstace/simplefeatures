@@ -15,6 +15,7 @@ type OperationValid_IsValidTest struct {
 	Testjts_GeometryTestCase
 	precisionModel  *Geom_PrecisionModel
 	geometryFactory *Geom_GeometryFactory
+	shapeFactory    *Util_GeometricShapeFactory
 	reader          *Io_WKTReader
 }
 
@@ -44,20 +45,20 @@ func OperationValid_IsValidTest_isInstance(o any) bool {
 	return ok
 }
 func OperationValid_IsValidTest_isKind(p *Testjts_GeometryTestCase) bool {
-	return p != nil && p.jkind_ >= 292 && p.jkind_ <= 292
+	return p != nil && p.jkind_ >= 304 && p.jkind_ <= 304
 }
 func OperationValid_IsValidTest_downcast(p *Testjts_GeometryTestCase) *OperationValid_IsValidTest {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 292 || p.jkind_ > 292 {
+	if p.jkind_ < 304 || p.jkind_ > 304 {
 		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.valid.IsValidTest"))
 	}
 	return (*OperationValid_IsValidTest)(unsafe.Pointer(p))
 }
 func OperationValid_IsValidTest_new(name *java.String) *OperationValid_IsValidTest {
 	this := &OperationValid_IsValidTest{}
-	this.jkind_ = 292
+	this.jkind_ = 304
 	this.JSetSelf(this)
 	this.OperationValid_IsValidTest_init(name)
 	return this
@@ -65,6 +66,7 @@ func OperationValid_IsValidTest_new(name *java.String) *OperationValid_IsValidTe
 func (this *OperationValid_IsValidTest) OperationValid_IsValidTest_init(name *java.String) {
 	this.precisionModel = Geom_PrecisionModel_new()
 	this.geometryFactory = Geom_GeometryFactory_new_PrecisionModel_int(this.precisionModel, int32(0))
+	this.shapeFactory = Util_GeometricShapeFactory_new_GeometryFactory(this.geometryFactory)
 	this.reader = Io_WKTReader_new_GeometryFactory(this.geometryFactory)
 	this.Testjts_GeometryTestCase.Testjts_GeometryTestCase_init_String(name)
 }
@@ -81,82 +83,91 @@ func (this *OperationValid_IsValidTest) TestInvalidCoordinate() {
 	junit.TestCase_assertEquals_boolean_boolean(false, valid)
 }
 func (this *OperationValid_IsValidTest) TestZeroAreaPolygon() {
-	this.checkInvalid_String(jlit_4391)
+	this.checkInvalid_String(jlit_4814)
 }
 func (this *OperationValid_IsValidTest) TestValidSimplePolygon() {
-	this.checkValid_String(jlit_4392)
+	this.checkValid_String(jlit_4815)
 }
 func (this *OperationValid_IsValidTest) TestInvalidSimplePolygonRingSelfIntersection() {
-	this.checkInvalid_int_String(int32(5), jlit_1851)
+	this.checkInvalid_int_String(int32(5), jlit_2132)
 }
 func (this *OperationValid_IsValidTest) TestInvalidPolygonInverted() {
-	this.checkInvalid_int_String(int32(6), jlit_4393)
+	this.checkInvalid_int_String(int32(6), jlit_4816)
 }
 func (this *OperationValid_IsValidTest) TestInvalidPolygonSelfCrossing() {
-	this.checkInvalid_int_String(int32(5), jlit_4394)
+	this.checkInvalid_int_String(int32(5), jlit_4817)
 }
 func (this *OperationValid_IsValidTest) TestSimplePolygonHole() {
-	this.checkValid_String(jlit_4395)
+	this.checkValid_String(jlit_4818)
 }
 func (this *OperationValid_IsValidTest) TestPolygonTouchingHoleAtVertex() {
-	this.checkValid_String(jlit_4396)
+	this.checkValid_String(jlit_4819)
 }
 func (this *OperationValid_IsValidTest) TestPolygonMultipleHolesTouchAtSamePoint() {
-	this.checkValid_String(jlit_4397)
+	this.checkValid_String(jlit_4820)
 }
 func (this *OperationValid_IsValidTest) TestPolygonHoleOutsideShellAllTouch() {
-	this.checkInvalid_int_String(int32(2), jlit_4398)
+	this.checkInvalid_int_String(int32(2), jlit_4821)
 }
 func (this *OperationValid_IsValidTest) TestPolygonHoleOutsideShellDoubleTouch() {
-	this.checkInvalid_int_String(int32(2), jlit_4399)
+	this.checkInvalid_int_String(int32(2), jlit_4822)
 }
 func (this *OperationValid_IsValidTest) TestPolygonNestedHolesAllTouch() {
-	this.checkInvalid_int_String(int32(3), jlit_4400)
+	this.checkInvalid_int_String(int32(3), jlit_4823)
 }
 func (this *OperationValid_IsValidTest) TestInvalidPolygonHoleProperIntersection() {
-	this.checkInvalid_int_String(int32(5), jlit_4401)
+	this.checkInvalid_int_String(int32(5), jlit_4824)
 }
 func (this *OperationValid_IsValidTest) TestInvalidPolygonDisconnectedInterior() {
-	this.checkInvalid_int_String(int32(4), jlit_4402)
+	this.checkInvalid_int_String(int32(4), jlit_4825)
 }
 func (this *OperationValid_IsValidTest) TestValidMultiPolygonTouchAtVertices() {
-	this.checkValid_String(jlit_4403)
+	this.checkValid_String(jlit_4826)
 }
 func (this *OperationValid_IsValidTest) TestInvalidMultiPolygonHoleOverlapCrossing() {
-	this.checkInvalid_int_String(int32(5), jlit_4404)
+	this.checkInvalid_int_String(int32(5), jlit_4827)
 }
 func (this *OperationValid_IsValidTest) TestValidMultiPolygonTouchAtVerticesSegments() {
-	this.checkValid_String(jlit_4405)
+	this.checkValid_String(jlit_4828)
 }
 func (this *OperationValid_IsValidTest) TestInvalidMultiPolygonNestedAllTouchAtVertices() {
-	this.checkInvalid_int_String(int32(7), jlit_4406)
+	this.checkInvalid_int_String(int32(7), jlit_4829)
 }
 func (this *OperationValid_IsValidTest) TestValidMultiPolygonHoleTouchVertices() {
-	this.checkValid_String(jlit_4407)
+	this.checkValid_String(jlit_4830)
 }
 func (this *OperationValid_IsValidTest) TestLineString() {
-	this.checkInvalid_String(jlit_4408)
+	this.checkInvalid_String(jlit_1837)
 }
 func (this *OperationValid_IsValidTest) TestLinearRingTriangle() {
-	this.checkValid_String(jlit_4409)
+	this.checkValid_String(jlit_4831)
 }
 func (this *OperationValid_IsValidTest) TestLinearRingSelfCrossing() {
-	this.checkInvalid_int_String(int32(6), jlit_4410)
+	this.checkInvalid_int_String(int32(6), jlit_4832)
 }
 func (this *OperationValid_IsValidTest) TestLinearRingSelfCrossing2() {
-	this.checkInvalid_int_String(int32(6), jlit_4411)
+	this.checkInvalid_int_String(int32(6), jlit_4833)
 }
 func (this *OperationValid_IsValidTest) TestPolygonHoleWithRepeatedShellPointTouch() {
-	this.checkValid_String(jlit_4412)
+	this.checkValid_String(jlit_4834)
 }
 func (this *OperationValid_IsValidTest) TestPolygonHoleWithRepeatedShellPointTouchMultiple() {
-	this.checkValid_String(jlit_4413)
+	this.checkValid_String(jlit_4835)
 }
 func (this *OperationValid_IsValidTest) TestPolygonHoleWithRepeatedTouchEndPoint() {
-	this.checkValid_String(jlit_4414)
+	this.checkValid_String(jlit_4836)
 }
 func (this *OperationValid_IsValidTest) TestPolygonHoleWithRepeatedHolePointTouch() {
-	this.checkValid_String(jlit_4415)
+	this.checkValid_String(jlit_4837)
+}
+func (this *OperationValid_IsValidTest) TestPolygonHolesInConcaveShell() {
+	this.checkValid_String(jlit_4838)
+}
+func (this *OperationValid_IsValidTest) TestPolygonHoleOutsideShellInConcavity() {
+	this.checkInvalid_int_String(int32(2), jlit_4839)
+}
+func (this *OperationValid_IsValidTest) TestPolygonHoleOutsideShellInConcavityTouch() {
+	this.checkInvalid_int_String(int32(2), jlit_4840)
 }
 func (this *OperationValid_IsValidTest) checkValid_String(wkt *java.String) {
 	this.checkValid_boolean_String(true, wkt)
@@ -165,6 +176,10 @@ func (this *OperationValid_IsValidTest) checkValid_boolean_String(isExpectedVali
 	var geom *Geom_Geometry = this.Read_String(wkt)
 	var isValid bool = geom.IsValid()
 	junit.TestCase_assertEquals_boolean_boolean(isExpectedValid, isValid)
+	var withExtraHoles *Geom_Geometry = this.withExtraHoles_Geometry(geom)
+	if withExtraHoles != nil {
+		junit.TestCase_assertEquals_boolean_boolean(isExpectedValid, withExtraHoles.IsValid())
+	}
 }
 func (this *OperationValid_IsValidTest) checkInvalid_String(wkt *java.String) {
 	this.checkValid_boolean_String(false, wkt)
@@ -174,10 +189,38 @@ func (this *OperationValid_IsValidTest) checkInvalid_int_String(exepctedErrType 
 	var validOp *OperationValid_IsValidOp = OperationValid_IsValidOp_new(geom)
 	var err *OperationValid_TopologyValidationError = validOp.GetValidationError()
 	junit.TestCase_assertEquals_int_int(exepctedErrType, err.GetErrorType())
+	var withExtraHoles *Geom_Geometry = this.withExtraHoles_Geometry(geom)
+	if withExtraHoles != nil {
+		junit.TestCase_assertEquals_int_int(exepctedErrType, OperationValid_IsValidOp_new(withExtraHoles).GetValidationError().GetErrorType())
+	}
+}
+func (this *OperationValid_IsValidTest) withExtraHoles_Geometry(geom *Geom_Geometry) *Geom_Geometry {
+	if (!(Geom_Polygon_isKind((*Geom_Geometry)(unsafe.Pointer(geom))))) || ((Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(geom)))).GetNumInteriorRing() == int32(0)) {
+		return nil
+	}
+	var poly *Geom_Polygon = Geom_Polygon_downcast((*Geom_Geometry)(unsafe.Pointer(geom)))
+	var center *Geom_Point = poly.GetInteriorPoint()
+	var size float64 = (center.Distance_Geometry(poly.GetBoundary_impl()) / float64(1000000.0))
+	var holes java.List = java.AnyTo[java.List](java.Ref(java.ArrayList_new()))
+	{
+		var i int32 = int32(0)
+		for ; i < poly.GetNumInteriorRing(); i++ {
+			holes.Add_Object(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(poly.GetInteriorRingN_int(i)))))
+		}
+	}
+	this.shapeFactory.SetSize_double(size)
+	{
+		var i int32 = int32(0)
+		for ; i < int32(100); i++ {
+			this.shapeFactory.SetCentre_Coordinate(Geom_Coordinate_new_double_double((center.GetX() + float64(float64(((int32(2)*i)-int32(100)))*size)), center.GetY()))
+			holes.Add_Object(Geom_Geometry_toAny((*Geom_Geometry)(unsafe.Pointer(this.shapeFactory.CreateCircle().GetExteriorRing()))))
+		}
+	}
+	return (*Geom_Geometry)(unsafe.Pointer(this.geometryFactory.CreatePolygon_LinearRing_LinearRingArr(poly.GetExteriorRing(), Geom_GeometryFactory_toLinearRingArray(java.AnyTo[java.Collection](holes)))))
 }
 func TestOperationValid_IsValidTest_testInvalidCoordinate(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationValid_IsValidTest_new(jlit_4416)
+		tc := OperationValid_IsValidTest_new(jlit_4841)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestInvalidCoordinate()
@@ -185,7 +228,7 @@ func TestOperationValid_IsValidTest_testInvalidCoordinate(t *testing.T) {
 }
 func TestOperationValid_IsValidTest_testInvalidMultiPolygonHoleOverlapCrossing(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationValid_IsValidTest_new(jlit_4417)
+		tc := OperationValid_IsValidTest_new(jlit_4842)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestInvalidMultiPolygonHoleOverlapCrossing()
@@ -193,7 +236,7 @@ func TestOperationValid_IsValidTest_testInvalidMultiPolygonHoleOverlapCrossing(t
 }
 func TestOperationValid_IsValidTest_testInvalidMultiPolygonNestedAllTouchAtVertices(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationValid_IsValidTest_new(jlit_4418)
+		tc := OperationValid_IsValidTest_new(jlit_4843)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestInvalidMultiPolygonNestedAllTouchAtVertices()
@@ -201,7 +244,7 @@ func TestOperationValid_IsValidTest_testInvalidMultiPolygonNestedAllTouchAtVerti
 }
 func TestOperationValid_IsValidTest_testInvalidPolygonDisconnectedInterior(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationValid_IsValidTest_new(jlit_4419)
+		tc := OperationValid_IsValidTest_new(jlit_4844)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestInvalidPolygonDisconnectedInterior()
@@ -209,7 +252,7 @@ func TestOperationValid_IsValidTest_testInvalidPolygonDisconnectedInterior(t *te
 }
 func TestOperationValid_IsValidTest_testInvalidPolygonHoleProperIntersection(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationValid_IsValidTest_new(jlit_4420)
+		tc := OperationValid_IsValidTest_new(jlit_4845)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestInvalidPolygonHoleProperIntersection()
@@ -217,7 +260,7 @@ func TestOperationValid_IsValidTest_testInvalidPolygonHoleProperIntersection(t *
 }
 func TestOperationValid_IsValidTest_testInvalidPolygonInverted(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationValid_IsValidTest_new(jlit_4421)
+		tc := OperationValid_IsValidTest_new(jlit_4846)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestInvalidPolygonInverted()
@@ -225,7 +268,7 @@ func TestOperationValid_IsValidTest_testInvalidPolygonInverted(t *testing.T) {
 }
 func TestOperationValid_IsValidTest_testInvalidPolygonSelfCrossing(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationValid_IsValidTest_new(jlit_4422)
+		tc := OperationValid_IsValidTest_new(jlit_4847)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestInvalidPolygonSelfCrossing()
@@ -233,7 +276,7 @@ func TestOperationValid_IsValidTest_testInvalidPolygonSelfCrossing(t *testing.T)
 }
 func TestOperationValid_IsValidTest_testInvalidSimplePolygonRingSelfIntersection(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationValid_IsValidTest_new(jlit_4423)
+		tc := OperationValid_IsValidTest_new(jlit_4848)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestInvalidSimplePolygonRingSelfIntersection()
@@ -241,7 +284,7 @@ func TestOperationValid_IsValidTest_testInvalidSimplePolygonRingSelfIntersection
 }
 func TestOperationValid_IsValidTest_testLineString(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationValid_IsValidTest_new(jlit_1448)
+		tc := OperationValid_IsValidTest_new(jlit_1699)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestLineString()
@@ -249,7 +292,7 @@ func TestOperationValid_IsValidTest_testLineString(t *testing.T) {
 }
 func TestOperationValid_IsValidTest_testLinearRingSelfCrossing(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationValid_IsValidTest_new(jlit_4424)
+		tc := OperationValid_IsValidTest_new(jlit_4849)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestLinearRingSelfCrossing()
@@ -257,7 +300,7 @@ func TestOperationValid_IsValidTest_testLinearRingSelfCrossing(t *testing.T) {
 }
 func TestOperationValid_IsValidTest_testLinearRingSelfCrossing2(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationValid_IsValidTest_new(jlit_4425)
+		tc := OperationValid_IsValidTest_new(jlit_4850)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestLinearRingSelfCrossing2()
@@ -265,7 +308,7 @@ func TestOperationValid_IsValidTest_testLinearRingSelfCrossing2(t *testing.T) {
 }
 func TestOperationValid_IsValidTest_testLinearRingTriangle(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationValid_IsValidTest_new(jlit_4426)
+		tc := OperationValid_IsValidTest_new(jlit_4851)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestLinearRingTriangle()
@@ -273,7 +316,7 @@ func TestOperationValid_IsValidTest_testLinearRingTriangle(t *testing.T) {
 }
 func TestOperationValid_IsValidTest_testPolygonHoleOutsideShellAllTouch(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationValid_IsValidTest_new(jlit_4427)
+		tc := OperationValid_IsValidTest_new(jlit_4852)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonHoleOutsideShellAllTouch()
@@ -281,15 +324,31 @@ func TestOperationValid_IsValidTest_testPolygonHoleOutsideShellAllTouch(t *testi
 }
 func TestOperationValid_IsValidTest_testPolygonHoleOutsideShellDoubleTouch(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationValid_IsValidTest_new(jlit_4428)
+		tc := OperationValid_IsValidTest_new(jlit_4853)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonHoleOutsideShellDoubleTouch()
 	})
 }
+func TestOperationValid_IsValidTest_testPolygonHoleOutsideShellInConcavity(t *testing.T) {
+	junit.Run(t, func() {
+		tc := OperationValid_IsValidTest_new(jlit_4854)
+		tc.SetUp_impl()
+		defer tc.TearDown()
+		tc.TestPolygonHoleOutsideShellInConcavity()
+	})
+}
+func TestOperationValid_IsValidTest_testPolygonHoleOutsideShellInConcavityTouch(t *testing.T) {
+	junit.Run(t, func() {
+		tc := OperationValid_IsValidTest_new(jlit_4855)
+		tc.SetUp_impl()
+		defer tc.TearDown()
+		tc.TestPolygonHoleOutsideShellInConcavityTouch()
+	})
+}
 func TestOperationValid_IsValidTest_testPolygonHoleWithRepeatedHolePointTouch(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationValid_IsValidTest_new(jlit_4429)
+		tc := OperationValid_IsValidTest_new(jlit_4856)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonHoleWithRepeatedHolePointTouch()
@@ -297,7 +356,7 @@ func TestOperationValid_IsValidTest_testPolygonHoleWithRepeatedHolePointTouch(t 
 }
 func TestOperationValid_IsValidTest_testPolygonHoleWithRepeatedShellPointTouch(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationValid_IsValidTest_new(jlit_4430)
+		tc := OperationValid_IsValidTest_new(jlit_4857)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonHoleWithRepeatedShellPointTouch()
@@ -305,7 +364,7 @@ func TestOperationValid_IsValidTest_testPolygonHoleWithRepeatedShellPointTouch(t
 }
 func TestOperationValid_IsValidTest_testPolygonHoleWithRepeatedShellPointTouchMultiple(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationValid_IsValidTest_new(jlit_4431)
+		tc := OperationValid_IsValidTest_new(jlit_4858)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonHoleWithRepeatedShellPointTouchMultiple()
@@ -313,15 +372,23 @@ func TestOperationValid_IsValidTest_testPolygonHoleWithRepeatedShellPointTouchMu
 }
 func TestOperationValid_IsValidTest_testPolygonHoleWithRepeatedTouchEndPoint(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationValid_IsValidTest_new(jlit_4432)
+		tc := OperationValid_IsValidTest_new(jlit_4859)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonHoleWithRepeatedTouchEndPoint()
 	})
 }
+func TestOperationValid_IsValidTest_testPolygonHolesInConcaveShell(t *testing.T) {
+	junit.Run(t, func() {
+		tc := OperationValid_IsValidTest_new(jlit_4860)
+		tc.SetUp_impl()
+		defer tc.TearDown()
+		tc.TestPolygonHolesInConcaveShell()
+	})
+}
 func TestOperationValid_IsValidTest_testPolygonMultipleHolesTouchAtSamePoint(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationValid_IsValidTest_new(jlit_4433)
+		tc := OperationValid_IsValidTest_new(jlit_4861)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonMultipleHolesTouchAtSamePoint()
@@ -329,7 +396,7 @@ func TestOperationValid_IsValidTest_testPolygonMultipleHolesTouchAtSamePoint(t *
 }
 func TestOperationValid_IsValidTest_testPolygonNestedHolesAllTouch(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationValid_IsValidTest_new(jlit_4434)
+		tc := OperationValid_IsValidTest_new(jlit_4862)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonNestedHolesAllTouch()
@@ -337,7 +404,7 @@ func TestOperationValid_IsValidTest_testPolygonNestedHolesAllTouch(t *testing.T)
 }
 func TestOperationValid_IsValidTest_testPolygonTouchingHoleAtVertex(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationValid_IsValidTest_new(jlit_4435)
+		tc := OperationValid_IsValidTest_new(jlit_4863)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestPolygonTouchingHoleAtVertex()
@@ -345,7 +412,7 @@ func TestOperationValid_IsValidTest_testPolygonTouchingHoleAtVertex(t *testing.T
 }
 func TestOperationValid_IsValidTest_testSimplePolygonHole(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationValid_IsValidTest_new(jlit_4436)
+		tc := OperationValid_IsValidTest_new(jlit_4864)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestSimplePolygonHole()
@@ -353,7 +420,7 @@ func TestOperationValid_IsValidTest_testSimplePolygonHole(t *testing.T) {
 }
 func TestOperationValid_IsValidTest_testValidMultiPolygonHoleTouchVertices(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationValid_IsValidTest_new(jlit_4437)
+		tc := OperationValid_IsValidTest_new(jlit_4865)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestValidMultiPolygonHoleTouchVertices()
@@ -361,7 +428,7 @@ func TestOperationValid_IsValidTest_testValidMultiPolygonHoleTouchVertices(t *te
 }
 func TestOperationValid_IsValidTest_testValidMultiPolygonTouchAtVertices(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationValid_IsValidTest_new(jlit_4438)
+		tc := OperationValid_IsValidTest_new(jlit_4866)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestValidMultiPolygonTouchAtVertices()
@@ -369,7 +436,7 @@ func TestOperationValid_IsValidTest_testValidMultiPolygonTouchAtVertices(t *test
 }
 func TestOperationValid_IsValidTest_testValidMultiPolygonTouchAtVerticesSegments(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationValid_IsValidTest_new(jlit_4439)
+		tc := OperationValid_IsValidTest_new(jlit_4867)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestValidMultiPolygonTouchAtVerticesSegments()
@@ -377,7 +444,7 @@ func TestOperationValid_IsValidTest_testValidMultiPolygonTouchAtVerticesSegments
 }
 func TestOperationValid_IsValidTest_testValidSimplePolygon(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationValid_IsValidTest_new(jlit_4440)
+		tc := OperationValid_IsValidTest_new(jlit_4868)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestValidSimplePolygon()
@@ -385,7 +452,7 @@ func TestOperationValid_IsValidTest_testValidSimplePolygon(t *testing.T) {
 }
 func TestOperationValid_IsValidTest_testZeroAreaPolygon(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationValid_IsValidTest_new(jlit_4441)
+		tc := OperationValid_IsValidTest_new(jlit_4869)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestZeroAreaPolygon()

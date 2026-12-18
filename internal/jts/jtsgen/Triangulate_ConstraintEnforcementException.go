@@ -61,7 +61,7 @@ func (this *Triangulate_ConstraintEnforcementException) Triangulate_ConstraintEn
 }
 func Triangulate_ConstraintEnforcementException_msgWithCoord(msg *java.String, pt *Geom_Coordinate) *java.String {
 	if pt != nil {
-		return java.Concat(msg, jlit_98, Io_WKTWriter_toPoint(pt), jlit_99)
+		return java.Concat(msg, jlit_106, Io_WKTWriter_toPoint(pt), jlit_107)
 	}
 	return msg
 }

@@ -60,9 +60,9 @@ func (this *Simplify_VWLineSimplifier) Simplify() []*Geom_Coordinate {
 	}
 	var simp []*Geom_Coordinate = vwLine.GetCoordinates()
 	if int32(len(simp)) < int32(2) {
-		return []*Geom_Coordinate{simp[int32(0)], Geom_Coordinate_new_Coordinate(simp[int32(0)])}
+		return []*Geom_Coordinate{simp[int32(0)].Copy(), simp[int32(0)].Copy()}
 	}
-	return simp
+	return Geom_CoordinateArrays_copyDeep_CoordinateArr(simp)
 }
 func (this *Simplify_VWLineSimplifier) simplifyVertex_VWVertex(vwLine *Simplify_VWLineSimplifier_VWVertex) float64 {
 	var curr *Simplify_VWLineSimplifier_VWVertex = vwLine

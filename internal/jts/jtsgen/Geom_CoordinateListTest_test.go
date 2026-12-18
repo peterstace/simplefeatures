@@ -54,8 +54,12 @@ func (this *Geom_CoordinateListTest) TestReverse() {
 func (this *Geom_CoordinateListTest) TestReverseEmpty() {
 	this.checkValue_CoordinateArr_doubleArr(this.coordList_doubleArr([]float64{}).ToCoordinateArray_boolean(false), []float64{})
 }
+func (this *Geom_CoordinateListTest) TestClone() {
+	var clone *Geom_CoordinateList = Geom_CoordinateList_fromAny(this.coordList_doubleArr([]float64{float64(int32(0)), float64(int32(0)), float64(int32(1)), float64(int32(1)), float64(int32(2)), float64(int32(2))}).Clone())
+	this.checkValue_CoordinateArr_doubleArr(clone.ToCoordinateArray_boolean(true), []float64{float64(int32(0)), float64(int32(0)), float64(int32(1)), float64(int32(1)), float64(int32(2)), float64(int32(2))})
+}
 func (this *Geom_CoordinateListTest) checkValue_CoordinateArr_doubleArr(coordArray []*Geom_Coordinate, ords []float64) {
-	junit.TestCase_assertEquals_int_int((int32(len(coordArray)) * int32(2)), int32(len(ords)))
+	junit.TestCase_assertEquals_String_int_int(jlit_1598, int32(len(coordArray)), (int32(len(ords)) / int32(2)))
 	{
 		var i int32 = int32(0)
 		for ; i < int32(len(coordArray)); i = (i + int32(2)) {
@@ -75,9 +79,17 @@ func (this *Geom_CoordinateListTest) coordList_doubleArr(ords []float64) *Geom_C
 	}
 	return cl
 }
+func TestGeom_CoordinateListTest_testClone(t *testing.T) {
+	junit.Run(t, func() {
+		tc := Geom_CoordinateListTest_new(jlit_1599)
+		tc.SetUp()
+		defer tc.TearDown()
+		tc.TestClone()
+	})
+}
 func TestGeom_CoordinateListTest_testForward(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_CoordinateListTest_new(jlit_1348)
+		tc := Geom_CoordinateListTest_new(jlit_1600)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestForward()
@@ -85,7 +97,7 @@ func TestGeom_CoordinateListTest_testForward(t *testing.T) {
 }
 func TestGeom_CoordinateListTest_testReverse(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_CoordinateListTest_new(jlit_1349)
+		tc := Geom_CoordinateListTest_new(jlit_1601)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestReverse()
@@ -93,7 +105,7 @@ func TestGeom_CoordinateListTest_testReverse(t *testing.T) {
 }
 func TestGeom_CoordinateListTest_testReverseEmpty(t *testing.T) {
 	junit.Run(t, func() {
-		tc := Geom_CoordinateListTest_new(jlit_1344)
+		tc := Geom_CoordinateListTest_new(jlit_1594)
 		tc.SetUp()
 		defer tc.TearDown()
 		tc.TestReverseEmpty()

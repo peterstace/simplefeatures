@@ -40,20 +40,20 @@ func OperationOverlayng_OverlayNGGeometryCollectionTest_isInstance(o any) bool {
 	return ok
 }
 func OperationOverlayng_OverlayNGGeometryCollectionTest_isKind(p *Testjts_GeometryTestCase) bool {
-	return p != nil && p.jkind_ >= 266 && p.jkind_ <= 266
+	return p != nil && p.jkind_ >= 278 && p.jkind_ <= 278
 }
 func OperationOverlayng_OverlayNGGeometryCollectionTest_downcast(p *Testjts_GeometryTestCase) *OperationOverlayng_OverlayNGGeometryCollectionTest {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 266 || p.jkind_ > 266 {
+	if p.jkind_ < 278 || p.jkind_ > 278 {
 		panic(java.ClassCastError(Testjts_GeometryTestCase_toAny(p), "org.locationtech.jts.operation.overlayng.OverlayNGGeometryCollectionTest"))
 	}
 	return (*OperationOverlayng_OverlayNGGeometryCollectionTest)(unsafe.Pointer(p))
 }
 func OperationOverlayng_OverlayNGGeometryCollectionTest_new(name *java.String) *OperationOverlayng_OverlayNGGeometryCollectionTest {
 	this := &OperationOverlayng_OverlayNGGeometryCollectionTest{}
-	this.jkind_ = 266
+	this.jkind_ = 278
 	this.JSetSelf(this)
 	this.OperationOverlayng_OverlayNGGeometryCollectionTest_init(name)
 	return this
@@ -62,50 +62,50 @@ func (this *OperationOverlayng_OverlayNGGeometryCollectionTest) OperationOverlay
 	this.OperationOverlayng_OverlayNGTestCase.OperationOverlayng_OverlayNGTestCase_init(name)
 }
 func (this *OperationOverlayng_OverlayNGGeometryCollectionTest) TestSimpleA_mP() {
-	var a *java.String = jlit_3405
-	var b *java.String = jlit_3406
-	this.CheckIntersection_String_String_String(a, b, jlit_471)
-	this.CheckUnion_String_String_String(a, b, jlit_3407)
+	var a *java.String = jlit_3788
+	var b *java.String = jlit_3789
+	this.CheckIntersection_String_String_String(a, b, jlit_482)
+	this.CheckUnion_String_String_String(a, b, jlit_3790)
 }
 func (this *OperationOverlayng_OverlayNGGeometryCollectionTest) TestSimpleP_mP() {
-	var a *java.String = jlit_1475
-	var b *java.String = jlit_3406
-	this.CheckIntersection_String_String_String(a, b, jlit_471)
-	this.CheckUnion_String_String_String(a, b, jlit_3408)
+	var a *java.String = jlit_1728
+	var b *java.String = jlit_3789
+	this.CheckIntersection_String_String_String(a, b, jlit_482)
+	this.CheckUnion_String_String_String(a, b, jlit_3791)
 }
 func (this *OperationOverlayng_OverlayNGGeometryCollectionTest) TestSimpleP_mL() {
-	var a *java.String = jlit_3409
-	var b *java.String = jlit_3410
-	this.CheckIntersection_String_String_String(a, b, jlit_3411)
-	this.CheckUnion_String_String_String(a, b, jlit_3412)
+	var a *java.String = jlit_3792
+	var b *java.String = jlit_3793
+	this.CheckIntersection_String_String_String(a, b, jlit_898)
+	this.CheckUnion_String_String_String(a, b, jlit_3794)
 }
 func (this *OperationOverlayng_OverlayNGGeometryCollectionTest) TestSimpleP_mA() {
-	var a *java.String = jlit_3409
-	var b *java.String = jlit_3413
-	this.CheckIntersection_String_String_String(a, b, jlit_3411)
-	this.CheckUnion_String_String_String(a, b, jlit_1217)
+	var a *java.String = jlit_3792
+	var b *java.String = jlit_3795
+	this.CheckIntersection_String_String_String(a, b, jlit_898)
+	this.CheckUnion_String_String_String(a, b, jlit_1453)
 }
 func (this *OperationOverlayng_OverlayNGGeometryCollectionTest) TestSimpleP_AA() {
-	var a *java.String = jlit_3409
-	var b *java.String = jlit_3414
-	this.CheckIntersection_String_String_String(a, b, jlit_3411)
-	this.CheckUnion_String_String_String(a, b, jlit_1217)
+	var a *java.String = jlit_3792
+	var b *java.String = jlit_3796
+	this.CheckIntersection_String_String_String(a, b, jlit_898)
+	this.CheckUnion_String_String_String(a, b, jlit_1453)
 }
 func (this *OperationOverlayng_OverlayNGGeometryCollectionTest) TestSimpleL_AA() {
-	var a *java.String = jlit_1402
-	var b *java.String = jlit_3414
-	this.CheckIntersection_String_String_String(a, b, jlit_3415)
-	this.CheckUnion_String_String_String(a, b, jlit_3416)
+	var a *java.String = jlit_1653
+	var b *java.String = jlit_3796
+	this.CheckIntersection_String_String_String(a, b, jlit_3797)
+	this.CheckUnion_String_String_String(a, b, jlit_3798)
 }
 func (this *OperationOverlayng_OverlayNGGeometryCollectionTest) TestSimpleA_AA() {
-	var a *java.String = jlit_3417
-	var b *java.String = jlit_3414
-	this.CheckIntersection_String_String_String(a, b, jlit_3418)
-	this.CheckUnion_String_String_String(a, b, jlit_3419)
+	var a *java.String = jlit_969
+	var b *java.String = jlit_3796
+	this.CheckIntersection_String_String_String(a, b, jlit_3799)
+	this.CheckUnion_String_String_String(a, b, jlit_3800)
 }
 func TestOperationOverlayng_OverlayNGGeometryCollectionTest_testSimpleA_AA(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_OverlayNGGeometryCollectionTest_new(jlit_3420)
+		tc := OperationOverlayng_OverlayNGGeometryCollectionTest_new(jlit_3801)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestSimpleA_AA()
@@ -113,7 +113,7 @@ func TestOperationOverlayng_OverlayNGGeometryCollectionTest_testSimpleA_AA(t *te
 }
 func TestOperationOverlayng_OverlayNGGeometryCollectionTest_testSimpleA_mP(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_OverlayNGGeometryCollectionTest_new(jlit_3421)
+		tc := OperationOverlayng_OverlayNGGeometryCollectionTest_new(jlit_3802)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestSimpleA_mP()
@@ -121,7 +121,7 @@ func TestOperationOverlayng_OverlayNGGeometryCollectionTest_testSimpleA_mP(t *te
 }
 func TestOperationOverlayng_OverlayNGGeometryCollectionTest_testSimpleL_AA(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_OverlayNGGeometryCollectionTest_new(jlit_3422)
+		tc := OperationOverlayng_OverlayNGGeometryCollectionTest_new(jlit_3803)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestSimpleL_AA()
@@ -129,7 +129,7 @@ func TestOperationOverlayng_OverlayNGGeometryCollectionTest_testSimpleL_AA(t *te
 }
 func TestOperationOverlayng_OverlayNGGeometryCollectionTest_testSimpleP_AA(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_OverlayNGGeometryCollectionTest_new(jlit_3423)
+		tc := OperationOverlayng_OverlayNGGeometryCollectionTest_new(jlit_3804)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestSimpleP_AA()
@@ -137,7 +137,7 @@ func TestOperationOverlayng_OverlayNGGeometryCollectionTest_testSimpleP_AA(t *te
 }
 func TestOperationOverlayng_OverlayNGGeometryCollectionTest_testSimpleP_mA(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_OverlayNGGeometryCollectionTest_new(jlit_3424)
+		tc := OperationOverlayng_OverlayNGGeometryCollectionTest_new(jlit_3805)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestSimpleP_mA()
@@ -145,7 +145,7 @@ func TestOperationOverlayng_OverlayNGGeometryCollectionTest_testSimpleP_mA(t *te
 }
 func TestOperationOverlayng_OverlayNGGeometryCollectionTest_testSimpleP_mL(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_OverlayNGGeometryCollectionTest_new(jlit_3425)
+		tc := OperationOverlayng_OverlayNGGeometryCollectionTest_new(jlit_3806)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestSimpleP_mL()
@@ -153,7 +153,7 @@ func TestOperationOverlayng_OverlayNGGeometryCollectionTest_testSimpleP_mL(t *te
 }
 func TestOperationOverlayng_OverlayNGGeometryCollectionTest_testSimpleP_mP(t *testing.T) {
 	junit.Run(t, func() {
-		tc := OperationOverlayng_OverlayNGGeometryCollectionTest_new(jlit_3426)
+		tc := OperationOverlayng_OverlayNGGeometryCollectionTest_new(jlit_3807)
 		tc.SetUp_impl()
 		defer tc.TearDown()
 		tc.TestSimpleP_mP()

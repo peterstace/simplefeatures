@@ -111,7 +111,7 @@ func (this *Geomgraph_EdgeIntersectionList) CreateSplitEdge_EdgeIntersection_Edg
 	return Geomgraph_Edge_new_CoordinateArr_Label(pts, Geomgraph_Label_new_Label(this.edge.label.Load()))
 }
 func (this *Geomgraph_EdgeIntersectionList) Print_PrintStream(out *java.PrintStream) {
-	out.Println_String(jlit_145)
+	out.Println_String(jlit_154)
 	{
 		var it java.Iterator = this.Iterator()
 		for it.HasNext() {

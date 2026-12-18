@@ -40,20 +40,20 @@ func OperationPolygonize_PolygonizeGraph_isInstance(o any) bool {
 	return ok
 }
 func OperationPolygonize_PolygonizeGraph_isKind(p *Planargraph_PlanarGraph) bool {
-	return p != nil && p.jkind_ >= 175 && p.jkind_ <= 175
+	return p != nil && p.jkind_ >= 179 && p.jkind_ <= 179
 }
 func OperationPolygonize_PolygonizeGraph_downcast(p *Planargraph_PlanarGraph) *OperationPolygonize_PolygonizeGraph {
 	if p == nil {
 		return nil
 	}
-	if p.jkind_ < 175 || p.jkind_ > 175 {
+	if p.jkind_ < 179 || p.jkind_ > 179 {
 		panic(java.ClassCastError(Planargraph_PlanarGraph_toAny(p), "org.locationtech.jts.operation.polygonize.PolygonizeGraph"))
 	}
 	return (*OperationPolygonize_PolygonizeGraph)(unsafe.Pointer(p))
 }
 func OperationPolygonize_PolygonizeGraph_new(factory *Geom_GeometryFactory) *OperationPolygonize_PolygonizeGraph {
 	this := &OperationPolygonize_PolygonizeGraph{}
-	this.jkind_ = 175
+	this.jkind_ = 179
 	this.OperationPolygonize_PolygonizeGraph_init(factory)
 	return this
 }
@@ -115,8 +115,8 @@ func OperationPolygonize_PolygonizeGraph_findIntersectionNodes(startDE *Operatio
 			intNodes.Add_Object(Planargraph_GraphComponent_toAny((*Planargraph_GraphComponent)(unsafe.Pointer(node))))
 		}
 		de = de.GetNext()
-		Util_Assert_isTrue_boolean_String((de != nil), jlit_331)
-		Util_Assert_isTrue_boolean_String(((unsafe.Pointer(de) == unsafe.Pointer(startDE)) || (!de.IsInRing())), jlit_332)
+		Util_Assert_isTrue_boolean_String((de != nil), jlit_345)
+		Util_Assert_isTrue_boolean_String(((unsafe.Pointer(de) == unsafe.Pointer(startDE)) || (!de.IsInRing())), jlit_346)
 	}
 	return intNodes
 }
