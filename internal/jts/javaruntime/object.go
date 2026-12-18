@@ -2,6 +2,7 @@ package javaruntime
 
 import (
 	"fmt"
+	"math"
 	"reflect"
 	"strconv"
 	"sync"
@@ -20,8 +21,15 @@ func SetIdentityHashSeq(next int32) {
 	atomic.StoreInt32(&identityHashSeq, next-1)
 }
 
+// nextIdentityHash keeps the low 31 bits of the counter, and replaces 0 (which
+// marks an object that doesn't have an identity hash code yet) with 0xBAD, as
+// HotSpot does.
 func nextIdentityHash() int32 {
-	return atomic.AddInt32(&identityHashSeq, 1)
+	v := atomic.AddInt32(&identityHashSeq, 1) & math.MaxInt32
+	if v == 0 {
+		return 0xBAD
+	}
+	return v
 }
 
 type identityHashed interface {
