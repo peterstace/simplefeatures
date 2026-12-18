@@ -36,6 +36,27 @@ func Try(body func() int, catch func(ex any) (int, bool), finally func() int) (f
 	panic(ex)
 }
 
+// TryResource implements a try-with-resources statement that has one
+// resource and doesn't have a catch or finally clause. It runs body and then
+// closeRes, which closes the resource unless it is null. If both throw, the
+// exception from body propagates and the one from closeRes is dropped, where
+// Java records it as suppressed.
+func TryResource(body func() int, closeRes func()) (flow int) {
+	defer func() {
+		r := recover()
+		if r == nil {
+			closeRes()
+			return
+		}
+		runCatching(func() int {
+			closeRes()
+			return 0
+		})
+		panic(r)
+	}()
+	return body()
+}
+
 // runCatching runs body, returning the Java exception it throws, if any.
 func runCatching(body func() int) (ex any, flow int) {
 	defer func() {

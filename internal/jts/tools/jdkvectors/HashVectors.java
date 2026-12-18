@@ -19,7 +19,9 @@
  * or not Comparable at all (NKey), keys with identity hash codes (OKey),
  * keys that are not equal to themselves (XKey), and mixtures of those with
  * Longs, Doubles, Booleans and null. Colliding hash codes force bins to be
- * treeified, split and untreeified, which changes iteration order.
+ * treeified, split and untreeified, which changes iteration order. The last
+ * sequences run on the maps only and also call compute, with a remapping
+ * function that returns a fixed value or null.
  *
  * Output format, one sequence after another:
  *
@@ -288,6 +290,20 @@ public final class HashVectors {
                 }
             }
         }
+        for (int round = 0; round < 3; round++) {
+            for (int family = 0; family <= FAMILY_SPLIT; family++) {
+                for (String container : new String[] {"HM", "LHM", "LHMA"}) {
+                    Seq s = new Seq(n, container, family, new Random(r.nextLong()), out, n == verbose);
+                    s.compute = true;
+                    s.run();
+                    n++;
+                    if (w != null && out.length() > 1 << 20) {
+                        w.write(out.toString());
+                        out.setLength(0);
+                    }
+                }
+            }
+        }
         if (w == null) {
             out.setLength(0);
         }
@@ -428,6 +444,8 @@ public final class HashVectors {
         Object[] pool;
         HashMap<Object, Object> map;
         HashSet<Object> set;
+        /** Whether a third of the map operations are compute. */
+        boolean compute;
 
         Seq(int n, String container, int family, Random r, StringBuilder out, boolean verbose) {
             this.n = n;
@@ -981,6 +999,13 @@ public final class HashVectors {
         // ---- map operations
 
         String mapOp(StringBuilder op, int phase) {
+            if (compute && r.nextInt(3) == 0) {
+                int k = key();
+                Integer v = value();
+                op.append("compute ").append(k);
+                appendValue(op, v);
+                return vstr(map.compute(pool[k], (kk, old) -> v));
+            }
             int t = r.nextInt(100);
             // Phase 0 grows the map, 1 churns, 2 shrinks, 3 churns.
             if (phase == 0 && t < 60 || phase != 2 && t < 25) {

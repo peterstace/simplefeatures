@@ -221,6 +221,16 @@ func Comparator_naturalOrder() Comparator { return naturalOrderInstance }
 // Comparator_reverseOrder is Comparator.reverseOrder.
 func Comparator_reverseOrder() Comparator { return reverseOrderInstance }
 
+// Comparator_comparingDouble is Comparator.comparingDouble.
+func Comparator_comparingDouble(keyExtractor ToDoubleFunction) Comparator {
+	if keyExtractor == nil {
+		panic(NullPointerException_new())
+	}
+	return ComparatorFunc(func(a, b any) int32 {
+		return Double_compare(keyExtractor.ApplyAsDouble_Object(a), keyExtractor.ApplyAsDouble_Object(b))
+	})
+}
+
 // ---------------------------------------------------------------------------
 // Singleton and empty collections
 

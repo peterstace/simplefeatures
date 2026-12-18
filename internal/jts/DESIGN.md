@@ -213,6 +213,8 @@ and ordinal with `java.EnumConst`. The translator generates `values()` and
   index out of range, failed type assertion, integer division by zero) is
   converted to the corresponding Java exception before `catch` clauses are
   matched.
+- A `try` with resources declares each resource and closes it after the block,
+  unless it is null.
 - A `switch` case that does not end in a jump falls through, using
   `fallthrough`.
 - `assert` statements are dropped, because Java runs with assertions disabled by
@@ -380,6 +382,9 @@ Language semantics:
   type.
 - `==` on boxed values compares values; Java compares identity, which only
   agrees for small cached values.
+- When the block of a `try` with resources throws and closing a resource throws
+  too, the exception from `close` is dropped. Java attaches it to the block's
+  exception as suppressed.
 - Static initialization is eager (see Static Fields).
 
 Runtime:

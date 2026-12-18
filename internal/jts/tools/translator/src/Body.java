@@ -467,17 +467,50 @@ final class Body {
     }
 
     private void tryStmt(JCTry t) {
-        if (t.resources != null && !t.resources.isEmpty()) {
-            throw new Unsupported("try-with-resources");
+        if (t.resources == null || t.resources.isEmpty()) {
+            tryStmt(() -> stmt(t.body), t.catchers, t.finalizer, null, false);
+        } else if (t.catchers.isEmpty() && t.finalizer == null) {
+            resources(t.resources, 0, t.body);
+        } else {
+            // The resources are closed before a catch or finally clause runs.
+            tryStmt(() -> resources(t.resources, 0, t.body), t.catchers, t.finalizer, null, false);
         }
-        tryStmt(t.body, t.catchers, t.finalizer, null);
+    }
+
+    /**
+     * The resources of a try-with-resources statement from index i on, around its body: each
+     * is declared, and closed after what follows it if it is not null.
+     */
+    private void resources(List<JCTree> resources, int i, JCBlock body) {
+        if (i == resources.size()) {
+            stmt(body);
+            return;
+        }
+        if (!(resources.get(i) instanceof JCVariableDecl v)) {
+            throw new Unsupported("try-with-resources on an expression");
+        }
+        localVar(v, false);
+        String n = locals.get(v.sym);
+        String close = "if " + n + " != nil { " + invoke(n, v.sym.type, closeMethod(v.sym.type), List.of()) + " }";
+        tryStmt(() -> resources(resources, i + 1, body), com.sun.tools.javac.util.List.nil(), null, close, true);
+    }
+
+    private MethodSymbol closeMethod(Type t) {
+        for (Type st : model.types.closure(t)) {
+            for (Symbol s : st.tsym.members().getSymbolsByName(model.names.close)) {
+                if (s instanceof MethodSymbol m && m.params().isEmpty()) {
+                    return m;
+                }
+            }
+        }
+        throw new Unsupported("try-with-resources on " + t);
     }
 
     /** A synchronized block: lock, then try { body } finally { unlock }. */
     private void synchronizedStmt(JCSynchronized s) {
         String m = monitor(s.lock);
         w(m + ".Lock()");
-        tryStmt(s.body, com.sun.tools.javac.util.List.nil(), null, m + ".Unlock()");
+        tryStmt(() -> stmt(s.body), com.sun.tools.javac.util.List.nil(), null, m + ".Unlock()", false);
     }
 
     /** A Go expression for the mutex that is the monitor of Java object e. */
@@ -489,8 +522,14 @@ final class Body {
         return tr.requireFunc("java.MonitorOf") + "(" + exprTo(e, model.syms.objectType) + ")";
     }
 
-    private void tryStmt(JCBlock tryBody, List<JCCatch> catchers, JCBlock finalizer, String rawFinally) {
-        tr.requireFunc("java.Try");
+    /**
+     * A try statement. rawFinally is Go code to run as the finally block when finalizer is
+     * null. With resource set, rawFinally closes a resource, which java.TryResource does in
+     * place of java.Try.
+     */
+    private void tryStmt(Runnable tryBody, List<JCCatch> catchers, JCBlock finalizer, String rawFinally,
+            boolean resource) {
+        tr.requireFunc(resource ? "java.TryResource" : "java.Try");
         Set<Integer> flows = new HashSet<>();
         tryFlows.push(flows);
         closureDepth++;
@@ -499,7 +538,7 @@ final class Body {
         StringBuilder saved = new StringBuilder(out);
         out.setLength(0);
         w("func() int {");
-        stmt(tryBody);
+        tryBody.run();
         w("return 0");
         w("}");
         String body = out.toString().trim();
@@ -551,11 +590,14 @@ final class Body {
         inCatch = savedInCatch;
         tryFlows.pop();
         out.append(saved);
+        String call = resource
+                ? "java.TryResource(" + body + ", func() { " + rawFinally + " })"
+                : "java.Try(" + body + ", " + catcher + ", " + fin + ")";
         if (flows.isEmpty()) {
-            w("java.Try(" + body + ", " + catcher + ", " + fin + ")");
+            w(call);
             return;
         }
-        w("if jf := java.Try(" + body + ", " + catcher + ", " + fin + "); jf != 0 {");
+        w("if jf := " + call + "; jf != 0 {");
         if (flows.contains(1)) {
             if (closureDepth > 0) {
                 tryFlows.peek().add(1);

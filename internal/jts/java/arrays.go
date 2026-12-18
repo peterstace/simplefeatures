@@ -699,6 +699,9 @@ func Arrays_hashCode_ObjectArr(a any) int32 {
 	return result
 }
 
+// Objects_hash is Objects.hash, which is Arrays.hashCode of its arguments.
+func Objects_hash(values any) int32 { return Arrays_hashCode_ObjectArr(values) }
+
 func toStringArr[T any](a []T, str func(T) *String) *String {
 	if a == nil {
 		return Lit("null")

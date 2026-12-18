@@ -371,10 +371,24 @@ type Supplier interface {
 	Get() any
 }
 
-func Runnable_isInstance(o any) bool { return InstanceOf[Runnable](o) }
-func Consumer_isInstance(o any) bool { return InstanceOf[Consumer](o) }
-func Function_isInstance(o any) bool { return InstanceOf[Function](o) }
-func Supplier_isInstance(o any) bool { return InstanceOf[Supplier](o) }
+// BiFunction is java.util.function.BiFunction.
+type BiFunction interface {
+	JIface_BiFunction()
+	Apply_Object_Object(any, any) any
+}
+
+// ToDoubleFunction is java.util.function.ToDoubleFunction.
+type ToDoubleFunction interface {
+	JIface_ToDoubleFunction()
+	ApplyAsDouble_Object(any) float64
+}
+
+func Runnable_isInstance(o any) bool         { return InstanceOf[Runnable](o) }
+func Consumer_isInstance(o any) bool         { return InstanceOf[Consumer](o) }
+func Function_isInstance(o any) bool         { return InstanceOf[Function](o) }
+func Supplier_isInstance(o any) bool         { return InstanceOf[Supplier](o) }
+func BiFunction_isInstance(o any) bool       { return InstanceOf[BiFunction](o) }
+func ToDoubleFunction_isInstance(o any) bool { return InstanceOf[ToDoubleFunction](o) }
 
 // RunnableFunc adapts a function literal (a translated lambda or method
 // reference) to Runnable.
@@ -400,6 +414,18 @@ type SupplierFunc func() any
 
 func (f SupplierFunc) JIface_Supplier() {}
 func (f SupplierFunc) Get() any         { return f() }
+
+// BiFunctionFunc adapts a function literal to BiFunction.
+type BiFunctionFunc func(a, b any) any
+
+func (f BiFunctionFunc) JIface_BiFunction()               {}
+func (f BiFunctionFunc) Apply_Object_Object(a, b any) any { return f(a, b) }
+
+// ToDoubleFunctionFunc adapts a function literal to ToDoubleFunction.
+type ToDoubleFunctionFunc func(a any) float64
+
+func (f ToDoubleFunctionFunc) JIface_ToDoubleFunction()           {}
+func (f ToDoubleFunctionFunc) ApplyAsDouble_Object(a any) float64 { return f(a) }
 
 // ---------------------------------------------------------------------------
 // java.lang.Thread

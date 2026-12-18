@@ -473,6 +473,9 @@ func (r *hvRunner) mapOp(name string, a []string) string {
 		return hvV(hm.Replace_Object_Object(r.key(a[0]), hvValue(a[1])))
 	case "replace3":
 		return hvB(hm.Replace_Object_Object_Object(r.key(a[0]), hvValue(a[1]), hvValue(a[2])))
+	case "compute":
+		v := hvValue(a[1])
+		return hvV(Map_default_Compute_Object_BiFunction(m, r.key(a[0]), BiFunctionFunc(func(_, _ any) any { return v })))
 	case "clear":
 		m.Clear()
 		return "ok"

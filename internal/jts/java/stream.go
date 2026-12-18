@@ -43,6 +43,16 @@ func Collection_default_Stream(c any) Stream {
 	return &sliceStream{elems: elems}
 }
 
+// Arrays_stream_ObjectArr is Arrays.stream on an array of objects.
+func Arrays_stream_ObjectArr(a any) Stream {
+	v := arrayValue(a)
+	elems := make([]any, v.Len())
+	for i := range elems {
+		elems[i] = arrayGet(v, i)
+	}
+	return &sliceStream{elems: elems}
+}
+
 func (s *sliceStream) JIface_Stream() {}
 
 func (s *sliceStream) Filter_Predicate(p Predicate) Stream {

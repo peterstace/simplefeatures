@@ -287,6 +287,94 @@ func (this *HashMap) putVal(hash int32, key, value any, onlyIfAbsent bool) any {
 	return nil
 }
 
+// Compute_Object_BiFunction is HashMap.compute. It leaves the map in a
+// different iteration order from put for two reasons: a new key goes at the
+// head of its bin, and a table that the key takes past its threshold isn't
+// resized until a later call.
+func (this *HashMap) Compute_Object_BiFunction(key any, remappingFunction BiFunction) any {
+	if remappingFunction == nil {
+		panic(NullPointerException_new())
+	}
+	hash := hashMapHash(key)
+	tab := this.table
+	n := len(tab)
+	if this.size > this.threshold || n == 0 {
+		tab = this.resize()
+		n = len(tab)
+	}
+	i := int32(n-1) & hash
+	first := tab[i]
+	binCount := 0
+	var t *treeNode
+	var old *hashNode
+	if first != nil {
+		if first.kind == nodeTree {
+			t = asTree(first)
+			old = t.getTreeNode(hash, key).node()
+		} else {
+			for e := first; e != nil; e = e.next {
+				if e.hash == hash && keyMatches(e.key, key) {
+					old = e
+					break
+				}
+				binCount++
+			}
+		}
+	}
+	var oldValue any
+	if old != nil {
+		oldValue = old.value
+	}
+	mc := this.modCount
+	v := remappingFunction.Apply_Object_Object(key, oldValue)
+	if mc != this.modCount {
+		panic(ConcurrentModificationException_new())
+	}
+	switch {
+	case old != nil && v != nil:
+		old.value = v
+		this.afterNodeAccess(old)
+	case old != nil:
+		this.removeNode(hash, key, nil, false, true)
+	case v != nil:
+		if t != nil {
+			t.putTreeVal(this, tab, hash, key, v)
+		} else {
+			tab[i] = this.newNode(hash, key, v, first)
+			if binCount >= hashMapTreeifyThreshold-1 {
+				this.treeifyBin(tab, hash)
+			}
+		}
+		this.modCount = mc + 1
+		this.size++
+	}
+	return v
+}
+
+// Map_default_Compute_Object_BiFunction is Map.compute: the map's override
+// where it has one, and otherwise the default method.
+func Map_default_Compute_Object_BiFunction(m any, key any, remappingFunction BiFunction) any {
+	if c, ok := m.(interface {
+		Compute_Object_BiFunction(any, BiFunction) any
+	}); ok {
+		return c.Compute_Object_BiFunction(key, remappingFunction)
+	}
+	if remappingFunction == nil {
+		panic(NullPointerException_new())
+	}
+	mm := AnyTo[Map](m)
+	oldValue := mm.Get_Object(key)
+	newValue := remappingFunction.Apply_Object_Object(key, oldValue)
+	if newValue == nil {
+		if oldValue != nil || mm.ContainsKey_Object(key) {
+			mm.Remove_Object(key)
+		}
+		return nil
+	}
+	mm.Put_Object_Object(key, newValue)
+	return newValue
+}
+
 // resize allocates or doubles the table. Each bin is split into a low and a
 // high list that keep the relative order of the nodes.
 func (this *HashMap) resize() []*hashNode {
