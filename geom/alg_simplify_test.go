@@ -6,6 +6,7 @@ import (
 
 	"github.com/peterstace/simplefeatures/geom"
 	"github.com/peterstace/simplefeatures/internal/test"
+	"github.com/peterstace/simplefeatures/internal/test/hard"
 )
 
 func TestSimplify(t *testing.T) {
@@ -121,9 +122,9 @@ func TestSimplify(t *testing.T) {
 			t.Logf("threshold: %v", tc.threshold)
 			t.Logf("want:      %v", want.AsText())
 			got, err := in.Simplify(tc.threshold)
-			test.NoErr(t, err)
+			hard.NoErr(t, err)
 			t.Logf("got:       %v", got.AsText())
-			test.ExactEquals(t, got, want, geom.IgnoreOrder)
+			hard.ExactEquals(t, got, want, geom.IgnoreOrder)
 		})
 	}
 }
@@ -168,7 +169,7 @@ func TestSimplifyErrorCases(t *testing.T) {
 			in := test.FromWKT(t, tc.wkt)
 			_, err := in.Simplify(tc.threshold)
 			var want geom.ValidationError
-			test.ErrAs(t, err, &want)
+			hard.ErrAs(t, err, &want)
 		})
 	}
 }

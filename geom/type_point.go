@@ -126,12 +126,34 @@ func (p *Point) Scan(src any) error {
 	return scanAsType(src, p)
 }
 
-// AsBinary returns the WKB (Well Known Text) representation of the geometry.
-func (p Point) AsBinary() []byte {
-	return p.AppendWKB(nil)
+// GobEncode implements the [encoding/gob.GobEncoder] interface by returning the
+// WKB (Well Known Binary) representation of this [Point].
+func (p Point) GobEncode() ([]byte, error) {
+	return p.AsBinary(), nil
 }
 
-// AppendWKB appends the WKB (Well Known Text) representation of the geometry
+// GobDecode implements the [encoding/gob.GobDecoder] interface by parsing the
+// input as WKB (Well Known Binary). If the WKB doesn't represent a [Point]
+// geometry, then an error is returned.
+//
+// [Geometry] constraint validation isn't performed, so a geometry written by
+// GobEncode decodes even if it's invalid.
+func (p *Point) GobDecode(wkb []byte) error {
+	return gobDecodeAsType(wkb, p)
+}
+
+// AsBinary returns the WKB (Well Known Binary) representation of the geometry.
+func (p Point) AsBinary() []byte {
+	return p.AppendWKB(make([]byte, 0, p.bytesInWKB()))
+}
+
+// bytesInWKB returns the number of bytes in the WKB representation of the
+// geometry.
+func (p Point) bytesInWKB() int {
+	return wkbHeaderBytes + 8*p.coords.Type.Dimension()
+}
+
+// AppendWKB appends the WKB (Well Known Binary) representation of the geometry
 // to the input slice.
 func (p Point) AppendWKB(dst []byte) []byte {
 	marsh := newWKBMarshaler(dst)

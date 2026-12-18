@@ -11,7 +11,7 @@ import (
 	"text/scanner"
 
 	"github.com/peterstace/simplefeatures/geom"
-	"github.com/peterstace/simplefeatures/internal/test"
+	"github.com/peterstace/simplefeatures/internal/test/hard"
 )
 
 func checkWKTParse(t *testing.T, pg PostGIS, candidates []string) {
@@ -458,7 +458,7 @@ func containsMultiPointContainingEmptyPoint(g geom.Geometry) bool {
 func checkArea(t *testing.T, want UnaryResult, g geom.Geometry) {
 	t.Run("CheckArea", func(t *testing.T) {
 		got := g.Area()
-		test.ApproxEqual(t, got, want.Area, test.Tolerance{Rel: 1e-9, Abs: 1e-9})
+		hard.ApproxEqual(t, got, want.Area, hard.Tolerance{Rel: 1e-9, Abs: 1e-9})
 	})
 }
 

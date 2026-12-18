@@ -52,6 +52,7 @@ func newParser(wkt string) *parser {
 
 type parser struct {
 	lexer wktLexer
+	depth int // number of enclosing GeometryCollections
 }
 
 func (p *parser) nextGeometryTaggedText() (Geometry, error) {
@@ -99,6 +100,12 @@ func (p *parser) nextGeomTag() (string, CoordinatesType, error) {
 	}
 	geomType := strings.ToUpper(tok)
 
+	// Variant (non-standard) form where the dimension is attached to the
+	// geometry tag without a space, e.g. POINTZ. This is accepted by PostGIS.
+	if base, dim, ok := splitDimSuffixedTag(geomType); ok {
+		return base, dim, nil
+	}
+
 	tok, err = p.lexer.peek()
 	if err != nil {
 		return "", 0, err
@@ -119,6 +126,32 @@ func (p *parser) nextGeomTag() (string, CoordinatesType, error) {
 	}
 
 	return geomType, dim, nil
+}
+
+// splitDimSuffixedTag splits a geometry tag such as POINTZ into its geometry
+// type name (POINT) and coordinates type (DimXYZ). It returns false if the tag
+// does not consist of a known geometry type followed by a dimension suffix.
+func splitDimSuffixedTag(tag string) (string, CoordinatesType, bool) {
+	suffixes := []struct {
+		suffix string
+		dim    CoordinatesType
+	}{
+		{"ZM", DimXYZM},
+		{"Z", DimXYZ},
+		{"M", DimXYM},
+	}
+	for _, s := range suffixes {
+		base := strings.TrimSuffix(tag, s.suffix)
+		if base == tag {
+			continue
+		}
+		switch base {
+		case "POINT", "LINESTRING", "POLYGON", "MULTIPOINT",
+			"MULTILINESTRING", "MULTIPOLYGON", "GEOMETRYCOLLECTION":
+			return base, s.dim, true
+		}
+	}
+	return "", 0, false
 }
 
 func (p *parser) nextEmptySetOrLeftParen() (string, error) {
@@ -415,12 +448,17 @@ func (p *parser) nextMultiPolygonText(ctype CoordinatesType) (MultiPolygon, erro
 }
 
 func (p *parser) nextGeometryCollectionText(ctype CoordinatesType) (GeometryCollection, error) {
+	if p.depth >= maxGeometryCollectionDepth {
+		return GeometryCollection{}, wktSyntaxError{"geometry collection nesting too deep"}
+	}
 	var geoms []Geometry
 	tok, err := p.nextEmptySetOrLeftParen()
 	if err != nil {
 		return GeometryCollection{}, err
 	}
 	if tok == "(" {
+		p.depth++
+		defer func() { p.depth-- }()
 		for {
 			g, err := p.nextGeometryTaggedText()
 			if err != nil {

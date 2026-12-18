@@ -7,6 +7,7 @@ import (
 
 	"github.com/peterstace/simplefeatures/geom"
 	"github.com/peterstace/simplefeatures/internal/test"
+	"github.com/peterstace/simplefeatures/internal/test/hard"
 )
 
 func TestPreparedGeometry(t *testing.T) {
@@ -85,7 +86,7 @@ func TestPreparedGeometry(t *testing.T) {
 			g2 := test.FromWKT(t, tt.wkt2)
 
 			pg, err := geom.Prepare(g1)
-			test.NoErr(t, err)
+			hard.NoErr(t, err)
 
 			type predicate struct {
 				name string
@@ -136,13 +137,26 @@ func TestPreparedGeometry(t *testing.T) {
 				},
 			}
 
+			t.Run("Relate", func(t *testing.T) {
+				got, err := pg.Relate(g2)
+				hard.NoErr(t, err)
+				want, err := geom.Relate(g1, g2)
+				hard.NoErr(t, err)
+				hard.Eq(t, got, want)
+
+				// A second call reuses the prepared index.
+				again, err := pg.Relate(g2)
+				hard.NoErr(t, err)
+				hard.Eq(t, again, want)
+			})
+
 			for _, pred := range predicates {
 				t.Run(pred.name, func(t *testing.T) {
 					got, gotErr := pred.got()
-					test.NoErr(t, gotErr)
+					hard.NoErr(t, gotErr)
 					want, wantErr := pred.want()
-					test.NoErr(t, wantErr)
-					test.Eq(t, got, want)
+					hard.NoErr(t, wantErr)
+					hard.Eq(t, got, want)
 				})
 			}
 		})
@@ -214,18 +228,18 @@ func TestPreparedGeometryContainsProperly(t *testing.T) {
 			g2 := test.FromWKT(t, tt.wkt2)
 
 			pg, err := geom.Prepare(g1)
-			test.NoErr(t, err)
+			hard.NoErr(t, err)
 
 			got, err := pg.ContainsProperly(g2)
-			test.NoErr(t, err)
-			test.Eq(t, got, tt.want)
+			hard.NoErr(t, err)
+			hard.Eq(t, got, tt.want)
 		})
 	}
 }
 
 func TestPreparedGeometryMultipleEvaluations(t *testing.T) {
 	pg, err := geom.Prepare(test.FromWKT(t, "POLYGON((0 0,10 0,10 10,0 10,0 0))"))
-	test.NoErr(t, err)
+	hard.NoErr(t, err)
 
 	tests := []struct {
 		wkt  string
@@ -243,8 +257,8 @@ func TestPreparedGeometryMultipleEvaluations(t *testing.T) {
 		t.Run(strconv.Itoa(i), func(t *testing.T) {
 			g := test.FromWKT(t, tt.wkt)
 			got, err := pg.Intersects(g)
-			test.NoErr(t, err)
-			test.Eq(t, got, tt.want)
+			hard.NoErr(t, err)
+			hard.Eq(t, got, tt.want)
 		})
 	}
 }
@@ -267,28 +281,36 @@ func TestPreparedGeometryConcurrentFirstUse(t *testing.T) {
 		"POLYGON((2 -1,3 -1,3 2,2 2,2 -1))",
 		"POLYGON((-1 -1,5 -1,5 5,-1 5,-1 -1))",
 	}
-	predicates := []struct {
+	type method func(geom.PreparedGeometry, geom.Geometry) (string, error)
+	predicate := func(fn func(geom.PreparedGeometry, geom.Geometry) (bool, error)) method {
+		return func(pg geom.PreparedGeometry, g geom.Geometry) (string, error) {
+			got, err := fn(pg, g)
+			return strconv.FormatBool(got), err
+		}
+	}
+	methods := []struct {
 		name string
-		fn   func(geom.PreparedGeometry, geom.Geometry) (bool, error)
+		fn   method
 	}{
-		{"Intersects", geom.PreparedGeometry.Intersects},
-		{"Contains", geom.PreparedGeometry.Contains},
-		{"ContainsProperly", geom.PreparedGeometry.ContainsProperly},
-		{"CoveredBy", geom.PreparedGeometry.CoveredBy},
-		{"Covers", geom.PreparedGeometry.Covers},
-		{"Disjoint", geom.PreparedGeometry.Disjoint},
-		{"Overlaps", geom.PreparedGeometry.Overlaps},
-		{"Touches", geom.PreparedGeometry.Touches},
-		{"Within", geom.PreparedGeometry.Within},
+		{"Intersects", predicate(geom.PreparedGeometry.Intersects)},
+		{"Contains", predicate(geom.PreparedGeometry.Contains)},
+		{"ContainsProperly", predicate(geom.PreparedGeometry.ContainsProperly)},
+		{"CoveredBy", predicate(geom.PreparedGeometry.CoveredBy)},
+		{"Covers", predicate(geom.PreparedGeometry.Covers)},
+		{"Disjoint", predicate(geom.PreparedGeometry.Disjoint)},
+		{"Overlaps", predicate(geom.PreparedGeometry.Overlaps)},
+		{"Touches", predicate(geom.PreparedGeometry.Touches)},
+		{"Within", predicate(geom.PreparedGeometry.Within)},
+		{"Relate", geom.PreparedGeometry.Relate},
 	}
 	for i, targetWKT := range targets {
 		for j, argWKT := range args {
 			target := test.FromWKT(t, targetWKT)
 			arg := test.FromWKT(t, argWKT)
-			for _, pred := range predicates {
-				t.Run(strconv.Itoa(i)+"/"+strconv.Itoa(j)+"/"+pred.name, func(t *testing.T) {
-					want, err := pred.fn(mustPrepare(t, target), arg)
-					test.NoErr(t, err)
+			for _, m := range methods {
+				t.Run(strconv.Itoa(i)+"/"+strconv.Itoa(j)+"/"+m.name, func(t *testing.T) {
+					want, err := m.fn(mustPrepare(t, target), arg)
+					hard.NoErr(t, err)
 
 					pg := mustPrepare(t, target)
 					var wg sync.WaitGroup
@@ -296,7 +318,7 @@ func TestPreparedGeometryConcurrentFirstUse(t *testing.T) {
 						wg.Add(1)
 						go func() {
 							defer wg.Done()
-							got, err := pred.fn(pg, arg)
+							got, err := m.fn(pg, arg)
 							if err != nil {
 								t.Error(err)
 							} else if got != want {
@@ -314,6 +336,6 @@ func TestPreparedGeometryConcurrentFirstUse(t *testing.T) {
 func mustPrepare(tb testing.TB, g geom.Geometry) geom.PreparedGeometry {
 	tb.Helper()
 	pg, err := geom.Prepare(g)
-	test.NoErr(tb, err)
+	hard.NoErr(tb, err)
 	return pg
 }

@@ -10,6 +10,7 @@ import (
 	"github.com/peterstace/simplefeatures/geos"
 	"github.com/peterstace/simplefeatures/internal/rawgeos"
 	"github.com/peterstace/simplefeatures/internal/test"
+	"github.com/peterstace/simplefeatures/internal/test/hard"
 )
 
 func skipIfUnsupported(tb testing.TB, err error) {
@@ -318,7 +319,7 @@ func TestRelate(t *testing.T) {
 			g2 := test.FromWKT(t, tt.wkt2)
 			t.Run("Equals", func(t *testing.T) {
 				got, err := geos.Equals(g1, g2)
-				test.NoErr(t, err)
+				hard.NoErr(t, err)
 				if got != tt.equals {
 					t.Logf("WKT1: %v", tt.wkt1)
 					t.Logf("WKT2: %v", tt.wkt2)
@@ -327,7 +328,7 @@ func TestRelate(t *testing.T) {
 			})
 			t.Run("Disjoint", func(t *testing.T) {
 				got, err := geos.Disjoint(g1, g2)
-				test.NoErr(t, err)
+				hard.NoErr(t, err)
 				if got != tt.disjoint {
 					t.Logf("WKT1: %v", tt.wkt1)
 					t.Logf("WKT2: %v", tt.wkt2)
@@ -336,7 +337,7 @@ func TestRelate(t *testing.T) {
 			})
 			t.Run("Touches", func(t *testing.T) {
 				got, err := geos.Touches(g1, g2)
-				test.NoErr(t, err)
+				hard.NoErr(t, err)
 				if got != tt.touches {
 					t.Logf("WKT1: %v", tt.wkt1)
 					t.Logf("WKT2: %v", tt.wkt2)
@@ -345,7 +346,7 @@ func TestRelate(t *testing.T) {
 			})
 			t.Run("Contains", func(t *testing.T) {
 				got, err := geos.Contains(g1, g2)
-				test.NoErr(t, err)
+				hard.NoErr(t, err)
 				if got != tt.contains {
 					t.Logf("WKT1: %v", tt.wkt1)
 					t.Logf("WKT2: %v", tt.wkt2)
@@ -354,7 +355,7 @@ func TestRelate(t *testing.T) {
 			})
 			t.Run("Covers", func(t *testing.T) {
 				got, err := geos.Covers(g1, g2)
-				test.NoErr(t, err)
+				hard.NoErr(t, err)
 				if got != tt.covers {
 					t.Logf("WKT1: %v", tt.wkt1)
 					t.Logf("WKT2: %v", tt.wkt2)
@@ -363,7 +364,7 @@ func TestRelate(t *testing.T) {
 			})
 			t.Run("Intersects", func(t *testing.T) {
 				got, err := geos.Intersects(g1, g2)
-				test.NoErr(t, err)
+				hard.NoErr(t, err)
 				if got != tt.intersects {
 					t.Logf("WKT1: %v", tt.wkt1)
 					t.Logf("WKT2: %v", tt.wkt2)
@@ -372,7 +373,7 @@ func TestRelate(t *testing.T) {
 			})
 			t.Run("Within", func(t *testing.T) {
 				got, err := geos.Within(g1, g2)
-				test.NoErr(t, err)
+				hard.NoErr(t, err)
 				if got != tt.within {
 					t.Logf("WKT1: %v", tt.wkt1)
 					t.Logf("WKT2: %v", tt.wkt2)
@@ -381,7 +382,7 @@ func TestRelate(t *testing.T) {
 			})
 			t.Run("CoveredBy", func(t *testing.T) {
 				got, err := geos.CoveredBy(g1, g2)
-				test.NoErr(t, err)
+				hard.NoErr(t, err)
 				if got != tt.coveredBy {
 					t.Logf("WKT1: %v", tt.wkt1)
 					t.Logf("WKT2: %v", tt.wkt2)
@@ -476,7 +477,7 @@ func TestCrosses(t *testing.T) {
 						g1, g2 = g2, g1
 					}
 					got, err := geos.Crosses(g1, g2)
-					test.NoErr(t, err)
+					hard.NoErr(t, err)
 					if got != tt.want {
 						t.Logf("WKT1: %v", tt.wkt1)
 						t.Logf("WKT2: %v", tt.wkt2)
@@ -533,7 +534,7 @@ func TestOverlaps(t *testing.T) {
 						g1, g2 = g2, g1
 					}
 					got, err := geos.Overlaps(g1, g2)
-					test.NoErr(t, err)
+					hard.NoErr(t, err)
 					if got != tt.want {
 						t.Logf("WKT1: %v", tt.wkt1)
 						t.Logf("WKT2: %v", tt.wkt2)
@@ -551,7 +552,7 @@ func TestRelateCode(t *testing.T) {
 	g1 := test.FromWKT(t, "POLYGON((0 0,0 2,2 2,2 0,0 0))")
 	g2 := test.FromWKT(t, "POLYGON((1 1,1 3,3 3,3 1,1 1))")
 	got, err := geos.Relate(g1, g2)
-	test.NoErr(t, err)
+	hard.NoErr(t, err)
 	const want = "212101212"
 	if got != want {
 		t.Errorf("got: %v want: %v", got, want)
@@ -578,7 +579,7 @@ func RunBinaryOperationTest(t *testing.T, fn func(a, b geom.Geometry) (geom.Geom
 					t.Logf("WKT1: %v", g1.AsText())
 					t.Logf("WKT2: %v", g2.AsText())
 					got, err := fn(g1, g2)
-					test.NoErr(t, err)
+					hard.NoErr(t, err)
 
 					if got.IsEmpty() {
 						// Normalise the result to a geometry collection when
@@ -587,7 +588,7 @@ func RunBinaryOperationTest(t *testing.T, fn func(a, b geom.Geometry) (geom.Geom
 						// for empty geometries.
 						got = geom.GeometryCollection{}.AsGeometry()
 					}
-					test.ExactEquals(t, got, test.FromWKT(t, c.Out), geom.IgnoreOrder)
+					hard.ExactEquals(t, got, test.FromWKT(t, c.Out), geom.IgnoreOrder)
 				}
 			}
 			t.Run("Forward", run(false))
@@ -722,11 +723,11 @@ func TestBuffer(t *testing.T) {
 			t.Logf("WKT: %v", g.AsText())
 
 			got, err := geos.Buffer(g, tt.radius, tt.opts...)
-			test.NoErr(t, err)
+			hard.NoErr(t, err)
 
 			gWant := test.FromWKT(t, tt.want)
 			symDiff, err := geom.SymmetricDifference(gWant, got)
-			test.NoErr(t, err)
+			hard.NoErr(t, err)
 			const threshold = 1e-3
 			relativeAreaDiff := symDiff.Area() / math.Min(gWant.Area(), got.Area())
 			if relativeAreaDiff > threshold {
@@ -758,8 +759,8 @@ func TestSimplify(t *testing.T) {
 			g := test.FromWKT(t, tt.input)
 			t.Logf("WKT: %v", g.AsText())
 			got, err := geos.Simplify(g, tt.tolerance)
-			test.NoErr(t, err)
-			test.ExactEquals(t, got, test.FromWKT(t, tt.output), geom.IgnoreOrder)
+			hard.NoErr(t, err)
+			hard.ExactEquals(t, got, test.FromWKT(t, tt.output), geom.IgnoreOrder)
 		})
 	}
 }
@@ -770,8 +771,8 @@ func TestTopologyPreserveSimplify(t *testing.T) {
 		output = `POLYGON((0 0,-0.5 1.5,0 3,3 3,3 0,0 0),(-0.1 1.5,2 2,2 1,-0.1 1.5))`
 	)
 	got, err := geos.TopologyPreserveSimplify(test.FromWKT(t, input), 0.5)
-	test.NoErr(t, err)
-	test.ExactEquals(t, got, test.FromWKT(t, output), geom.IgnoreOrder)
+	hard.NoErr(t, err)
+	hard.ExactEquals(t, got, test.FromWKT(t, output), geom.IgnoreOrder)
 }
 
 func TestDifference(t *testing.T) {
@@ -779,10 +780,10 @@ func TestDifference(t *testing.T) {
 	b := test.FromWKT(t, "POLYGON((1 1,1 3,3 3,3 1,1 1))")
 
 	got, err := geos.Difference(a, b)
-	test.NoErr(t, err)
+	hard.NoErr(t, err)
 	want := test.FromWKT(t, "POLYGON((0 0,0 2,1 2,1 1,2 1,2 0,0 0))")
 
-	test.ExactEquals(t, got, want, geom.IgnoreOrder)
+	hard.ExactEquals(t, got, want, geom.IgnoreOrder)
 }
 
 func TestSymmetricDifference(t *testing.T) {
@@ -790,10 +791,10 @@ func TestSymmetricDifference(t *testing.T) {
 	b := test.FromWKT(t, "POLYGON((1 1,1 3,3 3,3 1,1 1))")
 
 	got, err := geos.SymmetricDifference(a, b)
-	test.NoErr(t, err)
+	hard.NoErr(t, err)
 	want := test.FromWKT(t, "MULTIPOLYGON(((0 0,0 2,1 2,1 1,2 1,2 0,0 0)),((2 1,3 1,3 3,1 3,1 2,2 2,2 1)))")
 
-	test.ExactEquals(t, got, want, geom.IgnoreOrder)
+	hard.ExactEquals(t, got, want, geom.IgnoreOrder)
 }
 
 func TestMakeValid(t *testing.T) {
@@ -808,13 +809,13 @@ func TestMakeValid(t *testing.T) {
 	} {
 		t.Run(strconv.Itoa(i), func(t *testing.T) {
 			_, err := geom.UnmarshalWKT(tt.input)
-			test.Err(t, err)
+			hard.Err(t, err)
 			in := test.FromWKT(t, tt.input, geom.NoValidate{})
 			gotGeom, err := geos.MakeValid(in)
 			skipIfUnsupported(t, err)
-			test.NoErr(t, err)
+			hard.NoErr(t, err)
 			wantGeom := test.FromWKT(t, tt.wantOutput)
-			test.ExactEquals(t, gotGeom, wantGeom, geom.IgnoreOrder)
+			hard.ExactEquals(t, gotGeom, wantGeom, geom.IgnoreOrder)
 		})
 	}
 }
@@ -831,8 +832,8 @@ func TestUnaryUnion(t *testing.T) {
 	} {
 		t.Run(strconv.Itoa(i), func(t *testing.T) {
 			got, err := geos.UnaryUnion(test.FromWKT(t, tt.input))
-			test.NoErr(t, err)
-			test.ExactEquals(t, got, test.FromWKT(t, tt.wantOutput), geom.IgnoreOrder)
+			hard.NoErr(t, err)
+			hard.ExactEquals(t, got, test.FromWKT(t, tt.wantOutput), geom.IgnoreOrder)
 		})
 	}
 }
@@ -894,11 +895,11 @@ func TestCoverageUnion(t *testing.T) {
 			gotGeom, err := geos.CoverageUnion(in)
 			skipIfUnsupported(t, err)
 			if tc.wantErr {
-				test.Err(t, err)
+				hard.Err(t, err)
 			} else {
-				test.NoErr(t, err)
+				hard.NoErr(t, err)
 				wantGeom := test.FromWKT(t, tc.output)
-				test.ExactEquals(t, gotGeom, wantGeom, geom.IgnoreOrder)
+				hard.ExactEquals(t, gotGeom, wantGeom, geom.IgnoreOrder)
 			}
 		})
 	}
@@ -913,9 +914,9 @@ func TestCoverageSimplifyVW(t *testing.T) {
 	)
 	got, err := geos.CoverageSimplifyVW(input.AsGeometry(), 0.001, false)
 	skipIfUnsupported(t, err)
-	test.NoErr(t, err)
+	hard.NoErr(t, err)
 	want := test.FromWKT(t, test.ReadFile(t, "testdata/coverage_simplify_output.wkt"))
-	test.ExactEquals(t, got, want)
+	hard.ExactEquals(t, got, want)
 }
 
 func TestCoverageIsValid(t *testing.T) {
@@ -966,9 +967,9 @@ func TestCoverageIsValid(t *testing.T) {
 			inputG := test.FromWKT(t, tc.input)
 			valid, badEdges, err := geos.CoverageIsValid(inputG, 0)
 			skipIfUnsupported(t, err)
-			test.NoErr(t, err)
-			test.Eq(t, valid, tc.wantValid)
-			test.ExactEquals(t, badEdges, test.FromWKT(t, tc.wantBadEdges))
+			hard.NoErr(t, err)
+			hard.Eq(t, valid, tc.wantValid)
+			hard.ExactEquals(t, badEdges, test.FromWKT(t, tc.wantBadEdges))
 		})
 	}
 }
@@ -1050,8 +1051,8 @@ func TestClipByRect(t *testing.T) {
 		t.Run(tc.name, func(t *testing.T) {
 			got, err := geos.ClipByRect(test.FromWKT(t, tc.input), tc.rect)
 			skipIfUnsupported(t, err)
-			test.NoErr(t, err)
-			test.ExactEquals(t, got, test.FromWKT(t, tc.want), geom.IgnoreOrder)
+			hard.NoErr(t, err)
+			hard.ExactEquals(t, got, test.FromWKT(t, tc.want), geom.IgnoreOrder)
 		})
 	}
 }

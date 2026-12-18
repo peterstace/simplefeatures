@@ -29,10 +29,16 @@ func UnmarshalWKB(wkb []byte, nv ...NoValidate) (Geometry, error) {
 	return g, nil
 }
 
+// maxGeometryCollectionDepth is the maximum number of nested
+// GeometryCollections permitted when parsing WKB, WKT, or TWKB. Deeper nesting
+// is rejected to avoid unbounded recursion (and stack exhaustion).
+const maxGeometryCollectionDepth = 1000
+
 type wkbParser struct {
-	body []byte
-	bo   byte
-	no   bool
+	body  []byte
+	bo    byte
+	no    bool
+	depth int
 }
 
 func (p *wkbParser) run() (Geometry, error) {
@@ -47,13 +53,25 @@ func (p *wkbParser) run() (Geometry, error) {
 }
 
 func (p *wkbParser) inner() (Geometry, error) {
-	inner := wkbParser{body: p.body}
+	inner := wkbParser{body: p.body, depth: p.depth + 1}
 	g, err := inner.run()
 	if err != nil {
 		return Geometry{}, err
 	}
 	p.body = inner.body
 	return g, nil
+}
+
+// peekGeomType returns the type of the next geometry without consuming any of
+// its input. This allows the type of a multi geometry's member to be checked
+// before the member's body is parsed (which would otherwise recurse).
+func (p *wkbParser) peekGeomType() (GeometryType, error) {
+	peek := wkbParser{body: p.body}
+	if err := peek.parseByteOrder(); err != nil {
+		return 0, err
+	}
+	gtype, _, err := peek.parseGeomAndCoordType()
+	return gtype, err
 }
 
 func (p *wkbParser) parseByteOrder() error {
@@ -308,12 +326,16 @@ func (p *wkbParser) parseMultiPoint(ctype CoordinatesType) (MultiPoint, error) {
 	pts := make([]Point, n)
 
 	for i := uint32(0); i < n; i++ {
-		geom, err := p.inner()
+		gtype, err := p.peekGeomType()
 		if err != nil {
 			return MultiPoint{}, err
 		}
-		if !geom.IsPoint() {
+		if gtype != TypePoint {
 			return MultiPoint{}, wkbSyntaxError{"MultiPoint contains non-Point element"}
+		}
+		geom, err := p.inner()
+		if err != nil {
+			return MultiPoint{}, err
 		}
 		pts[i] = geom.MustAsPoint()
 	}
@@ -336,12 +358,16 @@ func (p *wkbParser) parseMultiLineString(ctype CoordinatesType) (MultiLineString
 	lss := make([]LineString, n)
 
 	for i := uint32(0); i < n; i++ {
-		geom, err := p.inner()
+		gtype, err := p.peekGeomType()
 		if err != nil {
 			return MultiLineString{}, err
 		}
-		if !geom.IsLineString() {
+		if gtype != TypeLineString {
 			return MultiLineString{}, wkbSyntaxError{"MultiLineString contains non-LineString element"}
+		}
+		geom, err := p.inner()
+		if err != nil {
+			return MultiLineString{}, err
 		}
 		lss[i] = geom.MustAsLineString()
 	}
@@ -364,12 +390,16 @@ func (p *wkbParser) parseMultiPolygon(ctype CoordinatesType) (MultiPolygon, erro
 	polys := make([]Polygon, n)
 
 	for i := uint32(0); i < n; i++ {
-		geom, err := p.inner()
+		gtype, err := p.peekGeomType()
 		if err != nil {
 			return MultiPolygon{}, err
 		}
-		if !geom.IsPolygon() {
+		if gtype != TypePolygon {
 			return MultiPolygon{}, wkbSyntaxError{"MultiPolygon contains non-Polygon element"}
+		}
+		geom, err := p.inner()
+		if err != nil {
+			return MultiPolygon{}, err
 		}
 		polys[i] = geom.MustAsPolygon()
 	}
@@ -377,6 +407,9 @@ func (p *wkbParser) parseMultiPolygon(ctype CoordinatesType) (MultiPolygon, erro
 }
 
 func (p *wkbParser) parseGeometryCollection(ctype CoordinatesType) (GeometryCollection, error) {
+	if p.depth >= maxGeometryCollectionDepth {
+		return GeometryCollection{}, wkbSyntaxError{"geometry collection nesting too deep"}
+	}
 	n, err := p.parseUint32()
 	if err != nil {
 		return GeometryCollection{}, err
@@ -389,20 +422,23 @@ func (p *wkbParser) parseGeometryCollection(ctype CoordinatesType) (GeometryColl
 	if uint64(n)*5 > uint64(len(p.body)) {
 		return GeometryCollection{}, wkbSyntaxError{"unexpected EOF"}
 	}
-	geoms := make([]Geometry, n)
-
+	// n isn't used to preallocate geoms. A deeply nested input, where every
+	// header claims many members, could otherwise allocate a large slice at
+	// every level of nesting.
+	var geoms []Geometry
 	for i := uint32(0); i < n; i++ {
-		geoms[i], err = p.inner()
+		g, err := p.inner()
 		if err != nil {
 			return GeometryCollection{}, err
 		}
-		if geoms[i].CoordinatesType() != ctype {
+		if g.CoordinatesType() != ctype {
 			err := mismatchedGeometryCollectionDimsError{
 				ctype,
-				geoms[i].CoordinatesType(),
+				g.CoordinatesType(),
 			}
 			return GeometryCollection{}, err
 		}
+		geoms = append(geoms, g)
 	}
 	return NewGeometryCollection(geoms), nil
 }

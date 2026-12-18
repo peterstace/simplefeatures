@@ -6,6 +6,7 @@ import (
 
 	"github.com/peterstace/simplefeatures/geom"
 	"github.com/peterstace/simplefeatures/internal/test"
+	"github.com/peterstace/simplefeatures/internal/test/hard"
 )
 
 func TestUnmarshalWKTValidGrammar(t *testing.T) {
@@ -156,6 +157,16 @@ func TestUnmarshalWKTSyntaxErrors(t *testing.T) {
 			"MULTIPOINT((1 2),(EMPTY))",
 			"strconv.ParseFloat: parsing \"EMPTY\": invalid syntax",
 		},
+		{
+			"attached dimension suffix in wrong order",
+			"POINTMZ (1 2 3 4)",
+			"unexpected token: 'POINTMZ' (expected geometry tag)",
+		},
+		{
+			"attached dimension suffix plus spaced dimension",
+			"POINTZ Z (1 2 3)",
+			"unexpected token: 'Z' (expected 'EMPTY' or '(')",
+		},
 	} {
 		t.Run(tt.description, func(t *testing.T) {
 			_, err := geom.UnmarshalWKT(tt.wkt)
@@ -176,16 +187,16 @@ func TestUnmarshalWKT(t *testing.T) {
 	t.Run("multi line string containing an empty line string", func(t *testing.T) {
 		g := test.FromWKT(t, "MULTILINESTRING((1 2,3 4),EMPTY,(5 6,7 8))")
 		mls := g.MustAsMultiLineString()
-		test.Eq(t, mls.NumLineStrings(), 3)
-		test.ExactEquals(t,
+		hard.Eq(t, mls.NumLineStrings(), 3)
+		hard.ExactEquals(t,
 			mls.LineStringN(0).AsGeometry(),
 			test.FromWKT(t, "LINESTRING(1 2,3 4)"),
 		)
-		test.ExactEquals(t,
+		hard.ExactEquals(t,
 			mls.LineStringN(1).AsGeometry(),
 			test.FromWKT(t, "LINESTRING EMPTY"),
 		)
-		test.ExactEquals(t,
+		hard.ExactEquals(t,
 			mls.LineStringN(2).AsGeometry(),
 			test.FromWKT(t, "LINESTRING(5 6,7 8)"),
 		)
@@ -193,8 +204,23 @@ func TestUnmarshalWKT(t *testing.T) {
 	t.Run("multipoints with and without parenthesised points", func(t *testing.T) {
 		g1 := test.FromWKT(t, "MULTIPOINT((10 40),(40 30),(20 20),(30 10))")
 		g2 := test.FromWKT(t, "MULTIPOINT(10 40,40 30,20 20,30 10)")
-		test.ExactEquals(t, g1, g2)
+		hard.ExactEquals(t, g1, g2)
 	})
+}
+
+func TestUnmarshalWKTAttachedDimension(t *testing.T) {
+	for _, tc := range []struct{ attached, spaced string }{
+		{"POINTZ (1 2 3)", "POINT Z (1 2 3)"},
+		{"POINTM (1 2 3)", "POINT M (1 2 3)"},
+		{"POINTZM (1 2 3 4)", "POINT ZM (1 2 3 4)"},
+		{"LINESTRINGZ EMPTY", "LINESTRING Z EMPTY"},
+		{"MULTIPOINTM ((1 2 3))", "MULTIPOINT M ((1 2 3))"},
+		{"GEOMETRYCOLLECTIONZ (POINTZ (1 2 3))", "GEOMETRYCOLLECTION Z (POINT Z (1 2 3))"},
+	} {
+		t.Run(tc.attached, func(t *testing.T) {
+			hard.ExactEquals(t, test.FromWKT(t, tc.attached), test.FromWKT(t, tc.spaced))
+		})
+	}
 }
 
 func TestAsTextEmpty(t *testing.T) {
@@ -212,7 +238,7 @@ func TestAsTextEmpty(t *testing.T) {
 	} {
 		t.Run(strconv.Itoa(i), func(t *testing.T) {
 			got := tt.g.AsText()
-			test.Eq(t, got, tt.want)
+			hard.Eq(t, got, tt.want)
 		})
 	}
 }
@@ -245,6 +271,8 @@ func TestInconsistentDimensionTypeInWKT(t *testing.T) {
 		{false, "GEOMETRYCOLLECTION (POINT (1 2), POINT M(2 3 0))"},
 		{false, "GEOMETRYCOLLECTION (POINT (1 2), POINT ZM(2 3 0 0))"},
 
+		{false, "GEOMETRYCOLLECTIONZ (POINTM (1 2 3))"},
+
 		// These forms are accepted by PostGIS, but banned by the OGC spec.
 		// Simplefeatures follows the PostGIS behaviour (since it's a
 		// reasonable extension).
@@ -255,11 +283,11 @@ func TestInconsistentDimensionTypeInWKT(t *testing.T) {
 		t.Run(tc.wkt, func(t *testing.T) {
 			_, err := geom.UnmarshalWKT(tc.wkt)
 			if tc.allow {
-				test.NoErr(t, err)
+				hard.NoErr(t, err)
 				return
 			}
 			want := geom.MismatchedGeometryCollectionDimsError{}
-			test.ErrAs(t, err, &want)
+			hard.ErrAs(t, err, &want)
 		})
 	}
 }

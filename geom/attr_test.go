@@ -7,6 +7,7 @@ import (
 
 	"github.com/peterstace/simplefeatures/geom"
 	"github.com/peterstace/simplefeatures/internal/test"
+	"github.com/peterstace/simplefeatures/internal/test/hard"
 )
 
 func TestIsEmptyDimension(t *testing.T) {
@@ -98,12 +99,12 @@ func TestEnvelope(t *testing.T) {
 			env := g.Envelope()
 
 			gotMin, ok := env.Min().XY()
-			test.True(t, ok)
-			test.Eq(t, gotMin, tt.min)
+			hard.True(t, ok)
+			hard.Eq(t, gotMin, tt.min)
 
 			gotMax, ok := env.Max().XY()
-			test.True(t, ok)
-			test.Eq(t, gotMax, tt.max)
+			hard.True(t, ok)
+			hard.Eq(t, gotMax, tt.max)
 		})
 	}
 }
@@ -128,7 +129,7 @@ func TestNoEnvelope(t *testing.T) {
 		t.Run(wkt, func(t *testing.T) {
 			g := test.FromWKT(t, wkt)
 			got := g.Envelope()
-			test.True(t, got.IsEmpty())
+			hard.True(t, got.IsEmpty())
 		})
 	}
 }
@@ -210,7 +211,7 @@ func TestIsSimple(t *testing.T) {
 
 func TestIsSimpleGeometryCollection(t *testing.T) {
 	_, defined := test.FromWKT(t, "GEOMETRYCOLLECTION(POINT(1 2))").IsSimple()
-	test.Eq(t, defined, false)
+	hard.Eq(t, defined, false)
 }
 
 func TestBoundary(t *testing.T) {
@@ -310,7 +311,7 @@ func TestBoundary(t *testing.T) {
 			t.Logf("WKT: %v", tt.wkt)
 			want := test.FromWKT(t, tt.boundary)
 			got := test.FromWKT(t, tt.wkt).Boundary()
-			test.ExactEquals(t, got, want)
+			hard.ExactEquals(t, got, want)
 		})
 	}
 }
@@ -319,63 +320,63 @@ func TestCoordinatesSequence(t *testing.T) {
 	t.Run("point", func(t *testing.T) {
 		t.Run("populated", func(t *testing.T) {
 			c, ok := test.FromWKT(t, "POINT(1 2)").MustAsPoint().Coordinates()
-			test.Eq(t, ok, true)
-			test.Eq(t, c.XY, geom.XY{1, 2})
+			hard.Eq(t, ok, true)
+			hard.Eq(t, c.XY, geom.XY{1, 2})
 		})
 		t.Run("empty", func(t *testing.T) {
 			_, ok := test.FromWKT(t, "POINT EMPTY").MustAsPoint().Coordinates()
-			test.Eq(t, ok, false)
+			hard.Eq(t, ok, false)
 		})
 	})
 	t.Run("linestring", func(t *testing.T) {
 		seq := test.FromWKT(t, "LINESTRING(0 1,2 3,4 5)").MustAsLineString().Coordinates()
-		test.Eq(t, seq.Length(), 3)
-		test.Eq(t, seq.GetXY(0), geom.XY{0, 1})
-		test.Eq(t, seq.GetXY(1), geom.XY{2, 3})
-		test.Eq(t, seq.GetXY(2), geom.XY{4, 5})
+		hard.Eq(t, seq.Length(), 3)
+		hard.Eq(t, seq.GetXY(0), geom.XY{0, 1})
+		hard.Eq(t, seq.GetXY(1), geom.XY{2, 3})
+		hard.Eq(t, seq.GetXY(2), geom.XY{4, 5})
 	})
 	t.Run("linestring with dupe", func(t *testing.T) {
 		seq := test.FromWKT(t, "LINESTRING(1 5,5 2,5 2,4 9)").MustAsLineString().Coordinates()
-		test.Eq(t, seq.Length(), 4)
-		test.Eq(t, seq.GetXY(0), geom.XY{1, 5})
-		test.Eq(t, seq.GetXY(1), geom.XY{5, 2})
-		test.Eq(t, seq.GetXY(2), geom.XY{5, 2})
-		test.Eq(t, seq.GetXY(3), geom.XY{4, 9})
+		hard.Eq(t, seq.Length(), 4)
+		hard.Eq(t, seq.GetXY(0), geom.XY{1, 5})
+		hard.Eq(t, seq.GetXY(1), geom.XY{5, 2})
+		hard.Eq(t, seq.GetXY(2), geom.XY{5, 2})
+		hard.Eq(t, seq.GetXY(3), geom.XY{4, 9})
 	})
 	t.Run("polygon", func(t *testing.T) {
 		seq := test.FromWKT(t, "POLYGON((0 0,0 10,10 0,0 0),(2 2,2 7,7 2,2 2))").MustAsPolygon().Coordinates()
-		test.Eq(t, len(seq), 2)
-		test.Eq(t, seq[0].Length(), 4)
-		test.Eq(t, seq[0].GetXY(0), geom.XY{0, 0})
-		test.Eq(t, seq[0].GetXY(1), geom.XY{0, 10})
-		test.Eq(t, seq[0].GetXY(2), geom.XY{10, 0})
-		test.Eq(t, seq[0].GetXY(3), geom.XY{0, 0})
-		test.Eq(t, seq[1].Length(), 4)
-		test.Eq(t, seq[1].GetXY(0), geom.XY{2, 2})
-		test.Eq(t, seq[1].GetXY(1), geom.XY{2, 7})
-		test.Eq(t, seq[1].GetXY(2), geom.XY{7, 2})
-		test.Eq(t, seq[1].GetXY(3), geom.XY{2, 2})
+		hard.Eq(t, len(seq), 2)
+		hard.Eq(t, seq[0].Length(), 4)
+		hard.Eq(t, seq[0].GetXY(0), geom.XY{0, 0})
+		hard.Eq(t, seq[0].GetXY(1), geom.XY{0, 10})
+		hard.Eq(t, seq[0].GetXY(2), geom.XY{10, 0})
+		hard.Eq(t, seq[0].GetXY(3), geom.XY{0, 0})
+		hard.Eq(t, seq[1].Length(), 4)
+		hard.Eq(t, seq[1].GetXY(0), geom.XY{2, 2})
+		hard.Eq(t, seq[1].GetXY(1), geom.XY{2, 7})
+		hard.Eq(t, seq[1].GetXY(2), geom.XY{7, 2})
+		hard.Eq(t, seq[1].GetXY(3), geom.XY{2, 2})
 	})
 	t.Run("multipoint", func(t *testing.T) {
 		seq := test.FromWKT(t, "MULTIPOINT(0 1,2 3,EMPTY,4 5)").MustAsMultiPoint().Coordinates()
-		test.Eq(t, seq.Length(), 3)
-		test.Eq(t, seq.GetXY(0), geom.XY{0, 1})
-		test.Eq(t, seq.GetXY(1), geom.XY{2, 3})
-		test.Eq(t, seq.GetXY(2), geom.XY{4, 5})
+		hard.Eq(t, seq.Length(), 3)
+		hard.Eq(t, seq.GetXY(0), geom.XY{0, 1})
+		hard.Eq(t, seq.GetXY(1), geom.XY{2, 3})
+		hard.Eq(t, seq.GetXY(2), geom.XY{4, 5})
 	})
 	t.Run("multilinestring", func(t *testing.T) {
 		seq := test.FromWKT(t, "MULTILINESTRING((0 0,0 10,10 0,0 0),(2 2,2 8,8 2,2 2))").MustAsMultiLineString().Coordinates()
-		test.Eq(t, len(seq), 2)
-		test.Eq(t, seq[0].Length(), 4)
-		test.Eq(t, seq[0].GetXY(0), geom.XY{0, 0})
-		test.Eq(t, seq[0].GetXY(1), geom.XY{0, 10})
-		test.Eq(t, seq[0].GetXY(2), geom.XY{10, 0})
-		test.Eq(t, seq[0].GetXY(3), geom.XY{0, 0})
-		test.Eq(t, seq[1].Length(), 4)
-		test.Eq(t, seq[1].GetXY(0), geom.XY{2, 2})
-		test.Eq(t, seq[1].GetXY(1), geom.XY{2, 8})
-		test.Eq(t, seq[1].GetXY(2), geom.XY{8, 2})
-		test.Eq(t, seq[1].GetXY(3), geom.XY{2, 2})
+		hard.Eq(t, len(seq), 2)
+		hard.Eq(t, seq[0].Length(), 4)
+		hard.Eq(t, seq[0].GetXY(0), geom.XY{0, 0})
+		hard.Eq(t, seq[0].GetXY(1), geom.XY{0, 10})
+		hard.Eq(t, seq[0].GetXY(2), geom.XY{10, 0})
+		hard.Eq(t, seq[0].GetXY(3), geom.XY{0, 0})
+		hard.Eq(t, seq[1].Length(), 4)
+		hard.Eq(t, seq[1].GetXY(0), geom.XY{2, 2})
+		hard.Eq(t, seq[1].GetXY(1), geom.XY{2, 8})
+		hard.Eq(t, seq[1].GetXY(2), geom.XY{8, 2})
+		hard.Eq(t, seq[1].GetXY(3), geom.XY{2, 2})
 	})
 	t.Run("multipolygon", func(t *testing.T) {
 		seq := test.FromWKT(t, `
@@ -390,31 +391,31 @@ func TestCoordinatesSequence(t *testing.T) {
 				)
 			)`,
 		).MustAsMultiPolygon().Coordinates()
-		test.Eq(t, len(seq), 2)
+		hard.Eq(t, len(seq), 2)
 
-		test.Eq(t, len(seq[0]), 2)
-		test.Eq(t, seq[0][0].Length(), 4)
-		test.Eq(t, seq[0][0].GetXY(0), geom.XY{0, 0})
-		test.Eq(t, seq[0][0].GetXY(1), geom.XY{0, 10})
-		test.Eq(t, seq[0][0].GetXY(2), geom.XY{10, 0})
-		test.Eq(t, seq[0][0].GetXY(3), geom.XY{0, 0})
-		test.Eq(t, seq[0][1].Length(), 4)
-		test.Eq(t, seq[0][1].GetXY(0), geom.XY{2, 2})
-		test.Eq(t, seq[0][1].GetXY(1), geom.XY{2, 7})
-		test.Eq(t, seq[0][1].GetXY(2), geom.XY{7, 2})
-		test.Eq(t, seq[0][1].GetXY(3), geom.XY{2, 2})
+		hard.Eq(t, len(seq[0]), 2)
+		hard.Eq(t, seq[0][0].Length(), 4)
+		hard.Eq(t, seq[0][0].GetXY(0), geom.XY{0, 0})
+		hard.Eq(t, seq[0][0].GetXY(1), geom.XY{0, 10})
+		hard.Eq(t, seq[0][0].GetXY(2), geom.XY{10, 0})
+		hard.Eq(t, seq[0][0].GetXY(3), geom.XY{0, 0})
+		hard.Eq(t, seq[0][1].Length(), 4)
+		hard.Eq(t, seq[0][1].GetXY(0), geom.XY{2, 2})
+		hard.Eq(t, seq[0][1].GetXY(1), geom.XY{2, 7})
+		hard.Eq(t, seq[0][1].GetXY(2), geom.XY{7, 2})
+		hard.Eq(t, seq[0][1].GetXY(3), geom.XY{2, 2})
 
-		test.Eq(t, len(seq[1]), 2)
-		test.Eq(t, seq[1][0].Length(), 4)
-		test.Eq(t, seq[1][0].GetXY(0), geom.XY{100, 100})
-		test.Eq(t, seq[1][0].GetXY(1), geom.XY{100, 110})
-		test.Eq(t, seq[1][0].GetXY(2), geom.XY{110, 100})
-		test.Eq(t, seq[1][0].GetXY(3), geom.XY{100, 100})
-		test.Eq(t, seq[1][1].Length(), 4)
-		test.Eq(t, seq[1][1].GetXY(0), geom.XY{102, 102})
-		test.Eq(t, seq[1][1].GetXY(1), geom.XY{102, 107})
-		test.Eq(t, seq[1][1].GetXY(2), geom.XY{107, 102})
-		test.Eq(t, seq[1][1].GetXY(3), geom.XY{102, 102})
+		hard.Eq(t, len(seq[1]), 2)
+		hard.Eq(t, seq[1][0].Length(), 4)
+		hard.Eq(t, seq[1][0].GetXY(0), geom.XY{100, 100})
+		hard.Eq(t, seq[1][0].GetXY(1), geom.XY{100, 110})
+		hard.Eq(t, seq[1][0].GetXY(2), geom.XY{110, 100})
+		hard.Eq(t, seq[1][0].GetXY(3), geom.XY{100, 100})
+		hard.Eq(t, seq[1][1].Length(), 4)
+		hard.Eq(t, seq[1][1].GetXY(0), geom.XY{102, 102})
+		hard.Eq(t, seq[1][1].GetXY(1), geom.XY{102, 107})
+		hard.Eq(t, seq[1][1].GetXY(2), geom.XY{107, 102})
+		hard.Eq(t, seq[1][1].GetXY(3), geom.XY{102, 102})
 	})
 }
 
@@ -457,7 +458,7 @@ func TestTransformXY(t *testing.T) {
 			g := test.FromWKT(t, tt.wktIn)
 			got := g.TransformXY(transform)
 			want := test.FromWKT(t, tt.wktOut)
-			test.ExactEquals(t, got, want)
+			hard.ExactEquals(t, got, want)
 		})
 	}
 }
@@ -542,8 +543,8 @@ func TestTransform(t *testing.T) {
 		t.Run(strconv.Itoa(i), func(t *testing.T) {
 			g := test.FromWKT(t, tt.wktIn)
 			got, err := g.Transform(transform)
-			test.NoErr(t, err)
-			test.ExactEqualsWKT(t, got, tt.wktOut)
+			hard.NoErr(t, err)
+			hard.ExactEqualsWKT(t, got, tt.wktOut)
 		})
 	}
 }
@@ -744,7 +745,7 @@ func TestTransformedAreaInvocationCount(t *testing.T) {
 	}))
 
 	// Each of the 4 points making up the polygon get transformed once each.
-	test.Eq(t, count, 4)
+	hard.Eq(t, count, 4)
 }
 
 func TestCentroid(t *testing.T) {
@@ -964,7 +965,7 @@ func TestReverse(t *testing.T) {
 			t.Log("Input", tt.wkt)
 			want := test.FromWKT(t, tt.boundary)
 			got := test.FromWKT(t, tt.wkt).Reverse()
-			test.ExactEquals(t, got, want)
+			hard.ExactEquals(t, got, want)
 		})
 	}
 }
@@ -1133,7 +1134,7 @@ func TestForceCoordinatesType(t *testing.T) {
 			t.Log("ct", tt.ct)
 			got := test.FromWKT(t, tt.input).ForceCoordinatesType(tt.ct)
 			want := test.FromWKT(t, tt.output)
-			test.ExactEquals(t, got, want)
+			hard.ExactEquals(t, got, want)
 		})
 	}
 }
@@ -1258,12 +1259,12 @@ func TestForceWindingDirection(t *testing.T) {
 			t.Run("ForceCW", func(t *testing.T) {
 				got := test.FromWKT(t, tt.input).ForceCW()
 				want := test.FromWKT(t, tt.forceCW)
-				test.ExactEquals(t, got, want)
+				hard.ExactEquals(t, got, want)
 			})
 			t.Run("ForceCCW", func(t *testing.T) {
 				got := test.FromWKT(t, tt.input).ForceCCW()
 				want := test.FromWKT(t, tt.forceCCW)
-				test.ExactEquals(t, got, want)
+				hard.ExactEquals(t, got, want)
 			})
 		})
 	}
@@ -1674,8 +1675,8 @@ func TestSummary(t *testing.T) {
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			g := test.FromWKT(t, tc.wkt)
-			test.Eq(t, g.Summary(), tc.wantSummary)
-			test.Eq(t, g.String(), tc.wantSummary)
+			hard.Eq(t, g.Summary(), tc.wantSummary)
+			hard.Eq(t, g.String(), tc.wantSummary)
 		})
 	}
 }
@@ -1710,9 +1711,9 @@ func TestPolygonDumpRings(t *testing.T) {
 
 			gotRings := input.DumpRings()
 
-			test.Eq(t, len(gotRings), len(wantRings))
+			hard.Eq(t, len(gotRings), len(wantRings))
 			for j := range wantRings {
-				test.ExactEquals(t,
+				hard.ExactEquals(t,
 					gotRings[j].AsGeometry(),
 					wantRings[j].AsGeometry(),
 				)
@@ -1722,7 +1723,7 @@ func TestPolygonDumpRings(t *testing.T) {
 			// rather than just a copy of its header:
 			otherRings := input.DumpRings()
 			if len(otherRings) > 0 {
-				test.True(t, &gotRings[0] != &otherRings[0])
+				hard.True(t, &gotRings[0] != &otherRings[0])
 			}
 		})
 	}
@@ -1744,7 +1745,7 @@ func TestFlipCoordinates(t *testing.T) {
 			g := test.FromWKT(t, tt.wktIn)
 			got := g.FlipCoordinates()
 			want := test.FromWKT(t, tt.wktOut)
-			test.ExactEquals(t, got, want)
+			hard.ExactEquals(t, got, want)
 		})
 	}
 }

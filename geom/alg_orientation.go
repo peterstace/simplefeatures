@@ -20,7 +20,7 @@ const (
 	//   A---B---C
 	collinear
 
-	// rightTurn indicates that the last point is to the left of the line
+	// leftTurn indicates that the last point is to the left of the line
 	// formed by traversing from the first point to the second point.
 	//
 	//         C

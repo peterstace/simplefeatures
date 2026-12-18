@@ -7,6 +7,7 @@ import (
 
 	"github.com/peterstace/simplefeatures/geom"
 	"github.com/peterstace/simplefeatures/internal/test"
+	"github.com/peterstace/simplefeatures/internal/test/hard"
 )
 
 func TestNullGeometryScan(t *testing.T) {
@@ -40,10 +41,10 @@ func TestNullGeometryScan(t *testing.T) {
 			var ng geom.NullGeometry
 			scn := sql.Scanner(&ng)
 			err := scn.Scan(tc.value)
-			test.NoErr(t, err)
-			test.Eq(t, tc.wantValid, ng.Valid)
+			hard.NoErr(t, err)
+			hard.Eq(t, tc.wantValid, ng.Valid)
 			if tc.wantValid {
-				test.ExactEquals(t, ng.Geometry, test.FromWKT(t, tc.wantWKT))
+				hard.ExactEquals(t, ng.Geometry, test.FromWKT(t, tc.wantWKT))
 			}
 		})
 	}
@@ -69,7 +70,7 @@ func TestNullGeometryValue(t *testing.T) {
 		t.Run(tc.description, func(t *testing.T) {
 			valuer := driver.Valuer(tc.input)
 			got, err := valuer.Value()
-			test.NoErr(t, err)
+			hard.NoErr(t, err)
 			if got == nil {
 				if tc.want != nil {
 					t.Fatalf("got nil but didn't want nil")
@@ -80,7 +81,7 @@ func TestNullGeometryValue(t *testing.T) {
 			if !ok {
 				t.Fatalf("didn't get bytes")
 			}
-			test.DeepEqual(t, gotBytes, tc.want)
+			hard.DeepEqual(t, gotBytes, tc.want)
 		})
 	}
 }

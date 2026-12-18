@@ -34,7 +34,7 @@ func NewMultiPolygon(polys []Polygon) MultiPolygon {
 	for i := range polys {
 		polys[i] = polys[i].ForceCoordinatesType(ctype)
 	}
-	return MultiPolygon{polys, ctype}
+	return MultiPolygon{nilIfEmpty(polys), ctype}
 }
 
 // Validate checks if the MultiPolygon is valid.
@@ -277,12 +277,38 @@ func (m *MultiPolygon) Scan(src any) error {
 	return scanAsType(src, m)
 }
 
-// AsBinary returns the WKB (Well Known Text) representation of the geometry.
-func (m MultiPolygon) AsBinary() []byte {
-	return m.AppendWKB(nil)
+// GobEncode implements the [encoding/gob.GobEncoder] interface by returning the
+// WKB (Well Known Binary) representation of this [MultiPolygon].
+func (m MultiPolygon) GobEncode() ([]byte, error) {
+	return m.AsBinary(), nil
 }
 
-// AppendWKB appends the WKB (Well Known Text) representation of the geometry
+// GobDecode implements the [encoding/gob.GobDecoder] interface by parsing the
+// input as WKB (Well Known Binary). If the WKB doesn't represent a [MultiPolygon]
+// geometry, then an error is returned.
+//
+// [Geometry] constraint validation isn't performed, so a geometry written by
+// GobEncode decodes even if it's invalid.
+func (m *MultiPolygon) GobDecode(wkb []byte) error {
+	return gobDecodeAsType(wkb, m)
+}
+
+// AsBinary returns the WKB (Well Known Binary) representation of the geometry.
+func (m MultiPolygon) AsBinary() []byte {
+	return m.AppendWKB(make([]byte, 0, m.bytesInWKB()))
+}
+
+// bytesInWKB returns the number of bytes in the WKB representation of the
+// geometry.
+func (m MultiPolygon) bytesInWKB() int {
+	n := wkbHeaderBytes + wkbCountBytes
+	for i := 0; i < m.NumPolygons(); i++ {
+		n += m.PolygonN(i).bytesInWKB()
+	}
+	return n
+}
+
+// AppendWKB appends the WKB (Well Known Binary) representation of the geometry
 // to the input slice.
 func (m MultiPolygon) AppendWKB(dst []byte) []byte {
 	marsh := newWKBMarshaler(dst)
@@ -399,7 +425,7 @@ func (m MultiPolygon) Reverse() MultiPolygon {
 	for i := 0; i < len(m.polys); i++ {
 		polys[i] = m.polys[i].Reverse()
 	}
-	return MultiPolygon{polys, m.ctype}
+	return MultiPolygon{nilIfEmpty(polys), m.ctype}
 }
 
 // CoordinatesType returns the [CoordinatesType] used to represent points making
@@ -411,15 +437,11 @@ func (m MultiPolygon) CoordinatesType() CoordinatesType {
 // ForceCoordinatesType returns a new MultiPolygon with a different [CoordinatesType]. If a
 // dimension is added, then new values are populated with 0.
 func (m MultiPolygon) ForceCoordinatesType(newCType CoordinatesType) MultiPolygon {
-	if len(m.polys) == 0 {
-		// Canonicalize empty slice to nil so that reflect.DeepEqual works correctly.
-		return MultiPolygon{nil, newCType}
-	}
 	flat := make([]Polygon, len(m.polys))
 	for i := range m.polys {
 		flat[i] = m.polys[i].ForceCoordinatesType(newCType)
 	}
-	return MultiPolygon{flat, newCType}
+	return MultiPolygon{nilIfEmpty(flat), newCType}
 }
 
 // Force2D returns a copy of the MultiPolygon with Z and M values removed.
@@ -472,7 +494,7 @@ func (m MultiPolygon) forceOrientation(forceCW bool) MultiPolygon {
 	for i, poly := range m.polys {
 		polys[i] = poly.forceOrientation(forceCW)
 	}
-	return MultiPolygon{polys, m.ctype}
+	return MultiPolygon{nilIfEmpty(polys), m.ctype}
 }
 
 // IsCW returns true iff all contained polygons are CW.
@@ -599,7 +621,7 @@ func (m MultiPolygon) Densify(maxDistance float64) MultiPolygon {
 	for i, p := range m.polys {
 		ps[i] = p.Densify(maxDistance)
 	}
-	return MultiPolygon{ps, m.ctype}
+	return MultiPolygon{nilIfEmpty(ps), m.ctype}
 }
 
 // SnapToGrid returns a MultiPolygon of the geometry with all coordinates

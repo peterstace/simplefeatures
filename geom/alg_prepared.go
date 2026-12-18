@@ -1,25 +1,47 @@
 package geom
 
-import "github.com/peterstace/simplefeatures/internal/jts/jtsgen"
+import (
+	"sync"
+
+	"github.com/peterstace/simplefeatures/internal/jts/jtsgen"
+)
 
 // PreparedGeometry is a geometry that has been preprocessed to efficiently
-// enable evaluation of spatial predicates against many other geometries.
+// enable evaluation of spatial predicates and [PreparedGeometry.Relate] against
+// many other geometries.
 //
 // It is created by calling [Prepare] with the geometry to be prepared. The
 // prepared geometry caches spatial indices and other structures so that
-// repeated predicate evaluations (e.g. [PreparedGeometry.Intersects],
-// [PreparedGeometry.Contains]) against different test geometries are fast.
+// repeated evaluations (e.g. [PreparedGeometry.Intersects],
+// [PreparedGeometry.Contains], [PreparedGeometry.Relate]) against different
+// test geometries are fast. The indices are built when they are first needed
+// and reused by later calls, which helps most when the prepared geometry is
+// large.
 //
 // It is safe for concurrent use by multiple goroutines.
 type PreparedGeometry struct {
-	prep jtsgen.GeomPrep_PreparedGeometry
+	geom   Geometry
+	prep   jtsgen.GeomPrep_PreparedGeometry
+	relate *preparedRelate
+}
+
+// preparedRelate is a prepared RelateNG and the mutex that guards it. Unlike
+// the prepared predicates, every evaluation writes to the RelateNG: it numbers
+// the prepared geometry's elements from a counter it keeps, and fills in its
+// point locators as they are needed.
+type preparedRelate struct {
+	mu sync.Mutex
+	ng *jtsgen.OperationRelateng_RelateNG
 }
 
 // Prepare preprocesses a geometry for efficient repeated predicate evaluation.
 func Prepare(g Geometry) (PreparedGeometry, error) {
 	return catch(func() (PreparedGeometry, error) {
+		jtsG := jtsFromGeom(g)
 		return PreparedGeometry{
-			prep: jtsgen.GeomPrep_PreparedGeometryFactory_prepare(jtsFromGeom(g)),
+			geom:   g,
+			prep:   jtsgen.GeomPrep_PreparedGeometryFactory_prepare(jtsG),
+			relate: &preparedRelate{ng: jtsgen.OperationRelateng_RelateNG_prepare_Geometry(jtsG)},
 		}, nil
 	})
 }
@@ -75,4 +97,22 @@ func (p PreparedGeometry) Touches(g Geometry) (bool, error) {
 // Within reports whether the prepared geometry is within g.
 func (p PreparedGeometry) Within(g Geometry) (bool, error) {
 	return p.eval(g, p.prep.Within_Geometry)
+}
+
+// Relate calculates the DE-9IM matrix between the prepared geometry and g. The
+// result is the same as [Relate] with the prepared geometry as its first
+// argument.
+//
+// Concurrent calls on the same prepared geometry run one at a time.
+func (p PreparedGeometry) Relate(g Geometry) (string, error) {
+	if p.geom.IsEmpty() || g.IsEmpty() {
+		return relateWithEmptyInput(p.geom, g), nil
+	}
+	return catch(func() (string, error) {
+		jtsG := jtsFromGeom(g)
+		p.relate.mu.Lock()
+		defer p.relate.mu.Unlock()
+		result := p.relate.ng.Evaluate_Geometry(jtsG).ToString().Go()
+		return result, validateIntersectionMatrix(result)
+	})
 }

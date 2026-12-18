@@ -6,6 +6,7 @@ import (
 
 	"github.com/peterstace/simplefeatures/geom"
 	"github.com/peterstace/simplefeatures/internal/test"
+	"github.com/peterstace/simplefeatures/internal/test/hard"
 )
 
 func TestSQLValueGeometry(t *testing.T) {
@@ -18,7 +19,7 @@ func TestSQLValueGeometry(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	test.ExactEquals(t, g, geom)
+	hard.ExactEquals(t, g, geom)
 }
 
 func TestSQLScanGeometry(t *testing.T) {
@@ -30,7 +31,7 @@ func TestSQLScanGeometry(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		test.ExactEquals(t, g, test.FromWKT(t, wkt))
+		hard.ExactEquals(t, g, test.FromWKT(t, wkt))
 	}
 	t.Run("string", func(t *testing.T) {
 		g = geom.Geometry{}
@@ -59,10 +60,10 @@ func TestSQLValueConcrete(t *testing.T) {
 			t.Log(wkt)
 			in := test.FromWKT(t, wkt)
 			val, err := in.Value()
-			test.NoErr(t, err)
+			hard.NoErr(t, err)
 			out, err := geom.UnmarshalWKB(val.([]byte))
-			test.NoErr(t, err)
-			test.ExactEquals(t, out, in)
+			hard.NoErr(t, err)
+			hard.ExactEquals(t, out, in)
 		})
 	}
 }
@@ -86,8 +87,8 @@ func TestSQLScanConcrete(t *testing.T) {
 		t.Run(strconv.Itoa(i), func(t *testing.T) {
 			wkb := test.FromWKT(t, tc.wkt).AsBinary()
 			err := tc.concrete.Scan(wkb)
-			test.NoErr(t, err)
-			test.Eq(t, tc.concrete.AsText(), tc.wkt)
+			hard.NoErr(t, err)
+			hard.Eq(t, tc.concrete.AsText(), tc.wkt)
 		})
 	}
 }

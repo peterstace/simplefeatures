@@ -2,31 +2,6 @@
 
 ## Unreleased
 
-- **Breaking change:** The minimum required Go version is now 1.19 (previously
-  1.18).
-
-- Improve the performance of WKB and TWKB marshalling by appending encoded
-  values directly to the output buffer using the `encoding/binary` append
-  functions added in Go 1.19. `AsBinary` and `AppendWKB` make fewer heap
-  allocations (previously, each coordinate of a `Point` or `MultiPoint` and each
-  WKB header field caused an allocation), and `MarshalTWKB` is around 20% to 30%
-  faster for geometries with 1,000 or more points.
-
-- Fix a panic in `UnmarshalTWKB` when parsing a TWKB whose element count (point
-  count, ring point count, or ID list length) is far larger than the remaining
-  input. These counts are untrusted varints, so a crafted value would cause an
-  out-of-range `make` and panic (or trigger an excessive allocation). The
-  counts are now validated against the number of remaining bytes before
-  allocating.
-
-- Add `NewEnvelopeXY` constructor, which builds an `Envelope` from variadic x
-  and y coordinates (x1, y1, x2, y2, ..., xn, yn), where `NewEnvelope` takes
-  `XY` values. It follows the same convention as the other `XY` constructors,
-  such as `NewPointXY` and `NewLineStringXY`. The result is the smallest
-  `Envelope` containing all of the coordinates, so no arguments gives the empty
-  envelope and a single pair gives a point envelope. An odd number of arguments
-  panics.
-
 - Switch `Union`, `Intersection`, `Difference`, `SymmetricDifference`,
   `UnaryUnion`, `UnionMany`, `Relate`, `Buffer`, `Prepare` and the
   `PreparedGeometry` methods to a new port of JTS 1.20.0. The predicates built
@@ -51,7 +26,151 @@
 - Fix a data race when goroutines share a `PreparedGeometry`. Its first calls
   fill cached envelopes and index bounds, which were written without
   synchronization. `PreparedGeometry` is now documented as safe for concurrent
-  use.
+  use. Concurrent calls to `Relate` on the same `PreparedGeometry` run one at a
+  time.
+
+## v0.60.0
+
+2026-12-18
+
+__Special thanks to @Beehtrix, @brevitywithorion, @ChrisJr404, @gillesclement1,
+@jay23606, @ktwu1997, @mjonss, @omarelshamy25x, @shounakjoshi88-a11y,
+@sugarzzzcccsss, @wissaaamm, @xkenmon and @youdie006 for contributing to this
+release.__
+
+- **Breaking change:** The minimum required Go version is now 1.19 (previously
+  1.18).
+
+- **Breaking change:** `Sequence.Slice` now panics unless
+  `0 <= i <= j <= Length()`. It used to follow the rules for reslicing a Go
+  slice, so when the `Sequence` had spare capacity it accepted a `j` past its
+  end and returned point locations from outside it. A `Sequence` has spare
+  capacity when it came from an earlier `Slice` call, or from `NewSequence`
+  given a slice with spare capacity.
+
+- **Breaking change:** `MarshalTWKB` now returns an error when the
+  `TWKBPrecisionZ` or `TWKBPrecisionM` option is outside 0 to +7 even if the
+  geometry doesn't have Z or M. It used to check the option only for the
+  dimensions the geometry has, so whether a bad option was rejected depended
+  on the geometry passed in. When either option is not given, it defaults to
+  `precXY`, or to 0 when `precXY` is negative. It used to default to `precXY`
+  even when negative, which is out of range, so marshalling a geometry with Z
+  or M (including an empty one) returned an error.
+
+- Add `PreparedGeometry.Relate`, which calculates the DE-9IM matrix between a
+  prepared geometry and another geometry. It gives the same result as
+  `Relate`, but the prepared geometry's spatial index is built once and reused
+  across calls, which is much faster when one large geometry is related to
+  many others.
+
+- Add `GobEncode` and `GobDecode` to `Geometry` and to each concrete geometry
+  type, so that they can be encoded with `encoding/gob`. The encoding is WKB,
+  the same as `AsBinary` and `UnmarshalWKB`. `GobDecode` doesn't validate the
+  geometry, so a geometry that was encoded decodes even if it is invalid. WKB
+  can't represent a non-empty `Point` whose X or Y is NaN, so such a geometry
+  isn't preserved by a round trip.
+
+- Add `NewEnvelopeXY` constructor, which builds an `Envelope` from variadic x
+  and y coordinates (x1, y1, x2, y2, ..., xn, yn), where `NewEnvelope` takes
+  `XY` values. It follows the same convention as the other `XY` constructors,
+  such as `NewPointXY` and `NewLineStringXY`. The result is the smallest
+  `Envelope` containing all of the coordinates, so no arguments gives the empty
+  envelope and a single pair gives a point envelope. An odd number of arguments
+  panics.
+
+- `UnmarshalWKT` now accepts the non-standard variant where the Z, M or ZM
+  dimension is attached to the geometry tag without a space, such as `POINTZ`,
+  `POINTM` or `LINESTRINGZM`. This matches PostGIS. The spaced form (for
+  example `POINT Z`) is unchanged.
+
+- Improve the performance of `Relate`, the relate-based predicates and
+  `PreparedGeometry`: geometries are now converted to the JTS port directly
+  from their coordinates, rather than marshalled to WKB and parsed back. The
+  results are unchanged.
+
+- Improve the performance of WKB and TWKB marshalling by appending encoded
+  values directly to the output buffer using the `encoding/binary` append
+  functions added in Go 1.19. `AsBinary` and `AppendWKB` make fewer heap
+  allocations (previously, each coordinate of a `Point` or `MultiPoint` and each
+  WKB header field caused an allocation), and `AsBinary` now allocates its
+  output buffer once, at the exact size of the WKB. `MarshalTWKB` is around 20%
+  to 30% faster for geometries with 1,000 or more points.
+
+- Fix quadratic time and memory (in the nesting depth) when building nested
+  `GeometryCollection`s, including when parsing them from WKB, WKT, GeoJSON
+  and TWKB.
+
+- Fix several ways that malformed or malicious input could crash the process,
+  use excessive memory, or decode to the wrong geometry:
+  - `UnmarshalWKB`, `UnmarshalWKT` and `UnmarshalTWKB` recursed until the
+    goroutine stack overflowed (which `recover` cannot catch) when parsing a
+    `GeometryCollection` nested very deeply. They now return an error once
+    collections are nested more than 1,000 levels deep.
+  - `UnmarshalWKB` overflowed the stack when a `MultiPoint`, `MultiLineString`
+    or `MultiPolygon` contained a member of the same type that was itself
+    nested deeply. The member's type is now checked before its body is
+    parsed, so a wrong member type is rejected without recursing. It is
+    reported as such even when the member is truncated, instead of as an
+    unexpected EOF.
+  - `UnmarshalWKB` reserved a slice for a `GeometryCollection`'s members,
+    sized by the member count in the header, which was checked only against
+    the remaining input bytes. Nested headers could each claim nearly all of
+    the remaining input, so a 1 MB input could allocate about 3 GB before
+    returning an error. The slice now grows as members are parsed.
+  - `UnmarshalTWKB` panicked, or allocated far too much, when a point count,
+    ring point count or ID list length was far larger than the remaining
+    input. These counts are now checked against the remaining input before
+    allocating.
+  - `UnmarshalTWKB` decoded a `MultiPoint`, `MultiLineString`, `MultiPolygon`
+    or `GeometryCollection` whose element count is 2^63 or more as an empty
+    geometry instead of returning an error.
+  - `UnmarshalTWKBSize` returned a negative or wrong size without an error
+    when the size varint in a TWKB header was too large to fit in an `int`,
+    and `UnmarshalTWKB` and the other TWKB parsing functions accepted such a
+    header. A size larger than the remaining input is now always an error.
+
+- Fix TWKB losing the Z and M of empty geometries. `MarshalTWKB` didn't write
+  the extended dimensions byte for them, so `UnmarshalTWKB` returned an XY
+  geometry (for example `POINT Z EMPTY` came back as `POINT EMPTY`).
+  Separately, `UnmarshalTWKB` dropped the Z and M of an empty `Polygon`,
+  `MultiPoint`, `MultiLineString`, `MultiPolygon` or `GeometryCollection`,
+  whether written with the empty flag or with a count of zero. In both cases,
+  a `GeometryCollection` with such an empty member lost the Z and M of all its
+  members. The bytes written for an empty geometry with Z or M change, for
+  example `POLYGON Z EMPTY` is now `031801` instead of `0310`.
+
+- Fix bugs in how `MarshalTWKB` writes collections:
+  - The bounding box of a `GeometryCollection` was all zeros, because the
+    coordinates of its members never reached it. A consumer that filters a
+    TWKB stream by bounding box never found a collection.
+  - A `MultiLineString`, `MultiPolygon` or `GeometryCollection` whose members
+    are all empty was written as an empty geometry, so the members were lost.
+    Each `MultiLineString` and `MultiPolygon` member now carries its own point
+    or ring count, and each `GeometryCollection` member its own empty header,
+    which `UnmarshalTWKB` already decodes.
+  - An empty geometry written with a size or bounding box header requested
+    got those headers, even though its metadata header said it didn't have
+    any. As a result, a `GeometryCollection` containing an empty member could
+    not be read back when `TWKBSizeHeader` was used.
+  - An empty `Point` member of a `MultiPoint` was written as `(0 0)`, so
+    `MULTIPOINT(EMPTY,5 5)` came back from `UnmarshalTWKB` as
+    `MULTIPOINT((0 0),(5 5))` and `(0 0)` was included in the bounding box.
+    TWKB cannot represent an empty member of a `MultiPoint`, so empty members
+    are now left out, as PostGIS does. An ID list must still have one ID for
+    each member, and the IDs of the empty members are left out with them.
+
+- Fix `reflect.DeepEqual` reporting an empty geometry as different from the
+  zero value of its type, even though `ExactEquals` reports them as equal.
+  Some methods returned an empty slice where the zero value holds nil:
+  `Reverse` on `LineString`, `Polygon`, `MultiLineString` and `MultiPolygon`;
+  `Densify` on `Polygon`, `MultiLineString` and `MultiPolygon`; `ForceCW` and
+  `ForceCCW` on a `MultiPolygon` or `GeometryCollection` holding an empty
+  `Polygon`; most methods of an empty `GeometryCollection`; and `Reverse` and
+  `Slice` on `Sequence`. Collections holding an empty member were affected in
+  the same way.
+
+- Fix spurious holes in buffers of closed lines when the inward offset is
+  fully eroded.
 
 ## v0.59.0
 

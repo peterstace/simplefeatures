@@ -6,13 +6,13 @@ import (
 	"testing"
 
 	"github.com/peterstace/simplefeatures/geom"
-	"github.com/peterstace/simplefeatures/internal/test"
+	"github.com/peterstace/simplefeatures/internal/test/hard"
 )
 
 func TestSequenceZeroValue(t *testing.T) {
 	var seq geom.Sequence
-	test.Eq(t, seq.Length(), 0)
-	test.Eq(t, seq.CoordinatesType(), geom.DimXY)
+	hard.Eq(t, seq.Length(), 0)
+	hard.Eq(t, seq.CoordinatesType(), geom.DimXY)
 }
 
 func TestSequenceCoordinatesType(t *testing.T) {
@@ -24,7 +24,7 @@ func TestSequenceCoordinatesType(t *testing.T) {
 	} {
 		t.Run(ct.String(), func(t *testing.T) {
 			seq := geom.NewSequence(nil, ct)
-			test.Eq(t, seq.CoordinatesType(), ct)
+			hard.Eq(t, seq.CoordinatesType(), ct)
 		})
 	}
 }
@@ -32,15 +32,15 @@ func TestSequenceCoordinatesType(t *testing.T) {
 func checkSequence(t *testing.T, seq geom.Sequence, coords []geom.Coordinates) {
 	t.Helper()
 	gotLen := seq.Length()
-	test.Eq(t, gotLen, len(coords))
-	test.Panics(t, func() { seq.Get(-1) })
-	test.Panics(t, func() { seq.GetXY(-1) })
+	hard.Eq(t, gotLen, len(coords))
+	hard.Panics(t, func() { seq.Get(-1) })
+	hard.Panics(t, func() { seq.GetXY(-1) })
 	for j, c := range coords {
-		test.Eq(t, c, seq.Get(j))
-		test.Eq(t, c.XY, seq.GetXY(j))
+		hard.Eq(t, c, seq.Get(j))
+		hard.Eq(t, c.XY, seq.GetXY(j))
 	}
-	test.Panics(t, func() { seq.Get(len(coords)) })
-	test.Panics(t, func() { seq.GetXY(len(coords)) })
+	hard.Panics(t, func() { seq.Get(len(coords)) })
+	hard.Panics(t, func() { seq.GetXY(len(coords)) })
 }
 
 func TestSequenceLengthAndGet(t *testing.T) {
@@ -176,7 +176,7 @@ func TestSequenceLengthAndGet(t *testing.T) {
 					}
 					forced := tt.seq.ForceCoordinatesType(ct)
 					checkSequence(t, forced, wantCoords)
-					test.Eq(t, forced.CoordinatesType(), ct)
+					hard.Eq(t, forced.CoordinatesType(), ct)
 				})
 			}
 		})
@@ -200,7 +200,7 @@ func TestSequencEnvelope(t *testing.T) {
 	} {
 		t.Run(strconv.Itoa(i), func(t *testing.T) {
 			seq := geom.NewSequence(tc.floats, tc.ct)
-			test.Eq(t, seq.Envelope(), tc.want)
+			hard.Eq(t, seq.Envelope(), tc.want)
 		})
 	}
 }
@@ -218,6 +218,46 @@ func BenchmarkSequenceEnvelope(b *testing.B) {
 			for i := 0; i < b.N; i++ {
 				seq.Envelope()
 			}
+		})
+	}
+}
+
+func TestSequenceSlice(t *testing.T) {
+	seq := geom.NewSequence([]float64{0, 1, 2, 3, 4, 5}, geom.DimXY)
+	for _, tc := range []struct {
+		i, j int
+		want []float64
+	}{
+		{0, 3, []float64{0, 1, 2, 3, 4, 5}},
+		{0, 1, []float64{0, 1}},
+		{1, 3, []float64{2, 3, 4, 5}},
+		{1, 1, nil},
+		{3, 3, nil},
+	} {
+		tc := tc
+		t.Run(strconv.Itoa(tc.i)+"_"+strconv.Itoa(tc.j), func(t *testing.T) {
+			hard.DeepEqual(t, seq.Slice(tc.i, tc.j), geom.NewSequence(tc.want, geom.DimXY))
+		})
+	}
+}
+
+func TestSequenceSlicePanicsOutOfRange(t *testing.T) {
+	seq := geom.NewSequence([]float64{0, 1, 2, 3}, geom.DimXY)
+	spare := make([]float64, 4, 6)
+	for _, tc := range []struct {
+		name string
+		fn   func()
+	}{
+		{"negative start", func() { seq.Slice(-1, 1) }},
+		{"start after end", func() { seq.Slice(2, 1) }},
+		{"end after length", func() { seq.Slice(0, 3) }},
+		{"extend non-empty sub-sequence", func() { seq.Slice(0, 1).Slice(0, 2) }},
+		{"extend empty sub-sequence", func() { seq.Slice(0, 0).Slice(0, 2) }},
+		{"extend into spare capacity", func() { geom.NewSequence(spare, geom.DimXY).Slice(0, 3) }},
+	} {
+		tc := tc
+		t.Run(tc.name, func(t *testing.T) {
+			hard.Panics(t, tc.fn)
 		})
 	}
 }

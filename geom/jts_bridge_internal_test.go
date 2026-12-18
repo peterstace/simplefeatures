@@ -89,6 +89,52 @@ func bridgeCorpus(t *testing.T) []Geometry {
 			"(?: ?(?:Z|M|ZM))? ?(?:EMPTY|\\([^\"`]*\\)))[\"`]")
 	seen := map[string]bool{}
 	var out []Geometry
+
+	// Every geometry type, with Z and M values that differ from each other,
+	// empty members, a ring that isn't closed and nested collections.
+	for _, wkt := range []string{
+		"POINT(1 2)",
+		"POINT Z(1 2 3)",
+		"POINT M(1 2 4)",
+		"POINT ZM(1 2 3 4)",
+		"POINT EMPTY",
+		"POINT Z EMPTY",
+		"LINESTRING(0 0,1 1,2 0)",
+		"LINESTRING Z(0 0 1,1 1 2)",
+		"LINESTRING M(0 0 1,1 1 2)",
+		"LINESTRING ZM(0 0 1 5,1 1 2 6)",
+		"LINESTRING EMPTY",
+		"LINESTRING(1 1)",
+		"POLYGON((0 0,4 0,4 4,0 4,0 0))",
+		"POLYGON((0 0,10 0,10 10,0 10,0 0),(3 3,7 3,7 7,3 7,3 3))",
+		"POLYGON Z((0 0 1,4 0 2,4 4 3,0 4 4,0 0 1))",
+		"POLYGON ZM((0 0 1 9,4 0 2 8,4 4 3 7,0 4 4 6,0 0 1 9))",
+		"POLYGON((0 0,4 0,4 4,0 4))",
+		"POLYGON EMPTY",
+		"MULTIPOINT((0 0),(1 1))",
+		"MULTIPOINT((0 0),EMPTY)",
+		"MULTIPOINT Z((0 0 1),(1 1 2))",
+		"MULTIPOINT EMPTY",
+		"MULTILINESTRING((0 0,1 0),(0 1,1 1))",
+		"MULTILINESTRING((0 0,1 0),EMPTY)",
+		"MULTILINESTRING M((0 0 1,1 0 2))",
+		"MULTIPOLYGON(((0 0,1 0,1 1,0 1,0 0)),((2 2,3 2,3 3,2 3,2 2),(2.2 2.2,2.8 2.2,2.8 2.8,2.2 2.2)))",
+		"MULTIPOLYGON(((0 0,1 0,1 1,0 1,0 0)),EMPTY)",
+		"MULTIPOLYGON ZM(((0 0 1 2,1 0 1 2,1 1 1 2,0 0 1 2)))",
+		"MULTIPOLYGON EMPTY",
+		"GEOMETRYCOLLECTION(POINT(0 0),LINESTRING(1 1,2 2),POLYGON((3 3,6 3,6 6,3 6,3 3)))",
+		"GEOMETRYCOLLECTION(POINT EMPTY,GEOMETRYCOLLECTION(POINT(1 2),MULTIPOINT((3 4))))",
+		"GEOMETRYCOLLECTION Z(POINT Z(0 0 1),LINESTRING Z(1 1 1,2 2 2))",
+		"GEOMETRYCOLLECTION EMPTY",
+	} {
+		g, err := UnmarshalWKT(wkt, NoValidate{})
+		if err != nil {
+			t.Fatal(err)
+		}
+		seen[wkt] = true
+		out = append(out, g)
+	}
+
 	for _, f := range files {
 		buf, err := os.ReadFile(f)
 		if err != nil {

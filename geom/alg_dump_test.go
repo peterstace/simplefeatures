@@ -6,13 +6,14 @@ import (
 
 	"github.com/peterstace/simplefeatures/geom"
 	"github.com/peterstace/simplefeatures/internal/test"
+	"github.com/peterstace/simplefeatures/internal/test/hard"
 )
 
 func expectDumpEqWKT(tb testing.TB, got []geom.Geometry, wantWKTs []string) {
 	tb.Helper()
-	test.Eq(tb, len(got), len(wantWKTs))
+	hard.Eq(tb, len(got), len(wantWKTs))
 	for i, wkt := range wantWKTs {
-		test.ExactEquals(tb, got[i], test.FromWKT(tb, wkt))
+		hard.ExactEquals(tb, got[i], test.FromWKT(tb, wkt))
 	}
 }
 

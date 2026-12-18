@@ -11,23 +11,28 @@ import (
 
 	"github.com/peterstace/simplefeatures/geom"
 	"github.com/peterstace/simplefeatures/internal/test"
+	"github.com/peterstace/simplefeatures/internal/test/hard"
 )
 
 // TWKBTestCases is outside a single test function to allow multiple
 // test functions to use it, and is exported to potentially allow
 // automated testing from external test frameworks.
 var TWKBTestCases = []struct {
-	description            string
-	twkbHex, wkt, postGIS  string
-	hasZ, hasM             bool
-	precXY, precZ, precM   int
-	hasSize                bool
-	hasBBox                bool
-	listedBBox             [2]string
-	hasIDList              bool
-	listedIDs              []int64
-	closeRings             bool
-	skipDecode, skipEncode bool
+	description           string
+	twkbHex, wkt, postGIS string
+	hasZ, hasM            bool
+	precXY, precZ, precM  int
+	hasSize               bool
+	hasBBox               bool
+	// requestSize and requestBBox pass the corresponding writer option even
+	// though the encoded bytes do not carry that header, because the geometry
+	// is empty and a header would describe data that isn't there.
+	requestSize, requestBBox bool
+	listedBBox               [2]string
+	hasIDList                bool
+	listedIDs                []int64
+	closeRings               bool
+	skipDecode, skipEncode   bool
 }{
 	// Several test cases adapted from https://github.com/TWKB/twkb.js/blob/master/test/twkb.spec.js
 	{
@@ -154,9 +159,20 @@ var TWKBTestCases = []struct {
 		wkt:         "POLYGON EMPTY",
 	},
 	{
+		description: "polygon z lacking data",
+		twkbHex:     "031801",
+		wkt:         "POLYGON Z EMPTY",
+	},
+	{
 		description: "polygon no rings",
 		twkbHex:     "030000",
 		wkt:         "POLYGON EMPTY",
+		skipEncode:  true,
+	},
+	{
+		description: "polygon z no rings",
+		twkbHex:     "03080100",
+		wkt:         "POLYGON Z EMPTY",
 		skipEncode:  true,
 	},
 	{
@@ -193,9 +209,20 @@ var TWKBTestCases = []struct {
 		wkt:         "MULTIPOINT EMPTY",
 	},
 	{
+		description: "multipoint m lacking data",
+		twkbHex:     "041802",
+		wkt:         "MULTIPOINT M EMPTY",
+	},
+	{
 		description: "multipoint no contents",
 		twkbHex:     "040000",
 		wkt:         "MULTIPOINT EMPTY",
+		skipEncode:  true,
+	},
+	{
+		description: "multipoint z no contents",
+		twkbHex:     "04080100",
+		wkt:         "MULTIPOINT Z EMPTY",
 		skipEncode:  true,
 	},
 	{
@@ -264,9 +291,20 @@ var TWKBTestCases = []struct {
 		wkt:         "MULTILINESTRING EMPTY",
 	},
 	{
+		description: "multilinestring zm lacking data",
+		twkbHex:     "051803",
+		wkt:         "MULTILINESTRING ZM EMPTY",
+	},
+	{
 		description: "multilinestring no contents",
 		twkbHex:     "050000",
 		wkt:         "MULTILINESTRING EMPTY",
+		skipEncode:  true,
+	},
+	{
+		description: "multilinestring z no contents",
+		twkbHex:     "05080100",
+		wkt:         "MULTILINESTRING Z EMPTY",
 		skipEncode:  true,
 	},
 	{
@@ -275,9 +313,61 @@ var TWKBTestCases = []struct {
 		wkt:         "MULTILINESTRING((0 0,1 1),(2 2,3 3,4 4))",
 	},
 	{
+		description: "multilinestring with line string lacking data",
+		twkbHex:     "05000100",
+		wkt:         "MULTILINESTRING(EMPTY)",
+	},
+	{
+		description: "multilinestring with two line strings lacking data",
+		twkbHex:     "0500020000",
+		wkt:         "MULTILINESTRING(EMPTY,EMPTY)",
+	},
+	{
+		description: "multilinestring z with line string lacking data",
+		twkbHex:     "0508010100",
+		wkt:         "MULTILINESTRING Z (EMPTY)",
+		hasZ:        true,
+	},
+	{
+		description: "multilinestring with empty and nonempty line strings",
+		twkbHex:     "050002000202040404",
+		wkt:         "MULTILINESTRING(EMPTY,(1 2,3 4))",
+	},
+	{
+		description: "multilinestring with line string lacking data and bbox",
+		twkbHex:     "05000100",
+		wkt:         "MULTILINESTRING(EMPTY)",
+		requestBBox: true,
+	},
+	{
+		description: "multilinestring with line string lacking data and size",
+		twkbHex:     "0502020100",
+		wkt:         "MULTILINESTRING(EMPTY)",
+		hasSize:     true,
+	},
+	{
+		description: "multilinestring z with line string lacking data and bbox",
+		twkbHex:     "0508010100",
+		wkt:         "MULTILINESTRING Z (EMPTY)",
+		hasZ:        true,
+		requestBBox: true,
+	},
+	{
+		description: "multilinestring with empty and nonempty line strings and bbox",
+		twkbHex:     "05010208020802000202020808",
+		wkt:         "MULTILINESTRING(EMPTY,(1 1,5 5))",
+		hasBBox:     true,
+		listedBBox:  [2]string{"POINT(1 1)", "POINT(5 5)"},
+	},
+	{
 		description: "multipolygon lacking data",
 		twkbHex:     "0610",
 		wkt:         "MULTIPOLYGON EMPTY",
+	},
+	{
+		description: "multipolygon z lacking data",
+		twkbHex:     "061801",
+		wkt:         "MULTIPOLYGON Z EMPTY",
 	},
 	{
 		description: "multipolygon no contents",
@@ -286,21 +376,36 @@ var TWKBTestCases = []struct {
 		skipEncode:  true,
 	},
 	{
+		description: "multipolygon z no contents",
+		twkbHex:     "06080100",
+		wkt:         "MULTIPOLYGON Z EMPTY",
+		skipEncode:  true,
+	},
+	{
 		description: "multipolygon with polygon lacking data",
 		twkbHex:     "06000100",
 		wkt:         "MULTIPOLYGON(EMPTY)",
-		skipEncode:  true,
 	},
 	{
 		description: "multipolygon with two polygons lacking data",
 		twkbHex:     "0600020000",
 		wkt:         "MULTIPOLYGON(EMPTY,EMPTY)",
-		skipEncode:  true,
+	},
+	{
+		description: "multipolygon with polygon lacking data and bbox",
+		twkbHex:     "06000100",
+		wkt:         "MULTIPOLYGON(EMPTY)",
+		requestBBox: true,
 	},
 	{
 		description: "multipolygon unclosed rings with various contents",
 		twkbHex:     "0600020001040000060000060500",
 		wkt:         "MULTIPOLYGON(EMPTY,((0 0,3 0,3 3,0 3,0 0)))",
+	},
+	{
+		description: "multipolygon z unclosed rings with various contents",
+		twkbHex:     "06080102000104000002060000000600050000",
+		wkt:         "MULTIPOLYGON Z (EMPTY,((0 0 1,3 0 1,3 3 1,0 3 1,0 0 1)))",
 	},
 	{
 		description: "multipolygon unclosed rings",
@@ -319,15 +424,102 @@ var TWKBTestCases = []struct {
 		wkt:         "GEOMETRYCOLLECTION EMPTY",
 	},
 	{
+		description: "geometry collection z lacking data",
+		twkbHex:     "071801",
+		wkt:         "GEOMETRYCOLLECTION Z EMPTY",
+	},
+	{
+		description: "geometry collection z with polygon z lacking data",
+		twkbHex:     "07080102031801010801020406",
+		wkt:         "GEOMETRYCOLLECTION Z (POLYGON Z EMPTY,POINT Z (1 2 3))",
+	},
+	{
 		description: "geometry collection no contents",
 		twkbHex:     "070000",
 		wkt:         "GEOMETRYCOLLECTION EMPTY",
 		skipEncode:  true,
 	},
 	{
+		description: "geometry collection z no contents",
+		twkbHex:     "07080100",
+		wkt:         "GEOMETRYCOLLECTION Z EMPTY",
+		skipEncode:  true,
+	},
+	{
+		description: "geometry collection z with multipoint z no contents",
+		twkbHex:     "0708010204080100010801020406",
+		wkt:         "GEOMETRYCOLLECTION Z (MULTIPOINT Z EMPTY,POINT Z (1 2 3))",
+		skipEncode:  true,
+	},
+	{
+		description: "geometry collection without extended dimensions holding a point z",
+		twkbHex:     "070001010801020406",
+		wkt:         "GEOMETRYCOLLECTION Z (POINT Z (1 2 3))",
+		skipEncode:  true,
+	},
+	{
 		description: "geometry collection with point and empty",
 		twkbHex:     "070002010000020310",
 		wkt:         "GEOMETRYCOLLECTION(POINT(0 1),POLYGON EMPTY)",
+	},
+	{
+		description: "geometry collection with point lacking data",
+		twkbHex:     "0700010110",
+		wkt:         "GEOMETRYCOLLECTION(POINT EMPTY)",
+	},
+	{
+		description: "geometry collection with polygon lacking data",
+		twkbHex:     "0700010310",
+		wkt:         "GEOMETRYCOLLECTION(POLYGON EMPTY)",
+	},
+	{
+		description: "geometry collection with point and line string lacking data",
+		twkbHex:     "07000201100210",
+		wkt:         "GEOMETRYCOLLECTION(POINT EMPTY,LINESTRING EMPTY)",
+	},
+	{
+		description: "geometry collection with point lacking data and bbox",
+		twkbHex:     "0700010110",
+		wkt:         "GEOMETRYCOLLECTION(POINT EMPTY)",
+		requestBBox: true,
+	},
+	{
+		description: "geometry collection with two points lacking data and size",
+		twkbHex:     "0702050201100110",
+		wkt:         "GEOMETRYCOLLECTION(POINT EMPTY,POINT EMPTY)",
+		hasSize:     true,
+	},
+	{
+		description: "geometry collection with empty and nonempty points and size",
+		twkbHex:     "0702080201100102020204",
+		wkt:         "GEOMETRYCOLLECTION(POINT EMPTY,POINT(1 2))",
+		hasSize:     true,
+	},
+	{
+		description: "geometry collection with empty and nonempty points and bbox",
+		twkbHex:     "07010200040002011001000204",
+		wkt:         "GEOMETRYCOLLECTION(POINT EMPTY,POINT(1 2))",
+		hasBBox:     true,
+		listedBBox:  [2]string{"POINT(1 2)", "POINT(1 2)"},
+	},
+	{
+		description: "nested geometry collection with point lacking data and size",
+		twkbHex:     "07020701070203010110",
+		wkt:         "GEOMETRYCOLLECTION(GEOMETRYCOLLECTION(POINT EMPTY))",
+		hasSize:     true,
+	},
+	{
+		description: "point lacking data with bbox and size requested",
+		twkbHex:     "0110",
+		wkt:         "POINT EMPTY",
+		requestBBox: true,
+		requestSize: true,
+	},
+	{
+		description: "multipoint lacking data with bbox requested",
+		twkbHex:     "0410",
+		wkt:         "MULTIPOINT EMPTY",
+		requestBBox: true,
 	},
 	{
 		description: "geometry collection",
@@ -342,13 +534,34 @@ var TWKBTestCases = []struct {
 		hasIDList:   true,
 		listedIDs:   []int64{0, 1},
 	},
+	{
+		description: "geometry collection with bbox",
+		twkbHex:     "0701010003000101000103",
+		wkt:         "GEOMETRYCOLLECTION(POINT(-1 -2))",
+		hasBBox:     true,
+		listedBBox:  [2]string{"POINT(-1 -2)", "POINT(-1 -2)"},
+	},
+	{
+		description: "geometry collection with bbox widened on both sides by a later child",
+		twkbHex:     "0701001400140201000a0a02000200001414",
+		wkt:         "GEOMETRYCOLLECTION(POINT(5 5),LINESTRING(0 0,10 10))",
+		hasBBox:     true,
+		listedBBox:  [2]string{"POINT(0 0)", "POINT(10 10)"},
+	},
+	{
+		description: "nested geometry collection with bbox",
+		twkbHex:     "07010004000402010002020700020100000001000404",
+		wkt:         "GEOMETRYCOLLECTION(POINT(1 1),GEOMETRYCOLLECTION(POINT(0 0),POINT(2 2)))",
+		hasBBox:     true,
+		listedBBox:  [2]string{"POINT(0 0)", "POINT(2 2)"},
+	},
 }
 
 func TestTWKBUnmarshalMarshalValid(t *testing.T) {
 	for _, tc := range TWKBTestCases {
 		t.Run(tc.description, func(t *testing.T) {
 			twkb, err := hex.DecodeString(tc.twkbHex)
-			test.NoErr(t, err)
+			hard.NoErr(t, err)
 			t.Logf("TWKB (hex): %v", tc.twkbHex)
 
 			t.Run("decode", func(t *testing.T) {
@@ -358,19 +571,19 @@ func TestTWKBUnmarshalMarshalValid(t *testing.T) {
 
 				t.Run("geometry", func(t *testing.T) {
 					g, err := geom.UnmarshalTWKB(twkb)
-					test.NoErr(t, err)
-					test.ExactEqualsWKT(t, g, tc.wkt)
+					hard.NoErr(t, err)
+					hard.ExactEqualsWKT(t, g, tc.wkt)
 				})
 
 				t.Run("envelope", func(t *testing.T) {
 					gotExtEnv, ok, err := geom.UnmarshalTWKBEnvelope(twkb)
-					test.NoErr(t, err)
-					test.Eq(t, ok, tc.hasBBox)
+					hard.NoErr(t, err)
+					hard.Eq(t, ok, tc.hasBBox)
 					if ok {
 						wantC1, ok := test.FromWKT(t, tc.listedBBox[0]).MustAsPoint().Coordinates()
-						test.True(t, ok)
+						hard.True(t, ok)
 						wantC2, ok := test.FromWKT(t, tc.listedBBox[1]).MustAsPoint().Coordinates()
-						test.True(t, ok)
+						hard.True(t, ok)
 
 						wantC1.X, wantC2.X = minMax(wantC1.X, wantC2.X)
 						wantC1.Y, wantC2.Y = minMax(wantC1.Y, wantC2.Y)
@@ -378,34 +591,34 @@ func TestTWKBUnmarshalMarshalValid(t *testing.T) {
 						wantC1.M, wantC2.M = minMax(wantC1.M, wantC2.M)
 
 						gotXY1, gotXY2, ok := gotExtEnv.XYEnvelope.MinMaxXYs()
-						test.True(t, ok)
+						hard.True(t, ok)
 
 						ct := wantC1.Type
-						test.Eq(t, ct, wantC2.Type)
+						hard.Eq(t, ct, wantC2.Type)
 						minZ, maxZ, hasZ := gotExtEnv.ZRange.MinMax()
 						minM, maxM, hasM := gotExtEnv.MRange.MinMax()
-						test.Eq(t, hasZ, ct.Is3D())
-						test.Eq(t, hasM, ct.IsMeasured())
+						hard.Eq(t, hasZ, ct.Is3D())
+						hard.Eq(t, hasM, ct.IsMeasured())
 
-						test.Eq(t, gotXY1, wantC1.XY)
-						test.Eq(t, gotXY2, wantC2.XY)
+						hard.Eq(t, gotXY1, wantC1.XY)
+						hard.Eq(t, gotXY2, wantC2.XY)
 
 						if ct.Is3D() {
-							test.Eq(t, minZ, wantC1.Z)
-							test.Eq(t, maxZ, wantC2.Z)
+							hard.Eq(t, minZ, wantC1.Z)
+							hard.Eq(t, maxZ, wantC2.Z)
 						}
 						if ct.IsMeasured() {
-							test.Eq(t, minM, wantC1.M)
-							test.Eq(t, maxM, wantC2.M)
+							hard.Eq(t, minM, wantC1.M)
+							hard.Eq(t, maxM, wantC2.M)
 						}
 					}
 				})
 
 				t.Run("id list", func(t *testing.T) {
 					got, has, err := geom.UnmarshalTWKBIDList(twkb)
-					test.NoErr(t, err)
-					test.Eq(t, has, tc.hasIDList)
-					test.DeepEqual(t, got, tc.listedIDs)
+					hard.NoErr(t, err)
+					hard.Eq(t, has, tc.hasIDList)
+					hard.DeepEqual(t, got, tc.listedIDs)
 				})
 
 				t.Run("size", func(t *testing.T) {
@@ -414,10 +627,10 @@ func TestTWKBUnmarshalMarshalValid(t *testing.T) {
 							buf := make([]byte, len(twkb)+extra)
 							copy(buf, twkb)
 							got, ok, err := geom.UnmarshalTWKBSize(buf)
-							test.NoErr(t, err)
-							test.Eq(t, ok, tc.hasSize)
+							hard.NoErr(t, err)
+							hard.Eq(t, ok, tc.hasSize)
 							if tc.hasSize {
-								test.Eq(t, got, len(twkb))
+								hard.Eq(t, got, len(twkb))
 							}
 						})
 					}
@@ -438,10 +651,10 @@ func TestTWKBUnmarshalMarshalValid(t *testing.T) {
 				if tc.hasM {
 					opts = append(opts, geom.TWKBPrecisionM(tc.precM))
 				}
-				if tc.hasSize {
+				if tc.hasSize || tc.requestSize {
 					opts = append(opts, geom.TWKBSizeHeader())
 				}
-				if tc.hasBBox {
+				if tc.hasBBox || tc.requestBBox {
 					opts = append(opts, geom.TWKBBoundingBoxHeader())
 				}
 				if tc.closeRings {
@@ -501,7 +714,7 @@ func TestWriteTWKBSQLFile(t *testing.T) {
 	}
 
 	err := os.WriteFile("../twkb_sql.txt", []byte(sql), 0o600)
-	test.NoErr(t, err)
+	hard.NoErr(t, err)
 }
 
 func TestZigZagInt(t *testing.T) {
@@ -538,15 +751,229 @@ func TestZigZagInt(t *testing.T) {
 	}
 }
 
+func TestMarshalTWKBDefaultZMPrecision(t *testing.T) {
+	for _, tc := range []struct {
+		description string
+		wkt         string
+		precXY      int
+		opts        []geom.TWKBWriterOption
+		wantHex     string
+		wantErr     bool
+	}{
+		{
+			description: "point z with negative prec xy",
+			wkt:         "POINT Z (10 20 3)",
+			precXY:      -1,
+			wantHex:     "110801020406",
+		},
+		{
+			description: "point z with negative prec xy and explicit prec z",
+			wkt:         "POINT Z (10 20 3)",
+			precXY:      -1,
+			opts:        []geom.TWKBWriterOption{geom.TWKBPrecisionZ(2)},
+			wantHex:     "1108090204d804",
+		},
+		{
+			description: "point m with negative prec xy",
+			wkt:         "POINT M (10 20 3)",
+			precXY:      -1,
+			wantHex:     "110802020406",
+		},
+		{
+			description: "point zm with negative prec xy",
+			wkt:         "POINT ZM (10 20 3 4)",
+			precXY:      -8,
+			wantHex:     "f1080300000608",
+		},
+		{
+			description: "point z with prec xy 2 defaults prec z to 2",
+			wkt:         "POINT Z (1 2 3)",
+			precXY:      2,
+			wantHex:     "410809c8019003d804",
+		},
+		{
+			description: "linestring z empty with negative prec xy",
+			wkt:         "LINESTRING Z EMPTY",
+			precXY:      -1,
+			wantHex:     "121801",
+		},
+		{
+			description: "explicit negative prec z is still rejected",
+			wkt:         "POINT Z (10 20 3)",
+			precXY:      -1,
+			opts:        []geom.TWKBWriterOption{geom.TWKBPrecisionZ(-1)},
+			wantErr:     true,
+		},
+		{
+			description: "explicit negative prec m is still rejected",
+			wkt:         "POINT M (10 20 3)",
+			precXY:      -1,
+			opts:        []geom.TWKBWriterOption{geom.TWKBPrecisionM(-1)},
+			wantErr:     true,
+		},
+		{
+			description: "out of range prec z is rejected for a geometry without z",
+			wkt:         "POINT (1 2)",
+			precXY:      0,
+			opts:        []geom.TWKBWriterOption{geom.TWKBPrecisionZ(99)},
+			wantErr:     true,
+		},
+		{
+			description: "out of range prec m is rejected for a geometry without m",
+			wkt:         "POINT Z (1 2 3)",
+			precXY:      0,
+			opts:        []geom.TWKBWriterOption{geom.TWKBPrecisionM(-1)},
+			wantErr:     true,
+		},
+		{
+			description: "out of range prec z is rejected for an empty geometry without z",
+			wkt:         "LINESTRING EMPTY",
+			precXY:      0,
+			opts:        []geom.TWKBWriterOption{geom.TWKBPrecisionZ(8)},
+			wantErr:     true,
+		},
+		{
+			description: "in range prec z and m are left out for a geometry without z or m",
+			wkt:         "POINT (1 2)",
+			precXY:      0,
+			opts:        []geom.TWKBWriterOption{geom.TWKBPrecisionZ(7), geom.TWKBPrecisionM(7)},
+			wantHex:     "01000204",
+		},
+	} {
+		t.Run(tc.description, func(t *testing.T) {
+			g := test.FromWKT(t, tc.wkt)
+			got, err := geom.MarshalTWKB(g, tc.precXY, tc.opts...)
+			if tc.wantErr {
+				hard.Err(t, err)
+				return
+			}
+			hard.NoErr(t, err)
+			hard.Eq(t, hex.EncodeToString(got), tc.wantHex)
+		})
+	}
+}
+
+func TestMarshalTWKBEmptyKeepsZM(t *testing.T) {
+	for _, tc := range []struct {
+		wkt     string
+		wantHex string
+	}{
+		{"POINT Z EMPTY", "0118" + "01"},
+		{"POINT M EMPTY", "0118" + "02"},
+		{"POINT ZM EMPTY", "0118" + "03"},
+		{"LINESTRING Z EMPTY", "0218" + "01"},
+		{"POLYGON Z EMPTY", "0318" + "01"},
+		{"MULTIPOINT M EMPTY", "0418" + "02"},
+		{"MULTILINESTRING ZM EMPTY", "0518" + "03"},
+		{"MULTIPOLYGON Z EMPTY", "0618" + "01"},
+		{"GEOMETRYCOLLECTION Z EMPTY", "0718" + "01"},
+		{"GEOMETRYCOLLECTION Z (POLYGON Z EMPTY,POINT Z (1 2 3))", "07080102031801010801020406"},
+		{"GEOMETRYCOLLECTION M (POINT M EMPTY,POINT M (1 2 3))", "07080202011802010802020406"},
+	} {
+		t.Run(tc.wkt, func(t *testing.T) {
+			g := test.FromWKT(t, tc.wkt)
+			got, err := geom.MarshalTWKB(g, 0)
+			hard.NoErr(t, err)
+			hard.Eq(t, hex.EncodeToString(got), tc.wantHex)
+
+			back, err := geom.UnmarshalTWKB(got)
+			hard.NoErr(t, err)
+			hard.ExactEqualsWKT(t, back, tc.wkt)
+		})
+	}
+}
+
+// TestMarshalTWKBMultiPointEmptyMembers checks that the empty Point members of
+// a MultiPoint are left out of the output. TWKB writes MultiPoint members as
+// bare coordinates, so it has no way to mark one as empty. An ID list still
+// takes one ID per member, and the IDs of the empty members are left out with
+// them.
+func TestMarshalTWKBMultiPointEmptyMembers(t *testing.T) {
+	for _, tc := range []struct {
+		description string
+		wkt         string
+		opts        []geom.TWKBWriterOption
+		wantHex     string
+		wantWKT     string
+		wantIDs     []int64
+	}{
+		{
+			description: "empty first member",
+			wkt:         "MULTIPOINT(EMPTY,5 5)",
+			wantHex:     "040001" + "0a0a",
+			wantWKT:     "MULTIPOINT(5 5)",
+		},
+		{
+			description: "empty middle member",
+			wkt:         "MULTIPOINT(1 1,EMPTY,3 3)",
+			wantHex:     "040002" + "0202" + "0404",
+			wantWKT:     "MULTIPOINT(1 1,3 3)",
+		},
+		{
+			description: "empty member with Z",
+			wkt:         "MULTIPOINT Z (EMPTY,1 2 3)",
+			wantHex:     "04080101" + "020406",
+			wantWKT:     "MULTIPOINT Z (1 2 3)",
+		},
+		{
+			description: "empty member with bbox",
+			wkt:         "MULTIPOINT(EMPTY,5 5)",
+			opts:        []geom.TWKBWriterOption{geom.TWKBBoundingBoxHeader()},
+			wantHex:     "0401" + "0a000a00" + "01" + "0a0a",
+			wantWKT:     "MULTIPOINT(5 5)",
+		},
+		{
+			description: "empty member with size",
+			wkt:         "MULTIPOINT(EMPTY,5 5)",
+			opts:        []geom.TWKBWriterOption{geom.TWKBSizeHeader()},
+			wantHex:     "0402" + "03" + "01" + "0a0a",
+			wantWKT:     "MULTIPOINT(5 5)",
+		},
+		{
+			description: "empty member with ids",
+			wkt:         "MULTIPOINT(EMPTY,5 5)",
+			opts:        []geom.TWKBWriterOption{geom.TWKBIDList([]int64{7, 8})},
+			wantHex:     "0404" + "01" + "10" + "0a0a",
+			wantWKT:     "MULTIPOINT(5 5)",
+			wantIDs:     []int64{8},
+		},
+		{
+			description: "empty member in collection with bbox",
+			wkt:         "GEOMETRYCOLLECTION(MULTIPOINT(EMPTY,5 5))",
+			opts:        []geom.TWKBWriterOption{geom.TWKBBoundingBoxHeader()},
+			wantHex:     "0701" + "0a000a00" + "01" + "040001" + "0a0a",
+			wantWKT:     "GEOMETRYCOLLECTION(MULTIPOINT(5 5))",
+		},
+	} {
+		t.Run(tc.description, func(t *testing.T) {
+			g := test.FromWKT(t, tc.wkt)
+			got, err := geom.MarshalTWKB(g, 0, tc.opts...)
+			hard.NoErr(t, err)
+			hard.Eq(t, hex.EncodeToString(got), tc.wantHex)
+
+			back, err := geom.UnmarshalTWKB(got)
+			hard.NoErr(t, err)
+			hard.ExactEqualsWKT(t, back, tc.wantWKT)
+
+			ids, _, err := geom.UnmarshalTWKBIDList(got)
+			hard.NoErr(t, err)
+			hard.DeepEqual(t, ids, tc.wantIDs)
+		})
+	}
+
+	t.Run("id list must have one id per member", func(t *testing.T) {
+		g := test.FromWKT(t, "MULTIPOINT(EMPTY,5 5)")
+		_, err := geom.MarshalTWKB(g, 0, geom.TWKBIDList([]int64{8}))
+		hard.Err(t, err)
+	})
+}
+
 func minMax(a, b float64) (float64, float64) {
 	return math.Min(a, b), math.Max(a, b)
 }
 
 // TestUnmarshalTWKBHugeCount checks that TWKBs specifying an element count that
-// is wildly larger than the remaining buffer are rejected with an error rather
-// than causing a panic (or an attempt at an enormous allocation). The counts are
-// attacker-controlled varints used to size allocations, so a value such as
-// 2^64-1 must be rejected before it reaches make().
+// is wildly larger than the remaining buffer are rejected with an error.
 func TestUnmarshalTWKBHugeCount(t *testing.T) {
 	// A uvarint encoding of 2^64-1 (ten bytes).
 	maxUvarint := []byte{0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0x01}
@@ -570,10 +997,34 @@ func TestUnmarshalTWKBHugeCount(t *testing.T) {
 			description: "multipoint id list count",
 			twkb:        append([]byte{0x04, 0x04}, maxUvarint...),
 		},
+		{
+			// A count of 2^64-1 in each collection type must return an error
+			// because there aren't enough bytes remaining.
+			description: "multipoint count",
+			twkb:        append([]byte{0x04, 0x00}, maxUvarint...),
+		},
+		{
+			description: "multilinestring count",
+			twkb:        append([]byte{0x05, 0x00}, maxUvarint...),
+		},
+		{
+			description: "multipolygon count",
+			twkb:        append([]byte{0x06, 0x00}, maxUvarint...),
+		},
+		{
+			description: "geometrycollection count",
+			twkb:        append([]byte{0x07, 0x00}, maxUvarint...),
+		},
+		{
+			// A valid POINT(1 2) follows the count and must not be read as if
+			// the collection were empty.
+			description: "geometrycollection count with a point after it",
+			twkb:        append(append([]byte{0x07, 0x00}, maxUvarint...), 0x01, 0x00, 0x02, 0x04),
+		},
 	} {
 		t.Run(tc.description, func(t *testing.T) {
 			_, err := geom.UnmarshalTWKB(tc.twkb)
-			test.Err(t, err)
+			hard.Err(t, err)
 		})
 	}
 
@@ -581,6 +1032,49 @@ func TestUnmarshalTWKBHugeCount(t *testing.T) {
 		// MultiPoint, precision 0, ID list flag set, huge ID/point count.
 		twkb := append([]byte{0x04, 0x04}, maxUvarint...)
 		_, _, err := geom.UnmarshalTWKBIDList(twkb)
-		test.Err(t, err)
+		hard.Err(t, err)
+	})
+}
+
+// TestUnmarshalTWKBHugeSize checks that a size varint larger than the
+// remaining input is rejected, even when it is too large to fit in an int.
+// Each input is POINT(1 2) with only the size flag set in the metadata header.
+func TestUnmarshalTWKBHugeSize(t *testing.T) {
+	for _, tc := range []struct {
+		description string
+		hex         string
+	}{
+		{"size 2^64-1", "0102ffffffffffffffffff010204"},
+		{"size 2^64-100", "01029cffffffffffffffff010204"},
+		{"size 2^63", "0102808080808080808080010204"},
+		{"size 2^63-1", "0102ffffffffffffffff7f0204"},
+		{"size one more than remaining", "0102030204"},
+	} {
+		t.Run(tc.description, func(t *testing.T) {
+			twkb, err := hex.DecodeString(tc.hex)
+			hard.NoErr(t, err)
+
+			size, ok, err := geom.UnmarshalTWKBSize(twkb)
+			if err == nil {
+				t.Fatalf("UnmarshalTWKBSize: expected error, got size=%d ok=%v", size, ok)
+			}
+
+			_, err = geom.UnmarshalTWKB(twkb)
+			hard.Err(t, err)
+		})
+	}
+
+	t.Run("size equal to remaining", func(t *testing.T) {
+		twkb, err := hex.DecodeString("0102020204")
+		hard.NoErr(t, err)
+
+		size, ok, err := geom.UnmarshalTWKBSize(twkb)
+		hard.NoErr(t, err)
+		hard.True(t, ok)
+		hard.Eq(t, size, len(twkb))
+
+		g, err := geom.UnmarshalTWKB(twkb)
+		hard.NoErr(t, err)
+		hard.Eq(t, g.AsText(), "POINT(1 2)")
 	})
 }

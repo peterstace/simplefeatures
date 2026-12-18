@@ -13,13 +13,35 @@ import (
 // A negative precision rounds up to the left of the decimal place.
 //
 // Options can be supplied to control whether headers can be added, or
-// to control the precision of Z or M coordinates.
+// to control the precision of Z or M coordinates. If not set by an option, the
+// Z and M precisions default to precXY, except that they default to 0 when
+// precXY is negative (because the Z and M precisions must be between 0 and
+// +7).
+//
+// TWKB cannot represent an empty Point inside a MultiPoint, so the empty Point
+// members of a MultiPoint are left out of the output (as PostGIS does). An ID
+// list given with TWKBIDList must still have one ID for each member of the
+// MultiPoint, and the IDs of the empty members are left out with them.
 func MarshalTWKB(g Geometry, precXY int, opts ...TWKBWriterOption) ([]byte, error) {
 	var s twkbWriterOptionSet
-	s.precZ = precXY // Default if not set by opt.
-	s.precM = precXY // Default if not set by opt.
+	// Defaults if not set by opt. The Z and M precisions can't be negative.
+	s.precZ, s.precM = 0, 0
+	if precXY > 0 {
+		s.precZ, s.precM = precXY, precXY
+	}
 	for _, opt := range opts {
 		opt(&s)
+	}
+	// Check the precisions before the ones for missing dimensions are cleared,
+	// so a bad option is an error whatever geometry is passed.
+	if precXY < -8 || precXY > 7 {
+		return []byte{}, fmt.Errorf("TWKB got precXY = %d, expected it to be between -8 and +7", precXY)
+	}
+	if s.precZ < 0 || s.precZ > 7 {
+		return []byte{}, fmt.Errorf("TWKB got precZ = %d, expected it to be between 0 and +7", s.precZ)
+	}
+	if s.precM < 0 || s.precM > 7 {
+		return []byte{}, fmt.Errorf("TWKB got precM = %d, expected it to be between 0 and +7", s.precM)
 	}
 	ctype := g.CoordinatesType()
 	hasZ := ctype.Is3D()
@@ -31,15 +53,6 @@ func MarshalTWKB(g Geometry, precXY int, opts ...TWKBWriterOption) ([]byte, erro
 	if !hasM {
 		// Set to zero if not needed, to avoid spurious data in a header.
 		s.precM = 0
-	}
-	if precXY < -8 || precXY > 7 {
-		return []byte{}, fmt.Errorf("TWKB got precXY = %d, expected it to be between -8 and +7", precXY)
-	}
-	if s.precZ < 0 || s.precZ > 7 {
-		return []byte{}, fmt.Errorf("TWKB got precZ = %d, expected it to be between 0 and +7", s.precZ)
-	}
-	if s.precM < 0 || s.precM > 7 {
-		return []byte{}, fmt.Errorf("TWKB got precM = %d, expected it to be between 0 and +7", s.precM)
 	}
 
 	w := newtwkbWriter(hasZ, hasM, precXY, s.precZ, s.precM, s.hasSize, s.hasBBox, s.closeRings, s.idList)
@@ -60,6 +73,8 @@ type twkbWriterOptionSet struct {
 }
 
 // TWKBPrecisionZ sets the Z precision to between 0 and 7 inclusive.
+// MarshalTWKB returns an error for a value outside that range, even when the
+// geometry has no Z (the precision is then left out of the output).
 func TWKBPrecisionZ(precZ int) TWKBWriterOption {
 	return func(s *twkbWriterOptionSet) {
 		s.precZ = precZ
@@ -67,6 +82,8 @@ func TWKBPrecisionZ(precZ int) TWKBWriterOption {
 }
 
 // TWKBPrecisionM sets the M precision to between 0 and 7 inclusive.
+// MarshalTWKB returns an error for a value outside that range, even when the
+// geometry has no M (the precision is then left out of the output).
 func TWKBPrecisionM(precM int) TWKBWriterOption {
 	return func(s *twkbWriterOptionSet) {
 		s.precM = precM
@@ -129,13 +146,25 @@ type twkbWriter struct {
 
 	refpoint [twkbMaxDimensions]int64
 
-	bboxValid bool
-	bboxMin   [twkbMaxDimensions]int64
-	bboxMax   [twkbMaxDimensions]int64
+	// bbox is the bounding box that writePointArray extends. It points at
+	// ownBBox, except in the writers of the members of a collection, where it
+	// points at the box of the collection's writer. That way the coordinates
+	// of the members (including those of nested collections) reach the box of
+	// the outermost collection directly.
+	bbox    *twkbBBox
+	ownBBox twkbBBox
 
 	idList []int64
 
 	closeRings bool
+}
+
+// twkbBBox accumulates the bounding box of the coordinates written, in the
+// scaled integer form that they are written in.
+type twkbBBox struct {
+	valid bool
+	min   [twkbMaxDimensions]int64
+	max   [twkbMaxDimensions]int64
 }
 
 func newtwkbWriter(
@@ -149,6 +178,7 @@ func newtwkbWriter(
 		hasBBox:    hasBBox,
 		closeRings: closeRings,
 	}
+	w.bbox = &w.ownBBox
 
 	w.precXY = precXY
 	w.scalings[0] = math.Pow10(precXY)
@@ -191,7 +221,7 @@ func newtwkbWriter(
 }
 
 func copytwkbWriter(other *twkbWriter) *twkbWriter {
-	return newtwkbWriter(
+	w := newtwkbWriter(
 		other.hasZ,       // Assume child has same dimensionality as parent.
 		other.hasM,       // Assume child has same dimensionality as parent.
 		other.precXY,     // Same precision as in parent.
@@ -202,6 +232,10 @@ func copytwkbWriter(other *twkbWriter) *twkbWriter {
 		other.closeRings, // If parent requires closed rings, child should too.
 		nil,              // No ID list in sub-geometries.
 	)
+	// The child uses the same precision as the parent, so its coordinates are
+	// on the same integer scale and can extend the parent's box directly.
+	w.bbox = other.bbox
+	return w
 }
 
 func (w *twkbWriter) formTWKB() []byte {
@@ -215,6 +249,12 @@ func (w *twkbWriter) formTWKB() []byte {
 func (w *twkbWriter) writeGeometry(g Geometry) error {
 	if err := w.writeGeometryByType(g); err != nil {
 		return err
+	}
+	if w.isEmpty {
+		// An empty geometry carries only the "is empty" flag. There is no
+		// data for a size or bbox header to describe, and writing one would
+		// leave bytes behind that the header does not account for.
+		return nil
 	}
 	w.writeAdditionalHeaders()
 	return nil
@@ -252,7 +292,7 @@ func (w *twkbWriter) writePoint(pt Point) error {
 		w.writeIsEmptyHeader()
 		return nil
 	}
-	w.writeInitialHeaders()
+	w.writeInitialHeaders(true)
 
 	w.writePointCoords(pt)
 	return nil
@@ -284,7 +324,7 @@ func (w *twkbWriter) writeLineString(ls LineString) error {
 		w.writeIsEmptyHeader()
 		return nil
 	}
-	w.writeInitialHeaders()
+	w.writeInitialHeaders(true)
 
 	w.writeLineStringCoords(ls)
 	return nil
@@ -318,7 +358,7 @@ func (w *twkbWriter) writePolygon(poly Polygon) error {
 		w.writeIsEmptyHeader()
 		return nil
 	}
-	w.writeInitialHeaders()
+	w.writeInitialHeaders(true)
 
 	w.writePolygonRings(poly)
 	return nil
@@ -348,21 +388,43 @@ func (w *twkbWriter) writeMultiPoint(mp MultiPoint) error {
 		return fmt.Errorf("mismatched MultiPoint coordinate dimensions got %s expected %s", ctype, w.ctype)
 	}
 
+	// A MultiPoint is written as empty when it has no members at all, and also
+	// when every member is an empty Point. Its members are written as bare
+	// coordinates with no count or header, so TWKB cannot represent an empty
+	// Point member. Empty members are left out instead, as PostGIS does.
 	if mp.IsEmpty() {
 		w.writeIsEmptyHeader()
 		return nil
 	}
-	w.writeInitialHeaders()
+	w.writeInitialHeaders(true)
 
 	numPoints := mp.NumPoints()
-	w.writeUnsignedVarint(uint64(numPoints))
+	numNonEmpty := 0
+	for i := 0; i < numPoints; i++ {
+		if !mp.PointN(i).IsEmpty() {
+			numNonEmpty++
+		}
+	}
+	w.writeUnsignedVarint(uint64(numNonEmpty))
 
-	if err := w.writeIDList(numPoints); err != nil {
-		return err
+	// The ID list has one ID per member, including the empty ones, and the
+	// IDs of the empty members are left out along with them.
+	if w.hasIDs {
+		if numPoints != len(w.idList) {
+			return fmt.Errorf("unexpected ID list length %d, expected %d", len(w.idList), numPoints)
+		}
+		for i := 0; i < numPoints; i++ {
+			if !mp.PointN(i).IsEmpty() {
+				w.writeSignedVarint(w.idList[i])
+			}
+		}
 	}
 
 	for i := 0; i < numPoints; i++ {
 		pt := mp.PointN(i)
+		if pt.IsEmpty() {
+			continue
+		}
 		w.writePointCoords(pt)
 	}
 	return nil
@@ -375,11 +437,14 @@ func (w *twkbWriter) writeMultiLineString(ml MultiLineString) error {
 		return fmt.Errorf("mismatched MultiLineString coordinate dimensions got %s expected %s", ctype, w.ctype)
 	}
 
-	if ml.IsEmpty() {
+	// Each member carries its own point count, so a member that is an empty
+	// LineString can be written as a count of zero. Only a MultiLineString
+	// with no members at all is written as empty.
+	if ml.NumLineStrings() == 0 {
 		w.writeIsEmptyHeader()
 		return nil
 	}
-	w.writeInitialHeaders()
+	w.writeInitialHeaders(!ml.IsEmpty())
 
 	numLineStrings := ml.NumLineStrings()
 	w.writeUnsignedVarint(uint64(numLineStrings))
@@ -402,11 +467,14 @@ func (w *twkbWriter) writeMultiPolygon(mp MultiPolygon) error {
 		return fmt.Errorf("mismatched MultiPolygon coordinate dimensions got %s expected %s", ctype, w.ctype)
 	}
 
-	if mp.IsEmpty() {
+	// Each member carries its own ring count, so a member that is an empty
+	// Polygon can be written as a count of zero. Only a MultiPolygon with no
+	// members at all is written as empty.
+	if mp.NumPolygons() == 0 {
 		w.writeIsEmptyHeader()
 		return nil
 	}
-	w.writeInitialHeaders()
+	w.writeInitialHeaders(!mp.IsEmpty())
 
 	numPolygons := mp.NumPolygons()
 	w.writeUnsignedVarint(uint64(numPolygons))
@@ -429,11 +497,14 @@ func (w *twkbWriter) writeGeometryCollection(gc GeometryCollection) error {
 		return fmt.Errorf("mismatched GeometryCollection coordinate dimensions got %s expected %s", ctype, w.ctype)
 	}
 
-	if gc.IsEmpty() {
+	// Each member carries its own header, so a member that is an empty
+	// geometry can be written with the empty flag. Only a GeometryCollection
+	// with no members at all is written as empty.
+	if gc.NumGeometries() == 0 {
 		w.writeIsEmptyHeader()
 		return nil
 	}
-	w.writeInitialHeaders()
+	w.writeInitialHeaders(!gc.IsEmpty())
 
 	numGeometries := gc.NumGeometries()
 	w.writeUnsignedVarint(uint64(numGeometries))
@@ -461,13 +532,27 @@ func (w *twkbWriter) writeTypeAndPrecision(kind twkbGeometryType) {
 
 func (w *twkbWriter) writeIsEmptyHeader() {
 	w.isEmpty = true
-	// Because this is an empty object, we only need to write the "is empty" bit.
-	// In particular, we do not write any extended info, size, bbox, or ids,
-	// even if those were available or requested.
-	w.writeMetadataHeader(twkbIsEmpty)
+	// Because this is an empty object, we only need to write the "is empty" bit
+	// (and the extended precision information when the geometry has Z or M, so
+	// that the coordinates type is retained). In particular, we do not write any
+	// size, bbox, or ids, even if those were requested.
+	metaheader := twkbIsEmpty
+	if w.hasExt {
+		metaheader |= twkbHasExtPrec
+	}
+	w.writeMetadataHeader(metaheader)
+	if w.hasExt {
+		w.writeExtendedPrecision()
+	}
 }
 
-func (w *twkbWriter) writeInitialHeaders() {
+// writeInitialHeaders writes the metadata header (and extended precision
+// header, if needed). The hasCoords argument says whether the geometry being
+// written contains any coordinates. A bounding box describes coordinates, so
+// it is only written when there are some: a MultiLineString, MultiPolygon or
+// GeometryCollection whose members are all empty has an empty envelope, and
+// writing a bbox for it would put one at the origin instead.
+func (w *twkbWriter) writeInitialHeaders(hasCoords bool) {
 	var metaheader twkbMetadataHeader
 	if w.hasExt {
 		metaheader |= twkbHasExtPrec
@@ -475,8 +560,10 @@ func (w *twkbWriter) writeInitialHeaders() {
 	if w.hasSize {
 		metaheader |= twkbHasSize
 	}
-	if w.hasBBox {
+	if w.hasBBox && hasCoords {
 		metaheader |= twkbHasBBox
+	} else {
+		w.hasBBox = false
 	}
 	if w.hasIDs {
 		metaheader |= twkbHasIDs
@@ -523,13 +610,13 @@ func (w *twkbWriter) writePointArray(numPoints int, coords []float64) {
 			ival := int64(math.Round(fval * w.scalings[d]))
 			// Compute bounding box.
 			switch {
-			case !w.bboxValid:
-				w.bboxMin[d] = ival
-				w.bboxMax[d] = ival
-			case ival < w.bboxMin[d]:
-				w.bboxMin[d] = ival
-			case ival > w.bboxMax[d]:
-				w.bboxMax[d] = ival
+			case !w.bbox.valid:
+				w.bbox.min[d] = ival
+				w.bbox.max[d] = ival
+			case ival < w.bbox.min[d]:
+				w.bbox.min[d] = ival
+			case ival > w.bbox.max[d]:
+				w.bbox.max[d] = ival
 			}
 			// Perform coord differencing to find the int value.
 			ival -= w.refpoint[d]
@@ -539,7 +626,7 @@ func (w *twkbWriter) writePointArray(numPoints int, coords []float64) {
 		}
 		// After at least one point, the bounding box becomes valid.
 		if i == 0 {
-			w.bboxValid = true
+			w.bbox.valid = true
 		}
 	}
 }
@@ -559,8 +646,8 @@ func (w *twkbWriter) writeBBoxHeader() {
 	// Store bbox min and delta for each dimension.
 	w.twkbBBox = make([]byte, 0, 2*w.dimensions*binary.MaxVarintLen64)
 	for d := 0; d < w.dimensions; d++ {
-		w.twkbBBox = binary.AppendVarint(w.twkbBBox, w.bboxMin[d])
-		w.twkbBBox = binary.AppendVarint(w.twkbBBox, w.bboxMax[d]-w.bboxMin[d])
+		w.twkbBBox = binary.AppendVarint(w.twkbBBox, w.bbox.min[d])
+		w.twkbBBox = binary.AppendVarint(w.twkbBBox, w.bbox.max[d]-w.bbox.min[d])
 	}
 }
 

@@ -8,19 +8,30 @@ import (
 	"bytes"
 	"compress/gzip"
 	"encoding/json"
+	"flag"
 	"image"
 	"image/color"
 	"image/draw"
 	"io"
 	"math"
 	"os"
+	"path/filepath"
 	"testing"
 
 	"github.com/peterstace/simplefeatures/carto"
 	"github.com/peterstace/simplefeatures/geom"
 	"github.com/peterstace/simplefeatures/internal/cartodemo/rasterize"
 	"github.com/peterstace/simplefeatures/internal/test"
+	"github.com/peterstace/simplefeatures/internal/test/hard"
 )
+
+// update makes the tests write the maps they render over the PNGs in
+// testdata, which carto/README.md shows. Without it, the maps are written to a
+// temporary directory, so running the tests leaves the tracked images alone.
+// Regenerate them with:
+//
+//	go test ./internal/cartodemo -update
+var update = flag.Bool("update", false, "write the rendered maps over the PNGs in testdata")
 
 const (
 	pxWide      = 512
@@ -229,7 +240,7 @@ func (f *worldProjectionFixture) build(t *testing.T, outputPath string) {
 	for _, g := range []*geom.Geometry{&land, &lakes, &glaciers, &iceshelves} {
 		clipped, err := geom.Intersection(*g, f.worldMask.AsGeometry())
 		*g = clipped
-		test.NoErr(t, err)
+		hard.NoErr(t, err)
 	}
 
 	var graticules []geom.LineString
@@ -248,7 +259,7 @@ func (f *worldProjectionFixture) build(t *testing.T, outputPath string) {
 	for i := range graticules {
 		clipped, err := geom.Intersection(graticules[i].AsGeometry(), f.worldMask.AsGeometry())
 		clippedGraticules = append(clippedGraticules, extractLinearParts(clipped)...)
-		test.NoErr(t, err)
+		hard.NoErr(t, err)
 	}
 	graticules = clippedGraticules
 
@@ -256,7 +267,7 @@ func (f *worldProjectionFixture) build(t *testing.T, outputPath string) {
 	mapMaskRatio := mapMaskEnv.Width() / mapMaskEnv.Height()
 	pxHigh := int(pxWide / mapMaskRatio)
 	mapMaskCenter, ok := mapMaskEnv.Center().XY()
-	test.True(t, ok)
+	hard.True(t, ok)
 
 	mapUnitsPerPixel := f.mapMask.Envelope().Width() / float64(pxWide)
 
@@ -326,20 +337,23 @@ func (f *worldProjectionFixture) build(t *testing.T, outputPath string) {
 	rast.MultiLineString(mapOutline)
 	rast.Draw(img, img.Bounds(), image.NewUniform(color.Black), image.Point{})
 
+	if !*update {
+		outputPath = filepath.Join(t.TempDir(), filepath.Base(outputPath))
+	}
 	err := os.WriteFile(outputPath, test.ImageToPNG(t, img), 0o600)
-	test.NoErr(t, err)
+	hard.NoErr(t, err)
 }
 
 func loadGeom(t *testing.T, filename string) geom.Geometry {
 	t.Helper()
 	zippedBuf, err := os.ReadFile(filename)
-	test.NoErr(t, err)
+	hard.NoErr(t, err)
 
 	gzipReader, err := gzip.NewReader(bytes.NewReader(zippedBuf))
-	test.NoErr(t, err)
+	hard.NoErr(t, err)
 
 	unzippedBuf, err := io.ReadAll(gzipReader)
-	test.NoErr(t, err)
+	hard.NoErr(t, err)
 
 	// TODO: There is currently no way to disable a GeoJSON GeometryCollection
 	// without validation directly. See
@@ -351,11 +365,11 @@ func loadGeom(t *testing.T, filename string) geom.Geometry {
 		} `json:"features"`
 	}
 	err = json.Unmarshal(unzippedBuf, &collection)
-	test.NoErr(t, err)
+	hard.NoErr(t, err)
 	var gs []geom.Geometry
 	for _, rawFeat := range collection.Features {
 		g, err := geom.UnmarshalGeoJSON(rawFeat.Geometry, geom.NoValidate{})
-		test.NoErr(t, err)
+		hard.NoErr(t, err)
 		if err := g.Validate(); err != nil {
 			continue
 		}
@@ -363,7 +377,7 @@ func loadGeom(t *testing.T, filename string) geom.Geometry {
 	}
 
 	all, err := geom.UnionMany(gs)
-	test.NoErr(t, err)
+	hard.NoErr(t, err)
 
 	return all
 }

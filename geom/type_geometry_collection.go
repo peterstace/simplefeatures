@@ -32,9 +32,11 @@ func NewGeometryCollection(geoms []Geometry) GeometryCollection {
 	}
 	geoms = append([]Geometry(nil), geoms...)
 	for i := range geoms {
-		geoms[i] = geoms[i].ForceCoordinatesType(ctype)
+		if geoms[i].CoordinatesType() != ctype {
+			geoms[i] = geoms[i].ForceCoordinatesType(ctype)
+		}
 	}
-	return GeometryCollection{geoms, ctype}
+	return GeometryCollection{nilIfEmpty(geoms), ctype}
 }
 
 // Validate checks if the [GeometryCollection] is valid. The only validation rule
@@ -164,7 +166,7 @@ func (c GeometryCollection) Boundary() GeometryCollection {
 			bounds = append(bounds, bound)
 		}
 	}
-	return GeometryCollection{bounds, DimXY}
+	return GeometryCollection{nilIfEmpty(bounds), DimXY}
 }
 
 // Value implements the [database/sql/driver.Valuer] interface by returning the
@@ -187,12 +189,38 @@ func (c *GeometryCollection) Scan(src any) error {
 	return scanAsType(src, c)
 }
 
-// AsBinary returns the WKB (Well Known Text) representation of the geometry.
-func (c GeometryCollection) AsBinary() []byte {
-	return c.AppendWKB(nil)
+// GobEncode implements the [encoding/gob.GobEncoder] interface by returning the
+// WKB (Well Known Binary) representation of this [GeometryCollection].
+func (c GeometryCollection) GobEncode() ([]byte, error) {
+	return c.AsBinary(), nil
 }
 
-// AppendWKB appends the WKB (Well Known Text) representation of the geometry
+// GobDecode implements the [encoding/gob.GobDecoder] interface by parsing the
+// input as WKB (Well Known Binary). If the WKB doesn't represent a [GeometryCollection]
+// geometry, then an error is returned.
+//
+// [Geometry] constraint validation isn't performed, so a geometry written by
+// GobEncode decodes even if it's invalid.
+func (c *GeometryCollection) GobDecode(wkb []byte) error {
+	return gobDecodeAsType(wkb, c)
+}
+
+// AsBinary returns the WKB (Well Known Binary) representation of the geometry.
+func (c GeometryCollection) AsBinary() []byte {
+	return c.AppendWKB(make([]byte, 0, c.bytesInWKB()))
+}
+
+// bytesInWKB returns the number of bytes in the WKB representation of the
+// geometry.
+func (c GeometryCollection) bytesInWKB() int {
+	n := wkbHeaderBytes + wkbCountBytes
+	for i := 0; i < c.NumGeometries(); i++ {
+		n += c.GeometryN(i).bytesInWKB()
+	}
+	return n
+}
+
+// AppendWKB appends the WKB (Well Known Binary) representation of the geometry
 // to the input slice.
 func (c GeometryCollection) AppendWKB(dst []byte) []byte {
 	marsh := newWKBMarshaler(dst)
@@ -244,7 +272,7 @@ func (c GeometryCollection) TransformXY(fn func(XY) XY) GeometryCollection {
 	for i := range c.geoms {
 		transformed[i] = c.geoms[i].TransformXY(fn)
 	}
-	return GeometryCollection{transformed, c.ctype}
+	return GeometryCollection{nilIfEmpty(transformed), c.ctype}
 }
 
 // Transform transforms this [GeometryCollection] into another [GeometryCollection]
@@ -258,7 +286,7 @@ func (c GeometryCollection) Transform(fn func(CoordinatesType, []float64) error)
 			return GeometryCollection{}, err
 		}
 	}
-	return GeometryCollection{transformed, c.ctype}, nil
+	return GeometryCollection{nilIfEmpty(transformed), c.ctype}, nil
 }
 
 // Reverse in the case of [GeometryCollection] reverses each component and also
@@ -272,7 +300,7 @@ func (c GeometryCollection) Reverse() GeometryCollection {
 		rev := c.GeometryN(n).Reverse()
 		geoms = append(geoms, rev)
 	}
-	return GeometryCollection{geoms, c.ctype}
+	return GeometryCollection{nilIfEmpty(geoms), c.ctype}
 }
 
 // Length of a [GeometryCollection] is the sum of the lengths of its parts.
@@ -422,11 +450,14 @@ func (c GeometryCollection) CoordinatesType() CoordinatesType {
 // ForceCoordinatesType returns a new [GeometryCollection] with a different [CoordinatesType]. If
 // a dimension is added, then new values are populated with 0.
 func (c GeometryCollection) ForceCoordinatesType(newCType CoordinatesType) GeometryCollection {
+	if c.ctype == newCType {
+		return c
+	}
 	gs := make([]Geometry, len(c.geoms))
 	for i := range c.geoms {
 		gs[i] = c.geoms[i].ForceCoordinatesType(newCType)
 	}
-	return GeometryCollection{gs, newCType}
+	return GeometryCollection{nilIfEmpty(gs), newCType}
 }
 
 // Force2D returns a copy of the [GeometryCollection] with Z and M values removed.
@@ -485,7 +516,7 @@ func (c GeometryCollection) forceOrientation(forceCW bool) GeometryCollection {
 	for i, g := range c.geoms {
 		geoms[i] = g.forceOrientation(forceCW)
 	}
-	return GeometryCollection{geoms, c.ctype}
+	return GeometryCollection{nilIfEmpty(geoms), c.ctype}
 }
 
 // IsCW returns true iff all contained geometries are CW.
@@ -583,7 +614,7 @@ func (c GeometryCollection) Densify(maxDistance float64) GeometryCollection {
 	for i, g := range c.geoms {
 		gs[i] = g.Densify(maxDistance)
 	}
-	return GeometryCollection{gs, c.ctype}
+	return GeometryCollection{nilIfEmpty(gs), c.ctype}
 }
 
 // SnapToGrid returns a copy of the [GeometryCollection] with all coordinates

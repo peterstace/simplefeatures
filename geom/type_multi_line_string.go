@@ -38,7 +38,7 @@ func NewMultiLineString(lines []LineString) MultiLineString {
 		lines[i] = lines[i].ForceCoordinatesType(ctype)
 	}
 
-	return MultiLineString{lines, ctype}
+	return MultiLineString{nilIfEmpty(lines), ctype}
 }
 
 // Validate checks if the MultiLineString is valid. The only validation rule is
@@ -273,12 +273,38 @@ func (m *MultiLineString) Scan(src any) error {
 	return scanAsType(src, m)
 }
 
-// AsBinary returns the WKB (Well Known Text) representation of the geometry.
-func (m MultiLineString) AsBinary() []byte {
-	return m.AppendWKB(nil)
+// GobEncode implements the [encoding/gob.GobEncoder] interface by returning the
+// WKB (Well Known Binary) representation of this [MultiLineString].
+func (m MultiLineString) GobEncode() ([]byte, error) {
+	return m.AsBinary(), nil
 }
 
-// AppendWKB appends the WKB (Well Known Text) representation of the geometry
+// GobDecode implements the [encoding/gob.GobDecoder] interface by parsing the
+// input as WKB (Well Known Binary). If the WKB doesn't represent a [MultiLineString]
+// geometry, then an error is returned.
+//
+// [Geometry] constraint validation isn't performed, so a geometry written by
+// GobEncode decodes even if it's invalid.
+func (m *MultiLineString) GobDecode(wkb []byte) error {
+	return gobDecodeAsType(wkb, m)
+}
+
+// AsBinary returns the WKB (Well Known Binary) representation of the geometry.
+func (m MultiLineString) AsBinary() []byte {
+	return m.AppendWKB(make([]byte, 0, m.bytesInWKB()))
+}
+
+// bytesInWKB returns the number of bytes in the WKB representation of the
+// geometry.
+func (m MultiLineString) bytesInWKB() int {
+	n := wkbHeaderBytes + wkbCountBytes
+	for _, ls := range m.lines {
+		n += ls.bytesInWKB()
+	}
+	return n
+}
+
+// AppendWKB appends the WKB (Well Known Binary) representation of the geometry
 // to the input slice.
 func (m MultiLineString) AppendWKB(dst []byte) []byte {
 	marsh := newWKBMarshaler(dst)
@@ -392,7 +418,7 @@ func (m MultiLineString) Reverse() MultiLineString {
 	for i := 0; i < len(m.lines); i++ {
 		linestrings[i] = m.lines[i].Reverse()
 	}
-	return MultiLineString{linestrings, m.ctype}
+	return MultiLineString{nilIfEmpty(linestrings), m.ctype}
 }
 
 // CoordinatesType returns the [CoordinatesType] used to represent points making
@@ -404,15 +430,11 @@ func (m MultiLineString) CoordinatesType() CoordinatesType {
 // ForceCoordinatesType returns a new MultiLineString with a different [CoordinatesType]. If a
 // dimension is added, then new values are populated with 0.
 func (m MultiLineString) ForceCoordinatesType(newCType CoordinatesType) MultiLineString {
-	if len(m.lines) == 0 {
-		// Canonicalize empty slice to nil so that reflect.DeepEqual works correctly.
-		return MultiLineString{nil, newCType}
-	}
 	flat := make([]LineString, len(m.lines))
 	for i := range m.lines {
 		flat[i] = m.lines[i].ForceCoordinatesType(newCType)
 	}
-	return MultiLineString{flat, newCType}
+	return MultiLineString{nilIfEmpty(flat), newCType}
 }
 
 // Force2D returns a copy of the MultiLineString with Z and M values removed.
@@ -542,7 +564,7 @@ func (m MultiLineString) Densify(maxDistance float64) MultiLineString {
 	for i := range m.lines {
 		lss[i] = m.lines[i].Densify(maxDistance)
 	}
-	return MultiLineString{lss, m.ctype}
+	return MultiLineString{nilIfEmpty(lss), m.ctype}
 }
 
 // SnapToGrid returns a copy of the MultiLineString with all coordinates

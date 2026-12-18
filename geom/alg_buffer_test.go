@@ -6,6 +6,7 @@ import (
 
 	"github.com/peterstace/simplefeatures/geom"
 	"github.com/peterstace/simplefeatures/internal/test"
+	"github.com/peterstace/simplefeatures/internal/test/hard"
 )
 
 func TestBuffer(t *testing.T) {
@@ -160,8 +161,40 @@ func TestBuffer(t *testing.T) {
 		t.Run(strconv.Itoa(i), func(t *testing.T) {
 			in := test.FromWKT(t, tc.input)
 			got, err := geom.Buffer(in, tc.dist, tc.opts...)
-			test.NoErr(t, err)
-			test.ExactEqualsWKT(t, got, tc.want, geom.ToleranceXY(1e-10))
+			hard.NoErr(t, err)
+			hard.ExactEqualsWKT(t, got, tc.want, geom.ToleranceXY(1e-10))
+		})
+	}
+}
+
+func TestBufferClosedLineHoleErosion(t *testing.T) {
+	// Regression case from JTS #1117 (GEOS #1223).
+	line := test.FromWKT(t, "LINESTRING (25 44, 31 44, 32 38, 29 37, 25 37, 25 38, 24 40, 24 44, 25 44)")
+	for _, tc := range []struct {
+		name     string
+		input    geom.Geometry
+		distance float64
+		holes    int
+	}{
+		{"hole eroded", line, 100, 0},
+		{"hole eroded in reverse", line.Reverse(), 100, 0},
+		{"hole preserved", line, 2, 1},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			got, err := geom.Buffer(tc.input, tc.distance)
+			hard.NoErr(t, err)
+			hard.NoErr(t, got.Validate())
+			if !got.IsPolygon() {
+				t.Fatalf("got %s, want Polygon", got.Type())
+			}
+			if holes := got.MustAsPolygon().NumInteriorRings(); holes != tc.holes {
+				t.Errorf("got %d interior rings, want %d", holes, tc.holes)
+			}
+			covers, err := geom.Covers(got, tc.input)
+			hard.NoErr(t, err)
+			if !covers {
+				t.Error("buffer does not cover the input line")
+			}
 		})
 	}
 }

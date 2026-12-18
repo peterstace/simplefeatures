@@ -30,7 +30,7 @@ func NewMultiPoint(pts []Point) MultiPoint {
 	}
 
 	forced := forceCoordinatesTypeOfPointSlice(pts, ctype)
-	return MultiPoint{forced, ctype}
+	return MultiPoint{nilIfEmpty(forced), ctype}
 }
 
 // Validate checks if the [MultiPoint] is valid. The only validation rule is that
@@ -149,12 +149,35 @@ func (m *MultiPoint) Scan(src any) error {
 	return scanAsType(src, m)
 }
 
-// AsBinary returns the WKB (Well Known Text) representation of the geometry.
-func (m MultiPoint) AsBinary() []byte {
-	return m.AppendWKB(nil)
+// GobEncode implements the [encoding/gob.GobEncoder] interface by returning the
+// WKB (Well Known Binary) representation of this [MultiPoint].
+func (m MultiPoint) GobEncode() ([]byte, error) {
+	return m.AsBinary(), nil
 }
 
-// AppendWKB appends the WKB (Well Known Text) representation of the geometry
+// GobDecode implements the [encoding/gob.GobDecoder] interface by parsing the
+// input as WKB (Well Known Binary). If the WKB doesn't represent a [MultiPoint]
+// geometry, then an error is returned.
+//
+// [Geometry] constraint validation isn't performed, so a geometry written by
+// GobEncode decodes even if it's invalid.
+func (m *MultiPoint) GobDecode(wkb []byte) error {
+	return gobDecodeAsType(wkb, m)
+}
+
+// AsBinary returns the WKB (Well Known Binary) representation of the geometry.
+func (m MultiPoint) AsBinary() []byte {
+	return m.AppendWKB(make([]byte, 0, m.bytesInWKB()))
+}
+
+// bytesInWKB returns the number of bytes in the WKB representation of the
+// geometry.
+func (m MultiPoint) bytesInWKB() int {
+	ptBytes := wkbHeaderBytes + 8*m.ctype.Dimension()
+	return wkbHeaderBytes + wkbCountBytes + len(m.points)*ptBytes
+}
+
+// AppendWKB appends the WKB (Well Known Binary) representation of the geometry
 // to the input slice.
 func (m MultiPoint) AppendWKB(dst []byte) []byte {
 	marsh := newWKBMarshaler(dst)
@@ -311,16 +334,12 @@ func (m MultiPoint) CoordinatesType() CoordinatesType {
 // dimension is added, then new values are populated with 0.
 func (m MultiPoint) ForceCoordinatesType(newCType CoordinatesType) MultiPoint {
 	newPoints := forceCoordinatesTypeOfPointSlice(m.points, newCType)
-	return MultiPoint{newPoints, newCType}
+	return MultiPoint{nilIfEmpty(newPoints), newCType}
 }
 
 // forceCoordinatesTypeOfPointSlice creates a new slice of Points, each forced
 // to a new coordinates type.
 func forceCoordinatesTypeOfPointSlice(pts []Point, ctype CoordinatesType) []Point {
-	if len(pts) == 0 {
-		// Canonicalize empty slice to nil so that reflect.DeepEqual works correctly.
-		return nil
-	}
 	cp := make([]Point, len(pts))
 	for i, pt := range pts {
 		cp[i] = pt.ForceCoordinatesType(ctype)

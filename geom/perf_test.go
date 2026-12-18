@@ -34,6 +34,7 @@ func BenchmarkMarshalWKB(b *testing.B) {
 		for _, sz := range []int{10, 100, 1000, 10000} {
 			b.Run(fmt.Sprintf("n=%d", sz), func(b *testing.B) {
 				poly := regularPolygon(geom.XY{}, 1.0, sz)
+				b.ReportAllocs()
 				b.ResetTimer()
 				for i := 0; i < b.N; i++ {
 					poly.AsBinary()
@@ -50,6 +51,7 @@ func BenchmarkMarshalWKB(b *testing.B) {
 					pts[i] = geom.XY{X: rnd.Float64(), Y: rnd.Float64()}.AsPoint()
 				}
 				mp := geom.NewMultiPoint(pts)
+				b.ReportAllocs()
 				b.ResetTimer()
 				for i := 0; i < b.N; i++ {
 					mp.AsBinary()
@@ -81,6 +83,25 @@ func BenchmarkUnmarshalWKB(b *testing.B) {
 		for _, sz := range []int{10, 100, 1000, 10000} {
 			b.Run(fmt.Sprintf("n=%d", sz), func(b *testing.B) {
 				wkb := regularPolygon(geom.XY{}, 1.0, sz).AsBinary()
+				b.ResetTimer()
+				for i := 0; i < b.N; i++ {
+					_, err := geom.UnmarshalWKB(wkb, geom.NoValidate{})
+					if err != nil {
+						b.Fatal(err)
+					}
+				}
+			})
+		}
+	})
+	b.Run("nested_collection", func(b *testing.B) {
+		xys := make([]float64, 2*1000)
+		for i := range xys {
+			xys[i] = float64(i)
+		}
+		leaf := geom.NewMultiPointXY(xys...).AsGeometry()
+		for _, depth := range []int{1, 10, 100} {
+			b.Run(fmt.Sprintf("depth=%d", depth), func(b *testing.B) {
+				wkb := nestInCollections(leaf, depth).AsBinary()
 				b.ResetTimer()
 				for i := 0; i < b.N; i++ {
 					_, err := geom.UnmarshalWKB(wkb, geom.NoValidate{})
@@ -440,5 +461,38 @@ func BenchmarkForceCWandForceCCW(b *testing.B) {
 				}
 			})
 		}
+	}
+}
+
+func BenchmarkRelate(b *testing.B) {
+	for _, sz := range []int{100, 1000, 10000} {
+		b.Run(fmt.Sprintf("n=%d", sz), func(b *testing.B) {
+			p1 := regularPolygon(geom.XY{0, 0}, 1.0, sz).AsGeometry()
+			p2 := regularPolygon(geom.XY{1, 0}, 0.5, 20).AsGeometry()
+			for i := 0; i < b.N; i++ {
+				if _, err := geom.Relate(p1, p2); err != nil {
+					b.Fatal(err)
+				}
+			}
+		})
+	}
+}
+
+func BenchmarkPreparedRelate(b *testing.B) {
+	for _, sz := range []int{100, 1000, 10000} {
+		b.Run(fmt.Sprintf("n=%d", sz), func(b *testing.B) {
+			p1 := regularPolygon(geom.XY{0, 0}, 1.0, sz).AsGeometry()
+			p2 := regularPolygon(geom.XY{1, 0}, 0.5, 20).AsGeometry()
+			prep, err := geom.Prepare(p1)
+			if err != nil {
+				b.Fatal(err)
+			}
+			b.ResetTimer()
+			for i := 0; i < b.N; i++ {
+				if _, err := prep.Relate(p2); err != nil {
+					b.Fatal(err)
+				}
+			}
+		})
 	}
 }

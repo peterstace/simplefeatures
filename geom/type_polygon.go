@@ -36,7 +36,7 @@ func NewPolygon(rings []LineString) Polygon {
 	for i := range rings {
 		rings[i] = rings[i].ForceCoordinatesType(ctype)
 	}
-	return Polygon{rings, ctype}
+	return Polygon{nilIfEmpty(rings), ctype}
 }
 
 // Validate checks if the [Polygon] is valid. For non-empty [Polygon]s to be valid,
@@ -280,12 +280,38 @@ func (p *Polygon) Scan(src any) error {
 	return scanAsType(src, p)
 }
 
-// AsBinary returns the WKB (Well Known Text) representation of the geometry.
-func (p Polygon) AsBinary() []byte {
-	return p.AppendWKB(nil)
+// GobEncode implements the [encoding/gob.GobEncoder] interface by returning the
+// WKB (Well Known Binary) representation of this [Polygon].
+func (p Polygon) GobEncode() ([]byte, error) {
+	return p.AsBinary(), nil
 }
 
-// AppendWKB appends the WKB (Well Known Text) representation of the geometry
+// GobDecode implements the [encoding/gob.GobDecoder] interface by parsing the
+// input as WKB (Well Known Binary). If the WKB doesn't represent a [Polygon]
+// geometry, then an error is returned.
+//
+// [Geometry] constraint validation isn't performed, so a geometry written by
+// GobEncode decodes even if it's invalid.
+func (p *Polygon) GobDecode(wkb []byte) error {
+	return gobDecodeAsType(wkb, p)
+}
+
+// AsBinary returns the WKB (Well Known Binary) representation of the geometry.
+func (p Polygon) AsBinary() []byte {
+	return p.AppendWKB(make([]byte, 0, p.bytesInWKB()))
+}
+
+// bytesInWKB returns the number of bytes in the WKB representation of the
+// geometry.
+func (p Polygon) bytesInWKB() int {
+	n := wkbHeaderBytes + wkbCountBytes
+	for _, ring := range p.rings {
+		n += wkbSequenceBytes(ring.seq)
+	}
+	return n
+}
+
+// AppendWKB appends the WKB (Well Known Binary) representation of the geometry
 // to the input slice.
 func (p Polygon) AppendWKB(dst []byte) []byte {
 	marsh := newWKBMarshaler(dst)
@@ -517,7 +543,7 @@ func (p Polygon) Reverse() Polygon {
 	for i := range reversed {
 		reversed[i] = p.rings[i].Reverse()
 	}
-	return Polygon{reversed, p.ctype}
+	return Polygon{nilIfEmpty(reversed), p.ctype}
 }
 
 // CoordinatesType returns the [CoordinatesType] used to represent points making
@@ -529,15 +555,11 @@ func (p Polygon) CoordinatesType() CoordinatesType {
 // ForceCoordinatesType returns a new [Polygon] with a different [CoordinatesType]. If a dimension
 // is added, then new values are populated with 0.
 func (p Polygon) ForceCoordinatesType(newCType CoordinatesType) Polygon {
-	if len(p.rings) == 0 {
-		// Canonicalize empty slice to nil so that reflect.DeepEqual works correctly.
-		return Polygon{nil, newCType}
-	}
 	flatRings := make([]LineString, len(p.rings))
 	for i := range p.rings {
 		flatRings[i] = p.rings[i].ForceCoordinatesType(newCType)
 	}
-	return Polygon{flatRings, newCType}
+	return Polygon{nilIfEmpty(flatRings), newCType}
 }
 
 // Force2D returns a copy of the [Polygon] with Z and M values removed.
@@ -581,7 +603,7 @@ func (p Polygon) forceOrientation(forceCW bool) Polygon {
 			orientedRings[i] = ring.Reverse()
 		}
 	}
-	return Polygon{orientedRings, p.ctype}
+	return Polygon{nilIfEmpty(orientedRings), p.ctype}
 }
 
 // IsCW returns true iff the outer ring is CW and all inner rings are CCW.
@@ -719,7 +741,7 @@ func (p Polygon) Densify(maxDistance float64) Polygon {
 	for i, r := range p.rings {
 		rings[i] = r.Densify(maxDistance)
 	}
-	return Polygon{rings, p.ctype}
+	return Polygon{nilIfEmpty(rings), p.ctype}
 }
 
 // SnapToGrid returns a copy of the [Polygon] with all coordinates snapped to a
