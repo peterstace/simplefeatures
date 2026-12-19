@@ -50,6 +50,11 @@ func startDriver(t *testing.T) *driver {
 		"-XX:+UnlockDiagnosticVMOptions", "-XX:-InlineMathNatives",
 		"-XX:+UnlockExperimentalVMOptions", "-XX:hashCode=3",
 		"-Xss64m",
+		// Without a cap, the JVM lets its heap fill with garbage up to a quarter
+		// of physical memory. Between operations the driver holds a few
+		// megabytes, but buffering some robust/overlay geometries needs more
+		// than 512 MB.
+		"-Xmx1g",
 		"-cp", jtsClasses+string(os.PathListSeparator)+classes,
 		"Driver", jtsClasses)
 	cmd.Stderr = os.Stderr

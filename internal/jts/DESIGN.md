@@ -320,6 +320,7 @@ doesn't have any dependencies. A long-running driver process
 -Duser.language=en -Duser.country=US
 -XX:+UnlockDiagnosticVMOptions -XX:-InlineMathNatives
 -XX:+UnlockExperimentalVMOptions -XX:hashCode=3
+-Xss64m -Xmx1g
 ```
 
 At startup the driver loads and initializes every JTS class and runs each
@@ -333,6 +334,17 @@ port. Results must be identical: geometries are compared by class, structure,
 coordinate sequence class, and the bits of every ordinate; numbers by their
 bits; and exceptions by class. Any difference that cannot be removed is listed,
 with its reason, under Known Deviations.
+
+When JTS runs out of heap or stack (`OutOfMemoryError`, `StackOverflowError`),
+the harness counts the operation as skipped and doesn't run it on the port. The
+JVM's limits decide those outcomes, so there is no JTS result to match. Without
+the skip, the port would run the same huge computation without a limit, such as
+buffering thousands of lines by a distance much larger than their extent.
+
+The harness also skips `hausdorff`, on both sides, when the product of the two
+geometries' vertex counts exceeds 10⁸. `DiscreteHausdorffDistance` compares
+every vertex of each geometry with every segment of the other, and the one XML
+pair above that limit takes over an hour.
 
 Cases come from:
 

@@ -4,6 +4,6 @@ services:
       context: .
       dockerfile: jtsoracle.Dockerfile
     working_dir: /go/src/github.com/peterstace/simplefeatures
-    entrypoint: go test -test.count=1 -test.run=. ./internal/jts/oracle
+    entrypoint: go test -test.count=1 -test.run=. -test.timeout=30m ./internal/jts/oracle
     volumes:
       - ..:/go/src/github.com/peterstace/simplefeatures

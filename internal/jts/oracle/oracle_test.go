@@ -3,6 +3,7 @@ package oracle_test
 import (
 	"encoding/xml"
 	"fmt"
+	"io/fs"
 	"math"
 	"os"
 	"path/filepath"
@@ -32,18 +33,19 @@ type xmlGeom struct {
 }
 
 // stats counts outcomes per operation.
-type stats map[string]*[3]int
+type stats map[string]*[4]int
 
 const (
 	matched = iota
 	mismatched
 	untranslated
+	skipped
 )
 
 func (s stats) add(op string, outcome int) {
 	c, ok := s[op]
 	if !ok {
-		c = new([3]int)
+		c = new([4]int)
 		s[op] = c
 	}
 	c[outcome]++
@@ -56,17 +58,26 @@ func (s stats) String() string {
 	}
 	sort.Strings(ops)
 	var sb strings.Builder
-	fmt.Fprintf(&sb, "%-16s %8s %8s %12s\n", "op", "match", "MISMATCH", "untranslated")
+	fmt.Fprintf(&sb, "%-16s %8s %8s %12s %8s\n", "op", "match", "MISMATCH", "untranslated", "skipped")
 	for _, op := range ops {
 		c := s[op]
-		fmt.Fprintf(&sb, "%-16s %8d %8d %12d\n", op, c[matched], c[mismatched], c[untranslated])
+		fmt.Fprintf(&sb, "%-16s %8d %8d %12d %8d\n", op, c[matched], c[mismatched], c[untranslated], c[skipped])
 	}
 	return sb.String()
 }
 
 func TestXML(t *testing.T) {
 	d := startDriver(t)
-	files, err := filepath.Glob(filepath.Join(testXMLDir, "*", "*.xml"))
+	var files []string
+	err := filepath.WalkDir(testXMLDir, func(path string, e fs.DirEntry, err error) error {
+		if err != nil {
+			return err
+		}
+		if !e.IsDir() && filepath.Ext(path) == ".xml" {
+			files = append(files, path)
+		}
+		return nil
+	})
 	if err != nil {
 		t.Fatal(err)
 	}

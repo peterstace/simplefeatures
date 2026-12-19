@@ -73,6 +73,14 @@ func runCase(t *testing.T, d *driver, st stats, desc string, hexes []string) {
 func compareBattery(t *testing.T, d *driver, p *port, st stats, desc string, names []string) {
 	t.Helper()
 	for _, op := range battery(names) {
+		if op[0] == "hausdorff" {
+			na, nb := int64(p.g(op[1]).GetNumPoints()), int64(p.g(op[2]).GetNumPoints())
+			if na*nb > maxHausdorffWork {
+				st.add(op[0], skipped)
+				t.Logf("%s: op %v skipped: %d x %d vertices", desc, op, na, nb)
+				continue
+			}
+		}
 		reply := d.call(append([]string{"op"}, op...)...)
 		hseq, want, ok := strings.Cut(reply, " ")
 		if !ok {
@@ -81,6 +89,11 @@ func compareBattery(t *testing.T, d *driver, p *port, st stats, desc string, nam
 		seq, err := strconv.ParseInt(hseq, 10, 32)
 		if err != nil {
 			t.Fatalf("driver reply: %s", reply)
+		}
+		if exhaustedJVM(want) {
+			st.add(op[0], skipped)
+			t.Logf("%s: op %v skipped: JTS %s", desc, op, want)
+			continue
 		}
 		javaruntime.SetIdentityHashSeq(int32(seq) + 1)
 		got := p.op(append([]string{"op"}, op...))
@@ -94,6 +107,20 @@ func compareBattery(t *testing.T, d *driver, p *port, st stats, desc string, nam
 			t.Errorf("%s: op %v\n%s", desc, op, diff(want, got))
 		}
 	}
+}
+
+// maxHausdorffWork caps the product of the two geometries' vertex counts for
+// the hausdorff operation. DiscreteHausdorffDistance measures every vertex of
+// each geometry against every segment of the other, so its cost grows with
+// that product. Every XML test pair is below 4 million except
+// TestOverlay-geos-997-union-slow.xml, at 5 billion, which takes over an hour.
+const maxHausdorffWork = 100_000_000
+
+// exhaustedJVM reports whether a driver reply is JTS running out of heap or
+// stack. The JVM's limits decide that, not JTS, so the port doesn't have
+// anything to match, and running it can take minutes and gigabytes.
+func exhaustedJVM(reply string) bool {
+	return reply == "EXC java.lang.OutOfMemoryError" || reply == "EXC java.lang.StackOverflowError"
 }
 
 var wktLiteral = regexp.MustCompile(
