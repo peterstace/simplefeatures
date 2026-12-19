@@ -1,5 +1,5 @@
 .PHONY: all
-all: unit lint geos pgscan cmppg cmpgeos
+all: unit jtsoracle lint geos pgscan cmppg cmpgeos
 
 DC_RUN = \
 	docker compose \
@@ -16,6 +16,10 @@ lint:
 .PHONY: unit
 unit:
 	task=unit; $(DC_RUN)
+
+.PHONY: jtsoracle
+jtsoracle:
+	task=jtsoracle; $(DC_RUN)
 
 .PHONY: pgscan
 pgscan:

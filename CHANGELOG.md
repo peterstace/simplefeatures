@@ -2,6 +2,38 @@
 
 ## Unreleased
 
+- Switch `Union`, `Intersection`, `Difference`, `SymmetricDifference`,
+  `UnaryUnion`, `UnionMany`, `Relate`, `Buffer`, `Prepare` and the
+  `PreparedGeometry` methods to a new port of JTS. The predicates built on
+  `Relate` (`Equals`, `Disjoint`, `Touches`, `Contains`, `Covers`, `Within`,
+  `CoveredBy`, `Crosses` and `Overlaps`) use it too. The new port is translated
+  by machine from JTS's master branch (commit `2bedbab6`) and checked against
+  JTS running on the JVM. The overlays and `Buffer` pass geometries to it
+  directly rather than encoding them as WKB, as `Relate`, its predicates and
+  `PreparedGeometry` have done since v0.60.0.
+
+  For inputs of 1,000 to 10,000 vertices, the overlays take 35% to 50% less
+  time, `Relate` and `Buffer` 55% to 70% less, and `Prepare` about 80% less.
+  Overlays of inputs with around 100 vertices take about the same time.
+
+  Some results change, and match JTS where they do:
+
+  - Points in a MultiPoint result can come in a different order. The order no
+    longer varies between calls with the same inputs.
+  - On arm64, ordinates can differ in their last bits.
+  - Results for some degenerate and invalid inputs change. Some of these inputs
+    used to give an error and now give a result, and others now give an error
+    because JTS throws an exception for them.
+  - Results can differ where JTS has changed since 1.20.0, which the old port
+    followed. For example, a line buffered with a high `BufferSimplifyFactor`
+    can give a polygon with more vertices.
+
+- Fix a data race when goroutines share a `PreparedGeometry`. Its first calls
+  fill cached envelopes and index bounds, which were written without
+  synchronization. `PreparedGeometry` is now documented as safe for concurrent
+  use. Concurrent calls to `Relate` on the same `PreparedGeometry` run one at a
+  time.
+
 ## v0.60.0
 
 2026-12-18

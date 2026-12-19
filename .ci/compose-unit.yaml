@@ -5,7 +5,8 @@ services:
     # The excluded packages can't run in this image. The geos, proj,
     # internal/rawgeos, internal/perf and internal/cmprefimpl/cmpgeos packages
     # need the GEOS or PROJ C libraries. The internal/pgscan and
-    # internal/cmprefimpl/cmppg packages need a Postgres database.
+    # internal/cmprefimpl/cmppg packages need a Postgres database. The
+    # internal/jts/oracle package needs a JDK.
     entrypoint:
       - sh
       - -c
@@ -18,7 +19,8 @@ services:
         -e '/internal/perf$$'
         -e '/internal/pgscan$$'
         -e '/internal/cmprefimpl/cmpgeos$$'
-        -e '/internal/cmprefimpl/cmppg$$')
+        -e '/internal/cmprefimpl/cmppg$$'
+        -e '/internal/jts/oracle$$')
     volumes:
       - ..:/go/src/github.com/peterstace/simplefeatures
     environment:

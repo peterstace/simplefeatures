@@ -1,6 +1,10 @@
 package geom
 
-import "github.com/peterstace/simplefeatures/internal/jtsport/jts"
+import (
+	"sync"
+
+	"github.com/peterstace/simplefeatures/internal/jts/jtsgen"
+)
 
 // PreparedGeometry is a geometry that has been preprocessed to efficiently
 // enable evaluation of spatial predicates and [PreparedGeometry.Relate] against
@@ -13,97 +17,106 @@ import "github.com/peterstace/simplefeatures/internal/jtsport/jts"
 // test geometries are fast. The indices are built when they are first needed
 // and reused by later calls, which helps most when the prepared geometry is
 // large.
+//
+// It is safe for concurrent use by multiple goroutines.
 type PreparedGeometry struct {
 	geom   Geometry
-	prep   jts.GeomPrep_PreparedGeometry
-	relate *jts.OperationRelateng_RelateNG
+	prep   jtsgen.GeomPrep_PreparedGeometry
+	relate *preparedRelate
+}
+
+// preparedRelate is a prepared RelateNG and the mutex that guards it. Unlike
+// the prepared predicates, a prepared RelateNG isn't safe for concurrent use.
+type preparedRelate struct {
+	// TODO: Find a way for Relate calls on one PreparedGeometry to run in
+	// parallel, which the mutex prevents. JTS writes to the prepared RelateNG
+	// during evaluation: RelatePointLocator creates each entry of its
+	// polyLocator array the first time that entry is needed. Two options are
+	// to change the JTS source before it is translated, and to give each
+	// concurrent caller its own RelateNG.
+	mu sync.Mutex
+	ng *jtsgen.OperationRelateng_RelateNG
 }
 
 // Prepare preprocesses a geometry for efficient repeated predicate evaluation.
 func Prepare(g Geometry) (PreparedGeometry, error) {
 	return catch(func() (PreparedGeometry, error) {
-		jtsG, err := toJTS(g)
-		if err != nil {
-			return PreparedGeometry{}, err
-		}
+		jtsG := jtsFromGeom(g)
 		return PreparedGeometry{
 			geom:   g,
-			prep:   jts.GeomPrep_PreparedGeometryFactory_Prepare(jtsG),
-			relate: jts.OperationRelateng_RelateNG_Prepare(jtsG),
+			prep:   jtsgen.GeomPrep_PreparedGeometryFactory_prepare(jtsG),
+			relate: &preparedRelate{ng: jtsgen.OperationRelateng_RelateNG_prepare_Geometry(jtsG)},
 		}, nil
 	})
 }
 
-func (p PreparedGeometry) eval(g Geometry, pred func(*jts.Geom_Geometry) bool) (bool, error) {
+func (p PreparedGeometry) eval(g Geometry, pred func(*jtsgen.Geom_Geometry) bool) (bool, error) {
 	return catch(func() (bool, error) {
-		jtsG, err := toJTS(g)
-		if err != nil {
-			return false, err
-		}
-		return pred(jtsG), nil
+		return pred(jtsFromGeom(g)), nil
 	})
 }
 
 // Intersects reports whether the prepared geometry intersects g.
 func (p PreparedGeometry) Intersects(g Geometry) (bool, error) {
-	return p.eval(g, p.prep.Intersects)
+	return p.eval(g, p.prep.Intersects_Geometry)
 }
 
 // Contains reports whether the prepared geometry contains g.
 func (p PreparedGeometry) Contains(g Geometry) (bool, error) {
-	return p.eval(g, p.prep.Contains)
+	return p.eval(g, p.prep.Contains_Geometry)
 }
 
 // ContainsProperly reports whether the prepared geometry properly contains g.
 // A geometry properly contains another if it contains it and the other
 // geometry has no points on the boundary of the prepared geometry.
 func (p PreparedGeometry) ContainsProperly(g Geometry) (bool, error) {
-	return p.eval(g, p.prep.ContainsProperly)
+	return p.eval(g, p.prep.ContainsProperly_Geometry)
 }
 
 // CoveredBy reports whether the prepared geometry is covered by g.
 func (p PreparedGeometry) CoveredBy(g Geometry) (bool, error) {
-	return p.eval(g, p.prep.CoveredBy)
+	return p.eval(g, p.prep.CoveredBy_Geometry)
 }
 
 // Covers reports whether the prepared geometry covers g.
 func (p PreparedGeometry) Covers(g Geometry) (bool, error) {
-	return p.eval(g, p.prep.Covers)
+	return p.eval(g, p.prep.Covers_Geometry)
 }
 
 // Disjoint reports whether the prepared geometry is disjoint from g.
 func (p PreparedGeometry) Disjoint(g Geometry) (bool, error) {
-	return p.eval(g, p.prep.Disjoint)
+	return p.eval(g, p.prep.Disjoint_Geometry)
 }
 
 // Overlaps reports whether the prepared geometry overlaps g.
 func (p PreparedGeometry) Overlaps(g Geometry) (bool, error) {
-	return p.eval(g, p.prep.Overlaps)
+	return p.eval(g, p.prep.Overlaps_Geometry)
 }
 
 // Touches reports whether the prepared geometry touches g.
 func (p PreparedGeometry) Touches(g Geometry) (bool, error) {
-	return p.eval(g, p.prep.Touches)
+	return p.eval(g, p.prep.Touches_Geometry)
 }
 
 // Within reports whether the prepared geometry is within g.
 func (p PreparedGeometry) Within(g Geometry) (bool, error) {
-	return p.eval(g, p.prep.Within)
+	return p.eval(g, p.prep.Within_Geometry)
 }
 
 // Relate calculates the DE-9IM matrix between the prepared geometry and g. The
 // result is the same as [Relate] with the prepared geometry as its first
 // argument.
+//
+// Concurrent calls on the same prepared geometry run one at a time.
 func (p PreparedGeometry) Relate(g Geometry) (string, error) {
 	if p.geom.IsEmpty() || g.IsEmpty() {
 		return relateWithEmptyInput(p.geom, g), nil
 	}
 	return catch(func() (string, error) {
-		jtsG, err := toJTS(g)
-		if err != nil {
-			return "", err
-		}
-		result := p.relate.Evaluate(jtsG).String()
+		jtsG := jtsFromGeom(g)
+		p.relate.mu.Lock()
+		defer p.relate.mu.Unlock()
+		result := p.relate.ng.Evaluate_Geometry(jtsG).ToString().Go()
 		return result, validateIntersectionMatrix(result)
 	})
 }

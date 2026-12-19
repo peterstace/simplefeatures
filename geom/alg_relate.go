@@ -1,6 +1,6 @@
 package geom
 
-import "github.com/peterstace/simplefeatures/internal/jtsport/jts"
+import "github.com/peterstace/simplefeatures/internal/jts/jtsgen"
 
 // Relate calculates the DE-9IM matrix between two [Geometry] values,
 // describing how they relate to each other.
@@ -65,16 +65,8 @@ func relateWithEmptyInput(a, b Geometry) string {
 // jtsRelateNG invokes the JTS port's RelateNG operation.
 func jtsRelateNG(a, b Geometry) (string, error) {
 	return catch(func() (string, error) {
-		jtsA, err := toJTS(a)
-		if err != nil {
-			return "", wrap(err, "converting geometry A to JTS")
-		}
-		jtsB, err := toJTS(b)
-		if err != nil {
-			return "", wrap(err, "converting geometry B to JTS")
-		}
-		im := jts.OperationRelateng_RelateNG_RelateMatrix(jtsA, jtsB)
-		result := im.String()
+		im := jtsgen.OperationRelateng_RelateNG_relate_Geometry_Geometry(jtsFromGeom(a), jtsFromGeom(b))
+		result := im.ToString().Go()
 		return result, validateIntersectionMatrix(result)
 	})
 }
