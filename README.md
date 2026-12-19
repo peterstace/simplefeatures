@@ -51,6 +51,7 @@ The following operations are supported:
 - **Buffer:** buffer with configurable end cap styles, join styles, and single-sided mode.
 - **Prepared geometries:** preprocess a geometry for efficient repeated spatial predicate evaluation.
 - **Comparison:** exact equals.
+- **Collections:** homogenize nested collections by grouping points and lines.
 - **Linear Interpolation:** interpolate point, interpolate evenly spaced points.
 - **Properties:** is simple, is empty, dimension, is clockwise, is counter-clockwise, validate.
 - **Envelope operations:** intersects, contains, covers, distance, expand to include, center, width, height, area, bounding diagonal.
