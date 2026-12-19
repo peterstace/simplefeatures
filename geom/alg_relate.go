@@ -194,17 +194,27 @@ func CoveredBy(a, b Geometry) (bool, error) {
 //
 // 3. The intersection must not equal either of the input geometries.
 func Crosses(a, b Geometry) (bool, error) {
+	pattern := crossesPattern(a, b)
+	if pattern == "" {
+		return false, nil
+	}
+	return relateMatchesAnyPattern(a, b, pattern)
+}
+
+// Use the same dimensions for prepared and ordinary Crosses. RelateNG's
+// crosses predicate ignores empty members when finding a collection's dimension.
+func crossesPattern(a, b Geometry) string {
 	dimA := a.Dimension()
 	dimB := b.Dimension()
 	switch {
 	case dimA < dimB: // Point/Line, Point/Area, Line/Area
-		return relateMatchesAnyPattern(a, b, "T*T******")
+		return "T*T******"
 	case dimA > dimB: // Line/Point, Area/Point, Area/Line
-		return relateMatchesAnyPattern(a, b, "T*****T**")
+		return "T*****T**"
 	case dimA == 1 && dimB == 1: // Line/Line
-		return relateMatchesAnyPattern(a, b, "0********")
+		return "0********"
 	default:
-		return false, nil
+		return ""
 	}
 }
 

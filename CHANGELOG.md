@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Add `PreparedGeometry.Crosses` for repeated crossing tests, including
+  geometry collections on either side.
+
 ## v0.60.0
 
 2026-12-18

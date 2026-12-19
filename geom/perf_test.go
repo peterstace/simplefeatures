@@ -478,6 +478,29 @@ func BenchmarkRelate(b *testing.B) {
 	}
 }
 
+func BenchmarkPreparedCrosses(b *testing.B) {
+	poly := regularPolygon(geom.XY{0, 0}, 1, 1000).AsGeometry()
+	line := test.FromWKT(b, "LINESTRING(-2 0,2 0)")
+	prep, err := geom.Prepare(poly)
+	if err != nil {
+		b.Fatal(err)
+	}
+	b.Run("ordinary", func(b *testing.B) {
+		for i := 0; i < b.N; i++ {
+			if _, err := geom.Crosses(poly, line); err != nil {
+				b.Fatal(err)
+			}
+		}
+	})
+	b.Run("prepared", func(b *testing.B) {
+		for i := 0; i < b.N; i++ {
+			if _, err := prep.Crosses(line); err != nil {
+				b.Fatal(err)
+			}
+		}
+	})
+}
+
 func BenchmarkPreparedRelate(b *testing.B) {
 	for _, sz := range []int{100, 1000, 10000} {
 		b.Run(fmt.Sprintf("n=%d", sz), func(b *testing.B) {
