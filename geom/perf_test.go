@@ -161,6 +161,25 @@ func BenchmarkIntersectsMultiPointWithMultiPoint(b *testing.B) {
 	}
 }
 
+func BenchmarkIntersectsPointWithPolygon(b *testing.B) {
+	for _, sz := range []int{10, 100, 1000, 10000} {
+		b.Run(fmt.Sprintf("n=%d", sz), func(b *testing.B) {
+			rnd := rand.New(rand.NewSource(0))
+			points := make([]geom.Geometry, 1024)
+			for i := range points {
+				points[i] = geom.XY{X: rnd.Float64() - 0.5, Y: rnd.Float64() - 0.5}.AsPoint().AsGeometry()
+			}
+			poly := regularPolygon(geom.XY{}, 1.0, sz).AsGeometry()
+			b.ResetTimer()
+			for i := 0; i < b.N; i++ {
+				if !geom.Intersects(points[i%len(points)], poly) {
+					b.Fatal("should intersect")
+				}
+			}
+		})
+	}
+}
+
 func BenchmarkPolygonSingleRingValidation(b *testing.B) {
 	for _, sz := range []int{10, 100, 1000, 10000} {
 		b.Run(fmt.Sprintf("n=%d", sz), func(b *testing.B) {
