@@ -77,6 +77,16 @@ func TestGeometryCollectionHomogenize(t *testing.T) {
 			"MULTIPOLYGON(((0 0,1 0,0 1,0 0)),((2 2,3 2,2 3,2 2)))",
 		},
 		{
+			"drop empty polygons from multipolygon",
+			"GEOMETRYCOLLECTION(MULTIPOLYGON(EMPTY,((0 0,1 0,0 1,0 0))))",
+			"MULTIPOLYGON(((0 0,1 0,0 1,0 0)))",
+		},
+		{
+			"drop empty polygons from multipolygon with Z",
+			"GEOMETRYCOLLECTION Z(POINT Z(1 2 3),MULTIPOLYGON Z(((0 0 1,1 0 1,0 1 1,0 0 1)),EMPTY,((2 2 1,3 2 1,2 3 1,2 2 1))))",
+			"GEOMETRYCOLLECTION Z(MULTIPOLYGON Z(((0 0 1,1 0 1,0 1 1,0 0 1)),((2 2 1,3 2 1,2 3 1,2 2 1))),POINT Z(1 2 3))",
+		},
+		{
 			"combine points in order",
 			"GEOMETRYCOLLECTION(POINT(2 3),MULTIPOINT((1 2),EMPTY,(2 3)))",
 			"MULTIPOINT((2 3),(1 2),(2 3))",

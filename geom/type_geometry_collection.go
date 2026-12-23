@@ -544,8 +544,9 @@ func (c GeometryCollection) IsCCW() bool {
 // Homogenize flattens nested collections and discards empty geometries.
 // It collects points into a [MultiPoint] and lines into a [MultiLineString],
 // using a [Point] or [LineString] for a single non-empty member. Each
-// non-empty [Polygon] and [MultiPolygon] stays intact because combining
-// them could form an invalid [MultiPolygon].
+// non-empty [Polygon] and [MultiPolygon] stays separate because combining
+// them could form an invalid [MultiPolygon]. Empty members of a
+// [MultiPolygon] are dropped.
 //
 // A single result is returned directly. Otherwise the result is a collection
 // ordered by multipolygons, polygons, lines, then points. Within each group
@@ -560,38 +561,48 @@ func (c GeometryCollection) Homogenize() Geometry {
 		}
 		switch g.Type() {
 		case TypeMultiPolygon:
-			multiPolys = append(multiPolys, g)
+			var nonEmpty []Polygon
+			mp := g.MustAsMultiPolygon()
+			for i := 0; i < mp.NumPolygons(); i++ {
+				if poly := mp.PolygonN(i); !poly.IsEmpty() {
+					nonEmpty = append(nonEmpty, poly)
+				}
+			}
+			multiPolys = append(multiPolys, NewMultiPolygon(nonEmpty).AsGeometry())
 		case TypePolygon:
 			polys = append(polys, g)
 		case TypeLineString:
 			lines = append(lines, g.MustAsLineString())
 		case TypeMultiLineString:
-			for _, line := range g.MustAsMultiLineString().lines {
-				if !line.IsEmpty() {
+			mls := g.MustAsMultiLineString()
+			for i := 0; i < mls.NumLineStrings(); i++ {
+				if line := mls.LineStringN(i); !line.IsEmpty() {
 					lines = append(lines, line)
 				}
 			}
 		case TypePoint:
 			points = append(points, g.MustAsPoint())
 		case TypeMultiPoint:
-			for _, pt := range g.MustAsMultiPoint().points {
-				if !pt.IsEmpty() {
+			mp := g.MustAsMultiPoint()
+			for i := 0; i < mp.NumPoints(); i++ {
+				if pt := mp.PointN(i); !pt.IsEmpty() {
 					points = append(points, pt)
 				}
 			}
 		}
 	})
 
-	geoms := append(multiPolys, polys...)
+	geoms := append([]Geometry(nil), multiPolys...)
+	geoms = append(geoms, polys...)
 	if len(lines) == 1 {
 		geoms = append(geoms, lines[0].AsGeometry())
 	} else if len(lines) > 1 {
-		geoms = append(geoms, MultiLineString{nilIfEmpty(lines), c.ctype}.AsGeometry())
+		geoms = append(geoms, NewMultiLineString(lines).AsGeometry())
 	}
 	if len(points) == 1 {
 		geoms = append(geoms, points[0].AsGeometry())
 	} else if len(points) > 1 {
-		geoms = append(geoms, MultiPoint{nilIfEmpty(points), c.ctype}.AsGeometry())
+		geoms = append(geoms, NewMultiPoint(points).AsGeometry())
 	}
 	if len(geoms) == 1 {
 		return geoms[0]
