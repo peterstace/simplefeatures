@@ -35,11 +35,18 @@ func (l linearInterpolator) interpolate(frac float64) Point {
 	p0 := l.seq.Get(idx + 0)
 	p1 := l.seq.Get(idx + 1)
 
+	// The first segment has no length if the sequence starts with repeated
+	// points. It's only selected when the result is the start point.
+	segLen := p0.XY.distanceTo(p1.XY)
+	if segLen == 0 {
+		return p0.AsPoint()
+	}
+
 	partial := frac * l.total
 	if idx-1 >= 0 {
 		partial -= l.cumulative[idx-1]
 	}
-	partial /= p0.XY.distanceTo(p1.XY)
+	partial /= segLen
 
 	return interpolateCoords(p0, p1, partial).AsPoint()
 }
