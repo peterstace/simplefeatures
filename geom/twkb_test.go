@@ -1036,6 +1036,38 @@ func TestUnmarshalTWKBHugeCount(t *testing.T) {
 	})
 }
 
+func TestUnmarshalTWKBSizeBoundary(t *testing.T) {
+	t.Run("concatenated points", func(t *testing.T) {
+		// The first point has an X but no Y. The type byte of the second
+		// point must not be read as the missing coordinate.
+		buf := []byte{1, 2, 1, 2, 1, 0, 6, 8}
+		size, ok, err := geom.UnmarshalTWKBSize(buf)
+		hard.NoErr(t, err)
+		hard.True(t, ok)
+		hard.Eq(t, size, 4)
+		_, err = geom.UnmarshalTWKB(buf)
+		hard.Err(t, err)
+		g, err := geom.UnmarshalTWKB(buf[size:])
+		hard.NoErr(t, err)
+		hard.ExactEqualsWKT(t, g, "POINT(3 4)")
+	})
+	t.Run("collection member", func(t *testing.T) {
+		// The collection has room for both coordinates, but its point doesn't.
+		_, err := geom.UnmarshalTWKB([]byte{7, 0, 1, 1, 2, 1, 2, 4})
+		hard.Err(t, err)
+	})
+	t.Run("bounding box", func(t *testing.T) {
+		// Only three of the four bounding box values fit.
+		_, _, err := geom.UnmarshalTWKBEnvelope([]byte{1, 3, 3, 2, 0, 4, 0})
+		hard.Err(t, err)
+	})
+	t.Run("ID list", func(t *testing.T) {
+		// The point count fits, but its ID is outside the declared size.
+		_, _, err := geom.UnmarshalTWKBIDList([]byte{4, 6, 1, 1, 2})
+		hard.Err(t, err)
+	})
+}
+
 // TestUnmarshalTWKBHugeSize checks that a size varint larger than the
 // remaining input is rejected, even when it is too large to fit in an int.
 // Each input is POINT(1 2) with only the size flag set in the metadata header.
