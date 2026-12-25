@@ -5,6 +5,9 @@
 - Add `PreparedGeometry.Crosses` for repeated crossing tests, including
   geometry collections on either side.
 
+- Add `GeometryCollection.Homogenize` to flatten nested collections, discard
+  empty geometries and group points and lines while keeping polygons separate.
+
 ## v0.60.0
 
 2026-12-18
