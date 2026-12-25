@@ -5,6 +5,11 @@
 - Add `GeometryCollection.Homogenize` to flatten nested collections, discard
   empty geometries and group points and lines while keeping polygons separate.
 
+- Fix `LineString.InterpolatePoint` and
+  `LineString.InterpolateEvenlySpacedPoints` returning a point with NaN
+  coordinates for the start of a `LineString` whose first point is repeated.
+  They now return the start point.
+
 ## v0.60.0
 
 2026-12-18

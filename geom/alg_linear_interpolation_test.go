@@ -78,12 +78,25 @@ func TestInterpolatePoint(t *testing.T) {
 		{"LINESTRING(0 0,3 0,3 1)", 0.250, "POINT(1.0 0.0)"},
 		{"LINESTRING(0 0,3 0,3 1)", 0.375, "POINT(1.5 0.0)"},
 		{"LINESTRING(0 0,3 0,3 1)", 0.875, "POINT(3.0 0.5)"},
+
+		// Repeated points at the start
+		{"LINESTRING(1 2,1 2,3 2)", -0.5, "POINT(1 2)"},
+		{"LINESTRING(1 2,1 2,3 2)", 0.0, "POINT(1 2)"},
+		{"LINESTRING(1 2,1 2,3 2)", 0.5, "POINT(2 2)"},
+		{"LINESTRING(1 2,1 2,3 2)", 1.0, "POINT(3 2)"},
+		{"LINESTRING(1 2,1 2,1 2,3 2)", 0.0, "POINT(1 2)"},
+		{"LINESTRING ZM (1 2 3 4,1 2 5 6,3 2 7 8)", 0.0, "POINT ZM (1 2 3 4)"},
+
+		// Repeated points in the middle and at the end
+		{"LINESTRING(1 2,2 2,2 2,3 2)", 0.5, "POINT(2 2)"},
+		{"LINESTRING(1 2,3 2,3 2)", 1.0, "POINT(3 2)"},
 	} {
 		t.Run(strconv.Itoa(i), func(t *testing.T) {
 			ls := test.FromWKT(t, tc.lsWKT).MustAsLineString()
 			t.Logf("ls:   %v", ls.AsText())
 			t.Logf("frac: %v", tc.frac)
 			got := ls.InterpolatePoint(tc.frac).AsGeometry()
+			hard.NoErr(t, got.Validate()) // ExactEqualsWKT doesn't detect NaN.
 			hard.ExactEqualsWKT(t, got, tc.wantWKT)
 		})
 	}
@@ -122,10 +135,14 @@ func TestInterpolateEvenlySpacedPoints(t *testing.T) {
 		{"LINESTRING(0 0,1 0,2 0,3 0,3 1)", 5, "MULTIPOINT(0 0,1 0,2 0,3 0,3 1)"},
 		{"LINESTRING(0 0,        3 0,3 1)", 5, "MULTIPOINT(0 0,1 0,2 0,3 0,3 1)"},
 		{"LINESTRING(0 0,        3 0,3 1)", 1, "MULTIPOINT(2 0)"},
+
+		{"LINESTRING(1 1,1 1,3 1)", 1, "MULTIPOINT((2 1))"},
+		{"LINESTRING(1 1,1 1,3 1)", 3, "MULTIPOINT((1 1),(2 1),(3 1))"},
 	} {
 		t.Run(strconv.Itoa(i), func(t *testing.T) {
 			ls := test.FromWKT(t, tc.lsWKT).MustAsLineString()
 			got := ls.InterpolateEvenlySpacedPoints(tc.n).AsGeometry()
+			hard.NoErr(t, got.Validate()) // ExactEqualsWKT doesn't detect NaN.
 			hard.ExactEqualsWKT(t, got, tc.wantWKT)
 		})
 	}
