@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Reject TWKB data that would read past a geometry's declared size. Previously,
+  a truncated geometry could consume bytes from the next geometry in a stream.
+
 - Add `GeometryCollection.Homogenize` to flatten nested collections, discard
   empty geometries and group points and lines while keeping polygons separate.
 
