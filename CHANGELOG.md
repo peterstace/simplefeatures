@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Improve the performance of `Intersects` between a `Point` or `MultiPoint` and
+  a `Polygon` or `MultiPolygon`. For a single `Point` and `Polygon`, it's
+  around 4 times faster when the polygon has 10 vertices, and 7 to 10 times
+  faster when it has between 100 and 10,000. The results are unchanged.
+
 ## v0.60.0
 
 2026-12-18

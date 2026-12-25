@@ -2,6 +2,7 @@ package geom
 
 import (
 	"fmt"
+	"math"
 	"strconv"
 	"testing"
 )
@@ -137,6 +138,22 @@ func TestPointInRing(t *testing.T) {
 				{"POINT(2 0.5)", exterior},
 			},
 		},
+		{
+			// Has repeated vertices.
+			wkt: "POLYGON((0 0,0 0,4 0,4 2,4 2,4 2,2 4,0 2,0 0,0 0))",
+			subTests: []subTestCase{
+				{"POINT(-1 0)", exterior},
+				{"POINT(0 0)", boundary},
+				{"POINT(5 0)", exterior},
+				{"POINT(-1 2)", exterior},
+				{"POINT(0 2)", boundary},
+				{"POINT(2 2)", interior},
+				{"POINT(4 2)", boundary},
+				{"POINT(5 2)", exterior},
+				{"POINT(2 4)", boundary},
+				{"POINT(5 4)", exterior},
+			},
+		},
 	} {
 		g, err := UnmarshalWKT(tc.wkt)
 		if err != nil {
@@ -264,6 +281,63 @@ func TestPointInPolygon(t *testing.T) {
 				t.Log("want", tt.side)
 				t.Log("got", got)
 				t.Error("mismatch")
+			}
+		})
+	}
+}
+
+func TestPointInPolygonHoleDirection(t *testing.T) {
+	for _, tc := range []struct {
+		name string
+		wkt  string
+	}{
+		{"same as shell", "POLYGON((0 0,9 0,9 9,0 9,0 0),(3 3,6 3,6 6,3 6,3 3))"},
+		{"opposite to shell", "POLYGON((0 0,9 0,9 9,0 9,0 0),(3 3,3 6,6 6,6 3,3 3))"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			g, err := UnmarshalWKT(tc.wkt)
+			if err != nil {
+				t.Fatal(err)
+			}
+			il := newIndexedLines(g.MustAsPolygon().Boundary().asLines())
+			for _, st := range []struct {
+				pt   XY
+				side side
+			}{
+				{XY{-1, 4}, exterior},
+				{XY{0, 4}, boundary},
+				{XY{1, 4}, interior},
+				{XY{3, 4}, boundary},
+				{XY{4, 4}, exterior},
+				{XY{6, 4}, boundary},
+				{XY{7, 4}, interior},
+				{XY{9, 4}, boundary},
+				{XY{10, 4}, exterior},
+			} {
+				if got := relatePointToPolygon(st.pt, il); got != st.side {
+					t.Errorf("pt=%v want=%v got=%v", st.pt, st.side, got)
+				}
+			}
+		})
+	}
+}
+
+func TestPointInRingNaN(t *testing.T) {
+	g, err := UnmarshalWKT("POLYGON((0 0,2 0,2 2,0 2,0 0))")
+	if err != nil {
+		t.Fatal(err)
+	}
+	poly := g.MustAsPolygon()
+	il := newIndexedLines(poly.Boundary().asLines())
+
+	nan := math.NaN()
+	for _, pt := range []XY{{nan, 1}, {1, nan}, {nan, nan}} {
+		t.Run(fmt.Sprint(pt), func(t *testing.T) {
+			if got := relatePointToRing(pt, poly.ExteriorRing()); got != exterior {
+				t.Errorf("non-indexed: want=%v got=%v", exterior, got)
+			}
+			if got := relatePointToPolygon(pt, il); got != exterior {
+				t.Errorf("indexed: want=%v got=%v", exterior, got)
 			}
 		})
 	}
