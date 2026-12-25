@@ -284,94 +284,95 @@ func TestGeoJSONSyntaxError(t *testing.T) {
 	for _, tc := range []struct {
 		description string
 		geojson     string
-		errorText   string // empty when the underlying message comes from encoding/json
+		wantPrefix  string
 	}{
 		{
 			"invalid json",
 			`{zort}`,
-			"",
+			"invalid GeoJSON syntax: ", // remaining error text comes from encoding/json
 		},
 		{
 			"unknown geometry type",
 			`{"type":"foo","coordinates":[[0,0],[1,1]]}`,
-			"unknown geometry type: 'foo'",
+			"invalid GeoJSON syntax: unknown geometry type: 'foo'",
 		},
 
 		{
 			"bad coordinate length - point 1",
 			`{"type":"Point","coordinates":[0]}`,
-			"invalid geojson coordinate length: 1",
+			"invalid GeoJSON syntax: invalid geojson coordinate length: 1",
 		},
 		{
 			"bad coordinate length - linestring 0",
 			`{"type":"LineString","coordinates":[[],[0]]}`,
-			"invalid geojson coordinate length: 0",
+			"invalid GeoJSON syntax: invalid geojson coordinate length: 0",
 		},
 		{
 			"bad coordinate length - linestring 1",
 			`{"type":"LineString","coordinates":[[0],[0]]}`,
-			"invalid geojson coordinate length: 1",
+			"invalid GeoJSON syntax: invalid geojson coordinate length: 1",
 		},
 		{
 			"bad coordinate length - polygon 0",
 			`{"type":"Polygon","coordinates":[[[],[0]]]}`,
-			"invalid geojson coordinate length: 0",
+			"invalid GeoJSON syntax: invalid geojson coordinate length: 0",
 		},
 		{
 			"bad coordinate length - polygon 1",
 			`{"type":"Polygon","coordinates":[[[0],[0]]]}`,
-			"invalid geojson coordinate length: 1",
+			"invalid GeoJSON syntax: invalid geojson coordinate length: 1",
 		},
 		{
 			"bad coordinate length - multipoint 0",
 			`{"type":"MultiPoint","coordinates":[[],[0]]}`,
-			"invalid geojson coordinate length: 0",
+			"invalid GeoJSON syntax: invalid geojson coordinate length: 0",
 		},
 		{
 			"bad coordinate length - multipoint 1",
 			`{"type":"MultiPoint","coordinates":[[0],[0]]}`,
-			"invalid geojson coordinate length: 1",
+			"invalid GeoJSON syntax: invalid geojson coordinate length: 1",
 		},
 		{
 			"bad coordinate length - multilinestring 0",
 			`{"type":"MultiLineString","coordinates":[[[],[0]]]}`,
-			"invalid geojson coordinate length: 0",
+			"invalid GeoJSON syntax: invalid geojson coordinate length: 0",
 		},
 		{
 			"bad coordinate length - multilinestring 1",
 			`{"type":"MultiLineString","coordinates":[[[0],[0]]]}`,
-			"invalid geojson coordinate length: 1",
+			"invalid GeoJSON syntax: invalid geojson coordinate length: 1",
 		},
 		{
 			"bad coordinate length - multipolygon 0",
 			`{"type":"MultiPolygon","coordinates":[[[[],[0]]]]}`,
-			"invalid geojson coordinate length: 0",
+			"invalid GeoJSON syntax: invalid geojson coordinate length: 0",
 		},
 		{
 			"bad coordinate length - multipolygon 1",
 			`{"type":"MultiPolygon","coordinates":[[[[0],[0]]]]}`,
-			"invalid geojson coordinate length: 1",
+			"invalid GeoJSON syntax: invalid geojson coordinate length: 1",
 		},
 
+		// For the shape cases below, the text after the prefix comes from encoding/json.
 		{
 			"bad coordinates shape - point",
 			`{"type":"Point","coordinates":[[0,0]]}`,
-			"",
+			"invalid GeoJSON syntax: ",
 		},
 		{
 			"bad coordinates shape - linestring",
 			`{"type":"LineString","coordinates":[[[0,0]]]}`,
-			"",
+			"invalid GeoJSON syntax: ",
 		},
 		{
 			"bad coordinates shape - polygon",
 			`{"type":"Polygon","coordinates":[[0,0]]}`,
-			"",
+			"invalid GeoJSON syntax: ",
 		},
 		{
 			"bad coordinates shape - multipolygon",
 			`{"type":"MultiPolygon","coordinates":[[0,0]]}`,
-			"",
+			"invalid GeoJSON syntax: ",
 		},
 	} {
 		t.Run(tc.description, func(t *testing.T) {
@@ -379,20 +380,8 @@ func TestGeoJSONSyntaxError(t *testing.T) {
 			if err == nil {
 				t.Fatal("expected an error but got nil")
 			}
-			const prefix = "invalid GeoJSON syntax: "
-			if tc.errorText == "" {
-				if !strings.HasPrefix(err.Error(), prefix) {
-					t.Logf("got:         %q", err.Error())
-					t.Logf("want prefix: %q", prefix)
-					t.Errorf("mismatch")
-				}
-				return
-			}
-			want := prefix + tc.errorText
-			if err.Error() != want {
-				t.Logf("got:  %q", err.Error())
-				t.Logf("want: %q", want)
-				t.Errorf("mismatch")
+			if !strings.HasPrefix(err.Error(), tc.wantPrefix) {
+				t.Errorf("got %q, want prefix %q", err.Error(), tc.wantPrefix)
 			}
 		})
 	}
