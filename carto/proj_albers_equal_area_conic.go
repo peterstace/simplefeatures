@@ -80,11 +80,11 @@ func (c *AlbersEqualAreaConic) Reverse(xy geom.XY) geom.XY {
 		n  = (sin(φ1) + sin(φ2)) / 2
 		C  = sq(cos(φ1)) + 2*n*sin(φ1)
 		ρ0 = R * sqrt(C-2*n*sin(φ0)) / n
-		ρ  = R * sqrt(sq(x)+sq(ρ0-y))
-		θ  = atan(x / (ρ0 - y))
+		ρ  = sqrt(sq(x) + sq(ρ0-y))
+		θ  = coneAngle(n, x, y, ρ0, R)
 	)
 	var (
-		φ = asin((C - ρ*ρ*n*n) / (2 * n))
+		φ = asin((C - sq(ρ*n/R)) / (2 * n))
 		λ = λ0 + θ/n
 	)
 	return geom.XY{X: rtod(λ), Y: rtod(φ)}

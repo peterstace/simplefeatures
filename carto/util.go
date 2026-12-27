@@ -54,12 +54,13 @@ func atan2(y, x float64) float64 {
 	return math.Atan2(y, x)
 }
 
+// asin is math.Asin, except that rounding errors that move x just outside of
+// [-1, 1] don't cause a NaN result.
 func asin(x float64) float64 {
+	if abs := math.Abs(x); abs > 1 && abs < 1+1e-12 {
+		x = sign(x)
+	}
 	return math.Asin(x)
-}
-
-func acos(x float64) float64 {
-	return math.Acos(x)
 }
 
 func exp(x float64) float64 {
@@ -84,4 +85,18 @@ func cot(x float64) float64 {
 
 func sq(x float64) float64 {
 	return x * x
+}
+
+// coneAngle returns the angle of (x, y) around the apex of a conic projection,
+// which is at (0, ρ0). The cone constant is n. The angle is undefined at the
+// apex, so 0 (the central meridian) is used for points that only differ from
+// it by rounding errors.
+func coneAngle(n, x, y, ρ0, radius float64) float64 {
+	// Only y includes the offset ρ0, which can be enormous when the
+	// origin is near the opposite pole. Scale the x tolerance by the
+	// sphere radius instead, so a distinct point keeps its longitude.
+	if math.Abs(x) <= 1e-12*radius && math.Abs(ρ0-y) <= 1e-12*math.Abs(ρ0) {
+		return 0
+	}
+	return atan2(sign(n)*x, sign(n)*(ρ0-y))
 }

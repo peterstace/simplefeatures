@@ -5,6 +5,19 @@
 - Add `GeometryCollection.Homogenize` to flatten nested collections, discard
   empty geometries and group points and lines while keeping polygons separate.
 
+- Fix `Reverse` for several projections in the `carto` package.
+  `AlbersEqualAreaConic` returned a NaN latitude for almost every input unless
+  the earth radius was 1. `Orthographic` and `AzimuthalEquidistant` returned
+  NaN at the center of the projection, and rounding could cause NaN at the
+  poles. `Orthographic` returned a longitude that was off by 180 degrees for
+  locations on the far side of a pole, and the three conic projections returned
+  a wrong longitude for locations more than 90 degrees around the cone from the
+  central meridian.
+
+- Fix `AzimuthalEquidistant.Forward` in the `carto` package close to the center
+  of the projection. It returned NaN at the center itself for about one in ten
+  centers, and could be off by more than 10cm for others.
+
 ## v0.60.0
 
 2026-12-18

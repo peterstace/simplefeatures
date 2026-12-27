@@ -104,7 +104,7 @@ func (c *EquidistantConic) Reverse(xy geom.XY) geom.XY {
 
 		ρ = sign(n) * sqrt(x*x+(ρ0-y)*(ρ0-y))
 
-		θ = atan(x / (ρ0 - y))
+		θ = coneAngle(n, x, y, ρ0, 1)
 
 		φr = G - ρ
 		λr = λ0r + θ/n
