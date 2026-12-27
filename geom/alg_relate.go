@@ -194,27 +194,30 @@ func CoveredBy(a, b Geometry) (bool, error) {
 //
 // 3. The intersection must not equal either of the input geometries.
 func Crosses(a, b Geometry) (bool, error) {
-	pattern := crossesPattern(a, b)
-	if pattern == "" {
+	pattern, ok := crossesPattern(a, b)
+	if !ok {
 		return false, nil
 	}
 	return relateMatchesAnyPattern(a, b, pattern)
 }
 
-// Use the same dimensions for prepared and ordinary Crosses. RelateNG's
-// crosses predicate ignores empty members when finding a collection's dimension.
-func crossesPattern(a, b Geometry) string {
+// crossesPattern gives the DE-9IM pattern that matches when a crosses b. It
+// returns false if geometries with the dimensions of a and b can never cross.
+//
+// Empty members count towards the dimension of a geometry collection. RelateNG's
+// crosses predicate ignores them, so it can give a different result.
+func crossesPattern(a, b Geometry) (string, bool) {
 	dimA := a.Dimension()
 	dimB := b.Dimension()
 	switch {
 	case dimA < dimB: // Point/Line, Point/Area, Line/Area
-		return "T*T******"
+		return "T*T******", true
 	case dimA > dimB: // Line/Point, Area/Point, Area/Line
-		return "T*****T**"
+		return "T*****T**", true
 	case dimA == 1 && dimB == 1: // Line/Line
-		return "0********"
+		return "0********", true
 	default:
-		return ""
+		return "", false
 	}
 }
 

@@ -73,8 +73,8 @@ func (p PreparedGeometry) Covers(g Geometry) (bool, error) {
 
 // Crosses reports whether the prepared geometry crosses g, as defined by [Crosses].
 func (p PreparedGeometry) Crosses(g Geometry) (bool, error) {
-	pattern := crossesPattern(p.geom, g)
-	if pattern == "" {
+	pattern, ok := crossesPattern(p.geom, g)
+	if !ok {
 		return false, nil
 	}
 	return p.eval(g, func(jtsG *jts.Geom_Geometry) bool {
