@@ -5,6 +5,9 @@
 - Add `GeometryCollection.Homogenize` to flatten nested collections, discard
   empty geometries and group points and lines while keeping polygons separate.
 
+- Extra slice copies may increase allocations in `UnmarshalTWKB` for
+  non-empty geometries. Decoding results are unchanged.
+
 ## v0.60.0
 
 2026-12-18
