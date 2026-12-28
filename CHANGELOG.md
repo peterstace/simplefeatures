@@ -3,7 +3,17 @@
 ## Unreleased
 
 - Add `PreparedGeometry.Crosses` for repeated crossing tests, including
-  geometry collections on either side.
+  geometry collections on either side. It uses the same RelateNG predicate as
+  `Crosses`, so it stops early and ignores empty collection members.
+
+- Fix `Crosses` and `Overlaps` giving wrong results for some geometry
+  collections with empty members, such as `GEOMETRYCOLLECTION(POLYGON EMPTY,
+  MULTIPOINT(1 1,3 3))`. Empty members no longer affect the dimension used to
+  decide the result. The functions now use RelateNG's predicates.
+
+- Fix `PreparedGeometry.Overlaps` giving wrong results for some geometry
+  collections, such as `GEOMETRYCOLLECTION(POLYGON((0 0,2 0,2 2,0 2,0 0)),
+  LINESTRING(1 1,5 1))`. It now uses RelateNG's overlaps predicate.
 
 - Add `GeometryCollection.Homogenize` to flatten nested collections, discard
   empty geometries and group points and lines while keeping polygons separate.

@@ -73,12 +73,8 @@ func (p PreparedGeometry) Covers(g Geometry) (bool, error) {
 
 // Crosses reports whether the prepared geometry crosses g, as defined by [Crosses].
 func (p PreparedGeometry) Crosses(g Geometry) (bool, error) {
-	pattern, ok := crossesPattern(p.geom, g)
-	if !ok {
-		return false, nil
-	}
 	return p.eval(g, func(jtsG *jts.Geom_Geometry) bool {
-		return p.relate.EvaluatePattern(jtsG, pattern)
+		return p.relate.EvaluatePredicate(jtsG, jts.OperationRelateng_RelatePredicate_Crosses())
 	})
 }
 
@@ -89,7 +85,9 @@ func (p PreparedGeometry) Disjoint(g Geometry) (bool, error) {
 
 // Overlaps reports whether the prepared geometry overlaps g.
 func (p PreparedGeometry) Overlaps(g Geometry) (bool, error) {
-	return p.eval(g, p.prep.Overlaps)
+	return p.eval(g, func(jtsG *jts.Geom_Geometry) bool {
+		return p.relate.EvaluatePredicate(jtsG, jts.OperationRelateng_RelatePredicate_Overlaps())
+	})
 }
 
 // Touches reports whether the prepared geometry touches g.
