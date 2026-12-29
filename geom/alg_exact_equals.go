@@ -168,15 +168,15 @@ func (c exactEqualsComparator) lineStringsEq(ls1, ls2 LineString, allowRotation 
 	}
 
 	// LineString.IsClosed isn't used because it treats NaN as unequal to NaN.
-	isClosed := func(seq Sequence) bool {
+	startEqualsEnd := func(seq Sequence) bool {
 		first, last := seq.GetXY(0), seq.GetXY(n-1)
 		return absDiff(first.X, last.X) == 0 && absDiff(first.Y, last.Y) == 0
 	}
 
 	// Next check if one curve is just the reversal of the other.
 	reversed := func(i int) int { return n - i - 1 }
-	areClosed := allowRotation && isClosed(c1) && isClosed(c2)
-	if revEq := sameCurve(identity, reversed); revEq || !areClosed {
+	canRotate := allowRotation && startEqualsEnd(c1) && startEqualsEnd(c2)
+	if revEq := sameCurve(identity, reversed); revEq || !canRotate {
 		return revEq
 	}
 
