@@ -30,6 +30,19 @@
   coordinates for the start of a `LineString` whose first point is repeated.
   They now return the start point.
 
+- Fix `LineString.InterpolatePoint` and
+  `LineString.InterpolateEvenlySpacedPoints` not always returning the exact end
+  point for the end of a `LineString` with two or more segments. In some cases,
+  the Z or M value was completely wrong.
+
+- Fix a panic in `LineString.InterpolatePoint` when the fraction is NaN. The
+  coordinates of the result are now NaN.
+
+- Fix `LineString.Length`, `LineString.InterpolatePoint`,
+  `LineString.InterpolateEvenlySpacedPoints` and `Densify` overflowing for
+  segments longer than about 1e154, and treating segments shorter than about
+  1e-162 as having no length.
+
 ## v0.60.0
 
 2026-12-18

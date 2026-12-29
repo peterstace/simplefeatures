@@ -28,13 +28,19 @@ func newLinearInterpolator(seq Sequence) linearInterpolator {
 func (l linearInterpolator) interpolate(frac float64) Point {
 	frac = math.Max(0, math.Min(1, frac))
 	target := frac * l.total
-	if target == 0 {
+	if frac == 1 {
+		// The position along the last segment can't be used for this, because
+		// the cumulative lengths are rounded.
+		return l.seq.Get(l.seq.Length() - 1).AsPoint()
+	}
+	if frac == 0 || target == 0 {
 		return l.seq.Get(0).AsPoint()
 	}
-	idx := sort.SearchFloat64s(l.cumulative, target)
-	if idx == l.seq.Length() {
-		return l.seq.Get(idx - 1).AsPoint()
+	if math.IsNaN(frac) {
+		c := l.seq.Get(0)
+		return interpolateCoords(c, c, frac).AsPoint()
 	}
+	idx := sort.SearchFloat64s(l.cumulative, target)
 
 	p0 := l.seq.Get(idx + 0)
 	p1 := l.seq.Get(idx + 1)
@@ -44,6 +50,7 @@ func (l linearInterpolator) interpolate(frac float64) Point {
 		partial -= l.cumulative[idx-1]
 	}
 	partial /= p0.XY.distanceTo(p1.XY)
+	partial = math.Min(1, partial) // can be just above 1 due to rounding
 
 	return interpolateCoords(p0, p1, partial).AsPoint()
 }

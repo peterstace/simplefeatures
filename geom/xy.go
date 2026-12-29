@@ -111,7 +111,12 @@ func (w XY) Less(o XY) bool {
 }
 
 func (w XY) distanceTo(o XY) float64 {
-	return math.Sqrt(w.distanceSquaredTo(o))
+	if sq := w.distanceSquaredTo(o); sq >= 1e-290 && sq <= math.MaxFloat64 {
+		return math.Sqrt(sq)
+	}
+	// The squared distance has overflowed, or is so small that it has lost
+	// precision or underflowed. Hypot is slower, but doesn't have that problem.
+	return math.Hypot(o.X-w.X, o.Y-w.Y)
 }
 
 func (w XY) distanceSquaredTo(o XY) float64 {

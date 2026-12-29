@@ -339,8 +339,7 @@ func (s LineString) Length() float64 {
 	for i := 0; i+1 < n; i++ {
 		xyA := s.seq.GetXY(i)
 		xyB := s.seq.GetXY(i + 1)
-		delta := xyA.Sub(xyB)
-		sum += delta.Length()
+		sum += xyA.distanceTo(xyB)
 	}
 	return sum
 }
@@ -456,7 +455,8 @@ func (s LineString) Simplify(threshold float64) LineString {
 
 // InterpolatePoint returns a [Point] interpolated along the [LineString] at the
 // given fraction. The fraction should be between 0 and 1, and will be clipped
-// to that range if outside of it. Z and M coordinates are also interpolated if
+// to that range if outside of it. If the fraction is NaN, then the coordinates
+// of the result are NaN. Z and M coordinates are also interpolated if
 // applicable.
 func (s LineString) InterpolatePoint(fraction float64) Point {
 	if s.IsEmpty() {
