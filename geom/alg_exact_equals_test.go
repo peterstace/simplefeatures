@@ -1,6 +1,7 @@
 package geom_test
 
 import (
+	"math"
 	"strconv"
 	"testing"
 
@@ -323,4 +324,148 @@ func TestExactEqualsNonSimpleRing(t *testing.T) {
 	g1 := test.FromWKT(t, wkt1, geom.NoValidate{})
 	g2 := test.FromWKT(t, wkt2, geom.NoValidate{})
 	hard.True(t, geom.ExactEquals(g1, g2, geom.IgnoreOrder))
+}
+
+func TestExactEqualsNonFinite(t *testing.T) {
+	var (
+		nan = math.NaN()
+		inf = math.Inf(1)
+	)
+	for _, dim := range []struct {
+		name string
+		set  func(*geom.Coordinates, float64)
+	}{
+		{"X", func(c *geom.Coordinates, v float64) { c.X = v }},
+		{"Y", func(c *geom.Coordinates, v float64) { c.Y = v }},
+		{"Z", func(c *geom.Coordinates, v float64) { c.Z = v }},
+		{"M", func(c *geom.Coordinates, v float64) { c.M = v }},
+	} {
+		point := func(v float64) geom.Geometry {
+			c := geom.Coordinates{XY: geom.XY{X: 1, Y: 2}, Z: 3, M: 4, Type: geom.DimXYZM}
+			dim.set(&c, v)
+			return geom.NewPoint(c).AsGeometry()
+		}
+		for _, tc := range []struct {
+			name       string
+			v1, v2     float64
+			want       bool
+			wantInfTol bool
+		}{
+			{"NaN and NaN", nan, nan, true, true},
+			{"NaN and finite", nan, 5, false, false},
+			{"NaN and +Inf", nan, inf, false, false},
+			{"NaN and -Inf", nan, -inf, false, false},
+			{"+Inf and +Inf", inf, inf, true, true},
+			{"-Inf and -Inf", -inf, -inf, true, true},
+			{"+Inf and -Inf", inf, -inf, false, true},
+			{"+Inf and finite", inf, 5, false, true},
+		} {
+			t.Run(dim.name+" "+tc.name, func(t *testing.T) {
+				g1, g2 := point(tc.v1), point(tc.v2)
+				for _, opts := range []struct {
+					name string
+					tol  float64
+					want bool
+				}{
+					{"zero tolerance", 0, tc.want},
+					{"finite tolerance", 10, tc.want},
+					{"infinite tolerance", inf, tc.wantInfTol},
+				} {
+					t.Run(opts.name, func(t *testing.T) {
+						tols := []geom.ExactEqualsOption{
+							geom.ToleranceXY(opts.tol),
+							geom.ToleranceZ(opts.tol),
+							geom.ToleranceM(opts.tol),
+						}
+						hard.Eq(t, geom.ExactEquals(g1, g2, tols...), opts.want)
+						hard.Eq(t, geom.ExactEquals(g2, g1, tols...), opts.want)
+					})
+				}
+			})
+		}
+	}
+}
+
+// TestExactEqualsNonFiniteXYChecksOtherAxis checks that when X is the same
+// non-finite value in both points, their Y values are still compared (and the
+// other way around).
+func TestExactEqualsNonFiniteXYChecksOtherAxis(t *testing.T) {
+	for _, v := range []float64{math.NaN(), math.Inf(1), math.Inf(-1)} {
+		for _, tc := range []struct {
+			name   string
+			p1, p2 geom.XY
+		}{
+			{"X", geom.XY{X: v, Y: 2}, geom.XY{X: v, Y: 5}},
+			{"Y", geom.XY{X: 2, Y: v}, geom.XY{X: 5, Y: v}},
+		} {
+			t.Run(tc.name+" "+strconv.FormatFloat(v, 'g', -1, 64), func(t *testing.T) {
+				g1 := tc.p1.AsPoint().AsGeometry()
+				g2 := tc.p2.AsPoint().AsGeometry()
+				hard.NotExactEquals(t, g1, g2)
+				hard.NotExactEquals(t, g1, g2, geom.ToleranceXY(2.9))
+				hard.ExactEquals(t, g1, g2, geom.ToleranceXY(3.1))
+			})
+		}
+	}
+}
+
+func TestExactEqualsNaNIgnoreOrder(t *testing.T) {
+	nan := math.NaN()
+	lineString := func(coords ...float64) geom.Geometry {
+		return geom.NewLineString(geom.NewSequence(coords, geom.DimXYZ)).AsGeometry()
+	}
+	var (
+		forward  = lineString(0, 0, nan, 1, 1, 5)
+		reversed = lineString(1, 1, 5, 0, 0, nan)
+		noNaN    = lineString(1, 1, 5, 0, 0, 5)
+	)
+	hard.NotExactEquals(t, forward, reversed)
+	hard.ExactEquals(t, forward, reversed, geom.IgnoreOrder)
+	hard.NotExactEquals(t, forward, noNaN, geom.IgnoreOrder)
+}
+
+// TestExactEqualsNaNIgnoreOrderRings checks that the start point of a polygon
+// ring is ignored when the ring contains a NaN, including when the NaN is in
+// the point that closes the ring.
+func TestExactEqualsNaNIgnoreOrderRings(t *testing.T) {
+	nan := math.NaN()
+
+	// The rings are given without their closing point.
+	for _, tc := range []struct {
+		name string
+		ring []geom.XY
+	}{
+		{"triangle with NaN X", []geom.XY{{X: nan, Y: 0}, {X: 1, Y: 0}, {X: 1, Y: 1}}},
+		{"triangle with NaN Y", []geom.XY{{X: 0, Y: nan}, {X: 1, Y: 0}, {X: 1, Y: 1}}},
+		{"quad with NaN X", []geom.XY{{X: nan, Y: 0}, {X: 1, Y: 0}, {X: 1, Y: 1}, {X: 0, Y: 1}}},
+		{"quad with NaN Y", []geom.XY{{X: 0, Y: nan}, {X: 1, Y: 0}, {X: 1, Y: 1}, {X: 0, Y: 1}}},
+		{"quad with NaN X and Y", []geom.XY{{X: nan, Y: nan}, {X: 1, Y: 0}, {X: 1, Y: 1}, {X: 0, Y: 1}}},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			n := len(tc.ring)
+			polygon := func(start, step int) geom.Geometry {
+				var coords []float64
+				for i := 0; i <= n; i++ {
+					xy := tc.ring[(start+i*step)%n]
+					coords = append(coords, xy.X, xy.Y)
+				}
+				ring := geom.NewLineString(geom.NewSequence(coords, geom.DimXY))
+				return geom.NewPolygon([]geom.LineString{ring}).AsGeometry()
+			}
+
+			original := polygon(0, 1)
+			for start := 0; start < n; start++ {
+				t.Run(strconv.Itoa(start), func(t *testing.T) {
+					rotated := polygon(start, 1)
+					hard.ExactEquals(t, original, rotated, geom.IgnoreOrder)
+					hard.ExactEquals(t, rotated, original, geom.IgnoreOrder)
+
+					// Stepping by n-1 walks the ring backwards.
+					reversed := polygon(start, n-1)
+					hard.ExactEquals(t, original, reversed, geom.IgnoreOrder)
+					hard.ExactEquals(t, reversed, original, geom.IgnoreOrder)
+				})
+			}
+		})
+	}
 }
