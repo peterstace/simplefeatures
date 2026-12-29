@@ -21,16 +21,12 @@ func relatePointToRing(pt XY, ring LineString) side {
 	n := seq.Length()
 
 	var count int
-	for i := 1; i < n; i++ {
-		a, b := seq.GetXY(i-1), seq.GetXY(i)
-
-		// Most segments in a large ring are entirely above or below pt.
-		// Skipping them here avoids a function call per segment.
-		if (pt.Y < a.Y && pt.Y < b.Y) || (pt.Y > a.Y && pt.Y > b.Y) || a == b {
+	for i := 0; i < n; i++ {
+		ln, ok := getLine(seq, i)
+		if !ok {
 			continue
 		}
-
-		crossing, onLine := hasCrossing(pt, line{a, b})
+		crossing, onLine := hasCrossing(pt, ln)
 		if onLine {
 			return boundary
 		}
