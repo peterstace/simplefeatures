@@ -310,6 +310,9 @@ func (p *twkbParser) parseSize() error {
 		return fmt.Errorf("remaining input (%d bytes) smaller than size varint indicates (%d bytes)", remaining, bytesRemaining)
 	}
 	p.size = p.pos + int(bytesRemaining)
+	// The input may contain more data after this geometry. Don't let a truncated
+	// bounding box, ID list or geometry body consume any of it.
+	p.twkb = p.twkb[:p.size]
 	return nil
 }
 

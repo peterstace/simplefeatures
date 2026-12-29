@@ -9,7 +9,14 @@ import (
 // empty [GeometryCollection]. It is immutable after creation.
 //
 // Note: The internal representation is designed such that [reflect.DeepEqual]
-// produces the same result as [ExactEquals] when called with no options.
+// produces the same result as [ExactEquals] when called without options, unless
+// the geometries contain NaN. [ExactEquals] treats NaNs as equal to each other,
+// but [reflect.DeepEqual] doesn't. The result of [reflect.DeepEqual] also
+// depends on whether the geometries share memory, because it treats two slices
+// that share the same memory as equal without comparing their elements. All
+// geometry types other than [Point] store their contents in slices, so a
+// [LineString] containing NaN is deeply equal to itself, but not to a
+// [LineString] that was built separately from the same coordinates.
 type Geometry struct {
 	impl interface {
 		Type() GeometryType

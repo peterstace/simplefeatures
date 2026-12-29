@@ -541,6 +541,75 @@ func (c GeometryCollection) IsCCW() bool {
 	return true
 }
 
+// Homogenize flattens nested collections and discards empty geometries.
+// It collects points into a [MultiPoint] and lines into a [MultiLineString],
+// using a [Point] or [LineString] for a single non-empty member. Each
+// non-empty [Polygon] and [MultiPolygon] stays separate because combining
+// them could form an invalid [MultiPolygon]. Empty members of a
+// [MultiPolygon] are dropped.
+//
+// A single result is returned directly. Otherwise the result is a collection
+// ordered by multipolygons, polygons, lines, then points. Within each group
+// the original order is preserved.
+func (c GeometryCollection) Homogenize() Geometry {
+	var multiPolys, polys []Geometry
+	var lines []LineString
+	var points []Point
+	c.walk(func(g Geometry) {
+		if g.IsEmpty() {
+			return
+		}
+		switch g.Type() {
+		case TypeMultiPolygon:
+			var nonEmpty []Polygon
+			mp := g.MustAsMultiPolygon()
+			for i := 0; i < mp.NumPolygons(); i++ {
+				if poly := mp.PolygonN(i); !poly.IsEmpty() {
+					nonEmpty = append(nonEmpty, poly)
+				}
+			}
+			multiPolys = append(multiPolys, NewMultiPolygon(nonEmpty).AsGeometry())
+		case TypePolygon:
+			polys = append(polys, g)
+		case TypeLineString:
+			lines = append(lines, g.MustAsLineString())
+		case TypeMultiLineString:
+			mls := g.MustAsMultiLineString()
+			for i := 0; i < mls.NumLineStrings(); i++ {
+				if line := mls.LineStringN(i); !line.IsEmpty() {
+					lines = append(lines, line)
+				}
+			}
+		case TypePoint:
+			points = append(points, g.MustAsPoint())
+		case TypeMultiPoint:
+			mp := g.MustAsMultiPoint()
+			for i := 0; i < mp.NumPoints(); i++ {
+				if pt := mp.PointN(i); !pt.IsEmpty() {
+					points = append(points, pt)
+				}
+			}
+		}
+	})
+
+	geoms := append([]Geometry(nil), multiPolys...)
+	geoms = append(geoms, polys...)
+	if len(lines) == 1 {
+		geoms = append(geoms, lines[0].AsGeometry())
+	} else if len(lines) > 1 {
+		geoms = append(geoms, NewMultiLineString(lines).AsGeometry())
+	}
+	if len(points) == 1 {
+		geoms = append(geoms, points[0].AsGeometry())
+	} else if len(points) > 1 {
+		geoms = append(geoms, NewMultiPoint(points).AsGeometry())
+	}
+	if len(geoms) == 1 {
+		return geoms[0]
+	}
+	return GeometryCollection{nilIfEmpty(geoms), c.ctype}.AsGeometry()
+}
+
 // Dump breaks this [GeometryCollection] into its constituent non-multi types
 // ([Point]s, [LineString]s, and [Polygon]s).
 //
