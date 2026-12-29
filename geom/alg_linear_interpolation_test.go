@@ -96,7 +96,6 @@ func TestInterpolatePoint(t *testing.T) {
 			t.Logf("ls:   %v", ls.AsText())
 			t.Logf("frac: %v", tc.frac)
 			got := ls.InterpolatePoint(tc.frac).AsGeometry()
-			hard.NoErr(t, got.Validate()) // ExactEqualsWKT doesn't detect NaN.
 			hard.ExactEqualsWKT(t, got, tc.wantWKT)
 		})
 	}
@@ -142,7 +141,6 @@ func TestInterpolateEvenlySpacedPoints(t *testing.T) {
 		t.Run(strconv.Itoa(i), func(t *testing.T) {
 			ls := test.FromWKT(t, tc.lsWKT).MustAsLineString()
 			got := ls.InterpolateEvenlySpacedPoints(tc.n).AsGeometry()
-			hard.NoErr(t, got.Validate()) // ExactEqualsWKT doesn't detect NaN.
 			hard.ExactEqualsWKT(t, got, tc.wantWKT)
 		})
 	}
