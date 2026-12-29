@@ -18,6 +18,13 @@
   polygon ring that start at different points are now equal even if one of them
   starts at a point with a NaN X or Y.
 
+- Improve the performance of `Intersects` between a `Point` or `MultiPoint` and
+  a `Polygon` or `MultiPolygon`. For a single `Point` and `Polygon`, it's
+  around 3 times faster when the polygon has 10 vertices, and around 4 times
+  faster when it has between 100 and 10,000. The results are the same, except
+  that some wrong results are fixed for coordinates above about 1e154, where
+  the old calculation overflowed.
+
 ## v0.60.0
 
 2026-12-18
