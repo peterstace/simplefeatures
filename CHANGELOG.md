@@ -25,6 +25,11 @@
   that some wrong results are fixed for coordinates above about 1e154, where
   the old calculation overflowed.
 
+- Fix `LineString.InterpolatePoint` and
+  `LineString.InterpolateEvenlySpacedPoints` returning a point with NaN
+  coordinates for the start of a `LineString` whose first point is repeated.
+  They now return the start point.
+
 ## v0.60.0
 
 2026-12-18
