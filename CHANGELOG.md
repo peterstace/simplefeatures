@@ -5,6 +5,11 @@
 - Add `GeometryCollection.Homogenize` to flatten nested collections, discard
   empty geometries and group points and lines while keeping polygons separate.
 
+- Fix `ExactEquals` treating a NaN coordinate value as equal to any number. NaN
+  is now only equal to NaN, even when a tolerance is given. This also fixes
+  points with the same infinite X being treated as equal when their Y values
+  differ, and the same with X and Y swapped.
+
 ## v0.60.0
 
 2026-12-18

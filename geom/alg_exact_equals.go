@@ -55,17 +55,22 @@ func (c exactEqualsComparator) eq(a, b Coordinates) bool {
 	if a.Type != b.Type {
 		return false
 	}
-	asb := a.XY.Sub(b.XY)
-	if asb.lengthSq() > c.toleranceXYSq {
-		return false
+	// A NaN difference is never within tolerance, because <= is always false
+	// when either side is NaN.
+	deltaXY := XY{absDiff(a.X, b.X), absDiff(a.Y, b.Y)}
+	return deltaXY.lengthSq() <= c.toleranceXYSq &&
+		(!a.Type.Is3D() || absDiff(a.Z, b.Z) <= c.toleranceZ) &&
+		(!a.Type.IsMeasured() || absDiff(a.M, b.M) <= c.toleranceM)
+}
+
+// absDiff returns the absolute difference between a and b. The difference
+// between two NaNs, or between two infinities with the same sign, is 0. The
+// difference between NaN and any other value is NaN.
+func absDiff(a, b float64) float64 {
+	if a == b || (math.IsNaN(a) && math.IsNaN(b)) {
+		return 0
 	}
-	if a.Type.Is3D() && math.Abs(a.Z-b.Z) > c.toleranceZ {
-		return false
-	}
-	if a.Type.IsMeasured() && math.Abs(a.M-b.M) > c.toleranceM {
-		return false
-	}
-	return true
+	return math.Abs(a - b)
 }
 
 // IgnoreOrder is an ExactEqualsOption that modifies the behaviour of the
@@ -95,6 +100,10 @@ func IgnoreOrder(c exactEqualsComparator) exactEqualsComparator { //nolint:reviv
 // geometries are spatially equal (i.e.  represent the same point set), they
 // may not be defined by exactly the same way. Ordering differences and numeric
 // tolerances can be accounted for using options.
+//
+// NaN coordinate values are equal to each other, but aren't equal to any other
+// value, no matter what tolerance is given. This differs from
+// [reflect.DeepEqual], as described in the documentation for [Geometry].
 func ExactEquals(g1, g2 Geometry, opts ...ExactEqualsOption) bool {
 	c := newExactEqualsComparator(opts)
 	return c.geometriesEq(g1, g2)
