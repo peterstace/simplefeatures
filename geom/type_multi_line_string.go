@@ -488,14 +488,6 @@ func (m MultiLineString) PointOnSurface() Point {
 	return nearest.point
 }
 
-func (m MultiLineString) controlPoints() int {
-	var sum int
-	for _, ls := range m.lines {
-		sum += ls.Coordinates().Length()
-	}
-	return sum
-}
-
 // Dump returns the MultiLineString represented as a [LineString] slice.
 func (m MultiLineString) Dump() []LineString {
 	lss := make([]LineString, len(m.lines))

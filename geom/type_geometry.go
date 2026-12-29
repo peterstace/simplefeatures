@@ -800,31 +800,6 @@ func (g Geometry) IsCCW() bool {
 	}
 }
 
-func (g Geometry) controlPoints() int {
-	switch g.Type() {
-	case TypeGeometryCollection:
-		var sum int
-		for _, g := range g.MustAsGeometryCollection().geoms {
-			sum += g.controlPoints()
-		}
-		return sum
-	case TypePoint:
-		return 1
-	case TypeLineString:
-		return g.MustAsLineString().Coordinates().Length()
-	case TypePolygon:
-		return g.MustAsPolygon().controlPoints()
-	case TypeMultiPoint:
-		return g.MustAsMultiPoint().NumPoints()
-	case TypeMultiLineString:
-		return g.MustAsMultiLineString().controlPoints()
-	case TypeMultiPolygon:
-		return g.MustAsMultiPolygon().controlPoints()
-	default:
-		panic("unknown geometry: " + g.Type().String())
-	}
-}
-
 // Dump breaks multi types ([MultiPoint]s, [MultiLineString]s, and [MultiPolygon]s)
 // and [GeometryCollection]s into their constituent non-multi types ([Point]s,
 // [LineString]s, and [Polygon]s).
