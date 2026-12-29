@@ -8,7 +8,9 @@
 - Fix `ExactEquals` treating a NaN coordinate value as equal to any number. NaN
   is now only equal to NaN, even when a tolerance is given. This also fixes
   points with the same infinite X being treated as equal when their Y values
-  differ, and the same with X and Y swapped.
+  differ, and the same with X and Y swapped. When `IgnoreOrder` is used, the
+  start point of a polygon ring is now also ignored for rings that start and end
+  at a point with a NaN X or Y.
 
 ## v0.60.0
 

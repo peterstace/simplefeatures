@@ -423,3 +423,49 @@ func TestExactEqualsNaNIgnoreOrder(t *testing.T) {
 	hard.ExactEquals(t, forward, reversed, geom.IgnoreOrder)
 	hard.NotExactEquals(t, forward, noNaN, geom.IgnoreOrder)
 }
+
+// TestExactEqualsNaNIgnoreOrderRings checks that the start point of a polygon
+// ring is ignored when the ring contains a NaN, including when the NaN is in
+// the point that closes the ring.
+func TestExactEqualsNaNIgnoreOrderRings(t *testing.T) {
+	nan := math.NaN()
+
+	// The rings are given without their closing point.
+	for _, tc := range []struct {
+		name string
+		ring []geom.XY
+	}{
+		{"triangle with NaN X", []geom.XY{{X: nan, Y: 0}, {X: 1, Y: 0}, {X: 1, Y: 1}}},
+		{"triangle with NaN Y", []geom.XY{{X: 0, Y: nan}, {X: 1, Y: 0}, {X: 1, Y: 1}}},
+		{"quad with NaN X", []geom.XY{{X: nan, Y: 0}, {X: 1, Y: 0}, {X: 1, Y: 1}, {X: 0, Y: 1}}},
+		{"quad with NaN Y", []geom.XY{{X: 0, Y: nan}, {X: 1, Y: 0}, {X: 1, Y: 1}, {X: 0, Y: 1}}},
+		{"quad with NaN X and Y", []geom.XY{{X: nan, Y: nan}, {X: 1, Y: 0}, {X: 1, Y: 1}, {X: 0, Y: 1}}},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			n := len(tc.ring)
+			polygon := func(start, step int) geom.Geometry {
+				var coords []float64
+				for i := 0; i <= n; i++ {
+					xy := tc.ring[(start+i*step)%n]
+					coords = append(coords, xy.X, xy.Y)
+				}
+				ring := geom.NewLineString(geom.NewSequence(coords, geom.DimXY))
+				return geom.NewPolygon([]geom.LineString{ring}).AsGeometry()
+			}
+
+			original := polygon(0, 1)
+			for start := 0; start < n; start++ {
+				t.Run(strconv.Itoa(start), func(t *testing.T) {
+					rotated := polygon(start, 1)
+					hard.ExactEquals(t, original, rotated, geom.IgnoreOrder)
+					hard.ExactEquals(t, rotated, original, geom.IgnoreOrder)
+
+					// Stepping by n-1 walks the ring backwards.
+					reversed := polygon(start, n-1)
+					hard.ExactEquals(t, original, reversed, geom.IgnoreOrder)
+					hard.ExactEquals(t, reversed, original, geom.IgnoreOrder)
+				})
+			}
+		})
+	}
+}
