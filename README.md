@@ -49,7 +49,7 @@ The following operations are supported:
 - **Analysis:** centroid, convex hull, envelope, point on surface, boundary, minimum area bounding rectangle, minimum width bounding rectangle.
 - **Transformations:** simplify, densify, snap to grid, reverse, force clockwise, force counter-clockwise, affine transformation.
 - **Buffer:** buffer with configurable end cap styles, join styles, and single-sided mode.
-- **Prepared geometries:** preprocess a geometry for efficient repeated spatial predicate evaluation.
+- **Prepared geometries:** preprocess a geometry for efficient repeated spatial predicate evaluation, including `Crosses`.
 - **Comparison:** exact equals.
 - **Collections:** homogenize nested collections by grouping points and lines.
 - **Linear Interpolation:** interpolate point, interpolate evenly spaced points.
