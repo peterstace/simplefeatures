@@ -115,6 +115,11 @@ func TestPreparedGeometry(t *testing.T) {
 					want: func() (bool, error) { return geom.Covers(g1, g2) },
 				},
 				{
+					name: "Crosses",
+					got:  func() (bool, error) { return pg.Crosses(g2) },
+					want: func() (bool, error) { return geom.Crosses(g1, g2) },
+				},
+				{
 					name: "Disjoint",
 					got:  func() (bool, error) { return pg.Disjoint(g2) },
 					want: func() (bool, error) { return geom.Disjoint(g1, g2) },
@@ -160,6 +165,48 @@ func TestPreparedGeometry(t *testing.T) {
 			}
 		})
 	}
+}
+
+func TestPreparedGeometryCrosses(t *testing.T) {
+	g := test.FromWKT(t, "GEOMETRYCOLLECTION(POINT(9 9),LINESTRING(0 0,4 0))")
+	prep, err := geom.Prepare(g)
+	hard.NoErr(t, err)
+	for _, tt := range []struct {
+		wkt  string
+		want bool
+	}{
+		{"LINESTRING(2 -1,2 1)", true},
+		{"LINESTRING(2 0,6 0)", false},
+		{"GEOMETRYCOLLECTION(POINT(6 6),LINESTRING(1 1,1 -1))", true},
+		{"GEOMETRYCOLLECTION EMPTY", false},
+		{"MULTIPOINT(2 0,2 2)", true},
+		{"LINESTRING(4 0,5 1)", false},
+		{"POLYGON((1 -1,3 -1,3 1,1 1,1 -1))", true},
+	} {
+		t.Run(tt.wkt, func(t *testing.T) {
+			other := test.FromWKT(t, tt.wkt)
+			got, err := prep.Crosses(other)
+			hard.NoErr(t, err)
+			hard.Eq(t, got, tt.want)
+			reverse, err := geom.Prepare(other)
+			hard.NoErr(t, err)
+			got, err = reverse.Crosses(g)
+			hard.NoErr(t, err)
+			hard.Eq(t, got, tt.want)
+		})
+	}
+}
+
+func TestPreparedCrossesWithEmptyMember(t *testing.T) {
+	g := test.FromWKT(t, "GEOMETRYCOLLECTION(POLYGON EMPTY,MULTIPOINT(1 1,3 3))")
+	other := test.FromWKT(t, "POLYGON((0 0,2 0,2 2,0 2,0 0))")
+	prep, err := geom.Prepare(g)
+	hard.NoErr(t, err)
+	got, err := prep.Crosses(other)
+	hard.NoErr(t, err)
+	want, err := geom.Crosses(g, other)
+	hard.NoErr(t, err)
+	hard.Eq(t, got, want)
 }
 
 func TestPreparedGeometryContainsProperly(t *testing.T) {

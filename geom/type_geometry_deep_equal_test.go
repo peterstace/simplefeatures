@@ -1,6 +1,7 @@
 package geom_test
 
 import (
+	"math"
 	"testing"
 
 	"github.com/peterstace/simplefeatures/geom"
@@ -514,6 +515,39 @@ func TestReflectDeepEqualWorksForEmptySliceOfSequence(t *testing.T) {
 	var zero geom.Sequence
 	seq := geom.NewSequence([]float64{0, 1, 2, 3}, geom.DimXY)
 	hard.DeepEqual(t, seq.Slice(1, 1), zero)
+}
+
+// TestReflectDeepEqualDiffersForNaN checks the documented exception to
+// reflect.DeepEqual and ExactEquals giving the same result.
+func TestReflectDeepEqualDiffersForNaN(t *testing.T) {
+	point := func() geom.Geometry {
+		return geom.NewPoint(geom.Coordinates{
+			XY:   geom.XY{X: 1, Y: 2},
+			Z:    math.NaN(),
+			Type: geom.DimXYZ,
+		}).AsGeometry()
+	}
+	lineString := func() geom.Geometry {
+		seq := geom.NewSequence([]float64{0, 0, math.NaN(), 1, 1, 5}, geom.DimXYZ)
+		return geom.NewLineString(seq).AsGeometry()
+	}
+	for _, tc := range []struct {
+		name   string
+		g1, g2 geom.Geometry
+	}{
+		{"Point built separately", point(), point()},
+		{"LineString built separately", lineString(), lineString()},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			hard.ExactEquals(t, tc.g1, tc.g2)
+			hard.NotDeepEqual(t, tc.g1, tc.g2)
+		})
+	}
+	t.Run("LineString with itself", func(t *testing.T) {
+		ls := lineString()
+		hard.ExactEquals(t, ls, ls)
+		hard.DeepEqual(t, ls, ls)
+	})
 }
 
 func identityXY(xy geom.XY) geom.XY {

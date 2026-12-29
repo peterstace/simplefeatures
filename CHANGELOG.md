@@ -2,11 +2,36 @@
 
 ## Unreleased
 
+- Add `PreparedGeometry.Crosses` for repeated crossing tests, including
+  geometry collections on either side.
+
+- Reject TWKB data that would read past a geometry's declared size. Previously,
+  a truncated geometry could consume bytes from whatever data came after it.
+
 - Add `GeometryCollection.Homogenize` to flatten nested collections, discard
   empty geometries and group points and lines while keeping polygons separate.
 
-- Extra slice copies may increase allocations in `UnmarshalTWKB` for
-  non-empty geometries. Decoding results are unchanged.
+- Fix `ExactEquals` treating a NaN coordinate value as equal to any number. NaN
+  is now only equal to NaN, even when a tolerance is given. This also fixes
+  points with the same infinite X being treated as equal when their Y values
+  differ, and the same with X and Y swapped. With `IgnoreOrder`, two copies of a
+  polygon ring that start at different points are now equal even if one of them
+  starts at a point with a NaN X or Y.
+
+- Improve the performance of `Intersects` between a `Point` or `MultiPoint` and
+  a `Polygon` or `MultiPolygon`. For a single `Point` and `Polygon`, it's
+  around 3 times faster when the polygon has 10 vertices, and around 4 times
+  faster when it has between 100 and 10,000. The results are the same, except
+  that some wrong results are fixed for coordinates above about 1e154, where
+  the old calculation overflowed.
+
+- Fix `LineString.InterpolatePoint` and
+  `LineString.InterpolateEvenlySpacedPoints` returning a point with NaN
+  coordinates for the start of a `LineString` whose first point is repeated.
+  They now return the start point.
+
+- Use geometry constructors in `UnmarshalTWKB`. Extra slice copies may increase
+  allocations for non-empty geometries. Decoding results are unchanged.
 
 ## v0.60.0
 
