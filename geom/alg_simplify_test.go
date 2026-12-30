@@ -44,6 +44,11 @@ func TestSimplify(t *testing.T) {
 		{"LINESTRING(0 0,0 1,1 0,0 0)", 1.0, "LINESTRING EMPTY"},
 		{"LINESTRING(0 0,0 1,1 0,0 0)", 1.5, "LINESTRING EMPTY"},
 
+		// The line goes past its start or end point and comes back.
+		{"LINESTRING(0 0,100 0,1 0)", 2.0, "LINESTRING(0 0,100 0,1 0)"},
+		{"LINESTRING(0 0,-100 1,1 0)", 2.0, "LINESTRING(0 0,-100 1,1 0)"},
+		{"LINESTRING(0 0,3 0,1 0)", 2.0, "LINESTRING(0 0,1 0)"},
+
 		// Polygons
 		{"POLYGON EMPTY", 1.0, "POLYGON EMPTY"},
 		{"POLYGON((0 0,0 1,1 0,0 0))", 1.0, "POLYGON EMPTY"},

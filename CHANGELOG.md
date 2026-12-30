@@ -34,6 +34,12 @@
   part of an edge. Rounding could cause the panic for one order of the polygons
   but not the other. An error is now returned for both.
 
+- Fix `Simplify` removing parts of a line that go past one of its end points and
+  come back, no matter how long they are. For example,
+  `LINESTRING(0 0,100 0,1 0)` became `LINESTRING(0 0,1 0)`. The threshold was
+  compared to the distance from the infinite line through two kept points,
+  rather than from the line segment between them.
+
 ## v0.60.0
 
 2026-12-18
