@@ -78,10 +78,11 @@ func UnmarshalTWKBEnvelope(twkb []byte) (ExtendedEnvelope, bool, error) {
 // (TWKB) from its header. This can be used for quickly scanning through a
 // sequence of concatenated TWKBs, for reading just bounding boxes, or to
 // distribute full parsing to different goroutines. The size is the total size
-// of the TWKB (from its start).
+// of the TWKB (from its start). Only the headers up to and including the size
+// are parsed, so a geometry with a damaged bounding box can still be skipped.
 func UnmarshalTWKBSize(twkb []byte) (int, bool, error) {
 	p := newTWKBParser(twkb)
-	if err := p.parseHeaders(); err != nil {
+	if err := p.parseHeadersUpToSize(); err != nil {
 		return 0, false, p.annotateError(err)
 	}
 	if !p.hasSize {
@@ -201,6 +202,20 @@ func (p *twkbParser) nextGeometry() (Geometry, error) {
 
 // Parse a geometry's headers.
 func (p *twkbParser) parseHeaders() error {
+	if err := p.parseHeadersUpToSize(); err != nil {
+		return err
+	}
+	if p.hasBBox {
+		if err := p.parseBBox(); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+// Parse a geometry's headers up to and including its size, stopping before
+// the bounding box.
+func (p *twkbParser) parseHeadersUpToSize() error {
 	if err := p.parseTypeAndPrecision(); err != nil {
 		return err
 	}
@@ -214,11 +229,6 @@ func (p *twkbParser) parseHeaders() error {
 	}
 	if p.hasSize {
 		if err := p.parseSize(); err != nil {
-			return err
-		}
-	}
-	if p.hasBBox {
-		if err := p.parseBBox(); err != nil {
 			return err
 		}
 	}
