@@ -524,14 +524,6 @@ func (m MultiPolygon) IsCCW() bool {
 	return true
 }
 
-func (m MultiPolygon) controlPoints() int {
-	var sum int
-	for _, p := range m.polys {
-		sum += p.controlPoints()
-	}
-	return sum
-}
-
 // Dump returns the MultiPolygon represented as a [Polygon] slice.
 func (m MultiPolygon) Dump() []Polygon {
 	ps := make([]Polygon, len(m.polys))

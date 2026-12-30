@@ -636,14 +636,6 @@ func (p Polygon) IsCCW() bool {
 	return true
 }
 
-func (p Polygon) controlPoints() int {
-	var sum int
-	for _, r := range p.rings {
-		sum += r.Coordinates().Length()
-	}
-	return sum
-}
-
 // DumpCoordinates returns the points making up the rings in a [Polygon] as a
 // [Sequence].
 func (p Polygon) DumpCoordinates() Sequence {
