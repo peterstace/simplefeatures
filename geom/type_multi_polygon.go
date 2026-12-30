@@ -142,18 +142,23 @@ func validatePolyNotInsidePoly(p1, p2 indexedLines) error {
 	for j := range p2.lines {
 		// Find intersection points.
 		var pts []XY
-		p1.tree.RangeSearch(p2.lines[j].box(), func(i int) error {
+		if err := p1.tree.RangeSearch(p2.lines[j].box(), func(i int) error {
 			inter := p1.lines[i].intersectLine(p2.lines[j])
 			if inter.empty {
 				return nil
 			}
 			if inter.ptA != inter.ptB {
-				panic(fmt.Sprintf("already established that boundaries only "+
-					"intersect at points, but got: %v", inter))
+				// The caller has already rejected polygons whose boundaries
+				// overlap along a line, but it only intersects each pair of
+				// segments in one order. Rounding can cause intersectLine to
+				// find an overlap in one order but not the other.
+				return violatePolysMultiTouch.errAtXY(inter.ptA)
 			}
 			pts = append(pts, inter.ptA)
 			return nil
-		})
+		}); err != nil {
+			return err
+		}
 		if len(pts) == 0 {
 			continue
 		}
