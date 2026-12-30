@@ -337,6 +337,14 @@ func TestMultiPolygonValidation(t *testing.T) {
 			((0 0,2 0,2 1,0 1,0 0)),
 			((0.5 1,1 2,1.5 -0.5,2 2,2 3,0 3,0 2,0.5 1))
 		)`,
+		`MULTIPOLYGON(
+			((0.1 0,0.5 0.4,0.4 0,0.1 0)),
+			((0.3 0.2,0 0.7,0.1 0,0.3 0.2))
+		)`,
+		`MULTIPOLYGON(
+			((0.3 0.2,0 0.7,0.1 0,0.3 0.2)),
+			((0.1 0,0.5 0.4,0.4 0,0.1 0))
+		)`,
 	} {
 		t.Run(fmt.Sprintf("invalid_%d", i), func(t *testing.T) {
 			g := test.FromWKT(t, wkt, geom.NoValidate{})

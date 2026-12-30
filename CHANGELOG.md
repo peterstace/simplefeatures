@@ -43,6 +43,10 @@
   segments longer than about 1e154, and treating segments shorter than about
   1e-162 as having no length.
 
+- Fix a panic when validating a `MultiPolygon` where two of the polygons share
+  part of an edge. Rounding could cause the panic for one order of the polygons
+  but not the other. An error is now returned for both.
+
 ## v0.60.0
 
 2026-12-18
