@@ -84,6 +84,27 @@ func TestProjections(t *testing.T) {
 			},
 		},
 		{
+			name: "OrthographicAtNorthAmerica",
+			proj: func() projection {
+				p := carto.NewOrthographic(
+					carto.WGS84EllipsoidMeanRadiusM,
+				)
+				p.SetCenter(xy(-105, 45))
+				return p
+			}(),
+			threshold: 1e-3, // 1mm
+			subtests: []projectionSubTest{
+				{ // Toronto:
+					xy(-79.3832, 43.6532),
+					xy(1992971.5912806576, 170645.85426184983),
+				},
+				{ // Murmansk, on the far side of the north pole:
+					xy(33.0827, 68.9585),
+					xy(1528162.851432991, 5408182.41250592),
+				},
+			},
+		},
+		{
 			name: "LambertCylindricalEqual",
 			proj: carto.NewLambertCylindricalEqualArea(
 				carto.WGS84EllipsoidMeanRadiusM,
@@ -190,6 +211,31 @@ func TestProjections(t *testing.T) {
 					xy(18.483735820900083, -33.95848592499432),
 					xy(1805674, -3835659),
 				},
+				{ // Center:
+					xy(0, 0),
+					xy(0, 0),
+				},
+			},
+		},
+		{
+			name: "Azimuthal Equidistant - Pacific",
+			proj: func() projection {
+				p := carto.NewAzimuthalEquidistant(
+					carto.WGS84EllipsoidMeanRadiusM,
+				)
+				p.SetCenter(xy(-145.091, -35.4377))
+				return p
+			}(),
+			threshold: 1e-3, // 1mm
+			subtests: []projectionSubTest{
+				{ // Center:
+					xy(-145.091, -35.4377),
+					xy(0, 0),
+				},
+				{ // About 1m from the center:
+					xy(-145.09099, -35.43769),
+					xy(0.9059580880652768, 1.1119507508783704),
+				},
 			},
 		},
 		{
@@ -230,6 +276,10 @@ func TestProjections(t *testing.T) {
 					xy(116.44497408510593, 39.890737551498475),
 					xy(1643407.6, 1292149.5),
 				},
+				{ // New York, more than 90 degrees around the cone:
+					xy(-74.006, 40.7128),
+					xy(-6778906.481766211, 10060945.892958062),
+				},
 			},
 		},
 		{
@@ -251,6 +301,10 @@ func TestProjections(t *testing.T) {
 				{ // Vancouver:
 					xy(-123.1216, 49.2827),
 					xy(-1916086.3118012992, 1453088.303860319),
+				},
+				{ // Moscow, more than 90 degrees around the cone:
+					xy(37.6173, 55.7558),
+					xy(3646312.889285645, 7640549.404159237),
 				},
 			},
 		},
@@ -276,6 +330,86 @@ func TestProjections(t *testing.T) {
 				},
 			},
 		},
+		{
+			name: "Albers Equal Area Conic - Canada",
+			proj: func() projection {
+				p := carto.NewAlbersEqualAreaConic(
+					carto.WGS84EllipsoidMeanRadiusM,
+				)
+				p.SetOrigin(xy(-96, 40))
+				p.SetStandardParallels(50, 70)
+				return p
+			}(),
+			threshold: 1e-3, // 1mm
+			subtests: []projectionSubTest{
+				{ // Toronto:
+					xy(-79.3832, 43.6532),
+					xy(1346949.8847354106, 564082.1904512744),
+				},
+				{ // Moscow, more than 90 degrees around the cone:
+					xy(37.6173, 55.7558),
+					xy(3799633.2088940935, 7586526.05196917),
+				},
+				{ // South pole:
+					xy(-60, -90),
+					xy(7059392.759591712, -5989670.812670878),
+				},
+			},
+		},
+		{
+			name: "Albers Equal Area Conic - South Atlantic",
+			proj: func() projection {
+				p := carto.NewAlbersEqualAreaConic(
+					carto.WGS84EllipsoidMeanRadiusM,
+				)
+				p.SetOrigin(xy(-60, -40))
+				p.SetStandardParallels(-50, -70)
+				return p
+			}(),
+			threshold: 1e-3, // 1mm
+			subtests: []projectionSubTest{
+				{ // Perth, more than 90 degrees around the cone:
+					xy(115.5397172, -31.9949202),
+					xy(3403420.448957924, -11725285.05514104),
+				},
+			},
+		},
+		{
+			name: "Lambert Conformal Conic - South Atlantic",
+			proj: func() projection {
+				p := carto.NewLambertConformalConic(
+					carto.WGS84EllipsoidMeanRadiusM,
+				)
+				p.SetOrigin(xy(-60, -40))
+				p.SetStandardParallels(-50, -70)
+				return p
+			}(),
+			threshold: 1e-3, // 1mm
+			subtests: []projectionSubTest{
+				{ // Perth, more than 90 degrees around the cone:
+					xy(115.5397172, -31.9949202),
+					xy(3098939.0608234406, -11872267.853280341),
+				},
+			},
+		},
+		{
+			name: "Lambert Conformal Conic - Antarctica",
+			proj: func() projection {
+				p := carto.NewLambertConformalConic(
+					carto.WGS84EllipsoidMeanRadiusM,
+				)
+				p.SetOrigin(xy(0, -40))
+				p.SetStandardParallels(-60, -75)
+				return p
+			}(),
+			threshold: 1e-3, // 1mm
+			subtests: []projectionSubTest{
+				{ // South pole, at the apex of the cone:
+					xy(0, -90),
+					xy(0, -5744364.581352906),
+				},
+			},
+		},
 	} {
 		t.Run(pc.name, func(t *testing.T) {
 			for i, st := range pc.subtests {
@@ -295,9 +429,21 @@ func TestProjections(t *testing.T) {
 	}
 }
 
+func TestLambertConformalConicNearApex(t *testing.T) {
+	p := carto.NewLambertConformalConic(carto.WGS84EllipsoidMeanRadiusM)
+	p.SetOrigin(xy(10, 89.9999999))
+	p.SetStandardParallels(-75, -85)
+
+	// The projected y is about -1e16 metres, so rounding it can move
+	// the point by a few metres. It is still over 1km from the apex.
+	want := xy(60, -89.99)
+	got := p.Reverse(p.Forward(want))
+	expectXYWithinTolerance(t, got, want, 0.1)
+}
+
 func expectXYWithinTolerance(tb testing.TB, got, want geom.XY, tolerance float64) {
 	tb.Helper()
-	if delta := math.Abs(got.Sub(want).Length()); delta > tolerance {
+	if delta := got.Sub(want).Length(); math.IsNaN(delta) || delta > tolerance {
 		tb.Errorf("\ngot:  %v\nwant: %v\n", got, want)
 	}
 }

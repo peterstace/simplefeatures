@@ -45,11 +45,15 @@ func (a *AzimuthalEquidistant) Forward(lonLat geom.XY) geom.XY {
 	λ0r := dtor(a.centerLonLat.X)
 	φ0r := dtor(a.centerLonLat.Y)
 
-	ρ := R * acos(sin(φ0r)*sin(φr)+cos(φ0r)*cos(φr)*cos(λr-λ0r))
-	θ := atan2(
-		cos(φr)*sin(λr-λ0r),
-		cos(φ0r)*sin(φr)-sin(φ0r)*cos(φr)*cos(λr-λ0r),
+	var (
+		east  = cos(φr) * sin(λr-λ0r)
+		north = cos(φ0r)*sin(φr) - sin(φ0r)*cos(φr)*cos(λr-λ0r)
+		up    = sin(φ0r)*sin(φr) + cos(φ0r)*cos(φr)*cos(λr-λ0r)
 	)
+
+	// acos(up) would be inaccurate close to the center, or even NaN.
+	ρ := R * atan2(sqrt(sq(east)+sq(north)), up)
+	θ := atan2(east, north)
 	return geom.XY{
 		X: ρ * sin(θ),
 		Y: ρ * cos(θ),
@@ -66,6 +70,9 @@ func (a *AzimuthalEquidistant) Reverse(xy geom.XY) geom.XY {
 	φ0r := dtor(a.centerLonLat.Y)
 
 	ρ := sqrt(x*x + y*y)
+	if ρ == 0 {
+		return a.centerLonLat
+	}
 	φr := asin(cos(ρ/R)*sin(φ0r) + (y*sin(ρ/R)*cos(φ0r))/ρ)
 	λr := λ0r + atan2(
 		x*sin(ρ/R),

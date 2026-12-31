@@ -83,7 +83,7 @@ func (c *LambertConformalConic) Reverse(xy geom.XY) geom.XY {
 	)
 	var (
 		ρ = sign(n) * sqrt(sq(x)+sq(ρ0-y))
-		θ = atan(x / (ρ0 - y))
+		θ = coneAngle(n, x, y, ρ0, R)
 	)
 	var (
 		φ = 2*atan(pow(R*F/ρ, 1/n)) - π/2

@@ -70,10 +70,9 @@ func (m *Orthographic) Reverse(xy geom.XY) geom.XY {
 		sinφ0 = m.sinφ0
 	)
 	var (
-		ρ = xy.Length()
-		c = asin(ρ / R)
-		φ = asin(cos(c)*sinφ0 + y*sin(c)*cosφ0/ρ)
-		λ = λ0 + atan(x*sin(c)/(ρ*cos(c)*cosφ0-y*sin(c)*sinφ0))
+		c = asin(xy.Length() / R)
+		φ = asin(cos(c)*sinφ0 + y/R*cosφ0)
+		λ = λ0 + atan2(x, R*cos(c)*cosφ0-y*sinφ0)
 	)
 	return rtodxy(λ, φ)
 }
