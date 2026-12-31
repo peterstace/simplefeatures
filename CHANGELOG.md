@@ -34,6 +34,12 @@
   part of an edge. Rounding could cause the panic for one order of the polygons
   but not the other. An error is now returned for both.
 
+- Speed up `LineString.IsSimple` for paths with many overlapping segment
+  bounding boxes. The check now takes O(n log n) time in the worst case
+  and runs in linear time without allocations on monotone paths. It also
+  handles nearly collinear segments and very large or small coordinates
+  more accurately.
+
 ## v0.60.0
 
 2026-12-18
