@@ -27,7 +27,11 @@ func newLinearInterpolator(seq Sequence) linearInterpolator {
 
 func (l linearInterpolator) interpolate(frac float64) Point {
 	frac = math.Max(0, math.Min(1, frac))
-	idx := sort.SearchFloat64s(l.cumulative, frac*l.total)
+	target := frac * l.total
+	if target == 0 {
+		return l.seq.Get(0).AsPoint()
+	}
+	idx := sort.SearchFloat64s(l.cumulative, target)
 	if idx == l.seq.Length() {
 		return l.seq.Get(idx - 1).AsPoint()
 	}
@@ -35,7 +39,7 @@ func (l linearInterpolator) interpolate(frac float64) Point {
 	p0 := l.seq.Get(idx + 0)
 	p1 := l.seq.Get(idx + 1)
 
-	partial := frac * l.total
+	partial := target
 	if idx-1 >= 0 {
 		partial -= l.cumulative[idx-1]
 	}
