@@ -9,6 +9,32 @@ import (
 	"github.com/peterstace/simplefeatures/internal/test/hard"
 )
 
+func FuzzWKTRoundTrip(f *testing.F) {
+	for _, wkt := range []string{
+		"POINT EMPTY",
+		"pointZ(1e-8 -2.5 3)",
+		"LINESTRING M (0 0 1,1 1 2)",
+		"POLYGON((0 0,4 0,4 4,0 4,0 0),(1 1,1 2,2 1,1 1))",
+		"MULTIPOINT ZM (EMPTY,(1 2 3 4),5 6 7 8)",
+		"MULTILINESTRING(EMPTY,(0 0,1 1))",
+		"MULTIPOLYGON(EMPTY,((0 0,1 0,0 1,0 0)))",
+		"GEOMETRYCOLLECTION(POINT EMPTY,GEOMETRYCOLLECTION(POINT(1 2)))",
+	} {
+		f.Add(wkt)
+	}
+	f.Fuzz(func(t *testing.T, wkt string) {
+		g, err := geom.UnmarshalWKT(wkt)
+		if err != nil {
+			t.Skip()
+		}
+		// The writer normalizes spelling and whitespace, so compare the
+		// geometries rather than the input and output strings.
+		got, err := geom.UnmarshalWKT(g.AsText())
+		hard.NoErr(t, err)
+		hard.ExactEquals(t, got, g)
+	})
+}
+
 func TestUnmarshalWKTValidGrammar(t *testing.T) {
 	for _, tt := range []struct {
 		name, wkt string

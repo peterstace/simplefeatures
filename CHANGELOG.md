@@ -2,6 +2,38 @@
 
 ## Unreleased
 
+- Add `PreparedGeometry.Crosses` for repeated crossing tests, including
+  geometry collections on either side.
+
+- Reject TWKB data that would read past a geometry's declared size. Previously,
+  a truncated geometry could consume bytes from whatever data came after it.
+
+- Add `GeometryCollection.Homogenize` to flatten nested collections, discard
+  empty geometries and group points and lines while keeping polygons separate.
+
+- Fix `ExactEquals` treating a NaN coordinate value as equal to any number. NaN
+  is now only equal to NaN, even when a tolerance is given. This also fixes
+  points with the same infinite X being treated as equal when their Y values
+  differ, and the same with X and Y swapped. With `IgnoreOrder`, two copies of a
+  polygon ring that start at different points are now equal even if one of them
+  starts at a point with a NaN X or Y.
+
+- Improve the performance of `Intersects` between a `Point` or `MultiPoint` and
+  a `Polygon` or `MultiPolygon`. For a single `Point` and `Polygon`, it's
+  around 3 times faster when the polygon has 10 vertices, and around 4 times
+  faster when it has between 100 and 10,000. The results are the same, except
+  that some wrong results are fixed for coordinates above about 1e154, where
+  the old calculation overflowed.
+
+- Fix `LineString.InterpolatePoint` and
+  `LineString.InterpolateEvenlySpacedPoints` returning a point with NaN
+  coordinates for the start of a `LineString` whose first point is repeated.
+  They now return the start point.
+
+- Fix a panic when validating a `MultiPolygon` where two of the polygons share
+  part of an edge. Rounding could cause the panic for one order of the polygons
+  but not the other. An error is now returned for both.
+
 - Switch `Union`, `Intersection`, `Difference`, `SymmetricDifference`,
   `UnaryUnion`, `UnionMany`, `Relate`, `Buffer`, `Prepare` and the
   `PreparedGeometry` methods to a new port of JTS. The predicates built on
@@ -31,8 +63,8 @@
 - Fix a data race when goroutines share a `PreparedGeometry`. Its first calls
   fill cached envelopes and index bounds, which were written without
   synchronization. `PreparedGeometry` is now documented as safe for concurrent
-  use. Concurrent calls to `Relate` on the same `PreparedGeometry` run one at a
-  time.
+  use. Concurrent calls to `Relate` and `Crosses` on the same `PreparedGeometry`
+  run one at a time.
 
 ## v0.60.0
 
