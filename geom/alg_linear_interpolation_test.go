@@ -2,6 +2,7 @@ package geom_test
 
 import (
 	"fmt"
+	"math"
 	"strconv"
 	"testing"
 
@@ -90,6 +91,19 @@ func TestInterpolatePoint(t *testing.T) {
 		// Repeated points in the middle and at the end
 		{"LINESTRING(1 2,2 2,2 2,3 2)", 0.5, "POINT(2 2)"},
 		{"LINESTRING(1 2,3 2,3 2)", 1.0, "POINT(3 2)"},
+
+		// End point is exact, although the cumulative lengths are rounded
+		{"LINESTRING(0 0,0 1,1 0)", 1.0, "POINT(1 0)"},
+		{"LINESTRING(0 0,2 2,1 1)", 1.0, "POINT(1 1)"},
+		{"LINESTRING Z (0 0 0,1e6 0 0,1e6 1e-10 100)", 1.0, "POINT Z (1e6 1e-10 100)"},
+		{"LINESTRING Z (0 0 0,1e6 0 0,1e6 1e-11 100)", 1.0, "POINT Z (1e6 1e-11 100)"},
+
+		// Segment lengths that overflow or underflow when squared
+		{"LINESTRING(0 0,1e200 0)", 0.0, "POINT(0 0)"},
+		{"LINESTRING(0 0,1e200 0)", 0.5, "POINT(5e199 0)"},
+		{"LINESTRING(0 0,1e200 0)", 1.0, "POINT(1e200 0)"},
+		{"LINESTRING(0 0,1e-170 0)", 0.5, "POINT(5e-171 0)"},
+		{"LINESTRING(0 0,1e-170 0)", 1.0, "POINT(1e-170 0)"},
 	} {
 		t.Run(strconv.Itoa(i), func(t *testing.T) {
 			ls := test.FromWKT(t, tc.lsWKT).MustAsLineString()
@@ -97,6 +111,38 @@ func TestInterpolatePoint(t *testing.T) {
 			t.Logf("frac: %v", tc.frac)
 			got := ls.InterpolatePoint(tc.frac).AsGeometry()
 			hard.ExactEqualsWKT(t, got, tc.wantWKT)
+		})
+	}
+}
+
+func TestInterpolatePointNaN(t *testing.T) {
+	for _, lsWKT := range []string{
+		"LINESTRING(0 0,1 1)",
+		"LINESTRING ZM (0 0 1 2,1 1 3 4,2 5 6 7)",
+	} {
+		t.Run(lsWKT, func(t *testing.T) {
+			ls := test.FromWKT(t, lsWKT).MustAsLineString()
+			c, ok := ls.InterpolatePoint(math.NaN()).Coordinates()
+			hard.True(t, ok)
+			hard.Eq(t, c.Type, ls.CoordinatesType())
+			hard.True(t, math.IsNaN(c.X))
+			hard.True(t, math.IsNaN(c.Y))
+			hard.True(t, !c.Type.Is3D() || math.IsNaN(c.Z))
+			hard.True(t, !c.Type.IsMeasured() || math.IsNaN(c.M))
+		})
+	}
+}
+
+func TestLineStringLengthExtremes(t *testing.T) {
+	for _, tc := range []struct {
+		lsWKT string
+		want  float64
+	}{
+		{"LINESTRING(0 0,1e200 0)", 1e200},
+		{"LINESTRING(0 0,1e-170 0)", 1e-170},
+	} {
+		t.Run(tc.lsWKT, func(t *testing.T) {
+			hard.Eq(t, test.FromWKT(t, tc.lsWKT).Length(), tc.want)
 		})
 	}
 }
