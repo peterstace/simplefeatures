@@ -1,6 +1,11 @@
 # Changelog
 
-## Unreleased
+## v0.61.0
+
+2027-01-01
+
+__Special thanks to @brevitywithorion, @Terru03, @thekuddlekoala and @wissaaamm
+for contributing to this release.__
 
 - Add `PreparedGeometry.Crosses` for repeated crossing tests, including
   geometry collections on either side.
