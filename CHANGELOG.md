@@ -34,6 +34,9 @@
   part of an edge. Rounding could cause the panic for one order of the polygons
   but not the other. An error is now returned for both.
 
+- Speed up `SymmetricDifference` when either input is a `GeometryCollection`
+  by preparing each collection once for both directions of the difference.
+
 ## v0.60.0
 
 2026-12-18

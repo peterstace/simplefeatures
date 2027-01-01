@@ -170,7 +170,12 @@ func gcAwareDifference(a, b Geometry) (Geometry, error) {
 	if err != nil {
 		return Geometry{}, err
 	}
+	return differenceOfParts(a, partsA, partsB)
+}
 
+// Keep the original left input for the dimension of an empty result. Unioning
+// a collection during preparation can discard its highest-dimensional member.
+func differenceOfParts(a Geometry, partsA, partsB []Geometry) (Geometry, error) {
 	// Build R-Tree from partsB.
 	items := make([]rtree.BulkItem, 0, len(partsB))
 	for i, part := range partsB {
@@ -258,11 +263,15 @@ func SymmetricDifference(a, b Geometry) (Geometry, error) {
 }
 
 func gcAwareSymmetricDifference(a, b Geometry) (Geometry, error) {
-	diffAB, err := Difference(a, b)
+	partsA, partsB, err := prepareOverlayInputParts(a, b)
 	if err != nil {
 		return Geometry{}, err
 	}
-	diffBA, err := Difference(b, a)
+	diffAB, err := differenceOfParts(a, partsA, partsB)
+	if err != nil {
+		return Geometry{}, err
+	}
+	diffBA, err := differenceOfParts(b, partsB, partsA)
 	if err != nil {
 		return Geometry{}, err
 	}

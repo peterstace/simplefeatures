@@ -1170,6 +1170,15 @@ func TestBinaryOp(t *testing.T) {
 
 		// EMPTY GEOMETRYCOLLECTION TESTS
 		{
+			// The empty polygon determines the result dimension even though
+			// normalizing the collection leaves only the point.
+			input1:  "GEOMETRYCOLLECTION(POLYGON EMPTY,POINT(1 1))",
+			input2:  "POINT(1 1)",
+			fwdDiff: "POLYGON EMPTY",
+			revDiff: "POINT EMPTY",
+			symDiff: "POLYGON EMPTY",
+		},
+		{
 			// Empty GC × Polygon.
 			input1:  "GEOMETRYCOLLECTION EMPTY",
 			input2:  "POLYGON((0 0,1 0,1 1,0 1,0 0))",
