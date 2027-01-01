@@ -1061,6 +1061,30 @@ func TestUnmarshalTWKBSizeBoundary(t *testing.T) {
 		_, _, err := geom.UnmarshalTWKBEnvelope([]byte{1, 3, 3, 2, 0, 4, 0})
 		hard.Err(t, err)
 	})
+	t.Run("size ignores truncated bounding box", func(t *testing.T) {
+		// The first point only has room for three of its four bounding box
+		// values. Its size can still be read to skip to the second point.
+		buf := []byte{1, 3, 3, 2, 0, 4, 1, 0, 6, 8}
+		size, ok, err := geom.UnmarshalTWKBSize(buf)
+		hard.NoErr(t, err)
+		hard.True(t, ok)
+		hard.Eq(t, size, 6)
+		_, err = geom.UnmarshalTWKB(buf)
+		hard.Err(t, err)
+		_, _, err = geom.UnmarshalTWKBEnvelope(buf)
+		hard.Err(t, err)
+		_, _, err = geom.UnmarshalTWKBIDList(buf)
+		hard.Err(t, err)
+		g, err := geom.UnmarshalTWKB(buf[size:])
+		hard.NoErr(t, err)
+		hard.ExactEqualsWKT(t, g, "POINT(3 4)")
+
+		// The same holds when nothing follows the first point.
+		size, ok, err = geom.UnmarshalTWKBSize(buf[:6])
+		hard.NoErr(t, err)
+		hard.True(t, ok)
+		hard.Eq(t, size, 6)
+	})
 	t.Run("ID list", func(t *testing.T) {
 		// The point count fits, but its ID is outside the declared size.
 		_, _, err := geom.UnmarshalTWKBIDList([]byte{4, 6, 1, 1, 2})

@@ -14,6 +14,8 @@ for contributing to this release.__
 
 - Reject TWKB data that would read past a geometry's declared size. Previously,
   a truncated geometry could consume bytes from whatever data came after it.
+  `UnmarshalTWKBSize` no longer parses the bounding box, so it still returns
+  the size when the bounding box is truncated or malformed.
 
 - Add `GeometryCollection.Homogenize` to flatten nested collections, discard
   empty geometries and group points and lines while keeping polygons separate.
