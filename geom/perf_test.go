@@ -404,6 +404,33 @@ func BenchmarkDistancePolygonToPolygonOrdering(b *testing.B) {
 	}
 }
 
+func BenchmarkSymmetricDifferenceGeometryCollections(b *testing.B) {
+	// Adjacent polygons overlap, so each collection needs a union before use.
+	collection := func(n int, offset float64) geom.Geometry {
+		polys := make([]geom.Geometry, n)
+		for i := range polys {
+			x := float64(3*i) + offset
+			polys[i] = geom.NewEnvelope(
+				geom.XY{X: x, Y: offset},
+				geom.XY{X: x + 4, Y: offset + 4},
+			).AsGeometry()
+		}
+		return geom.NewGeometryCollection(polys).AsGeometry()
+	}
+	for _, n := range []int{8, 32} {
+		b.Run(fmt.Sprintf("n=%d", n), func(b *testing.B) {
+			left := collection(n, 0)
+			right := collection(n, 1)
+			b.ResetTimer()
+			for i := 0; i < b.N; i++ {
+				if _, err := geom.SymmetricDifference(left, right); err != nil {
+					b.Fatal(err)
+				}
+			}
+		})
+	}
+}
+
 func BenchmarkIntersectionPolygonWithPolygonOrdering(b *testing.B) {
 	for _, sz := range []int{100, 1000} {
 		for _, swap := range []bool{false, true} {
