@@ -501,3 +501,60 @@ func TestOverlaps(t *testing.T) {
 		})
 	}
 }
+
+// Empty members of a geometry collection must not affect the dimension used
+// when deciding whether Crosses or Overlaps hold.
+func TestCrossesAndOverlapsWithEmptyMember(t *testing.T) {
+	for i, tt := range []struct {
+		name       string
+		fn         func(a, b geom.Geometry) (bool, error)
+		wkt1, wkt2 string
+		want       bool
+	}{
+		{"Crosses", geom.Crosses,
+			"GEOMETRYCOLLECTION(LINESTRING EMPTY,POINT(1 1))",
+			"GEOMETRYCOLLECTION(LINESTRING EMPTY,POINT(1 1))", false},
+		{"Crosses", geom.Crosses,
+			"GEOMETRYCOLLECTION(POLYGON EMPTY,MULTIPOINT(1 1,3 3))",
+			"POLYGON((0 0,2 0,2 2,0 2,0 0))", true},
+		{"Overlaps", geom.Overlaps,
+			"POLYGON((0 0,2 0,2 2,0 2,0 0))",
+			"GEOMETRYCOLLECTION(POLYGON EMPTY,MULTIPOINT(1 1,3 3))", false},
+		{"PreparedCrosses", preparedCrosses,
+			"GEOMETRYCOLLECTION(POLYGON EMPTY,MULTIPOINT(1 1,3 3))",
+			"POLYGON((0 0,2 0,2 2,0 2,0 0))", true},
+		{"PreparedOverlaps", preparedOverlaps,
+			"POLYGON((0 0,2 0,2 2,0 2,0 0))",
+			"GEOMETRYCOLLECTION(POLYGON((0 0,2 0,2 2,0 2,0 0)),LINESTRING(1 1,5 1))", false},
+	} {
+		t.Run(strconv.Itoa(i), func(t *testing.T) {
+			g1 := test.FromWKT(t, tt.wkt1)
+			g2 := test.FromWKT(t, tt.wkt2)
+			got, err := tt.fn(g1, g2)
+			hard.NoErr(t, err)
+			if got != tt.want {
+				t.Logf("WKT1: %v", tt.wkt1)
+				t.Logf("WKT2: %v", tt.wkt2)
+				t.Errorf("%s got: %v want: %v", tt.name, got, tt.want)
+			}
+		})
+	}
+}
+
+// preparedCrosses evaluates Crosses through a PreparedGeometry built from a.
+func preparedCrosses(a, b geom.Geometry) (bool, error) {
+	p, err := geom.Prepare(a)
+	if err != nil {
+		return false, err
+	}
+	return p.Crosses(b)
+}
+
+// preparedOverlaps evaluates Overlaps through a PreparedGeometry built from a.
+func preparedOverlaps(a, b geom.Geometry) (bool, error) {
+	p, err := geom.Prepare(a)
+	if err != nil {
+		return false, err
+	}
+	return p.Overlaps(b)
+}

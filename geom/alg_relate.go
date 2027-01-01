@@ -194,31 +194,7 @@ func CoveredBy(a, b Geometry) (bool, error) {
 //
 // 3. The intersection must not equal either of the input geometries.
 func Crosses(a, b Geometry) (bool, error) {
-	pattern, ok := crossesPattern(a, b)
-	if !ok {
-		return false, nil
-	}
-	return relateMatchesAnyPattern(a, b, pattern)
-}
-
-// crossesPattern gives the DE-9IM pattern that matches when a crosses b. It
-// returns false if geometries with the dimensions of a and b can never cross.
-//
-// Empty members count towards the dimension of a geometry collection. RelateNG's
-// crosses predicate ignores them, so it can give a different result.
-func crossesPattern(a, b Geometry) (string, bool) {
-	dimA := a.Dimension()
-	dimB := b.Dimension()
-	switch {
-	case dimA < dimB: // Point/Line, Point/Area, Line/Area
-		return "T*T******", true
-	case dimA > dimB: // Line/Point, Area/Point, Area/Line
-		return "T*****T**", true
-	case dimA == 1 && dimB == 1: // Line/Line
-		return "0********", true
-	default:
-		return "", false
-	}
+	return jtsRelatePredicate(a, b, jts.OperationRelateng_RelatePredicate_Crosses())
 }
 
 // Overlaps returns true if and only if [Geometry] A and B overlap with each
@@ -231,14 +207,20 @@ func crossesPattern(a, b Geometry) (string, bool) {
 // 3. The intersection of the geometries must have the same dimension as the
 // geometries themselves.
 func Overlaps(a, b Geometry) (bool, error) {
-	dimA := a.Dimension()
-	dimB := b.Dimension()
-	switch {
-	case (dimA == 0 && dimB == 0) || (dimA == 2 && dimB == 2):
-		return relateMatchesAnyPattern(a, b, "T*T***T**")
-	case (dimA == 1 && dimB == 1):
-		return relateMatchesAnyPattern(a, b, "1*T***T**")
-	default:
-		return false, nil
-	}
+	return jtsRelatePredicate(a, b, jts.OperationRelateng_RelatePredicate_Overlaps())
+}
+
+// jtsRelatePredicate evaluates a RelateNG topology predicate for a and b.
+func jtsRelatePredicate(a, b Geometry, pred jts.OperationRelateng_TopologyPredicate) (bool, error) {
+	return catch(func() (bool, error) {
+		jtsA, err := toJTS(a)
+		if err != nil {
+			return false, wrap(err, "converting geometry A to JTS")
+		}
+		jtsB, err := toJTS(b)
+		if err != nil {
+			return false, wrap(err, "converting geometry B to JTS")
+		}
+		return jts.OperationRelateng_RelateNG_Relate(jtsA, jtsB, pred), nil
+	})
 }
