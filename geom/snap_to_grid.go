@@ -35,7 +35,8 @@ func snapToGridFloat64(f float64, dp int) float64 {
 	case dp > 0:
 		scale := math.Pow10(dp)
 		scaled := f * scale
-		if scaled > math.MaxFloat64 {
+		// An infinite scale gives NaN even for a zero coordinate.
+		if math.IsInf(scale, 1) || math.IsInf(scaled, 0) {
 			return f
 		}
 		return math.Round(scaled) / scale

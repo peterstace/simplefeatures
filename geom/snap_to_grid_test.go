@@ -51,6 +51,23 @@ func TestSnapPiFloat64ToGrid(t *testing.T) {
 	}
 }
 
+func TestSnapToGridScaleOverflow(t *testing.T) {
+	for _, tc := range []struct {
+		dp int
+		xy geom.XY
+	}{
+		{1, geom.XY{math.MaxFloat64, -math.MaxFloat64}},
+		{308, geom.XY{-2, 2}},
+		{309, geom.XY{0, -1}},
+	} {
+		t.Run(strconv.Itoa(tc.dp), func(t *testing.T) {
+			got, ok := tc.xy.AsPoint().SnapToGrid(tc.dp).XY()
+			hard.True(t, ok)
+			hard.Eq(t, got, tc.xy)
+		})
+	}
+}
+
 func TestSnapToGrid(t *testing.T) {
 	for i, tc := range []struct {
 		input  string

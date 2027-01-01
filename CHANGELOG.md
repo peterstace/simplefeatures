@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Fix `SnapToGrid` returning negative infinity or NaN when scaling a
+  coordinate by a positive power of ten overflows.
+
 ## v0.61.0
 
 2027-01-01
