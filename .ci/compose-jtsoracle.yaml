@@ -1,0 +1,10 @@
+services:
+  tests:
+    build:
+      context: .
+      dockerfile: jts.Dockerfile
+    user: $user
+    working_dir: /go/src/github.com/peterstace/simplefeatures
+    entrypoint: go test -test.count=1 -test.run=. -test.timeout=30m ./internal/jts/oracle
+    volumes:
+      - ..:/go/src/github.com/peterstace/simplefeatures

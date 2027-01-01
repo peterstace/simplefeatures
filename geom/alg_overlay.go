@@ -3,7 +3,7 @@ package geom
 import (
 	"fmt"
 
-	"github.com/peterstace/simplefeatures/internal/jtsport/jts"
+	"github.com/peterstace/simplefeatures/internal/jts/jtsgen"
 	"github.com/peterstace/simplefeatures/rtree"
 )
 
@@ -59,7 +59,7 @@ func Union(a, b Geometry) (Geometry, error) {
 	if b.IsEmpty() {
 		return a, nil
 	}
-	return jtsOverlayOp(a, b, jts.OperationOverlayng_OverlayNG_UNION)
+	return jtsOverlayOp(a, b, jtsgen.OperationOverlayng_OverlayNG_UNION)
 }
 
 func gcAwareUnion(a, b Geometry) (Geometry, error) {
@@ -78,7 +78,7 @@ func Intersection(a, b Geometry) (Geometry, error) {
 	if hasGC(a, b) {
 		return gcAwareIntersection(a, b)
 	}
-	return jtsOverlayOp(a, b, jts.OperationOverlayng_OverlayNG_INTERSECTION)
+	return jtsOverlayOp(a, b, jtsgen.OperationOverlayng_OverlayNG_INTERSECTION)
 }
 
 func gcAwareIntersection(a, b Geometry) (Geometry, error) {
@@ -105,7 +105,7 @@ func gcAwareIntersection(a, b Geometry) (Geometry, error) {
 			continue
 		}
 		err := tree.RangeSearch(box, func(i int) error {
-			result, err := jtsOverlayOp(partA, partsB[i], jts.OperationOverlayng_OverlayNG_INTERSECTION)
+			result, err := jtsOverlayOp(partA, partsB[i], jtsgen.OperationOverlayng_OverlayNG_INTERSECTION)
 			if err != nil {
 				return err
 			}
@@ -162,7 +162,7 @@ func Difference(a, b Geometry) (Geometry, error) {
 	if hasGC(a, b) {
 		return gcAwareDifference(a, b)
 	}
-	return jtsOverlayOp(a, b, jts.OperationOverlayng_OverlayNG_DIFFERENCE)
+	return jtsOverlayOp(a, b, jtsgen.OperationOverlayng_OverlayNG_DIFFERENCE)
 }
 
 func gcAwareDifference(a, b Geometry) (Geometry, error) {
@@ -197,7 +197,7 @@ func gcAwareDifference(a, b Geometry) (Geometry, error) {
 				return nil
 			}
 			var err error
-			result, err = jtsOverlayOp(result, partsB[i], jts.OperationOverlayng_OverlayNG_DIFFERENCE)
+			result, err = jtsOverlayOp(result, partsB[i], jtsgen.OperationOverlayng_OverlayNG_DIFFERENCE)
 			if err != nil {
 				return err
 			}
@@ -220,21 +220,9 @@ func gcAwareDifference(a, b Geometry) (Geometry, error) {
 }
 
 // jtsOverlayOp invokes the JTS port's overlay operation with the given opCode.
-func jtsOverlayOp(a, b Geometry, opCode int) (Geometry, error) {
+func jtsOverlayOp(a, b Geometry, opCode int32) (Geometry, error) {
 	return catch(func() (Geometry, error) {
-		wkbReader := jts.Io_NewWKBReader()
-		jtsA, err := wkbReader.ReadBytes(a.AsBinary())
-		if err != nil {
-			return Geometry{}, wrap(err, "converting geometry A to JTS")
-		}
-		jtsB, err := wkbReader.ReadBytes(b.AsBinary())
-		if err != nil {
-			return Geometry{}, wrap(err, "converting geometry B to JTS")
-		}
-		jtsResult := jts.OperationOverlayng_OverlayNGRobust_Overlay(jtsA, jtsB, opCode)
-		wkbWriter := jts.Io_NewWKBWriter()
-		result, err := UnmarshalWKB(wkbWriter.Write(jtsResult), NoValidate{})
-		return result, wrap(err, "converting JTS overlay result to simplefeatures")
+		return geomFromJTS(jtsgen.OperationOverlayng_OverlayNGRobust_overlay(jtsFromGeom(a), jtsFromGeom(b), opCode))
 	})
 }
 
@@ -254,7 +242,7 @@ func SymmetricDifference(a, b Geometry) (Geometry, error) {
 	if hasGC(a, b) {
 		return gcAwareSymmetricDifference(a, b)
 	}
-	return jtsOverlayOp(a, b, jts.OperationOverlayng_OverlayNG_SYMDIFFERENCE)
+	return jtsOverlayOp(a, b, jtsgen.OperationOverlayng_OverlayNG_SYMDIFFERENCE)
 }
 
 func gcAwareSymmetricDifference(a, b Geometry) (Geometry, error) {
@@ -287,14 +275,6 @@ func UnionMany(gs []Geometry) (Geometry, error) {
 // jtsUnaryUnion invokes the JTS port's unary union operation.
 func jtsUnaryUnion(g Geometry) (Geometry, error) {
 	return catch(func() (Geometry, error) {
-		wkbReader := jts.Io_NewWKBReader()
-		jtsG, err := wkbReader.ReadBytes(g.AsBinary())
-		if err != nil {
-			return Geometry{}, wrap(err, "converting geometry to JTS")
-		}
-		jtsResult := jts.OperationOverlayng_OverlayNGRobust_Union(jtsG)
-		wkbWriter := jts.Io_NewWKBWriter()
-		result, err := UnmarshalWKB(wkbWriter.Write(jtsResult), NoValidate{})
-		return result, wrap(err, "converting JTS union result to simplefeatures")
+		return geomFromJTS(jtsgen.OperationOverlayng_OverlayNGRobust_union_Geometry(jtsFromGeom(g)))
 	})
 }
