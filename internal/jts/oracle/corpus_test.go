@@ -21,11 +21,6 @@ import (
 func TestCorpus(t *testing.T) {
 	d := startDriver(t)
 	wkts := append(scrapeWKT(t), generatedWKT()...)
-	pairs := 2000
-	if testing.Short() {
-		wkts = wkts[:len(wkts)/10]
-		pairs = 200
-	}
 	st := stats{}
 	var hexes []string
 	for _, w := range wkts {
@@ -39,7 +34,7 @@ func TestCorpus(t *testing.T) {
 		runCase(t, d, st, fmt.Sprintf("corpus %d", i), []string{hex})
 	}
 	rnd := rand.New(rand.NewSource(1))
-	for i := 0; i < pairs && len(hexes) > 1; i++ {
+	for i := 0; i < 2000 && len(hexes) > 1; i++ {
 		a, b := hexes[rnd.Intn(len(hexes))], hexes[rnd.Intn(len(hexes))]
 		runCase(t, d, st, fmt.Sprintf("pair %d", i), []string{a, b})
 	}

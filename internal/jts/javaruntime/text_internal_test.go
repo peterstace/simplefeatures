@@ -12,17 +12,11 @@ import (
 )
 
 // The vectors in testdata/text_*.txt come from the JVM; see
-// internal/jts/tools/jdkvectors/TextVectors.java for their format and how
-// to regenerate them. TEXT_VECTORS_DIR overrides the directory, for
-// checking a larger local set of vectors.
+// internal/jts/tools/jdkvectors/TextVectors.java for their format.
 
 func readTextVectors(t *testing.T, name string) [][]string {
 	t.Helper()
-	dir := os.Getenv("TEXT_VECTORS_DIR")
-	if dir == "" {
-		dir = "testdata"
-	}
-	f, err := os.Open(dir + "/" + name)
+	f, err := os.Open("testdata/" + name)
 	if err != nil {
 		t.Fatal(err)
 	}

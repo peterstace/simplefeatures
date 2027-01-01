@@ -3,9 +3,8 @@
 // the byte streams, PrintStream, UTF-8 coding, java.util.Random and
 // System.arraycopy.
 //
-// Regenerate the vectors (from the repository root) with:
-//
-//	java internal/jts/tools/jdkvectors/IoVectors.java internal/jts/javaruntime/testdata
+// It writes io_*.txt in the directory given as its argument. Run it with
+// "make jtsgenerate".
 //
 // Strings are written in double quotes with every character outside printable
 // ASCII, and every double quote and backslash, escaped as a backslash, "u"

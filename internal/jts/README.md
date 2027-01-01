@@ -5,72 +5,56 @@ Package `jtsgen` is a Go translation of
 This file covers how to regenerate and test it. [DESIGN.md](DESIGN.md) describes
 how the translation works.
 
-Run all commands from the repository root.
-
-## Prerequisites
-
-Regenerating the port, running the oracle tests, and recording JDK vectors need:
-
-- JDK 21, with `java` and `javac` on the `PATH`. CI uses Temurin 21.0.9.
-- Go, with `gofmt` on the `PATH`.
-- `bash`, `curl`, and `sha1sum`.
-- Network access on the first run, to download JTS from GitHub and the JUnit
-  jars from Maven Central. They are kept in `tools/.cache`, which git ignores.
-
-The oracle tests can also run in Docker, which only needs network access.
+Run all commands from the repository root. They run in Docker, and CI runs the
+same commands.
 
 ## Regenerating the Port
 
 ```
-internal/jts/tools/translate.sh
+make jtsgenerate
 ```
 
-This replaces the generated files in `jtsgen/`, along with
-`tools/translator/REPORT.md` and `tools/translator/runtime-api.txt`. The output
-is deterministic, so if nothing has changed, `git diff` is empty afterwards.
+This replaces:
+
+- the port in `jtsgen/`, along with `tools/translator/REPORT.md` and
+  `tools/translator/runtime-api.txt`
+- the JDK results in `javaruntime/testdata`, which the runtime's tests replay
+- the runtime's Unicode and locale tables, `javaruntime/text_chardata.go` and
+  `javaruntime/text_localedata.go`
+
+The output is deterministic, so if nothing has changed, `git diff` is empty
+afterwards. CI fails if the committed files differ from the output.
+
+The first run downloads JTS from GitHub and the JUnit jars from Maven Central.
+They are kept in `tools/.cache`, which git ignores.
 
 Never edit the generated files by hand. To fix a wrong result:
 
 1. Change the translator (`tools/translator/src`) or the runtime
    (`javaruntime/`).
-2. Run `translate.sh`. This is needed after adding a member to the runtime too,
-   because the translator emits a stub for any runtime member that doesn't
+2. Run `make jtsgenerate`. This is needed after adding a member to the runtime
+   too, because the translator emits a stub for any runtime member that doesn't
    exist.
 3. Review the diff of `jtsgen/`, and check `REPORT.md` for new stubs.
 4. Run the tests below.
 
 To port a later JTS commit, set `JTS_COMMIT` in `tools/setup.sh` and follow the
-same steps from step 2. `translate.sh` runs `setup.sh`, which downloads the new
-commit.
+same steps from step 2.
+
+To change which JDK results the runtime is tested against, edit the programs in
+`tools/jdkvectors` and run `make jtsgenerate`.
 
 ## Running the Tests
 
-The runtime's tests and the translated JTS JUnit tests don't need a JDK:
+The runtime's tests and the translated JTS JUnit tests are part of the
+repository's unit tests:
 
 ```
-go test ./internal/jts/javaruntime ./internal/jts/jtsgen
+make unit
 ```
 
-The oracle tests compare the port with JTS running on the JVM. To run them in
-Docker, as CI does:
+The oracle tests compare the port with JTS running on the JVM:
 
 ```
 make jtsoracle
 ```
-
-To run them directly:
-
-```
-go test -timeout=30m ./internal/jts/oracle
-```
-
-The tests run `setup.sh` and compile the Java driver themselves. Add `-short` to
-run `TestCorpus` on fewer geometries, and `-v` to print the number of matches,
-mismatches, and skips for each operation.
-
-## Recording JDK Vectors
-
-The programs in `tools/jdkvectors` write the expected results in
-`javaruntime/testdata`, and the tables in `javaruntime/text_chardata.go` and
-`javaruntime/text_localedata.go`. The comment at the top of each program gives
-the command to run it. Run a program again after changing the cases it records.

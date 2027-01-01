@@ -3,5 +3,5 @@
 // ../tools/setup.sh names. See ../DESIGN.md.
 //
 // Apart from this file, the Go files in this directory are generated and must
-// not be edited by hand; run ../tools/translate.sh to regenerate them.
+// not be edited by hand; run "make jtsgenerate" to regenerate them.
 package jtsgen

@@ -1,5 +1,5 @@
 .PHONY: all
-all: unit jtsoracle lint geos pgscan cmppg cmpgeos
+all: jtsgenerate unit jtsoracle lint geos pgscan cmppg cmpgeos
 
 DC_RUN = \
 	docker compose \
@@ -17,9 +17,17 @@ lint:
 unit:
 	task=unit; $(DC_RUN)
 
+# The JTS tasks write to the repository, so they run as the calling user.
+DC_RUN_AS_USER = \
+	export user=$$(id -u):$$(id -g); $(DC_RUN)
+
+.PHONY: jtsgenerate
+jtsgenerate:
+	task=jtsgenerate; $(DC_RUN_AS_USER)
+
 .PHONY: jtsoracle
 jtsoracle:
-	task=jtsoracle; $(DC_RUN)
+	task=jtsoracle; $(DC_RUN_AS_USER)
 
 .PHONY: pgscan
 pgscan:

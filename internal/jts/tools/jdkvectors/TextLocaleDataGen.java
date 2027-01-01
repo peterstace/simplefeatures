@@ -2,10 +2,7 @@
  * TextLocaleDataGen writes internal/jts/javaruntime/text_localedata.go, the
  * number formatting data (DecimalFormatSymbols and the number and percent
  * patterns of NumberFormat) of every locale that the running JDK provides.
- * Regenerate from the repository root with:
- *
- *   java internal/jts/tools/jdkvectors/TextLocaleDataGen.java > internal/jts/javaruntime/text_localedata.go
- *   gofmt -w internal/jts/javaruntime/text_localedata.go
+ * Run it with "make jtsgenerate".
  */
 
 import java.text.DecimalFormat;

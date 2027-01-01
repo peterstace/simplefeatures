@@ -29,7 +29,7 @@ func startDriver(t *testing.T) *driver {
 	t.Helper()
 	for _, tool := range []string{"java", "javac"} {
 		if _, err := exec.LookPath(tool); err != nil {
-			t.Fatalf("%s not found: the oracle tests need JDK 21", tool)
+			t.Fatalf("%s not found: run the oracle tests with \"make jtsoracle\"", tool)
 		}
 	}
 	if out, err := exec.Command("../tools/setup.sh").CombinedOutput(); err != nil {

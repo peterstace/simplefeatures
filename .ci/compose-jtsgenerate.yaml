@@ -1,0 +1,12 @@
+services:
+  generate:
+    build:
+      context: .
+      dockerfile: jts.Dockerfile
+    user: $user
+    working_dir: /go/src/github.com/peterstace/simplefeatures
+    # The translator reads the runtime's Go source, so the runtime's tables are
+    # generated first.
+    entrypoint: sh -c "internal/jts/tools/jdkvectors.sh && internal/jts/tools/translate.sh"
+    volumes:
+      - ..:/go/src/github.com/peterstace/simplefeatures

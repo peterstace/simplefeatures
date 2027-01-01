@@ -1,16 +1,13 @@
 /*
  * HashVectors prints test vectors for the Go implementation of
  * java.util.HashMap, LinkedHashMap, HashSet and LinkedHashSet in
- * internal/jts/javaruntime (hashmap.go and hashset.go). Regenerate the
- * vectors from the repository root with:
+ * internal/jts/javaruntime (hashmap.go and hashset.go). Run it with
+ * "make jtsgenerate".
  *
- *   java -XX:+UnlockExperimentalVMOptions -XX:hashCode=3 \
- *     --add-opens java.base/java.util=ALL-UNNAMED \
- *     internal/jts/tools/jdkvectors/HashVectors.java > internal/jts/javaruntime/testdata/hash.txt
- *
- * -XX:hashCode=3 makes identity hash codes come from a global counter, as in
- * the oracle. --add-opens lets the program read the collections' internal
- * state (table, threshold, bin lists and red-black trees) by reflection.
+ * It needs two JVM options. -XX:hashCode=3 makes identity hash codes come from
+ * a global counter, as in the oracle. --add-opens lets the program read the
+ * collections' internal state (table, threshold, bin lists and red-black
+ * trees) by reflection.
  *
  * The program runs sequences of random operations on one collection and
  * prints, after each operation, its result and a digest of the collection's
@@ -46,7 +43,9 @@
  * deterministic. It avoids string concatenation with "+" and lambdas, whose
  * first use computes identity hash codes inside the JVM, and runs a warm-up
  * pass before the printed sequences for the same reason, so that the
- * identity hash counter advances only for the sequences' own keys.
+ * identity hash counter advances only for the sequences' own keys. The JVM's
+ * startup advances the counter too, by an amount that depends on the JDK
+ * build, so the printed sequences start from a fixed count.
  */
 
 import java.io.BufferedWriter;
@@ -246,6 +245,8 @@ public final class HashVectors {
         }
         // Warm-up pass: same code paths, output discarded.
         run(new StringBuilder(), -2, null);
+        while (System.identityHashCode(new Object()) < FIRST_HASH - 1) {
+        }
         Writer w = new BufferedWriter(new OutputStreamWriter(System.out, "UTF-8"));
         StringBuilder sb = new StringBuilder();
         stepCount = 0;
@@ -256,6 +257,9 @@ public final class HashVectors {
         System.err.println(new StringBuilder().append(stepCount).append(" steps, ").append(treeSteps)
                 .append(" with a treeified bin"));
     }
+
+    /** The first identity hash code in the output. Startup and the warm-up use about 30,000. */
+    static final int FIRST_HASH = 100_000;
 
     static int stepCount;
     static int treeSteps;

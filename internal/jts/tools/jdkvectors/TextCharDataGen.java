@@ -3,14 +3,11 @@
  * character tables behind the Go implementation of java.lang.Character and
  * of String case conversion. The tables come from the running JDK (Unicode
  * 15.0 for JDK 21), so that the Go runtime does not depend on the Unicode
- * version of the Go toolchain. Regenerate from the repository root with:
+ * version of the Go toolchain. Run it with "make jtsgenerate".
  *
- *   java --add-exports java.base/jdk.internal.icu.lang=ALL-UNNAMED \
- *       internal/jts/tools/jdkvectors/TextCharDataGen.java > internal/jts/javaruntime/text_chardata.go
- *   gofmt -w internal/jts/javaruntime/text_chardata.go
- *
- * The export gives access to the canonical combining classes, which
- * String's locale-sensitive case conversion consults.
+ * It needs the JVM option that exports jdk.internal.icu.lang, which gives
+ * access to the canonical combining classes that String's locale-sensitive
+ * case conversion consults.
  */
 
 import java.util.ArrayList;

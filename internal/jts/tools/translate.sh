@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 #
-# Regenerates the Go translation of JTS in internal/jts/jtsgen.
+# Regenerates the Go translation of JTS in internal/jts/jtsgen. Run it with
+# "make jtsgenerate".
 
 set -euo pipefail
 

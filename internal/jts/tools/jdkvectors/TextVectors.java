@@ -3,16 +3,11 @@
  * text and number handling in internal/jts/javaruntime (the text_*.go files):
  * Double/Float toString and parsing, DecimalFormat, String.format, integer
  * parsing and formatting, Character properties, String case conversion and
- * regular expressions, StringBuilder, BigDecimal and Locale. Regenerate the
- * vectors from the repository root with:
- *
- *   java internal/jts/tools/jdkvectors/TextVectors.java internal/jts/javaruntime/testdata
+ * regular expressions, StringBuilder, BigDecimal and Locale. Run it with
+ * "make jtsgenerate".
  *
  * It writes text_tostring.txt, text_parse.txt, text_decimalformat.txt,
- * text_format.txt and text_misc.txt. An optional second argument multiplies
- * the number of digest batches, for a more thorough local check: write the
- * vectors to a temporary directory and run the Go test with
- * TEXT_VECTORS_DIR set to it. The committed files use the default of 1.
+ * text_format.txt and text_misc.txt in the directory given as its argument.
  *
  * Each line is a tab-separated record whose first field names the check.
  * Strings are escaped: '\' as "\\" and every UTF-16 unit outside printable
@@ -55,9 +50,6 @@ public class TextVectors {
             return;
         }
         Path dir = Path.of(args[0]);
-        if (args.length > 1) {
-            scale = Integer.parseInt(args[1]);
-        }
         try (PrintWriter w = writer(dir.resolve("text_tostring.txt"))) {
             toStringVectors(w);
         }
@@ -74,8 +66,6 @@ public class TextVectors {
             miscVectors(w);
         }
     }
-
-    static int scale = 1;
 
     static PrintWriter writer(Path p) throws IOException {
         return new PrintWriter(Files.newBufferedWriter(p, StandardCharsets.UTF_8));
@@ -301,10 +291,10 @@ public class TextVectors {
             float f = genFloat(r);
             line(w, "f", fbits(f), esc(Float.toString(f)));
         }
-        for (int b = 0; b < TOSTRING_BATCHES * scale; b++) {
+        for (int b = 0; b < TOSTRING_BATCHES; b++) {
             line(w, "dd", Integer.toString(b), Long.toHexString(digestToString(b, false)));
         }
-        for (int b = 0; b < TOSTRING_BATCHES / 4 * scale; b++) {
+        for (int b = 0; b < TOSTRING_BATCHES / 4; b++) {
             line(w, "fd", Integer.toString(b), Long.toHexString(digestToString(b, true)));
         }
     }
@@ -354,10 +344,10 @@ public class TextVectors {
         for (int i = 0; i < 3000; i++) {
             parseLine(w, genDecimalString(r));
         }
-        for (int b = 0; b < 100 * scale; b++) {
+        for (int b = 0; b < 100; b++) {
             line(w, "pdd", Integer.toString(b), Long.toHexString(digestParse(b)));
         }
-        for (int b = 0; b < 20 * scale; b++) {
+        for (int b = 0; b < 20; b++) {
             line(w, "phd", Integer.toString(b), Long.toHexString(digestParseHex(b)));
         }
     }
@@ -531,7 +521,7 @@ public class TextVectors {
             line(w, "dfbad", esc(p), attempt(() -> new DecimalFormat(p, DecimalFormatSymbols.getInstance(Locale.US)),
                     f -> "ok"));
         }
-        for (int b = 0; b < 40 * scale; b++) {
+        for (int b = 0; b < 40; b++) {
             line(w, "dfd", "ordinate:325", Integer.toString(b), Long.toHexString(digestDecimalFormat("ordinate:325", b)));
             line(w, "dfd", "us", Integer.toString(b), Long.toHexString(digestDecimalFormat("us", b)));
             line(w, "dfd", "us-obj", Integer.toString(b), Long.toHexString(digestDecimalFormat("us-obj", b)));
@@ -690,7 +680,7 @@ public class TextVectors {
         fmtLine(w, null, "%s", "ßİi");
         fmtLine(w, null, "%S", "ßİiǆ");
         fmtLine(w, Locale.forLanguageTag("tr"), "%S", "istanbul");
-        for (int b = 0; b < 40 * scale; b++) {
+        for (int b = 0; b < 40; b++) {
             line(w, "fmtd", Integer.toString(b), Long.toHexString(digestFormat(b)));
         }
     }
@@ -1070,7 +1060,7 @@ public class TextVectors {
                         b(x.equals(y)), x.max(y).toString(), x.min(y).toString());
             }
         }
-        for (int b = 0; b < 20 * scale; b++) {
+        for (int b = 0; b < 20; b++) {
             line(w, "bdd", Integer.toString(b), Long.toHexString(digestBigDecimal(b)));
         }
         for (int mode = 0; mode <= 8; mode++) {

@@ -31,9 +31,13 @@ jobs:
       with:
         github-token: ${{ secrets.GITHUB_TOKEN }}
         path-to-lcov: coverage.lcov
-  jtsoracle:
+  jts:
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v3
+    - name: jtsgenerate
+      run: make jtsgenerate
+    - name: check that the generated files are committed
+      run: git add --intent-to-add . && git diff --stat --exit-code
     - name: jtsoracle
       run: make jtsoracle

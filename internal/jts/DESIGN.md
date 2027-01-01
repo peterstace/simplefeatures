@@ -34,8 +34,12 @@ fixes that no release has yet. A later commit is ported by naming it in
 | Oracle harness | `oracle/`          | Go       | hand            | Go tests that send each operation to the driver and to the port, and require identical results.                                                                               |
 
 The port's files are never edited by hand: a wrong result is fixed in the
-translator or the runtime, and the port is regenerated with
-`tools/translate.sh`.
+translator or the runtime, and the port is regenerated.
+
+`make jtsgenerate` runs the JDK vector programs and the translator, in an image
+with fixed versions of the JDK and `gofmt` (`.ci/jts.Dockerfile`). CI runs it
+too, and fails if the committed files differ from its output. The output can't
+depend on the CPU architecture, because CI's may differ from a developer's.
 
 The runtime is small compared to the port and is where human review effort goes.
 
@@ -358,15 +362,14 @@ Each geometry gets the unary operations, and pairs of geometries get the binary
 operations: relate and its predicates, prepared predicates, the four overlay
 operations, distance, and Hausdorff distance.
 
-The translated JTS JUnit tests (`go test` in `jtsgen/`) complement the oracle.
-They cover the tests that JTS's build runs: files named `*Test.java`, apart from
+The translated JTS JUnit tests (in `jtsgen/`) complement the oracle. They cover
+the tests that JTS's build runs: files named `*Test.java`, apart from
 `*PerfTest.java`, `*StressTest.java`, and the `test.jts.perf` package.
 
 The `oracle` package's tests fetch and build JTS with `tools/setup.sh` if
-needed, and fail if there is no JDK. CI runs that package as a separate job,
-`make jtsoracle`, in an image with Temurin JDK 21.0.9
-(`.ci/jtsoracle.Dockerfile`). The unit job runs the other packages here, which
-don't need a JDK.
+needed, and fail if there is no JDK. `make jtsoracle` runs that package, in the
+same image as `make jtsgenerate`. `make unit` runs the tests of the other
+packages here, which don't need a JDK.
 
 ## Workflow
 
