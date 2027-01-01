@@ -11,7 +11,9 @@
 // and four hex digits; null is written as null.
 // Doubles and floats are written as the hex of their raw bits. An exception
 // is written as !<class> followed by its message. In the tokenizer vectors,
-// "=" stands for an nval unchanged since the previous token.
+// "=" stands for an nval unchanged since the previous token, and a NaN nval is
+// written as Java's canonical NaN, because the sign of a computed NaN depends
+// on the CPU architecture.
 
 import java.io.BufferedReader;
 import java.io.File;
@@ -355,7 +357,7 @@ public class IoVectors {
             if (t != st.ttype) {
                 throw new AssertionError();
             }
-            long nvalBits = Double.doubleToRawLongBits(st.nval);
+            long nvalBits = Double.doubleToLongBits(st.nval);
             sb.append("T ").append(t).append(' ').append(st.lineno()).append(' ')
                 .append(nvalBits == prevNval ? "=" : Long.toHexString(nvalBits)).append(' ').append(q(st.sval))
                 .append('\n');
