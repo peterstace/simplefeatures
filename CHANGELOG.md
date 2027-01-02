@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Speed up `LineString.IsSimple` for paths with many overlapping segment
+  bounding boxes. The check now takes O(n log n) time in the worst case
+  and runs in linear time without allocations on monotone paths. It also
+  handles nearly collinear segments and very large or small coordinates
+  more accurately.
+
 ## v0.61.0
 
 2027-01-01
