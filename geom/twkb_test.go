@@ -452,6 +452,13 @@ var TWKBTestCases = []struct {
 		skipEncode:  true,
 	},
 	{
+		description: "geometry collection zm with empty flags and zero counts",
+		twkbHex:     "07080305" + "031803" + "04080300" + "051803" + "06080300" + "01080302040608",
+		wkt: "GEOMETRYCOLLECTION ZM (POLYGON ZM EMPTY,MULTIPOINT ZM EMPTY," +
+			"MULTILINESTRING ZM EMPTY,MULTIPOLYGON ZM EMPTY,POINT ZM (1 2 3 4))",
+		skipEncode: true,
+	},
+	{
 		description: "geometry collection without extended dimensions holding a point z",
 		twkbHex:     "070001010801020406",
 		wkt:         "GEOMETRYCOLLECTION Z (POINT Z (1 2 3))",

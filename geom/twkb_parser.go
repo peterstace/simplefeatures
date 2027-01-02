@@ -441,6 +441,9 @@ func (p *twkbParser) nextPolygon() (Polygon, error) {
 	if err != nil {
 		return Polygon{}, fmt.Errorf("num rings varint malformed: %w", err)
 	}
+	if numRings == 0 {
+		return Polygon{}.ForceCoordinatesType(p.ctype), nil
+	}
 
 	var rings []LineString
 	for r := uint64(0); r < numRings; r++ {
@@ -476,7 +479,7 @@ func (p *twkbParser) nextPolygon() (Polygon, error) {
 		ls := NewLineString(NewSequence(coords, p.ctype))
 		rings = append(rings, ls)
 	}
-	return Polygon{nilIfEmpty(rings), p.ctype}, nil
+	return NewPolygon(rings), nil
 }
 
 func (p *twkbParser) nextMultiPoint() (MultiPoint, error) {
@@ -489,6 +492,9 @@ func (p *twkbParser) nextMultiPoint() (MultiPoint, error) {
 			return MultiPoint{}, err
 		}
 	}
+	if numPoints == 0 {
+		return MultiPoint{}.ForceCoordinatesType(p.ctype), nil
+	}
 	var pts []Point
 	for i := uint64(0); i < numPoints; i++ {
 		pt, err := p.nextPoint()
@@ -497,7 +503,7 @@ func (p *twkbParser) nextMultiPoint() (MultiPoint, error) {
 		}
 		pts = append(pts, pt)
 	}
-	return MultiPoint{nilIfEmpty(pts), p.ctype}, nil
+	return NewMultiPoint(pts), nil
 }
 
 func (p *twkbParser) nextMultiLineString() (MultiLineString, error) {
@@ -510,6 +516,9 @@ func (p *twkbParser) nextMultiLineString() (MultiLineString, error) {
 			return MultiLineString{}, err
 		}
 	}
+	if numLineStrings == 0 {
+		return MultiLineString{}.ForceCoordinatesType(p.ctype), nil
+	}
 	var lines []LineString
 	for i := uint64(0); i < numLineStrings; i++ {
 		ls, err := p.nextLineString()
@@ -518,7 +527,7 @@ func (p *twkbParser) nextMultiLineString() (MultiLineString, error) {
 		}
 		lines = append(lines, ls)
 	}
-	return MultiLineString{nilIfEmpty(lines), p.ctype}, nil
+	return NewMultiLineString(lines), nil
 }
 
 func (p *twkbParser) nextMultiPolygon() (MultiPolygon, error) {
@@ -531,6 +540,9 @@ func (p *twkbParser) nextMultiPolygon() (MultiPolygon, error) {
 			return MultiPolygon{}, err
 		}
 	}
+	if numPolygons == 0 {
+		return MultiPolygon{}.ForceCoordinatesType(p.ctype), nil
+	}
 	var polys []Polygon
 	for i := uint64(0); i < numPolygons; i++ {
 		poly, err := p.nextPolygon()
@@ -539,7 +551,7 @@ func (p *twkbParser) nextMultiPolygon() (MultiPolygon, error) {
 		}
 		polys = append(polys, poly)
 	}
-	return MultiPolygon{nilIfEmpty(polys), p.ctype}, nil
+	return NewMultiPolygon(polys), nil
 }
 
 func (p *twkbParser) nextGeometryCollection() (GeometryCollection, error) {

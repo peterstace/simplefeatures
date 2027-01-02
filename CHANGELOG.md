@@ -41,6 +41,9 @@ for contributing to this release.__
   part of an edge. Rounding could cause the panic for one order of the polygons
   but not the other. An error is now returned for both.
 
+- Use geometry constructors in `UnmarshalTWKB`. Extra slice copies may increase
+  allocations for non-empty geometries. Decoding results are unchanged.
+
 ## v0.60.0
 
 2026-12-18
